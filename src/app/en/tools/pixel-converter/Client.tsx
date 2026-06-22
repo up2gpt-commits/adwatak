@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "Convert pixels to cm, inches, and more.",
   "Adjust for screen or print DPI accurately.",
   "Perfect for designers and developers.",

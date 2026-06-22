@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "Konversi waktu di seluruh zona waktu secara instan.",
   "Temukan perbedaan waktu yang tepat di seluruh dunia.",
   "Jadwalkan rapat lintas benua dengan mudah.",

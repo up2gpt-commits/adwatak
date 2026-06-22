@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "Find your ideal weight based on height and age.",
   "Use proven formulas like Devine, Robinson.",
   "Check if you're in a healthy weight range.",

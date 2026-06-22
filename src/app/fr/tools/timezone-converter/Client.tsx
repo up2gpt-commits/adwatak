@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "Convertissez l'heure instantanément entre tous les fuseaux horaires.",
   "Trouvez le décalage horaire exact dans le monde entier.",
   "Planifiez facilement des réunions entre continents.",

@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "Trouvez votre poids idéal en fonction de la taille et de l'âge.",
   "Utilisez des formules éprouvées comme Devine, Robinson.",
   "Vérifiez si vous êtes dans une fourchette de poids santé.",

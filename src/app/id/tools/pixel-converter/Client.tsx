@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "Konversi piksel ke cm, inci, dan lainnya.",
   "Sesuaikan DPI layar atau cetak dengan akurat.",
   "Sempurna untuk desainer dan pengembang.",
