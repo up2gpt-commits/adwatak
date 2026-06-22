@@ -5,114 +5,114 @@ import { SearchProvider } from "../components/SearchProvider";
 import SearchBar from "../components/SearchBar";
 
 const categories = [
-  { name: "Financial Calculators", slug: "calculators", icon: "💰", count: "10", desc: "Mortgage, loans, EMI, profit margin, VAT, salary and more" },
-  { name: "Text Tools", slug: "text", icon: "📝", count: "12", desc: "Word counter, text case, plagiarism, grammar, typing test" },
-  { name: "Image Tools", slug: "image", icon: "🖼️", count: "5", desc: "Background remover, resize, compress, YouTube thumbnails" },
-  { name: "PDF Tools", slug: "pdf", icon: "📄", count: "3", desc: "Merge, compress, convert PDF to Word" },
-  { name: "Converters", slug: "converters", icon: "🔄", count: "5", desc: "Currency, unit, color, date, number to words converter" },
-  { name: "Generators", slug: "generators", icon: "⚡", count: "6", desc: "QR codes, barcodes, passwords, names" },
-  { name: "Developer Tools", slug: "dev", icon: "💻", count: "7", desc: "JSON, Base64, hash, SEO audit, CSS, Markdown, IP lookup" },
-  { name: "Islamic Tools", slug: "islamic", icon: "🕌", count: "7", desc: "Inheritance, Zakat, Qibla, Prayer Times, Tasbeeh, Umrah, Fidyah" },
-  { name: "Other", slug: "daily", icon: "🌟", count: "5", desc: "Age, BMI, calorie, stopwatch, food analyzer" },
+  { name: "Calculatrices Financières", slug: "calculators", icon: "💰", count: "10", desc: "Hypothèque, prêts, EMI, marge bénéficiaire, TVA, salaire et plus" },
+  { name: "Outils Texte", slug: "text", icon: "📝", count: "12", desc: "Compteur de mots, casse de texte, plagiat, grammaire, test de dactylographie" },
+  { name: "Outils Image", slug: "image", icon: "🖼️", count: "5", desc: "Suppression d'arrière-plan, redimensionnement, compression, miniatures YouTube" },
+  { name: "Outils PDF", slug: "pdf", icon: "📄", count: "3", desc: "Fusionner, compresser, convertir PDF en Word" },
+  { name: "Convertisseurs", slug: "converters", icon: "🔄", count: "5", desc: "Convertisseur de devises, unités, couleurs, dates, nombres en lettres" },
+  { name: "Générateurs", slug: "generators", icon: "⚡", count: "6", desc: "Codes QR, codes-barres, mots de passe, noms" },
+  { name: "Outils Développeur", slug: "dev", icon: "💻", count: "7", desc: "JSON, Base64, hachage, audit SEO, CSS, Markdown, recherche IP" },
+  { name: "Outils Islamiques", slug: "islamic", icon: "🕌", count: "7", desc: "Héritage, Zakat, Qibla, Horaires de prière, Tasbih, Omra, Fidyah" },
+  { name: "Autres", slug: "daily", icon: "🌟", count: "5", desc: "Âge, IMC, calories, chronomètre, analyseur alimentaire" },
 ];
 
 const allTools = [
-  { title: "Mortgage Calculator", icon: "🏠", href: "/fr/tools/mortgage-calculator", desc: "Monthly payments and amortization schedule", cat: "Financial Calculators" },
-  { title: "Loan Calculator", icon: "💰", href: "/fr/tools/loan-calculator", desc: "Personal loan payment and interest", cat: "Financial Calculators" },
-  { title: "EMI Calculator", icon: "🧮", href: "/fr/tools/emi-calculator", desc: "Equated Monthly Installment calculator", cat: "Financial Calculators" },
-  { title: "Compound Interest", icon: "📈", href: "/fr/tools/compound-interest", desc: "Investment growth with compound interest", cat: "Financial Calculators" },
-  { title: "Profit Margin", icon: "📐", href: "/fr/tools/profit-margin", desc: "Calculate margin and markup", cat: "Financial Calculators" },
-  { title: "Salary Calculator", icon: "💵", href: "/fr/tools/salary-calculator", desc: "Gross to net salary after deductions", cat: "Financial Calculators" },
-  { title: "VAT Calculator", icon: "🏛️", href: "/fr/tools/vat-calculator", desc: "Add or extract VAT at any rate", cat: "Financial Calculators" },
-  { title: "Gold Calculator", icon: "🥇", href: "/fr/tools/gold-calculator", desc: "Gold value by karat and weight", cat: "Financial Calculators" },
-  { title: "Installment Calculator", icon: "📊", href: "/fr/tools/installment-calculator", desc: "Calculate installment payment plans", cat: "Financial Calculators" },
-  { title: "Car Installment Calculator", icon: "🚗", href: "/fr/tools/car-installment", desc: "Car loan payment with down payment", cat: "Financial Calculators" },
-  { title: "Percentage Calculator", icon: "🧮", href: "/fr/tools/percentage-calculator", desc: "Calculate percentages three ways", cat: "Financial Calculators" },
-  { title: "Date Duration Calculator", icon: "📆", href: "/fr/tools/date-duration", desc: "Days between two dates", cat: "Financial Calculators" },
-  { title: "Calorie Calculator", icon: "🔥", href: "/fr/tools/calorie-calculator", desc: "Daily calorie needs for weight goals", cat: "Other" },
+  { title: "Calculateur Hypothécaire", icon: "🏠", href: "/fr/tools/mortgage-calculator", desc: "Paiements mensuels et calendrier d'amortissement", cat: "Financial Calculators" },
+  { title: "Calculateur de Prêt", icon: "💰", href: "/fr/tools/loan-calculator", desc: "Paiement de prêt personnel et intérêts", cat: "Financial Calculators" },
+  { title: "Calculateur EMI", icon: "🧮", href: "/fr/tools/emi-calculator", desc: "Calculateur de mensualités équivalentes (EMI)", cat: "Financial Calculators" },
+  { title: "Intérêts Composés", icon: "📈", href: "/fr/tools/compound-interest", desc: "Croissance de l'investissement avec intérêts composés", cat: "Financial Calculators" },
+  { title: "Marge Bénéficiaire", icon: "📐", href: "/fr/tools/profit-margin", desc: "Calculer la marge et la majoration", cat: "Financial Calculators" },
+  { title: "Calculateur de Salaire", icon: "💵", href: "/fr/tools/salary-calculator", desc: "Salaire brut en net après déductions", cat: "Financial Calculators" },
+  { title: "Calculateur de TVA", icon: "🏛️", href: "/fr/tools/vat-calculator", desc: "Ajouter ou extraire la TVA à tout taux", cat: "Financial Calculators" },
+  { title: "Calculateur d'Or", icon: "🥇", href: "/fr/tools/gold-calculator", desc: "Valeur de l'or par carat et poids", cat: "Financial Calculators" },
+  { title: "Calculateur de Versements", icon: "📊", href: "/fr/tools/installment-calculator", desc: "Calculer les plans de paiement échelonné", cat: "Financial Calculators" },
+  { title: "Calculateur de Crédit Auto", icon: "🚗", href: "/fr/tools/car-installment", desc: "Paiement de prêt auto avec acompte", cat: "Financial Calculators" },
+  { title: "Calculateur de Pourcentage", icon: "🧮", href: "/fr/tools/percentage-calculator", desc: "Calculer les pourcentages de trois façons", cat: "Financial Calculators" },
+  { title: "Calculateur de Durée entre Dates", icon: "📆", href: "/fr/tools/date-duration", desc: "Jours entre deux dates", cat: "Financial Calculators" },
+  { title: "Calculateur de Calories", icon: "🔥", href: "/fr/tools/calorie-calculator", desc: "Besoins caloriques quotidiens pour objectifs de poids", cat: "Other" },
 
-  { title: "Word Counter", icon: "📝", href: "/fr/tools/word-counter", desc: "Count words, characters, sentences", cat: "Text Tools" },
-  { title: "Text Case Converter", icon: "🔤", href: "/fr/tools/text-case", desc: "Upper, lower, title, sentence case", cat: "Text Tools" },
-  { title: "Text Cleaner", icon: "🧹", href: "/fr/tools/text-cleaner", desc: "Remove spaces, breaks, HTML tags", cat: "Text Tools" },
-  { title: "Text Compare", icon: "⚖️", href: "/fr/tools/text-compare", desc: "Find differences between two texts", cat: "Text Tools" },
-  { title: "AI Content Detector", icon: "🤖", href: "/fr/tools/ai-content-detector", desc: "Detect AI vs human-written text", cat: "Text Tools" },
-  { title: "Number to Words", icon: "🔢", href: "/fr/tools/number-to-words", desc: "Convert numbers to written English", cat: "Text Tools" },
-  { title: "Plagiarism Checker", icon: "🚫", href: "/fr/tools/plagiarism-checker", desc: "Check text originality", cat: "Text Tools" },
-  { title: "Grammar Checker", icon: "📝", href: "/fr/tools/grammar-checker", desc: "Check spelling and punctuation", cat: "Text Tools" },
-  { title: "Paraphrasing Tool", icon: "✏️", href: "/fr/tools/paraphrasing-tool", desc: "Rewrite text in a new style", cat: "Text Tools" },
-  { title: "Typing Speed Test", icon: "⌨️", href: "/fr/tools/typing-test", desc: "Measure your WPM typing speed", cat: "Text Tools" },
-  { title: "Social Character Counter", icon: "📱", href: "/fr/tools/social-character-counter", desc: "Count chars for Twitter, Instagram, etc", cat: "Text Tools" },
-  { title: "Lorem Ipsum Generator", icon: "📄", href: "/fr/tools/arabic-lorem", desc: "Generate placeholder text", cat: "Text Tools" },
-  { title: "Bio Generator", icon: "👤", href: "/fr/tools/bio-generator", desc: "Create attractive social media bio", cat: "Text Tools" },
+  { title: "Compteur de Mots", icon: "📝", href: "/fr/tools/word-counter", desc: "Compter les mots, caractères, phrases", cat: "Text Tools" },
+  { title: "Convertisseur de Casse", icon: "🔤", href: "/fr/tools/text-case", desc: "Majuscules, minuscules, titre, casse de phrase", cat: "Text Tools" },
+  { title: "Nettoyeur de Texte", icon: "🧹", href: "/fr/tools/text-cleaner", desc: "Supprimer les espaces, sauts de ligne, balises HTML", cat: "Text Tools" },
+  { title: "Comparateur de Texte", icon: "⚖️", href: "/fr/tools/text-compare", desc: "Trouver les différences entre deux textes", cat: "Text Tools" },
+  { title: "Détecteur de Contenu IA", icon: "🤖", href: "/fr/tools/ai-content-detector", desc: "Détecter le texte écrit par IA ou humain", cat: "Text Tools" },
+  { title: "Nombre en Lettres", icon: "🔢", href: "/fr/tools/number-to-words", desc: "Convertir les nombres en lettres", cat: "Text Tools" },
+  { title: "Vérificateur de Plagiat", icon: "🚫", href: "/fr/tools/plagiarism-checker", desc: "Vérifier l'originalité du texte", cat: "Text Tools" },
+  { title: "Correcteur Grammatical", icon: "📝", href: "/fr/tools/grammar-checker", desc: "Vérifier l'orthographe et la ponctuation", cat: "Text Tools" },
+  { title: "Outil de Paraphrase", icon: "✏️", href: "/fr/tools/paraphrasing-tool", desc: "Réécrire le texte dans un nouveau style", cat: "Text Tools" },
+  { title: "Test de Vitesse de Frappe", icon: "⌨️", href: "/fr/tools/typing-test", desc: "Mesurer votre vitesse de frappe en MPM", cat: "Text Tools" },
+  { title: "Compteur de Caractères Sociaux", icon: "📱", href: "/fr/tools/social-character-counter", desc: "Compter les caractères pour Twitter, Instagram, etc", cat: "Text Tools" },
+  { title: "Générateur de Lorem Ipsum", icon: "📄", href: "/fr/tools/arabic-lorem", desc: "Générer du texte de remplissage", cat: "Text Tools" },
+  { title: "Générateur de Bio", icon: "👤", href: "/fr/tools/bio-generator", desc: "Créer une bio attrayante pour les réseaux sociaux", cat: "Text Tools" },
 
-  { title: "Background Remover", icon: "🖼️", href: "/fr/tools/background-remover", desc: "Remove backgrounds with AI", cat: "Image Tools" },
-  { title: "Image Resizer", icon: "🖼️", href: "/fr/tools/image-resizer", desc: "Change image dimensions online", cat: "Image Tools" },
-  { title: "Image Compressor", icon: "📦", href: "/fr/tools/image-compressor", desc: "Reduce image file size", cat: "Image Tools" },
-  { title: "YT Thumbnail Downloader", icon: "▶️", href: "/fr/tools/youtube-thumbnail-downloader", desc: "Download YouTube video thumbnails", cat: "Image Tools" },
-  { title: "Image to PDF", icon: "📄", href: "/fr/tools/image-to-pdf", desc: "Convert images to PDF", cat: "Image Tools" },
+  { title: "Suppression d'Arrière-plan", icon: "🖼️", href: "/fr/tools/background-remover", desc: "Supprimer les arrière-plans avec l'IA", cat: "Image Tools" },
+  { title: "Redimensionneur d'Image", icon: "🖼️", href: "/fr/tools/image-resizer", desc: "Modifier les dimensions de l'image en ligne", cat: "Image Tools" },
+  { title: "Compresseur d'Image", icon: "📦", href: "/fr/tools/image-compressor", desc: "Réduire la taille du fichier image", cat: "Image Tools" },
+  { title: "Téléchargeur de Miniatures YouTube", icon: "▶️", href: "/fr/tools/youtube-thumbnail-downloader", desc: "Télécharger les miniatures de vidéos YouTube", cat: "Image Tools" },
+  { title: "Image en PDF", icon: "📄", href: "/fr/tools/image-to-pdf", desc: "Convertir des images en PDF", cat: "Image Tools" },
 
-  { title: "PDF Merger", icon: "📎", href: "/fr/tools/pdf-merger", desc: "Combine multiple PDFs into one", cat: "PDF Tools" },
-  { title: "PDF Splitter", icon: "✂️", href: "/fr/tools/pdf-splitter", desc: "Split PDF into separate pages", cat: "PDF Tools" },
-  { title: "PDF Compressor", icon: "📦", href: "/fr/tools/pdf-compressor", desc: "Reduce PDF file size", cat: "PDF Tools" },
-  { title: "PDF to Word", icon: "📄", href: "/fr/tools/pdf-to-word", desc: "Convert PDF to editable Word", cat: "PDF Tools" },
+  { title: "Fusionneur PDF", icon: "📎", href: "/fr/tools/pdf-merger", desc: "Combiner plusieurs PDF en un seul", cat: "PDF Tools" },
+  { title: "Séparateur PDF", icon: "✂️", href: "/fr/tools/pdf-splitter", desc: "Diviser un PDF en pages séparées", cat: "PDF Tools" },
+  { title: "Compresseur PDF", icon: "📦", href: "/fr/tools/pdf-compressor", desc: "Réduire la taille du fichier PDF", cat: "PDF Tools" },
+  { title: "PDF en Word", icon: "📄", href: "/fr/tools/pdf-to-word", desc: "Convertir un PDF en Word modifiable", cat: "PDF Tools" },
 
-  { title: "Currency Converter", icon: "💱", href: "/fr/tools/currency-converter", desc: "Convert between world currencies", cat: "Converters" },
-  { title: "Unit Converter", icon: "📏", href: "/fr/tools/unit-converter", desc: "Length, weight, temperature, volume", cat: "Converters" },
-  { title: "Color Converter", icon: "🎨", href: "/fr/tools/color-converter", desc: "HEX ↔ RGB ↔ HSL with preview", cat: "Converters" },
-  { title: "Hijri Date Converter", icon: "📅", href: "/fr/tools/hijri-converter", desc: "Hijri to Gregorian date conversion", cat: "Converters" },
-  { title: "Temperature Converter", icon: "🌡️", href: "/fr/tools/temperature-converter", desc: "Celsius, Fahrenheit, Kelvin conversion", cat: "Converters" },
-  { title: "Timezone Converter", icon: "🕐", href: "/fr/tools/timezone-converter", desc: "Convert time between timezones", cat: "Converters" },
-  { title: "Pixel Converter", icon: "📏", href: "/fr/tools/pixel-converter", desc: "Convert pixels to cm, inches, points", cat: "Converters" },
-  { title: "Age Calculator", icon: "🎂", href: "/fr/tools/age-calculator", desc: "Calculate exact age and zodiac sign", cat: "Other" },
+  { title: "Convertisseur de Devises", icon: "💱", href: "/fr/tools/currency-converter", desc: "Convertir entre les devises mondiales", cat: "Converters" },
+  { title: "Convertisseur d'Unités", icon: "📏", href: "/fr/tools/unit-converter", desc: "Longueur, poids, température, volume", cat: "Converters" },
+  { title: "Convertisseur de Couleurs", icon: "🎨", href: "/fr/tools/color-converter", desc: "HEX ↔ RVB ↔ TSL avec aperçu", cat: "Converters" },
+  { title: "Convertisseur de Date Hijri", icon: "📅", href: "/fr/tools/hijri-converter", desc: "Conversion de date hijri en grégorien", cat: "Converters" },
+  { title: "Convertisseur de Température", icon: "🌡️", href: "/fr/tools/temperature-converter", desc: "Conversion Celsius, Fahrenheit, Kelvin", cat: "Converters" },
+  { title: "Convertisseur de Fuseau Horaire", icon: "🕐", href: "/fr/tools/timezone-converter", desc: "Convertir l'heure entre les fuseaux horaires", cat: "Converters" },
+  { title: "Convertisseur de Pixels", icon: "📏", href: "/fr/tools/pixel-converter", desc: "Convertir les pixels en cm, pouces, points", cat: "Converters" },
+  { title: "Calculateur d'Âge", icon: "🎂", href: "/fr/tools/age-calculator", desc: "Calculer l'âge exact et le signe du zodiaque", cat: "Other" },
 
-  { title: "QR Code Generator", icon: "🔳", href: "/fr/tools/qr-generator", desc: "Generate QR codes from URLs or text", cat: "Generators" },
-  { title: "QR Code Reader", icon: "📷", href: "/fr/tools/qr-reader", desc: "Read QR codes from images or camera", cat: "Generators" },
-  { title: "Barcode Generator", icon: "📊", href: "/fr/tools/barcode-generator", desc: "Create barcodes for products", cat: "Generators" },
-  { title: "Password Generator", icon: "🔐", href: "/fr/tools/password-generator", desc: "Generate secure random passwords", cat: "Generators" },
-  { title: "Invoice Generator", icon: "🧾", href: "/fr/tools/invoice-generator", desc: "Professional invoice creator", cat: "Generators" },
-  { title: "WhatsApp Link", icon: "💬", href: "/fr/tools/whatsapp-link", desc: "Direct chat links with pre-filled message", cat: "Generators" },
-  { title: "Random Number", icon: "🎲", href: "/fr/tools/random-number", desc: "Random numbers in any range", cat: "Generators" },
-  { title: "Name Generator", icon: "👤", href: "/fr/tools/name-generator", desc: "Generate Arabic and English names", cat: "Generators" },
-  { title: "AI Essay Writer", icon: "✍️", href: "/fr/tools/ai-essay-writer", desc: "Write complete articles with AI", cat: "Generators" },
+  { title: "Générateur de Code QR", icon: "🔳", href: "/fr/tools/qr-generator", desc: "Générer des codes QR à partir d'URL ou de texte", cat: "Generators" },
+  { title: "Lecteur de Code QR", icon: "📷", href: "/fr/tools/qr-reader", desc: "Lire les codes QR à partir d'images ou de la caméra", cat: "Generators" },
+  { title: "Générateur de Code-Barres", icon: "📊", href: "/fr/tools/barcode-generator", desc: "Créer des codes-barres pour les produits", cat: "Generators" },
+  { title: "Générateur de Mot de Passe", icon: "🔐", href: "/fr/tools/password-generator", desc: "Générer des mots de passe aléatoires sécurisés", cat: "Generators" },
+  { title: "Générateur de Facture", icon: "🧾", href: "/fr/tools/invoice-generator", desc: "Créateur de factures professionnelles", cat: "Generators" },
+  { title: "Lien WhatsApp", icon: "💬", href: "/fr/tools/whatsapp-link", desc: "Liens de discussion directs avec message pré-rempli", cat: "Generators" },
+  { title: "Nombre Aléatoire", icon: "🎲", href: "/fr/tools/random-number", desc: "Nombres aléatoires dans n'importe quelle plage", cat: "Generators" },
+  { title: "Générateur de Noms", icon: "👤", href: "/fr/tools/name-generator", desc: "Générer des noms arabes et anglais", cat: "Generators" },
+  { title: "Rédacteur d'Essai IA", icon: "✍️", href: "/fr/tools/ai-essay-writer", desc: "Rédiger des articles complets avec l'IA", cat: "Generators" },
 
-  { title: "JSON Formatter", icon: "📋", href: "/fr/tools/json-formatter", desc: "Format, validate, and minify JSON", cat: "Developer Tools" },
-  { title: "Base64 Encoder", icon: "📦", href: "/fr/tools/base64-encoder", desc: "Encode and decode Base64 strings", cat: "Developer Tools" },
-  { title: "Hash Generator", icon: "🔑", href: "/fr/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512", cat: "Developer Tools" },
-  { title: "SEO Audit", icon: "🔍", href: "/fr/tools/seo-audit", desc: "Free website SEO analysis", cat: "Developer Tools" },
-  { title: "CSS Minifier", icon: "🎨", href: "/fr/tools/css-minifier", desc: "Minify and format CSS code", cat: "Developer Tools" },
-  { title: "Markdown Editor", icon: "📝", href: "/fr/tools/markdown-editor", desc: "Write Markdown with live preview", cat: "Developer Tools" },
-  { title: "IP Lookup", icon: "🌐", href: "/fr/tools/ip-lookup", desc: "Info about any IP address", cat: "Developer Tools" },
-  { title: "URL Encoder/Decoder", icon: "🔗", href: "/fr/tools/encoder", desc: "Encode and decode URLs", cat: "Developer Tools" },
-  { title: "Encryption Tool", icon: "🔐", href: "/fr/tools/encryption-tool", desc: "Encrypt and decrypt text securely", cat: "Developer Tools" },
-  { title: "SEO Content Generator", icon: "📝", href: "/fr/tools/seo-content-generator", desc: "Generate SEO-optimized content", cat: "Developer Tools" },
-  { title: "UUID Generator", icon: "🆔", href: "/fr/tools/uuid-generator", desc: "Generate UUID v4/v7 identifiers", cat: "Developer Tools" },
-  { title: "Keyword Research Tool", icon: "🔎", href: "/fr/tools/keyword-research", desc: "Research keywords for SEO", cat: "Developer Tools" },
+  { title: "Formateur JSON", icon: "📋", href: "/fr/tools/json-formatter", desc: "Formater, valider et minifier JSON", cat: "Developer Tools" },
+  { title: "Encodeur Base64", icon: "📦", href: "/fr/tools/base64-encoder", desc: "Encoder et décoder des chaînes Base64", cat: "Developer Tools" },
+  { title: "Générateur de Hachage", icon: "🔑", href: "/fr/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512", cat: "Developer Tools" },
+  { title: "Audit SEO", icon: "🔍", href: "/fr/tools/seo-audit", desc: "Analyse SEO gratuite de site web", cat: "Developer Tools" },
+  { title: "Minificateur CSS", icon: "🎨", href: "/fr/tools/css-minifier", desc: "Minifier et formater le code CSS", cat: "Developer Tools" },
+  { title: "Éditeur Markdown", icon: "📝", href: "/fr/tools/markdown-editor", desc: "Écrire en Markdown avec aperçu en direct", cat: "Developer Tools" },
+  { title: "Recherche IP", icon: "🌐", href: "/fr/tools/ip-lookup", desc: "Informations sur n'importe quelle adresse IP", cat: "Developer Tools" },
+  { title: "Encodeur/Décodeur d'URL", icon: "🔗", href: "/fr/tools/encoder", desc: "Encoder et décoder les URL", cat: "Developer Tools" },
+  { title: "Outil de Chiffrement", icon: "🔐", href: "/fr/tools/encryption-tool", desc: "Chiffrer et déchiffrer du texte en toute sécurité", cat: "Developer Tools" },
+  { title: "Générateur de Contenu SEO", icon: "📝", href: "/fr/tools/seo-content-generator", desc: "Générer du contenu optimisé pour le SEO", cat: "Developer Tools" },
+  { title: "Générateur UUID", icon: "🆔", href: "/fr/tools/uuid-generator", desc: "Générer des identifiants UUID v4/v7", cat: "Developer Tools" },
+  { title: "Outil de Recherche de Mots-clés", icon: "🔎", href: "/fr/tools/keyword-research", desc: "Rechercher des mots-clés pour le SEO", cat: "Developer Tools" },
 
-  { title: "Inheritance Calculator", icon: "📜", href: "/fr/tools/inheritance-calculator", desc: "Islamic inheritance (Faraid) distribution", cat: "Islamic Tools" },
-  { title: "Zakat Calculator", icon: "🕌", href: "/fr/tools/zakat-calculator", desc: "Annual 2.5% zakat obligation", cat: "Islamic Tools" },
-  { title: "Qibla Direction", icon: "🧭", href: "/fr/tools/qibla-direction", desc: "Find Qibla direction from your location", cat: "Islamic Tools" },
-  { title: "Prayer Times", icon: "🕐", href: "/fr/tools/prayer-times", desc: "Prayer times by your location", cat: "Islamic Tools" },
-  { title: "Tasbeeh Counter", icon: "📿", href: "/fr/tools/tasbeeh-counter", desc: "Digital Tasbeeh for daily dhikr", cat: "Islamic Tools" },
-  { title: "Umrah Calculator", icon: "🕋", href: "/fr/tools/umrah-calculator", desc: "Calculate Umrah costs and step-by-step guide", cat: "Islamic Tools" },
-  { title: "Fidyah & Kaffarah", icon: "⚖️", href: "/fr/tools/fidyah-kaffarah", desc: "Calculate Fidyah & Kaffarah for oath, Ramadan, Zhihar", cat: "Islamic Tools" },
+  { title: "Calculateur d'Héritage", icon: "📜", href: "/fr/tools/inheritance-calculator", desc: "Répartition de l'héritage islamique (Faraïd)", cat: "Islamic Tools" },
+  { title: "Calculateur de Zakat", icon: "🕌", href: "/fr/tools/zakat-calculator", desc: "Obligation annuelle de zakat de 2,5%", cat: "Islamic Tools" },
+  { title: "Direction de la Qibla", icon: "🧭", href: "/fr/tools/qibla-direction", desc: "Trouver la direction de la Qibla depuis votre emplacement", cat: "Islamic Tools" },
+  { title: "Horaires de Prière", icon: "🕐", href: "/fr/tools/prayer-times", desc: "Horaires de prière selon votre emplacement", cat: "Islamic Tools" },
+  { title: "Compteur de Tasbih", icon: "📿", href: "/fr/tools/tasbeeh-counter", desc: "Tasbih numérique pour le dhikr quotidien", cat: "Islamic Tools" },
+  { title: "Calculateur d'Omra", icon: "🕋", href: "/fr/tools/umrah-calculator", desc: "Calculer les coûts de l'Omra et guide étape par étape", cat: "Islamic Tools" },
+  { title: "Fidyah et Kaffarah", icon: "⚖️", href: "/fr/tools/fidyah-kaffarah", desc: "Calculer la Fidyah et la Kaffarah pour serment, Ramadan, Zhihar", cat: "Islamic Tools" },
 
-  { title: "BMI Calculator", icon: "⚖️", href: "/fr/tools/bmi-calculator", desc: "Body Mass Index with metric/imperial", cat: "Other" },
-  { title: "Ideal Weight Calculator", icon: "⚖️", href: "/fr/tools/ideal-weight", desc: "Calculate ideal weight based on height", cat: "Other" },
-  { title: "Food Calorie Analyzer", icon: "📸", href: "/fr/tools/food-calorie-analyzer", desc: "Snap a photo, get instant calorie analysis", cat: "Other" },
-  { title: "Stopwatch & Timer", icon: "⏱️", href: "/fr/tools/stopwatch", desc: "Stopwatch with lap tracking", cat: "Other" },
+  { title: "Calculateur d'IMC", icon: "⚖️", href: "/fr/tools/bmi-calculator", desc: "Indice de Masse Corporelle avec système métrique/impérial", cat: "Other" },
+  { title: "Calculateur de Poids Idéal", icon: "⚖️", href: "/fr/tools/ideal-weight", desc: "Calculer le poids idéal en fonction de la taille", cat: "Other" },
+  { title: "Analyseur de Calories Alimentaires", icon: "📸", href: "/fr/tools/food-calorie-analyzer", desc: "Prenez une photo, obtenez une analyse calorique instantanée", cat: "Other" },
+  { title: "Chronomètre et Minuteur", icon: "⏱️", href: "/fr/tools/stopwatch", desc: "Chronomètre avec suivi des tours", cat: "Other" },
 ];
 
 const featuredTools = [
-  { title: "Mortgage Calculator", desc: "Monthly payments + amortization schedule", icon: "🏠", href: "/fr/tools/mortgage-calculator" },
-  { title: "BMI Calculator", desc: "Body Mass Index check", icon: "⚖️", href: "/fr/tools/bmi-calculator" },
-  { title: "QR Code Generator", desc: "Create QR for any link or text", icon: "🔳", href: "/fr/tools/qr-generator" },
-  { title: "Color Converter", desc: "HEX ↔ RGB ↔ HSL", icon: "🎨", href: "/fr/tools/color-converter" },
-  { title: "Currency Converter", desc: "Live exchange rates", icon: "💱", href: "/fr/tools/currency-converter" },
-  { title: "PDF to Word", desc: "Convert PDF to editable text", icon: "📄", href: "/fr/tools/pdf-to-word" },
-  { title: "Image to Text OCR", icon: "👁️", href: "/fr/tools/image-to-text", desc: "Extract text from images using OCR" },
-  { title: "Food Calorie Analyzer", icon: "📸", href: "/fr/tools/food-calorie-analyzer", desc: "Snap a photo, get instant calorie info" },
-  { title: "AI Essay Writer", icon: "✍️", href: "/fr/tools/ai-essay-writer", desc: "Write complete articles with AI", cat: "Text Tools" },
-  { title: "Keyword Research Tool", icon: "🔎", href: "/fr/tools/keyword-research", desc: "Research keywords for SEO optimization", cat: "Developer Tools" },
+  { title: "Calculateur Hypothécaire", desc: "Paiements mensuels + calendrier d'amortissement", icon: "🏠", href: "/fr/tools/mortgage-calculator" },
+  { title: "Calculateur IMC", desc: "Vérification de l'Indice de Masse Corporelle", icon: "⚖️", href: "/fr/tools/bmi-calculator" },
+  { title: "Générateur de QR Code", desc: "Créer un QR pour tout lien ou texte", icon: "🔳", href: "/fr/tools/qr-generator" },
+  { title: "Convertisseur de Couleurs", desc: "HEX ↔ RGB ↔ HSL", icon: "🎨", href: "/fr/tools/color-converter" },
+  { title: "Convertisseur de Devises", desc: "Taux de change en direct", icon: "💱", href: "/fr/tools/currency-converter" },
+  { title: "PDF vers Word", desc: "Convertir un PDF en texte modifiable", icon: "📄", href: "/fr/tools/pdf-to-word" },
+  { title: "Image vers Texte OCR", icon: "👁️", href: "/fr/tools/image-to-text", desc: "Extraire le texte des images par OCR" },
+  { title: "Analyseur de Calories Alimentaires", icon: "📸", href: "/fr/tools/food-calorie-analyzer", desc: "Prenez une photo, obtenez une analyse calorique instantanée" },
+  { title: "Rédacteur d'Essais IA", icon: "✍️", href: "/fr/tools/ai-essay-writer", desc: "Rédiger des articles complets avec l'IA", cat: "Text Tools" },
+  { title: "Outil de Recherche de Mots-clés", icon: "🔎", href: "/fr/tools/keyword-research", desc: "Analyser des mots-clés pour le référencement SEO", cat: "Developer Tools" },
 ];
 
 function EnHomeInner() {
@@ -185,11 +185,11 @@ function EnHomeInner() {
         <div className="hero-orb-2"></div>
         <div className="hero-badge">
           <span className="hero-badge-dot"></span>
-          <span>The #1 Free Online Tools Platform</span>
+          <span>#1 Plateforme d'Outils en Ligne Gratuits</span>
         </div>
-        <h1><span className="hero-gradient-text">Every Tool You Need.</span><br />Free. Forever.</h1>
+        <h1><span className="hero-gradient-text">Tous les Outils Dont Vous Avez Besoin.</span><br />Gratuits. Pour Toujours.</h1>
         <p>
-          Calculators, converters, generators, PDF tools, and more — 100% free, no signup, and nothing gets uploaded.
+          Calculatrices, convertisseurs, générateurs, outils PDF et plus — 100% gratuits, sans inscription, et rien n'est téléchargé.
         </p>
         <div className="hero-badges">
           <div className="hero-badge-item">
@@ -222,7 +222,7 @@ function EnHomeInner() {
           <div className="section-header">
             <h2 className="section-title">
               <span className="s-icon">⭐</span>
-              Most Popular Tools
+              Outils les Plus Populaires
             </h2>
           </div>
           <div className="tools-grid-3">
@@ -251,8 +251,8 @@ function EnHomeInner() {
       {isSearching && (
         <div className="search-results-header">
           <span className="srh-icon">🔍</span>
-          <span>Search results for: <strong>"{search}"</strong></span>
-          <span className="srh-count">{filtered.length} tools</span>
+          <span>Résultats de recherche pour : <strong>"{search}"</strong></span>
+          <span className="srh-count">{filtered.length} outils</span>
         </div>
       )}
 
@@ -294,10 +294,10 @@ function EnHomeInner() {
       {/* Stats */}
       <div className="stats scroll-fade-in">
         {[
-          { num: "80+", label: "Free Tools", icon: "🔧" },
-          { num: "100%", label: "No Signup", icon: "🔓" },
-          { num: "0$", label: "Free Forever", icon: "💚" },
-          { num: "24/7", label: "Always Available", icon: "🌐" },
+          { num: "80+", label: "Outils Gratuits", icon: "🔧" },
+          { num: "100%", label: "Sans Inscription", icon: "🔓" },
+          { num: "0$", label: "Gratuit à Vie", icon: "💚" },
+          { num: "24/7", label: "Toujours Disponible", icon: "🌐" },
         ].map((s, i) => (
           <div key={i} className="stat-card">
             <div className="icon">{s.icon}</div>
@@ -310,17 +310,17 @@ function EnHomeInner() {
       {/* SEO Content */}
       <div className="mt-16 p-8 scroll-fade-in bg-white rounded-2xl border border-gray-200" style={{ marginTop: "56px" }}>
         <h2 className="text-xl font-extrabold text-gray-900 mb-4">
-          🔧 Adawatak — The Free Online Tools Hub
+          🔧 Adwatak — La Plateforme d'Outils en Ligne Gratuits
         </h2>
         <div className="text-sm text-gray-600 leading-8">
           <p className="mb-3">
-            Adawatak is a completely free online tools platform with 80+ utilities for everyday use. We offer financial calculators (mortgage, loan, EMI, VAT, profit margin), Islamic tools (inheritance, zakat, prayer times, qibla), text tools (word counter, grammar checker, plagiarism detector), PDF tools (merge, compress, convert), generators (QR codes, barcodes, passwords, invoices), and developer tools (JSON, Base64, hash, SEO audit).
+            Adwatak est une plateforme d'outils en ligne entièrement gratuite avec plus de 80 utilitaires pour un usage quotidien. Nous proposons des calculatrices financières (hypothèque, prêt, EMI, TVA, marge bénéficiaire), des outils islamiques (héritage, zakat, horaires de prière, qibla), des outils de texte (compteur de mots, correcteur grammatical, détecteur de plagiat), des outils PDF (fusionner, compresser, convertir), des générateurs (codes QR, codes-barres, mots de passe, factures) et des outils pour développeurs (JSON, Base64, hachage, audit SEO).
           </p>
           <p className="mb-3">
-            All tools run directly in your browser — nothing is uploaded to our servers. Your privacy is our priority. No account needed, no tracking, no ads.
+            Tous les outils fonctionnent directement dans votre navigateur — rien n'est téléchargé sur nos serveurs. Votre vie privée est notre priorité. Pas de compte nécessaire, pas de traçage, pas de publicités.
           </p>
           <p>
-            Have a tool suggestion? <a href="mailto:contact@adwatak.cloud" className="text-blue-600 font-semibold no-underline hover:underline">Contact us</a> and we'll add it soon.
+            Vous avez une suggestion d'outil ? <a href="mailto:contact@adwatak.cloud" className="text-blue-600 font-semibold no-underline hover:underline">Contactez-nous</a> et nous l'ajouterons bientôt.
           </p>
         </div>
       </div>
@@ -328,9 +328,9 @@ function EnHomeInner() {
       {/* Blog CTA */}
       <div className="blog-cta scroll-fade-in">
         <h2>📝 Blog</h2>
-        <p>Tips, guides, and insights to help you get the most out of our tools</p>
+        <p>Conseils, guides et astuces pour tirer le meilleur parti de nos outils</p>
         <a href="/fr/blog" className="cta-btn">
-          Browse Blog →
+          Parcourir le Blog →
         </a>
       </div>
     </>

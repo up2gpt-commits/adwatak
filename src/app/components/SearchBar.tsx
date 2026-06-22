@@ -11,6 +11,7 @@ const PLACEHOLDERS: Record<string, string> = {
   en: "Search tools... (e.g. QR, loan, PDF)",
   tr: "Araç ara... (örn: QR, kredi, PDF)",
   id: "Cari alat... (mis: QR, pinjaman, PDF)",
+  fr: "Rechercher des outils... (ex: QR, prêt, PDF)",
 };
 
 const SEARCH_LABELS: Record<string, string> = {
@@ -18,6 +19,7 @@ const SEARCH_LABELS: Record<string, string> = {
   en: "Search",
   tr: "Ara",
   id: "Cari",
+  fr: "Rechercher",
 };
 
 export default function SearchBar({ lang = "ar" }: SearchBarProps) {
