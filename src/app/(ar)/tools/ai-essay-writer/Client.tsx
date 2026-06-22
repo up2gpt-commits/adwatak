@@ -172,7 +172,7 @@ export default function Client(){
         </div>
       </div>}
     </div>
-    seoContent=[
+    const seoContent=[
   "The AI Essay Writer on adwatak.cloud generates well-structured, original essays in seconds. Simply enter your topic and requirements, and the AI crafts a coherent draft, saving you time on research and writing. Perfect for students and professionals needing quick, high-quality content without the hassle of starting from scratch.",
   "Whether you need an argumentative essay defending a thesis, a descriptive piece painting a vivid picture, a narrative story, an expository explanation, or a persuasive call to action, our AI Essay Writer handles them all. Just specify the type, and the tool adapts its tone and structure accordingly.",
   "Using the tool is simple: visit adwatak.cloud, select the AI Essay Writer, input your essay topic, choose the type and desired length, and click generate. Within moments, you'll receive a complete draft that you can edit, refine, or use as inspiration. No sign-up required for basic use.",

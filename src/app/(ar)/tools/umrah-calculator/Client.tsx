@@ -226,7 +226,7 @@ export default function Client() {
         </div>
       </div>
 
-      seoContent=[
+      const seoContent=[
   "قدّر تكاليف رحلة العمرة بدقة.",
   "تشمل تذاكر الطيران والفنادق والتأشيرات والمزيد.",
   "خطط لميزانية عمرتك بسهولة.",

@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "تحويل البكسل إلى سنتيمتر وبوصة والمزيد.",
   "ضبط دقة الشاشة أو الطباعة (DPI) بدقة.",
   "مثالي للمصممين والمطورين.",

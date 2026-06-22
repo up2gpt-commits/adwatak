@@ -59,7 +59,7 @@ export default function Client(){
         </div>
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "تحويل من سيلسيوس إلى فهرنهايت وكلفن.",
   "تحويلات فورية لوحدات درجة الحرارة.",
   "نتائج دقيقة للعلوم والطهي.",

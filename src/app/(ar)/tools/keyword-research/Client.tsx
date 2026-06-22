@@ -57,7 +57,7 @@ function DifficultyBar({ score }: { score: number }) {
   );
 }
 
-seoContent=[
+const seoContent=[
   "Research keywords for your SEO strategy with our free AI-powered keyword research tool. Enter a seed keyword and get hundreds of related keyword suggestions with monthly search volume, competition level, and difficulty scores.",
   "Perfect for content creators, bloggers, and SEO professionals. Find low-competition keywords (easy wins) to rank faster, discover long-tail keyword opportunities, and plan your content calendar based on real data.",
   "Each keyword result shows: Monthly search volume (how many people search for this term), Competition level (low/medium/high), Difficulty score (0-100), and Recommended content type. Use the analysis dashboard to quickly identify the best opportunities.",

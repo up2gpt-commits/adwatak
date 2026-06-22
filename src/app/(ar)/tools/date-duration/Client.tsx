@@ -65,7 +65,7 @@ export default function Client(){
         </div>}
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "احسب الأيام بين تاريخين فورًا.",
   "أضف أو اطرح أيامًا من أي تاريخ بسهولة.",
   "احسب المدة الدقيقة بالأيام والأسابيع والأشهر.",

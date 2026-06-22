@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "تحويل الوقت عبر أي منطقة زمنية فورًا",
   "معرفة فارق التوقيت الدقيق حول العالم",
   "جدولة الاجتماعات عبر القارات بسهولة",

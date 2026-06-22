@@ -3,7 +3,7 @@ import StructuredData, { toolSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
-seoContent=[
+const seoContent=[
   "اعثر على وزنك المثالي بناءً على الطول والعمر.",
   "استخدم صيغًا مثبتة مثل ديفين وروبنسون.",
   "تحقق مما إذا كنت ضمن نطاق الوزن الصحي.",
