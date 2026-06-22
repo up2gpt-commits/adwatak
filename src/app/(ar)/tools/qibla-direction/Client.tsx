@@ -687,8 +687,10 @@ export default function Client() {
             <p className="text-red-600 font-semibold mb-4">⚠️ {errorMsg}</p>
             <button onClick={resetAll} className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl transition-colors">
               🔄 حاول مرة أخرى
-
-            </div>
+            </button>
+          </div>
+        )}
+      </div>
 
 
       <SEOContent content={[
