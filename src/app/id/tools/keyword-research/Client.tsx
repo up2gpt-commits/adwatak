@@ -1,23 +1,21 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import SEOContent from "../../../components/SEOContent";
+import FAQSection from "../../../components/FAQSection";
+import RelatedTools from "../../../components/RelatedTools";
 
 const T: Record<string, string> = {
-  title: "Alat Riset Kata Kunci",
-  subtitle: "Temukan kata kunci tepat untuk meningkatkan SEO Anda",
   inputLabel: "Kata kunci atau topik",
   inputPlaceholder: "cth: pemasaran properti, kalkulator KPR...",
   searchBtn: "🔍 Cari",
   searching: "⏳ Menganalisis...",
   results: "Hasil Kata Kunci",
-  noResults: "Tidak dapat menghasilkan kata kunci. Coba istilah lain.",
-  error: "Terjadi kesalahan. Silakan coba lagi.",
   keyword: "Kata Kunci",
   volume: "Volume Bulanan",
   competition: "Kompetisi",
-  difficulty: "Kesulitan",
   contentType: "Jenis Konten",
   low: "Rendah",
   medium: "Sedang",
@@ -28,7 +26,43 @@ const T: Record<string, string> = {
   easyWins: "Kemenangan Mudah",
   topRec: "Rekomendasi Teratas",
   summary: "Ringkasan",
+  share: "Bagikan",
+  title: "Alat Riset Kata Kunci",
+  subtitle: "Temukan kata kunci tepat untuk meningkatkan SEO Anda",
+  noResults: "Tidak dapat menghasilkan kata kunci. Coba istilah lain.",
+  error: "Terjadi kesalahan. Silakan coba lagi.",
+  difficulty: "Kesulitan",
 };
+
+const seoContent = [
+  "Riset kata kunci untuk strategi SEO Anda dengan alat riset kata kunci gratis bertenaga AI kami. Masukkan kata kunci awal dan dapatkan ratusan saran kata kunci terkait dengan volume pencarian bulanan, tingkat persaingan, dan skor kesulitan.",
+  "Sempurna untuk pembuat konten, blogger, dan profesional SEO. Temukan kata kunci dengan persaingan rendah (kemenangan mudah) untuk peringkat lebih cepat, temukan peluang kata kunci ekor panjang, dan rencanakan kalender konten Anda berdasarkan data nyata.",
+  "Setiap hasil kata kunci menampilkan: Volume pencarian bulanan (berapa banyak orang mencari istilah ini), Tingkat persaingan (rendah/sedang/tinggi), Skor kesulitan (0-100), dan Jenis konten yang direkomendasikan. Gunakan dasbor analisis untuk mengidentifikasi peluang terbaik dengan cepat.",
+  "Tips: Fokus pada kata kunci dengan persaingan rendah (lencana hijau) dan kesulitan sedang (30-60). Ini menawarkan keseimbangan terbaik antara volume pencarian vs. kesulitan peringkat. Hindari kata kunci dengan kesulitan 80+ kecuali Anda memiliki domain yang kuat.",
+  "Mulailah dengan kata kunci awal dari niche Anda (mis., 'kalkulator hipotek' untuk keuangan). Alat kami menghasilkan ratusan istilah terkait yang mungkin Anda lewatkan. Bangun kluster konten di sekitar kata kunci terbaik Anda untuk dampak SEO maksimal.",
+];
+
+const faqs = [
+  { question: "Apa itu riset kata kunci?", answer: "Riset kata kunci adalah proses menemukan istilah yang dicari orang di niche Anda. Ini membantu Anda membuat konten yang mendapat peringkat di Google, menarik lalu lintas bertarget, dan mengembangkan audiens Anda. Tanpa riset kata kunci, Anda menerbitkan konten secara membabi buta." },
+  { question: "Mengapa riset kata kunci penting?", answer: "93% pengalaman online dimulai dengan mesin pencari. Mendapatkan peringkat untuk kata kunci yang tepat berarti lalu lintas gratis dan konsisten. Tanpa itu, konten Anda akan terkubur. Riset kata kunci menunjukkan dengan tepat apa yang ingin dibaca audiens Anda." },
+  { question: "Kata kunci pendek vs kata kunci panjang?", answer: "Kata kunci pendek = 1-2 kata, volume tinggi, persaingan tinggi (mis., 'alat SEO'). Kata kunci panjang = 3+ kata, volume lebih rendah, persaingan lebih rendah (mis., 'alat riset kata kunci SEO gratis terbaik'). Kata kunci panjang mengonversi lebih baik — 70% lalu lintas pencarian berasal dari kueri ekor panjang." },
+  { question: "Apa itu kesulitan kata kunci?", answer: "Skor (0-100) yang memperkirakan seberapa sulit untuk mendapatkan peringkat untuk kata kunci. 0-30 = Mudah (situs baru bisa mendapat peringkat), 30-60 = Sedang (perlu konten solid), 60-80 = Sulit (perlu backlink), 80+ = Sangat Sulit (hanya domain mapan). Mulailah dengan kemenangan mudah." },
+  { question: "Apa itu volume pencarian?", answer: "Perkiraan jumlah pencarian bulanan untuk kata kunci. Volume tinggi (1000+) = potensi lalu lintas lebih besar tetapi lebih sulit untuk mendapat peringkat. Volume rendah (10-100) = lebih mudah untuk mendapat peringkat tetapi lalu lintas lebih sedikit. Strategi terbaik: campuran kata kunci volume tinggi dan rendah." },
+  { question: "Berapa banyak kata kunci yang ditargetkan per halaman?", answer: "Mulailah dengan 1-3 kata kunci utama per halaman dan 5-10 kata kunci terkait. Strategi yang baik: 30% kata kunci mudah (kesulitan 0-30), 50% sedang (30-60), 20% sulit (60+). Ini memberikan kemenangan cepat sambil membangun otoritas jangka panjang." },
+  { question: "Bisakah saya menggunakan ini untuk SEO?", answer: "Ya — riset kata kunci adalah fondasi SEO. Gunakan untuk merencanakan posting blog, halaman produk, halaman kategori, dan bahkan konten video. Google memberi peringkat konten yang sesuai dengan maksud pencarian. Riset kata kunci mengungkapkan apa yang diinginkan pencari." },
+  { question: "Apakah alat ini gratis?", answer: "Ya, 100% gratis. Tanpa pendaftaran, tanpa batasan penggunaan, tanpa biaya tersembunyi. Adwatak menyediakan alat SEO gratis untuk semua orang." },
+  { question: "Apa strategi pemula terbaik?", answer: "Langkah 1: Brainstorming 10 kata kunci awal tentang topik Anda. Langkah 2: Gunakan alat kami untuk memperluas masing-masing menjadi istilah terkait. Langkah 3: Filter kata kunci dengan persaingan rendah + volume sedang. Langkah 4: Buat satu konten per kata kunci. Langkah 5: Lacak peringkat dan gandakan apa yang berhasil." },
+  { question: "Berapa banyak saran kata kunci per pencarian?", answer: "Alat kami menghasilkan ratusan saran kata kunci terkait per kata kunci awal, lengkap dengan data volume, persaingan, dan kesulitan." },
+];
+
+const relatedTools = [
+  { title: "Audit SEO", icon: "🔎", href: "/id/tools/seo-audit" },
+  { title: "Generator Konten SEO", icon: "✍️", href: "/id/tools/seo-content-generator" },
+  { title: "Detektor Konten AI", icon: "🤖", href: "/id/tools/ai-content-detector" },
+  { title: "Pemeriksa Plagiarisme", icon: "🚫", href: "/id/tools/plagiarism-checker" },
+  { title: "Pemeriksa Tata Bahasa", icon: "📝", href: "/id/tools/grammar-checker" },
+  { title: "Alat Parafrase", icon: "✏️", href: "/id/tools/paraphrasing-tool" },
+];
 
 function CompetitionBadge({ level }: { level: string }) {
   const colors: Record<string, string> = {
@@ -85,7 +119,8 @@ export default function Client() {
   return (
     <div className="max-w-[820px] mx-auto">
       <StructuredData data={toolSchema("keyword-research", "Alat Riset Kata Kunci", "https://adwatak.cloud/id/tools/keyword-research", "id")} />
-      <Breadcrumb lang="id" category="Alat SEO" categorySlug="seo" toolName="Riset Kata Kunci" />
+      <StructuredData data={faqSchema(faqs)} />
+      <Breadcrumb lang="id" category="SEO Tools" categorySlug="seo" toolName="Alat Riset Kata Kunci" />
       <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
         <div className="text-center mb-6">
           <span className="text-5xl">🔍</span>
@@ -104,7 +139,7 @@ export default function Client() {
           <button
             onClick={handleSearch}
             disabled={loading || !keyword.trim()}
-            className="px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
+            className="px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition whitespace-nowrap"
           >
             {loading ? T.searching : T.searchBtn}
           </button>
@@ -114,7 +149,7 @@ export default function Client() {
       {loading && (
         <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center mb-6">
           <div className="animate-spin text-4xl mb-3 inline-block">⏳</div>
-          <p className="text-gray-500">Menganalisis kata kunci...</p>
+          <p className="text-gray-500">Menganalisis kata kunci dalam bahasa Indonesia</p>
         </div>
       )}
 
@@ -185,6 +220,9 @@ export default function Client() {
         </>
       )}
 
+      <SEOContent content={seoContent} lang="id" />
+      <FAQSection faqs={faqs} lang="id" />
+      <RelatedTools tools={relatedTools} lang="id" />
       <ShareButtons lang="id" />
     </div>
   );

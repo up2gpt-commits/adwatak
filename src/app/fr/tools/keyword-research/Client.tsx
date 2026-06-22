@@ -1,36 +1,68 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import SEOContent from "../../../components/SEOContent";
+import FAQSection from "../../../components/FAQSection";
+import RelatedTools from "../../../components/RelatedTools";
 
-const LANG = "fr";
 const T: Record<string, string> = {
-  title: "Outil de Recherche de Mots-Clés",
-  subtitle: "Obtenez des suggestions de mots-clés précises pour booster votre SEO",
-  inputLabel: "Seed keyword or topic",
-  inputPlaceholder: "e.g. real estate marketing, mortgage calculator...",
-  searchBtn: "🔍 Search",
-  searching: "⏳ Analyzing...",
-  results: "Keyword Results",
-  noResults: "Impossible de générer des mots-clés. Essayez un autre terme.",
-  error: "Une erreur est survenue. Veuillez réessayer.",
-  keyword: "Keyword",
-  volume: "Monthly Volume",
-  competition: "Competition",
-  difficulty: "Difficulté",
-  contentType: "Content Type",
-  low: "Low",
-  medium: "Medium",
-  high: "High",
-  analysis: "Quick Analysis",
-  totalKeywords: "Total Keywords",
+  inputLabel: "Mot-clé de départ ou sujet",
+  inputPlaceholder: "ex. marketing immobilier, calculatrice hypothécaire...",
+  searchBtn: "🔍 Rechercher",
+  searching: "⏳ Analyse en cours...",
+  results: "Résultats des mots-clés",
+  keyword: "Mot-clé",
+  volume: "Volume mensuel",
+  competition: "Concurrence",
+  contentType: "Type de contenu",
+  low: "Faible",
+  medium: "Moyen",
+  high: "Élevé",
+  analysis: "Analyse rapide",
+  totalKeywords: "Total des mots-clés",
   avgDifficulty: "Difficulté moyenne",
   easyWins: "Victoires faciles",
-  topRec: "Top Recommendation",
-  summary: "Summary",
-  share: "Share",
+  topRec: "Meilleure recommandation",
+  summary: "Résumé",
+  share: "Partager",
+  title: "Outil de Recherche de Mots-Clés",
+  subtitle: "Obtenez des suggestions de mots-clés précises pour booster votre SEO",
+  noResults: "Impossible de générer des mots-clés. Essayez un autre terme.",
+  error: "Une erreur est survenue. Veuillez réessayer.",
+  difficulty: "Difficulté",
 };
+
+const seoContent = [
+  "Recherchez des mots-clés pour votre stratégie SEO avec notre outil de recherche de mots-clés gratuit alimenté par l'IA. Entrez un mot-clé de départ et obtenez des centaines de suggestions de mots-clés associés avec le volume de recherche mensuel, le niveau de concurrence et les scores de difficulté.",
+  "Parfait pour les créateurs de contenu, les blogueurs et les professionnels du SEO. Trouvez des mots-clés à faible concurrence (victoires faciles) pour vous classer plus rapidement, découvrez des opportunités de mots-clés longue traîne et planifiez votre calendrier éditorial basé sur des données réelles.",
+  "Chaque résultat de mot-clé affiche : Volume de recherche mensuel (combien de personnes recherchent ce terme), Niveau de concurrence (faible/moyen/élevé), Score de difficulté (0-100) et Type de contenu recommandé. Utilisez le tableau de bord d'analyse pour identifier rapidement les meilleures opportunités.",
+  "Astuce : Concentrez-vous sur les mots-clés à faible concurrence (badge vert) et difficulté moyenne (30-60). Ceux-ci offrent le meilleur équilibre entre volume de recherche et difficulté de classement. Évitez les mots-clés avec une difficulté de 80+ sauf si vous avez un domaine solide.",
+  "Commencez par des mots-clés de départ de votre niche (par ex., 'calculatrice hypothécaire' pour la finance). Notre outil génère des centaines de termes associés que vous auriez pu manquer. Créez des clusters de contenu autour de vos meilleurs mots-clés pour un impact SEO maximal.",
+];
+
+const faqs = [
+  { question: "Qu'est-ce que la recherche de mots-clés ?", answer: "La recherche de mots-clés est le processus qui consiste à trouver les termes que les gens recherchent dans votre niche. Elle vous aide à créer du contenu qui se classe sur Google, attire un trafic ciblé et développe votre audience. Sans recherche de mots-clés, vous publiez du contenu à l'aveugle." },
+  { question: "Pourquoi la recherche de mots-clés est-elle importante ?", answer: "93 % des expériences en ligne commencent par un moteur de recherche. Se classer pour les bons mots-clés signifie un trafic gratuit et constant. Sans cela, votre contenu est enterré. La recherche de mots-clés vous montre exactement ce que votre audience veut lire." },
+  { question: "Mots-clés courte traîne vs longue traîne ?", answer: "Courte traîne = 1-2 mots, volume élevé, forte concurrence (ex. 'outils SEO'). Longue traîne = 3+ mots, volume plus faible, concurrence plus faible (ex. 'meilleurs outils gratuits de recherche de mots-clés SEO'). La longue traîne convertit mieux — 70 % du trafic de recherche provient de requêtes longue traîne." },
+  { question: "Qu'est-ce que la difficulté des mots-clés ?", answer: "Un score (0-100) estimant la difficulté de se classer pour un mot-clé. 0-30 = Facile (les nouveaux sites peuvent se classer), 30-60 = Moyen (nécessite un contenu solide), 60-80 = Difficile (nécessite des backlinks), 80+ = Très difficile (domaines établis uniquement). Commencez par les victoires faciles." },
+  { question: "Qu'est-ce que le volume de recherche ?", answer: "Le nombre estimé de recherches mensuelles pour un mot-clé. Volume élevé (1000+) = plus de potentiel de trafic mais plus difficile à classer. Volume faible (10-100) = plus facile à classer mais moins de trafic. Meilleure stratégie : mélange de mots-clés à volume élevé et faible." },
+  { question: "Combien de mots-clés cibler par page ?", answer: "Commencez avec 1 à 3 mots-clés principaux par page et 5 à 10 mots-clés associés. Bonne stratégie : 30 % de mots-clés faciles (difficulté 0-30), 50 % moyens (30-60), 20 % difficiles (60+). Cela donne des victoires rapides tout en construisant une autorité à long terme." },
+  { question: "Puis-je utiliser cela pour le SEO ?", answer: "Oui — la recherche de mots-clés est la base du SEO. Utilisez-la pour planifier des articles de blog, des pages produits, des pages de catégories et même du contenu vidéo. Google classe le contenu qui correspond à l'intention de recherche. La recherche de mots-clés révèle ce que les internautes veulent." },
+  { question: "Cet outil est-il gratuit ?", answer: "Oui, 100 % gratuit. Pas d'inscription, pas de limites d'utilisation, pas de frais cachés. Adwatak fournit des outils SEO gratuits pour tous." },
+  { question: "Quelle est la meilleure stratégie pour débutant ?", answer: "Étape 1 : Brainstormez 10 mots-clés de départ sur votre sujet. Étape 2 : Utilisez notre outil pour développer chacun en termes associés. Étape 3 : Filtrez pour les mots-clés à faible concurrence + volume moyen. Étape 4 : Créez un contenu par mot-clé. Étape 5 : Suivez les classements et misez sur ce qui fonctionne." },
+  { question: "Combien de suggestions de mots-clés par recherche ?", answer: "Notre outil génère des centaines de suggestions de mots-clés associés par mot-clé de départ, avec des données de volume, de concurrence et de difficulté." },
+];
+
+const relatedTools = [
+  { title: "Audit SEO", icon: "🔎", href: "/fr/tools/seo-audit" },
+  { title: "Générateur de contenu SEO", icon: "✍️", href: "/fr/tools/seo-content-generator" },
+  { title: "Détecteur de contenu IA", icon: "🤖", href: "/fr/tools/ai-content-detector" },
+  { title: "Vérificateur de plagiat", icon: "🚫", href: "/fr/tools/plagiarism-checker" },
+  { title: "Correcteur grammatical", icon: "📝", href: "/fr/tools/grammar-checker" },
+  { title: "Outil de paraphrase", icon: "✏️", href: "/fr/tools/paraphrasing-tool" },
+];
 
 function CompetitionBadge({ level }: { level: string }) {
   const colors: Record<string, string> = {
@@ -87,7 +119,8 @@ export default function Client() {
   return (
     <div className="max-w-[820px] mx-auto">
       <StructuredData data={toolSchema("keyword-research", "Outil de Recherche de Mots-Clés", "https://adwatak.cloud/fr/tools/keyword-research", "fr")} />
-      <Breadcrumb lang="fr" category="SEO Tools" categorySlug="seo" toolName="Recherche de mots-clés" />
+      <StructuredData data={faqSchema(faqs)} />
+      <Breadcrumb lang="fr" category="SEO Tools" categorySlug="seo" toolName="Outil de Recherche de Mots-Clés" />
       <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
         <div className="text-center mb-6">
           <span className="text-5xl">🔍</span>
@@ -99,7 +132,7 @@ export default function Client() {
             type="text"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+            onKeyDown={(e) => e.key === "Entrée" && handleSearch()}
             placeholder={T.inputPlaceholder}
             className="flex-1 px-4 py-3 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           />
@@ -116,7 +149,7 @@ export default function Client() {
       {loading && (
         <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center mb-6">
           <div className="animate-spin text-4xl mb-3 inline-block">⏳</div>
-          <p className="text-gray-500">Analyzing keywords...</p>
+          <p className="text-gray-500">Analyse des mots-clés en français</p>
         </div>
       )}
 
@@ -187,6 +220,9 @@ export default function Client() {
         </>
       )}
 
+      <SEOContent content={seoContent} lang="fr" />
+      <FAQSection faqs={faqs} lang="fr" />
+      <RelatedTools tools={relatedTools} lang="fr" />
       <ShareButtons lang="fr" />
     </div>
   );
