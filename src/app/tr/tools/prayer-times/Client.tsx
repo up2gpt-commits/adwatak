@@ -325,7 +325,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Şehriniz için doğru namaz vakitlerini alın.",
   "Ezan hatırlatıcılarıyla günlük namaz programı.",
   "Dünya çapında ayarlanabilir hesaplama yöntemleri.",

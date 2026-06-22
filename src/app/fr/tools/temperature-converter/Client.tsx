@@ -57,7 +57,7 @@ export default function Client(){
         </div>
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Convertissez Celsius en Fahrenheit et Kelvin.",
   "Conversions instantanées d'unités de température.",
   "Résultats précis pour la science et la cuisine.",

@@ -205,7 +205,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Calculate fidyah for missed Ramadan fasts.",
   "Determine kaffarah amounts easily.",
   "Based on Islamic rulings and local prices.",

@@ -85,7 +85,7 @@ export default function Client(){
         </div>
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Konversi Celsius ke Fahrenheit dan Kelvin.",
   "Konversi satuan suhu instan.",
   "Hasil akurat untuk sains dan memasak.",

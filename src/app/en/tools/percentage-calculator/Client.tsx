@@ -91,7 +91,7 @@ export default function Client() {
         </div>}
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Calculate percentages instantly for any number.",
   "Find percentage increase or decrease easily.",
   "Compute discounts, tips, and markups.",

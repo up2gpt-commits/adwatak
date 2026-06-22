@@ -205,7 +205,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Calculez la fidyah pour les jeûnes manqués du Ramadan.",
   "Déterminez facilement les montants de la kaffarah.",
   "Basé sur les règles islamiques et les prix locaux.",

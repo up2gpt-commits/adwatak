@@ -662,7 +662,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Her yerden tam Kıble yönünü bulun.",
   "Kabe'yi bulmak için harita veya pusula kullanın.",
   "GPS'inize göre doğru kerteriz.",

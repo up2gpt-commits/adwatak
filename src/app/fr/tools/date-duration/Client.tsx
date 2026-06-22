@@ -62,7 +62,7 @@ export default function ClientEn(){
         </div>}
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Calculez instantanément le nombre de jours entre deux dates.",
   "Ajoutez ou soustrayez facilement des jours à n'importe quelle date.",
   "Trouvez la durée exacte en jours, semaines, mois.",

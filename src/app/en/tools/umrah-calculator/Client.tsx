@@ -226,7 +226,7 @@ export default function Client() {
         </div>
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Estimate your Umrah trip costs accurately.",
   "Include flights, hotels, visas, and more.",
   "Plan your pilgrimage budget with ease.",

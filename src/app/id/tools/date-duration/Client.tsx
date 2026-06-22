@@ -96,7 +96,7 @@ export default function ClientEn(){
         </div>}
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Hitung hari antara dua tanggal secara instan.",
   "Tambahkan atau kurangi hari dari tanggal mana pun dengan mudah.",
   "Temukan durasi tepat dalam hari, minggu, bulan.",

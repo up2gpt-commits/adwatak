@@ -225,7 +225,7 @@ export default function Client() {
         </div>
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Perkirakan biaya perjalanan Umrah Anda dengan akurat.",
   "Termasuk penerbangan, hotel, visa, dan lainnya.",
   "Rencanakan anggaran ibadah Anda dengan mudah.",

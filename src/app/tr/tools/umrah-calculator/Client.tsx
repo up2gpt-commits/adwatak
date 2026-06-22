@@ -225,7 +225,7 @@ export default function Client() {
         </div>
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Umre seyahati maliyetlerinizi doğru bir şekilde tahmin edin.",
   "Uçuşlar, oteller, vizeler ve daha fazlasını dahil edin.",
   "Umre bütçenizi kolayca planlayın.",

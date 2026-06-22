@@ -393,7 +393,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Temukan arah Kiblat yang tepat dari mana saja.",
   "Gunakan peta atau kompas untuk menemukan Ka'bah.",
   "Arah yang akurat berdasarkan GPS Anda.",

@@ -101,7 +101,7 @@ export default function ClientEn(){
         {result&&<div className="bg-gray-50 rounded-xl p-4 border border-gray-200 text-sm whitespace-pre-wrap break-words max-h-40 overflow-y-auto">{result}</div>}
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Encrypt your text with AES, RSA, and more.",
   "Secure sensitive data instantly online.",
   "Decrypt messages with the right key.",

@@ -96,7 +96,7 @@ export default function ClientEn(){
         </div>}
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Calculate days between two dates instantly.",
   "Add or subtract days from any date with ease.",
   "Find exact duration in days, weeks, months.",

@@ -352,7 +352,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Get accurate prayer times for your city.",
   "Daily salah schedule with azan reminders.",
   "Adjustable calculation methods worldwide.",

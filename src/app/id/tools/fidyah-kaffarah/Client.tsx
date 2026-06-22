@@ -205,7 +205,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Hitung fidyah untuk puasa Ramadan yang terlewat.",
   "Tentukan jumlah kaffarah dengan mudah.",
   "Berdasarkan hukum Islam dan harga lokal.",

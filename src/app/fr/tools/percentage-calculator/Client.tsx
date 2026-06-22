@@ -60,7 +60,7 @@ export default function Client() {
         </div>}
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Calculez instantanément les pourcentages pour n'importe quel nombre.",
   "Trouvez facilement l'augmentation ou la diminution en pourcentage.",
   "Calculez les remises, les pourboires et les majorations.",

@@ -352,7 +352,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Obtenez des horaires de prière précis pour votre ville.",
   "Calendrier quotidien de salah avec rappels d'adhan.",
   "Méthodes de calcul ajustables dans le monde entier.",

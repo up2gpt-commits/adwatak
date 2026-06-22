@@ -660,7 +660,7 @@ export default function Client() {
         )}
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Trouvez la direction exacte de la Qibla depuis n'importe où.",
   "Utilisez la carte ou la boussole pour localiser la Kaaba.",
   "Relèvement précis basé sur votre GPS.",

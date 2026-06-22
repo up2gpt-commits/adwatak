@@ -226,7 +226,7 @@ export default function Client() {
         </div>
       </div>
 
-      seoContent=[
+      const seoContent=[
   "Estimez avec précision les coûts de votre voyage Omra.",
   "Incluez les vols, les hôtels, les visas et plus encore.",
   "Planifiez votre budget de pèlerinage en toute simplicité.",

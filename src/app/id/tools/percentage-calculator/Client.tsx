@@ -91,7 +91,7 @@ export default function Client() {
         </div>}
       </div>
     </div>
-    seoContent=[
+    const seoContent=[
   "Hitung persentase secara instan untuk angka apa pun.",
   "Temukan kenaikan atau penurunan persentase dengan mudah.",
   "Hitung diskon, tip, dan markup.",
