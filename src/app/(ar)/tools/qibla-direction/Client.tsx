@@ -687,18 +687,9 @@ export default function Client() {
             <p className="text-red-600 font-semibold mb-4">⚠️ {errorMsg}</p>
             <button onClick={resetAll} className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl transition-colors">
               🔄 حاول مرة أخرى
-            </button>
-          </div>
-        )}
-      </div>
 
-      const seoContent=[
-  "اعثر على اتجاه القبلة الدقيق من أي مكان.",
-  "استخدم الخريطة أو البوصلة لتحديد موقع الكعبة.",
-  "اتجاه دقيق بناءً على نظام تحديد المواقع (GPS) الخاص بك.",
-  "ضروري للصلوات اليومية والسفر.",
-  "مُحدد اتجاه القبلة مجاني عبر الإنترنت.",
-];
+            </div>
+
 
       <SEOContent content={[
         "أداة تحديد اتجاه القبلة (الكعبة المشرفة في مكة المكرمة) من أي مكان في العالم. تعتمد على حسابات هندسية دقيقة (معادلة هافرسين) لحساب الاتجاه الجغرافي من موقعك إلى الكعبة.",
