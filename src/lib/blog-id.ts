@@ -902,6 +902,427 @@ const idBlogPosts: BlogPost[] = [
     readTime: "13 menit membaca",
     keywords: ["fidyah dalam islam", "kaffarah dalam islam", "fidyah vs kaffarah", "cara menghitung fidyah", "kaffarah batal puasa", "fidyah puasa terlewat", "kaffarah melanggar sumpah", "kalkulator fidyah kaffarah", "tebusan dalam islam", "jumlah fidyah 2026", "kaffarah pelanggaran haji", "fidyah untuk lansia"],
     content: `<h2>Apa Itu Fidyah dan Kaffarah?</h2><p><strong>Fidyah</strong> adalah kompensasi ketika <strong>tidak mampu</strong> memenuhi kewajiban. <strong>Kaffarah</strong> adalah penebusan ketika <strong>sengaja</strong> melanggar kewajiban.</p><p>💡 <strong><a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Gunakan Kalkulator Fidyah & Kaffarah</a></strong></p><h2>Fidyah — Kapan Diwajibkan?</h2><h3>1. Puasa Tidak Mampu</h3><p>Penyakit kronis atau lansia: bayar fidyah per hari. ~<strong>Rp 75.000-200.000/hari</strong> (2026).</p><h3>2. Ibu Hamil/Menyusui</h3><p>Boleh bayar fidyah jika khawatir kesehatan.</p><h3>3. Orang Meninggal</h3><p>Ahli waris bayar fidyah dari harta warisan.</p><h2>Kaffarah — Kapan Diwajibkan?</h2><h3>1. Sengaja Batal Puasa</h3><ul><li>Puasa 60 hari berturut-turut, ATAU</li><li>Makan 60 orang miskin (~Rp 4.500.000-12.000.000)</li></ul><h3>2. Melanggar Sumpah</h3><ul><li>Makan 10 orang miskin (~Rp 750.000-2.000.000), ATAU</li><li>Puasa 3 hari berturut-turut</li></ul><h3>3. Pelanggaran Haji</h3><ul><li>Hubungan suami istri: Puasa 60 hari / makan 60 orang / sembelih kambing</li><li>Pakaian jahitan (pria): Puasa 3 hari / makan 6 orang / sembelih kambing</li></ul><h3>4. Zhihar</h3><p>Puasa 60 hari atau makan 60 orang miskin.</p><h2>Perbandingan</h2><p>Fidyah: lebih ringan (1 orang/hari). Kaffarah: lebih berat (60 hari/60 orang).</p><p>💡 <strong><a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Hitung Fidyah dan Kaffarah</a></strong></p><h2>Penerima</h2><p>Delapan golongan penerima Zakat (At-Taubah 9:60).</p><p>💡 <strong><a href="https://adwatak.cloud/id/tools/zakat-calculator">Kalkulator Zakat</a></strong> dan <a href="https://adwatak.cloud/id/tools/inheritance-calculator">Kalkulator Waris Islam</a></p><h2>Kesalahan Umum</h2><h3>1. Mengacaukan Fidyah dan Kaffarah</h3><p>Fidyah = tidak mampu. Kaffarah = sengaja melanggar.</p><h3>2. Tidak Mengganti Puasa Sementara</h3><p>Puasa karena alasan sementara harus diganti, bukan bayar fidyah.</p><h3>3. Memutus Puasa 60 Hari</h3><p>Harus berturut-turut. Jika terputus, mulai dari awal.</p><h3>4. Fidyah untuk Orang Meninggal</h3><p>Dibayar dari harta warisan sebelum distribusi.</p><h2>FAQ</h2><h3>Perbedaan fidyah dan kaffarah?</h3><p>Fidyah = tidak mampu. Kaffarah = sengaja melanggar.</p><h3>Jumlah fidyah 2026?</h3><p>~Rp 75.000-200.000 per hari. Sebulan: ~Rp 2.250.000-6.000.000.</p><h3>Bayar fidyah di muka?</h3><p>Boleh. Jika sembuh, ganti puasa dan fidyah jadi sedekah.</p><h3>Sengaja batal puasa?</h3><p>Harus mengganti (qada) DAN bayar kaffarah.</p><h3>Makan 1 orang 60 kali?</h3><p>Tidak cukup. Harus 60 orang berbeda.</p><h3>Kaffarah untuk puasa sunnah?</h3><p>Tidak wajib. Hanya untuk puasa wajib.</p><h3>Tidak mampu bayar?</h3><p>Puasa 60 hari. Jika tidak mampu, mohon ampun dan usahakan semampunya.</p><h3>Bayar via organisasi zakat?</h3><p>Boleh, melalui organisasi terpercaya.</p><h3>Fidyah untuk sholat terlewat?</h3><p>Tidak. Sholat harus diganti (qada).</p><h3>Fidyah untuk orang meninggal?</h3><p>~Rp 75.000-200.000 per hari. Dari harta warisan.</p><h3>Ada kalkulator?</h3><p><a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Kalkulator Fidyah & Kaffarah Adwatak</a>.</p><h2>Kesimpulan</h2><p>Gunakan <a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Kalkulator Fidyah & Kaffarah</a> untuk menentukan kewajiban Anda.</p><p>🔔 <a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Kalkulator Fidyah</a> | <a href="https://adwatak.cloud/id/tools/zakat-calculator">Kalkulator Zakat</a> | <a href="https://adwatak.cloud/id/tools/inheritance-calculator">Kalkulator Waris</a></p>`,
+  },
+
+  {
+    slug: "zakat-on-real-estate-rental-income-2026",
+    title: "Zakat atas Properti dan Pendapatan Sewa: Panduan Lengkap 2026",
+    excerpt:
+      "Apakah Anda membayar Zakat atas properti sewaan? Pelajari dengan tepat bagaimana Zakat berlaku untuk real estat, pendapatan sewa, dan investasi properti pada tahun 2026 — dengan contoh perhitungan, pendapat ulama, dan panduan langkah demi langkah.",
+    date: "2026-06-05",
+    category: "Keuangan Islam",
+    readTime: "16 menit baca",
+    keywords: [
+      "apakah Anda membayar zakat atas properti sewaan",
+      "cara menghitung zakat atas pendapatan sewa 2026",
+      "zakat atas investasi properti",
+      "apakah zakat wajib atas rumah yang Anda tinggali",
+      "hukum Islam tentang zakat atas properti sewaan",
+      "berapa zakat atas pendapatan sewa",
+      "zakat atas properti komersial vs residensial",
+      "apakah saya membayar zakat atas properti investasi",
+      "zakat atas pendapatan sewa gedung apartemen",
+      "nisab untuk perhitungan zakat pendapatan sewa",
+      "zakat atas properti yang Anda rencanakan untuk dijual",
+      "apakah zakat wajib atas uang sewa yang disimpan",
+    ],
+    content: `<h2>Apakah Anda Harus Membayar Zakat atas Properti Sewa? Jawaban Langsung</h2>
+      <p><strong>Zakat TIDAK dikenakan atas properti itu sendiri</strong> jika digunakan untuk keperluan pribadi atau dimiliki untuk pendapatan sewa jangka panjang. Namun, <strong>Zakat DIKENAKAN atas pendapatan sewa yang Anda terima</strong> — setelah pendapatan tersebut berada dalam kepemilikan Anda selama satu tahun Hijriah penuh (Hawl) dan mencapai ambang Nisab. Dengan kata lain, Anda tidak membayar 2,5% dari nilai pasar gedung apartemen Anda. Anda membayar Zakat atas <strong>tabungan sewa bersih</strong> — uang yang tersisa setelah pengeluaran — ketika uang itu telah berada di tangan Anda selama satu tahun lunar penuh dan melebihi Nisab. Jika Anda memegang properti untuk dijual kembali (sebagai pedagang), aturannya berbeda: Zakat berlaku atas <strong>nilai pasar saat ini</strong> dari properti tersebut setiap tahun. Panduan ini mencakup setiap skenario secara rinci.</p>
+
+      <h2>Mengapa Zakat atas Properti Begitu Membingungkan?</h2>
+      <p>Properti adalah salah satu area Zakat yang paling sering disalahpahami karena properti dapat memiliki berbagai tujuan — dan setiap tujuan memiliki ketentuan Zakat yang berbeda. Gedung apartemen yang sama bisa menjadi:</p>
+      <ul>
+        <li><strong>Tempat tinggal pribadi</strong> — Tidak ada Zakat sama sekali. Rumah Anda dikecualikan.</li>
+        <li><strong>Properti sewa yang menghasilkan pendapatan bulanan</strong> — Tidak ada Zakat atas bangunan itu sendiri. Zakat hanya berlaku atas pendapatan sewa ketika mencapai Nisab dan menyelesaikan satu Hawl.</li>
+        <li><strong>Properti yang dimiliki untuk dijual kembali (investasi/perdagangan)</strong> — Zakat dikenakan atas nilai pasar penuh saat ini setiap tahun, karena diperlakukan seperti barang dagangan.</li>
+        <li><strong>Tanah yang dibeli untuk pengembangan di masa depan</strong> — Jika Anda berniat menjualnya pada akhirnya, itu diperlakukan sebagai barang dagangan dan Zakat berlaku atas nilai pasarnya setiap tahun.</li>
+      </ul>
+      <p>Pertanyaan kunci yang diajukan para ulama adalah: <strong>"Apa niat Anda terhadap properti ini?"</strong> Faktor tunggal itulah yang menentukan aturan Zakat mana yang berlaku.</p>
+
+      <h2>Bagaimana Cara Menghitung Zakat atas Pendapatan Sewa? Langkah demi Langkah</h2>
+      <p>Berikut adalah metode yang tepat untuk menghitung Zakat atas pendapatan sewa, yang disepakati oleh mayoritas ulama kontemporer termasuk Akademi Fiqih Islam Internasional:</p>
+
+      <h3>Langkah 1: Tentukan Pendapatan Sewa Tahunan Bersih Anda</h3>
+      <p>Jumlahkan semua pendapatan sewa yang diterima sepanjang tahun, lalu kurangi semua pengeluaran yang terkait langsung dengan menghasilkan pendapatan tersebut:</p>
+      <ul>
+        <li><strong>Tambahkan:</strong> Total sewa yang dikumpulkan dari semua penyewa selama 12 bulan</li>
+        <li><strong>Kurangi:</strong> Pemeliharaan dan perbaikan properti</li>
+        <li><strong>Kurangi:</strong> Biaya pengelolaan properti</li>
+        <li><strong>Kurangi:</strong> Biaya asuransi</li>
+        <li><strong>Kurangi:</strong> Bunga hipotek (jika ada — para ulama berbeda pendapat tentang pengurangan bunga; banyak yang mengatakan jangan menguranginya)</li>
+        <li><strong>Kurangi:</strong> Pajak properti atau biaya pemerintah</li>
+        <li><strong>Kurangi:</strong> Kerugian karena kekosongan (bulan-bulan ketika properti tidak ditempati)</li>
+      </ul>
+      <p><strong>Contoh:</strong> Anda mengumpulkan $24,000 sewa tahunan. Total pengeluaran $6,000 (pemeliharaan $2,000, pengelolaan $1,500, asuransi $1,000, pajak $1,500). Pendapatan sewa bersih Anda = <strong>$18,000</strong>.</p>
+
+      <h3>Langkah 2: Periksa Apakah Mencapai Ambang Nisab</h3>
+      <p>Nisab adalah ambang kekayaan minimum untuk Zakat. Pada tahun 2026, Nisab dalam emas adalah <strong>85 gram emas murni</strong>, dan dalam perak adalah <strong>595 gram perak</strong>. Dengan harga emas pada tahun 2026 (sekitar $75–$80 per gram), Nisab kira-kira <strong>$6,375–$6,800</strong>. Jika pendapatan sewa bersih Anda (digabung dengan aset Zakat lainnya seperti uang tunai, emas, dan saham) mencapai atau melebihi jumlah ini, Zakat wajib dikeluarkan.</p>
+      <p><strong>Penting:</strong> Anda tidak memeriksa Nisab hanya terhadap pendapatan sewa saja. Anda menggabungkannya dengan semua kekayaan Zakat Anda yang lain — uang tunai di rekening bank, emas, perak, saham, dan tabungan lainnya — dan periksa totalnya terhadap Nisab.</p>
+
+      <h3>Langkah 3: Terapkan Tarif Zakat 2,5%</h3>
+      <p>Setelah total kekayaan Zakat Anda mencapai Nisab dan telah dimiliki selama satu tahun Hijriah, bayarlah <strong>2,5%</strong> dari jumlah total tersebut.</p>
+      <p><strong>Melanjutkan contoh:</strong> Pendapatan sewa bersih = $18,000. Tabungan tunai = $5,000. Kepemilikan emas = $3,000. Total kekayaan Zakat = $26,000. Zakat yang harus dibayar = $26,000 × 0.025 = <strong>$650</strong>.</p>
+
+      <h3>Langkah 4: Pilih Metode Perhitungan Anda</h3>
+      <p>Ada dua metode yang diterima untuk menghitung Zakat atas pendapatan sewa:</p>
+<ul>
+        <li><strong>Metode A — Berbasis Hawl (paling umum):</strong> Catat pendapatan sewa Anda sepanjang tahun. Pada tanggal Zakat tahunan Anda, hitung total pendapatan sewa bersih yang telah Anda miliki selama satu tahun Hijriah penuh. Tambahkan ke aset wajib zakat lainnya dan bayarkan 2,5% dari total tersebut.</li>
+        <li><strong>Metode B — Pengambilan bulanan (lebih sederhana):</strong> Setiap bulan, segera sisihkan 2,5% dari pendapatan sewa bersih Anda untuk Zakat. Ini lebih mudah dilacak dan memastikan Anda tidak tertinggal. Banyak ulama membolehkan metode ini sebagai bentuk pembayaran di muka.</li>
+      </ul>
+      <p>Metode B direkomendasikan bagi kebanyakan orang karena menyebarkan kewajiban Zakat sepanjang tahun dan menghindari pembayaran sekaligus yang besar.</p>
+
+      <h2>Apakah Zakat Dikenakan pada Properti Itu Sendiri atau Hanya Pendapatannya?</h2>
+      <p>Ini adalah pertanyaan paling umum, dan jawabannya sepenuhnya bergantung pada niat Anda:</p>
+
+      <h3>Properti yang Dimiliki untuk Disewakan (Investasi Jangka Panjang)</h3>
+      <p><strong>Zakat atas nilai properti: TIDAK.</strong> Bangunan, tanah, dan apartemen bukanlah aset wajib zakat karena bukan harta yang "berkembang" dalam pengertian Zakat — mereka adalah aset tetap yang digunakan untuk menghasilkan pendapatan. <strong>Zakat atas pendapatan sewa: YA.</strong> Uang tunai yang Anda terima dari penyewa adalah harta yang berkembang dan wajib dizakati berdasarkan aturan zakat uang/harta.</p>
+
+      <h3>Properti yang Dimiliki untuk Dijual Kembali (Perdagangan/Spekulasi)</h3>
+      <p><strong>Zakat atas nilai properti: YA.</strong> Jika Anda membeli properti dengan niat menjualnya saat harga naik, properti tersebut diperlakukan sebagai <strong>barang dagangan (Urud al-Tijarah)</strong>. Anda harus membayar Zakat atas <strong>nilai pasar saat ini</strong> setiap tahun pada tanggal Zakat Anda — bukan harga belinya. Jika Anda membeli apartemen seharga $200.000 dan sekarang bernilai $250.000, dasar Zakat Anda adalah $250.000 × 0,025 = <strong>$6.250</strong>.</p>
+
+      <h3>Tempat Tinggal Pribadi Anda</h3>
+      <p><strong>Zakat: TIDAK ADA.</strong> Baik itu rumah mewah senilai $2 juta atau apartemen kecil, tempat tinggal utama Anda sepenuhnya bebas dari Zakat. Ini berdasarkan konsensus ulama (Ijma). Hal yang sama berlaku untuk perabotan, mobil, pakaian, dan barang-barang pribadi di dalam rumah.</p>
+
+      <h2>Bagaimana Zakat Bekerja untuk Berbagai Skenario Properti?</h2>
+
+      <h3>Zakat atas Gedung Apartemen Sewa</h3>
+      <p>Anda memiliki gedung dengan 5 apartemen. Masing-masing disewakan seharga $1.000/bulan. Pendapatan kotor tahunan = $60.000. Biaya (perawatan, pengelolaan, pajak) = $15.000. Pendapatan bersih = $45.000. Anda menggabungkan $45.000 ini dengan aset wajib zakat lainnya. Jika totalnya melebihi Nisab, Anda membayar 2,5% dari jumlah gabungan tersebut. Gedung itu sendiri tidak termasuk dalam perhitungan Zakat.</p>
+
+      <h3>Zakat atas Tanah Kosong yang Akan Dijual</h3>
+      <p>Jika Anda membeli tanah sebagai investasi untuk dijual nanti, tanah tersebut diperlakukan sebagai barang dagangan. Setiap tahun pada tanggal Zakat Anda, nilailah <strong>nilai pasar saat ini</strong> dari tanah tersebut dan bayarkan 2,5%. Jika tanah dibeli seharga $100.000 dan sekarang bernilai $130.000, Zakat = $130.000 × 0,025 = $3.250. Jika nilai tanah turun menjadi $90.000, Zakat = $90.000 × 0,025 = $2.250.</p>
+
+      <h3>Zakat atas Properti Sewa yang Dibiayai Hipotek</h3>
+      <p>Jika Anda memiliki properti sewa dengan hipotek yang belum lunas, perhitungan Zakat berfokus pada <strong>pendapatan sewa bersih</strong> Anda (setelah pembayaran hipotek, jika Anda memilih untuk menguranginya — para ulama berbeda pendapat). Nilai properti itu sendiri tidak wajib dizakati jika dimiliki untuk disewakan. Namun, jika Anda memiliki ekuitas di properti dan sedang melunasi hipotek, beberapa ulama menyarankan untuk memasukkan bagian ekuitas Anda ke dalam dasar Zakat jika properti tersebut dimaksudkan untuk dijual kembali pada akhirnya. Jika ragu, konsultasikan dengan ulama setempat.</p>
+
+      <h3>Zakat atas Properti Komersial (Toko, Kantor, Gudang)</h3>
+      <p>Aturan yang sama seperti properti sewa residensial berlaku. Jika dimiliki untuk pendapatan sewa, Zakat hanya atas pendapatan bersih. Jika dimiliki untuk dijual kembali, Zakat atas nilai pasar. Properti komersial sering menghasilkan pendapatan sewa yang lebih tinggi, yang berarti kewajiban Zakat bisa signifikan. Catat pendapatan dan pengeluaran Anda dengan cermat.</p>
+
+      <h2>Kesalahan Umum yang Dilakukan Orang dalam Zakat Properti</h2>
+
+      <h3>Kesalahan 1: Membayar Zakat atas Nilai Properti Penuh Ketika Properti Disewakan</h3>
+      <p>Ini adalah kesalahan paling umum. Orang melihat gedung apartemen mereka senilai $500.000 dan berpikir mereka berutang $12.500 untuk Zakat. Jika gedung tersebut dimiliki untuk pendapatan sewa, Anda hanya berutang Zakat atas <strong>tabungan sewa bersih</strong>, bukan nilai properti. Membayar atas nilai penuh berarti Anda membayar jauh lebih banyak dari yang diwajibkan — yang merupakan tindakan dermawan tetapi tidak wajib.</p>
+<h3>Kesalahan 2: Tidak Membayar Zakat atas Penghasilan Sewa Sama Sekali</h3>
+      <p>Beberapa orang beranggapan bahwa karena properti adalah "real estate", Zakat tidak berlaku. Ini tidak benar. Penghasilan sewa adalah kekayaan tunai, dan kekayaan tunai wajib dizakati. Jika Anda telah mengumpulkan uang sewa selama bertahun-tahun tanpa membayar Zakat atas tabungan yang terkumpul, Anda mungkin berutang Zakat untuk tahun-tahun sebelumnya. Hitunglah apa yang seharusnya Anda bayarkan dan lunasi selisihnya.</p>
+
+      <h3>Kesalahan 3: Lupa Menggabungkan Semua Aset yang Wajib Dizakati</h3>
+      <p>Zakat tidak dihitung untuk setiap jenis aset secara terpisah. Anda harus menggabungkan semua kekayaan yang wajib dizakati — uang tunai, emas, saham, tabungan dari penghasilan sewa, persediaan bisnis — menjadi satu total, periksa apakah mencapai Nisab, dan bayarkan 2,5% dari jumlah gabungan tersebut. Jangan menghitung zakat penghasilan sewa secara terpisah.</p>
+
+      <h3>Kesalahan 4: Menggunakan Tanggal Mulai Haul yang Salah</h3>
+      <p>Haul (periode satu tahun) Anda dimulai ketika kekayaan Anda <strong>pertama kali mencapai Nisab</strong>, bukan dari awal tahun kalender. Jika total kekayaan Anda melampaui ambang Nisab pada bulan Ramadan, maka tahun zakat Anda berakhir pada Ramadan berikutnya. Banyak orang menyederhanakan ini dengan memilih tanggal tetap (seperti 1 Ramadan atau 1 Muharram) dan membayar pada tanggal tersebut setiap tahun — ini diperbolehkan oleh sebagian besar ulama.</p>
+
+      <h2>Apa Kata Empat Mazhab?</h2>
+      <p>Terdapat perbedaan pendapat yang terkenal di antara empat mazhab Sunni (Madzahib) mengenai zakat atas penghasilan sewa:</p>
+      <ul>
+        <li><strong>Mazhab Hanafi:</strong> Paling longgar dalam masalah ini. Ulama Hanafi umumnya mengatakan zakat wajib atas penghasilan sewa hanya jika telah disimpan selama satu tahun penuh DAN mencapai Nisab. Properti itu sendiri tidak pernah dizakati jika bukan untuk perdagangan. Banyak ulama Hanafi kontemporer juga membolehkan pengurangan biaya dari penghasilan sewa sebelum menghitung zakat.</li>
+        <li><strong>Mazhab Syafi'i:</strong> Mirip dengan Hanafi — Zakat atas penghasilan, bukan properti. Namun, beberapa ulama Syafi'i lebih ketat tentang persyaratan Haul dan mengatakan setiap pembayaran sewa harus secara individual menyelesaikan satu tahun.</li>
+        <li><strong>Mazhab Maliki:</strong> Ulama Maliki umumnya setuju bahwa zakat dikenakan pada penghasilan bersih. Mereka juga memiliki aturan rinci tentang kapan penghasilan dianggap "bercampur" dengan kekayaan yang sudah ada untuk keperluan Haul.</li>
+        <li><strong>Mazhab Hanbali:</strong> Ulama Hanbali setuju bahwa penghasilan sewa wajib dizakati. Beberapa ulama Hanbali merekomendasikan metode pengeluaran bulanan (menyisihkan 2,5% dari setiap pembayaran sewa) untuk menghindari kerumitan dengan Haul.</li>
+      </ul>
+      <p><strong>Pendapat mayoritas kontemporer</strong> — yang didukung oleh Akademi Fiqih Islam Internasional (OKI) dan sebagian besar dewan zakat modern — adalah: <strong>Zakat wajib atas penghasilan sewa bersih ketika digabungkan dengan kekayaan lain dan memenuhi Nisab selama satu Haul. Properti itu sendiri dikecualikan jika dimiliki untuk disewakan.</strong></p>
+
+      <h2>Cara Melacak Penghasilan Sewa Anda untuk Zakat: Tips Praktis</h2>
+      <p>Perhitungan zakat yang akurat memerlukan catatan yang baik. Berikut adalah sistem praktis:</p>
+      <ul>
+        <li><strong>Buka rekening bank terpisah</strong> untuk penghasilan sewa. Ini membuat pelacakan jauh lebih mudah daripada mencampurnya dengan dana pribadi.</li>
+        <li><strong>Catat setiap pengeluaran</strong> yang terkait dengan properti: perbaikan, biaya pengelolaan, asuransi, pajak. Simpan kuitansi.</li>
+        <li><strong>Tetapkan tanggal zakat tetap</strong> — banyak orang memilih 1 Ramadan atau tanggal pertama kali mereka mencapai Nisab. Tandai di kalender Anda.</li>
+        <li><strong>Gunakan spreadsheet</strong> untuk melacak penghasilan bersih bulanan. Pada akhir tahun zakat Anda, jumlahkan totalnya.</li>
+        <li><strong>Gabungkan dengan aset lain</strong> pada tanggal zakat Anda: tambahkan uang tunai, emas, saham, dan kekayaan wajib zakat lainnya ke total tabungan sewa Anda.</li>
+        <li><strong>Gunakan <a href="/id/tools/zakat-calculator">Kalkulator Zakat</a> kami</strong> untuk menghitung total kewajiban zakat Anda dengan cepat setelah Anda memiliki angka-angkanya.</li>
+      </ul>
+
+      <h2>Zakat atas Properti vs. Investasi Lain: Perbandingan</h2>
+      <p>Memahami bagaimana zakat properti dibandingkan dengan investasi lain membantu Anda merencanakan strategi zakat secara keseluruhan:</p>
+<ul>
+        <li><strong>Tabungan tunai:</strong> 2,5% dari jumlah penuh setelah satu Haul. Bentuk Zakat paling sederhana.</li>
+        <li><strong>Emas dan perak:</strong> 2,5% dari nilai pasar jika Anda memiliki 85g+ emas atau 595g+ perak. <a href="/id/tools/gold-calculator">Gunakan Kalkulator Emas kami</a> untuk memeriksa nilai terkini.</li>
+        <li><strong>Saham dan efek:</strong> 2,5% dari nilai pasar saham yang dimiliki untuk perdagangan, atau dari pendapatan/dividen jika dimiliki untuk investasi jangka panjang. <a href="/en/blog/zakat-on-stocks-investment-portfolios-2026">Baca panduan Zakat saham kami</a>.</li>
+        <li><strong>Mata uang kripto:</strong> 2,5% dari nilai pasar, diperlakukan seperti uang tunai/barang dagangan. <a href="/en/blog/zakat-on-cryptocurrency-digital-assets-2026">Baca panduan Zakat kripto kami</a>.</li>
+        <li><strong>Properti sewaan:</strong> 2,5% dari pendapatan sewa bersih (bukan nilai properti) saat digabungkan dengan kekayaan lain dan memenuhi Nisab.</li>
+        <li><strong>Properti untuk dijual kembali:</strong> 2,5% dari nilai pasar saat ini setiap tahun — sama seperti barang dagangan.</li>
+      </ul>
+
+      <h2>Bisakah Anda Mengurangi Biaya dari Pendapatan Sewa Sebelum Menghitung Zakat?</h2>
+      <p><strong>Ya, mayoritas ulama memperbolehkan pengurangan biaya langsung</strong> dari pendapatan sewa sebelum menghitung Zakat. Ini termasuk pemeliharaan, biaya pengelolaan, asuransi, pajak properti, dan kerugian akibat kekosongan. Yang tidak dapat Anda kurangi adalah biaya hidup pribadi, pembayaran utang (selain biaya terkait properti), atau uang yang Anda belanjakan untuk diri sendiri dan keluarga.</p>
+      <p>Logikanya sederhana: Zakat dikenakan pada <strong>kekayaan bersih</strong>, bukan pendapatan kotor. Jika Anda mengumpulkan $30.000 dari sewa tetapi menghabiskan $10.000 untuk menjaga properti tetap berfungsi, jumlah yang wajib dizakati dari sumber ini adalah $20.000 — bukan $30.000.</p>
+
+      <h2>Bagaimana Jika Anda Tidak Mampu Membayar Zakat atas Pendapatan Sewa?</h2>
+      <p>Zakat hanya wajib jika kekayaan Anda mencapai Nisab. Jika pendapatan sewa Anda sepenuhnya habis untuk biaya hidup dan Anda tidak memiliki tabungan yang terakumulasi, Anda mungkin tidak berutang Zakat sama sekali. Zakat adalah hak orang miskin dalam kekayaan Anda — jika tidak ada kelebihan kekayaan di luar kebutuhan Anda, tidak ada kewajiban Zakat. Namun, jika Anda memiliki tabungan dari pendapatan sewa yang telah mengendap selama setahun, Zakat tetap wajib dibayarkan terlepas dari situasi keuangan Anda saat ini.</p>
+
+      <h2>Alat dan Sumber Daya Terkait</h2>
+      <p>Permudah perhitungan Zakat Anda dengan alat gratis ini:</p>
+      <ul>
+        <li><strong><a href="/id/tools/zakat-calculator">Kalkulator Zakat</a></strong> — Hitung total Zakat Anda atas semua jenis kekayaan termasuk pendapatan sewa.</li>
+        <li><strong><a href="/id/tools/gold-calculator">Kalkulator Emas</a></strong> — Periksa harga emas terkini untuk menentukan ambang Nisab Anda.</li>
+        <li><strong><a href="/id/tools/hijri-converter">Konverter Tanggal Hijriah</a></strong> — Lacak tahun Hijriah Anda untuk perhitungan Haul yang akurat.</li>
+        <li><strong><a href="/id/tools/inheritance-calculator">Kalkulator Waris Islam</a></strong> — Rencanakan harta warisan Anda sesuai hukum Islam.</li>
+        <li><strong><a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">Panduan Lengkap Zakat Emas</a></strong> — Pahami bagaimana kepemilikan emas memengaruhi Zakat Anda.</li>
+      </ul>
+
+      <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+
+      <h3>Apakah Saya Membayar Zakat atas Rumah Saya Jika Saya Menyewakan Satu Kamar?</h3>
+      <p>Tempat tinggal utama Anda selalu dikecualikan dari Zakat, terlepas dari apakah Anda menyewakan satu kamar. Namun, <strong>pendapatan sewa yang Anda terima</strong> dikenakan Zakat seperti pendapatan tunai lainnya — jika memenuhi Nisab dan menyelesaikan satu Haul saat digabungkan dengan kekayaan Anda yang lain. Rumah itu sendiri tetap dikecualikan.</p>
+
+      <h3>Apakah Zakat Wajib atas Pendapatan Sewa yang Segera Saya Belanjakan?</h3>
+      <p>Jika Anda menerima uang sewa dan segera membelanjakannya untuk tagihan, makanan, atau pengeluaran lain — dan tidak ada yang tersisa pada akhir bulan — maka tidak ada kekayaan terakumulasi yang harus dizakati. Zakat dikenakan pada <strong>tabungan</strong>, bukan pendapatan yang sepenuhnya dikonsumsi. Namun, jika Anda secara konsisten menyisihkan sebagian dari pendapatan sewa Anda, tabungan itu wajib dizakati setelah satu Haul.</p>
+
+      <h3>Bagaimana Cara Menghitung Zakat atas Beberapa Properti Sewa?</h3>
+      <p>Gabungkan pendapatan bersih dari semua properti sewa menjadi satu total. Tambahkan ini ke aset wajib zakat Anda yang lain (tunai, emas, saham). Periksa total gabungan terhadap Nisab. Jika memenuhi ambang batas, bayarkan 2,5% dari seluruh jumlah tersebut. Anda tidak menghitung Zakat secara terpisah untuk setiap properti.</p>
+<h3>Apakah Saya Membayar Zakat atas Ekuitas di Properti yang Dibiayai Hipotek?</h3>
+      <p>Jika properti dimiliki untuk pendapatan sewa, sebagian besar ulama mengatakan tidak — Anda membayar zakat hanya atas pendapatan sewa bersih, bukan atas ekuitas Anda di properti. Jika properti dimiliki untuk dijual kembali, maka ya, zakat berlaku atas nilai pasar penuh (atau bagian ekuitas Anda, tergantung ulama yang Anda ikuti). Ini adalah area di mana pendapat ulama berbeda-beda, jadi konsultasikan dengan ulama lokal terpercaya untuk situasi spesifik Anda.</p>
+
+      <h3>Bagaimana Jika Saya Membeli Properti sebagai Investasi Jangka Panjang tetapi Mungkin Menjualnya Nanti?</h3>
+      <p>Perlakuan zakat Anda bergantung pada <strong>niat saat ini</strong>. Jika saat ini Anda memegangnya untuk pendapatan sewa, itu diperlakukan sebagai properti sewaan (zakat hanya atas pendapatan). Jika Anda mengubah niat untuk menjual, itu menjadi barang dagangan (zakat atas nilai pasar). Jika Anda benar-benar ragu, sebagian besar ulama merekomendasikan memperlakukannya sebagai properti sewaan (posisi yang lebih ringan) sampai Anda membuat keputusan tegas untuk menjual.</p>
+
+      <h3>Bisakah Saya Mengurangi Pembayaran Hipotek dari Pendapatan Sewa untuk Zakat?</h3>
+      <p>Para ulama berbeda pendapat tentang ini. Sebagian mengizinkan pengurangan pembayaran hipotek penuh (pokok + bunga) sebagai biaya terkait properti. Yang lain mengatakan hanya mengurangi porsi bunga, atau hanya mengurangi biaya yang langsung terkait dengan pemeliharaan properti (bukan pembayaran utang). Pendekatan paling aman adalah berkonsultasi dengan ulama yang memahami keuangan Islam dan struktur hipotek lokal Anda. Jika ragu, jangan kurangi pembayaran hipotek — ini menghasilkan pembayaran zakat sedikit lebih banyak, yang merupakan pendekatan lebih hati-hati.</p>
+
+      <h3>Apakah Zakat atas Properti Komersial Berbeda dengan Properti Hunian?</h3>
+      <p>Aturan zakat sama terlepas dari jenis properti. Jika dimiliki untuk disewakan, zakat atas pendapatan bersih. Jika dimiliki untuk dijual kembali, zakat atas nilai pasar. Satu-satunya perbedaan bersifat praktis: properti komersial seringkali memiliki pendapatan sewa lebih tinggi, struktur biaya berbeda (biaya CAM, periode kosong lebih lama), dan dinamika pasar berbeda. Terapkan prinsip yang sama tetapi sesuaikan angkanya.</p>
+
+      <h3>Apa yang Terjadi Jika Saya Tidak Membayar Zakat atas Pendapatan Sewa di Tahun-Tahun Sebelumnya?</h3>
+      <p>Jika Anda diwajibkan membayar zakat atas pendapatan sewa di tahun-tahun sebelumnya tetapi tidak melakukannya, Anda harus mengganti pembayaran yang terlewat. Hitung apa yang seharusnya Anda bayarkan setiap tahun (pendapatan sewa bersih × 2,5%, atau digabung dengan aset lain) dan bayarkan totalnya secepat mungkin. Ini adalah utang kepada orang miskin dan harus dipenuhi. Jika Anda benar-benar tidak mengetahui hukumnya, Allah tidak membebani jiwa di luar kemampuannya — tetapi sekarang setelah Anda tahu, gantilah pembayaran tersebut.</p>
+
+      <h3>Haruskah Saya Membayar Zakat atas Pendapatan Sewa Bulanan atau Tahunan?</h3>
+      <p>Kedua metode diperbolehkan. <strong>Pembayaran bulanan</strong> (menyisihkan 2,5% dari setiap pembayaran sewa) lebih sederhana dan menyebarkan beban. <strong>Pembayaran tahunan</strong> (menghitung total pendapatan bersih di akhir haul Anda) lebih tepat. Banyak ulama merekomendasikan pembayaran bulanan bagi orang dengan pendapatan sewa tetap karena lebih mudah dikelola dan memastikan Anda tidak lupa. Jumlah total yang dibayarkan harus sama dengan cara apa pun.</p>
+
+      <h3>Apakah Zakat Berlaku untuk Pendapatan Sewa Airbnb atau Jangka Pendek?</h3>
+      <p>Ya. Pendapatan sewa jangka pendek (Airbnb, apartemen berperabot, sewa liburan) diperlakukan sama seperti pendapatan sewa jangka panjang untuk tujuan zakat. Pendapatan bersih — setelah dikurangi biaya platform, biaya kebersihan, biaya perabotan, dan biaya langsung lainnya — dikenakan zakat ketika mencapai nisab dan menyelesaikan haul. Properti itu sendiri tetap dikecualikan jika dimiliki untuk tujuan sewa.</p>
+
+      <h3>Bagaimana Zakat atas Properti Berbeda dengan Aturan Waris Islam?</h3>
+      <p>Zakat dan waris adalah kewajiban Islam yang sangat berbeda. <strong>Zakat</strong> adalah pajak kekayaan tahunan sebesar 2,5% atas kekayaan surplus, dibayarkan selama hidup Anda. <strong>Waris (Faraid)</strong> adalah pembagian harta Anda setelah kematian, dengan bagian tetap untuk ahli waris yang ditentukan dalam Al-Qur'an. Properti yang Anda miliki dikenakan zakat selama hidup Anda (atas pendapatan atau nilai, tergantung niat) dan dibagikan sesuai aturan waris setelah kematian Anda. <a href="/en/blog/islamic-inheritance-distribution-guide">Baca panduan waris lengkap kami</a> untuk memahami bagaimana properti dibagi di antara ahli waris.</p>`,
+  },
+
+  {
+    slug: "zakat-on-stocks-investment-portfolios-2026",
+    title: "Cara Menghitung Zakat Saham dan Investasi pada Tahun 2026",
+    excerpt:
+      "Zakat atas saham dan portofolio investasi dijelaskan: pelajari dengan tepat cara menghitung Zakat atas saham, reksa dana, ETF, dan rekening pensiun pada tahun 2026 — metode langkah demi langkah, pendapat ulama, dan contoh praktis.",
+    date: "2026-06-04",
+    category: "Keuangan Islam",
+    readTime: "15 menit baca",
+    keywords: [
+      "cara menghitung zakat saham",
+      "zakat portofolio investasi 2026",
+      "apakah zakat wajib atas saham",
+      "zakat atas saham dan dividen",
+      "zakat reksa dana dan etf",
+      "zakat 401k dan rekening pensiun",
+      "berapa zakat pasar saham",
+      "zakat saham pendapat ulama",
+      "apakah zakat wajib atas investasi",
+      "perhitungan zakat investasi ekuitas",
+      "apakah saya bayar zakat portofolio saham",
+      "zakat saham hanafi syafi",
+    ],
+    content: `<h2>Bagaimana Cara Menghitung Zakat atas Saham dan Portofolio Investasi pada Tahun 2026?</h2>
+      <p>Menghitung zakat atas saham dan portofolio investasi pada tahun 2026 bergantung pada niat investasi Anda dan jenis aset yang Anda miliki. Jika Anda memiliki saham sebagai <strong>investor jangka panjang</strong> (memegang saham karena nilai bisnis yang mendasarinya), sebagian besar ulama mengatakan Anda menghitung zakat atas <strong>bagian proporsional Anda dari aset perusahaan yang wajib dizakati</strong> — terutama kas, piutang, dan persediaan. Jika Anda adalah <strong>pedagang jangka pendek</strong> (membeli dan menjual saham untuk fluktuasi harga), Anda memperlakukan seluruh portofolio Anda sebagai <strong>barang dagangan</strong> dan membayar zakat 2,5% atas <strong>total nilai pasar saat ini</strong> pada tanggal jatuh tempo zakat Anda. Untuk reksa dana dan ETF, prinsip yang sama berlaku: hitung berdasarkan aset dasar dana tersebut atau nilai pasar penuhnya tergantung pada niat kepemilikan Anda. Panduan ini mencakup setiap skenario — saham individu, reksa dana indeks, rekening pensiun, dividen, dan metode perhitungan yang tepat yang didukung oleh para ahli keuangan Islam terkemuka.</p>
+
+      <h2>Mengapa Zakat atas Saham Berbeda dengan Zakat atas Uang Tunai?</h2>
+      <p>Tidak seperti uang tunai atau emas, saham mewakili <strong>kepemilikan dalam suatu bisnis</strong> — bukan uang murni. Neraca perusahaan berisi campuran aset yang wajib dizakati (kas, piutang usaha, persediaan) dan aset yang tidak wajib dizakati (mesin, bangunan, peralatan yang digunakan untuk produksi). Perbedaan ini penting karena zakat hanya dikenakan pada bagian yang wajib dizakati dari apa yang Anda miliki.</p>
+      <p>Namun, kerumitan ini tidak membebaskan Anda dari zakat. Kewajiban tetap ada — metode perhitungannya hanya disesuaikan untuk mencerminkan sifat aset tersebut. Dua pendekatan ilmiah utama adalah:</p>
+      <ul>
+        <li><strong>Pendekatan investasi (kepemilikan jangka panjang):</strong> Hitung zakat hanya atas bagian proporsional Anda dari aset perusahaan yang wajib dizakati. Ini adalah metode yang disukai oleh para ulama seperti Dr. Yousef Al-Qaradawi dan Dewan Fikih Islam.</li>
+        <li><strong>Pendekatan perdagangan (perdagangan jangka pendek):</strong> Bayar 2,5% atas nilai pasar penuh saat ini dari seluruh portofolio Anda. Ini berlaku jika Anda secara aktif membeli dan menjual saham untuk mendapatkan keuntungan.</li>
+      </ul>
+      <p>Kebanyakan Muslim saat ini memiliki saham melalui rekening pialang, program pensiun, atau reksa dana indeks. Memahami pendekatan mana yang berlaku untuk Anda sangat penting untuk memenuhi kewajiban zakat Anda dengan benar.</p>
+
+      <h2>Bagaimana Anda Mengetahui Apakah Anda Seorang Investor atau Pedagang?</h2>
+      <p>Perbedaan antara investor dan pedagang menentukan metode perhitungan zakat Anda. Berikut adalah cara mengetahui kategori mana yang Anda masuki:</p>
+
+      <h3>Anda Adalah Pedagang Jika:</h3>
+      <ul>
+        <li>Anda membeli dan menjual saham secara sering (mingguan, harian, atau beberapa kali dalam sebulan)</li>
+        <li>Tujuan utama Anda adalah mendapatkan keuntungan dari pergerakan harga jangka pendek</li>
+        <li>Anda mengikuti berita pasar, grafik, dan analisis teknis untuk mengatur waktu perdagangan Anda</li>
+        <li>Anda memegang saham selama beberapa hari atau minggu, bukan tahun</li>
+      </ul>
+      <p><strong>Metode zakat Anda:</strong> Bayar 2,5% atas <strong>total nilai pasar</strong> seluruh portofolio Anda pada tanggal jatuh tempo zakat Anda. Perlakukan kepemilikan Anda seperti barang dagangan lainnya.</p>
+
+      <h3>Anda Adalah Investor Jika:</h3>
+      <ul>
+        <li>Anda membeli saham dan menahannya selama berbulan-bulan atau bertahun-tahun</li>
+        <li>Tujuan utama Anda adalah apresiasi modal jangka panjang dan pendapatan dividen</li>
+        <li>Anda menganalisis fundamental perusahaan, bukan grafik harga harian</li>
+        <li>Anda mungkin menambah posisi Anda secara berkala tetapi jarang menjual</li>
+      </ul>
+      <p><strong>Metode zakat Anda:</strong> Hitung zakat atas <strong>bagian proporsional Anda dari aset perusahaan yang wajib dizakati</strong>. Ini memerlukan melihat laporan keuangan perusahaan. Jalan pintas praktisnya: perkirakan bahwa sekitar 20-30% dari aset perusahaan pada umumnya wajib dizakati (kas, piutang, persediaan), dan terapkan 2,5% pada bagian kepemilikan Anda tersebut.</p>
+
+      <h2>Langkah demi Langkah: Cara Menghitung Zakat atas Saham Individu</h2>
+      <p>Berikut adalah proses yang tepat untuk menghitung zakat atas saham yang Anda miliki sebagai investor jangka panjang:</p>
+
+      <h3>Langkah 1: Tentukan Tanggal Jatuh Tempo Zakat Anda</h3>
+      <p>Tahun zakat (Haul) Anda dimulai ketika total kekayaan Anda yang wajib dizakati pertama kali mencapai Nisab. Banyak Muslim menggunakan tanggal tahunan tetap seperti 1 Ramadhan. Pada tanggal ini, Anda akan menilai semua kepemilikan Anda.</p>
+
+      <h3>Langkah 2: Daftarkan Semua Kepemilikan Saham Anda</h3>
+      <p>Buatlah daftar lengkap setiap saham yang Anda miliki pada tanggal zakat Anda, termasuk:</p>
+<ul>
+        <li>Saham perusahaan individu (Apple, Amazon, Saudi Aramco, dll.)</li>
+        <li>Saham yang disimpan di akun pialang (Interactive Brokers, E*TRADE, dll.)</li>
+        <li>Saham di akun pensiun (401k, IRA, dana pensiun)</li>
+        <li>Saham pecahan</li>
+      </ul>
+
+      <h3>Langkah 3: Temukan Aset Zakat Setiap Perusahaan</h3>
+      <p>Untuk setiap perusahaan, lihat laporan keuangan triwulanan atau tahunan terbarunya. Anda memerlukan tiga angka:</p>
+      <ul>
+        <li><strong>Kas dan setara kas</strong></li>
+        <li><strong>Piutang usaha</strong> (uang yang terutang kepada perusahaan)</li>
+        <li><strong>Persediaan</strong> (barang siap dijual)</li>
+      </ul>
+      <p>Jumlahkan ketiga angka ini untuk mendapatkan total aset zakat perusahaan. Kemudian hitung bagian proporsional Anda:</p>
+      <div class="bg-gray-100 rounded-xl p-4 my-4 text-center font-mono text-lg">
+        Bagian Zakat Anda = (Total Aset Zakat ÷ Total Saham Beredar) × Jumlah Saham Anda
+      </div>
+
+      <h3>Langkah 4: Terapkan Tarif 2,5%</h3>
+      <p>Jumlahkan bagian zakat Anda dari semua saham, lalu kalikan dengan 2,5%:</p>
+      <div class="bg-gray-100 rounded-xl p-4 my-4 text-center font-mono text-lg">
+        Zakat = Total Bagian Zakat × 0,025
+      </div>
+
+      <h3>Langkah 5: Tambahkan Dividen yang Diterima Selama Tahun Berjalan</h3>
+      <p>Dividen yang Anda terima dan masih Anda miliki (belum dibelanjakan) diperlakukan sebagai tabungan tunai. Tambahkan ke total kekayaan zakat Anda dan sertakan dalam perhitungan zakat sebesar 2,5%.</p>
+
+      <h2>Contoh Praktis: Zakat atas Portofolio Saham</h2>
+      <p>Ahmed memiliki saham-saham berikut pada tanggal jatuh tempo zakatnya (1 Ramadan 1447):</p>
+      <ul>
+        <li><strong>100 saham Perusahaan A:</strong> Nilai pasar $5.000. Perusahaan A memiliki aset zakat $200 juta dan 50 juta saham beredar. Bagian Ahmed: ($200 juta ÷ 50 juta) × 100 = <strong>$400</strong></li>
+        <li><strong>50 saham Perusahaan B:</strong> Nilai pasar $3.000. Perusahaan B memiliki aset zakat $100 juta dan 25 juta saham beredar. Bagian Ahmed: ($100 juta ÷ 25 juta) × 50 = <strong>$200</strong></li>
+        <li><strong>200 saham Perusahaan C:</strong> Nilai pasar $8.000. Perusahaan C memiliki aset zakat $500 juta dan 200 juta saham beredar. Bagian Ahmed: ($500 juta ÷ 200 juta) × 200 = <strong>$500</strong></li>
+      </ul>
+      <p><strong>Total bagian zakat: $400 + $200 + $500 = $1.100</strong></p>
+      <p><strong>Zakat yang harus dibayar: $1.100 × 2,5% = $27,50</strong></p>
+      <p>Jika Ahmed juga memiliki $10.000 tabungan tunai, $2.000 emas, dan $500 dividen yang belum dibayarkan, total kekayaan zakatnya adalah $10.000 + $2.000 + $500 + $1.100 = $13.600, dan total zakatnya adalah <strong>$13.600 × 2,5% = $340</strong>.</p>
+
+      <h2>Bagaimana Cara Menghitung Zakat atas Reksa Dana dan ETF?</h2>
+      <p>Reksa dana dan ETF mengumpulkan uang dari banyak investor untuk membeli keranjang saham, obligasi, dan sekuritas lainnya yang terdiversifikasi. Menghitung zakat atas ini lebih kompleks karena Anda tidak memiliki langsung saham yang mendasarinya — Anda memiliki unit dalam dana tersebut.</p>
+
+      <h3>Metode Sederhana (Direkomendasikan untuk Kebanyakan Orang)</h3>
+      <p>Sebagian besar ulama kontemporer, termasuk yang tergabung dalam dewan AAOIFI (Organisasi Akuntansi dan Audit untuk Lembaga Keuangan Islam), membolehkan pendekatan sederhana untuk reksa dana dan ETF:</p>
+      <ul>
+        <li>Periksa lembar fakta atau laporan tahunan terbaru dana untuk <strong>alokasi asetnya</strong></li>
+        <li>Perkirakan persentase yang diinvestasikan dalam <strong>ekuitas (saham)</strong> versus obligasi, kas, dan aset lainnya</li>
+        <li>Terapkan tarif zakat 2,5% pada <strong>nilai penuh unit Anda saat ini</strong> jika dana tersebut terutama berbasis ekuitas (lebih dari 50% saham)</li>
+        <li>Jika dana tersebut terutama berbasis obligasi atau pasar uang, zakat tetap wajib atas nilai penuh karena unit itu sendiri adalah aset yang dapat diperdagangkan</li>
+      </ul>
+      <p>Sebagai contoh, jika Anda memiliki $20.000 dalam ETF indeks S&P 500, Anda akan membayar zakat sebesar <strong>$20.000 × 2,5% = $500</strong>. Metode sederhana ini diterima secara luas dan jauh lebih praktis daripada mencoba menghitung aset zakat setiap perusahaan dalam dana tersebut.</p>
+
+      <h3>Metode Rinci (Bagi yang Menginginkan Ketepatan)</h3>
+      <p>Jika Anda ingin lebih tepat, Anda dapat menggunakan data kepemilikan dana (tersedia di situs web dana) untuk menghitung bagian proporsional Anda dari aset zakat setiap perusahaan yang mendasarinya. Ini memakan waktu tetapi lebih akurat. Untuk dana yang memiliki 500+ saham, metode sederhana umumnya dianggap cukup oleh para ulama.</p>
+
+      <h2>Apakah Zakat Wajib atas Akun Pensiun Seperti 401k dan IRA?</h2>
+      <p>Ini adalah salah satu pertanyaan paling umum yang diajukan umat Islam. Akun pensiun — 401(k), IRA, Roth IRA, 403(b), dan dana pensiun — menghadirkan pertanyaan zakat yang unik karena dana tersebut seringkali <strong>terkunci hingga usia pensiun</strong>.</p>
+<h3>Pendapat Mayoritas Ulama</h3>
+      <p>Sebagian besar ulama kontemporer, termasuk Dr. Yousef Al-Qaradawi dan Dewan Fatwa dan Penelitian Eropa (ECFR), berpendapat bahwa zakat wajib atas rekening pensiun <strong>setiap tahun</strong>, bahkan sebelum Anda dapat mengakses dana tersebut. Alasannya:</p>
+      <ul>
+        <li>Anda adalah pemilik sah dana tersebut, meskipun aksesnya dibatasi</li>
+        <li>Zakat wajib atas kekayaan yang Anda miliki, bukan hanya kekayaan yang dapat segera Anda belanjakan</li>
+        <li>Kewajiban ini tidak menunggu hingga masa pensiun</li>
+      </ul>
+      <p><strong>Metode perhitungan:</strong> Tentukan total nilai rekening pensiun Anda pada tanggal jatuh tempo zakat Anda. Jika rekening tersebut sebagian besar berisi saham atau reksa dana, gunakan metode yang disederhanakan (2,5% dari total nilai). Jika berisi obligasi atau reksa dana pasar uang, bayarkan 2,5% dari total nilai.</p>
+
+      <h3>Pendapat Alternatif</h3>
+      <p>Sebagian ulama berpendapat bahwa zakat atas rekening pensiun hanya wajib <strong>ketika Anda menarik dana tersebut</strong>, mirip dengan perlakuan zakat atas utang. Berdasarkan pandangan ini, Anda akan membayar zakat untuk semua tahun sebelumnya ketika Anda benar-benar menerima uang tersebut. Pendapat ini kurang umum namun dianut oleh sebagian ulama yang memandang kekayaan dengan akses terbatas secara berbeda.</p>
+
+      <h3>Rekomendasi Praktis</h3>
+      <p>Untuk kehati-hatian, sebagian besar ulama merekomendasikan membayar zakat setiap tahun atas rekening pensiun. Jika hal ini memberatkan secara finansial, Anda dapat mengikuti pendapat alternatif dan membayar zakat yang terakumulasi saat Anda menarik dana. Konsultasikan dengan ulama yang berpengetahuan untuk situasi spesifik Anda. Gunakan <a href="/id/tools/zakat-calculator">Kalkulator Zakat</a> kami untuk menentukan jumlah zakat Anda yang tepat.</p>
+
+      <h2>Bagaimana Cara Menghitung Zakat atas Dividen?</h2>
+      <p>Dividen adalah pembayaran yang diberikan kepada pemegang saham dari keuntungan perusahaan. Berikut adalah cara zakat berlaku atas dividen:</p>
+      <ul>
+        <li><strong>Dividen yang diterima dan masih belum dibelanjakan:</strong> Jika Anda menerima dividen selama setahun dan masih memiliki uangnya (di rekening bank atau diinvestasikan kembali), zakat wajib atas jumlah penuh sebesar 2,5% sebagai bagian dari tabungan tunai Anda.</li>
+        <li><strong>Dividen yang segera dibelanjakan:</strong> Jika Anda membelanjakan dividen untuk biaya hidup segera dan tidak memiliki akumulasi senilai satu haul penuh, zakat tidak wajib atas dividen spesifik tersebut.</li>
+        <li><strong>Dividen yang diinvestasikan kembali (DRIP):</strong> Jika dividen secara otomatis diinvestasikan kembali ke lebih banyak saham, dividen tersebut menjadi bagian dari kepemilikan saham Anda dan wajib dizakati berdasarkan metode perhitungan saham yang dijelaskan di atas.</li>
+      </ul>
+      <p>Prinsip utamanya: Zakat dikenakan atas <strong>kekayaan yang terakumulasi dan dimiliki selama satu tahun</strong>, bukan atas pendapatan yang segera dibelanjakan.</p>
+
+      <h2>Bagaimana dengan Zakat atas Dana Islam dan Investasi Syariah?</h2>
+      <p>Jika Anda berinvestasi di reksa dana syariah, ETF syariah, atau Sukuk (obligasi syariah), perhitungan zakat mengikuti prinsip yang sama:</p>
+      <ul>
+        <li><strong>Reksa dana ekuitas syariah:</strong> Ini hanya berinvestasi di perusahaan yang sesuai syariah. Hitung zakat atas bagian proporsional Anda dari aset yang wajib dizakati dalam reksa dana tersebut, atau gunakan metode yang disederhanakan (2,5% dari nilai pasar unit Anda).</li>
+        <li><strong>Sukuk (obligasi syariah):</strong> Jika Sukuk mewakili kepemilikan atas aset berwujud (seperti bangunan atau proyek), zakat wajib atas bagian Anda dari nilai aset tersebut. Jika lebih menyerupai instrumen utang, zakat wajib atas nilai penuh sebagai setara kas.</li>
+        <li><strong>Robo-advisor syariah:</strong> Platform seperti Wahed Invest atau reksa dana Amana — hitung zakat atas total nilai akun Anda menggunakan metode yang disederhanakan.</li>
+      </ul>
+      <p>Kepatuhan syariah tidak membebaskan Anda dari zakat. Bahkan, membayar zakat atas investasi syariah Anda adalah bagian inti dari memenuhi kewajiban keuangan Anda dalam Islam.</p>
+
+      <h2>Kesalahan Umum yang Dilakukan Orang Saat Membayar Zakat atas Saham</h2>
+      <p>Hindari kesalahan yang sering terjadi ini:</p>
+<ul>
+        <li><strong>Mengabaikan saham sepenuhnya:</strong> Sebagian orang membayar zakat atas uang tunai dan emas, tetapi melupakan portofolio saham mereka. Saham adalah harta yang wajib dizakati — jangan tinggalkan.</li>
+        <li><strong>Menggunakan metode yang salah:</strong> Jika Anda seorang pedagang harian (day trader), gunakan metode barang dagangan (2,5% dari nilai pasar). Jika Anda investor jangka panjang, gunakan metode berbasis aset. Mencampuradukkan keduanya menyebabkan perhitungan yang salah.</li>
+        <li><strong>Melupakan rekening pensiun:</strong> 401(k), IRA, dan dana pensiun wajib dizakati. Sertakan dalam perhitungan Anda.</li>
+        <li><strong>Menghitung ganda dividen:</strong> Jika Anda sudah memasukkan dividen yang diinvestasikan kembali dalam valuasi saham, jangan hitung lagi sebagai uang tunai.</li>
+        <li><strong>Tidak memperhitungkan margin atau dana pinjaman:</strong> Jika Anda membeli saham dengan margin (menggunakan uang pinjaman), kurangi jumlah pinjaman dari nilai portofolio sebelum menghitung zakat. Anda tidak berzakat atas harta yang tidak sepenuhnya Anda miliki.</li>
+        <li><strong>Menunggu portofolio pulih:</strong> Jika portofolio Anda turun dari $50.000 menjadi $20.000, Anda tetap menghitung zakat atas $20.000 — nilai saat ini, bukan nilai puncak.</li>
+        <li><strong>Mencampuradukkan zakat dengan pajak keuntungan modal:</strong> Zakat adalah 2,5% dari <em>total kekayaan</em> yang dimiliki selama satu tahun. Ini bukan pajak atas laba atau keuntungan. Meskipun portofolio Anda merugi, zakat tetap wajib jika nilai yang tersisa mencapai nisab.</li>
+      </ul>
+
+      <h2>Bagaimana Zakat Saham Dibandingkan dengan Aset Zakat Lainnya?</h2>
+      <p>Berikut perbandingan singkat untuk membantu Anda memahami posisi saham dalam perhitungan zakat secara keseluruhan:</p>
+      <ul>
+        <li><strong>Uang tunai dan rekening bank:</strong> 2,5% dari total saldo yang dimiliki selama satu tahun</li>
+        <li><strong>Emas dan perak:</strong> 2,5% dari nilai pasar jika di atas 85g emas / 595g perak</li>
+        <li><strong>Saham (pedagang):</strong> 2,5% dari total nilai pasar portofolio</li>
+        <li><strong>Saham (investor):</strong> 2,5% dari bagian proporsional aset yang wajib dizakati</li>
+        <li><strong>Reksa dana dan ETF:</strong> 2,5% dari total nilai (metode sederhana)</li>
+        <li><strong>Rekening pensiun:</strong> 2,5% dari total nilai (pendapat mayoritas)</li>
+        <li><strong>Mata uang kripto:</strong> 2,5% dari total nilai pasar — lihat <a href="/en/blog/zakat-on-cryptocurrency-digital-assets-2026">Panduan Lengkap Zakat Kripto</a> kami</li>
+      </ul>
+      <p>Jumlahkan semua nilai ini untuk mendapatkan total kewajiban zakat tahunan Anda. Untuk gambaran lengkap aturan zakat, baca <a href="/en/blog/how-to-calculate-zakat">Panduan Lengkap Menghitung Zakat</a> kami. Untuk menghitung zakat emas, lihat <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">Cara Menghitung Zakat Emas di 2026</a>.</p>
+
+      <h2>Ringkasan: Daftar Periksa Zakat Saham Anda</h2>
+      <p>Ikuti daftar periksa ini setiap tahun zakat:</p>
+      <ul>
+        <li>✅ Tentukan apakah Anda seorang investor atau pedagang</li>
+        <li>✅ Daftarkan semua kepemilikan saham di semua akun (broker, pensiun, dll.)</li>
+        <li>✅ Hitung menggunakan metode yang sesuai (berbasis aset untuk investor, nilai pasar untuk pedagang)</li>
+        <li>✅ Sertakan reksa dana, ETF, dan dana indeks</li>
+        <li>✅ Tambahkan nilai rekening pensiun (401k, IRA, pensiun)</li>
+        <li>✅ Sertakan dividen yang belum dibelanjakan dan uang tunai dari penjualan saham</li>
+        <li>✅ Kurangi pinjaman margin atau utang terhadap portofolio Anda</li>
+        <li>✅ Tambahkan zakat saham ke total zakat Anda dari semua aset lainnya</li>
+        <li>✅ Bayarkan 2,5% dari total kepada penerima yang berhak</li>
+        <li>✅ Simpan catatan untuk tahun depan</li>
+      </ul>
+      <p>Gunakan <a href="/id/tools/zakat-calculator">Kalkulator Zakat</a> kami untuk mempermudah perhitungan dan memastikan keakuratan.</p>
+
+      <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+
+      <h3>Apakah zakat wajib atas saham dan surat berharga?</h3>
+      <p>Ya, zakat wajib atas saham dan surat berharga menurut mayoritas ulama Islam. Jika Anda memegang saham sebagai investor jangka panjang, Anda membayar zakat atas bagian proporsional Anda dari aset perusahaan yang wajib dizakati (kas, piutang, persediaan). Jika Anda seorang pedagang jangka pendek, Anda membayar 2,5% dari nilai pasar penuh portofolio Anda. Syarat utamanya adalah total kekayaan zakat Anda — termasuk saham, uang tunai, emas, dan aset lainnya — harus mencapai nisab (setara 85 gram emas atau 595 gram perak) dan dimiliki selama satu tahun lunar.</p>
+<h3>Bagaimana cara menghitung Zakat atas portofolio saham saya jika saya tidak mengetahui rincian keuangan perusahaan?</h3>
+      <p>Jika Anda tidak dapat mengakses laporan keuangan terperinci untuk setiap perusahaan tempat Anda berinvestasi, sebagian besar ulama memperbolehkan Anda menggunakan metode yang disederhanakan: bayar 2,5% dari total nilai pasar kepemilikan ekuitas Anda. Ini sangat praktis untuk portofolio yang terdiversifikasi dengan banyak saham. Sebagai alternatif, Anda dapat memperkirakan bahwa sekitar 20-30% aset perusahaan pada umumnya adalah aset yang wajib dizakati dan menerapkan 2,5% pada porsi tersebut. Untuk reksa dana indeks dan ETF, metode yang disederhanakan (2,5% dari total nilai) diterima secara luas oleh para ulama dan merupakan pendekatan yang paling praktis.</p>
+
+      <h3>Apakah saya membayar Zakat atas saham yang nilainya turun?</h3>
+      <p>Ya. Zakat didasarkan pada <strong>nilai pasar saat ini</strong> dari kepemilikan Anda pada tanggal jatuh tempo Zakat Anda, bukan pada harga beli awal. Jika portofolio Anda bernilai $50.000 saat Anda membeli dan sekarang bernilai $20.000, Anda menghitung Zakat atas $20.000 (atau bagian Anda dari aset yang wajib dizakati pada harga saat ini). Satu-satunya pengecualian adalah jika total kekayaan gabungan Anda — di seluruh aset — berada di bawah ambang Nisab, dalam hal ini Zakat tidak wajib.</p>
+
+      <h3>Apakah Zakat wajib atas 401(k) atau IRA saya jika saya tidak dapat mengaksesnya hingga pensiun?</h3>
+      <p>Mayoritas ulama kontemporer mengatakan ya — Zakat wajib atas rekening pensiun setiap tahun, bahkan sebelum Anda dapat menariknya. Anda berutang 2,5% dari nilai rekening saat ini setiap tahunnya. Namun, sebagian ulama memiliki pandangan alternatif bahwa Zakat hanya wajib ketika Anda benar-benar menarik dana tersebut. Untuk kehati-hatian, sebagian besar ulama merekomendasikan pembayaran setiap tahun. Jika hal ini sulit secara finansial, konsultasikan dengan ulama yang berpengetahuan tentang situasi spesifik Anda dan pertimbangkan untuk membayar Zakat yang terakumulasi saat Anda pensiun dan menarik dana tersebut.</p>
+
+      <h3>Bagaimana cara menghitung Zakat atas reksa dana indeks seperti S&P 500?</h3>
+      <p>Untuk reksa dana indeks dan ETF, gunakan metode yang disederhanakan: bayar 2,5% dari total nilai pasar saat ini dari unit Anda. Jika Anda memiliki $30.000 dalam reksa dana indeks S&P 500, Zakat Anda atas kepemilikan tersebut adalah $30.000 × 2,5% = $750. Metode ini didukung oleh AAOIFI dan sebagian besar ulama kontemporer karena tidak praktis untuk menghitung aset yang wajib dizakati dari setiap perusahaan dalam indeks 500 saham. Metode yang disederhanakan memastikan Anda memenuhi kewajiban tanpa kerumitan yang berlebihan.</p>
+
+      <h3>Haruskah saya membayar Zakat atas dividen secara terpisah atau sebagai bagian dari kepemilikan saham saya?</h3>
+      <p>Tergantung pada apa yang Anda lakukan dengan dividen tersebut. Jika Anda menginvestasikannya kembali (melalui DRIP), dividen tersebut sekarang menjadi bagian dari kepemilikan saham Anda dan termasuk dalam perhitungan Zakat saham Anda. Jika Anda menerimanya sebagai uang tunai dan masih memiliki uang tersebut, tambahkan ke tabungan tunai Anda dan bayar 2,5% atasnya sebagai bagian dari Zakat tunai Anda. Jika Anda segera membelanjakannya untuk biaya hidup, Zakat tidak wajib atas dividen spesifik tersebut. Kuncinya adalah menghindari penghitungan ganda: jangan sertakan dividen baik dalam nilai saham maupun tabungan tunai Anda.</p>
+
+      <h3>Bagaimana jika saya membeli saham dengan uang pinjaman (margin trading)?</h3>
+      <p>Jika Anda membeli saham dengan margin (menggunakan dana pinjaman), Anda harus mengurangi jumlah pinjaman dari nilai portofolio Anda sebelum menghitung Zakat. Anda hanya berutang Zakat atas <strong>nilai bersih</strong> — bagian yang benar-benar Anda miliki. Misalnya, jika portofolio margin Anda bernilai $40.000 tetapi Anda berutang $15.000 atas pinjaman margin, jumlah yang wajib dizakati adalah $25.000. Perhatikan bahwa perdagangan margin melibatkan bunga (riba), yang dilarang dalam Islam. Para ulama sangat menyarankan untuk menghindari perdagangan margin sama sekali dan hanya menggunakan modal sendiri untuk investasi.</p>
+
+      <h3>Apakah saya membayar Zakat atas saham di rekening kustodian anak (UTMA/UGMA)?</h3>
+      <p>Ya. Rekening kustodian adalah milik anak, dan Zakat wajib atas kepemilikan tersebut. Dalam praktiknya, orang tua atau wali bertanggung jawab membayar Zakat atas nama anak sampai anak mencapai usia dewasa. Metode perhitungannya sama: 2,5% dari aset yang wajib dizakati secara proporsional (untuk kepemilikan jangka panjang) atau 2,5% dari nilai pasar (untuk rekening perdagangan). Jika total kekayaan anak memenuhi Nisab, Zakat wajib.</p>
+
+      <h3>Apakah ada perbedaan antara cara mazhab Hanafi dan Syafi'i memperlakukan Zakat atas saham?</h3>
+      <p>Kewajiban dasarnya sama di keempat mazhab Sunni. Namun, ada perbedaan kecil dalam metodologi. Mazhab Hanafi umumnya lebih luas dalam hal apa yang dianggap wajib dizakati, dan beberapa ulama Hanafi merekomendasikan penggunaan metode nilai pasar untuk semua saham (memperlakukannya sebagai barang dagangan), yang menyederhanakan perhitungan. Mazhab Syafi'i dan Maliki cenderung lebih menyukai metode berbasis aset untuk kepemilikan jangka panjang. Dalam praktiknya, kedua metode diterima, dan Anda harus mengikuti panduan dari ulama atau lembaga yang paling Anda percayai.</p>
+<h3>Bisakah saya mengurangi utang dari nilai portofolio saham saya sebelum menghitung Zakat?</h3>
+      <p>Ada perdebatan di kalangan ulama tentang hal ini. Pendapat mayoritas adalah bahwa <strong>utang jangka pendek</strong> (jatuh tempo dalam satu tahun) dapat dikurangi dari harta yang wajib dizakati sebelum menghitung Zakat. Utang jangka panjang (seperti hipotek 30 tahun) umumnya tidak dikurangi — Anda membayar Zakat atas seluruh kekayaan dan utang ditangani secara terpisah. Untuk pinjaman margin atau utang apa pun yang terkait langsung dengan portofolio saham Anda, sebagian besar ulama memperbolehkan pengurangan. Jika Anda memiliki pinjaman pribadi atau utang kartu kredit, Anda dapat mengurangi jumlah yang jatuh tempo dalam 12 bulan ke depan dari total harta yang wajib dizakati.</p>
+
+      <h3>Apa yang terjadi jika saya tidak mampu membayar Zakat atas seluruh portofolio saham saya?</h3>
+      <p>Zakat hanya wajib jika total kekayaan bersih Anda mencapai ambang Nisab. Jika portofolio saham adalah satu-satunya aset Anda dan nilainya turun drastis, Anda mungkin tidak lagi memenuhi Nisab — dalam hal ini Zakat tidak wajib. Namun, jika Anda memiliki aset lain (uang tunai, emas, dll.) yang membuat Anda melampaui Nisab, Zakat wajib atas total kekayaan Anda. Jika membayar jumlah penuh benar-benar sulit, Islam memperbolehkan Anda membayar semampu Anda dan melunasi sisanya nanti. Zakat adalah utang kepada Allah dan harus dibayar segera setelah Anda mampu.</p>
+
+      <h3>Bagaimana cara menangani Zakat atas saham jika saya tinggal di negara non-Muslim?</h3>
+      <p>Kewajiban Zakat tetap sama di mana pun Anda tinggal. Hitung harta yang wajib dizakati menggunakan metode yang dijelaskan di atas, dan bayarkan Zakat kepada penerima yang berhak sebagaimana ditetapkan dalam Al-Qur'an (9:60). Anda dapat membayar Zakat kepada individu yang memenuhi syarat di komunitas lokal Anda, kepada badan amal Islam yang menyalurkan Zakat, atau kepada Muslim yang membutuhkan di mana pun di dunia. Banyak organisasi Islam menerima pembayaran Zakat secara online dan menyalurkannya kepada penerima yang terverifikasi. Metode perhitungan tidak berubah berdasarkan negara tempat tinggal Anda — hanya ambang Nisab dalam mata uang lokal yang mungkin sedikit berbeda berdasarkan harga emas dan perak.</p>`,
   }
 ];
 
