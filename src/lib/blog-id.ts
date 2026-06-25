@@ -2650,6 +2650,198 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
       <h2>Ringkasan</h2>
       <p>Waktu sholat tidak sembarangan — mereka dihitung menggunakan rumus astronomi yang tepat berdasarkan posisi matahari relatif terhadap lokasi persis Anda. Lima sholat harian sesuai dengan sudut dan peristiwa matahari tertentu: Subuh saat fajar (matahari 15–18° di bawah ufuk), Dzuhur saat tengah hari matahari, Ashar saat bayangan mencapai rasio tertentu, Maghrib saat matahari terbenam, dan Isya saat kegelapan total (matahari 15–18° di bawah ufuk). Perbedaan antara aplikasi dan masjid berasal dari variasi yang sah dalam metode perhitungan, sudut Subuh/Isya, mazhab Ashar, dan ketepatan geografis. Memahami rumus-rumus ini membantu Anda memverifikasi waktu Anda, memilih pengaturan yang tepat, dan menghargai ketepatan luar biasa yang dibangun dalam setiap adzan. Untuk waktu sholat dan arah kiblat yang akurat, kunjungi <a href="https://adwatak.cloud">Adwatak.cloud</a> — platform alat Islami gratis Anda yang mengutamakan privasi.</p>`,
   }
+
+  {
+    slug: "zakat-on-cryptocurrency-digital-assets-2026",
+    title: "Apakah Zakat Wajib atas Cryptocurrency? Panduan Lengkap untuk 2026",
+    excerpt:
+      "Penjelasan zakat mata uang kripto: pelajari dengan tepat cara menghitung zakat atas Bitcoin,",
+    date: "2026-06-03",
+    category: "Keuangan Islam",
+    readTime: "14 menit baca",
+    keywords: [
+      "zakat cryptocurrency",
+      "cara menghitung zakat bitcoin",
+      "zakat crypto 2026",
+      "zakat ethereum",
+      "apakah cryptocurrency halal",
+      "zakat nft",
+      "zakat aset digital",
+      "berapa zakat crypto",
+      "kalkulator zakat crypto",
+      "zakat stablecoin",
+      "apakah zakat wajib bitcoin",
+      "zakat cryptocurrency pendapat ulama",
+    ],
+    content: `<h2>Is Zakat Due on Cryptocurrency in 2026?</h2>
+      <p>Yes, Zakat is generally due on cryptocurrency holdings in 2026 according to the majority of contemporary Islamic scholars and fiqh councils. Cryptocurrency — including Bitcoin, Ethereum, stablecoins, and other digital tokens — is considered <strong>mal (wealth)</strong> in Islamic jurisprudence. If your crypto holdings meet the Nisab threshold (equivalent to 85 grams of gold or 595 grams of silver) and you have held them for one lunar year (Hawl), you owe <strong>2.5% Zakat</strong> on the total market value at the time your Zakat year ends. The rate is calculated based on the <strong>current market value in your local currency</strong>, not the price you originally paid. This guide covers everything: scholar opinions, step-by-step calculations, NFTs, DeFi, stablecoins, and the most common mistakes people make.</p>
+
+      <h2>Why Do Scholars Say Cryptocurrency Is Zakatable?</h2>
+      <p>The question of whether cryptocurrency is Zakatable has been addressed by several major Islamic institutions and scholars. Here is the reasoning:</p>
+      <ul>
+        <li><strong>It is mal (wealth):</strong> Cryptocurrency has monetary value, can be exchanged for goods and services, and is actively traded. In Islamic jurisprudence, anything that functions as a medium of exchange or store of value is subject to Zakat.</li>
+        <li><strong>It grows and appreciates:</strong> Like cash and gold, cryptocurrency can increase in value. The concept of <strong>nama (growth)</strong> in wealth triggers the obligation of Zakat.</li>
+        <li><strong>It is owned and controlled:</strong> You hold the private keys or have custody through an exchange. Ownership (milkiyyah) is a condition for Zakat.</li>
+        <li><strong>Major scholarly bodies agree:</strong> The International Islamic Fiqh Academy (IIFA), the European Council for Fatwa and Research (ECFR), and prominent scholars including Dr. Yousef Al-Qaradawi and Mufti Taqi Usmani have all affirmed that cryptocurrency is Zakatable when it meets Nisab conditions.</li>
+      </ul>
+      <p>The key condition: your crypto must be held as an <strong>investment or store of value</strong>. If you are actively trading it like a day trader (buying and selling within short periods), some scholars treat it as trade goods, which has slightly different Zakat rules — but the 2.5% rate on current market value still applies at the end of your Zakat year.</p>
+
+      <h2>How Do You Calculate Zakat on Cryptocurrency Step by Step?</h2>
+      <p>Calculating Zakat on your crypto holdings follows the same principles as any other Zakatable asset. Here is the exact process:</p>
+
+      <h3>Step 1: Determine Your Zakat Due Date</h3>
+      <p>Your Zakat year (Hawl) begins on the date your wealth first reached the Nisab threshold. Many Muslims set their Zakat date to <strong>1st Ramadan</strong> or <strong>1st Muharram</strong> for convenience. Mark this date and calculate annually from it.</p>
+
+      <h3>Step 2: Check the Total Value of Your Crypto Holdings</h3>
+      <p>On your Zakat due date, check the <strong>total market value</strong> of all your cryptocurrency holdings across all wallets and exchanges. This includes:</p>
+      <ul>
+        <li>Bitcoin (BTC), Ethereum (ETH), and all altcoins</li>
+        <li>Stablecoins (USDT, USDC, DAI, etc.)</li>
+        <li>Tokens held in DeFi protocols, staking, or liquidity pools</li>
+        <li>NFTs held as investments (not personal use)</li>
+        <li>Crypto in cold storage, hot wallets, and exchange accounts</li>
+      </ul>
+      <p>Use the <strong>spot price at the close of your Zakat date</strong> in your local currency. Do not average prices over the year — use the value on the exact day.</p>
+
+      <h3>Step 3: Compare Against the Nisab Threshold</h3>
+      <p>Check if your total crypto value meets or exceeds the Nisab. You can use either the gold or silver standard — most scholars recommend using whichever is <strong>more beneficial to the poor</strong> (i.e., the lower threshold, which is usually silver):</p>
+      <ul>
+        <li><strong>Gold Nisab:</strong> 85 grams of 24k gold (~$6,375 at $75/gram)</li>
+        <li><strong>Silver Nisab:</strong> 595 grams of silver (~$476 at $0.80/gram)</li>
+      </ul>
+      <p>Using the silver standard means more people will owe Zakat, which increases charity distribution. Many contemporary scholars recommend this approach.</p>
+
+      <h3>Step 4: Apply the 2.5% Rate</h3>
+      <p>If your holdings meet the Nisab, calculate 2.5% of the total market value:</p>
+      <div class="bg-gray-100 rounded-xl p-4 my-4 text-center font-mono text-lg">
+        Zakat = Total Crypto Value × 0.025
+      </div>
+
+      <h3>Step 5: Pay in Your Preferred Currency</h3>
+      <p>You can pay Zakat in cryptocurrency itself (sending the equivalent value to eligible recipients) or convert to fiat currency and pay in cash. Both methods are accepted by scholars.</p>
+
+
+      <h2>What Is the Zakat on $10,000 Worth of Bitcoin?</h2>
+      <p>Here is a practical example. Suppose you hold $10,000 worth of Bitcoin on your Zakat due date:</p>
+      <ul>
+        <li>Total crypto value: <strong>$10,000</strong></li>
+        <li>Nisab threshold (silver standard): <strong>~$476</strong></li>
+        <li>Does it meet Nisab? <strong>Yes ($10,000 > $476)</strong></li>
+        <li>Zakat owed: <strong>$10,000 × 2.5% = $250</strong></li>
+      </ul>
+      <p>If you also hold $5,000 in Ethereum and $2,000 in stablecoins, your total Zakatable crypto is $17,000, and your Zakat would be <strong>$17,000 × 2.5% = $425</strong>.</p>
+
+      <h2>Do You Pay Zakat on Lost or Inaccessible Crypto?</h2>
+      <p>This is a common and important question. If you have lost access to your cryptocurrency — for example, you lost your private keys, forgot your exchange password, or sent funds to a wrong address — the Zakat obligation depends on the situation:</p>
+      <ul>
+        <li><strong>Permanently lost:</strong> If there is no realistic way to recover the funds, Zakat is not due because you no longer have control over the wealth.</li>
+        <li><strong>Temporarily inaccessible:</strong> If you believe you may recover access (e.g., through a password recovery process), Zakat remains due because the wealth still exists and is technically yours.</li>
+        <li><strong>Stolen crypto:</strong> If your crypto was stolen and cannot be recovered, Zakat is not due on the stolen amount.</li>
+      </ul>
+      <p>Keep records of any lost or inaccessible crypto for your own documentation.</p>
+
+      <h2>Is Zakat Due on Stablecoins Like USDT and USDC?</h2>
+      <p>Yes. Stablecoins are Zakatable because they function as a store of value and medium of exchange. A stablecoin pegged to the US dollar is treated the same as holding US dollars for Zakat purposes. If you hold $5,000 in USDT, that is equivalent to holding $5,000 in cash — and Zakat is due on it at 2.5% if it meets the Nisab threshold and has been held for one lunar year.</p>
+      <p>This is particularly important for Muslims who keep their savings in stablecoins to avoid volatility. The Zakat obligation does not disappear just because the asset is stable.</p>
+
+      <h2>How Do You Calculate Zakat on NFTs and Digital Collectibles?</h2>
+      <p>NFTs (Non-Fungible Tokens) are treated differently depending on their purpose:</p>
+      <ul>
+        <li><strong>NFTs held as investments:</strong> If you purchased NFTs hoping they will appreciate in value, they are Zakatable. Calculate 2.5% of their current market value on your Zakat date.</li>
+        <li><strong>NFTs for personal use:</strong> If you bought an NFT for personal enjoyment (e.g., digital art for your collection), most scholars say Zakat is not due on personal-use items.</li>
+        <li><strong>Valuation challenge:</strong> NFTs can be illiquid and hard to price. Use the most recent comparable sale price or the floor price of the collection as a reasonable estimate.</li>
+      </ul>
+
+      <h2>What About Zakat on Staked or DeFi Crypto?</h2>
+      <p>Crypto that is staked, locked in DeFi protocols, or earning yield is still Zakatable. You owe Zakat on the <strong>full current market value</strong> of staked tokens, including any accumulated rewards. The fact that the funds are locked does not remove the Zakat obligation — you still own the wealth.</p>
+      <p>For DeFi yield farming or liquidity pool tokens, use the total value of your position (your share of the pool plus any unclaimed rewards) on your Zakat due date.</p>
+
+      <h2>Common Mistakes People Make When Paying Crypto Zakat</h2>
+      <p>Avoid these frequent errors:</p>
+
+      <ul>
+        <li><strong>Using the purchase price instead of current value:</strong> Zakat is based on the <em>current</em> market value, not what you paid. If you bought Bitcoin at $20,000 and it is now worth $60,000, you calculate Zakat on $60,000.</li>
+        <li><strong>Forgetting small wallets:</strong> Add up ALL wallets, exchanges, and DeFi positions. Many people forget about small balances across multiple platforms.</li>
+        <li><strong>Not accounting for stablecoins:</strong> Stablecoins are Zakatable. Do not exclude them just because they are "stable."</li>
+        <li><strong>Waiting for the "perfect" price:</strong> Calculate Zakat based on the price on your Zakat due date. Do not try to time the market.</li>
+        <li><strong>Confusing Zakat with income tax:</strong> Zakat is 2.5% of your <em>total accumulated wealth</em>, not your annual income. It is a wealth tax, not an income tax.</li>
+        <li><strong>Not keeping records:</strong> Document your holdings, prices, and calculations on your Zakat date for future reference.</li>
+      </ul>
+
+      <h2>Can You Pay Zakat Using Cryptocurrency?</h2>
+      <p>Yes, you can pay Zakat using cryptocurrency, but with an important condition: the recipient must <strong>benefit from it</strong>. This means:</p>
+      <ul>
+        <li>The recipient should be able to convert the crypto to local currency or use it directly.</li>
+        <li>Many Islamic charities now accept cryptocurrency donations, including crypto Zakat.</li>
+        <li>If the recipient cannot use crypto, you should convert to fiat currency first.</li>
+      </ul>
+      <p>Always ensure your Zakat reaches eligible recipients as defined in Quran 9:60 — the eight categories including the poor, the needy, and those in debt.</p>
+
+      <h2>How Does Crypto Zakat Compare to Traditional Zakat?</h2>
+      <p>The principles are identical. Here is a quick comparison:</p>
+      <ul>
+        <li><strong>Cash savings:</strong> 2.5% of total savings held for one year</li>
+        <li><strong>Gold and silver:</strong> 2.5% of market value if above 85g gold / 595g silver</li>
+        <li><strong>Cryptocurrency:</strong> 2.5% of total market value if above Nisab</li>
+        <li><strong>Stocks and investments:</strong> 2.5% of current market value</li>
+      </ul>
+      <p>The only difference is the asset class. The Zakat rate, Nisab threshold, and Hawl (one-year holding period) remain the same. Use our <a href="/id/tools/zakat-calculator">Zakat Calculator</a> to simplify your calculations.</p>
+
+      <h2>What If Your Crypto Portfolio Is Below Nisab?</h2>
+      <p>If your total cryptocurrency holdings are below the Nisab threshold on your Zakat due date, you do not owe Zakat on crypto specifically. However, remember that Zakat is calculated on your <strong>total combined wealth</strong> — including cash, gold, silver, investments, and crypto. If your combined assets meet the Nisab, Zakat is due on the total amount, not just the crypto portion.</p>
+
+      <h2>Summary: Your Crypto Zakat Checklist</h2>
+      <p>Follow this checklist every Zakat year:</p>
+      <ul>
+        <li>✅ Determine your Zakat due date (Hawl anniversary)</li>
+        <li>✅ Add up ALL crypto across wallets, exchanges, and DeFi</li>
+        <li>✅ Check current market value in your local currency</li>
+        <li>✅ Include stablecoins, staked tokens, and NFT investments</li>
+        <li>✅ Compare total against Nisab (gold or silver standard)</li>
+        <li>✅ Calculate 2.5% of total value</li>
+        <li>✅ Pay Zakat in crypto or fiat to eligible recipients</li>
+        <li>✅ Keep records for next year</li>
+      </ul>
+      <p>For a complete overview of Zakat rules and calculations, read our <a href="/en/blog/how-to-calculate-zakat">Complete Guide to Calculating Zakat</a>. To calculate Zakat on your gold holdings, see <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">How to Calculate Zakat on Gold in 2026</a>. For inheritance distribution, visit our <a href="/en/blog/islamic-inheritance-distribution-guide">Islamic Inheritance Distribution Guide</a>.</p>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+
+      <h3>Is Zakat obligatory on Bitcoin and Ethereum?</h3>
+      <p>Yes, the majority of contemporary Islamic scholars consider Bitcoin, Ethereum, and other cryptocurrencies to be Zakatable wealth. If your holdings meet the Nisab threshold (85 grams of gold or 595 grams of silver equivalent) and you have held them for one lunar year, you owe 2.5% Zakat on the current market value. This position has been affirmed by the International Islamic Fiqh Academy and numerous individual scholars including Mufti Taqi Usmani and Dr. Yousef Al-Qaradawi. The reasoning is that cryptocurrency functions as a store of value and medium of exchange, which qualifies it as mal (wealth) in Islamic jurisprudence.</p>
+
+
+      <h3>How do I calculate Zakat on cryptocurrency if the price changes every day?</h3>
+      <p>Zakat is calculated based on the market value of your holdings on your specific Zakat due date — the anniversary of when your wealth first reached Nisab. You do not average prices over the year or use the highest/lowest price. Simply check the total value of all your crypto holdings on that exact date and apply the 2.5% rate. Many Muslims choose a fixed date like the 1st of Ramadan to make this easier. If your Zakat date falls on a weekend or holiday, use the closing price of the nearest trading day.</p>
+
+      <h3>Do I pay Zakat on cryptocurrency I bought less than a year ago?</h3>
+      <p>This depends on your overall wealth. The Hawl (one-year holding period) applies to your total Zakatable wealth, not to individual assets. If your total wealth has been above Nisab for one full lunar year, you owe Zakat on everything you own on your Zakat date — including crypto you bought last month. However, if you only recently acquired wealth and have not yet completed a full Hawl, Zakat is not yet due. Track your Zakat anniversary date carefully.</p>
+
+      <h3>Is Zakat due on cryptocurrency that has lost value?</h3>
+      <p>Yes. Even if your cryptocurrency has decreased in value since you bought it, Zakat is still due if the remaining value meets the Nisab threshold. You calculate Zakat based on the current market value, not your purchase price. For example, if you bought Bitcoin worth $20,000 and it is now worth $8,000, you calculate Zakat on $8,000 — provided this amount still meets the Nisab when combined with your other Zakatable assets.</p>
+
+      <h3>Can I give Zakat in Bitcoin instead of cash?</h3>
+      <p>Yes, you can pay Zakat using Bitcoin or other cryptocurrencies, provided the recipient can actually benefit from it. Many Islamic charities now accept crypto donations. The key principle in Islamic law is that Zakat must reach eligible recipients in a form they can use. If the recipient cannot convert or use cryptocurrency, you should convert to fiat currency first. The amount given should equal 2.5% of your total Zakatable wealth valued on your Zakat due date.</p>
+
+      <h3>What if I hold cryptocurrency on an exchange that does not allow withdrawals?</h3>
+      <p>If your crypto is on an exchange that restricts withdrawals (due to regulatory issues, platform problems, or other reasons), Zakat is still technically due because you still own the wealth. However, if you genuinely cannot access or use the funds, some scholars provide flexibility — you would pay Zakat on those funds once you regain access. Document the situation carefully and consult a knowledgeable scholar for your specific case.</p>
+
+      <h3>Do I owe Zakat on airdrops and free tokens I received?</h3>
+      <p>If you received free tokens through airdrops, forks, or promotional giveaways, Zakat is due on them once you have held them for one lunar year and their combined value meets the Nisab. The Zakat year for these tokens begins when you receive them and gain control over them (i.e., when you can transfer or sell them). If the tokens are worthless or you cannot sell them, Zakat is not due on them.</p>
+
+      <h3>Is Zakat due on cryptocurrency mining rewards?</h3>
+      <p>Yes. Cryptocurrency mining rewards are considered earned wealth and are Zakatable. If you mine crypto regularly, each batch of rewards begins its own Hawl period from the date you receive it. However, most scholars allow you to combine all your crypto holdings and calculate Zakat on the total value on a single annual date, which is simpler and more practical for miners.</p>
+
+      <h3>Should I use the gold Nisab or silver Nisab for crypto Zakat?</h3>
+      <p>You can use either, but most contemporary scholars recommend using the standard that results in more Zakat being paid (i.e., the lower threshold). Since the silver Nisab is significantly lower in monetary terms than the gold Nisab, using the silver standard means more people will owe Zakat, which benefits more recipients. At current prices, the silver Nisab is approximately $400-500, while the gold Nisab is approximately $6,000-7,000. Using the silver standard is the more cautious and charitable approach.</p>
+
+      <h3>What happens if I cannot afford to pay my full crypto Zakat?</h3>
+      <p>Zakat is only obligatory on those who have wealth above the Nisab threshold. If you genuinely cannot pay, note that Zakat is calculated on your net wealth — not your income. If your crypto is your only asset and it has dropped significantly, you may no longer meet the Nisab. However, if you have the means to pay, Zakat is a religious obligation and takes priority over discretionary spending. If you owe Zakat from previous years, make a reasonable plan to pay it as soon as possible.</p>
+<h3>Apakah ada perbedaan antara cara ulama Sunni dan Syiah memperlakukan zakat kripto?</h3>
+      <p>Prinsip dasarnya serupa, tetapi ada beberapa perbedaan. Ulama Sunni umumnya menerapkan tarif zakat standar 2,5% pada mata uang kripto seperti halnya pada kekayaan lainnya. Ulama Syiah biasanya menerapkan Khums (20%) pada tabungan dan keuntungan bersih tahunan, yang mencakup keuntungan kripto. Metode perhitungannya berbeda — fikih Syiah sering menghitung berdasarkan peningkatan bersih selama setahun, bukan total kepemilikan. Konsultasikan dengan ulama dari tradisi spesifik Anda untuk panduan yang tepat.</p>
+
+      <h3>Apakah saya membayar zakat atas mata uang kripto yang disimpan di dompet perangkat keras?</h3>
+      <p>Ya. Metode penyimpanan — baik kripto Anda di bursa, di dompet perangkat lunak, atau di dompet perangkat keras seperti Ledger atau Trezor — tidak memengaruhi kewajiban zakat. Jika Anda memiliki kunci pribadi dan mengendalikan dana tersebut, kekayaan itu wajib dizakati. Dompet perangkat keras sebenarnya paling mudah dilacak untuk keperluan zakat karena Anda memiliki visibilitas penuh atas kepemilikan Anda setiap saat.</p>`,
+  }
 ];
 
 export { idBlogPosts };
