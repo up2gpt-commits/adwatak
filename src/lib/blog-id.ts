@@ -903,7 +903,6 @@ const idBlogPosts: BlogPost[] = [
     keywords: ["fidyah dalam islam", "kaffarah dalam islam", "fidyah vs kaffarah", "cara menghitung fidyah", "kaffarah batal puasa", "fidyah puasa terlewat", "kaffarah melanggar sumpah", "kalkulator fidyah kaffarah", "tebusan dalam islam", "jumlah fidyah 2026", "kaffarah pelanggaran haji", "fidyah untuk lansia"],
     content: `<h2>Apa Itu Fidyah dan Kaffarah?</h2><p><strong>Fidyah</strong> adalah kompensasi ketika <strong>tidak mampu</strong> memenuhi kewajiban. <strong>Kaffarah</strong> adalah penebusan ketika <strong>sengaja</strong> melanggar kewajiban.</p><p>💡 <strong><a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Gunakan Kalkulator Fidyah & Kaffarah</a></strong></p><h2>Fidyah — Kapan Diwajibkan?</h2><h3>1. Puasa Tidak Mampu</h3><p>Penyakit kronis atau lansia: bayar fidyah per hari. ~<strong>Rp 75.000-200.000/hari</strong> (2026).</p><h3>2. Ibu Hamil/Menyusui</h3><p>Boleh bayar fidyah jika khawatir kesehatan.</p><h3>3. Orang Meninggal</h3><p>Ahli waris bayar fidyah dari harta warisan.</p><h2>Kaffarah — Kapan Diwajibkan?</h2><h3>1. Sengaja Batal Puasa</h3><ul><li>Puasa 60 hari berturut-turut, ATAU</li><li>Makan 60 orang miskin (~Rp 4.500.000-12.000.000)</li></ul><h3>2. Melanggar Sumpah</h3><ul><li>Makan 10 orang miskin (~Rp 750.000-2.000.000), ATAU</li><li>Puasa 3 hari berturut-turut</li></ul><h3>3. Pelanggaran Haji</h3><ul><li>Hubungan suami istri: Puasa 60 hari / makan 60 orang / sembelih kambing</li><li>Pakaian jahitan (pria): Puasa 3 hari / makan 6 orang / sembelih kambing</li></ul><h3>4. Zhihar</h3><p>Puasa 60 hari atau makan 60 orang miskin.</p><h2>Perbandingan</h2><p>Fidyah: lebih ringan (1 orang/hari). Kaffarah: lebih berat (60 hari/60 orang).</p><p>💡 <strong><a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Hitung Fidyah dan Kaffarah</a></strong></p><h2>Penerima</h2><p>Delapan golongan penerima Zakat (At-Taubah 9:60).</p><p>💡 <strong><a href="https://adwatak.cloud/id/tools/zakat-calculator">Kalkulator Zakat</a></strong> dan <a href="https://adwatak.cloud/id/tools/inheritance-calculator">Kalkulator Waris Islam</a></p><h2>Kesalahan Umum</h2><h3>1. Mengacaukan Fidyah dan Kaffarah</h3><p>Fidyah = tidak mampu. Kaffarah = sengaja melanggar.</p><h3>2. Tidak Mengganti Puasa Sementara</h3><p>Puasa karena alasan sementara harus diganti, bukan bayar fidyah.</p><h3>3. Memutus Puasa 60 Hari</h3><p>Harus berturut-turut. Jika terputus, mulai dari awal.</p><h3>4. Fidyah untuk Orang Meninggal</h3><p>Dibayar dari harta warisan sebelum distribusi.</p><h2>FAQ</h2><h3>Perbedaan fidyah dan kaffarah?</h3><p>Fidyah = tidak mampu. Kaffarah = sengaja melanggar.</p><h3>Jumlah fidyah 2026?</h3><p>~Rp 75.000-200.000 per hari. Sebulan: ~Rp 2.250.000-6.000.000.</p><h3>Bayar fidyah di muka?</h3><p>Boleh. Jika sembuh, ganti puasa dan fidyah jadi sedekah.</p><h3>Sengaja batal puasa?</h3><p>Harus mengganti (qada) DAN bayar kaffarah.</p><h3>Makan 1 orang 60 kali?</h3><p>Tidak cukup. Harus 60 orang berbeda.</p><h3>Kaffarah untuk puasa sunnah?</h3><p>Tidak wajib. Hanya untuk puasa wajib.</p><h3>Tidak mampu bayar?</h3><p>Puasa 60 hari. Jika tidak mampu, mohon ampun dan usahakan semampunya.</p><h3>Bayar via organisasi zakat?</h3><p>Boleh, melalui organisasi terpercaya.</p><h3>Fidyah untuk sholat terlewat?</h3><p>Tidak. Sholat harus diganti (qada).</p><h3>Fidyah untuk orang meninggal?</h3><p>~Rp 75.000-200.000 per hari. Dari harta warisan.</p><h3>Ada kalkulator?</h3><p><a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Kalkulator Fidyah & Kaffarah Adwatak</a>.</p><h2>Kesimpulan</h2><p>Gunakan <a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Kalkulator Fidyah & Kaffarah</a> untuk menentukan kewajiban Anda.</p><p>🔔 <a href="https://adwatak.cloud/id/tools/fidyah-kaffarah">Kalkulator Fidyah</a> | <a href="https://adwatak.cloud/id/tools/zakat-calculator">Kalkulator Zakat</a> | <a href="https://adwatak.cloud/id/tools/inheritance-calculator">Kalkulator Waris</a></p>`,
   },
-
   {
     slug: "zakat-on-real-estate-rental-income-2026",
     title: "Zakat atas Properti dan Pendapatan Sewa: Panduan Lengkap 2026",
@@ -1093,7 +1092,6 @@ const idBlogPosts: BlogPost[] = [
       <h3>Bagaimana Zakat atas Properti Berbeda dengan Aturan Waris Islam?</h3>
       <p>Zakat dan waris adalah kewajiban Islam yang sangat berbeda. <strong>Zakat</strong> adalah pajak kekayaan tahunan sebesar 2,5% atas kekayaan surplus, dibayarkan selama hidup Anda. <strong>Waris (Faraid)</strong> adalah pembagian harta Anda setelah kematian, dengan bagian tetap untuk ahli waris yang ditentukan dalam Al-Qur'an. Properti yang Anda miliki dikenakan zakat selama hidup Anda (atas pendapatan atau nilai, tergantung niat) dan dibagikan sesuai aturan waris setelah kematian Anda. <a href="/en/blog/islamic-inheritance-distribution-guide">Baca panduan waris lengkap kami</a> untuk memahami bagaimana properti dibagi di antara ahli waris.</p>`,
   },
-
   {
     slug: "zakat-on-stocks-investment-portfolios-2026",
     title: "Cara Menghitung Zakat Saham dan Investasi pada Tahun 2026",
@@ -1323,8 +1321,7 @@ const idBlogPosts: BlogPost[] = [
 
       <h3>Bagaimana cara menangani Zakat atas saham jika saya tinggal di negara non-Muslim?</h3>
       <p>Kewajiban Zakat tetap sama di mana pun Anda tinggal. Hitung harta yang wajib dizakati menggunakan metode yang dijelaskan di atas, dan bayarkan Zakat kepada penerima yang berhak sebagaimana ditetapkan dalam Al-Qur'an (9:60). Anda dapat membayar Zakat kepada individu yang memenuhi syarat di komunitas lokal Anda, kepada badan amal Islam yang menyalurkan Zakat, atau kepada Muslim yang membutuhkan di mana pun di dunia. Banyak organisasi Islam menerima pembayaran Zakat secara online dan menyalurkannya kepada penerima yang terverifikasi. Metode perhitungan tidak berubah berdasarkan negara tempat tinggal Anda — hanya ambang Nisab dalam mata uang lokal yang mungkin sedikit berbeda berdasarkan harga emas dan perak.</p>`,
-  }
-
+  },
   {
     slug: "calculate-zakat-on-gold-2026-complete-guide",
     title: "Cara Menghitung Zakat Emas pada Tahun 2026 — Panduan Lengkap",
@@ -1526,8 +1523,7 @@ const idBlogPosts: BlogPost[] = [
 
       <h3>Bagaimana cara melacak tahun Zakat emas saya jika saya sering membeli dan menjual emas?</h3>
       <p>Jika Anda sering memperdagangkan emas (membeli dan menjual dalam tahun yang sama), persyaratan Haul mungkin tidak berlaku untuk setiap keping. Namun, jika Anda mempertahankan <strong>saldo konsisten</strong> emas yang memenuhi Nisab, sebagian besar ulama mengatakan Zakat wajib atas saldo tersebut. Pendekatan paling sederhana: pilih tanggal tetap (seperti 1 Ramadan), hitung total kepemilikan emas Anda pada tanggal itu setiap tahun, dan bayar 2,5% jika Anda memenuhi Nisab. Ini adalah metode yang digunakan oleh sebagian besar investor dan bisnis emas.</p>`,
-  }
-
+  },
   {
     slug: "simple-vs-compound-interest",
     title: "Bunga Tunggal vs Bunga Majemuk — Panduan Lengkap 2026",
@@ -1587,8 +1583,7 @@ const idBlogPosts: BlogPost[] = [
 
       <h2>Coba Kalkulator Kami</h2>
       <p>Gunakan <a href="/id/tools/compound-interest" class="text-blue-600 hover:underline">Kalkulator Bunga Majemuk</a> kami untuk melihat bagaimana bunga majemuk mengembangkan uang Anda. Lihat juga <a href="/id/tools/mortgage-calculator" class="text-blue-600 hover:underline">Kalkulator Hipotek</a> jika Anda merencanakan pinjaman rumah.</p>`,
-  }
-
+  },
   {
     slug: "how-to-calculate-mortgage",
     title: "Cara Menghitung KPR — Panduan Lengkap 2026",
@@ -1633,8 +1628,7 @@ const idBlogPosts: BlogPost[] = [
 
       <h2>Coba Kalkulator Sekarang</h2>
       <p>Gunakan <a href="/id/tools/mortgage-calculator" class="text-blue-600 hover:underline">Kalkulator KPR</a> kami untuk mengetahui pembayaran bulanan Anda. Coba juga <a href="/id/tools/loan-calculator" class="text-blue-600 hover:underline">Kalkulator Pinjaman</a> untuk pinjaman pribadi.</p>`,
-  }
-
+  },
   {
     slug: "digital-tasbeeh-guide-2026",
     title: "Tasbih Digital — Panduan Lengkap Zikir Harian Islami",
@@ -1789,8 +1783,7 @@ const idBlogPosts: BlogPost[] = [
       <h2>Ringkasan</h2>
       <p>Tasbih dan dzikir termasuk ibadah yang paling agung dan termudah — tidak perlu wudhu, tidak ada waktu khusus, tidak ada tempat khusus. Yang Anda butuhkan hanyalah hati yang hadir dan lisan yang basah dengan dzikir kepada Allah. Gunakan <a href="/id/tools/tasbeeh-counter">Penghitung Tasbih di Adwatak</a> sebagai alat bantu, dan jaga dzikir harian Anda.</p>
       <p>🔔 <strong>Mulai sekarang:</strong> <a href="/id/tools/tasbeeh-counter">Coba Penghitung Tasbih</a> | <a href="/id/tools/prayer-times">Waktu Shalat</a> | <a href="/id/tools/hijri-converter">Konverter Tanggal Hijriah</a></p>`,
-  }
-
+  },
   {
     slug: "compress-pdf-online-free-guide-2026",
     title: "Cara Mengompres Ukuran PDF Online Gratis: Panduan Lengkap 2026",
@@ -1905,8 +1898,7 @@ Ya. Kompresi tidak mengubah format dasar PDF. File yang dikompres terbuka di Ado
 
 **Apakah kompresi PDF online benar-benar gratis, atau saya akan menemui paywall?**
 Banyak alat, termasuk Adwatak's PDF Compressor, menawarkan kompresi gratis tanpa memerlukan kartu kredit. Beberapa platform menyediakan fitur lanjutan seperti OCR, pemrosesan batch di atas batas tertentu, atau tingkatan kompresi ekstrem untuk paket berbayar. Namun, kompresi dasar benar-benar gratis.`,
-  }
-
+  },
   {
     slug: "best-free-online-image-compressor-2026",
     title: "Kompresor Gambar Online Gratis Terbaik 2026 — Kurangi Ukuran Gambar Tanpa Mengurangi Kualitas",
@@ -2054,8 +2046,7 @@ Anda tidak memerlukan gelar desain atau perangkat lunak mahal untuk mempercepat 
 Pilih alat yang menghargai waktu Anda. Cari unggahan batch, berbagai format, dan pratinjau yang bersih. Jaga dimensi Anda tetap wajar. Pilih lossy untuk foto, lossless untuk grafis, dan WebP atau AVIF kapan pun platform Anda mengizinkannya.
 
 Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur kerja nyata. Cobalah di [adwatak.cloud/image-compressor](https://adwatak.cloud/image-compressor). Pengunjung Anda akan merasakan perbedaan kecepatan. Google juga akan merasakannya.`,
-  }
-
+  },
   {
     slug: "how-to-create-strong-passwords-guide-2026",
     title: "Cara Membuat Kata Sandi yang Kuat — Panduan Generator Kata Sandi Gratis 2026",
@@ -2190,8 +2181,7 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
 <p>Membuat kata sandi yang kuat di tahun 2026 tidak harus menjadi beban. Ini adalah kebiasaan sederhana yang memberikan ketenangan pikiran yang besar. Gunakan kata sandi yang panjang, acak, dan unik untuk setiap akun. Simpan di pengelola kata sandi yang tepercaya. Aktifkan autentikasi dua faktor di mana pun Anda bisa. Dan saat Anda membutuhkan kata sandi baru dalam hitungan detik, biarkan <a href="https://adwatak.cloud/id/tools/password-generator">Adwatak Password Generator</a> yang melakukan pekerjaan beratnya.</p>
 
 <p>Kehidupan digital Anda lebih berharga daripada tebakan sepuluh detik. Amankan dengan benar, dan Anda akan tidur lebih nyenyak karena tahu orang jahat terkunci di luar.</p>`,
-  }
-
+  },
   {
     slug: "two-factor-authentication-guide-2026",
     title: "Panduan Otentikasi Dua Faktor (2FA) – Cara Mengamankan Akun Online Anda",
@@ -2268,8 +2258,7 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
 <p>Jika Anda mampu membayar dua puluh hingga lima puluh dolar untuk ketenangan pikiran, itu sepadan untuk akun Anda yang paling sensitif. Mereka menawarkan perlindungan terkuat terhadap phishing dan serangan jarak jauh. Mereka tidak diperlukan untuk setiap akun, tetapi sangat baik untuk email dan perbankan.</p>
 <h3>Apakah autentikasi dua faktor menghentikan phishing?</h3>
 <p>Ini membantu, tetapi bukan perisai ajaib. Kode autentikasi dua faktor standar masih dapat di-phishing jika Anda mengetiknya di situs palsu. Kunci perangkat keras saat ini adalah pertahanan terbaik terhadap phishing karena mereka menolak untuk mengautentikasi di domain palsu. Apa pun metode yang Anda gunakan, selalu periksa URL sebelum masuk.</p>`,
-  }
-
+  },
   {
     slug: "protect-your-privacy-online-2026",
     title: "Cara Melindungi Privasi Anda Online: Tips Penting untuk 2026",
@@ -2345,12 +2334,12 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
 <p>Mulailah dengan audit mandiri menyeluruh: cari diri Anda sendiri dan buat daftar akun lama. Hapus yang bisa, perbarui pengaturan privasi pada yang Anda pertahankan, dan minta penghapusan dari situs pialang data. Ini proses bertahap, tetapi setiap data yang Anda hapus mengurangi paparan Anda.</p>
 <h3>Apa alat privasi terpenting bagi seseorang yang baru memulai?</h3>
 <p>Pengelola kata sandi yang dikombinasikan dengan pembuat kata sandi yang baik adalah fondasinya. Ini memperbaiki kerentanan paling umum—kata sandi yang lemah dan digunakan kembali—dan membuat sisa perjalanan privasi Anda jauh lebih mudah. Anda dapat menemukan pembuat yang andal di adwatak.cloud untuk mulai mengamankan akun Anda hari ini.</p>`,
-  }
-
+  },
   {
     slug: "qr-code-business-use-cases-2026",
     title: "Kode QR di Tahun 2026: Bagaimana Bisnis Menggunakannya di Luar Menu Restoran",
-    Kode QR telah berevolusi jauh melampaui menu era pandemi. Temukan 12 kasus penggunaan bisnis inovatif untuk kode QR di tahun 2026 — dari kemasan pintar hingga pembayaran contactless, kartu nama digital, dan pameran museum interaktif.,
+    excerpt:
+      "Kode QR telah berevolusi jauh melampaui menu era pandemi. Temukan 12 kasus penggunaan bisnis inovatif untuk kode QR di tahun 2026 — dari kemasan pintar hingga pembayaran contactless, kartu nama digital, dan pameran museum interaktif.",
     date: "2026-06-20",
     category: "Teknologi",
     readTime: "15 menit baca",
@@ -2429,8 +2418,7 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
 <p>A: Hanya jika Anda membuat kode QR dinamis. Anda dapat masuk ke akun generator QR Anda, mengedit URL tujuan, dan perubahan langsung berlaku tanpa mengubah kode yang dicetak. Ini sempurna untuk menu, info acara, dan kampanye pemasaran.</p>
 <p>Q: Apakah ada batasan berapa banyak kode QR yang dapat saya buat untuk bisnis saya?</p>
 <p>A: Ini tergantung pada layanan generator QR. Banyak platform menawarkan pembuatan massal untuk kebutuhan perusahaan. Di <a href="https://adwatak.cloud">adwatak.cloud</a>, Anda dapat membuat kode sebanyak yang Anda butuhkan, dengan paket yang dapat diskalakan sesuai pertumbuhan bisnis Anda. Pembuatan massal mudah dan sering kali dilengkapi fitur penamaan dan pengorganisasian.</p>`,
-  }
-
+  },
   {
     slug: "how-prayer-times-are-calculated-math-explained",
     title: "Bagaimana Waktu Shalat Dihitung — Matematika di Balik Setiap Adzan",
@@ -2649,8 +2637,7 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
 
       <h2>Ringkasan</h2>
       <p>Waktu sholat tidak sembarangan — mereka dihitung menggunakan rumus astronomi yang tepat berdasarkan posisi matahari relatif terhadap lokasi persis Anda. Lima sholat harian sesuai dengan sudut dan peristiwa matahari tertentu: Subuh saat fajar (matahari 15–18° di bawah ufuk), Dzuhur saat tengah hari matahari, Ashar saat bayangan mencapai rasio tertentu, Maghrib saat matahari terbenam, dan Isya saat kegelapan total (matahari 15–18° di bawah ufuk). Perbedaan antara aplikasi dan masjid berasal dari variasi yang sah dalam metode perhitungan, sudut Subuh/Isya, mazhab Ashar, dan ketepatan geografis. Memahami rumus-rumus ini membantu Anda memverifikasi waktu Anda, memilih pengaturan yang tepat, dan menghargai ketepatan luar biasa yang dibangun dalam setiap adzan. Untuk waktu sholat dan arah kiblat yang akurat, kunjungi <a href="https://adwatak.cloud">Adwatak.cloud</a> — platform alat Islami gratis Anda yang mengutamakan privasi.</p>`,
-  }
-
+  },
   {
     slug: "zakat-on-cryptocurrency-digital-assets-2026",
     title: "Apakah Zakat Wajib atas Cryptocurrency? Panduan Lengkap untuk 2026",
@@ -2841,7 +2828,171 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
 
       <h3>Apakah saya membayar zakat atas mata uang kripto yang disimpan di dompet perangkat keras?</h3>
       <p>Ya. Metode penyimpanan — baik kripto Anda di bursa, di dompet perangkat lunak, atau di dompet perangkat keras seperti Ledger atau Trezor — tidak memengaruhi kewajiban zakat. Jika Anda memiliki kunci pribadi dan mengendalikan dana tersebut, kekayaan itu wajib dizakati. Dompet perangkat keras sebenarnya paling mudah dilacak untuk keperluan zakat karena Anda memiliki visibilitas penuh atas kepemilikan Anda setiap saat.</p>`,
-  }
-];
+  },
+  {
+    slug: "islamic-inheritance-distribution-guide",
+    title: "Islamic Inheritance Distribution — Complete Shariah Guide 2026",
+    excerpt:
+      "Learn how Islamic inheritance works: fixed shares, heirs categories, step-by-step distribution with real examples, and common mistakes to avoid.",
+    date: "2026-06-02",
+    category: "Islami",
+    readTime: "11 menit baca",
+    keywords: [
+      "waris Islam",
+      "pembagian waris syariah",
+      "mirats",
+    ],
+    content: `<h2>What Is Islamic Inheritance (Al-Mirath)?</h2>
+      <p>In Islam, the distribution of a deceased person's estate is not left to personal preference or cultural tradition. Allah ﷻ Himself outlined precise rules for inheritance in the Quran, making <strong>Al-Mirath</strong> (the inherited estate) one of the most detailed areas of Islamic law.</p>
+      <p>The science of inheritance distribution is called <strong>Al-Faraid</strong> (الفرائض), derived from the Arabic word "Faridah" meaning an obligatory duty. It is a precise mathematical system that ensures every rightful heir receives their divinely ordained share.</p>
+      <p>Understanding Islamic inheritance is essential for every Muslim — not just scholars. When a family member passes away, knowing the correct shares prevents disputes, injustice, and the sin of consuming wealth unlawfully.</p>
 
+      <h2>The Three Types of Heirs in Islam</h2>
+      <p>Islamic inheritance law categorizes heirs into three distinct groups based on how they receive their share:</p>
+
+      <h3>1. Ashab al-Furud (أصحاب الفروض) — Fixed-Share Heirs</h3>
+      <p>These heirs receive a <strong>specific, predetermined fraction</strong> mentioned in the Quran. There are 12 fixed-share heirs in total:</p>
+      <ul>
+        <li><strong>Husband:</strong> 1/2 (if no children) or 1/4 (if children exist)</li>
+        <li><strong>Wife:</strong> 1/4 (if no children) or 1/8 (if children exist)</li>
+        <li><strong>Father:</strong> 1/6 (if children exist) or residual share (if no children)</li>
+        <li><strong>Mother:</strong> 1/6 (if children or multiple siblings exist) or 1/3 (if no children and no multiple siblings)</li>
+        <li><strong>Daughter:</strong> 1/2 (if only one daughter, no son) or 2/3 shared among multiple daughters</li>
+        <li><strong>Full sister:</strong> 1/2 (if only one, no father, no children) or 2/3 shared among multiple sisters</li>
+        <li><strong>Paternal grandmother:</strong> 1/6</li>
+        <li><strong>Maternal grandmother:</strong> 1/6</li>
+        <li><strong>Paternal half-sister:</strong> 1/6 (if only one, with a full sister)</li>
+        <li><strong>Maternal half-sibling:</strong> 1/6 (if 1–3 siblings) or 1/3 (if 4+ siblings)</li>
+      </ul>
+
+      <h3>2. Asabat (العصبات) — Residual Heirs</h3>
+      <p>These heirs receive whatever remains <strong>after</strong> the fixed-share heirs have been given their portions. The primary residual heirs are:</p>
+      <ul>
+        <li><strong>Son</strong> (and his male descendants)</li>
+        <li><strong>Father</strong> (when no children exist)</li>
+        <li><strong>Full brother</strong> (when no father or children exist)</li>
+        <li><strong>Paternal half-brother</strong></li>
+        <li><strong>Uncle and his male descendants</strong></li>
+      </ul>
+      <p>A key rule: <strong>a son makes his sister a residual heir too</strong>. If there is one son and one daughter, the daughter receives half of what the son receives (2:1 ratio based on Quran 4:11).</p>
+
+      <h3>3. Dhawu al-Arham (ذوو الأرحام) — Distant Kindred</h3>
+      <p>These are relatives who are neither fixed-share nor residual heirs. They inherit <strong>only if</strong> there are no fixed-share or residual heirs remaining. Examples include maternal uncles, aunts, and their children.</p>
+
+      <h2>Step-by-Step: How to Distribute an Islamic Estate</h2>
+      <p>Follow these steps to correctly distribute an estate according to Shariah:</p>
+
+      <h3>Step 1: Deduct Funeral and Administrative Expenses</h3>
+      <p>From the total estate, first deduct reasonable funeral costs, burial expenses, and any administrative fees for settling the estate.</p>
+
+      <h3>Step 2: Pay Off Debts</h3>
+      <p>All outstanding debts must be paid before distribution — whether owed to people or to Allah (unpaid Zakat, unfulfilled vows, unperformed Hajj).</p>
+
+      <h3>Step 3: Execute the Wasiyyah (Will)</h3>
+      <p>The deceased's will can allocate <strong>up to one-third</strong> of the remaining estate to non-heirs (charity, friends, etc.). The remaining two-thirds goes to the legal heirs.</p>
+
+      <h3>Step 4: Distribute to Fixed-Share Heirs</h3>
+      <p>Calculate and distribute the fixed Quranic shares to all eligible heirs.</p>
+
+      <h3>Step 5: Distribute the Remainder to Residual Heirs</h3>
+      <p>Whatever remains goes to the residual heirs (sons, brothers, etc.). If there are no residual heirs, the remainder is redistributed among fixed-share heirs proportionally (a process called <strong>Al-Awl</strong> or <strong>Al-Radd</strong>, depending on the school of thought).</p>
+
+      <h2>Practical Example: Distributing $360,000</h2>
+      <p>Let us work through a real example. A man passes away leaving:</p>
+
+      <ul>
+        <li><strong>Estate after debts and expenses:</strong> $360,000</li>
+        <li><strong>Heirs:</strong> Wife, 2 daughters, father, mother</li>
+      </ul>
+
+      <h3>Calculating the Shares</h3>
+      <ul>
+        <li><strong>Wife:</strong> 1/8 (because children exist) → $360,000 × 1/8 = <strong>$45,000</strong></li>
+        <li><strong>2 Daughters:</strong> 2/3 shared equally → $360,000 × 2/3 = <strong>$240,000</strong> ($120,000 each)</li>
+        <li><strong>Father:</strong> 1/6 → $360,000 × 1/6 = <strong>$60,000</strong></li>
+        <li><strong>Mother:</strong> 1/6 → $360,000 × 1/6 = <strong>$60,000</strong></li>
+      </ul>
+
+      <div class="bg-gray-100 rounded-xl p-4 my-4 text-center font-mono text-lg">
+        Total shares: 1/8 + 2/3 + 1/6 + 1/6 = 3/24 + 16/24 + 4/24 + 4/4 = 27/24
+      </div>
+
+      <p>The sum exceeds 1 (27/24), so we apply <strong>Al-Awl</strong> (proportional reduction). The base is adjusted from 24 to 27:</p>
+      <ul>
+        <li><strong>Wife:</strong> 3/27 → $360,000 × 3/27 = <strong>$40,000</strong></li>
+        <li><strong>2 Daughters:</strong> 16/27 → $360,000 × 16/27 = <strong>$213,333</strong> ($106,667 each)</li>
+        <li><strong>Father:</strong> 4/27 → $360,000 × 4/27 = <strong>$53,333</strong></li>
+        <li><strong>Mother:</strong> 4/27 → $360,000 × 4/27 = <strong>$53,333</strong></li>
+      </ul>
+      <div class="bg-green-50 border border-green-200 rounded-xl p-4 my-4">
+        <p class="font-bold text-green-800">Total distributed: $40,000 + $213,333 + $53,333 + $53,333 = $360,000 ✓</p>
+      </div>
+
+      <h2>Common Mistakes in Islamic Inheritance</h2>
+      <p>Many Muslim families unknowingly distribute estates incorrectly. Here are the most common errors:</p>
+      <ul>
+        <li>❌ <strong>Ignoring the will limit:</strong> Allocating more than 1/3 to non-heirs without heirs' consent</li>
+        <li>❌ <strong>Excluding female heirs:</strong> Some cultures deny daughters or sisters their rightful share — this is a major sin</li>
+        <li>❌ <strong>Not paying debts first:</strong> Distributing the estate before settling debts</li>
+        <li>❌ <strong>Confusing schools of thought:</strong> Al-Radd (redistribution of surplus) is applied differently across the four madhabs</li>
+        <li>❌ <strong>Forgetting the son-daughter ratio:</strong> A son receives twice the share of a daughter (Quran 4:11)</li>
+        <li>❌ <strong>Assuming grandchildren are excluded:</strong> If a son predeceased the grandfather, his children may still have rights (this varies by madhab)</li>
+      </ul>
+
+      <h2>Who Cannot Inherit in Islam?</h2>
+      <p>There are specific conditions that prevent inheritance:</p>
+      <ul>
+        <li><strong>Difference of religion:</strong> A non-Muslim does not inherit from a Muslim relative, and vice versa (according to the majority opinion)</li>
+        <li><strong>Homicide:</strong> The killer does not inherit from their victim, even if accidental (majority opinion includes accidental killing)</li>
+        <li><strong>Slavery:</strong> A slave does not inherit (historical ruling)</li>
+      </ul>
+
+      <h2>The Importance of Writing an Islamic Will (Wasiyyah)</h2>
+      <p>The Prophet Muhammad ﷺ said: <em>"It is not permissible for any Muslim who has something to bequeath to sleep for two nights except that his will is written and kept ready with him."</em> (Sahih al-Bukhari 2738)</p>
+      <p>An Islamic will should include:</p>
+      <ul>
+        <li>Your debts and who should pay them</li>
+        <li>Bequests up to 1/3 of the estate (to charity, non-heirs, etc.)</li>
+        <li>A declaration that the remaining 2+ thirds will be distributed according to Faraid</li>
+        <li>Appointment of an executor (Wasi) to oversee the distribution</li>
+        <li>Guardianship arrangements for minor children</li>
+      </ul>
+
+      <h2>Related Tools You May Find Useful</h2>
+      <p>Planning your estate involves more than just inheritance. You may also want to explore:</p>
+
+      <ul>
+        <li><a href="/id/tools/zakat-calculator" class="text-blue-600 hover:underline">Zakat Calculator</a> — Ensure your Zakat obligations are met during your lifetime</li>
+        <li><a href="/id/tools/hijri-converter" class="text-blue-600 hover:underline">Hijri Date Converter</a> — Track important dates for estate planning</li>
+        <li><a href="/id/tools/gold-calculator" class="text-blue-600 hover:underline">Gold Calculator</a> — Value your gold assets for accurate estate calculation</li>
+        <li><a href="/id/tools/currency-converter" class="text-blue-600 hover:underline">Currency Converter</a> — Convert assets held in multiple currencies</li>
+      </ul>
+
+      <h2>Frequently Asked Questions (FAQ)</h2>
+
+      <h3>Q1: Can I leave all my money to one person in my will?</h3>
+      <p>No. In Islamic law, you can only bequeath up to <strong>one-third</strong> of your estate through a will, and it cannot go to someone who is already a legal heir (unless other heirs consent). The remaining two-thirds must be distributed according to the fixed Quranic shares.</p>
+
+      <h3>Q2: Do daughters inherit the same as sons?</h3>
+      <p>No. According to Quran 4:11, a son receives <strong>twice the share</strong> of a daughter. This is because men are financially responsible for maintaining their wives, children, and sometimes extended family. The daughter's share is her own — no one can claim it.</p>
+
+      <h3>Q3: What happens if there are no heirs at all?</h3>
+      <p>If no fixed-share, residual, or distant kindred heirs exist, the estate goes to <strong>Bait al-Mal</strong> (the public treasury) for the benefit of the Muslim community. In the absence of a functioning Bait al-Mal, it should be distributed to Islamic charities.</p>
+
+      <h3>Q4: Can I give my house to my daughter while I am alive?</h3>
+      <p>Yes. During your lifetime, you can gift your property to anyone — including your children. However, the majority of scholars recommend <strong>equal treatment</strong> among children in lifetime gifts to avoid injustice. This is separate from inheritance rules, which only apply after death.</p>
+
+      <h3>Q5: What is Al-Awl and Al-Radd?</h3>
+      <p><strong>Al-Awl</strong> (العول) is applied when the total fixed shares exceed 1 (the whole estate). All shares are proportionally reduced. <strong>Al-Radd</strong> (الرد) is applied when fixed shares total less than 1 and there are no residual heirs — the surplus is redistributed among fixed-share heirs proportionally. The application of Al-Radd varies between the four schools of Islamic jurisprudence.</p>
+
+      <h3>Q6: Does a non-Muslim family member inherit from a Muslim?</h3>
+      <p>According to the majority of scholars, a non-Muslim does not inherit from a Muslim relative, and a Muslim does not inherit from a non-Muslim relative. This is based on the hadith: "A Muslim does not inherit from a disbeliever, and a disbeliever does not inherit from a Muslim." (Sahih al-Bukhari)</p>
+
+      <h3>Q7: How do I calculate inheritance if the deceased had debts?</h3>
+      <p>Debts must be paid <strong>first</strong> from the estate before any distribution. This includes money owed to people, unpaid Zakat, unfulfilled vows (Nadhr), and the cost of unperformed Hajj if the deceased was able to perform it. Only the remaining amount is distributed among heirs.</p>
+
+      <h2>Try Our Islamic Inheritance Calculator</h2>
+      <p>Calculating Islamic inheritance manually can be complex — especially when dealing with Al-Awl, multiple heirs, and different scenarios. Use our <a href="/id/tools/inheritance-calculator" class="text-blue-600 hover:underline">free Islamic Inheritance Calculator</a> to get accurate, Shariah-compliant results in seconds. Simply enter the estate value and select the heirs, and the calculator will compute every share automatically.</p>`,
+  },
+];
 export { idBlogPosts };
