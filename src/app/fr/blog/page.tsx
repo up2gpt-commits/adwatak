@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllEnPosts } from "@/lib/blog-en";
+import { getAllFRPosts } from "@/lib/blog-fr";
 
 export const metadata: Metadata = {
   title: "Blog — Adawatak",
@@ -30,8 +30,8 @@ const EN_CONTENT_CLUSTERS: { label: string; categories: string[]; description: s
   },
 ];
 
-export default function EnBlogPage() {
-  const posts = getAllEnPosts();
+export default function FrBlogPage() {
+  const posts = getAllFRPosts();
 
   const clustered = EN_CONTENT_CLUSTERS.map((cluster) => ({
     ...cluster,

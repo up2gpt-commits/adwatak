@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://adwatak.cloud";
+  const today = "2026-06-22";
 
   const locales = ["", "en", "tr", "id", "fr"] as const;
 
@@ -40,6 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "food-calorie-analyzer", "umrah-calculator", "fidyah-kaffarah",
     "encryption-tool", "percentage-calculator",
     "temperature-converter", "mosquito-repellent",
+    "ideal-weight", "image-to-pdf", "invoice-generator",
+    "keyword-research", "pixel-converter",
+    "tasbeeh-counter", "timezone-converter", "unit-converter", "uuid-generator",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
@@ -57,8 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const enBlogSlugs = [
     "how-to-calculate-zakat", "how-to-calculate-mortgage",
     "simple-vs-compound-interest", "best-free-arabic-tools-2026",
-    "smart-money-moves-2026-personal-finance-guide",
-    "boost-productivity-free-online-tools-2026",
   ];
   const trBlogSlugs = ["adwatak-nedir-2026"];
   const idBlogSlugs = ["apa-itu-adwatak"];
@@ -79,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
       entries.push({
         url,
-        lastModified: "2026-06-12",
+        lastModified: today,
         changeFrequency: path === "" ? "daily" as const : "weekly" as const,
         priority: path === "" ? 1.0 : path === "/en" || path === "/tr" || path === "/id" || path === "/fr" ? 0.9 : 0.8,
         alternates: { languages: alternates },
@@ -91,7 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       for (const catPath of categoryPaths) {
         entries.push({
           url: `${baseUrl}${catPath}`,
-          lastModified: "2026-06-12",
+          lastModified: today,
           changeFrequency: "weekly" as const,
           priority: 0.7,
         });
@@ -118,7 +120,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
       entries.push({
         url,
-        lastModified: "2026-06-12",
+        lastModified: today,
         changeFrequency: "weekly" as const,
         priority: toolLocale === "" ? 0.9 : 0.8,
         alternates: { languages: alternates },
@@ -147,7 +149,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
       entries.push({
         url,
-        lastModified: "2026-06-12",
+        lastModified: today,
         changeFrequency: "monthly" as const,
         priority: blogLocale === "" ? 0.7 : 0.6,
         ...(Object.keys(alternates).length > 0 ? { alternates: { languages: alternates } } : {}),
