@@ -41,9 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "food-calorie-analyzer", "umrah-calculator", "fidyah-kaffarah",
     "encryption-tool", "percentage-calculator",
     "temperature-converter", "mosquito-repellent",
-    "ideal-weight", "image-to-pdf", "invoice-generator",
-    "keyword-research", "pixel-converter",
-    "tasbeeh-counter", "timezone-converter", "unit-converter", "uuid-generator",
+    "image-to-pdf", "invoice-generator",
+    "keyword-research",
+    "tasbeeh-counter", "unit-converter", "uuid-generator",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
