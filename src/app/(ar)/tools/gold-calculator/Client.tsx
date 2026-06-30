@@ -7,12 +7,12 @@ import StructuredData, {
   faqSchema,
   breadcrumbSchema,
   howToSchema,
-} from "../../../../components/StructuredData";
-import Breadcrumb from "../../../../components/Breadcrumb";
-import ShareButtons from "../../../../components/ShareButtons";
-import FAQSection from "../../../../components/FAQSection";
-import RelatedTools from "../../../../components/RelatedTools";
-import SEOContent from "../../../../components/SEOContent";
+} from "../../../components/StructuredData";
+import Breadcrumb from "../../../components/Breadcrumb";
+import ShareButtons from "../../../components/ShareButtons";
+import FAQSection from "../../../components/FAQSection";
+import RelatedTools from "../../../components/RelatedTools";
+import SEOContent from "../../../components/SEOContent";
 
 function fmt(n: number) {
   return n.toLocaleString("ar-SA", { maximumFractionDigits: 2 });
