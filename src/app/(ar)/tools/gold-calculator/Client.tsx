@@ -15,7 +15,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 
 function fmt(n: number) {
-  return n.toLocaleString("ar-SA", { maximumFractionDigits: 2 });
+  return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }
 
 // ─── Types ─────────────────────────────────────────────────
@@ -102,7 +102,7 @@ function PriceBadge({ label, symbol, value, color }: { label: string; symbol: st
   return (
     <div className={`rounded-xl p-4 text-center border ${color}`}>
       <p className="text-xs font-medium opacity-70 mb-1">{label}</p>
-      <p className="text-xl font-extrabold tracking-tight">{symbol}{fmt(value)}</p>
+      <p className="text-xl font-extrabold tracking-tight" dir="ltr">{symbol}{fmt(value)}</p>
       <p className="text-[10px] opacity-50">للجرام عيار 24</p>
     </div>
   );
@@ -291,7 +291,7 @@ export default function Client() {
                   </table>
                 </div>
 
-                <p className="text-xs text-[#A09080]">آخر تحديث: {new Date(price.updatedAt).toLocaleString("ar-SA")} · الصرف: 1 دولار = {price.fx.usdToSar} ريال / {fmt(price.fx.usdToEgp)} جنيه</p>
+                <p className="text-xs text-[#A09080]" dir="ltr">آخر تحديث: {new Date(price.updatedAt).toLocaleString("ar-SA")} · الصرف: 1 دولار = {price.fx.usdToSar} ريال / {fmt(price.fx.usdToEgp)} جنيه</p>
               </>
             ) : (
               <div className="text-center py-10 text-red-400 text-sm">⚠️ فشل تحميل الأسعار. تحقق من اتصالك.</div>
@@ -408,9 +408,9 @@ export default function Client() {
                   </div>
                 </div>
                 {zResult.zakatDue > 0 ? (
-                  <p className="text-xs text-[#A09080]">النصاب: ~85 جرام عيار 24 = ${fmt(price.pricePerGram24k.usd * 85)}. قيمة ذهبك (${fmt(zResult.goldValue)}) تتجاوز النصاب — الزكاة واجبة.</p>
+                  <p className="text-xs text-[#A09080]" dir="ltr">النصاب: ~85 جرام عيار 24 = ${fmt(price.pricePerGram24k.usd * 85)}. قيمة ذهبك (${fmt(zResult.goldValue)}) تتجاوز النصاب — الزكاة واجبة.</p>
                 ) : (
-                  <p className="text-xs text-[#A09080]">قيمة ذهبك أقل من النصاب (~85 جرام عيار 24 = ${fmt(price.pricePerGram24k.usd * 85)}). لا زكاة واجبة.</p>
+                  <p className="text-xs text-[#A09080]" dir="ltr">قيمة ذهبك أقل من النصاب (~85 جرام عيار 24 = ${fmt(price.pricePerGram24k.usd * 85)}). لا زكاة واجبة.</p>
                 )}
               </div>
             )}
