@@ -307,7 +307,7 @@ export default function Client() {
       />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">🥇 Gold Price &amp; Craftsmanship Calculator</h1>
+        <h1 className="text-2xl font-extrabold mb-1">🥇 Prix de l'Or &amp; Calculateur de Fabrication</h1>
         <p className="text-sm text-gray-500 mb-6">
           Live gold prices, making charge analysis, and Zakat calculator
         </p>
@@ -315,10 +315,10 @@ export default function Client() {
         {/* ── Tab Navigation ── */}
         <div className="flex gap-2 mb-6 border-b border-gray-100 pb-2 overflow-x-auto">
           {[
-            { id: "price" as TabType, label: "📊 Live Price" },
-            { id: "craftsmanship" as TabType, label: "🔧 Craftsmanship" },
-            { id: "zakat" as TabType, label: "🕌 Gold Zakat" },
-            { id: "history" as TabType, label: "📈 Price History" },
+            { id: "price" as TabType, label: "📊 Prix Direct" },
+            { id: "craftsmanship" as TabType, label: "🔧 Fabrication" },
+            { id: "zakat" as TabType, label: "🕌 Zakat Or" },
+            { id: "history" as TabType, label: "📈 Historique" },
           ].map((tab) => (
             <button
               key={tab.id}
