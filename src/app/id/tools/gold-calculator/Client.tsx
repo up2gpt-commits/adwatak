@@ -1,18 +1,720 @@
-"use client";import { useState } from "react";import StructuredData, { speakableSchema, toolSchema, faqSchema, breadcrumbSchema,howToSchema } from "../../../components/StructuredData";import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from "../../../components/ShareButtons";import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";function fmt(n: number) { return n.toLocaleString("en-US", { maximumFractionDigits: 2 }); }const faqs = [
-  { question: "Bagaimana harga emas ditentukan?", answer: "Harga spot emas berubah setiap detik selama jam pasar (24 jam hari kerja). Ditetapkan oleh London Bullion Market Association (LBMA). Premi: emas batangan 0,5-1% di atas spot, koin 2-5%, perhiasan 20-100%. Kalkulator kami menggunakan input harga langsung atau manual." },
-  { question: "Penjelasan kemurnian emas", answer: "24K = 99,9% emas murni (kemurnian 999). 22K = 91,7% emas. 21K = 87,5%. 18K = 75%. 14K = 58,3%. 10K = 41,7%. 24K murni tetapi lunak — perhiasan menggunakan 18K/14K/22K. Hitung nilai: berat × kemurnian × harga/gram." },
-  { question: "Apa yang mempengaruhi harga emas?", answer: "Inflasi (emas adalah lindung nilai), suku bunga (lebih rendah = lebih baik untuk emas), kekuatan USD (dolar lemah = emas kuat), ketidakpastian geopolitik (perang, pemilu), pembelian bank sentral (China, India, Rusia membeli lebih banyak), permintaan perhiasan (musim pernikahan India)." },
-  { question: "Haruskah saya berinvestasi di emas?", answer: "Emas adalah penyimpan nilai, bukan investasi pertumbuhan. Imbal hasil historis ~8% vs saham ~10% dalam jangka panjang. Penggunaan terbaik: 5-10% portofolio sebagai lindung nilai, perlindungan inflasi, pelestarian kekayaan. Jangan menaruh semua tabungan di emas." },
-  { question: "Konversi gram emas ke ons?", answer: "1 troy ons = 31,1035 gram. 1 gram = 0,03215 troy ons. 1 kg = 32,15 troy ons. Kalkulator kami mengonversi semua satuan. Sebagian besar harga emas global dikutip per troy ons. Harga lokal sering per gram." },
-  { question: "Apa perbedaan antara harga spot dan harga eceran?", answer: "Spot = harga emas mentah di pasar global. Eceran = yang sebenarnya Anda bayar (spot + premi + markup + pajak). Menjual: Anda mendapatkan spot dikurangi spread dealer (1-5%). Emas batangan memiliki spread lebih rendah daripada koin atau perhiasan." },
-  { question: "Di mana membeli emas dengan aman?", answer: "Dealer terkemuka: APMEX, JM Bullion, SD Bullion (AS). Toko koin lokal. Bank (beberapa negara). Hindari: pegadaian, iklan baris online, dealer tidak terdaftar. Beli dari pemurni terakreditasi LBMA. Simpan di brankas bank atau brankas rumah." },
-  { question: "Apakah membeli perhiasan emas investasi yang baik?", answer: "Tidak — perhiasan memiliki markup tinggi (20-100%) untuk desain dan tenaga kerja. Anda kehilangan itu saat menjual. Lebih baik: emas batangan atau koin untuk investasi, perhiasan untuk dipakai. Jika membeli perhiasan, negosiasikan 'biaya pembuatan' (bisa 5-20% dari nilai)." },
-  { question: "Apa itu ETF emas?", answer: "Dana yang diperdagangkan di bursa yang memegang emas fisik. GLD dan IAU populer. Anda memiliki saham yang mewakili emas tanpa menyimpannya. Premi lebih rendah (biaya 0,1-0,4%), sangat likuid, mudah dijual. Lebih baik daripada fisik untuk sebagian besar investor." },
-  { question: "Bagaimana cara menjual emas?", answer: "Periksa harga spot terlebih dahulu. Dapatkan penawaran dari 3+ pembeli. Spread dealer: 1-3% untuk batangan, 3-5% untuk koin, 10-30% untuk perhiasan. Pegadaian menawarkan harga terburuk. Dealer online menawarkan harga terbaik tetapi lebih lambat. Nilai lebur ≠ nilai eceran perhiasan." },
-  { question: "Apa itu rasio emas terhadap perak?", answer: "Harga emas / harga perak. Rata-rata historis ~60:1. Saat ini bervariasi 75-90:1. Ketika rasio tinggi, perak mungkin undervalued terhadap emas. Beberapa investor berdagang antara keduanya berdasarkan rasio. Bukan alat penentu waktu yang andal." },
-  { question: "Aturan pajak emas?", answer: "AS: tarif pajak barang koleksi (maks 28%) untuk emas fisik yang dimiliki >1 tahun. Jangka pendek: tarif pendapatan biasa. ETF emas dimiliki >1 tahun: tarif barang koleksi 28%. Emas IRA: dikenakan pajak saat penarikan sebagai pendapatan biasa. Konsultasikan dengan profesional pajak." }
-];const relatedTools = [  { title: "Kalkulator Zakat", icon: "☪️", href: "/id/tools/zakat-calculator" },  { title: "Konverter Mata Uang", icon: "💱", href: "/id/tools/currency-converter" },  { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },  { title: "Bunga Majemuk", icon: "📈", href: "/id/tools/compound-interest" },  { title: "Margin Laba", icon: "📐", href: "/id/tools/profit-margin" },  { title: "Kalkulator PPN", icon: "🏛️", href: "/id/tools/vat-calculator" },];const seoContent = [  "Kalkulator Emas kami mengonversi berat antara gram, ons, dan kilogram serta menghitung nilai berdasarkan harga emas per gram saat ini. Masukkan kemurnian emas (24K, 22K, 21K, 18K, 14K) untuk mendapatkan nilai yang akurat. Cocok untuk investor, perhiasan, dan siapa pun yang membeli atau menjual emas.",  "Contoh: 50 gram emas 22K pada harga $70/gram. Berat emas murni = 50 × 0.917 = 45.85g. Nilai = 45.85 × $70 = $3,209. 50g yang sama dalam 18K: berat murni = 37.5g, nilai = $2,625. Kemurnian sangat memengaruhi nilai — selalu verifikasi sebelum membeli.",  "Emas diukur dalam troy ons (31.1035g), bukan ons standar (28.3495g). 1 kg emas = 32.15 troy ons. Pada harga $2,000/oz, 1 kg = $64,300. Ukuran batangan emas standar: 1g, 5g, 10g, 20g, 1oz (31.1g), 100g, 1kg, 400oz (good delivery bar = ~$800K).",  "Emas telah menjadi penyimpan nilai selama 5,000+ tahun. Bank sentral menyimpan 35,000+ ton emas. AS memegang paling banyak: 8,133 ton. Emas terbatas — hanya ~200,000 ton yang pernah ditambang, ~3,000 ton ditambang setiap tahun. Kelangkaan ini mendasari nilainya.",  "Terkait: Gunakan Kalkulator Zakat kami jika Anda perlu menghitung zakat 2.5% atas kepemilikan emas. Kalkulator Waris membantu distribusi aset emas. Alat Bunga Majemuk membandingkan pengembalian jangka panjang emas vs investasi lainnya.",  "Harga emas hari ini + kemurnian + berat = nilai. Matematika sederhana, tetapi premi dan spread dealer mengubah harga transaksi sebenarnya. Gunakan kalkulator kami untuk nilai mentah, lalu tambahkan 1-3% untuk premi dealer tipikal saat membeli."];export default function Client() {  const [weight, setWeight] = useState("50");  const [unit, setUnit] = useState<"g" | "oz" | "kg">("g");  const [purity, setPurity] = useState("22");  const [price, setPrice] = useState("70");  const [result, setResult] = useState<{ pure_weight: number; value: number; total_weight: number } | null>(null);  const calculate = () => {    const w = parseFloat(weight), p = parseFloat(purity) / 24, pr = parseFloat(price);    if (w <= 0 || p <= 0 || pr <= 0) return;    const grams = unit === "g" ? w : unit === "oz" ? w * 31.1035 : w * 1000;    setResult({ total_weight: grams, pure_weight: grams * p, value: grams * p * pr });  };  const schemaName = "Kalkulator Emas";const schemaDesc = `Online Gold Calculator - free tool`;const schemaCategory = "Utility";const schemaUrl = "https://adwatak.cloud/id/tools/gold-calculator";const breadcrumbItems = [  { name: "Home", url: "https://adwatak.cloud/id" },  { name: "Financial Calculators", url: "https://adwatak.cloud/id/category/calculators" },  { name: "Kalkulator Emas", url: "https://adwatak.cloud/id/tools/gold-calculator" },];return (    <div className="max-w-[760px] mx-auto">        <StructuredData data={toolSchema(schemaName, schemaDesc, schemaUrl, 'en', schemaCategory)} />        <StructuredData data={faqSchema(faqs)} />        <StructuredData data={breadcrumbSchema(breadcrumbItems)} />{/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Cara menggunakan alat ini", "Free online tool. Works directly in your browser. No registration required.", [{name:"Buka alat",text:"Arahkan ke halaman alat ini di Adawatak"},{name:"Masukkan data Anda",text:"Isi kolom yang diperlukan"},{name:"Dapatkan hasil",text:"Klik tombol hitung atau hasilkan"},{name:"Gunakan atau bagikan",text:"Salin, unduh, atau bagikan hasilnya"}],"kurang dari satu menit","id")} />
-      {/* GEO: Speakable — AI/voice engines */}
-      <StructuredData data={speakableSchema(["h1","h2","main"])} />
-<Breadcrumb category="Kalkulator Keuangan" categorySlug="calculators" toolName="Kalkulator Emas" />      <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">        <h1 className="text-2xl font-extrabold mb-1">🥇 Kalkulator Emas</h1>        <p className="text-sm text-gray-500 mb-6">Hitung nilai emas berdasarkan berat, kemurnian, dan harga</p>        <div className="flex gap-2 mb-4">          {([{ k: "g", l: "Grams" }, { k: "oz", l: "Ounces" }, { k: "kg", l: "KG" }] as const).map((u) => (<button key={u.k} onClick={() =>setUnit(u.k)} className={`px-4 py-2 rounded-full text-sm font-semibold cursor-pointer border-none ${unit === u.k ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600"}`}>{u.l}</button>))}        </div>        <div className="mb-4"><label className="block text-sm font-semibold text-gray-700 mb-1.5">Berat</label><input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="50" /></div>        <div className="mb-4"><label className="block text-sm font-semibold text-gray-700 mb-1.5">Kemurnian Emas</label>          <select value={purity} onChange={(e) => setPurity(e.target.value)} className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white">            <option value="24">24K (99.9%)</option>            <option value="22">22K (91.7%)</option>            <option value="21">21K (87.5%)</option>            <option value="18">18K (75%)</option>            <option value="14">14K (58.3%)</option>            <option value="10">10K (41.7%)</option>          </select>        </div>        <div className="mb-4"><label className="block text-sm font-semibold text-gray-700 mb-1.5">Harga per Gram ($)</label><input type="number" value={price} onChange={(e) => setPrice(e.target.value)} step="0.01" className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="70" /></div>        <button onClick={calculate} className="bg-blue-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer">Hitung</button>      </div>      {result && (        <div className="grid grid-cols-3 gap-3 mb-6">          <div className="bg-yellow-50 rounded-xl p-5 text-center border border-yellow-300"><p className="text-xs text-yellow-700 mb-1">Total Weight</p><p className="text-xl font-extrabold text-yellow-900">{fmt(result.total_weight)}g</p></div>          <div className="bg-blue-50 rounded-xl p-5 text-center border border-blue-200"><p className="text-xs text-blue-600 mb-1">Pure Gold</p><p className="text-xl font-extrabold text-blue-900">{fmt(result.pure_weight)}g</p></div>          <div className="bg-green-50 rounded-xl p-5 text-center border border-green-200"><p className="text-xs text-green-600 mb-1">Value</p><p className="text-xl font-extrabold text-green-900">${fmt(result.value)}</p></div>        </div>      )}      <SEOContent content={seoContent} />      <FAQSection faqs={faqs} />      <RelatedTools tools={relatedTools} />    <ShareButtons lang="id" />    </div>  );}
+"use client";
+
+import { useState, useEffect } from "react";
+import StructuredData, {
+  speakableSchema,
+  toolSchema,
+  faqSchema,
+  breadcrumbSchema,
+  howToSchema,
+} from "../../../components/StructuredData";
+import Breadcrumb from "../../../components/Breadcrumb";
+import ShareButtons from "../../../components/ShareButtons";
+import FAQSection from "../../../components/FAQSection";
+import RelatedTools from "../../../components/RelatedTools";
+import SEOContent from "../../../components/SEOContent";
+
+function fmt(n: number) {
+  return n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+}
+
+function fmtCompact(n: number) {
+  if (n >= 1000) return (n / 1000).toFixed(1) + "K";
+  return n.toFixed(2);
+}
+
+// ─── Types ─────────────────────────────────────────────────
+interface GoldPrice {
+  priceUsdPerOz: number;
+  pricePerGram24k: { usd: number; sar: number; egp: number };
+  karatPrices: { karat: number; usd: number; sar: number; egp: number }[];
+  fx: { usdToSar: number; usdToEgp: number };
+  updatedAt: string;
+}
+
+interface HistoryEntry {
+  date: string;
+  price: number;
+}
+
+type Currency = "usd" | "sar" | "egp";
+type TabType = "price" | "craftsmanship" | "zakat" | "history";
+
+const CURRENCY_META: Record<Currency, { symbol: string; label: string }> = {
+  usd: { symbol: "$", label: "USD" },
+  sar: { symbol: "﷼", label: "SAR" },
+  egp: { symbol: "E£", label: "EGP" },
+};
+
+const KARAT_META: Record<number, { purity: string; fraction: number }> = {
+  24: { purity: "99.9%", fraction: 1 },
+  22: { purity: "91.7%", fraction: 22 / 24 },
+  21: { purity: "87.5%", fraction: 21 / 24 },
+  18: { purity: "75%", fraction: 18 / 24 },
+};
+
+const TAX_RATE = 0.15; // 15% VAT
+const BULLION_TAX = 0.05; // 5% for bullion
+const RESALE_RATE = 0.97; // 97% of spot on resale
+
+// Craftsmanship thresholds (per gram)
+const THRESHOLD_COMPETITIVE = 45;
+const THRESHOLD_FAIR = 75;
+const THRESHOLD_COMPARE = 110;
+
+const faqs = [{"question": "Bagaimana harga emas dihitung?", "answer": "Harga spot emas ditentukan oleh London Bullion Market Association (LBMA). Alat kami mengambil harga langsung dan mengonversinya ke USD, SAR (dipatok di 3.75), dan EGP (kurs langsung). Harga per gram: ons ÷ 31.1035 × (karat ÷ 24)."}, {"question": "Apa itu biaya pembuatan (making charge)?", "answer": "Biaya pembuatan adalah biaya dealer di atas nilai emas murni: tenaga kerja, desain, pemasaran, dan laba. Kalkulator kami membandingkan total harga dealer dengan nilai emas murni untuk menentukan biaya pembuatan per gram — lalu memberi tahu Anda apakah harga kompetitif (<$45/g), wajar ($45-75), perlu perbandingan ($75-110), atau perlu negosiasi (>$110)."}, {"question": "Mengapa barang impor lebih mahal?", "answer": "Perhiasan emas impor dikenakan bea masuk tambahan. Kalkulator kami menerapkan pengali 1.46× pada biaya pembuatan untuk barang impor. Barang kecil di bawah 3g mendapat pengali 1.3×, di bawah 10g mendapat 1.15×."}, {"question": "Apa perbedaan 24K, 22K, 21K, dan 18K?", "answer": "24K = 99.9% emas murni — lunak, tidak ideal untuk perhiasan. 22K (91.7%) umum untuk koin dan batangan. 21K (87.5%) populer di perhiasan Teluk. 18K (75%) standar dunia untuk perhiasan halus — lebih keras dan tahan lama."}, {"question": "Bagaimana menghitung Zakat emas?", "answer": "Zakat Emas adalah 2.5% dari nilai pasar emas yang Anda miliki (jika melebihi Nisab — ~85g emas 24K). Kalkulator Zakat kami membantu: masukkan berat dan karat emas Anda, maka akan muncul Zakat yang wajib dibayarkan."}, {"question": "Apa yang memengaruhi harga emas harian?", "answer": "Harga emas dipengaruhi oleh: kekuatan USD (korelasi terbalik), suku bunga (rendah = emas tinggi), ekspektasi inflasi, ketegangan geopolitik, pembelian bank sentral, permintaan perhiasan musim pernikahan."}];
+
+const relatedTools = [
+  { title: "Kalkulator Zakat", icon: "🕌", href: "/id/tools/zakat-calculator" },
+  { title: "Konverter Mata Uang", icon: "💱", href: "/id/tools/currency-converter" },
+  { title: "Profit Margin", icon: "📈", href: "/id/tools/profit-margin" },
+  { title: "Kalkulator EMI", icon: "🏦", href: "/id/tools/emi-calculator" },
+  { title: "Kalkulator PPN", icon: "🏛️", href: "/id/tools/vat-calculator" },
+  { title: "Bunga Majemuk", icon: "📊", href: "/id/tools/compound-interest" },
+];
+
+const seoContent = ["Selamat datang di Kalkulator Harga Emas & Biaya Pembuatan di adwatak.cloud — alat lengkap Anda untuk melacak harga emas langsung dalam USD, SAR, dan EGP, menghitung biaya pembuatan, dan memperkirakan Zakat. Baik Anda membeli perhiasan di Riyadh, berinvestasi batangan emas, atau memeriksa kurs hari ini di Kairo, dapatkan kalkulasi akurat instan berdasarkan data pasar real-time dari sumber LBMA.", "Kalkulator Biaya Pembuatan adalah fitur unggulan: masukkan berat, karat, dan total harga yang ditawarkan dealer — alat kami langsung menghitung nilai emas murni, pajak (15% standar atau 5% untuk emas batangan), dan biaya pembuatan per gram. Sistem penilaian cerdas memberi tahu Anda apakah harga kompetitif, wajar, perlu perbandingan, atau perlu negosiasi.", "Lacak tren harga emas 30 hari dengan grafik riwayat interaktif kami. Gunakan kalkulator Zakat untuk menentukan kewajiban Zakat emas tahunan Anda. Semua perhitungan menghormati konvensi pasar lokal: SAR dipatok di 3.75/USD, kurs EGP diperbarui langsung."];
+
+// ─── Price Bar Component ──────────────────────────────────
+function PriceBadge({
+  label,
+  symbol,
+  value,
+  color,
+}: {
+  label: string;
+  symbol: string;
+  value: number;
+  color: string;
+}) {
+  return (
+    <div
+      className={`rounded-xl p-4 text-center border ${color}`}
+    >
+      <p className="text-xs font-medium opacity-70 mb-1">{label}</p>
+      <p className="text-xl font-extrabold tracking-tight">
+        {symbol}
+        {fmt(value)}
+      </p>
+      <p className="text-[10px] opacity-50">per gram 24K</p>
+    </div>
+  );
+}
+
+// ─── Simple Bar Chart ─────────────────────────────────────
+function MiniChart({ data }: { data: HistoryEntry[] }) {
+  if (!data.length) return null;
+  const prices = data.map((d) => d.price);
+  const max = Math.max(...prices);
+  const min = Math.min(...prices);
+  const range = max - min || 1;
+
+  // Last 14 points
+  const recent = data.slice(-14);
+
+  return (
+    <div className="flex items-end gap-1 h-32 mt-2">
+      {recent.map((d, i) => {
+        const heightPct = ((d.price - min) / range) * 100;
+        return (
+          <div key={i} className="flex-1 flex flex-col items-center">
+            <div
+              className="w-full rounded-t bg-gradient-to-t from-amber-500 to-yellow-400"
+              style={{ height: `${Math.max(heightPct, 5)}%` }}
+              title={`${d.date}: $${fmt(d.price)}`}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─── Main Tool Component ─────────────────────────────────
+export default function Client() {
+  const [price, setPrice] = useState<GoldPrice | null>(null);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [currency, setCurrency] = useState<Currency>("usd");
+  const [activeTab, setActiveTab] = useState<TabType>("price");
+  const [loading, setLoading] = useState(true);
+  const [hLoading, setHLoading] = useState(false);
+
+  // Craftsmanship calculator state
+  const [cWeight, setCWeight] = useState("");
+  const [cKarat, setCKarat] = useState("21");
+  const [cDealerPrice, setCDealerPrice] = useState("");
+  const [cImported, setCImported] = useState(false);
+  const [cResult, setCResult] = useState<{
+    rawValue: number;
+    tax: number;
+    makingCharge: number;
+    makingPerGram: number;
+    verdict: string;
+    verdictColor: string;
+  } | null>(null);
+
+  // Zakat calculator state
+  const [zWeight, setZWeight] = useState("");
+  const [zKarat, setZKarat] = useState("24");
+  const [zResult, setZResult] = useState<{
+    goldValue: number;
+    zakatDue: number;
+  } | null>(null);
+
+  // Fetch price
+  const fetchPrice = async () => {
+    try {
+      const res = await fetch("/api/gold-price", { signal: AbortSignal.timeout(8000) });
+      if (res.ok) {
+        const data = await res.json();
+        setPrice(data);
+      }
+    } catch {
+      // silent
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchHistory = async () => {
+    if (history.length > 0) return;
+    setHLoading(true);
+    try {
+      const res = await fetch("/api/gold-price/history", {
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setHistory(data);
+      }
+    } catch {
+      // silent
+    } finally {
+      setHLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPrice();
+    // Refresh every 120 seconds
+    const interval = setInterval(fetchPrice, 120_000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Craftsmanship calculation
+  const calcCraftsmanship = () => {
+    const weight = parseFloat(cWeight);
+    const karat = parseInt(cKarat);
+    const dealerPrice = parseFloat(cDealerPrice);
+    if (!weight || !dealerPrice || weight <= 0 || dealerPrice <= 0) return;
+
+    const p = price!;
+    const perGramUsd = p.pricePerGram24k.usd * (karat / 24);
+    const rawValue = perGramUsd * weight;
+
+    // Tax: 15% standard, 5% for bullion (24K only, and user can specify)
+    const taxRate = karat === 24 ? BULLION_TAX : TAX_RATE;
+    const tax = rawValue * taxRate;
+
+    // Making charge = dealer price - raw value - tax
+    const makingCharge = dealerPrice - rawValue - tax;
+    const makingPerGram = makingCharge / weight;
+
+    // Adjustments
+    let adjustedMakingPerGram = makingPerGram;
+    if (cImported) adjustedMakingPerGram /= 1.46;
+    if (weight < 3) adjustedMakingPerGram /= 1.3;
+    else if (weight < 10) adjustedMakingPerGram /= 1.15;
+
+    let verdict: string;
+    let verdictColor: string;
+    if (adjustedMakingPerGram <= THRESHOLD_COMPETITIVE) {
+      verdict = "✅ Competitive — excellent price";
+      verdictColor = "text-green-700 bg-green-50 border-green-200";
+    } else if (adjustedMakingPerGram <= THRESHOLD_FAIR) {
+      verdict = "👍 Fair — reasonable price";
+      verdictColor = "text-blue-700 bg-blue-50 border-blue-200";
+    } else if (adjustedMakingPerGram <= THRESHOLD_COMPARE) {
+      verdict = "🔍 Needs comparison — shop around";
+      verdictColor = "text-amber-700 bg-amber-50 border-amber-200";
+    } else {
+      verdict = "💬 Needs negotiation — high markup";
+      verdictColor = "text-red-700 bg-red-50 border-red-200";
+    }
+
+    setCResult({
+      rawValue,
+      tax,
+      makingCharge,
+      makingPerGram,
+      verdict,
+      verdictColor,
+    });
+  };
+
+  // Zakat calculation
+  const calcZakat = () => {
+    const weight = parseFloat(zWeight);
+    const karat = parseInt(zKarat);
+    if (!weight || weight <= 0) return;
+
+    const p = price!;
+    const perGramUsd = p.pricePerGram24k.usd * (karat / 24);
+    const goldValue = perGramUsd * weight;
+    // Nisab: ~85g of 24K gold
+    const nisab = price!.pricePerGram24k.usd * 85;
+    const zakatDue = goldValue >= nisab ? goldValue * 0.025 : 0;
+
+    setZResult({ goldValue, zakatDue });
+  };
+
+  const cur = CURRENCY_META[currency];
+  const symbol = cur.symbol;
+  const showPrice = (v: { usd: number; sar: number; egp: number }) => {
+    if (currency === "sar") return v.sar;
+    if (currency === "egp") return v.egp;
+    return v.usd;
+  };
+
+  return (
+    <>
+      <StructuredData
+        data={howToSchema(
+          "How to use the gold price and craftsmanship calculator",
+          "Free online tool. Works directly in your browser. No registration required.",
+          [
+            { name: "View live price", text: "See current 24K gold price in USD, SAR, or EGP" },
+            { name: "Check all karats", text: "View per-gram prices for 24K, 22K, 21K, and 18K" },
+            {
+              name: "Calculate craftsmanship",
+              text: "Enter weight, karat, dealer price, and item type to get making charge and verdict",
+            },
+            {
+              name: "Calculate Zakat",
+              text: "Enter your gold weight and karat to determine annual Zakat obligation",
+            },
+          ],
+          "less than a minute",
+          "en"
+        )}
+      />
+      <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
+
+      <Breadcrumb
+        category="Financial Calculators"
+        categorySlug="calculators"
+        toolName="Gold Calculator"
+      />
+
+      <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
+        <h1 className="text-2xl font-extrabold mb-1">🥇 Gold Price &amp; Craftsmanship Calculator</h1>
+        <p className="text-sm text-gray-500 mb-6">
+          Live gold prices, making charge analysis, and Zakat calculator
+        </p>
+
+        {/* ── Tab Navigation ── */}
+        <div className="flex gap-2 mb-6 border-b border-gray-100 pb-2 overflow-x-auto">
+          {[
+            { id: "price" as TabType, label: "📊 Live Price" },
+            { id: "craftsmanship" as TabType, label: "🔧 Craftsmanship" },
+            { id: "zakat" as TabType, label: "🕌 Gold Zakat" },
+            { id: "history" as TabType, label: "📈 Price History" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => {
+                setActiveTab(tab.id);
+                if (tab.id === "history") fetchHistory();
+              }}
+              className={`px-4 py-2 rounded-full text-sm font-semibold cursor-pointer border-none whitespace-nowrap ${
+                activeTab === tab.id
+                  ? "bg-amber-600 text-white"
+                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* ── Currency Toggle ── */}
+        <div className="flex gap-2 mb-6">
+          {(["usd", "sar", "egp"] as Currency[]).map((c) => (
+            <button
+              key={c}
+              onClick={() => setCurrency(c)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border-none ${
+                currency === c
+                  ? "bg-gray-800 text-white"
+                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              }`}
+            >
+              {CURRENCY_META[c].label}
+            </button>
+          ))}
+        </div>
+
+        {/* ── TAB: Live Price ── */}
+        {activeTab === "price" && (
+          <div>
+            {loading ? (
+              <div className="text-center py-10 text-gray-400 text-sm">Loading live prices...</div>
+            ) : price ? (
+              <>
+                {/* Price Badges */}
+                <div className="grid grid-cols-3 gap-3 mb-6">
+                  <PriceBadge
+                    label="24K / Gram"
+                    symbol={symbol}
+                    value={showPrice(price.pricePerGram24k)}
+                    color="border-amber-200 bg-amber-50 text-amber-900"
+                  />
+                  <PriceBadge
+                    label="Ounce (24K)"
+                    symbol="$"
+                    value={price.priceUsdPerOz}
+                    color="border-yellow-200 bg-yellow-50 text-yellow-900"
+                  />
+                  <PriceBadge
+                    label="Ounce → SAR"
+                    symbol="﷼"
+                    value={price.priceUsdPerOz * price.fx.usdToSar}
+                    color="border-green-200 bg-green-50 text-green-900"
+                  />
+                </div>
+
+                {/* All Karats Table */}
+                <h2 className="text-lg font-bold mb-3">💎 Price Per Gram by Karat</h2>
+                <div className="overflow-x-auto mb-6">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-gray-200">
+                        <th className="text-left py-2 font-semibold">Karat</th>
+                        <th className="text-left py-2 font-semibold">Purity</th>
+                        <th className="text-right py-2 font-semibold">USD</th>
+                        <th className="text-right py-2 font-semibold">SAR</th>
+                        <th className="text-right py-2 font-semibold">EGP</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {price.karatPrices.map((k) => (
+                        <tr key={k.karat} className="border-b border-gray-100">
+                          <td className="py-2 font-bold">{k.karat}K</td>
+                          <td className="py-2 text-gray-500">
+                            {KARAT_META[k.karat]?.purity}
+                          </td>
+                          <td className="py-2 text-right font-mono">${fmt(k.usd)}</td>
+                          <td className="py-2 text-right font-mono">﷼{fmt(k.sar)}</td>
+                          <td className="py-2 text-right font-mono">E£{fmt(k.egp)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Last Updated */}
+                <p className="text-xs text-gray-400">
+                  Last updated: {new Date(price.updatedAt).toLocaleString("id-ID")} · FX: 1 USD ={" "}
+                  {price.fx.usdToSar} SAR / {fmt(price.fx.usdToEgp)} EGP
+                </p>
+              </>
+            ) : (
+              <div className="text-center py-10 text-red-400 text-sm">
+                ⚠️ Failed to load gold prices. Check your connection and try again.
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── TAB: Craftsmanship Calculator ── */}
+        {activeTab === "craftsmanship" && (
+          <div>
+            <p className="text-sm text-gray-500 mb-4">
+              Enter what a dealer quoted you — we'll calculate the raw gold value, tax, and making
+              charge, then give a verdict.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Weight (grams)
+                </label>
+                <input
+                  type="number"
+                  value={cWeight}
+                  onChange={(e) => setCWeight(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  placeholder="21.5"
+                  min="0"
+                  step="0.01"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Karat</label>
+                <select
+                  value={cKarat}
+                  onChange={(e) => setCKarat(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                >
+                  <option value="24">24K (99.9%)</option>
+                  <option value="22">22K (91.7%)</option>
+                  <option value="21">21K (87.5%)</option>
+                  <option value="18">18K (75%)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Dealer&apos;s Total Price ($)
+                </label>
+                <input
+                  type="number"
+                  value={cDealerPrice}
+                  onChange={(e) => setCDealerPrice(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  placeholder="1250"
+                  min="0"
+                  step="0.01"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Item Type
+                </label>
+                <select
+                  value={cImported ? "imported" : "local"}
+                  onChange={(e) => setCImported(e.target.value === "imported")}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                >
+                  <option value="local">Local / Domestic</option>
+                  <option value="imported">Imported (+46% adjustment)</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              onClick={calcCraftsmanship}
+              disabled={!price}
+              className="bg-amber-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              {price ? "Analyze Price" : "Loading price data..."}
+            </button>
+
+            {cResult && price && (
+              <div className="mt-6 space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Raw Gold Value</p>
+                    <p className="text-lg font-extrabold">
+                      ${fmt(cResult.rawValue)}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Tax ({(parseInt(cKarat) === 24 ? 5 : 15)}%)</p>
+                    <p className="text-lg font-extrabold">${fmt(cResult.tax)}</p>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Making Charge</p>
+                    <p className="text-lg font-extrabold text-purple-700">
+                      ${fmt(cResult.makingCharge)}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Making / Gram</p>
+                    <p className="text-lg font-extrabold text-purple-700">
+                      ${fmt(cResult.makingPerGram)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className={`rounded-xl p-4 border ${cResult.verdictColor}`}>
+                  <p className="font-bold text-sm">{cResult.verdict}</p>
+                  <p className="text-xs opacity-70 mt-1">
+                    Thresholds: Competitive &lt; $45/g · Fair $45-75 · Compare $75-110 · Negotiate &gt;$110/g
+                  </p>
+                </div>
+
+                <details className="text-xs text-gray-400 mt-2">
+                  <summary className="cursor-pointer font-semibold">How it&apos;s calculated</summary>
+                  <div className="mt-2 space-y-1">
+                    <p>Raw value = {cWeight}g × {cKarat}K spot × (karat/24) = ${fmt(cResult.rawValue)}</p>
+                    <p>Tax = {parseInt(cKarat) === 24 ? "5%" : "15%"} of raw = ${fmt(cResult.tax)}</p>
+                    <p>Making = ${fmt(parseFloat(cDealerPrice))} (dealer) − ${fmt(cResult.rawValue)} (raw) − ${fmt(cResult.tax)} (tax) = ${fmt(cResult.makingCharge)}</p>
+                    <p>Making/g = ${fmt(cResult.makingCharge)} / {cWeight}g = ${fmt(cResult.makingPerGram)}/g</p>
+                    {cImported && <p>Adjusted for import: ×1.46</p>}
+                    {parseFloat(cWeight) < 3 && <p>Adjusted for small item (&lt;3g): ×1.3</p>}
+                    {parseFloat(cWeight) >= 3 && parseFloat(cWeight) < 10 && (
+                      <p>Adjusted for small item (&lt;10g): ×1.15</p>
+                    )}
+                  </div>
+                </details>
+              </div>
+            )}
+
+            {!price && !loading && (
+              <p className="text-xs text-red-400 mt-2">
+                ⚠️ Price data unavailable — craftsmanship calculator needs live prices.
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* ── TAB: Zakat Calculator ── */}
+        {activeTab === "zakat" && (
+          <div>
+            <p className="text-sm text-gray-500 mb-4">
+              Calculate your annual gold Zakat obligation (2.5% of market value, if above Nisab).
+            </p>
+            <div className="grid md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Gold Weight (grams)
+                </label>
+                <input
+                  type="number"
+                  value={zWeight}
+                  onChange={(e) => setZWeight(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  placeholder="100"
+                  min="0"
+                  step="0.1"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Karat</label>
+                <select
+                  value={zKarat}
+                  onChange={(e) => setZKarat(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                >
+                  <option value="24">24K (99.9%)</option>
+                  <option value="22">22K (91.7%)</option>
+                  <option value="21">21K (87.5%)</option>
+                  <option value="18">18K (75%)</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              onClick={calcZakat}
+              disabled={!price}
+              className="bg-emerald-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Calculate Zakat
+            </button>
+
+            {zResult && price && (
+              <div className="mt-6 space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Gold Market Value</p>
+                    <p className="text-lg font-extrabold">${fmt(zResult.goldValue)}</p>
+                  </div>
+                  <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
+                    <p className="text-xs text-emerald-600 mb-1">Zakat Due (2.5%)</p>
+                    <p className="text-xl font-extrabold text-emerald-800">
+                      {zResult.zakatDue > 0
+                        ? `$${fmt(zResult.zakatDue)}`
+                        : "Below Nisab"}
+                    </p>
+                  </div>
+                </div>
+                {zResult.zakatDue > 0 ? (
+                  <p className="text-xs text-gray-400">
+                    Nisab threshold: ~85g of 24K gold = ${fmt(price.pricePerGram24k.usd * 85)}. Your gold
+                    value (${fmt(zResult.goldValue)}) exceeds Nisab — Zakat is due.
+                  </p>
+                ) : (
+                  <p className="text-xs text-gray-400">
+                    Your gold value is below the Nisab threshold (~85g of 24K gold = $
+                    {fmt(price.pricePerGram24k.usd * 85)}). No Zakat is due.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── TAB: Price History ── */}
+        {activeTab === "history" && (
+          <div>
+            <p className="text-sm text-gray-500 mb-4">
+              30-day gold price trend (24K per gram, USD).
+            </p>
+            {hLoading ? (
+              <div className="text-center py-10 text-gray-400 text-sm">Loading history...</div>
+            ) : history.length > 0 ? (
+              <>
+                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 mb-4">
+                  <MiniChart data={history} />
+                </div>
+                <div className="grid grid-cols-3 gap-3 mb-4">
+                  <div className="bg-blue-50 rounded-xl p-3 text-center border border-blue-200">
+                    <p className="text-xs text-blue-600 mb-1">7-Day Avg</p>
+                    <p className="text-lg font-extrabold text-blue-900">
+                      $
+                      {fmt(
+                        history
+                          .slice(-7)
+                          .reduce((s, d) => s + d.price, 0) / Math.min(7, history.length)
+                      )}
+                    </p>
+                  </div>
+                  <div className="bg-green-50 rounded-xl p-3 text-center border border-green-200">
+                    <p className="text-xs text-green-600 mb-1">30-Day Avg</p>
+                    <p className="text-lg font-extrabold text-green-900">
+                      $
+                      {fmt(
+                        history.reduce((s, d) => s + d.price, 0) / history.length
+                      )}
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-xl p-3 text-center border border-purple-200">
+                    <p className="text-xs text-purple-600 mb-1">Trend</p>
+                    <p className="text-lg font-extrabold text-purple-900">
+                      {history.length >= 2 &&
+                      history[history.length - 1].price > history[0].price
+                        ? "📈 Up"
+                        : "📉 Down"}
+                    </p>
+                  </div>
+                </div>
+                <div className="max-h-40 overflow-y-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="border-b border-gray-200">
+                        <th className="text-left py-1 font-semibold">Date</th>
+                        <th className="text-right py-1 font-semibold">Price (24K/g USD)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...history].reverse().map((d) => (
+                        <tr key={d.date} className="border-b border-gray-100">
+                          <td className="py-1 text-gray-500">{d.date}</td>
+                          <td className="py-1 text-right font-mono">${fmt(d.price)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            ) : (
+              <div className="text-center py-10 text-gray-400 text-sm">
+                No history data available.
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* ── SEO Content, FAQ, Related ── */}
+      <SEOContent content={seoContent} lang="id" />
+      <FAQSection faqs={faqs} lang="id" />
+      <RelatedTools tools={relatedTools} lang="id" />
+      <ShareButtons />
+
+      <StructuredData
+        data={faqSchema(faqs.map((f) => ({ question: f.question, answer: f.answer })))}
+      />
+    </>
+  );
+}

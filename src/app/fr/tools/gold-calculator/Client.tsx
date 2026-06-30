@@ -1,12 +1,720 @@
-"use client";import { useState } from "react";import StructuredData, { speakableSchema, toolSchema, faqSchema, breadcrumbSchema,howToSchema } from "../../../components/StructuredData";import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from "../../../components/ShareButtons";import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";function fmt(n: number) { return n.toLocaleString("en-US", { maximumFractionDigits: 2 }); }const faqs = [  { question: "Comment l'or est-il tarifé ?", answer: "Le prix spot de l'or change chaque seconde pendant les heures de marché (24h en semaine). Fixé par la London Bullion Market Association (LBMA). Primes : lingots d'or 0,5-1 % au-dessus du spot, pièces 2-5 %, bijoux 20-100 %. Notre calculateur utilise une saisie de prix en direct ou manuelle." },  { question: "Gold purity explained", answer: "24 carats = 99,9 % d'or pur (titre 999). 22 carats = 91,7 % d'or. 21 carats = 87,5 %. 18 carats = 75 %. 14 carats = 58,3 %. 10 carats = 41,7 %. L'or 24 carats est pur mais mou — les bijoux utilisent du 18K/14K/22K. Calcul de la valeur : poids × pureté × prix/gramme." },  { question: "Qu'est-ce qui affecte le prix de l'or ?", answer: "Inflation (l'or est une couverture), taux d'intérêt (plus bas = meilleur pour l'or), force du dollar américain (dollar faible = or fort), incertitude géopolitique (guerres, élections), achats des banques centrales (la Chine, l'Inde, la Russie achètent davantage), demande de bijoux (saison des mariages en Inde)." },  { question: "Devrais-je investir dans l'or ?", answer: "L'or est une réserve de valeur, pas un investissement de croissance. Rendement historique d'environ 8 % contre environ 10 % pour les actions à long terme. Meilleures utilisations : 5 à 10 % du portefeuille comme couverture, protection contre l'inflation, préservation du patrimoine. Ne mettez pas toutes vos économies dans l'or." },  { question: "Gold grams to ounces conversion?", answer: "1 once troy = 31,1035 grammes. 1 gramme = 0,03215 once troy. 1 kg = 32,15 onces troy. Notre calculateur convertit toutes les unités. La plupart des prix mondiaux de l'or sont cotés par once troy. Les prix locaux sont souvent par gramme." },  { question: "Quelle est la différence entre le prix spot et le prix de détail ?", answer: "Spot = prix brut de l'or sur les marchés mondiaux. Détail = ce que vous payez réellement (spot + prime + marge + taxe). Vente : vous obtenez le spot moins l'écart du négociant (1-5 %). Les lingots d'or ont des écarts plus faibles que les pièces ou les bijoux." },  { question: "Où acheter de l'or en toute sécurité ?", answer: "Négociants réputés : APMEX, JM Bullion, SD Bullion (États-Unis). Boutiques de pièces locales. Banques (certains pays). Évitez : les prêteurs sur gages, les petites annonces en ligne, les négociants non enregistrés. Achetez auprès de raffineurs accrédités par la LBMA. Conservez dans un coffre-fort bancaire ou un coffre à domicile." },  { question: "L'achat de bijoux en or est-il un bon investissement ?", answer: "Non — les bijoux ont une marge élevée (20-100 %) pour le design et la main-d'œuvre. Vous perdez cela lors de la revente. Mieux : lingots ou pièces d'or pour l'investissement, bijoux pour porter. Si vous achetez des bijoux, négociez les 'frais de fabrication' (peuvent représenter 5 à 20 % de la valeur)." },  { question: "Qu'est-ce qu'un ETF sur l'or ?", answer: "Fonds négocié en bourse qui détient de l'or physique. GLD et IAU sont populaires. Vous possédez des actions représentant de l'or sans le stocker. Primes plus faibles (frais de 0,1-0,4 %), très liquide, facile à vendre. Mieux que l'or physique pour la plupart des investisseurs." },  { question: "Comment vendre de l'or ?", answer: "Vérifiez d'abord le prix spot. Obtenez des devis d'au moins 3 acheteurs. Écart du négociant : 1-3 % pour les lingots, 3-5 % pour les pièces, 10-30 % pour les bijoux. Les prêteurs sur gages offrent les pires taux. Les négociants en ligne offrent les meilleurs taux mais sont plus lents. La valeur de fusion ≠ la valeur de détail des bijoux." },  { question: "Qu'est-ce que le ratio or/argent ?", answer: "Prix de l'or / prix de l'argent. Moyenne historique d'environ 60:1. Actuellement, il varie entre 75 et 90:1. Lorsque le ratio est élevé, l'argent peut être sous-évalué par rapport à l'or. Certains investisseurs échangent entre les deux en fonction du ratio. Ce n'est pas un outil de timing fiable." },  { question: "Gold taxation rules?", answer: "US: collectibles tax rate (28% max) for physical gold held >1 year. Short-term: ordinary income rate. Gold ETFs held >1 year: 28% collectibles rate. IRA gold: taxed at withdrawal as ordinary income. Consult a tax professional." },];const relatedTools = [  { title: "Zakat Calculator", icon: "☪️", href: "/fr/tools/zakat-calculator" },  { title: "Convertisseur de Devises", icon: "💱", href: "/fr/tools/currency-converter" },  { title: "Inheritance Calculator", icon: "📜", href: "/fr/tools/inheritance-calculator" },  { title: "Intérêts Composés", icon: "📈", href: "/fr/tools/compound-interest" },  { title: "Marge Bénéficiaire", icon: "📐", href: "/fr/tools/profit-margin" },  { title: "VAT Calculator", icon: "🏛️", href: "/fr/tools/vat-calculator" },];const seoContent=[
-  "Our Gold Calculator converts weight between grams, ounces, and kilograms and calculates value based on current gold price per gram. Enter the gold purity (24K, 22K, 21K, 18K, 14K) to get accurate value. Perfect for investors, jewelers, and anyone buying or selling gold.",
-  "Example: 50 grams of 22K gold at $70/gram. Pure gold weight = 50 × 0.917 = 45.85g. Value = 45.85 × $70 = $3,209. Same 50g in 18K: pure weight = 37.5g, value = $2,625. Purity dramatically affects value — always verify before buying.",
-  "Gold is measured in troy ounces (31.1035g), not standard ounces (28.3495g). 1 kg of gold = 32.15 troy oz. At $2,000/oz, 1 kg = $64,300. Standard gold bar sizes: 1g, 5g, 10g, 20g, 1oz (31.1g), 100g, 1kg, 400oz (good delivery bar = ~$800K).",
-  "Gold has been a store of value for 5,000+ years. Central banks hold 35,000+ tons of gold. The US holds the most: 8,133 tons. Gold is finite — only ~200,000 tons ever mined, ~3,000 tons mined annually. This scarcity underpins its value.",
-  "Related: Use our Zakat Calculator if you need to calculate 2.5% zakat on gold holdings. The Inheritance Calculator helps with gold asset distribution. The Compound Interest tool compares gold's long-term returns vs other investments.",
-  "Gold price today + purity + weight = value. Simple math, but premiums and dealer spreads change the actual transaction price. Use our calculator for raw value, then add 1-3% for typical dealer premium when buying.",
-];export default function Client() {  const [weight, setWeight] = useState("50");  const [unit, setUnit] = useState<"g" | "oz" | "kg">("g");  const [purity, setPurity] = useState("22");  const [price, setPrice] = useState("70");  const [result, setResult] = useState<{ pure_weight: number; value: number; total_weight: number } | null>(null);  const calculate = () => {    const w = parseFloat(weight), p = parseFloat(purity) / 24, pr = parseFloat(price);    if (w <= 0 || p <= 0 || pr <= 0) return;    const grams = unit === "g" ? w : unit === "oz" ? w * 31.1035 : w * 1000;    setResult({ total_weight: grams, pure_weight: grams * p, value: grams * p * pr });  };  const schemaName = "Calculateur d'Or";const schemaDesc = `Online Gold Calculator - outil gratuit`;const schemaCategory = "Utility";const schemaUrl = "https://adwatak.cloud/fr/tools/gold-calculator";const breadcrumbItems = [  { name: "Accueil", url: "https://adwatak.cloud/fr" },  { name: "Calculateurs Financiers", url: "https://adwatak.cloud/fr/category/calculators" },  { name: "Calculateur d'Or", url: "https://adwatak.cloud/fr/tools/gold-calculator" },];return (    <div className="max-w-[760px] mx-auto">        <StructuredData data={toolSchema(schemaName, schemaDesc, schemaUrl, 'fr', schemaCategory)} />        <StructuredData data={faqSchema(faqs)} />        <StructuredData data={breadcrumbSchema(breadcrumbItems)} />{/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adawatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
-      {/* GEO: Speakable — AI/voice engines */}
-      <StructuredData data={speakableSchema(["h1","h2","main"])} />
-<Breadcrumb category="Calculateurs Financiers" categorySlug="calculatrices" toolName="Calculateur d'or" />      <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">        <h1 className="text-2xl font-extrabold mb-1">🥇 Calculateur d'Or</h1>        <p className="text-sm text-gray-500 mb-6">Calculez la valeur de l'or selon le poids</p>        <div className="flex gap-2 mb-4">          {([{ k: "g", l: "Grams" }, { k: "oz", l: "Ounces" }, { k: "kg", l: "KG" }] as const).map((u) => (<button key={u.k} onClick={() => setUnit(u.k)} className={`px-4 py-2 rounded-full text-sm font-semibold cursor-pointer border-none ${unit === u.k ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600"}`}>{u.l}</button>))}        </div>        <div className="mb-4"><label className="block text-sm font-semibold text-gray-700 mb-1.5">Weight</label><input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="50" /></div>        <div className="mb-4"><label className="block text-sm font-semibold text-gray-700 mb-1.5">Gold Purity</label>          <select value={purity} onChange={(e) => setPurity(e.target.value)} className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white">            <option value="24">24K (99.9%)</option>            <option value="22">22K (91.7%)</option>            <option value="21">21K (87.5%)</option>            <option value="18">18K (75%)</option>            <option value="14">14K (58.3%)</option>            <option value="10">10K (41.7%)</option>          </select>        </div>        <div className="mb-4"><label className="block text-sm font-semibold text-gray-700 mb-1.5">Price per Gram ($)</label><input type="number" value={price} onChange={(e) => setPrice(e.target.value)} step="0.01" className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="70" /></div>        <button onClick={calculate} className="bg-blue-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer">Calculer</button>      </div>      {result && (        <div className="grid grid-cols-3 gap-3 mb-6">          <div className="bg-yellow-50 rounded-xl p-5 text-center border border-yellow-300"><p className="text-xs text-yellow-700 mb-1">Total Weight</p><p className="text-xl font-extrabold text-yellow-900">{fmt(result.total_weight)}g</p></div>          <div className="bg-blue-50 rounded-xl p-5 text-center border border-blue-200"><p className="text-xs text-blue-600 mb-1">Pure Gold</p><p className="text-xl font-extrabold text-blue-900">{fmt(result.pure_weight)}g</p></div>          <div className="bg-green-50 rounded-xl p-5 text-center border border-green-200"><p className="text-xs text-green-600 mb-1">Value</p><p className="text-xl font-extrabold text-green-900">${fmt(result.value)}</p></div>        </div>      )}      <SEOContent content={seoContent} />      <FAQSection faqs={faqs} />      <RelatedTools tools={relatedTools} />    <ShareButtons lang="fr" />    </div>  );}
+"use client";
+
+import { useState, useEffect } from "react";
+import StructuredData, {
+  speakableSchema,
+  toolSchema,
+  faqSchema,
+  breadcrumbSchema,
+  howToSchema,
+} from "../../../components/StructuredData";
+import Breadcrumb from "../../../components/Breadcrumb";
+import ShareButtons from "../../../components/ShareButtons";
+import FAQSection from "../../../components/FAQSection";
+import RelatedTools from "../../../components/RelatedTools";
+import SEOContent from "../../../components/SEOContent";
+
+function fmt(n: number) {
+  return n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+}
+
+function fmtCompact(n: number) {
+  if (n >= 1000) return (n / 1000).toFixed(1) + "K";
+  return n.toFixed(2);
+}
+
+// ─── Types ─────────────────────────────────────────────────
+interface GoldPrice {
+  priceUsdPerOz: number;
+  pricePerGram24k: { usd: number; sar: number; egp: number };
+  karatPrices: { karat: number; usd: number; sar: number; egp: number }[];
+  fx: { usdToSar: number; usdToEgp: number };
+  updatedAt: string;
+}
+
+interface HistoryEntry {
+  date: string;
+  price: number;
+}
+
+type Currency = "usd" | "sar" | "egp";
+type TabType = "price" | "craftsmanship" | "zakat" | "history";
+
+const CURRENCY_META: Record<Currency, { symbol: string; label: string }> = {
+  usd: { symbol: "$", label: "USD" },
+  sar: { symbol: "﷼", label: "SAR" },
+  egp: { symbol: "E£", label: "EGP" },
+};
+
+const KARAT_META: Record<number, { purity: string; fraction: number }> = {
+  24: { purity: "99.9%", fraction: 1 },
+  22: { purity: "91.7%", fraction: 22 / 24 },
+  21: { purity: "87.5%", fraction: 21 / 24 },
+  18: { purity: "75%", fraction: 18 / 24 },
+};
+
+const TAX_RATE = 0.15; // 15% VAT
+const BULLION_TAX = 0.05; // 5% for bullion
+const RESALE_RATE = 0.97; // 97% of spot on resale
+
+// Craftsmanship thresholds (per gram)
+const THRESHOLD_COMPETITIVE = 45;
+const THRESHOLD_FAIR = 75;
+const THRESHOLD_COMPARE = 110;
+
+const faqs = [{"question": "Comment le prix de l'or est-il calculé ?", "answer": "Le prix spot de l'or est déterminé par le London Bullion Market Association (LBMA). Notre outil récupère les prix en direct et les convertit en USD, SAR (ancré à 3.75) et EGP (taux en direct). Prix au gramme : once ÷ 31.1035 × (carat ÷ 24)."}, {"question": "Qu'est-ce que les frais de fabrication (making charge) ?", "answer": "Les frais de fabrication sont la commission du revendeur au-dessus de la valeur de l'or brut : main-d'œuvre, design, marketing et profit. Notre calculateur compare le prix total du revendeur à la valeur de l'or brut pour déterminer les frais de fabrication par gramme — puis vous indique si le prix est compétitif (<45$/g), juste (45-75$), nécessite comparaison (75-110$), ou nécessite négociation (>110$)."}, {"question": "Pourquoi les pièces importées coûtent-elles plus cher ?", "answer": "Les bijoux en or importés sont soumis à des droits de douane supplémentaires. Notre calculateur applique un multiplicateur de 1.46× sur les frais de fabrication attendus pour les pièces importées. Les petites pièces de moins de 3g obtiennent un multiplicateur de 1.3×, celles de moins de 10g un multiplicateur de 1.15×."}, {"question": "Différence entre 24K, 22K, 21K et 18K ?", "answer": "24K = 99.9% d'or pur — mou, pas idéal pour les bijoux. 22K (91.7%) courant pour lingots et pièces. 21K (87.5%) populaire dans les bijoux du Golfe. 18K (75%) standard mondial pour la bijouterie fine — plus dur et plus durable."}, {"question": "Comment calculer la Zakat sur l'or ?", "answer": "La Zakat sur l'or est de 2.5% de la valeur marchande de l'or que vous possédez (si elle dépasse le Nisab — ~85g d'or 24K). Notre calculateur de Zakat vous aide : entrez le poids et le carat de votre or, et il affiche la Zakat due."}, {"question": "Qu'est-ce qui affecte les prix de l'or quotidiennement ?", "answer": "Les prix de l'or sont affectés par : la force du dollar USD (corrélation inverse), les taux d'intérêt (taux bas = or élevé), les attentes d'inflation, les tensions géopolitiques, les achats des banques centrales, la demande de bijoux en saison de mariages."}];
+
+const relatedTools = [
+  { title: "Calculateur de Zakat", icon: "🕌", href: "/fr/tools/zakat-calculator" },
+  { title: "Convertisseur de Devises", icon: "💱", href: "/fr/tools/currency-converter" },
+  { title: "Profit Margin", icon: "📈", href: "/fr/tools/profit-margin" },
+  { title: "Calculateur EMI", icon: "🏦", href: "/fr/tools/emi-calculator" },
+  { title: "Calculateur de TVA", icon: "🏛️", href: "/fr/tools/vat-calculator" },
+  { title: "Intérêts Composés", icon: "📊", href: "/fr/tools/compound-interest" },
+];
+
+const seoContent = ["Bienvenue sur le Calculateur de Prix de l'Or et de Frais de Fabrication sur adwatak.cloud — votre outil complet pour suivre les prix de l'or en direct en USD, SAR et EGP, calculer les frais de fabrication et estimer la Zakat. Que vous achetiez des bijoux à Riyad, investissiez dans des lingots d'or ou vérifiiez le taux du jour au Caire, obtenez des calculs précis instantanés basés sur des données de marché en temps réel des sources LBMA.", "Le Calculateur de Frais de Fabrication est la fonction phare : entrez le poids, le carat et le prix total proposé par le revendeur — notre outil calcule instantanément la valeur de l'or brut, les taxes (15% standard ou 5% pour les lingots) et les frais de fabrication par gramme. Un système d'évaluation intelligent vous indique si le prix est compétitif, juste, nécessite comparaison ou nécessite négociation.", "Suivez la tendance des prix de l'or sur 30 jours avec notre graphique historique interactif. Utilisez le calculateur de Zakat pour déterminer votre obligation annuelle de Zakat sur l'or. Tous les calculs respectent les conventions du marché local : le SAR est ancré à 3.75/USD, le taux EGP est mis à jour en direct."];
+
+// ─── Price Bar Component ──────────────────────────────────
+function PriceBadge({
+  label,
+  symbol,
+  value,
+  color,
+}: {
+  label: string;
+  symbol: string;
+  value: number;
+  color: string;
+}) {
+  return (
+    <div
+      className={`rounded-xl p-4 text-center border ${color}`}
+    >
+      <p className="text-xs font-medium opacity-70 mb-1">{label}</p>
+      <p className="text-xl font-extrabold tracking-tight">
+        {symbol}
+        {fmt(value)}
+      </p>
+      <p className="text-[10px] opacity-50">per gram 24K</p>
+    </div>
+  );
+}
+
+// ─── Simple Bar Chart ─────────────────────────────────────
+function MiniChart({ data }: { data: HistoryEntry[] }) {
+  if (!data.length) return null;
+  const prices = data.map((d) => d.price);
+  const max = Math.max(...prices);
+  const min = Math.min(...prices);
+  const range = max - min || 1;
+
+  // Last 14 points
+  const recent = data.slice(-14);
+
+  return (
+    <div className="flex items-end gap-1 h-32 mt-2">
+      {recent.map((d, i) => {
+        const heightPct = ((d.price - min) / range) * 100;
+        return (
+          <div key={i} className="flex-1 flex flex-col items-center">
+            <div
+              className="w-full rounded-t bg-gradient-to-t from-amber-500 to-yellow-400"
+              style={{ height: `${Math.max(heightPct, 5)}%` }}
+              title={`${d.date}: $${fmt(d.price)}`}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─── Main Tool Component ─────────────────────────────────
+export default function Client() {
+  const [price, setPrice] = useState<GoldPrice | null>(null);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [currency, setCurrency] = useState<Currency>("usd");
+  const [activeTab, setActiveTab] = useState<TabType>("price");
+  const [loading, setLoading] = useState(true);
+  const [hLoading, setHLoading] = useState(false);
+
+  // Craftsmanship calculator state
+  const [cWeight, setCWeight] = useState("");
+  const [cKarat, setCKarat] = useState("21");
+  const [cDealerPrice, setCDealerPrice] = useState("");
+  const [cImported, setCImported] = useState(false);
+  const [cResult, setCResult] = useState<{
+    rawValue: number;
+    tax: number;
+    makingCharge: number;
+    makingPerGram: number;
+    verdict: string;
+    verdictColor: string;
+  } | null>(null);
+
+  // Zakat calculator state
+  const [zWeight, setZWeight] = useState("");
+  const [zKarat, setZKarat] = useState("24");
+  const [zResult, setZResult] = useState<{
+    goldValue: number;
+    zakatDue: number;
+  } | null>(null);
+
+  // Fetch price
+  const fetchPrice = async () => {
+    try {
+      const res = await fetch("/api/gold-price", { signal: AbortSignal.timeout(8000) });
+      if (res.ok) {
+        const data = await res.json();
+        setPrice(data);
+      }
+    } catch {
+      // silent
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchHistory = async () => {
+    if (history.length > 0) return;
+    setHLoading(true);
+    try {
+      const res = await fetch("/api/gold-price/history", {
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setHistory(data);
+      }
+    } catch {
+      // silent
+    } finally {
+      setHLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPrice();
+    // Refresh every 120 seconds
+    const interval = setInterval(fetchPrice, 120_000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Craftsmanship calculation
+  const calcCraftsmanship = () => {
+    const weight = parseFloat(cWeight);
+    const karat = parseInt(cKarat);
+    const dealerPrice = parseFloat(cDealerPrice);
+    if (!weight || !dealerPrice || weight <= 0 || dealerPrice <= 0) return;
+
+    const p = price!;
+    const perGramUsd = p.pricePerGram24k.usd * (karat / 24);
+    const rawValue = perGramUsd * weight;
+
+    // Tax: 15% standard, 5% for bullion (24K only, and user can specify)
+    const taxRate = karat === 24 ? BULLION_TAX : TAX_RATE;
+    const tax = rawValue * taxRate;
+
+    // Making charge = dealer price - raw value - tax
+    const makingCharge = dealerPrice - rawValue - tax;
+    const makingPerGram = makingCharge / weight;
+
+    // Adjustments
+    let adjustedMakingPerGram = makingPerGram;
+    if (cImported) adjustedMakingPerGram /= 1.46;
+    if (weight < 3) adjustedMakingPerGram /= 1.3;
+    else if (weight < 10) adjustedMakingPerGram /= 1.15;
+
+    let verdict: string;
+    let verdictColor: string;
+    if (adjustedMakingPerGram <= THRESHOLD_COMPETITIVE) {
+      verdict = "✅ Competitive — excellent price";
+      verdictColor = "text-green-700 bg-green-50 border-green-200";
+    } else if (adjustedMakingPerGram <= THRESHOLD_FAIR) {
+      verdict = "👍 Fair — reasonable price";
+      verdictColor = "text-blue-700 bg-blue-50 border-blue-200";
+    } else if (adjustedMakingPerGram <= THRESHOLD_COMPARE) {
+      verdict = "🔍 Needs comparison — shop around";
+      verdictColor = "text-amber-700 bg-amber-50 border-amber-200";
+    } else {
+      verdict = "💬 Needs negotiation — high markup";
+      verdictColor = "text-red-700 bg-red-50 border-red-200";
+    }
+
+    setCResult({
+      rawValue,
+      tax,
+      makingCharge,
+      makingPerGram,
+      verdict,
+      verdictColor,
+    });
+  };
+
+  // Zakat calculation
+  const calcZakat = () => {
+    const weight = parseFloat(zWeight);
+    const karat = parseInt(zKarat);
+    if (!weight || weight <= 0) return;
+
+    const p = price!;
+    const perGramUsd = p.pricePerGram24k.usd * (karat / 24);
+    const goldValue = perGramUsd * weight;
+    // Nisab: ~85g of 24K gold
+    const nisab = price!.pricePerGram24k.usd * 85;
+    const zakatDue = goldValue >= nisab ? goldValue * 0.025 : 0;
+
+    setZResult({ goldValue, zakatDue });
+  };
+
+  const cur = CURRENCY_META[currency];
+  const symbol = cur.symbol;
+  const showPrice = (v: { usd: number; sar: number; egp: number }) => {
+    if (currency === "sar") return v.sar;
+    if (currency === "egp") return v.egp;
+    return v.usd;
+  };
+
+  return (
+    <>
+      <StructuredData
+        data={howToSchema(
+          "How to use the gold price and craftsmanship calculator",
+          "Free online tool. Works directly in your browser. No registration required.",
+          [
+            { name: "View live price", text: "See current 24K gold price in USD, SAR, or EGP" },
+            { name: "Check all karats", text: "View per-gram prices for 24K, 22K, 21K, and 18K" },
+            {
+              name: "Calculate craftsmanship",
+              text: "Enter weight, karat, dealer price, and item type to get making charge and verdict",
+            },
+            {
+              name: "Calculate Zakat",
+              text: "Enter your gold weight and karat to determine annual Zakat obligation",
+            },
+          ],
+          "less than a minute",
+          "en"
+        )}
+      />
+      <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
+
+      <Breadcrumb
+        category="Financial Calculators"
+        categorySlug="calculators"
+        toolName="Gold Calculator"
+      />
+
+      <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
+        <h1 className="text-2xl font-extrabold mb-1">🥇 Gold Price &amp; Craftsmanship Calculator</h1>
+        <p className="text-sm text-gray-500 mb-6">
+          Live gold prices, making charge analysis, and Zakat calculator
+        </p>
+
+        {/* ── Tab Navigation ── */}
+        <div className="flex gap-2 mb-6 border-b border-gray-100 pb-2 overflow-x-auto">
+          {[
+            { id: "price" as TabType, label: "📊 Live Price" },
+            { id: "craftsmanship" as TabType, label: "🔧 Craftsmanship" },
+            { id: "zakat" as TabType, label: "🕌 Gold Zakat" },
+            { id: "history" as TabType, label: "📈 Price History" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => {
+                setActiveTab(tab.id);
+                if (tab.id === "history") fetchHistory();
+              }}
+              className={`px-4 py-2 rounded-full text-sm font-semibold cursor-pointer border-none whitespace-nowrap ${
+                activeTab === tab.id
+                  ? "bg-amber-600 text-white"
+                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* ── Currency Toggle ── */}
+        <div className="flex gap-2 mb-6">
+          {(["usd", "sar", "egp"] as Currency[]).map((c) => (
+            <button
+              key={c}
+              onClick={() => setCurrency(c)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border-none ${
+                currency === c
+                  ? "bg-gray-800 text-white"
+                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              }`}
+            >
+              {CURRENCY_META[c].label}
+            </button>
+          ))}
+        </div>
+
+        {/* ── TAB: Live Price ── */}
+        {activeTab === "price" && (
+          <div>
+            {loading ? (
+              <div className="text-center py-10 text-gray-400 text-sm">Loading live prices...</div>
+            ) : price ? (
+              <>
+                {/* Price Badges */}
+                <div className="grid grid-cols-3 gap-3 mb-6">
+                  <PriceBadge
+                    label="24K / Gram"
+                    symbol={symbol}
+                    value={showPrice(price.pricePerGram24k)}
+                    color="border-amber-200 bg-amber-50 text-amber-900"
+                  />
+                  <PriceBadge
+                    label="Ounce (24K)"
+                    symbol="$"
+                    value={price.priceUsdPerOz}
+                    color="border-yellow-200 bg-yellow-50 text-yellow-900"
+                  />
+                  <PriceBadge
+                    label="Ounce → SAR"
+                    symbol="﷼"
+                    value={price.priceUsdPerOz * price.fx.usdToSar}
+                    color="border-green-200 bg-green-50 text-green-900"
+                  />
+                </div>
+
+                {/* All Karats Table */}
+                <h2 className="text-lg font-bold mb-3">💎 Price Per Gram by Karat</h2>
+                <div className="overflow-x-auto mb-6">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-gray-200">
+                        <th className="text-left py-2 font-semibold">Karat</th>
+                        <th className="text-left py-2 font-semibold">Purity</th>
+                        <th className="text-right py-2 font-semibold">USD</th>
+                        <th className="text-right py-2 font-semibold">SAR</th>
+                        <th className="text-right py-2 font-semibold">EGP</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {price.karatPrices.map((k) => (
+                        <tr key={k.karat} className="border-b border-gray-100">
+                          <td className="py-2 font-bold">{k.karat}K</td>
+                          <td className="py-2 text-gray-500">
+                            {KARAT_META[k.karat]?.purity}
+                          </td>
+                          <td className="py-2 text-right font-mono">${fmt(k.usd)}</td>
+                          <td className="py-2 text-right font-mono">﷼{fmt(k.sar)}</td>
+                          <td className="py-2 text-right font-mono">E£{fmt(k.egp)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Last Updated */}
+                <p className="text-xs text-gray-400">
+                  Last updated: {new Date(price.updatedAt).toLocaleString("fr-FR")} · FX: 1 USD ={" "}
+                  {price.fx.usdToSar} SAR / {fmt(price.fx.usdToEgp)} EGP
+                </p>
+              </>
+            ) : (
+              <div className="text-center py-10 text-red-400 text-sm">
+                ⚠️ Failed to load gold prices. Check your connection and try again.
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── TAB: Craftsmanship Calculator ── */}
+        {activeTab === "craftsmanship" && (
+          <div>
+            <p className="text-sm text-gray-500 mb-4">
+              Enter what a dealer quoted you — we'll calculate the raw gold value, tax, and making
+              charge, then give a verdict.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Weight (grams)
+                </label>
+                <input
+                  type="number"
+                  value={cWeight}
+                  onChange={(e) => setCWeight(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  placeholder="21.5"
+                  min="0"
+                  step="0.01"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Karat</label>
+                <select
+                  value={cKarat}
+                  onChange={(e) => setCKarat(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                >
+                  <option value="24">24K (99.9%)</option>
+                  <option value="22">22K (91.7%)</option>
+                  <option value="21">21K (87.5%)</option>
+                  <option value="18">18K (75%)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Dealer&apos;s Total Price ($)
+                </label>
+                <input
+                  type="number"
+                  value={cDealerPrice}
+                  onChange={(e) => setCDealerPrice(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  placeholder="1250"
+                  min="0"
+                  step="0.01"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Item Type
+                </label>
+                <select
+                  value={cImported ? "imported" : "local"}
+                  onChange={(e) => setCImported(e.target.value === "imported")}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                >
+                  <option value="local">Local / Domestic</option>
+                  <option value="imported">Imported (+46% adjustment)</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              onClick={calcCraftsmanship}
+              disabled={!price}
+              className="bg-amber-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              {price ? "Analyze Price" : "Loading price data..."}
+            </button>
+
+            {cResult && price && (
+              <div className="mt-6 space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Raw Gold Value</p>
+                    <p className="text-lg font-extrabold">
+                      ${fmt(cResult.rawValue)}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Tax ({(parseInt(cKarat) === 24 ? 5 : 15)}%)</p>
+                    <p className="text-lg font-extrabold">${fmt(cResult.tax)}</p>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Making Charge</p>
+                    <p className="text-lg font-extrabold text-purple-700">
+                      ${fmt(cResult.makingCharge)}
+                    </p>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Making / Gram</p>
+                    <p className="text-lg font-extrabold text-purple-700">
+                      ${fmt(cResult.makingPerGram)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className={`rounded-xl p-4 border ${cResult.verdictColor}`}>
+                  <p className="font-bold text-sm">{cResult.verdict}</p>
+                  <p className="text-xs opacity-70 mt-1">
+                    Thresholds: Competitive &lt; $45/g · Fair $45-75 · Compare $75-110 · Negotiate &gt;$110/g
+                  </p>
+                </div>
+
+                <details className="text-xs text-gray-400 mt-2">
+                  <summary className="cursor-pointer font-semibold">How it&apos;s calculated</summary>
+                  <div className="mt-2 space-y-1">
+                    <p>Raw value = {cWeight}g × {cKarat}K spot × (karat/24) = ${fmt(cResult.rawValue)}</p>
+                    <p>Tax = {parseInt(cKarat) === 24 ? "5%" : "15%"} of raw = ${fmt(cResult.tax)}</p>
+                    <p>Making = ${fmt(parseFloat(cDealerPrice))} (dealer) − ${fmt(cResult.rawValue)} (raw) − ${fmt(cResult.tax)} (tax) = ${fmt(cResult.makingCharge)}</p>
+                    <p>Making/g = ${fmt(cResult.makingCharge)} / {cWeight}g = ${fmt(cResult.makingPerGram)}/g</p>
+                    {cImported && <p>Adjusted for import: ×1.46</p>}
+                    {parseFloat(cWeight) < 3 && <p>Adjusted for small item (&lt;3g): ×1.3</p>}
+                    {parseFloat(cWeight) >= 3 && parseFloat(cWeight) < 10 && (
+                      <p>Adjusted for small item (&lt;10g): ×1.15</p>
+                    )}
+                  </div>
+                </details>
+              </div>
+            )}
+
+            {!price && !loading && (
+              <p className="text-xs text-red-400 mt-2">
+                ⚠️ Price data unavailable — craftsmanship calculator needs live prices.
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* ── TAB: Zakat Calculator ── */}
+        {activeTab === "zakat" && (
+          <div>
+            <p className="text-sm text-gray-500 mb-4">
+              Calculate your annual gold Zakat obligation (2.5% of market value, if above Nisab).
+            </p>
+            <div className="grid md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Gold Weight (grams)
+                </label>
+                <input
+                  type="number"
+                  value={zWeight}
+                  onChange={(e) => setZWeight(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  placeholder="100"
+                  min="0"
+                  step="0.1"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Karat</label>
+                <select
+                  value={zKarat}
+                  onChange={(e) => setZKarat(e.target.value)}
+                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                >
+                  <option value="24">24K (99.9%)</option>
+                  <option value="22">22K (91.7%)</option>
+                  <option value="21">21K (87.5%)</option>
+                  <option value="18">18K (75%)</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              onClick={calcZakat}
+              disabled={!price}
+              className="bg-emerald-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Calculate Zakat
+            </button>
+
+            {zResult && price && (
+              <div className="mt-6 space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-500 mb-1">Gold Market Value</p>
+                    <p className="text-lg font-extrabold">${fmt(zResult.goldValue)}</p>
+                  </div>
+                  <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
+                    <p className="text-xs text-emerald-600 mb-1">Zakat Due (2.5%)</p>
+                    <p className="text-xl font-extrabold text-emerald-800">
+                      {zResult.zakatDue > 0
+                        ? `$${fmt(zResult.zakatDue)}`
+                        : "Below Nisab"}
+                    </p>
+                  </div>
+                </div>
+                {zResult.zakatDue > 0 ? (
+                  <p className="text-xs text-gray-400">
+                    Nisab threshold: ~85g of 24K gold = ${fmt(price.pricePerGram24k.usd * 85)}. Your gold
+                    value (${fmt(zResult.goldValue)}) exceeds Nisab — Zakat is due.
+                  </p>
+                ) : (
+                  <p className="text-xs text-gray-400">
+                    Your gold value is below the Nisab threshold (~85g of 24K gold = $
+                    {fmt(price.pricePerGram24k.usd * 85)}). No Zakat is due.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── TAB: Price History ── */}
+        {activeTab === "history" && (
+          <div>
+            <p className="text-sm text-gray-500 mb-4">
+              30-day gold price trend (24K per gram, USD).
+            </p>
+            {hLoading ? (
+              <div className="text-center py-10 text-gray-400 text-sm">Loading history...</div>
+            ) : history.length > 0 ? (
+              <>
+                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 mb-4">
+                  <MiniChart data={history} />
+                </div>
+                <div className="grid grid-cols-3 gap-3 mb-4">
+                  <div className="bg-blue-50 rounded-xl p-3 text-center border border-blue-200">
+                    <p className="text-xs text-blue-600 mb-1">7-Day Avg</p>
+                    <p className="text-lg font-extrabold text-blue-900">
+                      $
+                      {fmt(
+                        history
+                          .slice(-7)
+                          .reduce((s, d) => s + d.price, 0) / Math.min(7, history.length)
+                      )}
+                    </p>
+                  </div>
+                  <div className="bg-green-50 rounded-xl p-3 text-center border border-green-200">
+                    <p className="text-xs text-green-600 mb-1">30-Day Avg</p>
+                    <p className="text-lg font-extrabold text-green-900">
+                      $
+                      {fmt(
+                        history.reduce((s, d) => s + d.price, 0) / history.length
+                      )}
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-xl p-3 text-center border border-purple-200">
+                    <p className="text-xs text-purple-600 mb-1">Trend</p>
+                    <p className="text-lg font-extrabold text-purple-900">
+                      {history.length >= 2 &&
+                      history[history.length - 1].price > history[0].price
+                        ? "📈 Up"
+                        : "📉 Down"}
+                    </p>
+                  </div>
+                </div>
+                <div className="max-h-40 overflow-y-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="border-b border-gray-200">
+                        <th className="text-left py-1 font-semibold">Date</th>
+                        <th className="text-right py-1 font-semibold">Price (24K/g USD)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...history].reverse().map((d) => (
+                        <tr key={d.date} className="border-b border-gray-100">
+                          <td className="py-1 text-gray-500">{d.date}</td>
+                          <td className="py-1 text-right font-mono">${fmt(d.price)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            ) : (
+              <div className="text-center py-10 text-gray-400 text-sm">
+                No history data available.
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* ── SEO Content, FAQ, Related ── */}
+      <SEOContent content={seoContent} lang="fr" />
+      <FAQSection faqs={faqs} lang="fr" />
+      <RelatedTools tools={relatedTools} lang="fr" />
+      <ShareButtons />
+
+      <StructuredData
+        data={faqSchema(faqs.map((f) => ({ question: f.question, answer: f.answer })))}
+      />
+    </>
+  );
+}
