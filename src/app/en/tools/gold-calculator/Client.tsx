@@ -265,13 +265,13 @@ export default function Client() {
     let verdictColor: string;
     if (adjustedMakingPerGram <= THRESHOLD_COMPETITIVE) {
       verdict = "✅ Competitive — excellent price";
-      verdictColor = "text-green-700 bg-green-50 border-green-200";
+      verdictColor = "text-[#2E7D32] bg-[#E8F5E9] border-[#A5D6A7]";
     } else if (adjustedMakingPerGram <= THRESHOLD_FAIR) {
       verdict = "👍 Fair — reasonable price";
-      verdictColor = "text-blue-700 bg-blue-50 border-blue-200";
+      verdictColor = "text-[#C8954A] bg-[#F5EDE0] border-[#D4C5A9]";
     } else if (adjustedMakingPerGram <= THRESHOLD_COMPARE) {
       verdict = "🔍 Needs comparison — shop around";
-      verdictColor = "text-amber-700 bg-amber-50 border-amber-200";
+      verdictColor = "text-[#C8954A] bg-[#F5EDE0] border-[#D4C5A9]";
     } else {
       verdict = "💬 Needs negotiation — high markup";
       verdictColor = "text-red-700 bg-red-50 border-red-200";
@@ -341,14 +341,14 @@ export default function Client() {
         toolName="Gold Calculator"
       />
 
-      <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
+      <div className="bg-[#F5EDE0] rounded-2xl border border-[#D4C5A9] p-8 mb-6 shadow-sm">
         <h1 className="text-2xl font-extrabold mb-1">🥇 Gold Price &amp; Craftsmanship Calculator</h1>
-        <p className="text-sm text-gray-500 mb-6">
+        <p className="text-sm text-[#8B7355] mb-6">
           Live gold prices, making charge analysis, and Zakat calculator
         </p>
 
         {/* ── Tab Navigation ── */}
-        <div className="flex gap-2 mb-6 border-b border-gray-100 pb-2 overflow-x-auto">
+        <div className="flex gap-2 mb-6 border-b border-[#E8DCC7] pb-2 overflow-x-auto">
           {[
             { id: "price" as TabType, label: "📊 Live Price" },
             { id: "craftsmanship" as TabType, label: "🔧 Craftsmanship" },
@@ -363,8 +363,8 @@ export default function Client() {
               }}
               className={`px-4 py-2 rounded-full text-sm font-semibold cursor-pointer border-none whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "bg-amber-600 text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  ? "bg-[#C8954A] text-white"
+                  : "bg-[#F5EDE0] text-[#8B7355] hover:bg-[#E8DCC7]"
               }`}
             >
               {tab.label}
@@ -380,8 +380,8 @@ export default function Client() {
               onClick={() => setCurrency(c)}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border-none ${
                 currency === c
-                  ? "bg-gray-800 text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  ? "bg-[#C8954A] text-white"
+                  : "bg-[#F5EDE0] text-[#8B7355] hover:bg-[#E8DCC7]"
               }`}
             >
               {CURRENCY_META[c].label}
@@ -393,7 +393,7 @@ export default function Client() {
         {activeTab === "price" && (
           <div>
             {loading ? (
-              <div className="text-center py-10 text-gray-400 text-sm">Loading live prices...</div>
+              <div className="text-center py-10 text-[#A09080] text-sm">Loading live prices...</div>
             ) : price ? (
               <>
                 {/* Price Badges */}
@@ -402,19 +402,19 @@ export default function Client() {
                     label="24K / Gram"
                     symbol={symbol}
                     value={showPrice(price.pricePerGram24k)}
-                    color="border-amber-200 bg-amber-50 text-amber-900"
+                    color="border-[#D4C5A9] bg-[#F5EDE0] text-[#3D2B1F]"
                   />
                   <PriceBadge
                     label="Ounce (24K)"
                     symbol="$"
                     value={price.priceUsdPerOz}
-                    color="border-yellow-200 bg-yellow-50 text-yellow-900"
+                    color="border-[#D4C5A9] bg-[#F5EDE0] text-[#3D2B1F]"
                   />
                   <PriceBadge
                     label="Ounce → SAR"
                     symbol="﷼"
                     value={price.priceUsdPerOz * price.fx.usdToSar}
-                    color="border-green-200 bg-green-50 text-green-900"
+                    color="border-[#A5D6A7] bg-[#E8F5E9] text-[#3D2B1F]"
                   />
                 </div>
 
@@ -423,7 +423,7 @@ export default function Client() {
                 <div className="overflow-x-auto mb-6">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-gray-200">
+                      <tr className="border-b border-[#D4C5A9]">
                         <th className="text-left py-2 font-semibold">Karat</th>
                         <th className="text-left py-2 font-semibold">Purity</th>
                         <th className="text-right py-2 font-semibold">USD</th>
@@ -433,9 +433,9 @@ export default function Client() {
                     </thead>
                     <tbody>
                       {price.karatPrices.map((k) => (
-                        <tr key={k.karat} className="border-b border-gray-100">
+                        <tr key={k.karat} className="border-b border-[#E8DCC7]">
                           <td className="py-2 font-bold">{k.karat}K</td>
-                          <td className="py-2 text-gray-500">
+                          <td className="py-2 text-[#8B7355]">
                             {KARAT_META[k.karat]?.purity}
                           </td>
                           <td className="py-2 text-right font-mono">${fmt(k.usd)}</td>
@@ -448,7 +448,7 @@ export default function Client() {
                 </div>
 
                 {/* Last Updated */}
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-[#A09080]">
                   Last updated: {new Date(price.updatedAt).toLocaleString("en-US")} · FX: 1 USD ={" "}
                   {price.fx.usdToSar} SAR / {fmt(price.fx.usdToEgp)} EGP
                 </p>
@@ -464,32 +464,32 @@ export default function Client() {
         {/* ── TAB: Craftsmanship Calculator ── */}
         {activeTab === "craftsmanship" && (
           <div>
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="text-sm text-[#8B7355] mb-4">
               Enter what a dealer quoted you — we'll calculate the raw gold value, tax, and making
               charge, then give a verdict.
             </p>
 
             <div className="grid md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                <label className="block text-sm font-semibold text-[#3D2B1F] mb-1.5">
                   Weight (grams)
                 </label>
                 <input
                   type="number"
                   value={cWeight}
                   onChange={(e) => setCWeight(e.target.value)}
-                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  className="w-full p-3 border-2 border-[#D4C5A9] bg-white rounded-xl text-lg outline-none"
                   placeholder="21.5"
                   min="0"
                   step="0.01"
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Karat</label>
+                <label className="block text-sm font-semibold text-[#3D2B1F] mb-1.5">Karat</label>
                 <select
                   value={cKarat}
                   onChange={(e) => setCKarat(e.target.value)}
-                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                  className="w-full p-3 border-2 border-[#D4C5A9] rounded-xl text-lg outline-none bg-white"
                 >
                   <option value="24">24K (99.9%)</option>
                   <option value="22">22K (91.7%)</option>
@@ -498,27 +498,27 @@ export default function Client() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                <label className="block text-sm font-semibold text-[#3D2B1F] mb-1.5">
                   Dealer&apos;s Total Price ($)
                 </label>
                 <input
                   type="number"
                   value={cDealerPrice}
                   onChange={(e) => setCDealerPrice(e.target.value)}
-                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  className="w-full p-3 border-2 border-[#D4C5A9] bg-white rounded-xl text-lg outline-none"
                   placeholder="1250"
                   min="0"
                   step="0.01"
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                <label className="block text-sm font-semibold text-[#3D2B1F] mb-1.5">
                   Item Type
                 </label>
                 <select
                   value={cImported ? "imported" : "local"}
                   onChange={(e) => setCImported(e.target.value === "imported")}
-                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                  className="w-full p-3 border-2 border-[#D4C5A9] rounded-xl text-lg outline-none bg-white"
                 >
                   <option value="local">Local / Domestic</option>
                   <option value="imported">Imported (+46% adjustment)</option>
@@ -529,7 +529,7 @@ export default function Client() {
             <button
               onClick={calcCraftsmanship}
               disabled={!price}
-              className="bg-amber-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="bg-[#C8954A] text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {price ? "Analyze Price" : "Loading price data..."}
             </button>
@@ -537,25 +537,25 @@ export default function Client() {
             {cResult && price && (
               <div className="mt-6 space-y-3">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                    <p className="text-xs text-gray-500 mb-1">Raw Gold Value</p>
+                  <div className="bg-[#F5EDE0] rounded-xl p-4 border border-[#D4C5A9]">
+                    <p className="text-xs text-[#8B7355] mb-1">Raw Gold Value</p>
                     <p className="text-lg font-extrabold">
                       ${fmt(cResult.rawValue)}
                     </p>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                    <p className="text-xs text-gray-500 mb-1">Tax ({(parseInt(cKarat) === 24 ? 5 : 15)}%)</p>
+                  <div className="bg-[#F5EDE0] rounded-xl p-4 border border-[#D4C5A9]">
+                    <p className="text-xs text-[#8B7355] mb-1">Tax ({(parseInt(cKarat) === 24 ? 5 : 15)}%)</p>
                     <p className="text-lg font-extrabold">${fmt(cResult.tax)}</p>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                    <p className="text-xs text-gray-500 mb-1">Making Charge</p>
-                    <p className="text-lg font-extrabold text-purple-700">
+                  <div className="bg-[#F5EDE0] rounded-xl p-4 border border-[#D4C5A9]">
+                    <p className="text-xs text-[#8B7355] mb-1">Making Charge</p>
+                    <p className="text-lg font-extrabold text-[#C8954A]">
                       ${fmt(cResult.makingCharge)}
                     </p>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                    <p className="text-xs text-gray-500 mb-1">Making / Gram</p>
-                    <p className="text-lg font-extrabold text-purple-700">
+                  <div className="bg-[#F5EDE0] rounded-xl p-4 border border-[#D4C5A9]">
+                    <p className="text-xs text-[#8B7355] mb-1">Making / Gram</p>
+                    <p className="text-lg font-extrabold text-[#C8954A]">
                       ${fmt(cResult.makingPerGram)}
                     </p>
                   </div>
@@ -568,7 +568,7 @@ export default function Client() {
                   </p>
                 </div>
 
-                <details className="text-xs text-gray-400 mt-2">
+                <details className="text-xs text-[#A09080] mt-2">
                   <summary className="cursor-pointer font-semibold">How it&apos;s calculated</summary>
                   <div className="mt-2 space-y-1">
                     <p>Raw value = {cWeight}g × {cKarat}K spot × (karat/24) = ${fmt(cResult.rawValue)}</p>
@@ -596,30 +596,30 @@ export default function Client() {
         {/* ── TAB: Zakat Calculator ── */}
         {activeTab === "zakat" && (
           <div>
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="text-sm text-[#8B7355] mb-4">
               Calculate your annual gold Zakat obligation (2.5% of market value, if above Nisab).
             </p>
             <div className="grid md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                <label className="block text-sm font-semibold text-[#3D2B1F] mb-1.5">
                   Gold Weight (grams)
                 </label>
                 <input
                   type="number"
                   value={zWeight}
                   onChange={(e) => setZWeight(e.target.value)}
-                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none"
+                  className="w-full p-3 border-2 border-[#D4C5A9] bg-white rounded-xl text-lg outline-none"
                   placeholder="100"
                   min="0"
                   step="0.1"
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Karat</label>
+                <label className="block text-sm font-semibold text-[#3D2B1F] mb-1.5">Karat</label>
                 <select
                   value={zKarat}
                   onChange={(e) => setZKarat(e.target.value)}
-                  className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none bg-white"
+                  className="w-full p-3 border-2 border-[#D4C5A9] rounded-xl text-lg outline-none bg-white"
                 >
                   <option value="24">24K (99.9%)</option>
                   <option value="22">22K (91.7%)</option>
@@ -632,7 +632,7 @@ export default function Client() {
             <button
               onClick={calcZakat}
               disabled={!price}
-              className="bg-emerald-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="bg-[#C8954A] text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Calculate Zakat
             </button>
@@ -640,13 +640,13 @@ export default function Client() {
             {zResult && price && (
               <div className="mt-6 space-y-3">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                    <p className="text-xs text-gray-500 mb-1">Gold Market Value</p>
+                  <div className="bg-[#F5EDE0] rounded-xl p-4 border border-[#D4C5A9]">
+                    <p className="text-xs text-[#8B7355] mb-1">Gold Market Value</p>
                     <p className="text-lg font-extrabold">${fmt(zResult.goldValue)}</p>
                   </div>
-                  <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
-                    <p className="text-xs text-emerald-600 mb-1">Zakat Due (2.5%)</p>
-                    <p className="text-xl font-extrabold text-emerald-800">
+                  <div className="bg-[#F5EDE0] rounded-xl p-4 border border-[#D4C5A9]">
+                    <p className="text-xs text-[#C8954A] mb-1">Zakat Due (2.5%)</p>
+                    <p className="text-xl font-extrabold text-[#3D2B1F]">
                       {zResult.zakatDue > 0
                         ? `$${fmt(zResult.zakatDue)}`
                         : "Below Nisab"}
@@ -654,12 +654,12 @@ export default function Client() {
                   </div>
                 </div>
                 {zResult.zakatDue > 0 ? (
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-[#A09080]">
                     Nisab threshold: ~85g of 24K gold = ${fmt(price.pricePerGram24k.usd * 85)}. Your gold
                     value (${fmt(zResult.goldValue)}) exceeds Nisab — Zakat is due.
                   </p>
                 ) : (
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-[#A09080]">
                     Your gold value is below the Nisab threshold (~85g of 24K gold = $
                     {fmt(price.pricePerGram24k.usd * 85)}). No Zakat is due.
                   </p>
@@ -672,20 +672,20 @@ export default function Client() {
         {/* ── TAB: Price History ── */}
         {activeTab === "history" && (
           <div>
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="text-sm text-[#8B7355] mb-4">
               30-day gold price trend (24K per gram, USD).
             </p>
             {hLoading ? (
-              <div className="text-center py-10 text-gray-400 text-sm">Loading history...</div>
+              <div className="text-center py-10 text-[#A09080] text-sm">Loading history...</div>
             ) : history.length > 0 ? (
               <>
-                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 mb-4">
+                <div className="bg-[#F5EDE0] rounded-xl p-4 border border-[#D4C5A9] mb-4">
                   <MiniChart data={history} />
                 </div>
                 <div className="grid grid-cols-3 gap-3 mb-4">
-                  <div className="bg-blue-50 rounded-xl p-3 text-center border border-blue-200">
-                    <p className="text-xs text-blue-600 mb-1">7-Day Avg</p>
-                    <p className="text-lg font-extrabold text-blue-900">
+                  <div className="bg-[#F5EDE0] rounded-xl p-3 text-center border border-[#D4C5A9]">
+                    <p className="text-xs text-[#C8954A] mb-1">7-Day Avg</p>
+                    <p className="text-lg font-extrabold text-[#3D2B1F]">
                       $
                       {fmt(
                         history
@@ -694,18 +694,18 @@ export default function Client() {
                       )}
                     </p>
                   </div>
-                  <div className="bg-green-50 rounded-xl p-3 text-center border border-green-200">
-                    <p className="text-xs text-green-600 mb-1">30-Day Avg</p>
-                    <p className="text-lg font-extrabold text-green-900">
+                  <div className="bg-[#E8F5E9] rounded-xl p-3 text-center border border-[#A5D6A7]">
+                    <p className="text-xs text-[#388E3C] mb-1">30-Day Avg</p>
+                    <p className="text-lg font-extrabold text-[#1B5E20]">
                       $
                       {fmt(
                         history.reduce((s, d) => s + d.price, 0) / history.length
                       )}
                     </p>
                   </div>
-                  <div className="bg-purple-50 rounded-xl p-3 text-center border border-purple-200">
-                    <p className="text-xs text-purple-600 mb-1">Trend</p>
-                    <p className="text-lg font-extrabold text-purple-900">
+                  <div className="bg-[#F5EDE0] rounded-xl p-3 text-center border border-[#D4C5A9]">
+                    <p className="text-xs text-[#C8954A] mb-1">Trend</p>
+                    <p className="text-lg font-extrabold text-[#3D2B1F]">
                       {history.length >= 2 &&
                       history[history.length - 1].price > history[0].price
                         ? "📈 Up"
@@ -716,15 +716,15 @@ export default function Client() {
                 <div className="max-h-40 overflow-y-auto">
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="border-b border-gray-200">
+                      <tr className="border-b border-[#D4C5A9]">
                         <th className="text-left py-1 font-semibold">Date</th>
                         <th className="text-right py-1 font-semibold">Price (24K/g USD)</th>
                       </tr>
                     </thead>
                     <tbody>
                       {[...history].reverse().map((d) => (
-                        <tr key={d.date} className="border-b border-gray-100">
-                          <td className="py-1 text-gray-500">{d.date}</td>
+                        <tr key={d.date} className="border-b border-[#E8DCC7]">
+                          <td className="py-1 text-[#8B7355]">{d.date}</td>
                           <td className="py-1 text-right font-mono">${fmt(d.price)}</td>
                         </tr>
                       ))}
@@ -733,7 +733,7 @@ export default function Client() {
                 </div>
               </>
             ) : (
-              <div className="text-center py-10 text-gray-400 text-sm">
+              <div className="text-center py-10 text-[#A09080] text-sm">
                 No history data available.
               </div>
             )}
