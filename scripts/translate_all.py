@@ -2,7 +2,7 @@
 """Translate ALL 24 EN blog posts to target language via Fireworks API."""
 import json, re, time, sys, os, urllib.request
 
-FW_TOKEN = "fw_Px9Fi2cjDM24yFzzwJY8Zk"
+FW_TOKEN = "fw_FjiwvULJbYL7MiX4Ja7Uw8"
 FW_API = "https://api.fireworks.ai/inference/v1/chat/completions"
 FW_MODEL = "accounts/fireworks/models/deepseek-v4-pro"
 

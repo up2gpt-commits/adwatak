@@ -3,7 +3,6 @@ import { ReactNode } from "react";
 
 const baseUrl = "https://adwatak.cloud";
 
-// Exported so individual tool pages can override via `generateMetadata`
 export function createToolMetadata(
   name: string,
   description: string,
@@ -21,7 +20,6 @@ export function createToolMetadata(
   return {
     title,
     description: description.substring(0, 160),
-    // AEO: Direct answer meta — helps AI engines extract key info
     ...(extraKeywords ? { keywords: extraKeywords } : {}),
     alternates: {
       canonical,
@@ -44,7 +42,6 @@ export function createToolMetadata(
       title,
       description: description.substring(0, 200),
     },
-    // GEO: Robots directive — ensure AI crawlers can index
     robots: {
       index: true,
       follow: true,
