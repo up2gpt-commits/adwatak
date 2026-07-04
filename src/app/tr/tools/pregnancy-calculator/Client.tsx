@@ -81,7 +81,7 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { title: "Yumurtlama Hesaplama", icon: "🩸", href: "/tr/tools/ovulation-calculator" },
+  { title: "Yaş Hesaplama", icon: "🎂", href: "/tr/tools/age-calculator" },
   { title: "Yaş Hesaplama", icon: "🎂", href: "/tr/tools/age-calculator" },
   { title: "BMI Hesaplama", icon: "⚖️", href: "/tr/tools/bmi-calculator" },
   { title: "Kalori Hesaplama", icon: "🔥", href: "/tr/tools/calorie-calculator" },

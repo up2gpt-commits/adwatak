@@ -81,7 +81,7 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { title: "Calculateur d'Ovulation", icon: "🩸", href: "/fr/tools/ovulation-calculator" },
+  { title: "Calculateur d'Âge", icon: "🎂", href: "/fr/tools/age-calculator" },
   { title: "Calculateur d'Âge", icon: "🎂", href: "/fr/tools/age-calculator" },
   { title: "Calculateur IMC", icon: "⚖️", href: "/fr/tools/bmi-calculator" },
   { title: "Calculateur de Calories", icon: "🔥", href: "/fr/tools/calorie-calculator" },

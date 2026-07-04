@@ -99,7 +99,7 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { title: "Ovulation Calculator", icon: "🩸", href: "/en/tools/ovulation-calculator" },
+  { title: "Date Duration Calculator", icon: "📆", href: "/en/tools/date-duration" },
   { title: "Age Calculator", icon: "🎂", href: "/en/tools/age-calculator" },
   { title: "BMI Calculator", icon: "⚖️", href: "/en/tools/bmi-calculator" },
   { title: "Calorie Calculator", icon: "🔥", href: "/en/tools/calorie-calculator" },

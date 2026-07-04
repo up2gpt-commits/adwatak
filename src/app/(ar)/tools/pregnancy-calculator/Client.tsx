@@ -83,7 +83,7 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { title: "حاسبة التبويض", icon: "🩸", href: "/tools/ovulation-calculator" },
+  { title: "حاسبة العمر", icon: "🎂", href: "/tools/age-calculator" },
   { title: "حاسبة العمر", icon: "🎂", href: "/tools/age-calculator" },
   { title: "حاسبة BMI", icon: "⚖️", href: "/tools/bmi-calculator" },
   { title: "حاسبة السعرات", icon: "🔥", href: "/tools/calorie-calculator" },

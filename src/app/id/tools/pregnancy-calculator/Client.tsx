@@ -81,7 +81,7 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { title: "Kalkulator Ovulasi", icon: "🩸", href: "/id/tools/ovulation-calculator" },
+  { title: "Kalkulator Usia", icon: "🎂", href: "/id/tools/age-calculator" },
   { title: "Kalkulator Usia", icon: "🎂", href: "/id/tools/age-calculator" },
   { title: "Kalkulator BMI", icon: "⚖️", href: "/id/tools/bmi-calculator" },
   { title: "Kalkulator Kalori", icon: "🔥", href: "/id/tools/calorie-calculator" },
