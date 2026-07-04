@@ -131,9 +131,9 @@ const faqs = [
 const relatedTools = [
   { title: "Pregnancy Calculator", icon: "\uD83E\uDD30", href: "/en/tools/pregnancy-calculator" },
   { title: "BMI Calculator", icon: "\u2696\uFE0F", href: "/en/tools/bmi-calculator" },
-  { title: "Calorie Calculator", icon: "\uD83D\uDD25", href: "/en/tools/calorie-calculator" },
+  { title: "Calorie Calculator", icon: "🔥", href: "/en/tools/calorie-calculator" },
   { title: "Age Calculator", icon: "\uD83C\uDF82", href: "/en/tools/age-calculator" },
-  { title: "Date Duration Calculator", icon: "\uD83D\uDCC6", href: "/en/tools/date-duration" },
+  { title: "Date Duration Calculator", icon: "📆", href: "/en/tools/date-duration" },
 ];
 
 export default function OvulationCalculator() {
@@ -183,7 +183,7 @@ export default function OvulationCalculator() {
       <Breadcrumb category="Other Tools" categorySlug="daily" toolName="Ovulation Calculator" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">\uD83D\uDCA1 Ovulation Calculator</h1>
+        <h1 className="text-2xl font-extrabold mb-1">💡 Ovulation Calculator</h1>
         <p className="text-sm text-gray-500 mb-6">Track your fertile window — find your most fertile days</p>
 
         {/* LMP Date */}
@@ -302,7 +302,7 @@ export default function OvulationCalculator() {
 
       {/* How to use section */}
       <div className="bg-amber-50 rounded-2xl border border-amber-200 p-4 sm:p-6 mb-6">
-        <h2 className="text-base sm:text-lg font-bold mb-2">\uD83D\uDCCB How to Use This Calculator</h2>
+        <h2 className="text-base sm:text-lg font-bold mb-2">📋 How to Use This Calculator</h2>
         <ol className="text-sm text-gray-700 leading-7 list-decimal pl-5 space-y-1">
           <li><strong>Enter your LMP date</strong> — the first day of your last menstrual period</li>
           <li><strong>Set your cycle length</strong> — use the slider (21\u201345 days, default 28)</li>

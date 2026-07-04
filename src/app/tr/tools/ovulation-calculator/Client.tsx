@@ -183,7 +183,7 @@ export default function OvulationCalculator() {
       <Breadcrumb category="Diğer Araçlar" categorySlug="daily" toolName="Yumurtlama Hesaplama" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">\uD83D\uDCA1 Ovulation Calculator</h1>
+        <h1 className="text-2xl font-extrabold mb-1">💡 Ovulation Calculator</h1>
         <p className="text-sm text-gray-500 mb-6">Doğurganlık pencerenizi takip edin — en verimli günlerinizi bulun</p>
 
         {/* LMP Date */}
@@ -302,7 +302,7 @@ export default function OvulationCalculator() {
 
       {/* How to use section */}
       <div className="bg-amber-50 rounded-2xl border border-amber-200 p-4 sm:p-6 mb-6">
-        <h2 className="text-base sm:text-lg font-bold mb-2">\uD83D\uDCCB How to Use This Calculator</h2>
+        <h2 className="text-base sm:text-lg font-bold mb-2">📋 How to Use This Calculator</h2>
         <ol className="text-sm text-gray-700 leading-7 list-decimal pl-5 space-y-1">
           <li>SAT tarihinizi girin — son adet döneminizin ilk günü</li>
           <li><strong>Set your cycle length</strong> — use the slider (21\u201345 days, default 28)</li>
