@@ -99,6 +99,7 @@ const allTools = [
   { title: "Kalkulator Berat Ideal", icon: "⚖️", href: "/id/tools/ideal-weight", desc: "Berat ideal berdasarkan tinggi", cat: "Lainnya" },
   { title: "Analisis Kalori Makanan", icon: "📸", href: "/id/tools/food-calorie-analyzer", desc: "Foto makanan, dapatkan analisis kalori instan", cat: "Lainnya" },
   { title: "Stopwatch", icon: "⏱️", href: "/id/tools/stopwatch", desc: "Stopwatch dengan penghitung putaran", cat: "Lainnya" },
+  { title: "Kalkulator Ovulasi", icon: "💡", href: "/id/tools/ovulation-calculator", desc: "Lacak masa subur dan hari ovulasi Anda", cat: "Lainnya" },
   { title: "Kalkulator Kehamilan", icon: "🤰", href: "/id/tools/pregnancy-calculator", desc: "Hitung tanggal lahir, minggu, dan trimester", cat: "Lainnya" },
 ];
 

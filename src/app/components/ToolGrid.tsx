@@ -108,6 +108,7 @@ const tools = [
 
   // ===== أخرى =====
   { title: "حاسبة الحمل", desc: "احسب موعد الولادة وأسبوع الحمل الحالي", icon: "🤰", href: "/tools/pregnancy-calculator", cat: "daily", keywords: ["حمل", "ولادة", "pregnancy", "due date", "حامل"] },
+  { title: "حاسبة الإباضة", desc: "احسب أيام الإباضة ونافذة الخصوبة", icon: "💡", href: "/tools/ovulation-calculator", cat: "daily", keywords: ["إباضة", "خصوبة", "حمل", "ovulation", "fertile"] },
   { title: "محلل السعرات بالصور", desc: "صور طعامك واحصل على تفاصيل السعرات بالذكاء الاصطناعي", icon: "📸", href: "/tools/food-calorie-analyzer", cat: "daily", keywords: ["calorie", "سعرات", "طعام", "اكل", "cal"] },
   { title: "حاسبة العمر", desc: "عمرك بالهجري والميلادي وأبراجك", icon: "🎂", href: "/tools/age-calculator", cat: "daily", keywords: ["age", "عمر", "سن", "عمرك"] },
   { title: "حاسبة BMI", desc: "مؤشر كتلة الجسم — وزنك المثالي", icon: "⚖️", href: "/tools/bmi-calculator", cat: "daily", keywords: ["bmi", "وزن", "كتلة", "body"] },

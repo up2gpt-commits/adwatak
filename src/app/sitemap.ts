@@ -50,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "keyword-research",
     "tasbeeh-counter", "unit-converter", "uuid-generator",
     "pregnancy-calculator",
+    "ovulation-calculator",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
