@@ -51,10 +51,10 @@ function formatDate(date: Date): string {
 }
 
 const seoContent = [
-  "<strong>Apa itu Kalkulator Kehamilan?</strong> Kalkulator kehamilan (juga disebut kalkulator tanggal lahir) memperkirakan tanggal lahir bayi Anda dan minggu kehamilan saat ini berdasarkan Hari Pertama Haid Terakhir (HPHT). Menggunakan Aturan Naegele — menambahkan 280 hari (40 minggu) dari HPHT — dan menyesuaikan dengan panjang siklus Anda. Mengetahui tanggal lahir dan usia kehamilan membantu Anda merencanakan kunjungan prenatal, melacak perkembangan janin, dan mempersiapkan persalinan.",
-  "<strong>Bagaimana Cara Menggunakan Kalkulator Kehamilan?</strong> Menggunakan kalkulator kehamilan gratis kami sangat mudah: masukkan hari pertama haid terakhir (HPHT) Anda dan rata-rata panjang siklus (standar 28 hari). Klik Hitung dan segera lihat perkiraan tanggal lahir, berapa minggu kehamilan Anda, trimester saat ini, perkiraan tanggal pembuahan, dan hari tersisa hingga tanggal lahir. Alat ini memperbarui hasil secara real-time sehingga Anda dapat melacak kehamilan minggu demi minggu.",
-  "<strong>Mengapa Menggunakan Kalkulator Kehamilan Adwatak?</strong> Kalkulator kehamilan Adwatak 100% gratis, bekerja sepenuhnya di browser Anda (tidak ada data yang diunggah), dan mendukung panjang siklus khusus dari 21 hingga 35 hari. Sementara kebanyakan kalkulator mengasumsikan siklus standar 28 hari, alat kami menyesuaikan untuk siklus yang lebih panjang atau lebih pendek menggunakan Aturan Naegele yang dimodifikasi untuk hasil yang lebih akurat. Baik Anda di Arab Saudi, Indonesia, atau di mana pun di dunia, alat ini bekerja untuk semua orang.",
-  "<strong>Memahami Trimester Kehamilan</strong> Kehamilan dibagi menjadi tiga trimester, masing-masing sekitar 13 minggu. Trimester Pertama (minggu 1-13) adalah saat organ-organ utama bayi terbentuk. Trimester Kedua (minggu 14-26) adalah saat gerakan janin terasa dan bayi tumbuh dengan cepat. Trimester Ketiga (minggu 27+) adalah saat bayi menambah berat badan dan bersiap untuk lahir. Mengetahui trimester Anda membantu memahami apa yang diharapkan pada setiap tahap dan kapan harus menjadwalkan tes prenatal tertentu.",
+  "Apa itu Kalkulator Kehamilan? Kalkulator kehamilan (juga disebut kalkulator tanggal lahir) memperkirakan tanggal lahir bayi Anda dan minggu kehamilan saat ini berdasarkan Hari Pertama Haid Terakhir (HPHT). Menggunakan Aturan Naegele — menambahkan 280 hari (40 minggu) dari HPHT — dan menyesuaikan dengan panjang siklus Anda. Mengetahui tanggal lahir dan usia kehamilan membantu Anda merencanakan kunjungan prenatal, melacak perkembangan janin, dan mempersiapkan persalinan.",
+  "Bagaimana Cara Menggunakan Kalkulator Kehamilan? Menggunakan kalkulator kehamilan gratis kami sangat mudah: masukkan hari pertama haid terakhir (HPHT) Anda dan rata-rata panjang siklus (standar 28 hari). Klik Hitung dan segera lihat perkiraan tanggal lahir, berapa minggu kehamilan Anda, trimester saat ini, perkiraan tanggal pembuahan, dan hari tersisa hingga tanggal lahir. Alat ini memperbarui hasil secara real-time sehingga Anda dapat melacak kehamilan minggu demi minggu.",
+  "Mengapa Menggunakan Kalkulator Kehamilan Adwatak? Kalkulator kehamilan Adwatak 100% gratis, bekerja sepenuhnya di browser Anda (tidak ada data yang diunggah), dan mendukung panjang siklus khusus dari 21 hingga 35 hari. Sementara kebanyakan kalkulator mengasumsikan siklus standar 28 hari, alat kami menyesuaikan untuk siklus yang lebih panjang atau lebih pendek menggunakan Aturan Naegele yang dimodifikasi untuk hasil yang lebih akurat. Baik Anda di Arab Saudi, Indonesia, atau di mana pun di dunia, alat ini bekerja untuk semua orang.",
+  "Memahami Trimester Kehamilan Kehamilan dibagi menjadi tiga trimester, masing-masing sekitar 13 minggu. Trimester Pertama (minggu 1-13) adalah saat organ-organ utama bayi terbentuk. Trimester Kedua (minggu 14-26) adalah saat gerakan janin terasa dan bayi tumbuh dengan cepat. Trimester Ketiga (minggu 27+) adalah saat bayi menambah berat badan dan bersiap untuk lahir. Mengetahui trimester Anda membantu memahami apa yang diharapkan pada setiap tahap dan kapan harus menjadwalkan tes prenatal tertentu.",
 ];
 
 const faqs = [
@@ -212,10 +212,10 @@ export default function PregnancyCalculator() {
       <div className="bg-amber-50 rounded-2xl border border-amber-200 p-4 sm:p-6 mb-6">
         <h2 className="text-base sm:text-lg font-bold mb-2">📋 Cara Menggunakan Kalkulator Ini</h2>
         <ol className="text-sm text-gray-700 leading-7 list-decimal pl-5 space-y-1">
-          <li><strong>Masukkan tanggal HPHT</strong> — hari pertama haid terakhir Anda</li>
-          <li><strong>Sesuaikan panjang siklus</strong> — gunakan penggeser jika siklus Anda berbeda dari 28 hari</li>
-          <li><strong>Klik Hitung</strong> — segera lihat tanggal lahir, minggu, dan trimester Anda</li>
-          <li><strong>Bagikan dengan dokter</strong> — gunakan hasilnya untuk merencanakan perawatan prenatal</li>
+          <li>Masukkan tanggal HPHT — hari pertama haid terakhir Anda</li>
+          <li>Sesuaikan panjang siklus — gunakan penggeser jika siklus Anda berbeda dari 28 hari</li>
+          <li>Klik Hitung — segera lihat tanggal lahir, minggu, dan trimester Anda</li>
+          <li>Bagikan dengan dokter — gunakan hasilnya untuk merencanakan perawatan prenatal</li>
         </ol>
       </div>
 

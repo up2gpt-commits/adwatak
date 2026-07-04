@@ -51,10 +51,10 @@ function formatDate(date: Date): string {
 }
 
 const seoContent = [
-  "<strong>Qu'est-ce qu'un Calculateur de Grossesse ?</strong> Un calculateur de grossesse (également appelé calculateur de date d'accouchement) estime la date d'accouchement de votre bébé et votre semaine de grossesse actuelle en fonction du premier jour de vos dernières règles (DDR). Il utilise la règle de Naegele — ajout de 280 jours (40 semaines) à partir de la DDR — et s'adapte à la durée de votre cycle. Connaître votre date d'accouchement et votre âge gestationnel vous aide à planifier vos visites prénatales, suivre le développement fœtal et vous préparer à l'accouchement.",
-  "<strong>Comment Utiliser le Calculateur de Grossesse ?</strong> Utiliser notre calculateur de grossesse gratuit est simple : entrez le premier jour de vos dernières règles (DDR) et la durée moyenne de votre cycle (28 jours par défaut). Cliquez sur Calculer pour voir instantanément votre date d'accouchement estimée, votre semaine de grossesse, votre trimestre, la date de conception estimée et les jours restants avant votre accouchement. L'outil met à jour les résultats en temps réel pour suivre votre grossesse semaine après semaine.",
-  "<strong>Pourquoi Utiliser le Calculateur de Grossesse d'Adwatak ?</strong> Le calculateur de grossesse d'Adwatak est 100 % gratuit, fonctionne entièrement dans votre navigateur (aucune donnée téléchargée) et prend en charge les cycles personnalisés de 21 à 35 jours. Alors que la plupart des calculateurs supposent un cycle standard de 28 jours, notre outil s'adapte aux cycles plus longs ou plus courts en utilisant la règle de Naegele modifiée pour des résultats plus précis. Que vous soyez en Arabie Saoudite, en France, ou ailleurs dans le monde, cet outil fonctionne pour tout le monde.",
-  "<strong>Comprendre les Trimestres de Grossesse</strong> La grossesse est divisée en trois trimestres, chacun d'environ 13 semaines. Le Premier Trimestre (semaines 1-13) est la période où les principaux organes du bébé se forment. Le Deuxième Trimestre (semaines 14-26) est la période où les mouvements fœtaux sont ressentis et où le bébé grandit rapidement. Le Troisième Trimestre (semaine 27+) est la période où le bébé prend du poids et se prépare à la naissance. Connaître votre trimestre vous aide à comprendre à quoi vous attendre à chaque étape.",
+  "Qu'est-ce qu'un Calculateur de Grossesse ? Un calculateur de grossesse (également appelé calculateur de date d'accouchement) estime la date d'accouchement de votre bébé et votre semaine de grossesse actuelle en fonction du premier jour de vos dernières règles (DDR). Il utilise la règle de Naegele — ajout de 280 jours (40 semaines) à partir de la DDR — et s'adapte à la durée de votre cycle. Connaître votre date d'accouchement et votre âge gestationnel vous aide à planifier vos visites prénatales, suivre le développement fœtal et vous préparer à l'accouchement.",
+  "Comment Utiliser le Calculateur de Grossesse ? Utiliser notre calculateur de grossesse gratuit est simple : entrez le premier jour de vos dernières règles (DDR) et la durée moyenne de votre cycle (28 jours par défaut). Cliquez sur Calculer pour voir instantanément votre date d'accouchement estimée, votre semaine de grossesse, votre trimestre, la date de conception estimée et les jours restants avant votre accouchement. L'outil met à jour les résultats en temps réel pour suivre votre grossesse semaine après semaine.",
+  "Pourquoi Utiliser le Calculateur de Grossesse d'Adwatak ? Le calculateur de grossesse d'Adwatak est 100 % gratuit, fonctionne entièrement dans votre navigateur (aucune donnée téléchargée) et prend en charge les cycles personnalisés de 21 à 35 jours. Alors que la plupart des calculateurs supposent un cycle standard de 28 jours, notre outil s'adapte aux cycles plus longs ou plus courts en utilisant la règle de Naegele modifiée pour des résultats plus précis. Que vous soyez en Arabie Saoudite, en France, ou ailleurs dans le monde, cet outil fonctionne pour tout le monde.",
+  "Comprendre les Trimestres de Grossesse La grossesse est divisée en trois trimestres, chacun d'environ 13 semaines. Le Premier Trimestre (semaines 1-13) est la période où les principaux organes du bébé se forment. Le Deuxième Trimestre (semaines 14-26) est la période où les mouvements fœtaux sont ressentis et où le bébé grandit rapidement. Le Troisième Trimestre (semaine 27+) est la période où le bébé prend du poids et se prépare à la naissance. Connaître votre trimestre vous aide à comprendre à quoi vous attendre à chaque étape.",
 ];
 
 const faqs = [
@@ -212,10 +212,10 @@ export default function PregnancyCalculator() {
       <div className="bg-amber-50 rounded-2xl border border-amber-200 p-4 sm:p-6 mb-6">
         <h2 className="text-base sm:text-lg font-bold mb-2">📋 Comment Utiliser Ce Calculateur</h2>
         <ol className="text-sm text-gray-700 leading-7 list-decimal pl-5 space-y-1">
-          <li><strong>Entrez votre date DDR</strong> — le premier jour de vos dernières règles</li>
-          <li><strong>Ajustez la durée du cycle</strong> — utilisez le curseur si votre cycle diffère de 28 jours</li>
-          <li><strong>Cliquez sur Calculer</strong> — voyez instantanément votre date d'accouchement, semaine et trimestre</li>
-          <li><strong>Partagez avec votre médecin</strong> — utilisez les résultats pour planifier vos soins prénatals</li>
+          <li>Entrez votre date DDR — le premier jour de vos dernières règles</li>
+          <li>Ajustez la durée du cycle — utilisez le curseur si votre cycle diffère de 28 jours</li>
+          <li>Cliquez sur Calculer — voyez instantanément votre date d'accouchement, semaine et trimestre</li>
+          <li>Partagez avec votre médecin — utilisez les résultats pour planifier vos soins prénatals</li>
         </ol>
       </div>
 

@@ -51,10 +51,10 @@ function formatDate(date: Date): string {
 }
 
 const seoContent = [
-  "<strong>Gebelik Hesaplama Nedir?</strong> Gebelik hesaplama aracı (doğum tarihi hesaplayıcı olarak da bilinir), son adet tarihinizin (SAT) ilk gününe dayanarak bebeğinizin tahmini doğum tarihini ve mevcut gebelik haftanızı hesaplar. Naegele Kuralı'nı kullanır — SAT'tan itibaren 280 gün (40 hafta) ekler ve döngü uzunluğunuza göre ayarlama yapar. Doğum tarihinizi ve gebelik yaşınızı bilmek, doğum öncesi ziyaretlerinizi planlamanıza, fetal gelişimi takip etmenize ve doğuma hazırlanmanıza yardımcı olur.",
-  "<strong>Gebelik Hesaplama Aracı Nasıl Kullanılır?</strong> Ücretsiz gebelik hesaplama aracımızı kullanmak çok kolay: son adet tarihinizin (SAT) ilk gününü ve ortalama adet döngüsü uzunluğunuzu (varsayılan 28 gün) girin. Hesapla butonuna tıklayın ve tahmini doğum tarihinizi, kaç haftalık hamile olduğunuzu, trimesterinizi, tahmini gebelik tarihinizi ve doğumunuza kalan günleri anında görün. Araç, sonuçları hafta hafta gebeliğinizi takip edebilmeniz için anlık olarak günceller.",
-  "<strong>Neden Adwatak'ın Gebelik Hesaplama Aracını Kullanmalısınız?</strong> Adwatak'ın gebelik hesaplama aracı %100 ücretsizdir, tamamen tarayıcınızda çalışır (hiçbir veri yüklenmez) ve 21 ila 35 gün arasındaki özel döngü uzunluklarını destekler. Çoğu hesaplayıcı standart 28 günlük bir döngü varsayarken, aracımız daha doğru sonuçlar için değiştirilmiş Naegele Kuralı'nı kullanarak daha uzun veya daha kısa döngüler için ayarlama yapar. İster Suudi Arabistan'da, ister Türkiye'de veya dünyanın herhangi bir yerinde olun, bu araç herkes için çalışır.",
-  "<strong>Gebelik Trimestrlerini Anlamak</strong> Gebelik, her biri yaklaşık 13 hafta olan üç trimestere ayrılır. Birinci Trimester (1-13. haftalar) bebeğin ana organlarının oluştuğu dönemdir. İkinci Trimester (14-26. haftalar) fetal hareketlerin hissedildiği ve bebeğin hızla büyüdüğü dönemdir. Üçüncü Trimester (27. hafta+) bebeğin kilo aldığı ve doğuma hazırlandığı dönemdir. Hangi trimesterde olduğunuzu bilmek, her aşamada ne beklemeniz gerektiğini ve belirli doğum öncesi testlerin ne zaman yapılacağını anlamanıza yardımcı olur.",
+  "Gebelik Hesaplama Nedir? Gebelik hesaplama aracı (doğum tarihi hesaplayıcı olarak da bilinir), son adet tarihinizin (SAT) ilk gününe dayanarak bebeğinizin tahmini doğum tarihini ve mevcut gebelik haftanızı hesaplar. Naegele Kuralı'nı kullanır — SAT'tan itibaren 280 gün (40 hafta) ekler ve döngü uzunluğunuza göre ayarlama yapar. Doğum tarihinizi ve gebelik yaşınızı bilmek, doğum öncesi ziyaretlerinizi planlamanıza, fetal gelişimi takip etmenize ve doğuma hazırlanmanıza yardımcı olur.",
+  "Gebelik Hesaplama Aracı Nasıl Kullanılır? Ücretsiz gebelik hesaplama aracımızı kullanmak çok kolay: son adet tarihinizin (SAT) ilk gününü ve ortalama adet döngüsü uzunluğunuzu (varsayılan 28 gün) girin. Hesapla butonuna tıklayın ve tahmini doğum tarihinizi, kaç haftalık hamile olduğunuzu, trimesterinizi, tahmini gebelik tarihinizi ve doğumunuza kalan günleri anında görün. Araç, sonuçları hafta hafta gebeliğinizi takip edebilmeniz için anlık olarak günceller.",
+  "Neden Adwatak'ın Gebelik Hesaplama Aracını Kullanmalısınız? Adwatak'ın gebelik hesaplama aracı %100 ücretsizdir, tamamen tarayıcınızda çalışır (hiçbir veri yüklenmez) ve 21 ila 35 gün arasındaki özel döngü uzunluklarını destekler. Çoğu hesaplayıcı standart 28 günlük bir döngü varsayarken, aracımız daha doğru sonuçlar için değiştirilmiş Naegele Kuralı'nı kullanarak daha uzun veya daha kısa döngüler için ayarlama yapar. İster Suudi Arabistan'da, ister Türkiye'de veya dünyanın herhangi bir yerinde olun, bu araç herkes için çalışır.",
+  "Gebelik Trimestrlerini Anlamak Gebelik, her biri yaklaşık 13 hafta olan üç trimestere ayrılır. Birinci Trimester (1-13. haftalar) bebeğin ana organlarının oluştuğu dönemdir. İkinci Trimester (14-26. haftalar) fetal hareketlerin hissedildiği ve bebeğin hızla büyüdüğü dönemdir. Üçüncü Trimester (27. hafta+) bebeğin kilo aldığı ve doğuma hazırlandığı dönemdir. Hangi trimesterde olduğunuzu bilmek, her aşamada ne beklemeniz gerektiğini ve belirli doğum öncesi testlerin ne zaman yapılacağını anlamanıza yardımcı olur.",
 ];
 
 const faqs = [
@@ -212,10 +212,10 @@ export default function PregnancyCalculator() {
       <div className="bg-amber-50 rounded-2xl border border-amber-200 p-4 sm:p-6 mb-6">
         <h2 className="text-base sm:text-lg font-bold mb-2">📋 Bu Hesaplayıcı Nasıl Kullanılır</h2>
         <ol className="text-sm text-gray-700 leading-7 list-decimal pl-5 space-y-1">
-          <li><strong>SAT tarihinizi girin</strong> — son adet tarihinizin ilk günü</li>
-          <li><strong>Döngü uzunluğunu ayarlayın</strong> — döngünüz 28 günden farklıysa kaydırıcıyı kullanın</li>
-          <li><strong>Hesapla'ya tıklayın</strong> — doğum tarihinizi, haftanızı ve trimesterinizi anında görün</li>
-          <li><strong>Sonuçları doktorunuzla paylaşın</strong> — doğum öncesi bakımınızı planlamak için kullanın</li>
+          <li>SAT tarihinizi girin — son adet tarihinizin ilk günü</li>
+          <li>Döngü uzunluğunu ayarlayın — döngünüz 28 günden farklıysa kaydırıcıyı kullanın</li>
+          <li>Hesapla'ya tıklayın — doğum tarihinizi, haftanızı ve trimesterinizi anında görün</li>
+          <li>Sonuçları doktorunuzla paylaşın — doğum öncesi bakımınızı planlamak için kullanın</li>
         </ol>
       </div>
 
