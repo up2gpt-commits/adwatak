@@ -312,7 +312,7 @@ export default function OvulationCalculator() {
         </ol>
       </div>
 
-      <SEOContent content={seoContent} />
+      <SEOContent content={seoContent} lang="en" />
       <FAQSection faqs={faqs} />
       <RelatedTools tools={relatedTools} lang="en" />
       <ShareButtons lang="en" />

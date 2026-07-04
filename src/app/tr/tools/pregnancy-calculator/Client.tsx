@@ -219,7 +219,7 @@ export default function PregnancyCalculator() {
         </ol>
       </div>
 
-      <SEOContent content={seoContent} />
+      <SEOContent content={seoContent} lang="tr" />
       <FAQSection faqs={faqs} />
       <RelatedTools tools={relatedTools} lang="tr" />
       <ShareButtons lang="tr" />
