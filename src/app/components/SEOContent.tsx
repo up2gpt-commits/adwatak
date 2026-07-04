@@ -4,7 +4,7 @@ interface SEOContentProps {
 }
 
 export default function SEOContent({ content, lang = "en" }: SEOContentProps) {
-  const title = lang === "ar" ? "📖 دليل الاستخدام" : lang === "tr" ? "📖 Kullanım Rehberi" : "📖 Usage Guide";
+  const title = lang === "ar" ? "📖 دليل الاستخدام" : lang === "tr" ? "📖 Kullanım Rehberi" : lang === "id" ? "📖 Panduan Penggunaan" : lang === "fr" ? "📖 Guide d'Utilisation" : "📖 Usage Guide";
 
   return (
     <div className="mt-10 p-7 bg-white rounded-2xl border border-gray-200">
