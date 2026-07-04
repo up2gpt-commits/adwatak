@@ -51,26 +51,10 @@ function formatDate(date: Date): string {
 }
 
 const seoContent = [
-  {
-    heading: "Apa itu Kalkulator Kehamilan?",
-    content:
-      "Kalkulator kehamilan (juga disebut kalkulator tanggal lahir) memperkirakan tanggal lahir bayi Anda dan minggu kehamilan saat ini berdasarkan Hari Pertama Haid Terakhir (HPHT). Menggunakan Aturan Naegele — menambahkan 280 hari (40 minggu) dari HPHT — dan menyesuaikan dengan panjang siklus Anda. Mengetahui tanggal lahir dan usia kehamilan membantu Anda merencanakan kunjungan prenatal, melacak perkembangan janin, dan mempersiapkan persalinan.",
-  },
-  {
-    heading: "Bagaimana Cara Menggunakan Kalkulator Kehamilan?",
-    content:
-      "Menggunakan kalkulator kehamilan gratis kami sangat mudah: masukkan hari pertama haid terakhir (HPHT) Anda dan rata-rata panjang siklus (standar 28 hari). Klik Hitung dan segera lihat perkiraan tanggal lahir, berapa minggu kehamilan Anda, trimester saat ini, perkiraan tanggal pembuahan, dan hari tersisa hingga tanggal lahir. Alat ini memperbarui hasil secara real-time sehingga Anda dapat melacak kehamilan minggu demi minggu.",
-  },
-  {
-    heading: "Mengapa Menggunakan Kalkulator Kehamilan Adwatak?",
-    content:
-      "Kalkulator kehamilan Adwatak 100% gratis, bekerja sepenuhnya di browser Anda (tidak ada data yang diunggah), dan mendukung panjang siklus khusus dari 21 hingga 35 hari. Sementara kebanyakan kalkulator mengasumsikan siklus standar 28 hari, alat kami menyesuaikan untuk siklus yang lebih panjang atau lebih pendek menggunakan Aturan Naegele yang dimodifikasi untuk hasil yang lebih akurat. Baik Anda di Arab Saudi, Indonesia, atau di mana pun di dunia, alat ini bekerja untuk semua orang.",
-  },
-  {
-    heading: "Memahami Trimester Kehamilan",
-    content:
-      "Kehamilan dibagi menjadi tiga trimester, masing-masing sekitar 13 minggu. Trimester Pertama (minggu 1-13) adalah saat organ-organ utama bayi terbentuk. Trimester Kedua (minggu 14-26) adalah saat gerakan janin terasa dan bayi tumbuh dengan cepat. Trimester Ketiga (minggu 27+) adalah saat bayi menambah berat badan dan bersiap untuk lahir. Mengetahui trimester Anda membantu memahami apa yang diharapkan pada setiap tahap dan kapan harus menjadwalkan tes prenatal tertentu.",
-  },
+  "**Apa itu Kalkulator Kehamilan?** Kalkulator kehamilan (juga disebut kalkulator tanggal lahir) memperkirakan tanggal lahir bayi Anda dan minggu kehamilan saat ini berdasarkan Hari Pertama Haid Terakhir (HPHT). Menggunakan Aturan Naegele — menambahkan 280 hari (40 minggu) dari HPHT — dan menyesuaikan dengan panjang siklus Anda. Mengetahui tanggal lahir dan usia kehamilan membantu Anda merencanakan kunjungan prenatal, melacak perkembangan janin, dan mempersiapkan persalinan.",
+  "**Bagaimana Cara Menggunakan Kalkulator Kehamilan?** Menggunakan kalkulator kehamilan gratis kami sangat mudah: masukkan hari pertama haid terakhir (HPHT) Anda dan rata-rata panjang siklus (standar 28 hari). Klik Hitung dan segera lihat perkiraan tanggal lahir, berapa minggu kehamilan Anda, trimester saat ini, perkiraan tanggal pembuahan, dan hari tersisa hingga tanggal lahir. Alat ini memperbarui hasil secara real-time sehingga Anda dapat melacak kehamilan minggu demi minggu.",
+  "**Mengapa Menggunakan Kalkulator Kehamilan Adwatak?** Kalkulator kehamilan Adwatak 100% gratis, bekerja sepenuhnya di browser Anda (tidak ada data yang diunggah), dan mendukung panjang siklus khusus dari 21 hingga 35 hari. Sementara kebanyakan kalkulator mengasumsikan siklus standar 28 hari, alat kami menyesuaikan untuk siklus yang lebih panjang atau lebih pendek menggunakan Aturan Naegele yang dimodifikasi untuk hasil yang lebih akurat. Baik Anda di Arab Saudi, Indonesia, atau di mana pun di dunia, alat ini bekerja untuk semua orang.",
+  "**Memahami Trimester Kehamilan** Kehamilan dibagi menjadi tiga trimester, masing-masing sekitar 13 minggu. Trimester Pertama (minggu 1-13) adalah saat organ-organ utama bayi terbentuk. Trimester Kedua (minggu 14-26) adalah saat gerakan janin terasa dan bayi tumbuh dengan cepat. Trimester Ketiga (minggu 27+) adalah saat bayi menambah berat badan dan bersiap untuk lahir. Mengetahui trimester Anda membantu memahami apa yang diharapkan pada setiap tahap dan kapan harus menjadwalkan tes prenatal tertentu.",
 ];
 
 const faqs = [
