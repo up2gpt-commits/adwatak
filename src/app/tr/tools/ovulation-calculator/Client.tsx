@@ -183,8 +183,8 @@ export default function OvulationCalculator() {
       <Breadcrumb category="Diğer Araçlar" categorySlug="daily" toolName="Yumurtlama Hesaplama" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">💡 Ovulation Calculator</h1>
-        <p className="text-sm text-gray-500 mb-6">Doğurganlık pencerenizi takip edin — en verimli günlerinizi bulun</p>
+        <h1 className="text-2xl font-extrabold mb-1">💡 Yumurtlama Hesaplama</h1>
+                <p className="text-sm text-gray-500 mb-6">Doğurganlık pencerenizi takip edin – en verimli günlerinizi öğrenin</p>
 
         {/* LMP Date */}
         <div className="mb-5">

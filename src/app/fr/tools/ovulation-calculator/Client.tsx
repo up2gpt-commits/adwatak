@@ -183,8 +183,8 @@ export default function OvulationCalculator() {
       <Breadcrumb category="Daily Tools" categorySlug="daily" toolName="Calculateur d'Ovulation" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">💡 Ovulation Calculator</h1>
-        <p className="text-sm text-gray-500 mb-6">Suivez votre fenêtre de fertilité — trouvez vos jours les plus fertiles</p>
+        <h1 className="text-2xl font-extrabold mb-1">💡 Calculateur d'Ovulation</h1>
+                <p className="text-sm text-gray-500 mb-6">Suivez votre fenêtre de fertilité – connaissez vos jours les plus fertiles</p>
 
         {/* LMP Date */}
         <div className="mb-5">

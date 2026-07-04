@@ -183,8 +183,8 @@ export default function OvulationCalculator() {
       <Breadcrumb category="Alat Lainnya" categorySlug="daily" toolName="Kalkulator Ovulasi" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">💡 Ovulation Calculator</h1>
-        <p className="text-sm text-gray-500 mb-6">Lacak masa subur Anda — temukan hari paling subur Anda</p>
+        <h1 className="text-2xl font-extrabold mb-1">💡 Kalkulator Ovulasi</h1>
+                <p className="text-sm text-gray-500 mb-6">Lacak masa subur Anda – ketahui hari paling subur Anda</p>
 
         {/* LMP Date */}
         <div className="mb-5">

@@ -183,8 +183,8 @@ export default function OvulationCalculator() {
       <Breadcrumb category="أخرى" categorySlug="daily" toolName="حاسبة الإباضة" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">💡 Ovulation Calculator</h1>
-        <p className="text-sm text-gray-500 mb-6">تتبعي أيام الخصوبة لديك — اعرفي أكثر أيامك خصوبة</p>
+        <h1 className="text-2xl font-extrabold mb-1">💡 حاسبة الإباضة</h1>
+                <p className="text-sm text-gray-500 mb-6">تتبعي أيام الخصوبة لديك – اعرفي أكثر أيامك خصوبة</p>
 
         {/* LMP Date */}
         <div className="mb-5">
