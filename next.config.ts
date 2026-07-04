@@ -46,6 +46,9 @@ const nextConfig: NextConfig = {
       { source: "/tr/tools/timer", destination: "/tr", permanent: true },
       { source: "/id/tools/timer", destination: "/id", permanent: true },
       { source: "/fr/tools/timer", destination: "/fr", permanent: true },
+
+      // ── Blog: redirect locale-less /blog/* → /en/blog/* ──
+      { source: "/blog/:slug*", destination: "/en/blog/:slug*", permanent: true },
     ];
   },
   async headers() {

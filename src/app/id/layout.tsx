@@ -14,8 +14,8 @@ const baseUrl = "https://adwatak.cloud";
 
 export const metadata: Metadata = {
   title: {
-    default: "Adwatak — Alat Online Gratis",
-    template: "%s — Adwatak",
+    default: "Adawatak — Alat Online Gratis",
+    template: "%s — Adawatak",
   },
   description: "Alat online gratis untuk semua — kalkulator, konverter, generator, dan banyak lagi. Tidak perlu daftar, tanpa iklan. 80+ alat.",
   keywords: ["alat", "kalkulator", "konverter", "generator", "alat gratis", "alat online"],

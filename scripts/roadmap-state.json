@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "pregnancy-calculator",
+    "name": "Pregnancy Calculator",
+    "priority": 1,
+    "done": false,
+    "done_date": null
+  },
+  {
+    "slug": "ovulation-calculator",
+    "name": "Ovulation Calculator",
+    "priority": 2,
+    "done": false,
+    "done_date": null
+  },
+  {
+    "slug": "word-to-pdf",
+    "name": "Word to PDF",
+    "priority": 3,
+    "done": false,
+    "done_date": null
+  },
+  {
+    "slug": "pdf-to-jpg",
+    "name": "PDF to JPG / PNG",
+    "priority": 4,
+    "done": false,
+    "done_date": null
+  },
+  {
+    "slug": "saudi-salary-calculator",
+    "name": "Saudi Salary Calculator",
+    "priority": 5,
+    "done": false,
+    "done_date": null
+  },
+  {
+    "slug": "uae-salary-calculator",
+    "name": "UAE Salary Calculator",
+    "priority": 6,
+    "done": false,
+    "done_date": null
+  },
+  {
+    "slug": "ats-resume-checker",
+    "name": "ATS Resume Checker",
+    "priority": 7,
+    "done": false,
+    "done_date": null
+  }
+]

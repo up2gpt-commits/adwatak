@@ -11,6 +11,7 @@ const tools = [
   { title: "Pengusir Nyamuk Suara", icon: "🦟", href: "/id/tools/mosquito-repellent", desc: "Frekuensi 15.000 Hz" },
   { title: "Stopwatch", icon: "⏱️", href: "/id/tools/stopwatch", desc: "Stopwatch dengan penghitung putaran" },
   { title: "Kalkulator Usia", icon: "🎂", href: "/id/tools/age-calculator", desc: "Hitung usia dan zodiak" },
+  { title: "Kalkulator Kehamilan", icon: "🤰", href: "/id/tools/pregnancy-calculator", desc: "Hitung tanggal lahir dan minggu" },
   { title: "Penghapus Latar Belakang", icon: "🖼️", href: "/id/tools/background-remover", desc: "Hapus latar belakang dengan AI" },
   { title: "Gambar ke Teks (OCR)", icon: "👁️", href: "/id/tools/image-to-text", desc: "Ekstrak teks dari gambar" },
   { title: "Pengubah Ukuran Gambar", icon: "📐", href: "/id/tools/image-resizer", desc: "Ubah dimensi gambar" },

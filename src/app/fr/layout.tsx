@@ -14,8 +14,8 @@ const baseUrl = "https://adwatak.cloud";
 
 export const metadata: Metadata = {
   title: {
-    default: "Adwatak — Outils en Ligne Gratuits",
-    template: "%s — Adwatak",
+    default: "Adawatak — Outils en Ligne Gratuits",
+    template: "%s — Adawatak",
   },
   description: "Des outils en ligne gratuits pour tous — calculatrices, convertisseurs, générateurs et plus encore. 80+ outils. Sans inscription, sans publicité.",
   keywords: ["outils", "calculatrices", "convertisseurs", "générateurs", "outils gratuits", "outils en ligne"],

@@ -1,8 +1,13 @@
 import { MetadataRoute } from "next";
+import { getAllPosts } from "@/lib/blog";
+import { getAllEnPosts } from "@/lib/blog-en";
+import { getAllTrPosts } from "@/lib/blog-tr";
+import { getAllIdPosts } from "@/lib/blog-id";
+import { getAllFRPosts } from "@/lib/blog-fr";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://adwatak.cloud";
-  const today = "2026-06-22";
+  const today = "2026-07-03";
 
   const locales = ["", "en", "tr", "id", "fr"] as const;
 
@@ -44,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "image-to-pdf", "invoice-generator",
     "keyword-research",
     "tasbeeh-counter", "unit-converter", "uuid-generator",
+    "pregnancy-calculator",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
@@ -51,20 +57,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const idTools = [...enTools];
   const frTools = [...enTools];
 
-  const arBlogSlugs = [
-    "how-to-calculate-zakat", "how-to-calculate-mortgage",
-    "simple-vs-compound-interest", "best-free-arabic-tools-2026",
-    "emi-calculator-guide-2026",
-    "inheritance-guide-2026", "vat-calculator-guide-2026",
-    "zakat-money-calculator-2026", "barcode-qr-guide-business",
-  ];
-  const enBlogSlugs = [
-    "how-to-calculate-zakat", "how-to-calculate-mortgage",
-    "simple-vs-compound-interest", "best-free-arabic-tools-2026",
-  ];
-  const trBlogSlugs = ["adwatak-nedir-2026"];
-  const idBlogSlugs = ["apa-itu-adwatak"];
-  const frBlogSlugs: string[] = [];
+  // ── Dynamic blog slugs from actual data ──
+  const arBlogSlugs = getAllPosts().map((p) => p.slug);
+  const enBlogSlugs = getAllEnPosts().map((p) => p.slug);
+  const trBlogSlugs = getAllTrPosts().map((p) => p.slug);
+  const idBlogSlugs = getAllIdPosts().map((p) => p.slug);
+  const frBlogSlugs = getAllFRPosts().map((p) => p.slug);
 
   const entries: MetadataRoute.Sitemap = [];
 
@@ -128,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Blog posts with hreflang
+  // Blog posts with hreflang — dynamic from actual blog data
   const blogEntries = [
     { slugs: arBlogSlugs, locale: "" },
     { slugs: enBlogSlugs, locale: "en" },

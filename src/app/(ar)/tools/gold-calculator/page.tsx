@@ -2,7 +2,25 @@ import { generateToolMetadata, generateToolSchemas } from "@/app/lib/tool-metada
 import StructuredData from "@/app/components/StructuredData";
 import Client from "./Client";
 
-export const metadata = generateToolMetadata("gold-calculator", "ar")!;
+const baseMeta = generateToolMetadata("gold-calculator", "ar")!;
+export const metadata = {
+  ...baseMeta,
+  openGraph: {
+    ...baseMeta.openGraph,
+    images: [
+      {
+        url: "https://adwatak.cloud/og/gold-calculator.jpg",
+        width: 1280,
+        height: 670,
+        alt: "حاسبة سعر الذهب والمصنعية — أدواتك",
+      },
+    ],
+  },
+  twitter: {
+    ...baseMeta.twitter,
+    images: ["https://adwatak.cloud/og/gold-calculator.jpg"],
+  },
+};
 
 export default function Page() {
   const schemas = generateToolSchemas("gold-calculator", "ar");

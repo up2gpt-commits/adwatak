@@ -223,7 +223,7 @@ export default function Client() {
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
       <Breadcrumb category="حاسبات مالية" categorySlug="calculators" toolName="حاسبة الذهب" />
 
-      <div className="bg-white rounded-2xl border border-[#D4C5A9] p-8 mb-6">
+      <div className="bg-[#F5EDE0] rounded-2xl border border-[#D4C5A9] p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🥇 حاسبة سعر الذهب والمصنعية</h1>
         <p className="text-sm text-[#8B7355] mb-6">أسعار الذهب الحية، تحليل المصنعية، وحساب الزكاة</p>
 
@@ -259,13 +259,13 @@ export default function Client() {
               <div className="text-center py-10 text-[#A09080] text-sm">جاري تحميل الأسعار...</div>
             ) : price ? (
               <>
-                <div className="grid grid-cols-3 gap-3 mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                   <PriceBadge label="عيار 24 / جرام" symbol={symbol} value={showPrice(price.pricePerGram24k)} color="border-[#D4C5A9] bg-[#F5EDE0] text-[#3D2B1F]" />
                   <PriceBadge label="الأونصة (عيار 24)" symbol="$" value={price.priceUsdPerOz} color="border-[#D4C5A9] bg-[#F5EDE0] text-[#3D2B1F]" />
                   <PriceBadge label="الأونصة ← ريال" symbol="﷼" value={price.priceUsdPerOz * price.fx.usdToSar} color="border-[#A5D6A7] bg-[#E8F5E9] text-[#1B5E20]" />
                 </div>
 
-                <h2 className="text-lg font-bold mb-3">💎 سعر الجرام حسب العيار</h2>
+                <h2 className="text-base sm:text-lg font-bold mb-3">💎 سعر الجرام حسب العيار</h2>
                 <div className="overflow-x-auto mb-6">
                   <table className="w-full text-sm">
                     <thead>
@@ -428,7 +428,7 @@ export default function Client() {
                 <div className="bg-[#F5EDE0] rounded-xl p-4 border border-[#D4C5A9] mb-4">
                   <MiniChart data={history} />
                 </div>
-                <div className="grid grid-cols-3 gap-3 mb-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
                   <div className="bg-[#F5EDE0] rounded-xl p-3 text-center border border-[#D4C5A9]">
                     <p className="text-xs text-[#C8954A] mb-1">متوسط 7 أيام</p>
                     <p className="text-lg font-extrabold text-[#3D2B1F]" dir="ltr">${fmt(history.slice(-7).reduce((s, d) => s + d.price, 0) / Math.min(7, history.length))}</p>

@@ -37,13 +37,14 @@ export async function GET(req: NextRequest) {
     }
 
     const priceUsdPerOz = goldData.price || 0;
-    const pricePerGram24kUsd = goldData.pricePerGram24k || 0;
+    // Worker returns pricePerGram24k in SAR, not USD — compute from ounce price instead
+    const pricePerGram24kUsd = priceUsdPerOz / 31.1035;
 
     // Convert to SAR and EGP
     const pricePerGram24kSar = pricePerGram24kUsd * SAR_PER_USD;
     const pricePerGram24kEgp = pricePerGram24kUsd * egpRate;
 
-    // Calculate per gram for all karats in USD
+    // Calculate per gram for all karats
     const karats = [24, 22, 21, 18];
     const perKarat = (karat: number) => (pricePerGram24kUsd * karat) / 24;
 

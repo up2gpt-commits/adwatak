@@ -99,6 +99,7 @@ const allTools = [
   { title: "İdeal Kilo Hesaplayıcı", icon: "⚖️", href: "/tr/tools/ideal-weight", desc: "Boy ve yaşa göre ideal kilo", cat: "Diğer" },
   { title: "Fotoğrafla Kalori Analizi", icon: "📸", href: "/tr/tools/food-calorie-analyzer", desc: "Fotoğraf çekin, anlık kalori analizi alın", cat: "Diğer" },
   { title: "Kronometre", icon: "⏱️", href: "/tr/tools/stopwatch", desc: "Tur takipli kronometre", cat: "Diğer" },
+  { title: "Gebelik Hesaplama", icon: "🤰", href: "/tr/tools/pregnancy-calculator", desc: "Doğum tarihi ve gebelik haftası hesaplama", cat: "Diğer" },
 ];
 
 const featuredTools = [

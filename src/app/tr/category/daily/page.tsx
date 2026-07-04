@@ -10,6 +10,7 @@ const tools = [
   { title: "Kalori Hesaplama", icon: "🔥", href: "/tr/tools/calorie-calculator", desc: "Günlük kalori ihtiyacı" },
   { title: "Kronometre", icon: "⏱️", href: "/tr/tools/stopwatch", desc: "Tur takipli kronometre" },
   { title: "Sivrisinek Kovucu Ses", icon: "🦟", href: "/tr/tools/mosquito-repellent", desc: "15.000 Hz sivrisinek kovucu" },
+  { title: "Gebelik Hesaplama", icon: "🤰", href: "/tr/tools/pregnancy-calculator", desc: "Doğum tarihi ve gebelik haftası" },
 ];
 
 export default function DailyCategory() {

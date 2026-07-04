@@ -341,7 +341,7 @@ export default function Client() {
         toolName="Gold Calculator"
       />
 
-      <div className="bg-[#F5EDE0] rounded-2xl border border-[#D4C5A9] p-8 mb-6 shadow-sm">
+      <div className="bg-[#F5EDE0] rounded-2xl border border-[#D4C5A9] p-4 sm:p-8 mb-6 shadow-sm">
         <h1 className="text-2xl font-extrabold mb-1">🥇 Gold Price &amp; Craftsmanship Calculator</h1>
         <p className="text-sm text-[#8B7355] mb-6">
           Live gold prices, making charge analysis, and Zakat calculator
@@ -397,7 +397,7 @@ export default function Client() {
             ) : price ? (
               <>
                 {/* Price Badges */}
-                <div className="grid grid-cols-3 gap-3 mb-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                   <PriceBadge
                     label="24K / Gram"
                     symbol={symbol}
@@ -414,12 +414,12 @@ export default function Client() {
                     label="Ounce → SAR"
                     symbol="﷼"
                     value={price.priceUsdPerOz * price.fx.usdToSar}
-                    color="border-[#A5D6A7] bg-[#E8F5E9] text-[#3D2B1F]"
+                    color="border-[#A5D6A7] bg-[#E8F5E9] text-[#1B5E20]"
                   />
                 </div>
 
                 {/* All Karats Table */}
-                <h2 className="text-lg font-bold mb-3">💎 Price Per Gram by Karat</h2>
+                <h2 className="text-base sm:text-lg font-bold mb-3">💎 Price Per Gram by Karat</h2>
                 <div className="overflow-x-auto mb-6">
                   <table className="w-full text-sm">
                     <thead>
