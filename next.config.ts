@@ -55,7 +55,8 @@ const nextConfig: NextConfig = {
       { source: "/blog/zakat-gold-jewelry-guide-2026", destination: "/en/blog/calculate-zakat-on-gold-2026-complete-guide", permanent: true },
 
       // ── Blog: redirect locale-less /blog/* → /en/blog/* ──
-      { source: "/blog/:slug*", destination: "/en/blog/:slug*", permanent: true },
+      // REMOVED: breaks Arabic (ar) route group at /blog/* — 2026-07-06
+      // { source: "/blog/:slug*", destination: "/en/blog/:slug*", permanent: true },
     ];
   },
   async headers() {
