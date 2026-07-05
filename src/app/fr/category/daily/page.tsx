@@ -22,6 +22,7 @@ const tools = [
   { title: "Compteur Caractères", icon: "📱", href: "/fr/tools/social-character-counter", desc: "Twitter, Instagram, TikTok" },
   { title: "Calculateur d'Ovulation", icon: "💡", href: "/fr/tools/ovulation-calculator", desc: "Suivez votre fenêtre de fertilité" },
   { title: "Calculateur de Grossesse", icon: "🤰", href: "/fr/tools/pregnancy-calculator", desc: "Date d'accouchement et semaine" },
+  { title: "Convertisseur Word en PDF", icon: "📄", href: "/fr/tools/word-to-pdf", desc: "Convertissez vos .docx en PDF" },
 ];
 
 export default function DailyCategory() {

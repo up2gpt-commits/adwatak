@@ -8,6 +8,7 @@ const tools = [
   { title: "محلل السعرات بالصور", icon: "📸", href: "/tools/food-calorie-analyzer", desc: "تحليل السعرات من صورة الطعام" },
   { title: "حاسبة الإباضة", icon: "💡", href: "/tools/ovulation-calculator", desc: "احسب أيام الإباضة ونافذة الخصوبة" },
   { title: "حاسبة الحمل", icon: "🤰", href: "/tools/pregnancy-calculator", desc: "احسب موعد الولادة وأسبوع الحمل" },
+  { title: "تحويل Word إلى PDF", icon: "📄", href: "/tools/word-to-pdf", desc: "تحويل ملفات Word إلى PDF" },
 ];
 export default function DailyCategory() {
   return (

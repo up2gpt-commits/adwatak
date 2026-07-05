@@ -24,6 +24,7 @@ const tools = [
   { title: "Food Calorie Analyzer", icon: "📸", href: "/en/tools/food-calorie-analyzer", desc: "Calorie analysis from food photo" },
   { title: "Ovulation Calculator", icon: "💡", href: "/en/tools/ovulation-calculator", desc: "Track your fertile window and ovulation days" },
   { title: "Pregnancy Calculator", icon: "🤰", href: "/en/tools/pregnancy-calculator", desc: "Calculate due date, week, and trimester" },
+  { title: "Word to PDF Converter", icon: "📄", href: "/en/tools/word-to-pdf", desc: "Convert .docx to PDF — free and private" },
 ];
 
 export default function DailyCategory() {

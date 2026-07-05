@@ -55,6 +55,7 @@ const allTools = [
   { title: "PDF Ayırma", icon: "✂️", href: "/tr/tools/pdf-splitter", desc: "PDF'i ayrı sayfalara bölme", cat: "PDF Araçları" },
   { title: "PDF Sıkıştırma", icon: "📦", href: "/tr/tools/pdf-compressor", desc: "PDF dosya boyutunu azaltma", cat: "PDF Araçları" },
   { title: "PDF'den Word'e", icon: "📄", href: "/tr/tools/pdf-to-word", desc: "PDF'i düzenlenebilir Word'e çevirme", cat: "PDF Araçları" },
+  { title: "Word'den PDF'e Dönüştürücü", icon: "📄", href: "/tr/tools/word-to-pdf", desc: ".docx dosyalarını PDF'e dönüştürün — ücretsiz ve gizli", cat: "PDF Araçları" },
 
   { title: "Döviz Çevirici", icon: "💱", href: "/tr/tools/currency-converter", desc: "Dünya para birimleri arasında dönüşüm", cat: "Dönüştürücüler" },
   { title: "Birim Çevirici", icon: "📏", href: "/tr/tools/unit-converter", desc: "Uzunluk, ağırlık, sıcaklık, hacim", cat: "Dönüştürücüler" },

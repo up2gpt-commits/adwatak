@@ -1625,6 +1625,26 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "daily",
     schemaCategory: "Health",
   },
+  "word-to-pdf": {
+    slug: "word-to-pdf",
+    nameAr: "تحويل Word إلى PDF",
+    nameEn: "Word to PDF Converter",
+    nameTr: "Word'den PDF'e Dönüştürücü",
+    nameId: "Konverter Word ke PDF",
+    nameFr: "Convertisseur Word en PDF",
+    descAr: "حوّل ملفات Word (DOCX) إلى PDF مجاناً — بدون رفع ملفات، كل شيء في متصفحك",
+    descEn: "Convert Word (DOCX) files to PDF for free — no uploads, all in your browser",
+    descTr: "Word (DOCX) dosyalarını PDF'e ücretsiz dönüştürün — yükleme yok, tarayıcınızda",
+    descId: "Konversi file Word (DOCX) ke PDF gratis — tanpa unggahan, di browser Anda",
+    descFr: "Convertissez vos fichiers Word (DOCX) en PDF gratuitement — sans téléchargement",
+    categoryAr: "أدوات PDF",
+    categoryEn: "PDF Tools",
+    categoryTr: "PDF Araçları",
+    categoryId: "Alat PDF",
+    categoryFr: "Outils PDF",
+    categorySlug: "pdf",
+    schemaCategory: "Multimedia",
+  },
 };
 
 /**

@@ -47,6 +47,13 @@ const nextConfig: NextConfig = {
       { source: "/id/tools/timer", destination: "/id", permanent: true },
       { source: "/fr/tools/timer", destination: "/fr", permanent: true },
 
+      // ── Blog slug redirects: AR slugs that differ from EN slugs ──
+      { source: "/blog/bmi-calculator-complete-guide", destination: "/en/blog/bmi-calculator-guide-2026", permanent: true },
+      { source: "/blog/inheritance-guide-2026", destination: "/en/blog/islamic-inheritance-distribution-guide", permanent: true },
+      { source: "/blog/prayer-times-guide-2026", destination: "/en/blog/how-prayer-times-are-calculated-math-explained", permanent: true },
+      { source: "/blog/tasbeeh-digital-guide-2026", destination: "/en/blog/digital-tasbeeh-guide-2026", permanent: true },
+      { source: "/blog/zakat-gold-jewelry-guide-2026", destination: "/en/blog/calculate-zakat-on-gold-2026-complete-guide", permanent: true },
+
       // ── Blog: redirect locale-less /blog/* → /en/blog/* ──
       { source: "/blog/:slug*", destination: "/en/blog/:slug*", permanent: true },
     ];
