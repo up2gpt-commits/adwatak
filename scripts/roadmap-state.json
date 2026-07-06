@@ -24,8 +24,8 @@
     "slug": "pdf-to-jpg",
     "name": "PDF to JPG / PNG",
     "priority": 4,
-    "done": false,
-    "done_date": null
+    "done": true,
+    "done_date": "2026-07-06"
   },
   {
     "slug": "saudi-salary-calculator",
