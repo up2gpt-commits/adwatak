@@ -56,6 +56,7 @@ const allTools = [
   { title: "PDF Compressor", icon: "📦", href: "/en/tools/pdf-compressor", desc: "Reduce PDF file size", cat: "PDF Tools" },
   { title: "PDF to Word", icon: "📄", href: "/en/tools/pdf-to-word", desc: "Convert PDF to editable Word", cat: "PDF Tools" },
   { title: "Word to PDF Converter", icon: "📄", href: "/en/tools/word-to-pdf", desc: "Convert .docx to PDF — free, private, in your browser", cat: "PDF Tools" },
+  { title: "PDF to JPG / PNG", icon: "🖼️", href: "/en/tools/pdf-to-jpg", desc: "Convert PDF pages to images — free, private, in your browser", cat: "PDF Tools" },
 
   { title: "Currency Converter", icon: "💱", href: "/en/tools/currency-converter", desc: "Convert between world currencies", cat: "Converters" },
   { title: "Unit Converter", icon: "📏", href: "/en/tools/unit-converter", desc: "Length, weight, temperature, volume", cat: "Converters" },
@@ -115,6 +116,7 @@ const featuredTools = [
   { title: "Currency Converter", desc: "Live exchange rates", icon: "💱", href: "/en/tools/currency-converter" },
   { title: "PDF to Word", desc: "Convert PDF to editable text", icon: "📄", href: "/en/tools/pdf-to-word" },
   { title: "Word to PDF Converter", desc: "Convert .docx to PDF privately", icon: "📄", href: "/en/tools/word-to-pdf" },
+  { title: "PDF to JPG / PNG", desc: "Convert PDF pages to images", icon: "🖼️", href: "/en/tools/pdf-to-jpg" },
   { title: "Image to Text OCR", icon: "👁️", href: "/en/tools/image-to-text", desc: "Extract text from images using OCR" },
   { title: "Food Calorie Analyzer", icon: "📸", href: "/en/tools/food-calorie-analyzer", desc: "Snap a photo, get instant calorie info" },
   { title: "AI Essay Writer", icon: "✍️", href: "/en/tools/ai-essay-writer", desc: "Write complete articles with AI", cat: "Text Tools" },

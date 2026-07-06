@@ -56,6 +56,7 @@ const allTools = [
   { title: "Compresseur PDF", icon: "📦", href: "/fr/tools/pdf-compressor", desc: "Réduire la taille du fichier PDF", cat: "PDF Tools" },
   { title: "PDF en Word", icon: "📄", href: "/fr/tools/pdf-to-word", desc: "Convertir un PDF en Word modifiable", cat: "PDF Tools" },
   { title: "Convertisseur Word en PDF", icon: "📄", href: "/fr/tools/word-to-pdf", desc: "Convertissez vos .docx en PDF — gratuit et privé", cat: "PDF Tools" },
+  { title: "Convertisseur PDF en JPG/PNG", icon: "🖼️", href: "/fr/tools/pdf-to-jpg", desc: "Convertissez vos pages PDF en images — gratuit et privé", cat: "PDF Tools" },
 
   { title: "Convertisseur de Devises", icon: "💱", href: "/fr/tools/currency-converter", desc: "Convertir entre les devises mondiales", cat: "Converters" },
   { title: "Convertisseur d'Unités", icon: "📏", href: "/fr/tools/unit-converter", desc: "Longueur, poids, température, volume", cat: "Converters" },

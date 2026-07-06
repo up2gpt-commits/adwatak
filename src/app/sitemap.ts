@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "pregnancy-calculator",
     "ovulation-calculator",
     "word-to-pdf",
+    "pdf-to-jpg",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);

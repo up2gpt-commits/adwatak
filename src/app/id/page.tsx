@@ -56,6 +56,7 @@ const allTools = [
   { title: "Kompresor PDF", icon: "📦", href: "/id/tools/pdf-compressor", desc: "Kurangi ukuran file PDF", cat: "Alat PDF" },
   { title: "PDF ke Word", icon: "📄", href: "/id/tools/pdf-to-word", desc: "Konversi PDF ke Word yang dapat diedit", cat: "Alat PDF" },
   { title: "Konverter Word ke PDF", icon: "📄", href: "/id/tools/word-to-pdf", desc: "Konversi .docx ke PDF — gratis dan pribadi", cat: "Alat PDF" },
+  { title: "Konverter PDF ke JPG/PNG", icon: "🖼️", href: "/id/tools/pdf-to-jpg", desc: "Konversi halaman PDF ke gambar — gratis dan pribadi", cat: "Alat PDF" },
 
   { title: "Konverter Mata Uang", icon: "💱", href: "/id/tools/currency-converter", desc: "Konversi mata uang dunia", cat: "Konverter" },
   { title: "Konverter Satuan", icon: "📏", href: "/id/tools/unit-converter", desc: "Panjang, berat, suhu, volume", cat: "Konverter" },

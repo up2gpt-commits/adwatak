@@ -9,6 +9,7 @@ const tools = [
   { title: "حاسبة الإباضة", icon: "💡", href: "/tools/ovulation-calculator", desc: "احسب أيام الإباضة ونافذة الخصوبة" },
   { title: "حاسبة الحمل", icon: "🤰", href: "/tools/pregnancy-calculator", desc: "احسب موعد الولادة وأسبوع الحمل" },
   { title: "تحويل Word إلى PDF", icon: "📄", href: "/tools/word-to-pdf", desc: "تحويل ملفات Word إلى PDF" },
+  { title: "تحويل PDF إلى صور", icon: "🖼️", href: "/tools/pdf-to-jpg", desc: "تحويل صفحات PDF إلى صور JPG/PNG" },
 ];
 export default function DailyCategory() {
   return (

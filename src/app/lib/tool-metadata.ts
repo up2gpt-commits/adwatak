@@ -1645,6 +1645,26 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "pdf",
     schemaCategory: "Multimedia",
   },
+  "pdf-to-jpg": {
+    slug: "pdf-to-jpg",
+    nameAr: "تحويل PDF إلى صور",
+    nameEn: "PDF to JPG / PNG Converter",
+    nameTr: "PDF'den JPG/PNG Dönüştürücü",
+    nameId: "Konverter PDF ke JPG/PNG",
+    nameFr: "Convertisseur PDF en JPG/PNG",
+    descAr: "حوّل صفحات PDF إلى صور JPG أو PNG عالية الجودة مجاناً — بدون رفع ملفات",
+    descEn: "Convert PDF pages to high-quality JPG or PNG images for free — no uploads, all in your browser",
+    descTr: "PDF sayfalarını yüksek kaliteli JPG veya PNG görüntülere ücretsiz dönüştürün — yükleme yok",
+    descId: "Konversi halaman PDF ke gambar JPG atau PNG berkualitas tinggi secara gratis — tanpa unggahan",
+    descFr: "Convertissez les pages PDF en images JPG ou PNG de haute qualité gratuitement — sans téléchargement",
+    categoryAr: "أدوات PDF",
+    categoryEn: "PDF Tools",
+    categoryTr: "PDF Araçları",
+    categoryId: "Alat PDF",
+    categoryFr: "Outils PDF",
+    categorySlug: "pdf",
+    schemaCategory: "Multimedia",
+  },
 };
 
 /**

@@ -62,6 +62,7 @@ const tools = [
   { title: "ضغط ملفات PDF", desc: "تقليل حجم ملفات PDF بجودة عالية", icon: "📦", href: "/tools/pdf-compressor", cat: "pdf", keywords: ["compress", "pdf compress", "ضغط pdf"] },
   { title: "PDF إلى Word", desc: "تحويل ملفات PDF إلى نصوص Word قابلة للتعديل", icon: "📄", href: "/tools/pdf-to-word", cat: "pdf", keywords: ["pdf to word", "pdf word", "تحويل pdf"] },
   { title: "تحويل Word إلى PDF", desc: "تحويل ملفات Word .docx إلى PDF مجاناً", icon: "📄", href: "/tools/word-to-pdf", cat: "pdf", keywords: ["word", "pdf", "word to pdf", "وورد"] },
+  { title: "تحويل PDF إلى صور", desc: "تحويل صفحات PDF إلى صور JPG/PNG", icon: "🖼️", href: "/tools/pdf-to-jpg", cat: "pdf", keywords: ["pdf to jpg", "pdf to image", "pdf to png", "تحويل pdf"] },
 
   // ===== محولات =====
   { title: "محوّل العملات", desc: "تحويل بين العملات العربية والعالمية", icon: "💱", href: "/tools/currency-converter", cat: "converters", keywords: ["currency", "عملات", "دولار", "ريال", "cur"] },

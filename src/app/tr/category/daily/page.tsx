@@ -13,6 +13,7 @@ const tools = [
   { title: "Yumurtlama Hesaplama", icon: "💡", href: "/tr/tools/ovulation-calculator", desc: "Doğurganlık penceresi ve yumurtlama günü" },
   { title: "Gebelik Hesaplama", icon: "🤰", href: "/tr/tools/pregnancy-calculator", desc: "Doğum tarihi ve gebelik haftası" },
   { title: "Word'den PDF'e Dönüştürücü", icon: "📄", href: "/tr/tools/word-to-pdf", desc: "Word dosyalarını PDF'e dönüştürün" },
+  { title: "PDF'den JPG/PNG Dönüştürücü", icon: "🖼️", href: "/tr/tools/pdf-to-jpg", desc: "PDF sayfalarını görüntülere dönüştürün" },
 ];
 
 export default function DailyCategory() {

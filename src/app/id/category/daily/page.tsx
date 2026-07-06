@@ -24,6 +24,7 @@ const tools = [
   { title: "Kompresor PDF", icon: "📦", href: "/id/tools/pdf-compressor", desc: "Kurangi ukuran file PDF" },
   { title: "PDF ke Word", icon: "📄", href: "/id/tools/pdf-to-word", desc: "Konversi PDF ke Word" },
   { title: "Konverter Word ke PDF", icon: "📄", href: "/id/tools/word-to-pdf", desc: "Konversi .docx ke PDF gratis" },
+  { title: "Konverter PDF ke JPG/PNG", icon: "🖼️", href: "/id/tools/pdf-to-jpg", desc: "Konversi halaman PDF ke gambar" },
 ];
 
 export default function DailyCategory() {
