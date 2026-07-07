@@ -31,8 +31,8 @@
     "slug": "saudi-salary-calculator",
     "name": "Saudi Salary Calculator",
     "priority": 5,
-    "done": false,
-    "done_date": null
+    "done": true,
+    "done_date": "2026-07-07"
   },
   {
     "slug": "uae-salary-calculator",
