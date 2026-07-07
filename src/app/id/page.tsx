@@ -22,6 +22,7 @@ const allTools = [
   { title: "Kalkulator EMI", icon: "🧮", href: "/id/tools/emi-calculator", desc: "Cicilan Bulanan Tetap (EMI)", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator Bunga Majemuk", icon: "📈", href: "/id/tools/compound-interest", desc: "Pertumbuhan investasi dengan bunga majemuk", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator margin Keuntungan", icon: "📐", href: "/id/tools/profit-margin", desc: "Margin dan rasio keuntungan", cat: "Kalkulator Keuangan" },
+  { title: "Kalkulator Gaji Arab Saudi", icon: "🇸🇦", href: "/id/tools/saudi-salary-calculator", desc: "Gaji bersih setelah potongan GOSI dan Saned", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator Gaji Bersih", icon: "💵", href: "/id/tools/salary-calculator", desc: "Gaji bersih setelah potongan", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator PPN", icon: "🏛️", href: "/id/tools/vat-calculator", desc: "Tambah atau kurangi PPN", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator Emas", icon: "🥇", href: "/id/tools/gold-calculator", desc: "Nilai emas dan harga per gram", cat: "Kalkulator Keuangan" },

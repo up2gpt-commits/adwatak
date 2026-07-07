@@ -1665,6 +1665,26 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "pdf",
     schemaCategory: "Multimedia",
   },
+  "saudi-salary-calculator": {
+    slug: "saudi-salary-calculator",
+    nameAr: "حاسبة الراتب السعودي",
+    nameEn: "Saudi Salary Calculator",
+    nameTr: "Suudi Maaş Hesaplama",
+    nameId: "Kalkulator Gaji Arab Saudi",
+    nameFr: "Calculateur de Salaire Saoudien",
+    descAr: "احسب راتبك الصافي في السعودية مع خصومات التأمينات الاجتماعية (GOSI) وساند — مجاني بدون تسجيل",
+    descEn: "Calculate your net salary in Saudi Arabia with GOSI social insurance and Saned deductions — free, no signup",
+    descTr: "Suudi Arabistan'da GOSI sosyal sigorta ve Saned kesintileriyle net maaşınızı hesaplayın — ücretsiz, kayıt gerekmez",
+    descId: "Hitung gaji bersih Anda di Arab Saudi dengan potongan asuransi sosial GOSI dan Saned — gratis, tanpa daftar",
+    descFr: "Calculez votre salaire net en Arabie Saoudite avec les déductions GOSI et Saned — gratuit, sans inscription",
+    categoryAr: "الحاسبات المالية",
+    categoryEn: "Financial Calculators",
+    categoryTr: "Finansal Hesaplamalar",
+    categoryId: "Kalkulator Keuangan",
+    categoryFr: "Calculatrices Financières",
+    categorySlug: "calculators",
+    schemaCategory: "Finance",
+  },
 };
 
 /**

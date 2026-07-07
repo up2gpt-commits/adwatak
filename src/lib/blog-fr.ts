@@ -3137,4 +3137,238 @@ table, th, td { border: 1px solid #ddd; }
     "Word en PDF sans téléversement",
     ],
   },
+
+  {
+    slug: "qibla-direction-complete-guide-2026",
+    title: "Comment connaître la direction de la Qibla avec une précision de 100% ? Guide complet (sans boussole, avec téléphone, étape par étape)",
+    excerpt: "Guide complet pour connaître la direction de la Qibla avec précision — comment la déterminer depuis votre position, sans boussole, avec téléphone, caméra, Google Maps, et même en avion. Avec les règles jurisprudentielles importantes.",
+    content: `\`\`\`html
+<h1>Comment connaître la direction de la Qibla avec une précision de 100 % ? Le guide complet (sans boussole, avec téléphone, étape par étape)</h1>
+
+<p>Connaître la direction de la Qibla avec précision n'est pas un simple détail, mais une condition fondamentale pour la validité de la prière. Avec la généralisation des smartphones et des applications, chacun peut déterminer la direction de la Qibla depuis n'importe où dans le monde en quelques secondes, que ce soit à la maison, en voyage ou même en avion.</p>
+
+<p>Dans ce guide, nous répondrons à toutes les questions que vous pourriez vous poser sur la direction de la Qibla : comment la déterminer avec précision, la différence entre les méthodes traditionnelles et modernes, et le jugement islamique en cas d'erreur. Nous vous présenterons également deux outils gratuits et faciles à utiliser qui vous aident à déterminer la Qibla instantanément.</p>
+
+<h2>Comment connaître la direction de la Qibla depuis mon emplacement actuel ?</h2>
+<p>La méthode la plus précise pour connaître la direction de la Qibla consiste à se baser sur vos coordonnées géographiques (longitude et latitude), puis à calculer mathématiquement l'angle entre vous et la Sainte Kaaba à La Mecque. C'est la même méthode utilisée par la plupart des applications fiables, appelée direction du « grand cercle », qui est plus précise que les lignes droites sur les cartes plates.</p>
+
+<p>Au lieu d'effectuer ces calculs complexes manuellement, vous pouvez utiliser l'<a href="https://adwatak.cloud/tools/qibla-direction">outil de direction de la Qibla</a>, qui utilise automatiquement votre emplacement actuel (ou toute ville que vous choisissez) et vous montre instantanément la direction exacte en degrés, sans avoir besoin d'installer une application.</p>
+
+<h2>Comment déterminer la direction de la Qibla à la maison sans boussole ?</h2>
+<p>Si vous n'avez pas de boussole, il existe plusieurs méthodes alternatives :</p>
+<ul>
+    <li>En utilisant la position du soleil : à certaines périodes de l'année, le soleil est directement au-dessus de la Kaaba, ce qui fait que l'ombre de tout objet vertical partout dans le monde pointe directement à l'opposé de la direction de la Qibla à ce moment-là.</li>
+    <li>En se basant sur des directions connues : si vous connaissez la direction d'une rue ou d'un bâtiment voisin qui fait face à la Qibla, vous pouvez l'utiliser comme guide.</li>
+    <li>En utilisant un outil électronique précis : c'est la solution la plus rapide et la plus fiable.</li>
+</ul>
+
+<p>La méthode la plus simple et la plus rapide reste d'utiliser l'<a href="https://adwatak.cloud/tools/qibla-direction">outil électronique de direction de la Qibla</a> qui vous montre visuellement et clairement la direction dès que vous ouvrez la page.</p>
+
+<h2>Comment connaître la direction de la Qibla avec mon téléphone ?</h2>
+<p>La plupart des smartphones actuels sont équipés d'un capteur magnétique (boussole numérique) qui peut être utilisé pour déterminer les directions. Cependant, la précision de ce capteur est affectée par de nombreux facteurs tels que la présence d'appareils électroniques ou métalliques à proximité (climatiseurs, fils électriques, appareils électroménagers), un mauvais calibrage de la boussole, et les différences de structure du bâtiment d'une pièce à l'autre (acier d'armature dans les murs et les plafonds).</p>
+
+<p>Pour cette raison, les applications professionnelles intègrent les données de localisation GPS avec la caméra pour afficher la direction de la Qibla visuellement et avec précision en temps réel. C'est exactement ce que propose l'<a href="https://adwatak.cloud/tools/qibla-camera">outil Caméra Qibla</a>.</p>
+
+<h2>Pourquoi la boussole du téléphone varie-t-elle pour déterminer la Qibla d'une pièce à l'autre ?</h2>
+<p>La boussole magnétique du téléphone est très sensible à toute source magnétique ou métallique à proximité. L'acier d'armature à l'intérieur des murs, les appareils électriques, et même le cadre de lit métallique peuvent provoquer une déviation de la lecture atteignant parfois des dizaines de degrés. Pour éviter ce problème, il est préférable d'utiliser un outil qui repose sur le GPS, comme l'<a href="https://adwatak.cloud/tools/qibla-direction">outil de direction de la Qibla</a>.</p>
+
+<h2>Comment connaître la direction de la Qibla via Google Maps ?</h2>
+<p>Vous pouvez déterminer la direction de la Qibla manuellement via Google Maps en traçant une ligne entre votre emplacement et La Mecque, mais cette méthode nécessite de la précision dans la mesure et la connaissance du calcul d'angle. La méthode la plus rapide est d'utiliser un outil spécialisé qui fait les calculs pour vous.</p>
+
+<h2>Comment connaître la direction de la Qibla en avion ou en voyage ?</h2>
+<p>Vous pouvez utiliser l'écran de l'avion s'il affiche les données de vol, ou utiliser une application GPS sur votre téléphone en mode avion. La jurisprudence islamique facilite la tâche aux voyageurs dans de tels cas.</p>
+
+<h2>Le phénomène du soleil perpendiculaire à la Kaaba</h2>
+<p>Deux jours spécifiques chaque année (fin mai et mi-juillet), le soleil passe directement au-dessus de la Sainte Kaaba, ce qui fait disparaître l'ombre de tout objet vertical à La Mecque à ce moment-là. Les gens partout dans le monde peuvent bénéficier de ce phénomène pour connaître la direction de la Qibla.</p>
+
+<h2>Jugements jurisprudentiels courants sur la direction de la Qibla</h2>
+<p>Celui qui prie dans une direction autre que la Qibla sans le savoir, sa prière est valide et n'a pas besoin d'être répétée. Une légère déviation de la direction de la Qibla n'invalide pas la prière. Un malade qui ne peut pas faire face à la Qibla prie de la manière dont il est capable.</p>
+
+<h2>Conclusion</h2>
+<p>Connaître la direction de la Qibla avec précision ne nécessite plus d'expertise astronomique. Essayez maintenant : <a href="https://adwatak.cloud/tools/qibla-direction">Outil de direction de la Qibla</a> et <a href="https://adwatak.cloud/tools/qibla-camera">Outil Caméra Qibla</a>. Les deux outils sont gratuits et rapides.</p>
+\`\`\``,
+    date: "2026-07-06",
+    category: "Outils Islamiques",
+    readTime: "10 minutes",
+    keywords: [
+      "direction de la qibla",
+      "comment connaître la direction de la qibla",
+      "déterminer la qibla sans boussole",
+      "boussole qibla",
+      "qibla caméra",
+      "direction de la qibla depuis ma position",
+      "perpendiculaire soleil kaaba",
+      "règle de la prière sans qibla",
+      "application direction qibla",
+      "outil qibla",
+      "adwatak qibla"
+    ],
+  },
+
+  {
+    slug: "barcode-generator-complete-guide-2026",
+    title: "Comment créer un code-barres pour votre produit gratuitement ? Guide complet (Types, qualité et utilisation commerciale)",
+    excerpt: "Guide complet pour créer des codes-barres pour vos produits gratuitement — types de codes-barres (UPC, EAN, Code 128), différences entre eux, et comment générer un code-barres professionnel de haute qualité pour un usage commercial.",
+    content: `Que vous soyez propriétaire d’une petite entreprise, d’une boutique en ligne, ou que vous gériez un stock au sein de votre société, le code-barres est devenu un outil essentiel pour organiser les produits et accélérer les processus de vente et d’inventaire. Le problème est que beaucoup pensent que créer un code-barres nécessite des logiciels complexes ou des coûts élevés, alors qu’en réalité, c’est devenu possible en quelques secondes et entièrement gratuitement.
+
+Dans ce guide, nous vous expliquerons tout ce que vous devez savoir : comment créer un code-barres pour votre produit, la différence entre ses différents types, et si le code-barres gratuit est légalement accepté dans les grandes enseignes comme Amazon. Nous vous présenterons également un outil gratuit qui vous permet de générer un code-barres instantanément en haute qualité.
+
+## Comment créer un code-barres pour mon produit ?
+
+Créer un code-barres est un processus simple qui se résume en trois étapes :
+
+1. **Déterminer le type de code-barres adapté** à votre usage (vente au détail, stock interne, lien web, etc.).
+2. **Saisir les données** que vous souhaitez encoder, qu’il s’agisse d’un numéro de série, d’un code produit ou d’un lien de site.
+3. **Générer l’image et la télécharger** dans le format et la qualité appropriés pour l’imprimer sur le produit ou l’étiquette.
+
+Vous pouvez effectuer ces étapes directement via l’[outil de création de code-barres](https://adwatak.cloud/tools/barcode-generator), où vous saisissez les données et obtenez le code-barres prêt à être téléchargé sans avoir besoin d’installer de logiciel.
+
+## Comment générer un code-barres gratuitement ?
+
+Vous n’avez pas besoin d’acheter un logiciel ni de vous abonner à un service payant pour créer un simple code-barres. L’[outil de code-barres gratuit](https://adwatak.cloud/tools/barcode-generator) permet de générer un nombre illimité de codes-barres directement depuis le navigateur, avec une qualité suffisante pour un usage personnel, la gestion de stock interne, ou même les petits projets naissants, sans aucun frais.
+
+## Puis-je créer un code-barres dans Excel ou Google Sheets ?
+
+Oui, il est possible de créer un code-barres dans Excel ou Google Sheets en utilisant des polices spéciales (Barcode Fonts) ou des fonctions personnalisées, mais cette méthode nécessite une configuration technique, l’installation de polices supplémentaires, et le résultat est souvent moins précis qu’un code-barres généré directement sous forme d’image prête à imprimer.
+
+La méthode la plus simple est de générer le code-barres en tant qu’image indépendante via un outil spécialisé, puis d’insérer cette image dans le tableau de données comme une colonne séparée à côté de chaque produit, ce que propose l’[outil de création de code-barres](https://adwatak.cloud/tools/barcode-generator) de manière directe et rapide.
+
+## Comment lier un code-barres à un lien de site web ?
+
+Le code-barres traditionnel (linéaire) est principalement conçu pour encoder des chiffres et des codes courts, et non des liens longs. Si votre objectif est de lier le produit à un lien de site ou une page web, la solution la plus adaptée est d’utiliser un **code QR** (qui est un type de code-barres bidimensionnel), capable de contenir des liens complets et des données bien plus volumineuses par rapport au code-barres linéaire classique.
+
+## Existe-t-il une application pour générer des codes-barres sur téléphone ?
+
+Inutile de télécharger une application séparée sur votre téléphone pour créer un code-barres, car les outils en ligne disponibles aujourd’hui sont conçus pour fonctionner de manière fluide directement depuis le navigateur du téléphone, que votre appareil soit Android ou iPhone. Vous pouvez ouvrir l’[outil de code-barres](https://adwatak.cloud/tools/barcode-generator) depuis votre téléphone, saisir vos données et télécharger l’image directement sans consommer d’espace de stockage supplémentaire sur votre appareil.
+
+## Comment utiliser la fonction de génération en masse (Bulk Barcode)
+
+Lorsque vous avez un grand nombre de produits, générer un code-barres un par un devient une énorme perte de temps. La solution ici est de s’appuyer sur un outil qui prend en charge l’importation d’une liste de codes ou de numéros en une seule fois, et génère automatiquement un code-barres distinct pour chaque élément, une fonctionnalité essentielle pour toute boutique en ligne ou projet disposant d’un large catalogue de produits, car elle fait gagner un temps considérable par rapport à la génération manuelle répétitive.
+
+## Quelle est la différence entre les différents types de codes-barres (UPC, EAN et Code 128) ?
+
+Chaque type de code-barres diffère selon l’usage auquel il est destiné :
+
+- **UPC (Universal Product Code)** : principalement utilisé aux États-Unis et au Canada pour les produits de détail, il se compose de 12 chiffres.
+- **EAN (European Article Number)** : la version mondiale la plus répandue en dehors de l’Amérique du Nord, elle se compose généralement de 13 chiffres et est adoptée dans la plupart des marchés européens et arabes.
+- **Code 128** : utilisé plus largement dans l’expédition, les entrepôts et la gestion de stock interne, car il peut encoder à la fois des lettres et des chiffres, avec une longueur supérieure à celle de l’UPC et de l’EAN.
+
+## Quel type de code-barres est le meilleur pour les produits de détail ?
+
+Si votre objectif est de vendre le produit dans des magasins commerciaux ou sur des plateformes mondiales comme Amazon, alors l’**EAN ou l’UPC** sont les choix les plus appropriés, car ils sont universellement acceptés dans les systèmes de point de vente (POS). En revanche, si le code-barres est destiné uniquement à des fins internes (suivi de stock, organisation d’entrepôt), vous pouvez utiliser le **Code 128** pour sa plus grande flexibilité quant au type de données saisies.
+
+## Comment télécharger le code-barres en haute qualité ou en format vectoriel (PNG/SVG) ?
+
+La qualité du code-barres est très importante lors de l’impression, car toute distorsion ou flou peut empêcher les scanners de le lire correctement. C’est pourquoi il est préférable de télécharger le code-barres dans deux formats selon l’usage :
+
+- **PNG haute résolution** : adapté à une utilisation directe sur les écrans ou à l’impression ordinaire.
+- **SVG (vectoriel)** : adapté à l’impression professionnelle à n’importe quelle taille sans perte de qualité, notamment lors de la conception d’étiquettes ou d’emballages de produits en grandes dimensions.
+
+L’[outil de création de code-barres](https://adwatak.cloud/tools/barcode-generator) vous permet de télécharger le résultat dans le format adapté à vos besoins directement après la génération.
+
+## Puis-je générer un code-barres bidimensionnel (2D) gratuitement ?
+
+Oui, il est possible de générer des codes-barres bidimensionnels comme le code QR de manière totalement gratuite, et ils sont plus adaptés que le code-barres traditionnel lorsque vous avez besoin de stocker des données plus volumineuses telles que des liens, des informations de contact ou des détails supplémentaires sur le produit.
+
+## Le code-barres généré gratuitement est-il légal pour un usage commercial ?
+
+C’est l’une des questions les plus importantes à clarifier avec précision. Le code-barres généré via un outil gratuit est techniquement valide et peut être lu par n’importe quel scanner, mais **le numéro lui-même** qui est imprimé à l’intérieur nécessite une distinction :
+
+- Si vous utilisez le code-barres à des fins internes (organisation du stock, suivi interne, salons, petits projets non vendus via de grandes plateformes), il n’y a aucun problème à utiliser n’importe quel numéro que`,
+    date: "2026-07-06",
+    category: "Affaires",
+    readTime: "10 minutes",
+    keywords: [
+      "générateur de code-barres",
+      "créer code-barres gratuit",
+      "code-barres produit",
+      "UPC vs EAN",
+      "générer code-barres",
+      "code-barres magasin",
+      "Code 128",
+      "code-barres pour produits",
+      "générateur code-barres en ligne",
+      "adwatak code-barres",
+    ],
+  },
+
+  {
+    slug: "arabic-lorem-ipsum-generator-guide-2026",
+    title: "Pourquoi devriez-vous arrêter d'utiliser le Lorem Ipsum traditionnel dans vos designs arabes ?",
+    excerpt: "Guide complet sur le texte de remplacement arabe — pourquoi il diffère du Lorem Ipsum latin, le meilleur générateur de texte factice arabe pour le design, et comment utiliser un texte arabe réaliste dans vos projets.",
+    content: `## Quel est le meilleur site pour générer du Lorem Ipsum arabe ?
+
+Un bon outil de génération de texte de substitution arabe doit vous fournir un texte basé sur de vrais mots arabes de longueur cohérente, et non une simple traduction automatique d’un texte latin dénué de sens. L’[outil générateur de texte arabe](https://adwatak.cloud/tools/arabic-lorem) vous permet de générer des paragraphes entiers de mots arabes réels, chaque paragraphe contenant entre 30 et 50 mots, avec la possibilité de choisir le nombre de paragraphes de 1 à 20 selon la taille de l’espace que vous souhaitez remplir dans votre design. Le texte change à chaque génération pour vous offrir une plus grande diversité lors de la prévisualisation.
+
+## Comment obtenir un texte « Lorem Ipsum » arabe conforme aux normes de design ?
+
+Un texte conforme aux normes de design arabe doit prendre en compte deux éléments fondamentaux : le sens d’écriture de droite à gauche (RTL) et la longueur naturelle des mots adaptée aux polices arabes. C’est pourquoi il est déconseillé d’utiliser une traduction littérale du Lorem Ipsum latin, car elle ne reflète pas le comportement réel du texte arabe lors du retour à la ligne ou de l’alignement des paragraphes.
+
+L’[outil générateur de texte arabe](https://adwatak.cloud/tools/arabic-lorem) est spécialement conçu à cet effet : il fonctionne directement dans le navigateur sans connexion Internet et ne stocke aucune donnée, ce qui le rend parfaitement adapté pour tester de manière réaliste les mises en page de sites et d’applications en arabe.
+
+## Existe-t-il un plugin pour Figma ou XD permettant de générer du texte arabe temporaire ?
+
+Il existe quelques plugins génériques pour générer des textes de substitution dans les logiciels de design comme Figma et Adobe XD, mais la plupart sont basés sur des bases de données latines ou traduites et peuvent ne pas offrir la même qualité ni la même diversité de vrais mots arabes. La solution pratique la plus rapide consiste à générer le texte directement via un outil spécialisé comme le [générateur de texte arabe](https://adwatak.cloud/tools/arabic-lorem), puis à copier les paragraphes et à les coller manuellement dans votre design. C’est une étape simple qui ne prend que quelques secondes et ne nécessite l’installation d’aucun plugin supplémentaire.
+
+## Comment copier un long texte de substitution arabe (placeholder) ?
+
+Pour obtenir un texte long qui remplit plusieurs espaces dans votre design (articles, fiches produits, sections répétitives), choisissez le nombre approprié de paragraphes (jusqu’à 20 paragraphes en une seule fois) dans l’[outil générateur de texte arabe](https://adwatak.cloud/tools/arabic-lorem), puis copiez le résultat directement et collez-le où vous en avez besoin, que ce soit dans un logiciel de design ou un éditeur de code.
+
+## Quelle est l’alternative au « Lorem Ipsum » arabe qui ressemble à un vrai texte et non à des mots aléatoires ?
+
+La meilleure alternative est un texte construit à partir de vrais mots arabes classiques, plutôt que de mots aléatoires ou de traductions dénuées de sens. C’est exactement ce qui distingue l’[outil générateur de texte arabe](https://adwatak.cloud/tools/arabic-lorem) : il s’appuie sur de vrais mots arabes de longueurs variées (en conservant seulement quelques rares mots latins décoratifs à des fins esthétiques), ce qui vous donne un aperçu bien plus proche de ce à quoi ressemblera le contenu réel une fois rédigé, par rapport au texte latin traditionnel ou à sa traduction littérale.
+
+## Quel est le meilleur choix pour le design : le « générateur de texte arabe » ou le Lorem Ipsum traduit ?
+
+Le générateur de texte arabe basé sur de vrais mots cohérents surpasse clairement la traduction littérale du Lorem Ipsum latin, pour les raisons suivantes :
+
+- **Longueur naturelle des mots** : les mots arabes ont une longueur différente des mots latins, ce qui affecte directement la façon dont les lignes se coupent et les paragraphes s’alignent.
+- **Impression visuelle réaliste** : le client ou l’utilisateur arabophone lit le texte arabe d’une manière totalement différente du latin, ce qui rend la prévisualisation plus précise et plus proche du résultat final.
+- **Prise en charge correcte du sens RTL** : cela vous aide à tester les styles CSS liés à l’écriture de droite à gauche de manière réaliste pendant la conception.
+
+## Comment changer la langue du texte de substitution dans WordPress en arabe ?
+
+Certains thèmes WordPress génèrent automatiquement du Lorem Ipsum latin lors de l’ajout de contenu de démonstration. Pour le remplacer par de l’arabe, la méthode la plus simple consiste à générer les paragraphes arabes séparément via un outil dédié, puis à remplacer manuellement le contenu de démonstration dans l’éditeur WordPress (Gutenberg ou classique) par le texte arabe généré, plutôt que de compter sur des plugins par défaut qui sont souvent basés uniquement sur des modèles latins.
+
+## Comment utiliser le texte « Abjad Hawaz » comme placeholder dans du code HTML ?
+
+Vous pouvez simplement copier les paragraphes générés par l’[outil générateur de texte arabe](https://adwatak.cloud/tools/arabic-lorem) et les coller directement dans des éléments HTML tels que \`<p>\` ou \`<div>\` lors du développement de la page, exactement comme vous le feriez avec du Lorem Ipsum latin, mais en définissant la direction de l’élément sur \`rtl\` pour obtenir un aperçu correct du sens d’écriture arabe.
+
+## Que signifie « Abjad Hawaz Hatti Kalaman » et est-ce l’équivalent du Lorem Ipsum ?
+
+« Abjad Hawaz Hatti Kalaman Sa’fas Qarashat Thakhadh Dhadhagh » est une phrase traditionnelle arabe ancienne utilisée pour ordonner les lettres de l’alphabet arabe selon le système « Abjad », autrefois employé pour calculer les valeurs numériques des lettres (calcul par jummal). Bien que beaucoup l’utilisent comme texte de substitution en raison de sa notoriété et de sa facilité de mémorisation, il ne s’agit pas à l’origine d’un texte aléatoire dénué de sens comme le Lorem Ipsum, mais d’une phrase ayant une signification historique et linguistique précise. C’est pourquoi certains designers préfèrent utiliser un texte arabe réel et varié plutôt que de répéter la même phrase fixe à chaque fois.
+
+## Quelle est l’origine du Lorem Ipsum et pourquoi l’utilisons-nous dans le design arabe ?
+
+Le texte Lorem Ipsum original est tiré d’un texte latin classique ancien et est utilisé dans le monde du design depuis des décennies comme remplissage temporaire pour occuper l’espace et illustrer la mise en page avant que le contenu final ne soit disponible, car il n’a pas de signification claire qui pourrait distraire le designer ou le client de la forme et de la mise en forme.
+
+Cependant, l’utiliser tel quel (sans modification) dans le design arabe lui fait perdre cet avantage, car le lecteur arabophone interagit avec les mots latins d’une manière totalement différente de celle avec laquelle il interagit avec des mots arabes. C’est pourquoi le besoin d’alternatives arabes est apparu, reproduisant la même idée mais avec des mots et une langue que le public cible comprend et auxquels il est habitué.
+
+## Le Lorem Ipsum traduit en arabe a-t-il un sens compréhensible ?
+
+La traduction littérale du Lorem Ipsum produit souvent des phrases décousues ou incompréhensibles, car le texte original est lui-même construit à partir de mots latins tronqués sans contexte clair, même dans sa langue d’origine. C’est pourquoi l’utilisation d’un texte arabe réel composé de mots classiques complets (comme le propose l’[outil générateur de texte arabe](https://adwatak.cloud/tools/arabic-lorem)) donne un résultat visuellement plus naturel, même si l’objectif n’est pas de lire le sens, mais simplement de prévisualiser l’apparence du texte dans le design.
+
+## Où utilise-t-on concrètement le générateur de texte arabe ?
+
+- Conception d’interfaces utilisateur pour les applications et sites web arabes.
+- Création de prototypes à présenter aux clients avant la phase de rédaction du contenu final.
+- Prévisualisation de la mise en page des sites d’actualités et des blogs.
+- Test du sens RTL et des optimisations CSS propres à la langue arabe.
+
+## Résumé
+
+Un bon texte de substitution n’est pas un simple remplissage aléatoire, mais fait partie d’un processus de conception minutieux qui vous donne une vision réaliste du résultat final. Si vous travaillez sur un projet en arabe, essayez dès maintenant l’[outil générateur de texte arabe](https://adwatak.cloud/tools/arabic-lorem) pour générer instantanément des paragraphes arabes réalistes, gratuitement, sans inscription ni connexion Internet.`,
+    date: "2026-07-06",
+    category: "Outils",
+    readTime: "8 minutes",
+    keywords: [
+      "lorem ipsum arabe",
+      "texte de remplacement arabe",
+      "générateur texte arabe",
+      "générateur lorem arabe",
+      "texte arabe pour design",
+      "alternative lorem ipsum arabe",
+      "adwatak lorem arabe",
+    ],
+  },
 ];

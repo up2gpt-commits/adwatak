@@ -13,6 +13,7 @@ const tools = [
   { title: "حاسبة EMI", icon: "🧮", href: "/tools/emi-calculator", desc: "القسط الشهري الثابت" },
   { title: "حاسبة هامش الربح", icon: "📈", href: "/tools/profit-margin", desc: "احسب هامش الربح والمارك أب" },
   { title: "حاسبة الضريبة المضافة", icon: "🏛️", href: "/tools/vat-calculator", desc: "احسب VAT — السعودية 15٪ أو الإمارات 5٪" },
+  { title: "حاسبة الراتب السعودي", icon: "🇸🇦", href: "/tools/saudi-salary-calculator", desc: "احسب راتبك الصافي مع خصومات GOSI وساند" },
   { title: "حاسبة الراتب الصافي", icon: "💵", href: "/tools/salary-calculator", desc: "راتبك بعد التأمينات والاستقطاعات" },
   { title: "محوّل العملات", icon: "💱", href: "/tools/currency-converter", desc: "تحويل بين العملات العربية والعالمية" },
   { title: "حاسبة الفائدة المركبة", icon: "📈", href: "/tools/compound-interest", desc: "احسب عائد استثمارك مع الفائدة المركبة" },

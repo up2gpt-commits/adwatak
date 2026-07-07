@@ -26,6 +26,7 @@ const tools = [
   { title: "حاسبة EMI", desc: "القسط الشهري الثابت للقروض", icon: "🧮", href: "/tools/emi-calculator", cat: "financial", keywords: ["emi", "قسط"] },
   { title: "حاسبة هامش الربح", desc: "احسب هامش الربح والمارك أب", icon: "📈", href: "/tools/profit-margin", cat: "financial", keywords: ["profit", "ربح", "هامش", "margin"] },
   { title: "حاسبة الضريبة المضافة", desc: "احسب VAT — السعودية 15٪ أو الإمارات 5٪", icon: "🏛️", href: "/tools/vat-calculator", cat: "financial", keywords: ["vat", "ضريبة", "ضريبه"] },
+  { title: "حاسبة الراتب السعودي", desc: "احسب راتبك الصافي مع خصومات GOSI وساند — للسعوديين والمقيمين", icon: "🇸🇦", href: "/tools/saudi-salary-calculator", cat: "financial", keywords: ["راتب", "سعودي", "الراتب السعودي", "gosi", "ساند", "تأمينات"] },
   { title: "حاسبة الراتب الصافي", desc: "راتبك بعد التأمينات والاستقطاعات", icon: "💵", href: "/tools/salary-calculator", cat: "financial", keywords: ["salary", "راتب", "مرتب"] },
   { title: "حاسبة الفائدة المركبة", desc: "احسب عائد استثمارك مع الفائدة المركبة", icon: "📈", href: "/tools/compound-interest", cat: "financial", keywords: ["compound", "فائدة", "استثمار"] },
   { title: "حاسبة الذهب", desc: "احسب قيمة الذهب والزكاة والنصاب", icon: "🥇", href: "/tools/gold-calculator", cat: "financial", keywords: ["gold", "ذهب"] },

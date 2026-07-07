@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "ovulation-calculator",
     "word-to-pdf",
     "pdf-to-jpg",
+    "saudi-salary-calculator",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);

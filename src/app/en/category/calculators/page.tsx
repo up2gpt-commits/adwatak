@@ -11,6 +11,7 @@ const tools = [
   { title: "EMI Calculator", icon: "🧮", href: "/en/tools/emi-calculator", desc: "Equated Monthly Installment" },
   { title: "Compound Interest", icon: "📈", href: "/en/tools/compound-interest", desc: "Investment growth calculator" },
   { title: "Profit Margin", icon: "📐", href: "/en/tools/profit-margin", desc: "Margin and markup calculator" },
+  { title: "Saudi Salary Calculator", icon: "🇸🇦", href: "/en/tools/saudi-salary-calculator", desc: "Net salary after GOSI and Saned deductions" },
   { title: "Salary Calculator", icon: "💵", href: "/en/tools/salary-calculator", desc: "Gross to net salary" },
 ];
 

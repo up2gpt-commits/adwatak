@@ -22,6 +22,7 @@ const allTools = [
   { title: "EMI Calculator", icon: "🧮", href: "/en/tools/emi-calculator", desc: "Equated Monthly Installment calculator", cat: "Financial Calculators" },
   { title: "Compound Interest", icon: "📈", href: "/en/tools/compound-interest", desc: "Investment growth with compound interest", cat: "Financial Calculators" },
   { title: "Profit Margin", icon: "📐", href: "/en/tools/profit-margin", desc: "Calculate margin and markup", cat: "Financial Calculators" },
+  { title: "Saudi Salary Calculator", icon: "🇸🇦", href: "/en/tools/saudi-salary-calculator", desc: "Net salary after GOSI and Saned deductions in Saudi Arabia", cat: "Financial Calculators" },
   { title: "Salary Calculator", icon: "💵", href: "/en/tools/salary-calculator", desc: "Gross to net salary after deductions", cat: "Financial Calculators" },
   { title: "VAT Calculator", icon: "🏛️", href: "/en/tools/vat-calculator", desc: "Add or extract VAT at any rate", cat: "Financial Calculators" },
   { title: "Gold Calculator", icon: "🥇", href: "/en/tools/gold-calculator", desc: "Gold value by karat and weight", cat: "Financial Calculators" },
