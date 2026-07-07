@@ -4572,5 +4572,96 @@ Creating a professional barcode for your product or project no longer requires t
 
   {
     slug: "saudi-salary-calculator-guide-2026", title: "Saudi Salary Calculator: Net Pay After GOSI and Saned (2026 Guide)", excerpt: "Learn how GOSI (9.75%) and Saned (1%) deductions work in Saudi Arabia. Use our free calculator to estimate your take-home pay instantly.", content: `<p>Understanding your salary in Saudi Arabia means knowing exactly how GOSI social insurance and Saned unemployment deductions affect your take-home pay. Our free <a href="/en/tools/saudi-salary-calculator">Saudi Salary Calculator</a> helps you calculate this instantly.</p><h2>What is GOSI?</h2><p>GOSI (General Organization for Social Insurance) is Saudi Arabia's mandatory social insurance system. For Saudi nationals, 9.75% of your gross salary (capped at SAR 45,000/month) is deducted for pension, disability, and death benefits. Your employer contributes an additional 9.75%. For non-Saudi employees, only the employer pays 2% for occupational hazards.</p><h2>What is Saned?</h2><p>Saned is the unemployment insurance program for Saudi nationals only. A 1% deduction (capped at SAR 15,000/month) is taken from your salary, with your employer matching another 1%. It provides up to 60% of your registered salary for up to 12 months if you lose your job involuntarily.</p><h2>How to Calculate Net Salary</h2><p>Net Salary = Gross Salary - GOSI - Saned. Example: SAR 15,000 gross for a Saudi national = 15,000 - (15,000 x 9.75% = 1,462.50) - (15,000 x 1% = 150) = SAR 13,387.50 net. Non-Saudis: no deductions from salary, so net = gross.</p><h2>Why No Income Tax?</h2><p>Saudi Arabia has zero personal income tax on salaries for both nationals and expats. This makes it one of the most attractive destinations for tax-free income. Use our <a href="/en/tools/saudi-salary-calculator">Saudi Salary Calculator</a> to plan your finances.</p>`, date: "2026-07-07", category: "Financial Calculators", readTime: "5 min read", keywords: ["saudi salary calculator", "net salary saudi arabia", "GOSI deduction", "Saned insurance", "saudi salary after tax", "take home pay saudi"],
+  },
+
+  {
+      {
+    slug: "youtube-thumbnail-design-guide",
+    title: "5 Best Free Ways to Design Professional YouTube Thumbnails That Boost CTR",
+    excerpt: "A comprehensive guide to designing professional YouTube thumbnails for free using Canva, mobile apps, artificial intelligence, and alternative tools to Photoshop. With size and shape standards and the most important problems and solutions.",
+    content: `<p>The thumbnail is the first thing a viewer sees before deciding to click on your video or ignore it and move to a competitor's video. Therefore, the quality of the thumbnail directly affects the click-through rate (CTR), and consequently the number of views and the growth of the entire channel. The good news is that you don't need design experience or paid software to create a professional thumbnail, as there are multiple free methods suitable for different levels of experience and devices.</p>
+<p>In this guide, we review 5 proven methods to design a professional thumbnail for free, in addition to the most important technical standards you need to know and common problems when uploading to YouTube.</p>
+<h2>Method 1: Using Canva</h2>
+<p>Canva is one of the most popular solutions among content creators, especially beginners, because it provides ready-made thumbnail templates with pre-set correct dimensions, and a simple drag-and-drop interface that requires no design experience.</p>
+<p><strong>How to use it:</strong></p>
+<ol>
+<li>Open Canva and choose "YouTube Thumbnail" from the list of available types, so it automatically adjusts the dimensions for you.</li>
+<li>Choose a ready-made template close to your video's idea (gaming, vlog, educational... etc.) and modify it.</li>
+<li>Change the texts, images, and colors to suit your channel's identity, while maintaining color consistency between your different thumbnails to build a consistent visual identity.</li>
+<li>Export the image in PNG or JPG format with high quality.</li>
+</ol>
+<p>The free version of Canva is completely sufficient to produce a professional thumbnail, and paid templates are not necessary unless you want very distinctive design elements.</p>
+<h2>Method 2: Designing directly from mobile</h2>
+<p>You don't need a computer to design a good thumbnail, as mobile apps have evolved significantly and now compete with desktop software in ease of use. Among the most prominent free options on Android and iPhone:</p>
+<ul>
+<li><strong>Canva (mobile version)</strong>: Almost the same features with a touch-optimized interface.</li>
+<li><strong>PixelLab</strong>: Very suitable for adding 3D texts and effects over images easily.</li>
+<li><strong>Snapseed</strong>: Excellent for improving the quality and colors of the base image before adding texts to it.</li>
+</ul>
+<p>Practical tip: When designing from mobile, take a test screenshot of the thumbnail and view it at a very small size on the screen (as the viewer actually sees it in search results), to ensure the clarity of the text and main elements even at the reduced size.</p>
+<h2>Method 3: AI tools for thumbnail design</h2>
+<p>AI tools have become a powerful option for generating professional thumbnail ideas and backgrounds within seconds, especially for those who lack design skills or sufficient time. The most prominent uses:</p>
+<ul>
+<li><strong>Generating backgrounds and characters</strong>: You can describe the scene you want (for example: a surprised character in front of an explosion in the background) and get an image ready to use as a thumbnail background.</li>
+<li><strong>Suggesting color combinations and layouts</strong>: Some tools integrated within design platforms (such as Canva Magic Studio) suggest complete designs based on a simple description of the video content.</li>
+<li><strong>Improving old image quality</strong>: AI upscaling tools are very useful for improving low-quality images or video frames before using them as a thumbnail.</li>
+</ul>
+<p>The smart tool here is a starting point, but it does not replace adding your own touch of clear texts and strong color contrast that attracts the eye.</p>
+<h2>Method 4: Free Photoshop alternatives on computer</h2>
+<p>If you prefer full control over the design like in Photoshop but without paying a subscription, these are the best free alternatives:</p>
+<ul>
+<li><strong>Photopea</strong>: Works directly from the browser with an interface almost identical to Photoshop, and supports opening PSD files directly. It is the closest option for Photoshop users looking for a free alternative without downloading software.</li>
+<li><strong>GIMP</strong>: An open-source program installed on the device, providing professional tools for layers and effects, suitable for those who need deeper control in design.</li>
+<li><strong>Pixlr</strong>: A middle option between simplicity and professionalism, suitable for those who want a quick result without the complexity of full Photoshop.</li>
+</ul>
+<h2>Method 5: Analyzing competitors' thumbnails before designing</h2>
+<p>Before starting to design your own thumbnail, it is very useful to study the successful thumbnails of competing videos in the same niche: What are the common colors? Do they rely on expressive faces? How many words are used in the text?</p>
+<p>You can download thumbnails of any YouTube video in high quality (up to MaxRes 1920×1080) via the <a href="https://adwatak.cloud/tools/youtube-thumbnail-downloader" target="_blank" rel="noopener noreferrer">YouTube Thumbnail Downloader tool</a> by simply pasting the video link, with the aim of studying the design style and layout and extracting ideas, not copying the work as is, because the original image remains protected by its owner's rights.</p>
+<h2>What is the correct thumbnail size for YouTube?</h2>
+<p>The official recommended size by YouTube is <strong>1280×720 pixels</strong>, with a 16:9 aspect ratio, which is the same size that appears in the highest quality (MaxRes) in search results and suggestion pages on all devices.</p>
+<h2>What is the maximum file size for the thumbnail?</h2>
+<p>YouTube requires that the image file size does not exceed <strong>2 MB</strong>. If your image is larger than that, you can compress it without noticeable loss in quality before uploading using any free image compression tool.</p>
+<h2>What is the best format to save the thumbnail, PNG or JPG?</h2>
+<ul>
+<li><strong>JPG</strong>: More suitable for regular photographic images, and the file size is usually smaller.</li>
+<li><strong>PNG</strong>: Better when the design contains sharp-edged texts or transparent elements, because it maintains edge clarity without the compression artifacts that may sometimes appear with JPG in text-heavy designs.</li>
+</ul>
+<h2>Why does the thumbnail image appear blurry after uploading?</h2>
+<p>The most common reasons:</p>
+<ol>
+<li><strong>Uploading an image with a resolution lower than 1280×720</strong> then having it automatically enlarged by YouTube, causing it to lose clarity.</li>
+<li><strong>Excessively compressing the image</strong> to reduce file size, which noticeably reduces quality, especially in texts.</li>
+<li><strong>Uploading an image with an aspect ratio different from 16:9</strong>, forcing YouTube to crop or stretch it in a way that ruins its clarity.</li>
+</ol>
+<p>The solution is always to design with the correct dimensions from the start (1280×720) and export the image with high quality without excessive compression.</p>
+<h2>Common problems when uploading the thumbnail to YouTube</h2>
+<h3>Why can't I change the thumbnail on my channel?</h3>
+<p>The feature to upload a custom thumbnail on YouTube is only available for channels that have completed the <strong>Channel Verification</strong> process via a valid phone number from within the channel settings in YouTube Studio. If you haven't activated this feature yet, you will need to go to: Settings > Channel > Feature eligibility, and complete the verification step first.</p>
+<h3>Solving the "Thumbnail failed to upload" problem in YouTube Studio</h3>
+<p>This problem is often due to:</p>
+<ul>
+<li>Exceeding the maximum file size (2 MB).</li>
+<li>Using an unsupported format (it is recommended to stick to JPG or PNG).</li>
+<li>A temporary problem with the internet connection or with YouTube's servers themselves, and it is often resolved by retrying after a few minutes or refreshing the page.</li>
+</ul>
+<h3>Does a thumbnail image taken from Google have copyright?</h3>
+<p>Yes, most images that appear in Google image search results are protected by the ownership rights of their original owners, and they may not be used commercially in your channel's thumbnail without clear permission or license, even if they are available for free viewing on the internet. The safest approach is to use images from sources explicitly licensed for free commercial use, or to design the thumbnail elements yourself from scratch using one of the tools mentioned above.</p>
+<h2>Conclusion</h2>
+<p>There is no reason to delay improving your channel's thumbnails, as the free tools available today (from Canva to AI and Photoshop alternatives) are sufficient to produce a professional design at no cost. Start by studying what works in your niche via the <a href="https://adwatak.cloud/tools/youtube-thumbnail-downloader" target="_blank" rel="noopener noreferrer">YouTube Thumbnail Downloader tool</a> to analyze competing videos in high quality, then design your own distinctive version that reflects your content's identity.</p>`,
+    date: "2026-07-07",
+    category: "Tools",
+    readTime: "12 min read",
+    keywords: [
+      "YouTube thumbnail design",
+      "free thumbnail maker",
+      "Canva YouTube thumbnail",
+      "thumbnail size guide",
+      "best thumbnail tools",
+      "increase CTR YouTube",
+      "free Photoshop alternative",
+      "AI thumbnail generator",
+      "YouTube thumbnail downloader",
+      "mobile thumbnail design",
+    ],
   }
 ];
