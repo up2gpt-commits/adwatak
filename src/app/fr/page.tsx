@@ -22,6 +22,7 @@ const allTools = [
   { title: "Calculateur EMI", icon: "🧮", href: "/fr/tools/emi-calculator", desc: "Calculateur de mensualités équivalentes (EMI)", cat: "Financial Calculators" },
   { title: "Intérêts Composés", icon: "📈", href: "/fr/tools/compound-interest", desc: "Croissance de l'investissement avec intérêts composés", cat: "Financial Calculators" },
   { title: "Marge Bénéficiaire", icon: "📐", href: "/fr/tools/profit-margin", desc: "Calculer la marge et la majoration", cat: "Financial Calculators" },
+  { title: "Calculateur de Salaire EAU", icon: "🇦🇪", href: "/fr/tools/uae-salary-calculator", desc: "Salaire net après déductions retraite et assurance chômage", cat: "Financial Calculators" },
   { title: "Calculateur de Salaire Saoudien", icon: "🇸🇦", href: "/fr/tools/saudi-salary-calculator", desc: "Salaire net après déductions GOSI et Saned", cat: "Financial Calculators" },
   { title: "Calculateur de Salaire", icon: "💵", href: "/fr/tools/salary-calculator", desc: "Salaire brut en net après déductions", cat: "Financial Calculators" },
   { title: "Calculateur de TVA", icon: "🏛️", href: "/fr/tools/vat-calculator", desc: "Ajouter ou extraire la TVA à tout taux", cat: "Financial Calculators" },

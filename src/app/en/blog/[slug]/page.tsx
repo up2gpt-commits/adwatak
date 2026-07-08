@@ -130,7 +130,7 @@ export default async function EnBlogPost({
           <span className="text-sm text-gray-400">⏱️ {post.readTime}</span>
         </div>
 
-        <h1 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h1>
+        <h2 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h2>
 
         <div
           className="prose prose-lg max-w-none text-gray-700 leading-loose"

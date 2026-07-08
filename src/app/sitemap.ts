@@ -54,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "word-to-pdf",
     "pdf-to-jpg",
     "saudi-salary-calculator",
+    "uae-salary-calculator",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
