@@ -38,8 +38,8 @@
     "slug": "uae-salary-calculator",
     "name": "UAE Salary Calculator",
     "priority": 6,
-    "done": false,
-    "done_date": null
+    "done": true,
+    "done_date": "2026-07-08"
   },
   {
     "slug": "ats-resume-checker",
