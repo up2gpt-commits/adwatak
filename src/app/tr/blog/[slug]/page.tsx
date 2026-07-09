@@ -52,13 +52,13 @@ export async function generateMetadata({
       type: "article",
       siteName: "Adwatak",
       locale: "tr_TR",
-      images: [{ url: `${baseUrl}/og-tr.png`, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/tr.jpg` : `${baseUrl}/og-tr.png`, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${post.title} | Adwatak`,
       description: post.excerpt,
-      images: [`${baseUrl}/og-tr.png`],
+      images: [slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/tr.jpg` : `${baseUrl}/og-tr.png`],
     },
   };
 }
@@ -87,7 +87,7 @@ export default async function TrBlogPost({
     datePublished: post.date,
     dateModified: post.date,
     author: { "@type": "Organization", name: "Adwatak" },
-    image: "https://adwatak.cloud/og-tr.png",
+    image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/tr.jpg" : "https://adwatak.cloud/og-tr.png",
   };
 
   const faqs = extractFaqFromHtml(post.content);
@@ -129,6 +129,16 @@ export default async function TrBlogPost({
         </div>
 
         <h2 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h2>
+
+        {/* Featured image */}
+        {slug === "youtube-thumbnail-downloader-guide" && (
+          <img
+            src="/images/blog/youtube-thumbnail-downloader-guide/tr.jpg"
+            alt={post.title}
+            className="w-full rounded-xl mb-6"
+            style={{"aspectRatio": "1200/630"}}
+          />
+        )}
 
         <div
           className="prose prose-lg max-w-none text-gray-700 leading-loose"

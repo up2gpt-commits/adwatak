@@ -56,13 +56,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       siteName: "أدواتك",
       locale: "ar_SA",
-      images: [{ url: `${baseUrl}/og-ar.png`, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/ar.jpg` : `${baseUrl}/og-ar.png`, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${post.title} | أدواتك`,
       description: post.excerpt,
-      images: [`${baseUrl}/og-ar.png`],
+      images: [slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/ar.jpg` : `${baseUrl}/og-ar.png`],
     },
   };
 }
@@ -85,7 +85,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     datePublished: post.date,
     dateModified: post.date,
     author: { "@type": "Organization", name: "أدواتك" },
-    image: "https://adwatak.cloud/og-ar.png",
+    image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/ar.jpg" : "https://adwatak.cloud/og-ar.png",
   };
 
   // Extract FAQ from article content
@@ -122,6 +122,16 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         </div>
 
         <h2 className="text-3xl font-bold text-gray-900 mb-6 leading-relaxed">{post.title}</h2>
+
+        {/* Featured image */}
+        {slug === "youtube-thumbnail-downloader-guide" && (
+          <img
+            src="/images/blog/youtube-thumbnail-downloader-guide/ar.jpg"
+            alt={post.title}
+            className="w-full rounded-xl mb-6"
+            style={{"aspectRatio": "1200/630"}}
+          />
+        )}
 
         <div className="prose prose-lg max-w-none text-gray-700 leading-loose" dangerouslySetInnerHTML={{ __html: post.content }} />
       </article>

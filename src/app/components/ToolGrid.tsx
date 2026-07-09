@@ -27,6 +27,7 @@ const tools = [
   { title: "حاسبة هامش الربح", desc: "احسب هامش الربح والمارك أب", icon: "📈", href: "/tools/profit-margin", cat: "financial", keywords: ["profit", "ربح", "هامش", "margin"] },
   { title: "حاسبة الضريبة المضافة", desc: "احسب VAT — السعودية 15٪ أو الإمارات 5٪", icon: "🏛️", href: "/tools/vat-calculator", cat: "financial", keywords: ["vat", "ضريبة", "ضريبه"] },
   { title: "حاسبة الراتب الإماراتي", desc: "احسب راتبك الصافي مع خصم التقاعد وتأمين البطالة — الإمارات", icon: "🇦🇪", href: "/tools/uae-salary-calculator", cat: "financial", keywords: ["راتب", "إماراتي", "الراتب الإماراتي", "التقاعد", "تأمين البطالة"] },
+  { title: "مدقق السيرة الذاتية ATS", desc: "حلل سيرتك الذاتية مقابل أي وصف وظيفي—درجة التوافق والكلمات المفتاحية", icon: "📄", href: "/tools/ats-resume-checker", cat: "text", keywords: ["ats", "resume", "سيرة", "CV", "سيفي", "وظائف"] },
   { title: "حاسبة الراتب السعودي", desc: "احسب راتبك الصافي مع خصومات GOSI وساند — للسعوديين والمقيمين", icon: "🇸🇦", href: "/tools/saudi-salary-calculator", cat: "financial", keywords: ["راتب", "سعودي", "الراتب السعودي", "gosi", "ساند", "تأمينات"] },
   { title: "حاسبة الراتب الصافي", desc: "راتبك بعد التأمينات والاستقطاعات", icon: "💵", href: "/tools/salary-calculator", cat: "financial", keywords: ["salary", "راتب", "مرتب"] },
   { title: "حاسبة الفائدة المركبة", desc: "احسب عائد استثمارك مع الفائدة المركبة", icon: "📈", href: "/tools/compound-interest", cat: "financial", keywords: ["compound", "فائدة", "استثمار"] },

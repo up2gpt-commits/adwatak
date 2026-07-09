@@ -26,6 +26,7 @@ const tools = [
   { title: "Pregnancy Calculator", icon: "🤰", href: "/en/tools/pregnancy-calculator", desc: "Calculate due date, week, and trimester" },
   { title: "Word to PDF Converter", icon: "📄", href: "/en/tools/word-to-pdf", desc: "Convert .docx to PDF — free and private" },
   { title: "PDF to JPG / PNG", icon: "🖼️", href: "/en/tools/pdf-to-jpg", desc: "Convert PDF pages to images — free and private" },
+  { title: "ATS Resume Checker", icon: "📄", href: "/en/tools/ats-resume-checker", desc: "Analyze your resume against any job description — keyword matching and score" },
 ];
 
 export default function DailyCategory() {

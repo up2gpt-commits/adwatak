@@ -47,6 +47,8 @@ const allTools = [
   { title: "Lorem Ipsum Generator", icon: "📄", href: "/en/tools/arabic-lorem", desc: "Generate placeholder text", cat: "Text Tools" },
   { title: "Bio Generator", icon: "👤", href: "/en/tools/bio-generator", desc: "Create attractive social media bio", cat: "Text Tools" },
 
+  { title: "ATS Resume Checker", icon: "📄", href: "/en/tools/ats-resume-checker", desc: "Analyze your resume against any job description — keyword matching and score", cat: "Text Tools" },
+
   { title: "Background Remover", icon: "🖼️", href: "/en/tools/background-remover", desc: "Remove backgrounds with AI", cat: "Image Tools" },
   { title: "Image Resizer", icon: "🖼️", href: "/en/tools/image-resizer", desc: "Change image dimensions online", cat: "Image Tools" },
   { title: "Image Compressor", icon: "📦", href: "/en/tools/image-compressor", desc: "Reduce image file size", cat: "Image Tools" },
@@ -80,7 +82,6 @@ const allTools = [
   { title: "AI Essay Writer", icon: "✍️", href: "/en/tools/ai-essay-writer", desc: "Write complete articles with AI", cat: "Generators" },
 
   { title: "JSON Formatter", icon: "📋", href: "/en/tools/json-formatter", desc: "Format, validate, and minify JSON", cat: "Developer Tools" },
-  { title: "Base64 Encoder", icon: "📦", href: "/en/tools/base64-encoder", desc: "Encode and decode Base64 strings", cat: "Developer Tools" },
   { title: "Hash Generator", icon: "🔑", href: "/en/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512", cat: "Developer Tools" },
   { title: "SEO Audit", icon: "🔍", href: "/en/tools/seo-audit", desc: "Free website SEO analysis", cat: "Developer Tools" },
   { title: "CSS Minifier", icon: "🎨", href: "/en/tools/css-minifier", desc: "Minify and format CSS code", cat: "Developer Tools" },
@@ -123,6 +124,7 @@ const featuredTools = [
   { title: "Food Calorie Analyzer", icon: "📸", href: "/en/tools/food-calorie-analyzer", desc: "Snap a photo, get instant calorie info" },
   { title: "AI Essay Writer", icon: "✍️", href: "/en/tools/ai-essay-writer", desc: "Write complete articles with AI", cat: "Text Tools" },
   { title: "Keyword Research Tool", icon: "🔎", href: "/en/tools/keyword-research", desc: "Research keywords for SEO optimization", cat: "Developer Tools" },
+  { title: "ATS Resume Checker", icon: "📄", href: "/en/tools/ats-resume-checker", desc: "Analyze & optimize your resume for ATS", cat: "Text Tools" },
 ];
 
 function EnHomeInner() {

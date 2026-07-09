@@ -1706,6 +1706,26 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "calculators",
     schemaCategory: "Finance",
   },
+  "ats-resume-checker": {
+    slug: "ats-resume-checker",
+    nameAr: "مدقق السيرة الذاتية ATS",
+    nameEn: "ATS Resume Checker",
+    nameTr: "ATS Özgeçmiş Denetleyicisi",
+    nameId: "Pemeriksa Resume ATS",
+    nameFr: "Vérificateur de CV ATS",
+    descAr: "حلل سيرتك الذاتية مقابل أي وصف وظيفي — مطابقة الكلمات المفتاحية، درجة التوافق، واقتراحات التحسين",
+    descEn: "Analyze your resume against any job description — keyword matching, match score, and optimization suggestions",
+    descTr: "Özgeçmişinizi iş ilanına göre analiz edin — anahtar kelime eşleştirme, uyum puanı ve optimizasyon önerileri",
+    descId: "Analisis resume Anda terhadap deskripsi pekerjaan — pencocokan kata kunci, skor kecocokan, dan saran optimasi",
+    descFr: "Analysez votre CV par rapport à une description de poste — correspondance de mots-clés, score et suggestions d'optimisation",
+    categoryAr: "أدوات نصية",
+    categoryEn: "Text Tools",
+    categoryTr: "Metin Araçları",
+    categoryId: "Alat Teks",
+    categoryFr: "Outils de Texte",
+    categorySlug: "text",
+    schemaCategory: "Text",
+  },
 };
 
 /**

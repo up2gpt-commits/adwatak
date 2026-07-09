@@ -54,13 +54,13 @@ export async function generateMetadata({
       type: "article",
       siteName: "Adawatak",
       locale: "en_US",
-      images: [{ url: `${baseUrl}/og-en.png`, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/en.jpg` : `${baseUrl}/og-en.png`, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${post.title} | Adawatak`,
       description: post.excerpt,
-      images: [`${baseUrl}/og-en.png`],
+      images: [slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/en.jpg` : `${baseUrl}/og-en.png`],
     },
   };
 }
@@ -89,7 +89,7 @@ export default async function EnBlogPost({
     datePublished: post.date,
     dateModified: post.date,
     author: { "@type": "Organization", name: "Adawatak" },
-    image: "https://adwatak.cloud/og-en.png",
+    image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/en.jpg" : "https://adwatak.cloud/og-en.png",
   };
 
   const faqs = extractFaqFromHtml(post.content);
@@ -131,6 +131,16 @@ export default async function EnBlogPost({
         </div>
 
         <h2 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h2>
+
+        {/* Featured image */}
+        {slug === "youtube-thumbnail-downloader-guide" && (
+          <img
+            src="/images/blog/youtube-thumbnail-downloader-guide/en.jpg"
+            alt={post.title}
+            className="w-full rounded-xl mb-6"
+            style={{"aspectRatio": "1200/630"}}
+          />
+        )}
 
         <div
           className="prose prose-lg max-w-none text-gray-700 leading-loose"
