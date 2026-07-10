@@ -4357,8 +4357,7 @@ h`,
     slug: "qibla-direction-complete-guide-2026",
     title: "Kıble Yönü %100 Doğrulukla Nasıl Bulunur? Kapsamlı Rehber (Pusulasız, Telefonla, Adım Adım)",
     excerpt: "Kıble yönünü doğru bir şekilde belirlemek için kapsamlı rehber — bulunduğunuz yerden, pusulasız, telefonla, kamerayla, Google Haritalar'da ve hatta uçakta nasıl bulacağınızı öğrenin. Önemli fıkhi hükümlerle birlikte.",
-    content: `\`\`\`html
-<h1>Kıble Yönünü %100 Doğrulukla Nasıl Bilirsiniz? Tam Kılavuz (Pusulasız, Telefonla, Adım Adım)</h1>
+    content: `<h2>Kıble Yönünü %100 Doğrulukla Nasıl Bilirsiniz? Tam Kılavuz (Pusulasız, Telefonla, Adım Adım)</h2>
 
 <p>Kıble yönünü doğru bilmek sadece basit bir ayrıntı değil, namazın geçerliliği için temel bir şarttır. Akıllı telefonların ve uygulamaların yaygınlaşmasıyla, herkes dünyanın herhangi bir yerinden, evde, seyahatte hatta uçakta bile saniyeler içinde Kıble yönünü belirleyebilir.</p>
 

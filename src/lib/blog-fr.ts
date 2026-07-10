@@ -3142,8 +3142,7 @@ table, th, td { border: 1px solid #ddd; }
     slug: "qibla-direction-complete-guide-2026",
     title: "Comment connaître la direction de la Qibla avec une précision de 100% ? Guide complet (sans boussole, avec téléphone, étape par étape)",
     excerpt: "Guide complet pour connaître la direction de la Qibla avec précision — comment la déterminer depuis votre position, sans boussole, avec téléphone, caméra, Google Maps, et même en avion. Avec les règles jurisprudentielles importantes.",
-    content: `\`\`\`html
-<h1>Comment connaître la direction de la Qibla avec une précision de 100 % ? Le guide complet (sans boussole, avec téléphone, étape par étape)</h1>
+    content: `<h2>Comment connaître la direction de la Qibla avec une précision de 100 % ? Le guide complet (sans boussole, avec téléphone, étape par étape)</h2>
 
 <p>Connaître la direction de la Qibla avec précision n'est pas un simple détail, mais une condition fondamentale pour la validité de la prière. Avec la généralisation des smartphones et des applications, chacun peut déterminer la direction de la Qibla depuis n'importe où dans le monde en quelques secondes, que ce soit à la maison, en voyage ou même en avion.</p>
 
