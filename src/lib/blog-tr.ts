@@ -4732,4 +4732,122 @@ Sayfa geliştirme sırasında, tıpkı Latince Lorem Ipsum`,
     readTime: "5 dk okuma",
     keywords: ["youtube thumbnail indirici", "youtube k\u00fc\u00e7\u00fck resim indir", "youtube thumbnail boyutu", "k\u00fc\u00e7\u00fck resim indirici", "youtube thumbnail", "maxresdefault", "hd thumbnail indir", "youtube thumbnail boyutlar\u0131", "\u00fccretsiz thumbnail indirici", "video thumbnail"],
   },
+
+  {
+    slug: "tesbih-rehberi-2026",
+    title: "Tesbih İçin Kapsamlı Rehberiniz: Doğru Yöntem, Faydaları ve Geleneksel Tespihlere En İyi Dijital Alternatif",
+    excerpt:
+      "Tesbih hakkında kapsamlı rehber — namaz sonrası doğru tesbih çekme yöntemi, İslami hükümler, manevi ve psikolojik faydalar ve basit bir dijital zikir sayacının bu mübarek ibadeti sürdürmenize nasıl yardımcı olabileceği.",
+    content: `<p>Tesbih, Peygamber Efendimiz'in (s.a.v.) özellikle farz namazlardan sonra sürekli olarak yaptığı en büyük ibadetlerden biridir. Ancak değişen yaşam tarzlarımızla birlikte birçok kişi, bu önemli ibadeti terk etmeden günlük yoğunluğuna uygun pratik yollar arıyor; ister parmaklara, ister geleneksel tesbihe, isterse modern dijital araçlara güvenerek.</p>
+
+<p>Bu rehberde, namazdan sonra tesbihin doğru yöntemini, onunla ilgili en önemli fıkhî hükümleri, manevi ve psikolojik faydalarını ve nerede olursanız olun bu ibadeti sürdürmenize yardımcı olacak basit bir elektronik aracı ele alacağız.</p>
+
+<h2>Namazdan sonra tesbih nasıl yapılır?</h2>
+
+<p>Peygamber Efendimiz'den (s.a.v.) her farz namazın ardından belirli bir tesbih formülü rivayet edilmiştir: Allah'ı tesbih etmek (Sübhanallah) 33 defa, O'na hamd etmek (Elhamdülillah) 33 defa ve O'nu tekbir etmek (Allahu Ekber) 34 defa; böylece her namazdan sonra toplam 100 ifade edilir. Bu zikir, "La ilahe illallahü vahdehu la şerike leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve ala külli şey'in kadir" (Allah'tan başka ilah yoktur, tektir, ortağı yoktur; mülk O'nundur, hamd O'na mahsustur ve O her şeye kadirdir) denilerek de sonlandırılabilir.</p>
+
+<p>Bu sayımı dikkat dağılmadan veya unutmadan kontrol etmeye yardımcı olması için, her zikrin sayısını otomatik olarak kaydeden ve hedef sayı tamamlanır tamamlanmaz sizi uyaran <a href="https://adwatak.cloud/tr/tools/tasbeeh-counter" target="_blank" rel="noopener noreferrer">elektronik tesbih aracını</a> kullanabilirsiniz.</p>
+
+<h2>Parmakla tesbih nasıl sayılır?</h2>
+
+<p>Parmakla tesbih saymak, Peygamber Efendimiz'den (s.a.v.) sünnetle sabittir; zira O, sağ elinin parmaklarıyla tesbih sayardı. Yöntem genellikle her tesbihte bir parmağı veya boğumu bükerek yapılır, böylece harici bir araca ihtiyaç duymadan sayıları sayabilirsiniz ve bu, her yerde ve her zaman çok pratik bir yöntemdir.</p>
+
+<h2>Hz. Fatıma ez-Zehra'nın Tesbihinde ne söylenir?</h2>
+
+<p>Hz. Fatıma ez-Zehra'nın (r.a.) Tesbihi, bilinen aynı nebevî formüldür: her namazdan sonra 33 defa tesbih, 33 defa hamd ve 34 defa tekbir. Bu isim, Peygamber Efendimiz (s.a.v.) kızı Fatıma (r.a.) ev işlerinde kendisine yardımcı olacak bir hizmetçi istediğinde, ona bunu öğrettiği için verilmiştir.</p>
+
+<h2>Abdestsiz tesbih çekmek caiz midir?</h2>
+
+<p>Evet, Allah'ı zikretmek ve tesbih için abdest şart değildir. Tesbih, istiğfar ve dua, namazın aksine, kişi abdestli olsun veya olmasın her halde ve her zaman caiz olan ibadetlerdir.</p>
+
+<h2>Tesbih ve istiğfar için en iyi vakit nedir?</h2>
+
+<p>Tesbih ve istiğfar için özellikle tavsiye edilen vakitler vardır, bunlar arasında:</p>
+
+<ul>
+<li><strong>Her farz namazın hemen ardından</strong>, ki bu nebevî sünnette en çok vurgulanan vakittir.</li>
+<li><strong>Gecenin son üçte biri</strong>, istiğfar ve dua için en iyi vakitlerden biridir.</li>
+<li><strong>Sabah ve akşam</strong>, belirlenmiş sabah ve akşam zikirleri içinde.</li>
+<li><strong>Gün içinde müsait olan herhangi bir zaman</strong>, zira zikir belirli bir mekân veya zamanla sınırlı değildir.</li>
+</ul>
+
+<h2>Günde 100 defa tesbih çekmenin faydaları nelerdir?</h2>
+
+<p>Her namazdan sonra belirtilen sayıda (toplam 100 tesbih) tesbihe devam etmenin fazileti nebevî sünnette bildirilmiştir; Peygamber Efendimiz (s.a.v.), buna devam edenin günahlarının deniz köpüğü kadar olsa bile bağışlanacağını haber vermiştir. Ahiret sevabının ötesinde, zikrin düzenli tekrarının somut bir psikolojik etkisi de vardır; zihni sakinleştirmeye, stresi azaltmaya ve Allah'ın "Bilesiniz ki, kalpler ancak Allah'ı zikretmekle huzur bulur" ayetinde vaat ettiği kalp huzuruyla ilişkili bir farkındalık hali oluşturmaya yardımcı olur.</p>
+
+<h2>"Sübhanallah" kelimesi ne anlama gelir?</h2>
+
+<p>"Sübhanallah", Yüce Allah'ı her türlü eksiklik, kusur veya ortaktan tenzih etmek ve O'nu celaline yakışmayan şeylerden arındırmak anlamına gelir. En basit ama en sevaplı kelimelerden biridir; zira rivayet edildiğine göre o, dile hafif, mizanda ağır ve Rahman'ın sevdiği bir kelimedir.</p>
+
+<h2>Geleneksel tesbihe en iyi dijital alternatif nedir?</h2>
+
+<p>Birçok kişinin işte veya hareket halinde meşgul olmasıyla, geleneksel bir tesbih taşımaya veya uygun olmayan yerlerde parmakla saymaya alternatif olarak basit bir dijital araca güvenmek çok pratik bir seçenek haline geldi. <a href="https://adwatak.cloud/tr/tools/tasbeeh-counter" target="_blank" rel="noopener noreferrer">Elektronik tesbih aracı</a>, sekiz temel zikir için bir sayaç sunar (Sübhanallah, Elhamdülillah, Allahu Ekber, La ilahe illallah, Estağfirullah, La havle ve la kuvvete illa billah, Sübhanallahi ve bihamdihi, Sübhanallahi'l-Azim); sayımı tarayıcıda otomatik olarak kaydeder, sayfayı kapatsanız bile ve her zikrin hedef sayısı tamamlandığında anında bildirim verir.</p>
+
+<h2>Ücretsiz çevrimiçi elektronik tesbih var mı?</h2>
+
+<p>Evet, herhangi bir uygulama indirmeye veya hesap oluşturmaya gerek kalmadan doğrudan telefonunuzun veya bilgisayarınızın tarayıcısından <a href="https://adwatak.cloud/tr/tools/tasbeeh-counter" target="_blank" rel="noopener noreferrer">elektronik tesbihi</a> kullanabilirsiniz. Tamamen ücretsizdir ve hakkınızda hiçbir kişisel veri toplamaz. Ayrıca ilk sayfa yüklemesinden sonra çevrimdışı çalışır, bu da onu hareket halindeyken veya kapsama alanı zayıf bölgelerde kullanıma uygun hale getirir.</p>
+
+<h2>Elektronik tesbih ile geleneksel tesbih arasındaki fark nedir?</h2>
+
+<p>Geleneksel tesbih, boncukları tek tek hareket ettirerek manuel sayıma dayanırken, elektronik tesbih her zikir için hedef sayıyı otomatik olarak belirler ve tamamlanır tamamlanmaz sizi uyarır; ayrıca sayma veya hatırlama konusunda ekstra bir çaba harcamadan gün içindeki tesbih sayısının toplam kaydını tutar. Temel fark, dijital olanın daha fazla doğruluk ve düzen sağlaması, geleneksel olanın ise birçok kişinin tercih ettiği sembolik ve miras değeri taşımasıdır.</p>
+
+<h2>Elektronik tesbih parmakla saymanın yerini alır mı?</h2>
+
+<p>İster geleneksel tesbih ister elektronik olsun, herhangi bir sayma aracı kullanmak aslen caizdir ve amacı sadece sayımı kontrol etmektir. Sevap, sayma aracıyla değil, zikrin kendisiyle ilgilidir. Parmakla tesbih saymak Peygamber Efendimiz'den (s.a.v.) sünnetle sabittir, ancak başka bir sayma aracı (tesbih veya uygulama) kullanmak, zikrin kendisi dil ve kalple mevcut olduğu sürece ibadetin özüyle çelişmez.</p>
+
+<h2>Telefon için elektronik tesbih uygulamalarını nasıl bulurum?</h2>
+
+<p>Android ve iPhone cihazlar için zikir sayma fikrini sunan özel uygulamalar vardır, ancak bunlar genellikle mağazadan indirme ve cihazda depolama alanı gerektirir, bazen reklam içerir veya hesap oluşturmayı zorunlu kılar. Daha hızlı alternatif, doğrudan tarayıcıdan çalışan bir araç kullanmaktır; örneğin <a href="https://adwatak.cloud/tr/tools/tasbeeh-counter" target="_blank" rel="noopener noreferrer">elektronik tesbih</a>, herhangi bir indirme veya kayıt olmadan aynı temel işlevi (sayımı otomatik kaydeden bir zikir sayacı) sağlar.</p>
+
+<h2>Akıllı tesbih yüzükleri nedir?</h2>
+
+<p>Son zamanlarda, parmağa takılan, bir düğme veya dokunmatik sensörle donatılmış, her basışı bir tesbih olarak sayan ve Bluetooth aracılığıyla bazı uygulamalara bağlanarak toplam sayımı gösteren ve kullanıcıyı namaz vakitleri ve zikirler için uyaran küçük elektronik yüzükler ortaya çıktı. Bu yüzükler, dijital takip imkânıyla birlikte zikir sırasında somut bir fiziksel deneyim tercih edenler için uygundur, ancak doğrudan tarayıcı üzerinden sunulan ücretsiz dijital araçların aksine, cihazın kendisini satın almayı gerektirir.</p>
+
+<h2>El yapımı boncuklu tesbih nasıl yapılır?</h2>
+
+<p>Basit bir geleneksel tesbih evde şu genel adımlar izlenerek yapılabilir:</p>
+
+<ol>
+<li>İstenen formüle göre 33 veya 99 adet boncuk seçin.</li>
+<li>Sık kullanıma dayanacak sağlam bir ip (deri kordon veya kalın naylon gibi) kullanın.</li>
+<li>İpi sırayla her boncuktan geçirin, sayımı takip etmeyi kolaylaştırmak için her 33 boncukta bir ayırıcı boncuk (bazen "imame" veya "şahit" denir) bırakın.</li>
+<li>İpin uçlarını sıkıca bağlayın ve istenirse sonuna dekoratif bir püskül ekleyin.</li>
+</ol>
+
+<h2>Lüks tesbihleri çevrimiçi nereden satın alabilirim?</h2>
+
+<p>Lüks tesbihler genellikle dini aksesuarlar ve değerli taşlar konusunda uzmanlaşmış mağazalar aracılığıyla, ister genel e-ticaret platformları ister mücevher ve hediyelik eşya konusunda uzmanlaşmış dükkanlar yoluyla bulunur. Çevrimiçi satın alırken, özellikle doğal kehribar gibi pahalı malzemeler için, satın almadan önce satıcının güvenilirliğini ve malzeme açıklamasının (doğal veya sentetik) netliğini doğrulamanız önerilir.</p>
+
+<h2>En iyi tesbih malzemeleri nelerdir?</h2>
+
+<p>Tesbih malzemeleri değer, doku ve koku bakımından farklılık gösterir:</p>
+
+<ul>
+<li><strong>Kehribar (Kahraman)</strong>: En pahalı doğal malzemelerden biridir; hafifliği, sıcak dokunuşu ve ovalandığında bazen hafif bir koku yaymasıyla bilinir.</li>
+<li><strong>Faturan</strong>: Görünüş olarak kehribara benzeyen ancak çok daha düşük fiyatlı sentetik (reçine) bir malzemedir; kalite ve fiyat dengesi nedeniyle en yaygın malzemelerden biridir.</li>
+<li><strong>Kok (Yusr)</strong>: Yine kehribarı andıran sentetik bir malzemedir; çekici koyu renkleri ve orta ağırlığıyla bilinir.</li>
+<li><strong>Damla sakızı (Mastaka)</strong>: Doğal aromatik bir malzemedir; açık rengi ve pürüzsüz dokusuyla karakterize edilir; kullanım sırasında doğal bir koku tercih edenler tarafından beğenilir.</li>
+</ul>
+
+<p>Orijinal ve taklit malzeme arasındaki fark genellikle ağırlıkta, dokunulduğunda sıcaklıkta (doğal kehribar daha uzun süre soğuk kalır) ve hafifçe ovalandığında kokuda ortaya çıkar.</p>
+
+<h2>33'lük ve 99'luk tesbih arasındaki fark nedir?</h2>
+
+<p>Her iki tür de aynı amaca hizmet eder ve fark tamamen pratiktir:</p>
+
+<ul>
+<li><strong>33'lük tesbih</strong>: Tam yüz tesbihi (33+33+34) tamamlamak için döngünün 3 kez tekrarlanmasını gerektirir. Daha küçük ve hafiftir, günlük olarak cepte taşımaya uygundur.</li>
+<li><strong>99'luk tesbih</strong>: Yüz tesbihin tamamını (bazen fazladan bir boncukla) tek bir kesintisiz döngüde kapsar ve sayımı baştan başlatmaya gerek kalmadan tamamlar; zikir sırasını bölmek istemeyenler için daha uygundur.</li>
+</ul>
+
+<p>Aralarındaki seçim tamamen kişisel tercih meselesidir ve sevap veya geçerlilik açısından aralarında hiçbir fıkhî fark yoktur.</p>
+
+<h2>Özet</h2>
+
+<p>İster parmaklarınızla, ister geleneksel bir tesbihle, ister modern bir dijital araçla tesbih çekmeyi seçin, nihai hedef aynıdır: Allah'ı zikretmeye devam etmek. Günlük yoğunluğunuza uygun pratik ve hızlı bir yol arıyorsanız, sayımınızı otomatik olarak kaydeden ve her namazdan sonra zikirlerinizi tamamlamanızı hatırlatan ücretsiz <a href="https://adwatak.cloud/tr/tools/tasbeeh-counter" target="_blank" rel="noopener noreferrer">elektronik tesbihi</a> şimdi deneyin.</p>`,
+    date: "2026-07-09",
+    category: "İslam",
+    readTime: "8 dakika okuma",
+    keywords: ["tesbih", "elektronik tesbih", "namaz sonrası zikir", "Sübhanallah", "zikir sayacı", "tesbihin faydaları", "dijital tesbih uygulaması", "Allah'ı anmak"],
+  }
 ];
