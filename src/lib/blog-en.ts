@@ -30,6 +30,108 @@ function todayEnStr(): string {
 
 const enBlogPosts: BlogPost[] = [
   {
+    slug: "verify-file-integrity-sha-md5-hashes-guide",
+    title: "How to Verify File Integrity Using SHA & MD5 Hashes — Complete Guide",
+    excerpt:
+      "Learn how to verify file integrity using SHA-256, SHA-512, and MD5 hashes on Windows, macOS, and Linux. Step-by-step guide covering hash functions, cryptographic security, checksums, collisions, salting, and HMAC — plus a free browser-based hash generator that works without uploading your files.",
+    date: "2026-07-12",
+    category: "Security & Privacy",
+    readTime: "8 min read",
+    keywords: [
+      "how to verify file integrity",
+      "sha-256 vs md5 hash verification guide",
+      "check file checksum windows mac linux",
+      "what is a hash function cryptography",
+      "md5 sha-1 sha-256 sha-512 difference",
+      "how to check downloaded file hash",
+      "checksum verification tutorial 2026",
+      "free hash generator online browser tool",
+      "certutil hashfile windows command",
+      "hmac hash message authentication code",
+      "is hashing reversible explained",
+      "what is password salting hash security",
+    ],
+    content: `
+      <h2>What Is a Hash Function?</h2>
+      <p>A hash function takes an input of any size — a file, a string, a password — and produces a fixed-length string of characters called a hash, digest, or checksum. The same input always produces the same output, but even a single-bit change in the input produces a completely different hash. This makes hashes ideal for verifying that a file is exactly what the publisher intended — no more, no less.</p>
+      <p>Hashing is a one-way process: you can't reconstruct the original file from its hash, which is what makes it useful for both integrity checks and secure password storage (though, as covered below, raw hashing alone isn't enough for passwords).</p>
+
+      <h2>Why Verify File Integrity With a Hash?</h2>
+      <p>When you download software, especially from mirrors, torrents, or third-party sites, the file can be altered in two ways:</p>
+      <ul>
+        <li><strong>Accidental corruption</strong> — an interrupted download, a bad network connection, or a faulty storage medium can silently corrupt bytes.</li>
+        <li><strong>Malicious tampering</strong> — an attacker intercepts the download and swaps the file for a modified version containing malware.</li>
+      </ul>
+      <p>Publishers of serious software (Linux distributions, security tools, open-source projects) publish the official hash of each release file alongside the download link. If the hash you compute locally matches the published one, you can be confident the file arrived intact and unmodified.</p>
+
+      <h2>MD5 vs SHA-1 vs SHA-256 vs SHA-512 — What's the Difference?</h2>
+      <p>Not all hash algorithms are equal, and choosing the right one matters:</p>
+      <table>
+        <thead><tr><th>Algorithm</th><th>Output Length</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>MD5</td><td>32 hex characters (128 bits)</td><td>Cryptographically broken — avoid for security</td></tr>
+          <tr><td>SHA-1</td><td>40 hex characters (160 bits)</td><td>Also broken — deprecated for security use</td></tr>
+          <tr><td>SHA-256</td><td>64 hex characters (256 bits)</td><td>Current industry standard</td></tr>
+          <tr><td>SHA-512</td><td>128 hex characters (512 bits)</td><td>Stronger, slightly slower, used where extra margin is wanted</td></tr>
+        </tbody>
+      </table>
+      <p>MD5 and SHA-1 are still widely used for simple file integrity checks (catching accidental corruption) because collisions require deliberate, sophisticated effort to engineer — but neither should be trusted where security against a malicious actor matters. If you're verifying a file against a checksum published by a security-conscious source, prefer SHA-256 whenever it's offered.</p>
+
+      <h2>How to Generate a Hash for File Verification</h2>
+      <p>The easiest way to check a hash without touching the command line is to paste the relevant text (or the file's expected checksum) into a browser-based tool. The <a href="/en/tools/hash-generator">Hash Generator</a> computes MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes instantly, entirely inside your browser — nothing is uploaded to a server, which matters if the content you're hashing is sensitive.</p>
+      <p>If you need to hash the actual file content rather than text, use your operating system's built-in tool (below) to generate the hash, then paste that resulting hash string into the <a href="/en/tools/hash-generator">Hash Generator</a> or a text comparison tool to check it against the one published by the file's source.</p>
+
+      <h2>How to Check a File's Hash on Windows</h2>
+      <p>Windows includes a built-in utility called <code>certutil</code> that can compute hashes without installing anything extra:</p>
+      <pre><code>certutil -hashfile "C:\\path\\to\\file.exe" SHA256</code></pre>
+      <p>Replace <code>SHA256</code> with <code>MD5</code>, <code>SHA1</code>, or <code>SHA512</code> depending on which algorithm the publisher provided. The command returns the hash directly in the terminal — compare it character by character with the official value.</p>
+
+      <h2>How to Check a File's Hash on macOS and Linux</h2>
+      <p>macOS and Linux both ship with dedicated hashing commands:</p>
+      <pre><code>shasum -a 256 /path/to/file
+md5 /path/to/file          # macOS
+md5sum /path/to/file       # Linux</code></pre>
+      <p>The <code>-a 256</code> flag tells <code>shasum</code> to use SHA-256; you can substitute <code>1</code>, <code>384</code>, or <code>512</code> for other algorithms. On Linux, <code>sha256sum</code>, <code>sha1sum</code>, and <code>sha512sum</code> are also available as standalone commands.</p>
+
+      <h2>Step-by-Step: Verifying a Downloaded File</h2>
+      <ol>
+        <li>Find the official checksum published by the file's source — usually on the download page or in a separate <code>.sha256</code> / <code>checksums.txt</code> file.</li>
+        <li>Run the matching hashing command for your operating system (see above) on the downloaded file.</li>
+        <li>Compare the resulting hash to the published one, character by character. Even a single differing character means the file doesn't match.</li>
+        <li>If the hashes match, the file is intact and identical to what the publisher released. If they don't match, delete the file and re-download it from a trusted source — don't run it.</li>
+      </ol>
+
+      <h2>What Is a Checksum?</h2>
+      <p>A checksum is simply a hash value used specifically to confirm that data hasn't changed — the terms are often used interchangeably in the context of file downloads. Software distributors publish checksums (usually SHA-256 today) precisely so users can perform the verification steps above without needing any special tools beyond what's already built into their OS or a browser-based <a href="/en/tools/hash-generator">hash generator</a>.</p>
+
+      <h2>Is Hashing Reversible?</h2>
+      <p>No. A properly designed cryptographic hash function is a one-way operation — there's no mathematical way to recover the original input from its hash alone. This is intentional and is exactly what makes hashes useful for both integrity verification and secure credential storage.</p>
+
+      <h2>What Is a Hash Collision?</h2>
+      <p>A collision occurs when two different inputs produce the same hash output. Every hash function technically allows collisions to exist mathematically (since inputs are infinite and outputs are fixed-length), but a secure algorithm makes finding one computationally infeasible. MD5 and SHA-1 have both had practical collision attacks demonstrated, which is why security professionals no longer consider them safe for anything beyond casual integrity checks against accidental corruption.</p>
+
+      <h2>Can I Use Hashing for Passwords?</h2>
+      <p>Raw SHA-256 or SHA-512 should never be used to store passwords directly, because these algorithms are designed to be fast — which makes them easy for attackers to brute-force at scale using modern hardware. For passwords, use a purpose-built algorithm like <strong>bcrypt</strong>, <strong>argon2</strong>, or <strong>PBKDF2</strong>, which are deliberately slow and include built-in salting to defend against rainbow table attacks.</p>
+
+      <h2>What Is Salting?</h2>
+      <p>Salting means adding a unique random value to each input before hashing it, so that even identical inputs (like two users with the same password) produce different hashes. This defeats precomputed rainbow table attacks, since an attacker would need a separate table for every possible salt value rather than one universal table.</p>
+
+      <h2>What Is HMAC?</h2>
+      <p>HMAC (Hash-based Message Authentication Code) combines a hash function with a secret key to verify both the integrity and the authenticity of a message — confirming not just that the data wasn't altered, but that it came from someone who holds the secret key. It's widely used in API authentication, where a server needs to confirm that a request came from a legitimate client and wasn't tampered with in transit.</p>
+
+      <h2>Quick Reference: Which Hash Should You Use?</h2>
+      <ul>
+        <li><strong>Verifying a downloaded file against a publisher's checksum</strong> → use whatever the publisher provides; prefer SHA-256 if multiple options are listed.</li>
+        <li><strong>Detecting duplicate files or content</strong> → MD5 or SHA-256 both work fine, since security isn't the concern here.</li>
+        <li><strong>Storing passwords</strong> → never raw SHA/MD5; use bcrypt, argon2, or PBKDF2.</li>
+        <li><strong>Verifying API request authenticity</strong> → HMAC with SHA-256.</li>
+      </ul>
+
+      <h2>Conclusion</h2>
+      <p>Hash verification takes seconds and can save you from running corrupted or malicious software. Whether you use your operating system's built-in command-line tools or a quick browser-based option, the process is the same: generate the hash, compare it to the official one, and only proceed if they match exactly. Try the free <a href="/en/tools/hash-generator">Hash Generator</a> to compute MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes instantly — everything runs locally in your browser, so nothing you hash ever leaves your device.</p>
+    `,
+  },
+  {
     slug: "zakat-on-real-estate-rental-income-2026",
     title: "Zakat on Real Estate & Rental Income: Complete 2026 Guide",
     excerpt:
