@@ -4949,5 +4949,5 @@ md5sum /yol/dosya       # Linux</code></pre>
 
       <h2>Sonuç</h2>
       <p>Hash doğrulaması saniyeler sürer ve sizi bozuk veya kötü amaçlı yazılım çalıştırmaktan kurtarabilir. İster işletim sisteminizin yerleşik komut satırı araçlarını ister hızlı bir tarayıcı tabanlı seçeneği kullanın, süreç aynıdır: hash'i oluşturun, resmi olanla karşılaştırın ve yalnızca tam olarak eşleşirlerse devam edin. MD5, SHA-1, SHA-256, SHA-384 ve SHA-512 hash'lerini anında hesaplamak için ücretsiz <a href="/en/tools/hash-generator">Hash Oluşturucu</a>'yu deneyin — her şey tarayıcınızda yerel olarak çalışır, böylece hash'ini aldığınız hiçbir şey cihazınızdan asla ayrılmaz.</p>`,
-  }}
+  }
 ];
