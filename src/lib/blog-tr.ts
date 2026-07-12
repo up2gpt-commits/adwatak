@@ -4854,7 +4854,7 @@ Sayfa geliştirme sırasında, tıpkı Latince Lorem Ipsum`,
     slug: "verify-file-integrity-sha-md5-hashes-guide",
     title: "SHA ve MD5 Karmaları ile Dosya Bütünlüğü Nasıl Doğrulanır — Kapsamlı Rehber",
     excerpt:
-      "Windows, macOS ve Linux'ta SHA-256, SHA-512 ve MD5 karmalarını kullanarak dosya bütünlüğünü nasıl doğrulayacağınızı öğrenin. Karma fonksiyonları, kriptografik güvenlik, sağlama toplamları, çakışmalar, tuzlama ve HMAC'i kapsayan adım adım rehber — ayrıca dosyalarınızı yüklemeden çalışan ücretsiz bir tarayıcı tabanlı karma oluşturucu.",
+      "Windows, macOS ve Linux'ta SHA-256, SHA-512 ve MD5 karmalarını kullanarak dosya bütünlüğünü nasıl doğrulayacağınızı öğrenin. Karma fonksiyonları, kriptografik güvenlik, sağlama toplamları, çakışmalar, tuzlama ve HMAC'i kapsayan adım adım rehber.",
     date: "2026-07-12",
     category: "Güvenlik ve Gizlilik",
     readTime: "8 dakika okuma",
@@ -4870,123 +4870,84 @@ Sayfa geliştirme sırasında, tıpkı Latince Lorem Ipsum`,
       "certutil hashfile windows komutu",
       "hmac karma mesaj kimlik doğrulama kodu",
       "karma geri döndürülebilir mi açıklaması",
-      "parola tuzlama karma güvenliği nedir"
+      "parola tuzlama karma güvenliği nedir",
     ],
     content: `<h2>Hash Fonksiyonu Nedir?</h2>
-      <p>Bir hash fonksiyonu, herhangi bir boyuttaki girdiyi (bir dosya, bir metin, bir parola) alır ve hash, özet veya sağlama toplamı adı verilen sabit uzunlukta bir karakter dizisi üretir. Aynı girdi her zaman aynı çıktıyı verir, ancak girdideki tek bir bitlik değişiklik bile tamamen farklı bir hash üretir. Bu, hash'leri bir dosyanın yayıncının amaçladığı gibi olduğunu (ne eksik ne fazla) doğrulamak için ideal kılar.</p>
-      <p>Hash alma tek yönlü bir işlemdir: orijinal dosyayı hash değerinden geri oluşturamazsınız; bu da onu hem bütünlük kontrolleri hem de güvenli parola saklama için kullanışlı hale getirir (ancak aşağıda ele alındığı gibi, parolalar için yalnızca ham hash almak yeterli değildir).</p>
+      <p>Bir hash fonksiyonu, herhangi bir boyuttaki girdiyi (bir dosya, bir metin, bir parola) alır ve hash, özet veya sağlama toplamı adı verilen sabit uzunlukta bir karakter dizisi üretir. Aynı girdi her zaman aynı çıktıyı üretir, ancak girdideki tek bir bitlik değişiklik bile tamamen farklı bir hash üretir. Bu, hash'leri bir dosyanın tam olarak yayıncının amaçladığı gibi olduğunu (ne eksik ne fazla) doğrulamak için ideal kılar.</p>
+      <p>Hash alma tek yönlü bir işlemdir: orijinal dosyayı hash değerinden yeniden oluşturamazsınız, bu da onu hem bütünlük kontrolleri hem de güvenli parola saklama için kullanışlı kılar (ancak aşağıda belirtildiği gibi, parolalar için tek başına ham hash alma yeterli değildir).</p>
 
-      <h2>Neden Bir Hash ile Dosya Bütünlüğü Doğrulanır?</h2>
-      <p>Özellikle yansılar, torrentler veya üçüncü taraf sitelerden yazılım indirdiğinizde, dosya iki şekilde değiştirilmiş olabilir:</p>
+      <h2>Hash ile Dosya Bütünlüğü Neden Doğrulanır?</h2>
+      <p>Özellikle yansılardan, torrentlerden veya üçüncü taraf sitelerden yazılım indirdiğinizde, dosya iki şekilde değiştirilmiş olabilir:</p>
       <ul>
-        <li><strong>Kazara bozulma</strong> — kesintiye uğramış bir indirme, kötü bir ağ bağlantısı veya hatalı bir depolama ortamı baytları sessizce bozabilir.</li>
-        <li><strong>Kötü amaçlı müdahale</strong> — bir saldırgan indirmeyi ele geçirir ve dosyayı kötü amaçlı yazılım içeren değiştirilmiş bir sürümle değiştirir.</li>
+        <li><strong>Kazara bozulma</strong> — kesintiye uğramış bir indirme, kötü bir ağ bağlantısı veya hatalı bir depolama ortamı, baytları sessizce bozabilir.</li>
+        <li><strong>Kötü niyetli müdahale</strong> — bir saldırgan indirmeyi engeller ve dosyayı kötü amaçlı yazılım içeren değiştirilmiş bir sürümle değiştirir.</li>
       </ul>
-      <p>Ciddi yazılımların (Linux dağıtımları, güvenlik araçları, açık kaynak projeleri) yayıncıları, indirme bağlantısının yanında her sürüm dosyasının resmi hash değerini yayınlar. Yerel olarak hesapladığınız hash, yayınlananla eşleşiyorsa, dosyanın bozulmadan ve değiştirilmeden geldiğinden emin olabilirsiniz.</p>
+      <p>Ciddi yazılımların (Linux dağıtımları, güvenlik araçları, açık kaynak projeleri) yayıncıları, indirme bağlantısının yanında her sürüm dosyasının resmi hash değerini yayınlar. Yerel olarak hesapladığınız hash, yayınlananla eşleşirse, dosyanın sağlam ve değiştirilmemiş olarak geldiğinden emin olabilirsiniz.</p>
 
-      <h2>MD5, SHA-1, SHA-256 ve SHA-512 Arasındaki Fark Nedir?</h2>
+      <h2>MD5 vs SHA-1 vs SHA-256 vs SHA-512 — Farkları Nedir?</h2>
       <p>Tüm hash algoritmaları eşit değildir ve doğru olanı seçmek önemlidir:</p>
       <table>
         <thead><tr><th>Algoritma</th><th>Çıktı Uzunluğu</th><th>Durum</th></tr></thead>
         <tbody>
-          <tr><td>MD5</td><td>32 onaltılık karakter (128 bit)</td><td>Kriptografik olarak kırılmıştır — güvenlik için kullanmayın</td></tr>
-          <tr><td>SHA-1</td><td>40 onaltılık karakter (160 bit)</td><td>Aynı şekilde kırılmıştır — güvenlik kullanımı için önerilmez</td></tr>
-          <tr><td>SHA-256</td><td>64 onaltılık karakter (256 bit)</td><td>Güncel endüstri standardı</td></tr>
-          <tr><td>SHA-512</td><td>128 onaltılık karakter (512 bit)</td><td>Daha güçlü, biraz daha yavaş, ekstra güvenlik payı istendiğinde kullanılır</td></tr>
+          <tr><td>MD5</td><td>32 hex karakter (128 bit)</td><td>Kriptografik olarak kırılmıştır — güvenlik için kaçının</td></tr>
+          <tr><td>SHA-1</td><td>40 hex karakter (160 bit)</td><td>Ayrıca kırılmıştır — güvenlik kullanımı için kullanımdan kaldırılmıştır</td></tr>
+          <tr><td>SHA-256</td><td>64 hex karakter (256 bit)</td><td>Mevcut endüstri standardı</td></tr>
+          <tr><td>SHA-512</td><td>128 hex karakter (512 bit)</td><td>Daha güçlü, biraz daha yavaş, ekstra güvenlik payı istendiğinde kullanılır</td></tr>
         </tbody>
       </table>
-      <p>MD5 ve SHA-1, basit dosya bütünlüğü kontrolleri (kazara bozulmayı yakalamak) için hâlâ yaygın olarak kullanılır, çünkü çakışma oluşturmak kasıtlı ve karmaşık bir çaba gerektirir — ancak kötü niyetli bir aktöre karşı güvenliğin söz konusu olduğu hiçbir yerde bunlara güvenilmemelidir. Güvenlik bilincine sahip bir kaynak tarafından yayınlanan bir sağlama toplamına karşı bir dosyayı doğruluyorsanız, mümkün olduğunda SHA-256'yı tercih edin.</p>
+      <p>MD5 ve SHA-1, çakışmaların kasıtlı ve karmaşık bir çaba gerektirmesi nedeniyle basit dosya bütünlüğü kontrolleri (kazara bozulmayı yakalama) için hala yaygın olarak kullanılmaktadır — ancak kötü niyetli bir aktöre karşı güvenliğin önemli olduğu durumlarda hiçbirine güvenilmemelidir. Güvenlik bilincine sahip bir kaynak tarafından yayınlanan bir sağlama toplamına karşı bir dosyayı doğruluyorsanız, sunulduğunda SHA-256'yı tercih edin.</p>
 
-      <h2>Dosya Doğrulaması için Hash Nasıl Oluşturulur</h2>
-      <p>Komut satırına dokunmadan bir hash'i kontrol etmenin en kolay yolu, ilgili metni (veya dosyanın beklenen sağlama toplamını) tarayıcı tabanlı bir araca yapıştırmaktır. <a href="/en/tools/hash-generator">Hash Üretici</a>, MD5, SHA-1, SHA-256, SHA-384 ve SHA-512 hash'lerini anında, tamamen tarayıcınızın içinde hesaplar — hiçbir şey bir sunucuya yüklenmez; bu, hash'ini aldığınız içerik hassassa önemlidir.</p>
-      <p>Metin yerine gerçek dosya içeriğinin hash'ini almanız gerekiyorsa, hash'i oluşturmak için işletim sisteminizin yerleşik aracını (aşağıda) kullanın, ardından elde ettiğiniz hash dizesini <a href="/en/tools/hash-generator">Hash Üretici</a>'ye veya bir metin karşılaştırma aracına yapıştırarak dosyanın kaynağı tarafından yayınlananla karşılaştırın.</p>
+      <h2>Dosya Doğrulama için Hash Nasıl Oluşturulur</h2>
+      <p>Komut satırına dokunmadan bir hash'i kontrol etmenin en kolay yolu, ilgili metni (veya dosyanın beklenen sağlama toplamını) tarayıcı tabanlı bir araca yapıştırmaktır. <a href="/en/tools/hash-generator">Hash Oluşturucu</a>, MD5, SHA-1, SHA-256, SHA-384 ve SHA-512 hash'lerini tamamen tarayıcınızın içinde anında hesaplar — hiçbir şey bir sunucuya yüklenmez; bu, hash'ini aldığınız içerik hassassa önemlidir.</p>
+      <p>Metin yerine gerçek dosya içeriğinin hash'ini almanız gerekiyorsa, hash'i oluşturmak için işletim sisteminizin yerleşik aracını (aşağıda) kullanın, ardından ortaya çıkan hash dizesini, dosyanın kaynağı tarafından yayınlananla karşılaştırmak için <a href="/en/tools/hash-generator">Hash Oluşturucu</a>'ya veya bir metin karşılaştırma aracına yapıştırın.</p>
 
-      <h2>Windows'ta Bir Dosyanın Hash Değeri Nasıl Kontrol Edilir</h2>
-      <p>Windows, ek bir şey yüklemeden hash hesaplayabilen <code>certutil</code> adında yerleşik bir yardımcı program içerir:</p>
-      <pre><code>certutil -hashfile "C:\\\\path\\\\to\\\\file.exe" SHA256</code></pre>
+      <h2>Windows'ta Bir Dosyanın Hash'i Nasıl Kontrol Edilir</h2>
+      <p>Windows, ekstra bir şey yüklemeden hash hesaplayabilen <code>certutil</code> adlı yerleşik bir yardımcı program içerir:</p>
+      <pre><code>certutil -hashfile "C:\\\\yol\\\\dosya.exe" SHA256</code></pre>
       <p>Yayıncının sağladığı algoritmaya bağlı olarak <code>SHA256</code> yerine <code>MD5</code>, <code>SHA1</code> veya <code>SHA512</code> yazın. Komut, hash'i doğrudan terminalde döndürür — resmi değerle karakter karakter karşılaştırın.</p>
 
-      <h2>macOS ve Linux'ta Bir Dosyanın Hash Değeri Nasıl Kontrol Edilir</h2>
+      <h2>macOS ve Linux'ta Bir Dosyanın Hash'i Nasıl Kontrol Edilir</h2>
       <p>macOS ve Linux'un her ikisi de özel hash alma komutlarıyla birlikte gelir:</p>
-      <pre><code>shasum -a 256 /path/to/file
-md5 /path/to/file          # macOS
-md5sum /path/to/file       # Linux</code></pre>
-      <p><code>-a 256</code> bayrağı <code>shasum</code>'a SHA-256 kullanmasını söyler; diğer algoritmalar için <code>1</code>, <code>384</code> veya <code>512</code> koyabilirsiniz. Linux'ta <code>sha256sum</code>, <code>sha1sum</code> ve <code>sha512sum</code> bağımsız komutlar olarak da mevcuttur.</p>
+      <pre><code>shasum -a 256 /yol/dosya
+md5 /yol/dosya          # macOS
+md5sum /yol/dosya       # Linux</code></pre>
+      <p><code>-a 256</code> bayrağı, <code>shasum</code>'a SHA-256 kullanmasını söyler; diğer algoritmalar için <code>1</code>, <code>384</code> veya <code>512</code> koyabilirsiniz. Linux'ta <code>sha256sum</code>, <code>sha1sum</code> ve <code>sha512sum</code> bağımsız komutlar olarak da mevcuttur.</p>
 
       <h2>Adım Adım: İndirilen Bir Dosyayı Doğrulama</h2>
       <ol>
-        <li>Dosyanın kaynağı tarafından yayınlanan resmi sağlama toplamını bulun — genellikle indirme sayfasında veya ayrı bir <code>.sha256</code> / <code>checksums.txt</code> dosyasında olur.</li>
-        <li>İndirilen dosya üzerinde işletim sisteminize uygun hash komutunu (yukarıya bakın) çalıştırın.</li>
+        <li>Dosyanın kaynağı tarafından yayınlanan resmi sağlama toplamını bulun — genellikle indirme sayfasında veya ayrı bir <code>.sha256</code> / <code>checksums.txt</code> dosyasında bulunur.</li>
+        <li>İndirilen dosya üzerinde işletim sisteminiz için uygun hash alma komutunu çalıştırın (yukarıya bakın).</li>
         <li>Elde edilen hash'i yayınlananla karakter karakter karşılaştırın. Tek bir farklı karakter bile dosyanın eşleşmediği anlamına gelir.</li>
-        <li>Hash'ler eşleşiyorsa, dosya bozulmamıştır ve yayıncının yayınladığıyla aynıdır. Eşleşmiyorsa, dosyayı silin ve güvenilir bir kaynaktan yeniden indirin — çalıştırmayın.</li>
+        <li>Hash'ler eşleşirse, dosya sağlamdır ve yayıncının yayınladığıyla aynıdır. Eşleşmezlerse, dosyayı silin ve güvenilir bir kaynaktan yeniden indirin — çalıştırmayın.</li>
       </ol>
 
       <h2>Sağlama Toplamı (Checksum) Nedir?</h2>
-      <p>Sağlama toplamı, verinin değişmediğini doğrulamak için özel olarak kullanılan bir hash değeridir — dosya indirme bağlamında terimler sıklıkla birbirinin yerine kullanılır. Yazılım dağıtıcıları, kullanıcıların yukarıdaki doğrulama adımlarını, işletim sistemlerinde zaten yerleşik olan veya tarayıcı tabanlı bir <a href="/en/tools/hash-generator">hash üretici</a> dışında özel bir araca ihtiyaç duymadan gerçekleştirebilmeleri için tam olarak sağlama toplamları (günümüzde genellikle SHA-256) yayınlar.</p>
+      <p>Sağlama toplamı, özellikle verilerin değişmediğini doğrulamak için kullanılan bir hash değeridir — terimler dosya indirmeleri bağlamında sıklıkla birbirinin yerine kullanılır. Yazılım dağıtıcıları, kullanıcıların yukarıdaki doğrulama adımlarını, işletim sistemlerinde zaten yerleşik olan araçlar veya tarayıcı tabanlı bir <a href="/en/tools/hash-generator">hash oluşturucu</a> dışında özel bir araca ihtiyaç duymadan gerçekleştirebilmeleri için tam olarak sağlama toplamları (günümüzde genellikle SHA-256) yayınlarlar.</p>
 
-      <h2>Hash İşlemi Geri Döndürülebilir mi?</h2>
-      <p>Hayır. Düzgün tasarlanmış bir kriptografik hash fonksiyonu tek yönlü bir işlemdir — yalnızca hash değerinden orijinal girdiyi geri elde etmenin matematiksel bir yolu yoktur. Bu kasıtlıdır ve hash'leri hem bütünlük doğrulaması hem de güvenli kimlik bilgisi saklama için kullanışlı kılan da tam olarak budur.</p>
+      <h2>Hash Alma Tersine Çevrilebilir mi?</h2>
+      <p>Hayır. Düzgün tasarlanmış bir kriptografik hash fonksiyonu tek yönlü bir işlemdir — yalnızca hash değerinden orijinal girdiyi kurtarmanın matematiksel bir yolu yoktur. Bu kasıtlıdır ve hash'leri hem bütünlük doğrulama hem de güvenli kimlik bilgisi saklama için kullanışlı kılan tam olarak budur.</p>
 
       <h2>Hash Çakışması Nedir?</h2>
-      <p>İki farklı girdi aynı hash çıktısını ürettiğinde bir çakışma meydana gelir. Her hash fonksiyonu matematiksel olarak çakışmaların var olmasına teknik olarak izin verir (çünkü girdiler sonsuzdur ve çıktılar sabit uzunluktadır), ancak güvenli bir algoritma bir çakışma bulmayı hesaplama açısından olanaksız hale getirir. MD5 ve SHA-1 için pratik çakışma saldırıları gösterilmiştir, bu nedenle güvenlik uzmanları artık bunları kazara bozulmaya karşı basit bütünlük kontrollerinin ötesinde hiçbir şey için güvenli kabul etmemektedir.</p>
+      <p>İki farklı girdi aynı hash çıktısını ürettiğinde bir çakışma meydana gelir. Her hash fonksiyonu teknik olarak çakışmaların matematiksel olarak var olmasına izin verir (çünkü girdiler sonsuzdur ve çıktılar sabit uzunluktadır), ancak güvenli bir algoritma bir tane bulmayı hesaplama açısından olanaksız hale getirir. MD5 ve SHA-1'in her ikisinde de pratik çakışma saldırıları gösterilmiştir, bu nedenle güvenlik uzmanları artık onları kazara bozulmaya karşı sıradan bütünlük kontrollerinin ötesinde hiçbir şey için güvenli kabul etmemektedir.</p>
 
-      <h2>Hash İşlemini Parolalar için Kullanabilir miyim?</h2>
-      <p>Ham SHA-256 veya SHA-512, parolaları doğrudan saklamak için asla kullanılmamalıdır, çünkü bu algoritmalar hızlı olacak şekilde tasarlanmıştır — bu da saldırganların modern donanımla büyük ölçekte kaba kuvvet saldırısı yapmasını kolaylaştırır. Parolalar için, <strong>bcrypt</strong>, <strong>argon2</strong> veya <strong>PBKDF2</strong> gibi özel olarak geliştirilmiş, kasıtlı olarak yavaş olan ve gökkuşağı tablosu saldırılarına karşı savunma için yerleşik tuzlama içeren algoritmalar kullanın.</p>
+      <h2>Parolalar için Hash Kullanabilir miyim?</h2>
+      <p>Ham SHA-256 veya SHA-512, parolaları doğrudan saklamak için asla kullanılmamalıdır, çünkü bu algoritmalar hızlı olacak şekilde tasarlanmıştır — bu da saldırganların modern donanım kullanarak büyük ölçekte kaba kuvvet saldırısı yapmasını kolaylaştırır. Parolalar için, gökkuşağı tablosu saldırılarına karşı savunmak amacıyla kasıtlı olarak yavaş olan ve yerleşik tuzlama içeren <strong>bcrypt</strong>, <strong>argon2</strong> veya <strong>PBKDF2</strong> gibi özel olarak oluşturulmuş bir algoritma kullanın.</p>
 
       <h2>Tuzlama (Salting) Nedir?</h2>
-      <p>Tuzlama, hash almadan önce her girdiye benzersiz bir rastgele değer eklemek anlamına gelir; böylece aynı girdiler (aynı parolaya sahip iki kullanıcı gibi) bile farklı hash'ler üretir. Bu, önceden hesaplanmış gökkuşağı tablosu saldırılarını etkisiz kılar, çünkü bir saldırganın tek bir evrensel tablo yerine her olası tuz değeri için ayrı bir tabloya ihtiyacı olur.</p>
+      <p>Tuzlama, hash almadan önce her girdiye benzersiz bir rastgele değer eklemek anlamına gelir, böylece aynı girdiler (aynı parolaya sahip iki kullanıcı gibi) bile farklı hash'ler üretir. Bu, önceden hesaplanmış gökkuşağı tablosu saldırılarını boşa çıkarır, çünkü bir saldırganın tek bir evrensel tablo yerine her olası tuz değeri için ayrı bir tabloya ihtiyacı olacaktır.</p>
 
       <h2>HMAC Nedir?</h2>
-      <p>HMAC (Hash Tabanlı Mesaj Doğrulama Kodu), bir mesajın hem bütünlüğünü hem de gerçekliğini doğrulamak için bir hash fonksiyonunu gizli bir anahtarla birleştirir — yalnızca verinin değiştirilmediğini değil, aynı zamanda gizli anahtarı elinde bulunduran birinden geldiğini de teyit eder. API kimlik doğrulamasında yaygın olarak kullanılır; burada bir sunucunun, bir isteğin meşru bir istemciden geldiğini ve aktarım sırasında değiştirilmediğini doğrulaması gerekir.</p>
+      <p>HMAC (Hash Tabanlı Mesaj Doğrulama Kodu), bir mesajın hem bütünlüğünü hem de gerçekliğini doğrulamak için bir hash fonksiyonunu gizli bir anahtarla birleştirir — yalnızca verilerin değiştirilmediğini değil, aynı zamanda gizli anahtarı elinde bulunduran birinden geldiğini de onaylar. Bir sunucunun, bir isteğin meşru bir istemciden geldiğini ve aktarım sırasında kurcalanmadığını doğrulaması gereken API kimlik doğrulamasında yaygın olarak kullanılır.</p>
 
       <h2>Hızlı Başvuru: Hangi Hash'i Kullanmalısınız?</h2>
       <ul>
         <li><strong>İndirilen bir dosyayı yayıncının sağlama toplamına göre doğrulama</strong> → yayıncı ne sağlıyorsa onu kullanın; birden fazla seçenek listelenmişse SHA-256'yı tercih edin.</li>
-        <li><strong>Yinelenen dosyaları veya içerikleri tespit etme</strong> → MD5 veya SHA-256'nın ikisi de iş görür, çünkü burada güvenlik endişesi yoktur.</li>
+        <li><strong>Yinelenen dosyaları veya içeriği tespit etme</strong> → güvenlik burada endişe konusu olmadığı için MD5 veya SHA-256 ikisi de iyi çalışır.</li>
         <li><strong>Parolaları saklama</strong> → asla ham SHA/MD5 kullanmayın; bcrypt, argon2 veya PBKDF2 kullanın.</li>
         <li><strong>API isteği gerçekliğini doğrulama</strong> → SHA-256 ile HMAC.</li>
       </ul>
 
       <h2>Sonuç</h2>
-      <p>Hash doğrulaması saniyeler sürer ve sizi bozuk veya kötü amaçlı yazılım çalıştırmaktan kurtarabilir. İster işletim sisteminizin yerleşik komut satırı araçlarını ister hızlı bir tarayıcı tabanlı seçeneği kullanın, süreç aynıdır: hash'i oluşturun, resmi olanla karşılaştırın ve yalnızca tam olarak eşleşiyorlarsa devam edin. MD5, SHA-1, SHA-256, SHA-384 ve SHA-512 hash'lerini anında hesaplamak için ücretsiz <a href="/en/tools/hash-generator">Hash Üretici</a>'yi deneyin — her şey tarayıcınızda yerel olarak çalışır, böylece hash'ini aldığınız hiçbir şey cihazınızdan ayrılmaz.</p>`<h2>Hash Fonksiyonu Nedir?</h2>
-      <p>Bir hash fonksiyonu, herhangi bir boyuttaki bir girdiyi — bir dosya, bir dize, bir parola — alır ve hash, digest veya checksum adı verilen sabit uzunlukta bir karakter dizisi üretir. Aynı girdi her zaman aynı çıktıyı üretir, ancak girdideki tek bir bitlik değişiklik bile tamamen farklı bir hash üretir. Bu, hash'leri bir dosyanın yayıncının amaçladığı gibi olduğunu doğrulamak için ideal hale getirir — ne eksik ne fazla.</p>
-      <p>Hashleme tek yönlü bir işlemdir: hash'inden orijinal dosyayı yeniden oluşturamazsınız; bu da onu hem bütünlük kontrolleri hem de güvenli parola depolama için kullanışlı kılar (ancak aşağıda ele alındığı gibi, yalnızca ham hashleme parolalar için yeterli değildir).</p>
-
-      <h2>Neden Hash ile Dosya Bütünlüğü Doğrulanmalı?</h2>
-      <p>Yazılım indirdiğinizde, özellikle yansılardan, torrentlerden veya üçüncü taraf sitelerden, dosya iki şekilde değiştirilebilir:</p>
-      <ul>
-        <li><strong>Kazara bozulma</strong> — kesintiye uğramış bir indirme, kötü bir ağ bağlantısı veya hatalı bir depolama ortamı, baytları sessizce bozabilir.</li>
-        <li><strong>Kötü niyetli müdahale</strong> — bir saldırgan indirmeyi ele geçirir ve dosyayı kötü amaçlı yazılım içeren değiştirilmiş bir sürümle değiştirir.</li>
-      </ul>
-      <p>Ciddi yazılım yayıncıları (Linux dağıtımları, güvenlik araçları, açık kaynak projeleri) her sürüm dosyasının resmi hash'ini indirme bağlantısıyla birlikte yayınlar. Yerel olarak hesapladığınız hash, yayınlananla eşleşirse, dosyanın bozulmadan ve değiştirilmeden geldiğinden emin olabilirsiniz.</p>
-
-      <h2>MD5, SHA-1, SHA-256, SHA-512 Arasındaki Fark Nedir?</h2>
-      <p>Tüm hash algoritmaları eşit değildir ve doğru olanı seçmek önemlidir:</p>
-      <table>
-        <thead><tr><th>Algoritma</th><th>Çıktı Uzunluğu</th><th>Durum</th></tr></thead>
-        <tbody>
-          <tr><td>MD5</td><td>32 onaltılık karakter (128 bit)</td><td>Kriptografik olarak kırılmış — güvenlik için kaçının</td></tr>
-          <tr><td>SHA-1</td><td>40 onaltılık karakter (160 bit)</td><td>Aynı şekilde kırılmış — güvenlik kullanımı için kullanımdan kaldırıldı</td></tr>
-          <tr><td>SHA-256</td><td>64 onaltılık karakter (256 bit)</td><td>Mevcut endüstri standardı</td></tr>
-          <tr><td>SHA-512</td><td>128 onaltılık karakter (512 bit)</td><td>Daha güçlü, biraz daha yavaş, ekstra güvenlik marjı istendiğinde kullanılır</td></tr>
-        </tbody>
-      </table>
-      <p>MD5 ve SHA-1, basit dosya bütünlüğü kontrolleri (kazara bozulmayı yakalama) için hala yaygın olarak kullanılmaktadır çünkü çakışmalar kasıtlı, karmaşık bir çaba gerektirir — ancak kötü niyetli bir aktöre karşı güvenlik söz konusu olduğunda ikisine de güvenilmemelidir. Güvenlik bilincine sahip bir kaynak tarafından yayınlanan bir sağlama toplamına karşı bir dosyayı doğruluyorsanız, sunulduğunda SHA-256'yı tercih edin.</p>
-
-      <h2>Dosya Doğrulaması için Hash Nasıl Oluşturulur?</h2>
-      <p>Komut satırına dokunmadan bir hash'i kontrol etmenin en kolay yolu, ilgili metni (veya dosyanın beklenen sağlama toplamını) tarayıcı tabanlı bir araca yapıştırmaktır. <a href="/tr/tools/hash-generator">Hash Generator</a>, MD5, SHA-1, SHA-256, SHA-384 ve SHA-512 hash'lerini anında, tamamen tarayıcınızın içinde hesaplar — hiçbir şey bir sunucuya yüklenmez; bu, hash'lediğiniz içerik hassassa önemlidir.</p>
-      <p>Metin yerine gerçek dosya içeriğini hash'lemeniz gerekiyorsa, hash'i oluşturmak için işletim sisteminizin yerleşik aracını (aşağıda) kullanın, ardından elde edilen hash dizesini <a href="/tr/tools/hash-generator">Hash Generator</a>'a veya bir metin karşılaştırma aracına yapıştırarak dosyanın kaynağı tarafından yayınlananla karşılaştırın.</p>
-
-      <h2>Windows'ta Bir Dosyanın Hash'i Nasıl Kontrol Edilir?</h2>
-      <p>Windows, ek bir şey yüklemeden hash'leri hesaplayabilen <code>certutil</code> adlı yerleşik bir yardımcı program içerir:</p>
-      <pre><code>certutil -hashfile "C:\\\\path\\\\to\\\\file.exe" SHA256</code></pre>
-      <p>Yayıncının sağladığı algoritmaya bağlı olarak <code>SHA256</code> yerine <code>MD5</code>, <code>SHA1</code> veya <code>SHA512</code> kullanın. Komut, hash'i doğrudan terminalde döndürür — resmi değerle karakter karakter karşılaştırın.</p>
-
-      <h2>macOS ve Linux'ta Bir Dosyanın Hash'i Nasıl Kontrol Edilir?</h2>
-      <p>macOS ve Linux, her ikisi de özel hashleme komutlarıyla birlikte gelir:</p>
-      <pre><code>shasum -a 256 /path/to/file
-md5 /path/to/file          # macOS
-md5sum /path/to/file       # Linux</code></pre>
-      <p><code>-a 256</code> bayrağı, <code>shasum`,
-  }
+      <p>Hash doğrulaması saniyeler sürer ve sizi bozuk veya kötü amaçlı yazılım çalıştırmaktan kurtarabilir. İster işletim sisteminizin yerleşik komut satırı araçlarını ister hızlı bir tarayıcı tabanlı seçeneği kullanın, süreç aynıdır: hash'i oluşturun, resmi olanla karşılaştırın ve yalnızca tam olarak eşleşirlerse devam edin. MD5, SHA-1, SHA-256, SHA-384 ve SHA-512 hash'lerini anında hesaplamak için ücretsiz <a href="/en/tools/hash-generator">Hash Oluşturucu</a>'yu deneyin — her şey tarayıcınızda yerel olarak çalışır, böylece hash'ini aldığınız hiçbir şey cihazınızdan asla ayrılmaz.</p>`,
+  }}
 ];
