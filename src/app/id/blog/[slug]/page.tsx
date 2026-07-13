@@ -86,6 +86,7 @@ export default async function IdBlogPost({
     url: `https://adwatak.cloud/id/blog/${slug}`,
     datePublished: post.date,
     dateModified: post.date,
+    inLanguage: "id",
     author: { "@type": "Organization", name: "Adwatak" },
     image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/id.jpg" : "https://adwatak.cloud/og-id.png",
   };
@@ -128,7 +129,7 @@ export default async function IdBlogPost({
           <span className="text-sm text-gray-400">⏱️ {post.readTime}</span>
         </div>
 
-        <h2 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h2>
+        <h1 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h1>
 
         {/* Featured image */}
         {slug === "youtube-thumbnail-downloader-guide" && (

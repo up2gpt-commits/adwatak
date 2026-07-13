@@ -88,6 +88,7 @@ export default async function EnBlogPost({
     url: `https://adwatak.cloud/en/blog/${slug}`,
     datePublished: post.date,
     dateModified: post.date,
+    inLanguage: "en",
     author: { "@type": "Organization", name: "Adawatak" },
     image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/en.jpg" : "https://adwatak.cloud/og-en.png",
   };
@@ -130,7 +131,7 @@ export default async function EnBlogPost({
           <span className="text-sm text-gray-400">⏱️ {post.readTime}</span>
         </div>
 
-        <h2 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h2>
+        <h1 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h1>
 
         {/* Featured image */}
         {slug === "youtube-thumbnail-downloader-guide" && (

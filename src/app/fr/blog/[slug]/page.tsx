@@ -88,6 +88,7 @@ export default async function FrBlogPost({
     url: `https://adwatak.cloud/fr/blog/${slug}`,
     datePublished: post.date,
     dateModified: post.date,
+    inLanguage: "fr",
     author: { "@type": "Organization", name: "Adawatak" },
     image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/fr.jpg" : "https://adwatak.cloud/og-fr.png",
   };
@@ -130,7 +131,7 @@ export default async function FrBlogPost({
           <span className="text-sm text-gray-400">⏱️ {post.readTime}</span>
         </div>
 
-        <h2 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h2>
+        <h1 className="text-3xl font-bold text-gray-900 mb-6">{post.title}</h1>
 
         {/* Featured image */}
         {slug === "youtube-thumbnail-downloader-guide" && (

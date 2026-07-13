@@ -84,6 +84,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     url: `https://adwatak.cloud/blog/${slug}`,
     datePublished: post.date,
     dateModified: post.date,
+    inLanguage: "ar",
     author: { "@type": "Organization", name: "أدواتك" },
     image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/ar.jpg" : "https://adwatak.cloud/og-ar.png",
   };
@@ -121,7 +122,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <span className="text-sm text-gray-400">⏱️ {post.readTime}</span>
         </div>
 
-        <h2 className="text-3xl font-bold text-gray-900 mb-6 leading-relaxed">{post.title}</h2>
+        <h1 className="text-3xl font-bold text-gray-900 mb-6 leading-relaxed">{post.title}</h1>
 
         {/* Featured image */}
         {slug === "youtube-thumbnail-downloader-guide" && (

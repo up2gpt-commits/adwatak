@@ -1726,6 +1726,26 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "text",
     schemaCategory: "Text",
   },
+  "signature-maker": {
+    slug: "signature-maker",
+    nameAr: "صانع التوقيع الإلكتروني",
+    nameEn: "Signature Maker",
+    nameTr: "İmza Oluşturucu",
+    nameId: "Pembuat Tanda Tangan",
+    nameFr: "Créateur de Signature",
+    descAr: "أنشئ توقيعًا إلكترونيًا احترافيًا — ارسم أو اكتب توقيعك و حمّله بصيغة PNG شفافة مجانًا",
+    descEn: "Create a professional digital signature — draw or type your signature and download as transparent PNG free",
+    descTr: "Profesyonel dijital imza oluşturun — imzanızı çizin veya yazın, şeffaf PNG olarak ücretsiz indirin",
+    descId: "Buat tanda tangan digital profesional — gambar atau ketik tanda tangan Anda dan unduh sebagai PNG transparan gratis",
+    descFr: "Créez une signature numérique professionnelle — dessinez ou tapez votre signature et téléchargez en PNG transparent gratuit",
+    categoryAr: "مولدات",
+    categoryEn: "Generators",
+    categoryTr: "Oluşturucular",
+    categoryId: "Generator",
+    categoryFr: "Générateurs",
+    categorySlug: "generators",
+    schemaCategory: "Design",
+  },
 };
 
 /**
@@ -1883,11 +1903,11 @@ export function generateToolSchemas(
       ],
       aggregateRating: {
         "@type": "AggregateRating",
-        ratingValue: "4.8",
-        bestRating: "5",
-        worstRating: "1",
-        ratingCount: "87",
-        reviewCount: "87",
+        ratingValue: 4.8,
+        bestRating: 5,
+        worstRating: 1,
+        ratingCount: 87,
+        reviewCount: 87,
       },
       offers: {
         "@type": "Offer",
