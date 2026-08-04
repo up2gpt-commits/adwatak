@@ -7,11 +7,11 @@ interface SearchBarProps {
 }
 
 const PLACEHOLDERS: Record<string, string> = {
-  ar: "ابحث عن أداة... (مثال: QR، قرض، PDF)",
-  en: "Search tools... (e.g. QR, loan, PDF)",
-  tr: "Araç ara... (örn: QR, kredi, PDF)",
-  id: "Cari alat... (mis: QR, pinjaman, PDF)",
-  fr: "Rechercher des outils... (ex: QR, prêt, PDF)",
+  ar: "ابحث: PDF إلى Word، حاسبة قرض، QR Code، تحويل هجري…",
+  en: "Search: PDF to Word, loan calculator, QR Code, hijri convert…",
+  tr: "Ara: PDF'den Word'e, kredi hesaplayıcı, QR Code, hicri çevir…",
+  id: "Cari: PDF ke Word, kalkulator pinjaman, QR Code, hijriah…",
+  fr: "Rechercher: PDF vers Word, calculatrice de prêt, QR Code…",
 };
 
 const SEARCH_LABELS: Record<string, string> = {
@@ -77,6 +77,7 @@ export default function SearchBar({ lang = "ar" }: SearchBarProps) {
             <circle cx="11" cy="11" r="8" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
+          <span className="search-submit-label">{searchLabel}</span>
         </button>
       </div>
     </div>

@@ -105,7 +105,7 @@ const tools = [
   { title: "حاسبة الميراث الإسلامي", desc: "احسب أنصبة الميراث حسب الشريعة", icon: "📜", href: "/tools/inheritance-calculator", cat: "islamic", keywords: ["ميراث", "الميراث", "inheritance", "فرائض"] },
   { title: "حاسبة الزكاة", desc: "زكاة المال والذهب والأسهم", icon: "🕌", href: "/tools/zakat-calculator", cat: "islamic", keywords: ["زكاة", "zakat", "زكاه"] },
   { title: "اتجاه القبلة", desc: "اعرف اتجاه القبلة من موقعك", icon: "🧭", href: "/tools/qibla-direction", cat: "islamic", keywords: ["قبلة", "qibla", "قبله"] },
-  { title: "اتجاه القبلة بالكاميرا", desc: "شوف اتجاه القبلة بالكاميرا مباشر — AR", icon: "📸", href: "/tools/qibla-camera", cat: "islamic", keywords: ["قبلة", "كاميرا", "camera", "AR", "اتجاه", "الكعبة"] },
+  { title: "اتجاه القبلة بالكاميرا", desc: "القبلة بالكاميرا بدون تحميل — AR مباشر", icon: "📸", href: "/tools/qibla-camera", cat: "islamic", keywords: ["قبلة", "كاميرا", "القبلة بالكاميرا", "اتجاه القبلة بالكاميرا", "AR", "اتجاه", "الكعبة"] },
   { title: "مواقيت الصلاة", desc: "مواقيت الصلاة حسب موقعك الجغرافي", icon: "🕐", href: "/tools/prayer-times", cat: "islamic", keywords: ["صلاة", "prayer", "pray", "اذان", "مواقيت"] },
   { title: "المسبحة الإلكترونية", desc: "مسبحة إلكترونية للتسبيح والذكر", icon: "📿", href: "/tools/tasbeeh-counter", cat: "islamic", keywords: ["تسبيح", "سبح", "مسبحة", "tasbeeh", "ذكر"] },
   { title: "حاسبة العمرة", desc: "احسب تكاليف العمرة مع جدول المناسك", icon: "🕋", href: "/tools/umrah-calculator", cat: "islamic", keywords: ["عمرة", "umrah", "مناسك", "العمرة"] },
@@ -273,6 +273,13 @@ export default function ToolGrid() {
                 <div>
                   <h3 className="tool-title">{tool.title}</h3>
                   <p className="tool-desc">{tool.desc}</p>
+                  <span className="tool-open-cue">
+                    افتح الأداة
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
                 </div>
               </div>
             </Link>

@@ -42,6 +42,7 @@ export default function FeaturedTools() {
   return (
     <section className="featured-section scroll-fade-in" style={{ marginTop: "40px" }}>
       <div className="section-header">
+        <span className="section-badge">⭐ الأكثر شيوعاً</span>
         <h2 className="section-title">
           <span className="s-icon">⭐</span>
           الأدوات الأكثر استخداماً

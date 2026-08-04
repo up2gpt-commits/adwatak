@@ -21,7 +21,7 @@ const tools = [
   { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter", desc: "Convert between Hijri and Gregorian dates" },
   { title: "Age Calculator", icon: "🎂", href: "/en/tools/age-calculator", desc: "Your age in Hijri and Gregorian" },
   { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction", desc: "Find Qibla from your location" },
-  { title: "Qibla Camera AR", icon: "📸", href: "/en/tools/qibla-camera", desc: "AR camera — see the Kaaba direction live" },
+  { title: "Qibla Camera", icon: "📸", href: "/en/tools/qibla-camera", desc: "AR camera — see the Kaaba direction live" },
   { title: "Prayer Times", icon: "🕐", href: "/en/tools/prayer-times", desc: "Prayer times based on your location" },
   { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter", desc: "Digital tasbeeh for dhikr" },
   { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator", desc: "Umrah costs with rituals schedule" },

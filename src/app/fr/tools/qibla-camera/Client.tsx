@@ -1,338 +1,768 @@
 "use client";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import Script from "next/script";
 
 import SEOContent from "../../../components/SEOContent";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import ShareButtons from "../../../components/ShareButtons";
 
-// ─── Constants ───
-const KAABA_LAT = 21.4225;
-const KAABA_LNG = 39.8262;
+// === Shared modules (audit refactor) ===
+import { KAABA_LAT, KAABA_LNG, C } from "@/app/lib/qibla-camera/constants";
+import {
+  lerp, clamp, lerpAngle, angleDiff,
+  calcQiblaBearing, calcDistanceKm as calcDistance,
+  estimateMagneticDeclination, computeConfidence
+} from "@/app/lib/qibla-camera/math";
+import { ParticleSystem } from "@/app/lib/qibla-camera/particles";
+import { KAABA_SVG_DATA } from "@/app/lib/qibla-camera/kaaba";
+import { useCompass } from "@/app/hooks/use-compass";
+import { useCamera } from "@/app/hooks/use-camera";
 
-// ─── Color System (Neon Glassmorphism — matching Android app) ───
-const C = {
-  purple: "#7B6CF6", purpleGlow: "#A8A5FF", purpleDark: "#6C5CE7",
-  teal: "#4DEEEA", tealDark: "#3BCECE",
-  gold: "#FFC857", goldLight: "#FFE082", goldDeep: "#D4A843",
-  orange: "#FFB347", coral: "#FF7675",
-  nightDeep: "#08091A", nightMid: "#14102A", nightDark: "#0B0C1C", nightSoft: "#1B142C",
-  nightGlass: "rgba(20,20,40,0.45)",
-  emerald: "#22c55e", emeraldSoft: "rgba(34,197,94,0.6)",
-  white: "#FFFFFF", whiteFaint: "rgba(255,255,255,0.7)", whiteGhost: "rgba(255,255,255,0.15)",
-  redSoft: "rgba(239,68,68,0.7)", amberSoft: "rgba(255,180,70,0.7)",
+/* ══════════════════════════════════════════════════════════════
+   Localization helper + تطبيع البحث العربي
+   ══════════════════════════════════════════════════════════════ */
+type CityInfo = { lat: number; lng: number; ar: string; en?: string; alt?: string[]; country: string };
+
+const CITIES: Record<string, CityInfo> = {
+  /* السعودية */
+  "mecca-sa": { lat: 21.4225, lng: 39.8262, ar: "مكة المكرمة", en: "Mecca", alt: ["makkah","makka","مكه"], country: "sa" },
+  "medina-sa": { lat: 24.5247, lng: 39.5692, ar: "المدينة المنورة", en: "Medina", alt: ["madinah","madina","المدينه"], country: "sa" },
+  "riyadh-sa": { lat: 24.7136, lng: 46.6753, ar: "الرياض", en: "Riyadh", alt: ["ar-riyadh"], country: "sa" },
+  "jeddah-sa": { lat: 21.5433, lng: 39.1728, ar: "جدة", en: "Jeddah", alt: ["jedda","judda","جده"], country: "sa" },
+  "dammam-sa": { lat: 26.4207, lng: 50.0888, ar: "الدمام", en: "Dammam", country: "sa" },
+  "khobar-sa": { lat: 26.2172, lng: 50.1971, ar: "الخبر", en: "Khobar", country: "sa" },
+  "taif-sa": { lat: 21.2703, lng: 40.4158, ar: "الطائف", en: "Taif", country: "sa" },
+  "abha-sa": { lat: 18.2465, lng: 42.5117, ar: "أبها", en: "Abha", country: "sa" },
+  "tabuk-sa": { lat: 28.3838, lng: 36.5550, ar: "تبوك", en: "Tabuk", country: "sa" },
+  "buraidah-sa": { lat: 26.3260, lng: 43.9750, ar: "بريدة", en: "Buraidah", country: "sa" },
+  /* مصر */
+  "cairo-eg": { lat: 30.0444, lng: 31.2357, ar: "القاهرة", en: "Cairo", alt: ["al-qahirah","القاهره"], country: "eg" },
+  "alexandria-eg": { lat: 31.2001, lng: 29.9187, ar: "الإسكندرية", en: "Alexandria", alt: ["الاسكندرية","الاسكندريه","iskandariya"], country: "eg" },
+  "giza-eg": { lat: 30.0131, lng: 31.2089, ar: "الجيزة", en: "Giza", country: "eg" },
+  "mansoura-eg": { lat: 31.0409, lng: 31.3785, ar: "المنصورة", en: "Mansoura", country: "eg" },
+  "tanta-eg": { lat: 30.7865, lng: 31.0004, ar: "طنطا", en: "Tanta", country: "eg" },
+  "asyut-eg": { lat: 27.1783, lng: 31.1859, ar: "أسيوط", en: "Asyut", country: "eg" },
+  "aswan-eg": { lat: 24.0889, lng: 32.8998, ar: "أسوان", en: "Aswan", country: "eg" },
+  "luxor-eg": { lat: 25.6872, lng: 32.6396, ar: "الأقصر", en: "Luxor", country: "eg" },
+  "portsaid-eg": { lat: 31.2653, lng: 32.3019, ar: "بورسعيد", en: "Port Said", country: "eg" },
+  "suez-eg": { lat: 29.9668, lng: 32.5498, ar: "السويس", en: "Suez", country: "eg" },
+  "ismailia-eg": { lat: 30.5965, lng: 32.2715, ar: "الإسماعيلية", en: "Ismailia", country: "eg" },
+  "sharm-eg": { lat: 27.9158, lng: 34.3300, ar: "شرم الشيخ", en: "Sharm El Sheikh", country: "eg" },
+  "hurghada-eg": { lat: 27.2579, lng: 33.8116, ar: "الغردقة", en: "Hurghada", country: "eg" },
+  /* الإمارات */
+  "dubai-ae": { lat: 25.2048, lng: 55.2708, ar: "دبي", en: "Dubai", country: "ae" },
+  "abudhabi-ae": { lat: 24.4539, lng: 54.3773, ar: "أبوظبي", en: "Abu Dhabi", alt: ["abu dhabi","ابو ظبي"], country: "ae" },
+  "sharjah-ae": { lat: 25.3463, lng: 55.4209, ar: "الشارقة", en: "Sharjah", country: "ae" },
+  "ajman-ae": { lat: 25.4052, lng: 55.5136, ar: "عجمان", en: "Ajman", country: "ae" },
+  "fujairah-ae": { lat: 25.1288, lng: 56.3265, ar: "الفجيرة", en: "Fujairah", country: "ae" },
+  "rak-ae": { lat: 25.7895, lng: 55.9432, ar: "رأس الخيمة", en: "Ras Al Khaimah", alt: ["ras al khaimah","راس الخيمة"], country: "ae" },
+  "alain-ae": { lat: 24.2075, lng: 55.7447, ar: "العين", en: "Al Ain", country: "ae" },
+  /* الخليج */
+  "doha-qa": { lat: 25.2854, lng: 51.5310, ar: "الدوحة", en: "Doha", country: "qa" },
+  "alrayyan-qa": { lat: 25.2919, lng: 51.4244, ar: "الريان", en: "Al Rayyan", country: "qa" },
+  "kuwait-kw": { lat: 29.3759, lng: 47.9774, ar: "مدينة الكويت", en: "Kuwait City", country: "kw" },
+  "manama-bh": { lat: 26.2285, lng: 50.5860, ar: "المنامة", en: "Manama", country: "bh" },
+  "muscat-om": { lat: 23.5880, lng: 58.3829, ar: "مسقط", en: "Muscat", country: "om" },
+  "salalah-om": { lat: 17.0195, lng: 54.0898, ar: "صلالة", en: "Salalah", country: "om" },
+  /* العراق */
+  "baghdad-iq": { lat: 33.3152, lng: 44.3661, ar: "بغداد", en: "Baghdad", country: "iq" },
+  "basra-iq": { lat: 30.5081, lng: 47.7804, ar: "البصرة", en: "Basra", country: "iq" },
+  "mosul-iq": { lat: 36.3448, lng: 43.1467, ar: "الموصل", en: "Mosul", country: "iq" },
+  "erbil-iq": { lat: 36.1900, lng: 44.0089, ar: "أربيل", en: "Erbil", country: "iq" },
+  "najaf-iq": { lat: 32.0009, lng: 44.3345, ar: "النجف", en: "Najaf", country: "iq" },
+  "karbala-iq": { lat: 32.6160, lng: 44.0244, ar: "كربلاء", en: "Karbala", country: "iq" },
+  /* بلاد الشام */
+  "amman-jo": { lat: 31.9454, lng: 35.9284, ar: "عمّان", en: "Amman", alt: ["عمان"], country: "jo" },
+  "aqaba-jo": { lat: 29.5321, lng: 35.0063, ar: "العقبة", en: "Aqaba", country: "jo" },
+  "irbid-jo": { lat: 32.5556, lng: 35.8500, ar: "إربد", en: "Irbid", country: "jo" },
+  "beirut-lb": { lat: 33.8938, lng: 35.5018, ar: "بيروت", en: "Beirut", country: "lb" },
+  "tripoli-lb": { lat: 34.4367, lng: 35.8497, ar: "طرابلس (لبنان)", en: "Tripoli (LB)", country: "lb" },
+  "damascus-sy": { lat: 33.5138, lng: 36.2765, ar: "دمشق", en: "Damascus", country: "sy" },
+  "aleppo-sy": { lat: 36.2021, lng: 37.1343, ar: "حلب", en: "Aleppo", country: "sy" },
+  "homs-sy": { lat: 34.7324, lng: 36.7132, ar: "حمص", en: "Homs", country: "sy" },
+  "latakia-sy": { lat: 35.5211, lng: 35.7910, ar: "اللاذقية", en: "Latakia", country: "sy" },
+  "jerusalem-ps": { lat: 31.7683, lng: 35.2137, ar: "القدس", en: "Jerusalem", alt: ["al-quds"], country: "ps" },
+  "gaza-ps": { lat: 31.5017, lng: 34.4667, ar: "غزة", en: "Gaza", country: "ps" },
+  "nablus-ps": { lat: 32.2211, lng: 35.2544, ar: "نابلس", en: "Nablus", country: "ps" },
+  "hebron-ps": { lat: 31.5326, lng: 35.0998, ar: "الخليل", en: "Hebron", country: "ps" },
+  /* المغرب العربي */
+  "casablanca-ma": { lat: 33.5731, lng: -7.5898, ar: "الدار البيضاء", en: "Casablanca", country: "ma" },
+  "rabat-ma": { lat: 34.0209, lng: -6.8416, ar: "الرباط", en: "Rabat", country: "ma" },
+  "marrakesh-ma": { lat: 31.6295, lng: -7.9811, ar: "مراكش", en: "Marrakesh", alt: ["marrakech"], country: "ma" },
+  "fez-ma": { lat: 34.0181, lng: -5.0078, ar: "فاس", en: "Fez", alt: ["fes"], country: "ma" },
+  "tangier-ma": { lat: 35.7595, lng: -5.8340, ar: "طنجة", en: "Tangier", country: "ma" },
+  "agadir-ma": { lat: 30.4278, lng: -9.5981, ar: "أكادير", en: "Agadir", country: "ma" },
+  "algiers-dz": { lat: 36.7538, lng: 3.0588, ar: "الجزائر", en: "Algiers", country: "dz" },
+  "oran-dz": { lat: 35.6971, lng: -0.6337, ar: "وهران", en: "Oran", country: "dz" },
+  "constantine-dz": { lat: 36.3650, lng: 6.6147, ar: "قسنطينة", en: "Constantine", country: "dz" },
+  "annaba-dz": { lat: 36.9000, lng: 7.7667, ar: "عنابة", en: "Annaba", country: "dz" },
+  "tunis-tn": { lat: 36.8065, lng: 10.1815, ar: "تونس", en: "Tunis", country: "tn" },
+  "sfax-tn": { lat: 34.7398, lng: 10.7600, ar: "صفاقس", en: "Sfax", country: "tn" },
+  "sousse-tn": { lat: 35.8256, lng: 10.6369, ar: "سوسة", en: "Sousse", country: "tn" },
+  "tripoli-ly": { lat: 32.8872, lng: 13.1913, ar: "طرابلس (ليبيا)", en: "Tripoli (LY)", country: "ly" },
+  "benghazi-ly": { lat: 32.1194, lng: 20.0868, ar: "بنغازي", en: "Benghazi", country: "ly" },
+  "misrata-ly": { lat: 32.3754, lng: 15.0925, ar: "مصراتة", en: "Misrata", country: "ly" },
+  "khartoum-sd": { lat: 15.5007, lng: 32.5599, ar: "الخرطوم", en: "Khartoum", country: "sd" },
+  "portsudan-sd": { lat: 19.6158, lng: 37.2164, ar: "بورتسودان", en: "Port Sudan", country: "sd" },
+  "nouakchott-mr": { lat: 18.0735, lng: -15.9582, ar: "نواكشوط", en: "Nouakchott", country: "mr" },
+  "mogadishu-so": { lat: 2.0469, lng: 45.3182, ar: "مقديشو", en: "Mogadishu", country: "so" },
+  "sanaa-ye": { lat: 15.3694, lng: 44.1910, ar: "صنعاء", en: "Sanaa", country: "ye" },
+  "aden-ye": { lat: 12.7794, lng: 45.0367, ar: "عدن", en: "Aden", country: "ye" },
+  /* تركيا */
+  "istanbul-tr": { lat: 41.0082, lng: 28.9784, ar: "إسطنبول", en: "Istanbul", alt: ["اسطنبول"], country: "tr" },
+  "ankara-tr": { lat: 39.9334, lng: 32.8597, ar: "أنقرة", en: "Ankara", country: "tr" },
+  "izmir-tr": { lat: 38.4192, lng: 27.1287, ar: "إزمير", en: "Izmir", country: "tr" },
+  "bursa-tr": { lat: 40.1826, lng: 29.0669, ar: "بورصة", en: "Bursa", country: "tr" },
+  "antalya-tr": { lat: 36.8969, lng: 30.7133, ar: "أنطاليا", en: "Antalya", country: "tr" },
+  "konya-tr": { lat: 37.8746, lng: 32.4932, ar: "قونية", en: "Konya", country: "tr" },
+  "gaziantep-tr": { lat: 37.0662, lng: 37.3833, ar: "غازي عنتاب", en: "Gaziantep", country: "tr" },
+  "trabzon-tr": { lat: 41.0027, lng: 39.7168, ar: "طرابزون", en: "Trabzon", country: "tr" },
+  /* آسيا */
+  "karachi-pk": { lat: 24.8607, lng: 67.0011, ar: "كراتشي", en: "Karachi", country: "pk" },
+  "lahore-pk": { lat: 31.5497, lng: 74.3436, ar: "لاهور", en: "Lahore", country: "pk" },
+  "islamabad-pk": { lat: 33.6844, lng: 73.0479, ar: "إسلام آباد", en: "Islamabad", country: "pk" },
+  "peshawar-pk": { lat: 34.0151, lng: 71.5249, ar: "بيشاور", en: "Peshawar", country: "pk" },
+  "quetta-pk": { lat: 30.1798, lng: 66.9750, ar: "كويتا", en: "Quetta", country: "pk" },
+  "dhaka-bd": { lat: 23.8103, lng: 90.4125, ar: "دكا", en: "Dhaka", country: "bd" },
+  "chittagong-bd": { lat: 22.3569, lng: 91.7832, ar: "شيتاغونغ", en: "Chittagong", country: "bd" },
+  "kabul-af": { lat: 34.5553, lng: 69.2075, ar: "كابول", en: "Kabul", country: "af" },
+  "tehran-ir": { lat: 35.6892, lng: 51.3890, ar: "طهران", en: "Tehran", country: "ir" },
+  "mashhad-ir": { lat: 36.2605, lng: 59.6168, ar: "مشهد", en: "Mashhad", country: "ir" },
+  "isfahan-ir": { lat: 32.6546, lng: 51.6680, ar: "أصفهان", en: "Isfahan", country: "ir" },
+  "jakarta-id": { lat: -6.2088, lng: 106.8456, ar: "جاكرتا", en: "Jakarta", country: "id" },
+  "surabaya-id": { lat: -7.2575, lng: 112.7521, ar: "سورابايا", en: "Surabaya", country: "id" },
+  "bandung-id": { lat: -6.9175, lng: 107.6191, ar: "باندونغ", en: "Bandung", country: "id" },
+  "medan-id": { lat: 3.5952, lng: 98.6722, ar: "ميدان", en: "Medan", country: "id" },
+  "kualalumpur-my": { lat: 3.1390, lng: 101.6869, ar: "كوالالمبور", en: "Kuala Lumpur", country: "my" },
+  "penang-my": { lat: 5.4141, lng: 100.3288, ar: "بينانغ", en: "Penang", country: "my" },
+  "singapore-sg": { lat: 1.3521, lng: 103.8198, ar: "سنغافورة", en: "Singapore", country: "sg" },
+  "manila-ph": { lat: 14.5995, lng: 120.9842, ar: "مانيلا", en: "Manila", country: "ph" },
+  "bangkok-th": { lat: 13.7563, lng: 100.5018, ar: "بانكوك", en: "Bangkok", country: "th" },
+  "delhi-in": { lat: 28.6139, lng: 77.2090, ar: "دلهي", en: "Delhi", country: "in" },
+  "mumbai-in": { lat: 19.0760, lng: 72.8777, ar: "مومباي", en: "Mumbai", country: "in" },
+  "hyderabad-in": { lat: 17.3850, lng: 78.4867, ar: "حيدر آباد", en: "Hyderabad", country: "in" },
+  "bangalore-in": { lat: 12.9716, lng: 77.5946, ar: "بنغالور", en: "Bangalore", country: "in" },
+  "kolkata-in": { lat: 22.5726, lng: 88.3639, ar: "كولكاتا", en: "Kolkata", country: "in" },
+  "chennai-in": { lat: 13.0827, lng: 80.2707, ar: "تشيناي", en: "Chennai", country: "in" },
+  /* أوروبا */
+  "london-gb": { lat: 51.5074, lng: -0.1278, ar: "لندن", en: "London", country: "gb" },
+  "manchester-gb": { lat: 53.4808, lng: -2.2426, ar: "مانشستر", en: "Manchester", country: "gb" },
+  "birmingham-gb": { lat: 52.4862, lng: -1.8904, ar: "برمنغهام", en: "Birmingham", country: "gb" },
+  "paris-fr": { lat: 48.8566, lng: 2.3522, ar: "باريس", en: "Paris", country: "fr" },
+  "marseille-fr": { lat: 43.2965, lng: 5.3698, ar: "مرسيليا", en: "Marseille", country: "fr" },
+  "lyon-fr": { lat: 45.7640, lng: 4.8357, ar: "ليون", en: "Lyon", country: "fr" },
+  "berlin-de": { lat: 52.5200, lng: 13.4050, ar: "برلين", en: "Berlin", country: "de" },
+  "hamburg-de": { lat: 53.5511, lng: 9.9937, ar: "هامبورغ", en: "Hamburg", country: "de" },
+  "munich-de": { lat: 48.1351, lng: 11.5820, ar: "ميونخ", en: "Munich", country: "de" },
+  "frankfurt-de": { lat: 50.1109, lng: 8.6821, ar: "فرانكفورت", en: "Frankfurt", country: "de" },
+  "madrid-es": { lat: 40.4168, lng: -3.7038, ar: "مدريد", en: "Madrid", country: "es" },
+  "barcelona-es": { lat: 41.3851, lng: 2.1734, ar: "برشلونة", en: "Barcelona", country: "es" },
+  "rome-it": { lat: 41.9028, lng: 12.4964, ar: "روما", en: "Rome", country: "it" },
+  "milan-it": { lat: 45.4642, lng: 9.1900, ar: "ميلانو", en: "Milan", country: "it" },
+  "amsterdam-nl": { lat: 52.3676, lng: 4.9041, ar: "أمستردام", en: "Amsterdam", country: "nl" },
+  "brussels-be": { lat: 50.8503, lng: 4.3517, ar: "بروكسل", en: "Brussels", country: "be" },
+  "vienna-at": { lat: 48.2082, lng: 16.3738, ar: "فيينا", en: "Vienna", country: "at" },
+  "stockholm-se": { lat: 59.3293, lng: 18.0686, ar: "ستوكهولم", en: "Stockholm", country: "se" },
+  "oslo-no": { lat: 59.9139, lng: 10.7522, ar: "أوسلو", en: "Oslo", country: "no" },
+  "copenhagen-dk": { lat: 55.6761, lng: 12.5683, ar: "كوبنهاغن", en: "Copenhagen", country: "dk" },
+  "moscow-ru": { lat: 55.7558, lng: 37.6173, ar: "موسكو", en: "Moscow", country: "ru" },
+  "kazan-ru": { lat: 55.8304, lng: 49.0661, ar: "قازان", en: "Kazan", country: "ru" },
+  "athens-gr": { lat: 37.9838, lng: 23.7275, ar: "أثينا", en: "Athens", country: "gr" },
+  /* أمريكا الشمالية */
+  "newyork-us": { lat: 40.7128, lng: -74.0060, ar: "نيويورك", en: "New York", country: "us" },
+  "losangeles-us": { lat: 34.0522, lng: -118.2437, ar: "لوس أنجلوس", en: "Los Angeles", country: "us" },
+  "chicago-us": { lat: 41.8781, lng: -87.6298, ar: "شيكاغو", en: "Chicago", country: "us" },
+  "houston-us": { lat: 29.7604, lng: -95.3698, ar: "هيوستن", en: "Houston", country: "us" },
+  "dallas-us": { lat: 32.7767, lng: -96.7970, ar: "دالاس", en: "Dallas", country: "us" },
+  "sanfrancisco-us": { lat: 37.7749, lng: -122.4194, ar: "سان فرانسيسكو", en: "San Francisco", country: "us" },
+  "washington-us": { lat: 38.9072, lng: -77.0369, ar: "واشنطن", en: "Washington DC", country: "us" },
+  "detroit-us": { lat: 42.3314, lng: -83.0458, ar: "ديترويت", en: "Detroit", country: "us" },
+  "miami-us": { lat: 25.7617, lng: -80.1918, ar: "ميامي", en: "Miami", country: "us" },
+  "toronto-ca": { lat: 43.6532, lng: -79.3832, ar: "تورنتو", en: "Toronto", country: "ca" },
+  "montreal-ca": { lat: 45.5017, lng: -73.5673, ar: "مونتريال", en: "Montreal", country: "ca" },
+  "vancouver-ca": { lat: 49.2827, lng: -123.1207, ar: "فانكوفر", en: "Vancouver", country: "ca" },
+  "ottawa-ca": { lat: 45.4215, lng: -75.6972, ar: "أوتاوا", en: "Ottawa", country: "ca" },
+  "calgary-ca": { lat: 51.0447, lng: -114.0719, ar: "كالغاري", en: "Calgary", country: "ca" },
+  /* أوقيانوسيا وأخرى */
+  "sydney-au": { lat: -33.8688, lng: 151.2093, ar: "سيدني", en: "Sydney", country: "au" },
+  "melbourne-au": { lat: -37.8136, lng: 144.9631, ar: "ملبورن", en: "Melbourne", country: "au" },
+  "brisbane-au": { lat: -27.4698, lng: 153.0251, ar: "بريسبان", en: "Brisbane", country: "au" },
+  "perth-au": { lat: -31.9505, lng: 115.8605, ar: "بيرث", en: "Perth", country: "au" },
+  "auckland-nz": { lat: -36.8485, lng: 174.7633, ar: "أوكلاند", en: "Auckland", country: "nz" },
+  "tokyo-jp": { lat: 35.6762, lng: 139.6503, ar: "طوكيو", en: "Tokyo", country: "jp" },
+  "osaka-jp": { lat: 34.6937, lng: 135.5023, ar: "أوساكا", en: "Osaka", country: "jp" },
+  "seoul-kr": { lat: 37.5665, lng: 126.9780, ar: "سيول", en: "Seoul", country: "kr" },
+  "beijing-cn": { lat: 39.9042, lng: 116.4074, ar: "بكين", en: "Beijing", country: "cn" },
+  "shanghai-cn": { lat: 31.2304, lng: 121.4737, ar: "شنغهاي", en: "Shanghai", country: "cn" },
+  /* أفريقيا */
+  "lagos-ng": { lat: 6.5244, lng: 3.3792, ar: "لاغوس", en: "Lagos", country: "ng" },
+  "abuja-ng": { lat: 9.0765, lng: 7.3986, ar: "أبوجا", en: "Abuja", country: "ng" },
+  "nairobi-ke": { lat: -1.2921, lng: 36.8219, ar: "نيروبي", en: "Nairobi", country: "ke" },
+  "addisababa-et": { lat: 9.0320, lng: 38.7469, ar: "أديس أبابا", en: "Addis Ababa", country: "et" },
+  "capetown-za": { lat: -33.9249, lng: 18.4241, ar: "كيب تاون", en: "Cape Town", country: "za" },
+  "johannesburg-za": { lat: -26.2041, lng: 28.0473, ar: "جوهانسبرغ", en: "Johannesburg", country: "za" },
+  "dakar-sn": { lat: 14.7167, lng: -17.4677, ar: "داكار", en: "Dakar", country: "sn" },
 };
 
-// ─── Easing ───
-const Easing = {
-  outElastic(t: number) {
-    if (t <= 0) return 0; if (t >= 1) return 1;
-    return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1;
-  },
-  outBack(t: number) { return 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2); },
-  outQuart(t: number) { return 1 - Math.pow(1 - t, 4); },
+const COUNTRIES: Record<string, { ar: string; en: string; cities: string[] }> = {
+  sa: { ar: "السعودية", en: "Saudi Arabia", cities: ["mecca-sa","medina-sa","riyadh-sa","jeddah-sa","dammam-sa","khobar-sa","taif-sa","abha-sa","tabuk-sa","buraidah-sa"] },
+  eg: { ar: "مصر", en: "Egypt", cities: ["cairo-eg","alexandria-eg","giza-eg","mansoura-eg","tanta-eg","asyut-eg","aswan-eg","luxor-eg","portsaid-eg","suez-eg","ismailia-eg","sharm-eg","hurghada-eg"] },
+  ae: { ar: "الإمارات", en: "UAE", cities: ["dubai-ae","abudhabi-ae","sharjah-ae","ajman-ae","fujairah-ae","rak-ae","alain-ae"] },
+  qa: { ar: "قطر", en: "Qatar", cities: ["doha-qa","alrayyan-qa"] },
+  kw: { ar: "الكويت", en: "Kuwait", cities: ["kuwait-kw"] },
+  bh: { ar: "البحرين", en: "Bahrain", cities: ["manama-bh"] },
+  om: { ar: "عُمان", en: "Oman", cities: ["muscat-om","salalah-om"] },
+  iq: { ar: "العراق", en: "Iraq", cities: ["baghdad-iq","basra-iq","mosul-iq","erbil-iq","najaf-iq","karbala-iq"] },
+  jo: { ar: "الأردن", en: "Jordan", cities: ["amman-jo","aqaba-jo","irbid-jo"] },
+  lb: { ar: "لبنان", en: "Lebanon", cities: ["beirut-lb","tripoli-lb"] },
+  sy: { ar: "سوريا", en: "Syria", cities: ["damascus-sy","aleppo-sy","homs-sy","latakia-sy"] },
+  ps: { ar: "فلسطين", en: "Palestine", cities: ["jerusalem-ps","gaza-ps","nablus-ps","hebron-ps"] },
+  ma: { ar: "المغرب", en: "Morocco", cities: ["casablanca-ma","rabat-ma","marrakesh-ma","fez-ma","tangier-ma","agadir-ma"] },
+  dz: { ar: "الجزائر", en: "Algeria", cities: ["algiers-dz","oran-dz","constantine-dz","annaba-dz"] },
+  tn: { ar: "تونس", en: "Tunisia", cities: ["tunis-tn","sfax-tn","sousse-tn"] },
+  ly: { ar: "ليبيا", en: "Libya", cities: ["tripoli-ly","benghazi-ly","misrata-ly"] },
+  sd: { ar: "السودان", en: "Sudan", cities: ["khartoum-sd","portsudan-sd"] },
+  mr: { ar: "موريتانيا", en: "Mauritania", cities: ["nouakchott-mr"] },
+  so: { ar: "الصومال", en: "Somalia", cities: ["mogadishu-so"] },
+  ye: { ar: "اليمن", en: "Yemen", cities: ["sanaa-ye","aden-ye"] },
+  tr: { ar: "تركيا", en: "Turkey", cities: ["istanbul-tr","ankara-tr","izmir-tr","bursa-tr","antalya-tr","konya-tr","gaziantep-tr","trabzon-tr"] },
+  pk: { ar: "باكستان", en: "Pakistan", cities: ["karachi-pk","lahore-pk","islamabad-pk","peshawar-pk","quetta-pk"] },
+  bd: { ar: "بنغلاديش", en: "Bangladesh", cities: ["dhaka-bd","chittagong-bd"] },
+  af: { ar: "أفغانستان", en: "Afghanistan", cities: ["kabul-af"] },
+  ir: { ar: "إيران", en: "Iran", cities: ["tehran-ir","mashhad-ir","isfahan-ir"] },
+  id: { ar: "إندونيسيا", en: "Indonesia", cities: ["jakarta-id","surabaya-id","bandung-id","medan-id"] },
+  my: { ar: "ماليزيا", en: "Malaysia", cities: ["kualalumpur-my","penang-my"] },
+  sg: { ar: "سنغافورة", en: "Singapore", cities: ["singapore-sg"] },
+  ph: { ar: "الفلبين", en: "Philippines", cities: ["manila-ph"] },
+  th: { ar: "تايلاند", en: "Thailand", cities: ["bangkok-th"] },
+  in: { ar: "الهند", en: "India", cities: ["delhi-in","mumbai-in","hyderabad-in","bangalore-in","kolkata-in","chennai-in"] },
+  gb: { ar: "بريطانيا", en: "United Kingdom", cities: ["london-gb","manchester-gb","birmingham-gb"] },
+  fr: { ar: "فرنسا", en: "France", cities: ["paris-fr","marseille-fr","lyon-fr"] },
+  de: { ar: "ألمانيا", en: "Germany", cities: ["berlin-de","hamburg-de","munich-de","frankfurt-de"] },
+  es: { ar: "إسبانيا", en: "Spain", cities: ["madrid-es","barcelona-es"] },
+  it: { ar: "إيطاليا", en: "Italy", cities: ["rome-it","milan-it"] },
+  nl: { ar: "هولندا", en: "Netherlands", cities: ["amsterdam-nl"] },
+  be: { ar: "بلجيكا", en: "Belgium", cities: ["brussels-be"] },
+  at: { ar: "النمسا", en: "Austria", cities: ["vienna-at"] },
+  se: { ar: "السويد", en: "Sweden", cities: ["stockholm-se"] },
+  no: { ar: "النرويج", en: "Norway", cities: ["oslo-no"] },
+  dk: { ar: "الدنمارك", en: "Denmark", cities: ["copenhagen-dk"] },
+  ru: { ar: "روسيا", en: "Russia", cities: ["moscow-ru","kazan-ru"] },
+  gr: { ar: "اليونان", en: "Greece", cities: ["athens-gr"] },
+  us: { ar: "الولايات المتحدة", en: "United States", cities: ["newyork-us","losangeles-us","chicago-us","houston-us","dallas-us","sanfrancisco-us","washington-us","detroit-us","miami-us"] },
+  ca: { ar: "كندا", en: "Canada", cities: ["toronto-ca","montreal-ca","vancouver-ca","ottawa-ca","calgary-ca"] },
+  au: { ar: "أستراليا", en: "Australia", cities: ["sydney-au","melbourne-au","brisbane-au","perth-au"] },
+  nz: { ar: "نيوزيلندا", en: "New Zealand", cities: ["auckland-nz"] },
+  jp: { ar: "اليابان", en: "Japan", cities: ["tokyo-jp","osaka-jp"] },
+  kr: { ar: "كوريا الجنوبية", en: "South Korea", cities: ["seoul-kr"] },
+  cn: { ar: "الصين", en: "China", cities: ["beijing-cn","shanghai-cn"] },
+  ng: { ar: "نيجيريا", en: "Nigeria", cities: ["lagos-ng","abuja-ng"] },
+  ke: { ar: "كينيا", en: "Kenya", cities: ["nairobi-ke"] },
+  et: { ar: "إثيوبيا", en: "Ethiopia", cities: ["addisababa-et"] },
+  za: { ar: "جنوب أفريقيا", en: "South Africa", cities: ["capetown-za","johannesburg-za"] },
+  sn: { ar: "السنغال", en: "Senegal", cities: ["dakar-sn"] },
 };
 
-function lerp(a: number, b: number, t: number) { return a + (b - a) * t; }
-function lerpAngle(a: number, b: number, t: number) {
-  let d = b - a; if (d > 180) d -= 360; if (d < -180) d += 360;
-  return a + d * t;
-}
-function clamp(v: number, min: number, max: number) { return Math.max(min, Math.min(max, v)); }
-
-// ─── Haversine ───
-function calcQiblaBearing(lat: number, lng: number): number {
-  const latR = (lat * Math.PI) / 180, lngR = (lng * Math.PI) / 180;
-  const kLatR = (KAABA_LAT * Math.PI) / 180, kLngR = (KAABA_LNG * Math.PI) / 180;
-  const dLng = kLngR - lngR;
-  const y = Math.sin(dLng) * Math.cos(kLatR);
-  const x = Math.cos(latR) * Math.sin(kLatR) - Math.sin(latR) * Math.cos(kLatR) * Math.cos(dLng);
-  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
-}
-
-function calcDistance(lat: number, lng: number): number {
-  const R = 6371, dLat = ((KAABA_LAT - lat) * Math.PI) / 180, dLng = ((KAABA_LNG - lng) * Math.PI) / 180;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat * Math.PI) / 180) * Math.cos((KAABA_LAT * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
-  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
-
-// ─── Particle System ───
-interface Particle { x: number; y: number; vx: number; vy: number; life: number; maxLife: number; size: number; color: string; }
-class ParticleSystem {
-  particles: Particle[] = [];
-  emit(cx: number, cy: number, count: number, color: string) {
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 40 + Math.random() * 120;
-      this.particles.push({
-        x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 30,
-        life: 0, maxLife: 0.8 + Math.random() * 0.8, size: 2 + Math.random() * 4, color,
-      });
-    }
+/* ══════════════════════════════════════════════════════════════
+   Localization helper + تطبيع البحث العربي
+   ══════════════════════════════════════════════════════════════ */
+type Locale = "ar" | "en" | "tr" | "id" | "fr";
+const makeL = (locale: Locale) => (ar: string, en: string, tr = en, id = en, fr = en) => {
+  switch (locale) {
+    case "ar": return ar;
+    case "tr": return tr;
+    case "id": return id;
+    case "fr": return fr;
+    default: return en;
   }
-  update(dt: number) {
-    for (let i = this.particles.length - 1; i >= 0; i--) {
-      const p = this.particles[i];
-      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 60 * dt;
-      p.life += dt; if (p.life >= p.maxLife) { this.particles.splice(i, 1); }
-    }
-  }
-  draw(ctx: CanvasRenderingContext2D) {
-    for (const p of this.particles) {
-      const a = 1 - p.life / p.maxLife;
-      ctx.globalAlpha = a;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * a, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-}
-
-// ─── Kaaba SVG ───
-function generateKaabaSVG(): string {
-  return `<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a1a2e"/><stop offset="100%" stop-color="#16213e"/></linearGradient>
-      <linearGradient id="kaabaFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#0d0d0d"/></linearGradient>
-      <linearGradient id="kaabaSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a2a2a"/><stop offset="100%" stop-color="#1a1a1a"/></linearGradient>
-      <linearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4A843"/><stop offset="50%" stop-color="#C9A952"/><stop offset="100%" stop-color="#B8952A"/></linearGradient>
-      <linearGradient id="goldBandSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A88328"/><stop offset="100%" stop-color="#8B6920"/></linearGradient>
-      <radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="rgba(255,215,0,0.4)"/><stop offset="100%" stop-color="rgba(255,215,0,0)"/></radialGradient>
-    </defs>
-    <rect width="240" height="300" fill="url(#sky)"/>
-    <rect x="0" y="240" width="240" height="60" fill="#2c1810"/>
-    <rect x="0" y="238" width="240" height="4" fill="#5c4030"/>
-    <ellipse cx="120" cy="120" rx="100" ry="100" fill="url(#glow)"/>
-    <polygon points="175,70 220,100 220,225 175,235" fill="url(#kaabaSide)"/>
-    <polygon points="120,72 175,70 220,100 165,108" fill="#3a3a3a"/>
-    <polygon points="20,72 120,72 165,108 65,115" fill="#222"/>
-    <rect x="20" y="75" width="155" height="160" rx="2" fill="url(#kaabaFront)"/>
-    <rect x="20" y="115" width="155" height="14" fill="url(#goldBand)"/>
-    <rect x="20" y="117" width="155" height="2" fill="rgba(255,255,255,0.1)"/>
-    <polygon points="175,115 220,145 220,159 175,129" fill="url(#goldBandSide)"/>
-    <rect x="115" y="140" width="42" height="65" rx="3" fill="url(#goldBand)"/>
-    <rect x="120" y="148" width="32" height="50" rx="2" fill="#1a1a1a" opacity="0.3"/>
-    <rect x="120" y="148" width="32" height="2" fill="rgba(255,215,0,0.5)"/>
-    <circle cx="125" cy="175" r="2" fill="#B8952A"/>
-    <ellipse cx="32" cy="145" rx="8" ry="10" fill="#111"/>
-    <ellipse cx="32" cy="145" rx="6" ry="8" fill="#222"/>
-    <ellipse cx="32" cy="145" rx="3" ry="5" fill="#333"/>
-    <ellipse cx="32" cy="145" rx="10" ry="12" fill="none" stroke="#A0A0A0" stroke-width="1.5"/>
-    <line x1="20" y1="130" x2="175" y2="130" stroke="#222" stroke-width="0.3"/>
-    <line x1="20" y1="170" x2="175" y2="170" stroke="#222" stroke-width="0.3"/>
-    <line x1="20" y1="190" x2="175" y2="190" stroke="#222" stroke-width="0.3"/>
-    <line x1="20" y1="210" x2="175" y2="210" stroke="#222" stroke-width="0.3"/>
-    <line x1="20" y1="225" x2="175" y2="225" stroke="#222" stroke-width="0.3"/>
-    <text x="97" y="126" text-anchor="middle" fill="rgba(255,215,0,0.15)" font-size="6" font-family="serif">ﷲ</text>
-  </svg>`;
-}
-
-// ─── CITIES ───
-const CITIES: Record<string, { lat: number; lng: number; ar: string }> = {
-  "mecca-sa": { lat: 21.4225, lng: 39.8262, ar: "مكة المكرمة" },
-  "medina-sa": { lat: 24.5247, lng: 39.5692, ar: "المدينة المنورة" },
-  "riyadh-sa": { lat: 24.7136, lng: 46.6753, ar: "الرياض" },
-  "jeddah-sa": { lat: 21.5433, lng: 39.1728, ar: "جدة" },
-  "dammam-sa": { lat: 26.4207, lng: 50.0888, ar: "الدمام" },
-  "cairo-eg": { lat: 30.0444, lng: 31.2357, ar: "القاهرة" },
-  "alexandria-eg": { lat: 31.2001, lng: 29.9187, ar: "الإسكندرية" },
-  "dubai-ae": { lat: 25.2048, lng: 55.2708, ar: "دبي" },
-  "abudhabi-ae": { lat: 24.4539, lng: 54.3773, ar: "أبوظبي" },
-  "doha-qa": { lat: 25.2854, lng: 51.5310, ar: "الدوحة" },
-  "kuwait-kw": { lat: 29.3759, lng: 47.9774, ar: "الكويت" },
-  "manama-bh": { lat: 26.2285, lng: 50.5860, ar: "المنامة" },
-  "muscat-om": { lat: 23.5880, lng: 58.3829, ar: "مسقط" },
-  "baghdad-iq": { lat: 33.3152, lng: 44.3661, ar: "بغداد" },
-  "amman-jo": { lat: 31.9454, lng: 35.9284, ar: "عمّان" },
-  "beirut-lb": { lat: 33.8938, lng: 35.5018, ar: "بيروت" },
-  "damascus-sy": { lat: 33.5138, lng: 36.2765, ar: "دمشق" },
-  "jerusalem-ps": { lat: 31.7683, lng: 35.2137, ar: "القدس" },
-  "casablanca-ma": { lat: 33.5731, lng: -7.5898, ar: "الدار البيضاء" },
-  "algiers-dz": { lat: 36.7538, lng: 3.0588, ar: "الجزائر" },
-  "tunis-tn": { lat: 36.8065, lng: 10.1815, ar: "تونس" },
-  "istanbul-tr": { lat: 41.0082, lng: 28.9784, ar: "إسطنبول" },
-  "karachi-pk": { lat: 24.8607, lng: 67.0011, ar: "كراتشي" },
-  "jakarta-id": { lat: -6.2088, lng: 106.8456, ar: "جاكرتا" },
-  "london-gb": { lat: 51.5074, lng: -0.1278, ar: "لندن" },
-  "paris-fr": { lat: 48.8566, lng: 2.3522, ar: "باريس" },
-  "newyork-us": { lat: 40.7128, lng: -74.0060, ar: "نيويورك" },
-  "losangeles-us": { lat: 34.0522, lng: -118.2437, ar: "لوس أنجلوس" },
-  "toronto-ca": { lat: 43.6532, lng: -79.3832, ar: "تورنتو" },
-  "sydney-au": { lat: -33.8688, lng: 151.2093, ar: "سيدني" },
-  "tokyo-jp": { lat: 35.6762, lng: 139.6503, ar: "طوكيو" },
-  "moscow-ru": { lat: 55.7558, lng: 37.6173, ar: "موسكو" },
 };
 
-const COUNTRIES: Record<string, { ar: string; cities: string[] }> = {
-  sa: { ar: "السعودية", cities: ["mecca-sa","medina-sa","riyadh-sa","jeddah-sa","dammam-sa"] },
-  eg: { ar: "مصر", cities: ["cairo-eg","alexandria-eg"] },
-  ae: { ar: "الإمارات", cities: ["dubai-ae","abudhabi-ae"] },
-  qa: { ar: "قطر", cities: ["doha-qa"] },
-  kw: { ar: "الكويت", cities: ["kuwait-kw"] },
-  bh: { ar: "البحرين", cities: ["manama-bh"] },
-  om: { ar: "عُمان", cities: ["muscat-om"] },
-  iq: { ar: "العراق", cities: ["baghdad-iq"] },
-  jo: { ar: "الأردن", cities: ["amman-jo"] },
-  lb: { ar: "لبنان", cities: ["beirut-lb"] },
-  sy: { ar: "سوريا", cities: ["damascus-sy"] },
-  ps: { ar: "فلسطين", cities: ["jerusalem-ps"] },
-  ma: { ar: "المغرب", cities: ["casablanca-ma"] },
-  dz: { ar: "الجزائر", cities: ["algiers-dz"] },
-  tn: { ar: "تونس", cities: ["tunis-tn"] },
-  tr: { ar: "تركيا", cities: ["istanbul-tr"] },
-  pk: { ar: "باكستان", cities: ["karachi-pk"] },
-  id: { ar: "إندونيسيا", cities: ["jakarta-id"] },
-  gb: { ar: "بريطانيا", cities: ["london-gb"] },
-  fr: { ar: "فرنسا", cities: ["paris-fr"] },
-  us: { ar: "أمريكا", cities: ["newyork-us","losangeles-us"] },
-  ca: { ar: "كندا", cities: ["toronto-ca"] },
-  au: { ar: "أستراليا", cities: ["sydney-au"] },
-  ru: { ar: "روسيا", cities: ["moscow-ru"] },
-  jp: { ar: "اليابان", cities: ["tokyo-jp"] },
-};
+/** يطبّع النص العربي: يزيل التشكيل، يوحّد الألف والياء والتاء المربوطة، يحول لأحرف صغيرة */
+function normalize(s: string): string {
+  if (!s) return "";
+  return s
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670]/g, "") // تشكيل
+    .replace(/[إأآا]/g, "ا")
+    .replace(/[ى]/g, "ي")
+    .replace(/[ة]/g, "ه")
+    .replace(/[ؤ]/g, "و")
+    .replace(/[ئء]/g, "ي")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-// ─── Improved ARCamera ───
+/* ══════════════════════════════════════════════════════════════
+   ARCamera — نسخة محسّنة (Priority 0 fixes)
+   • قراءة موحّدة للبوصلة: iOS webkitCompassHeading أولاً،
+     ثم deviceorientationabsolute، ثم deviceorientation (مع تنبيه non-absolute)
+   • تصحيح لتدوير الشاشة (screen.orientation.angle)
+   • كشف معايرة يعتمد على absolute + jitter داخل نافذة زمنية
+     (لا يطلب المعايرة لمجرد ثبات القراءة)
+   • تطبيق الانحراف المغناطيسي حسب المصدر (iOS لا يحتاج)
+   • شارة "تقريبي" + مؤشر جودة/ثقة
+   • لقطة شاشة مطابقة للـ object-cover في الفيديو
+   • تنظيف كامل: rAF, timers, wakeLock, stream, orientation listener
+   • تعيين حد أدنى لجاهزية الفيديو قبل الرسم
+   ══════════════════════════════════════════════════════════════ */
 function ARCamera({
-  lat, lng, bearing, onBack, locale,
+  lat, lng, bearing, onBack, locale, cityName,
 }: {
   lat: number; lng: number; bearing: number;
   onBack: () => void;
-  locale: "ar" | "en" | "tr" | "id" | "fr";
+  locale: Locale;
+  cityName?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const wakeLockRef = useRef<any>(null);
+  const idleTimerRef = useRef<any>(null);
 
-  const headingRef = useRef(-1);
+  const headingRef = useRef(-1);            // قراءة خام (بعد التصحيحات)
   const smoothHeadingRef = useRef(bearing);
-  const smoothAngleRef = useRef(bearing);
   const revealProgressRef = useRef(0);
   const alignedRef = useRef(false);
   const rafRef = useRef(0);
   const particlesRef = useRef(new ParticleSystem());
   const burstDoneRef = useRef(false);
   const declinationRef = useRef(0);
-  const declinationFetched = useRef(false);
   const frameCountRef = useRef(0);
-  const lastFpsCheck = useRef(0);
-  const isIdleRef = useRef(false);
+  const lastFrameTimeRef = useRef(0);
+  const lastActivityRef = useRef(0);
+  const kaabaImgRef = useRef<HTMLImageElement | null>(null);
+  const calibReadingsRef = useRef<number[]>([]);
+  const iosPermissionAskedRef = useRef(false);
 
-  const [heading, setHeading] = useState(-1);
+  // مصدر البيانات: absolute حقيقية أم لا
+  const isAbsoluteRef = useRef(false);
+  const screenAngleRef = useRef(0);
+  const calibratingRef = useRef(false);
+  const alignedSpeakRef = useRef(0);
+  const confidenceRef = useRef(0.5);
+  const voiceOnRef = useRef(false);
+  const localeRef = useRef<Locale>(locale);
+  const bearingRef = useRef(bearing);
+
   const [aligned, setAligned] = useState(false);
   const [cameraReady, setCameraReady] = useState(false);
   const [camError, setCamError] = useState("");
+  const [camErrorKind, setCamErrorKind] = useState<"" | "insecure" | "denied" | "notfound" | "inuse" | "other">("");
   const [calibrating, setCalibrating] = useState(false);
-  const kaabaImgRef = useRef<HTMLImageElement | null>(null);
+  const [needsIOSPermission, setNeedsIOSPermission] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [voiceOn, setVoiceOn] = useState(false);
+  const [hasSensor, setHasSensor] = useState(true);
+  const [isAbsolute, setIsAbsolute] = useState(false);
+  const [confidence, setConfidence] = useState(0.5);
+  const [srMessage, setSrMessage] = useState(""); // نص حي لقارئ الشاشة
 
-  const L = (ar: string, en: string, tr: string, id: string) => {
-    if (locale === "ar") return ar; if (locale === "tr") return tr; if (locale === "id") return id; return en;
-  };
+  const L = useMemo(() => makeL(locale), [locale]);
 
-  const getAngleDiff = useCallback((h: number) => {
-    if (h < 0) return -1;
-    let d = bearing - h; if (d > 180) d -= 360; if (d < -180) d += 360;
-    return Math.abs(d);
-  }, [bearing]);
+  // احتفظ بالحالة الأخيرة داخل refs لتفادي إعادة بناء الحلقة
+  useEffect(() => { voiceOnRef.current = voiceOn; }, [voiceOn]);
+  useEffect(() => { localeRef.current = locale; }, [locale]);
+  useEffect(() => { bearingRef.current = bearing; }, [bearing]);
+  useEffect(() => { calibratingRef.current = calibrating; }, [calibrating]);
 
-  // Load Kaaba SVG
+  /* الانحراف المغناطيسي (محلياً) */
   useEffect(() => {
-    const img = new Image();
-    img.src = "data:image/svg+xml," + encodeURIComponent(generateKaabaSVG());
-    kaabaImgRef.current = img;
-  }, []);
-
-  // Fetch magnetic declination
-  useEffect(() => {
-    const url = `https://api.magnetic-declination.com/?lat=${lat}&lng=${lng}&format=json`;
-    fetch(`https://corsproxy.io/?${encodeURIComponent(url)}`)
-      .then(r => r.json())
-      .then(d => { declinationRef.current = d.declination || 0; declinationFetched.current = true; })
-      .catch(() => { declinationRef.current = 0; declinationFetched.current = true; });
+    declinationRef.current = estimateMagneticDeclination(lat, lng, new Date());
   }, [lat, lng]);
 
-  // Start camera
+  /* تحميل صورة الكعبة مع حالة جاهزية */
+  const [kaabaReady, setKaabaReady] = useState(false);
   useEffect(() => {
-    let stream: MediaStream | null = null;
-    (async () => {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false,
-        });
-        if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); setCameraReady(true); }
-      } catch { setCamError(L("تعذر تشغيل الكاميرا. السماح بالوصول للكاميرا ثم حاول مرة أخرى.", "Camera access denied. Please allow camera access and try again.", "Kameraya erişilemiyor. Kamera iznini verin ve tekrar deneyin.", "Akses kamera ditolak. Izinkan akses kamera dan coba lagi.")); }
-    })();
-    return () => { if (stream) stream.getTracks().forEach(t => t.stop()); };
+    const img = new Image();
+    img.onload = () => { kaabaImgRef.current = img; setKaabaReady(true); };
+    img.src = KAABA_SVG_DATA;
   }, []);
 
-  // Device orientation with low-pass filter + declination
+  /* Wake Lock */
   useEffect(() => {
-    // Calibration: track raw heading variance for figure-8 detection
-    let rawReadings: number[] = [];
-    let calibCheckInterval: ReturnType<typeof setInterval> | null = null;
+    const acquire = async () => {
+      try {
+        // @ts-ignore
+        if ("wakeLock" in navigator) {
+          // @ts-ignore
+          wakeLockRef.current = await navigator.wakeLock.request("screen");
+        }
+      } catch {}
+    };
+    acquire();
+    const onVisibility = () => { if (document.visibilityState === "visible") acquire(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      try { wakeLockRef.current?.release?.(); } catch {}
+      wakeLockRef.current = null;
+    };
+  }, []);
 
-    const handler = (e: DeviceOrientationEvent) => {
-      if (e.alpha !== null) {
-        let raw = 360 - e.alpha;
-        // Apply magnetic declination
-        const corrected = (raw + declinationRef.current + 360) % 360;
-        headingRef.current = corrected;
+  /* متابعة زاوية دوران الشاشة */
+  useEffect(() => {
+    const update = () => {
+      let ang = 0;
+      const so: any = (screen as any).orientation;
+      if (so && typeof so.angle === "number") ang = so.angle;
+      else if (typeof (window as any).orientation === "number") ang = (window as any).orientation;
+      screenAngleRef.current = ang || 0;
+    };
+    update();
+    const so: any = (screen as any).orientation;
+    so?.addEventListener?.("change", update);
+    window.addEventListener("orientationchange", update);
+    return () => {
+      so?.removeEventListener?.("change", update);
+      window.removeEventListener("orientationchange", update);
+    };
+  }, []);
 
-        // Calibration detection: check if readings are stable
-        rawReadings.push(raw);
-        if (rawReadings.length > 30) rawReadings.shift();
-        if (rawReadings.length === 30) {
-          const variance = rawReadings.reduce((sum, v) => sum + Math.abs(v - rawReadings[0]), 0) / rawReadings.length;
-          setCalibrating(variance > 15);
+  /* تشغيل الكاميرا مع تصنيف الأخطاء */
+  const startCamera = useCallback(async () => {
+    setCamError("");
+    setCamErrorKind("");
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      setCamErrorKind("insecure");
+      setCamError(L(
+        "الكاميرا تحتاج اتصالاً آمناً (HTTPS).",
+        "Camera requires a secure (HTTPS) connection.",
+        "Kamera güvenli bağlantı (HTTPS) gerektirir.",
+        "Kamera membutuhkan koneksi aman (HTTPS).",
+        "La caméra nécessite HTTPS."
+      ));
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCamErrorKind("notfound");
+      setCamError(L(
+        "متصفحك لا يدعم الكاميرا.",
+        "Your browser does not support camera access.",
+        "Tarayıcınız kamerayı desteklemiyor.",
+        "Browser Anda tidak mendukung kamera.",
+        "Votre navigateur ne prend pas en charge la caméra."
+      ));
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: "environment" },
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+        },
+        audio: false,
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+        setCameraReady(true);
+      }
+    } catch (err: any) {
+      const name = err?.name || "";
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        setCamErrorKind("denied");
+        setCamError(L(
+          "تم رفض الوصول للكاميرا. اسمح بها من إعدادات الموقع في المتصفح.",
+          "Camera access denied. Allow it in the browser site settings.",
+          "Kamera erişimi reddedildi. Tarayıcı ayarlarından izin verin.",
+          "Akses kamera ditolak. Izinkan di pengaturan situs browser.",
+          "Accès caméra refusé. Autorisez-le dans les paramètres du site."
+        ));
+      } else if (name === "NotFoundError" || name === "OverconstrainedError") {
+        setCamErrorKind("notfound");
+        setCamError(L(
+          "لم يتم العثور على كاميرا خلفية.",
+          "No rear camera found.",
+          "Arka kamera bulunamadı.",
+          "Kamera belakang tidak ditemukan.",
+          "Aucune caméra arrière trouvée."
+        ));
+      } else if (name === "NotReadableError" || name === "TrackStartError") {
+        setCamErrorKind("inuse");
+        setCamError(L(
+          "الكاميرا مستخدمة من تطبيق آخر. أغلقه وحاول من جديد.",
+          "Camera is used by another app. Close it and retry.",
+          "Kamera başka bir uygulama tarafından kullanılıyor.",
+          "Kamera sedang digunakan aplikasi lain.",
+          "La caméra est utilisée par une autre application."
+        ));
+      } else {
+        setCamErrorKind("other");
+        setCamError(L(
+          "تعذر تشغيل الكاميرا. حاول لاحقاً.",
+          "Could not start camera. Try again later.",
+          "Kamera başlatılamadı.",
+          "Tidak dapat memulai kamera.",
+          "Impossible de démarrer la caméra."
+        ));
+      }
+    }
+  }, [L]);
+
+  /* حاول تشغيل الكاميرا فور دخول الشاشة (المستخدم ضغط "افتح الكاميرا" فعلاً) */
+  useEffect(() => {
+    startCamera();
+    const v = videoRef.current;
+    return () => {
+      streamRef.current?.getTracks().forEach(t => t.stop());
+      streamRef.current = null;
+      if (v) { try { v.pause(); v.srcObject = null; } catch {} }
+    };
+  }, [startCamera]);
+
+  /* iOS يحتاج إذن صريح لتشغيل DeviceOrientation */
+  useEffect(() => {
+    const DO: any = (window as any).DeviceOrientationEvent;
+    if (DO && typeof DO.requestPermission === "function" && !iosPermissionAskedRef.current) {
+      setNeedsIOSPermission(true);
+    }
+  }, []);
+
+  const requestIOSPermission = useCallback(async () => {
+    const DO: any = (window as any).DeviceOrientationEvent;
+    try {
+      const res = await DO.requestPermission();
+      iosPermissionAskedRef.current = true;
+      setNeedsIOSPermission(false);
+      if (res !== "granted") setHasSensor(false);
+    } catch {
+      setNeedsIOSPermission(false);
+      setHasSensor(false);
+    }
+  }, []);
+
+  /* Device Orientation — مصدر واحد فقط، مع فلترة و confidence */
+  useEffect(() => {
+    if (needsIOSPermission) return;
+
+    let sensorEverFired = false;
+    let usingAbsolute = false;
+    const timeout = setTimeout(() => {
+      if (!sensorEverFired) setHasSensor(false);
+    }, 4000);
+
+    // تصحيح للـ screen rotation لقراءة alpha
+    const applyScreenAngle = (h: number): number => {
+      const ang = screenAngleRef.current || 0;
+      return (h + ang + 360) % 360;
+    };
+
+    const process = (raw: number, hasDeclination: boolean) => {
+      if (raw < 0 || isNaN(raw)) return;
+      const declApplied = hasDeclination
+        ? (raw + declinationRef.current + 360) % 360
+        : raw; // iOS يعطي true north مباشرة
+      headingRef.current = declApplied;
+      lastActivityRef.current = performance.now();
+
+      // تسجيل داخل نافذة زمنية للحكم على المعايرة والثقة
+      const arr = calibReadingsRef.current;
+      arr.push(declApplied);
+      if (arr.length > 30) arr.shift();
+
+      if (arr.length >= 12) {
+        const conf = computeConfidence(arr);
+        confidenceRef.current = conf;
+        setConfidence(conf);
+        // نطلب المعايرة فقط لو الثقة منخفضة نتيجة تشويش حقيقي (jitter عالي)
+        let sumDiff = 0;
+        for (let i = 1; i < arr.length; i++) {
+          sumDiff += Math.abs(angleDiff(arr[i], arr[i - 1]));
+        }
+        const avgJitter = sumDiff / (arr.length - 1);
+        const noisy = avgJitter > 12; // تشويش حقيقي
+        if (noisy !== calibratingRef.current) {
+          setCalibrating(noisy);
         }
       }
     };
-    window.addEventListener("deviceorientation", handler);
 
-    // Fall back to absolute orientation
-    try {
-      (DeviceOrientationEvent as any).requestPermission?.().then((state: string) => {
-        if (state === "granted") window.addEventListener("deviceorientation", handler);
-      });
-    } catch {}
+    // مسار iOS webkit
+    const iosHandler = (e: any) => {
+      const h = e.webkitCompassHeading;
+      if (typeof h === "number" && !isNaN(h)) {
+        sensorEverFired = true;
+        usingAbsolute = true;
+        isAbsoluteRef.current = true;
+        if (!isAbsolute) setIsAbsolute(true);
+        // webkitCompassAccuracy: -1 أو رقم بالدرجات
+        const acc = e.webkitCompassAccuracy;
+        if (typeof acc === "number" && acc >= 0) {
+          // خفض الثقة عندما الدقة سيئة (رقم كبير)
+          const q = clamp(1 - acc / 50, 0.1, 1);
+          confidenceRef.current = Math.min(confidenceRef.current + 0.05, q);
+        }
+        // iOS يصحح تلقائياً — نضيف declination = 0
+        process(applyScreenAngle(h), false);
+      }
+    };
+
+    // مسار absolute (أندرويد Chrome/Firefox)
+    const absoluteHandler = (e: DeviceOrientationEvent) => {
+      if ((e as any).absolute === true && typeof e.alpha === "number" && e.alpha !== null) {
+        sensorEverFired = true;
+        usingAbsolute = true;
+        isAbsoluteRef.current = true;
+        if (!isAbsolute) setIsAbsolute(true);
+        // alpha = دوران حول Z (0 = شمال مغناطيسي/مشتق حسب النظام)
+        const h = (360 - e.alpha) % 360;
+        process(applyScreenAngle(h), true);
+      }
+    };
+
+    // مسار fallback (deviceorientation عادي) — نستخدمه فقط لو لم نحصل على absolute
+    let fallbackTimer: any = setTimeout(() => {
+      // بعد 1500ms إن لم يصل absolute نستمع للـ deviceorientation
+      if (!usingAbsolute) {
+        window.addEventListener("deviceorientation", fallbackHandler);
+      }
+    }, 1500);
+
+    const fallbackHandler = (e: DeviceOrientationEvent) => {
+      if (usingAbsolute) return; // absolute غلبت — تجاهل
+      if (typeof e.alpha !== "number" || e.alpha === null) return;
+      sensorEverFired = true;
+      const h = (360 - e.alpha) % 360;
+      // ليست true north — سنستخدم declination كتقريب فقط
+      isAbsoluteRef.current = false;
+      process(applyScreenAngle(h), true);
+    };
+
+    window.addEventListener("deviceorientation", iosHandler as any); // iOS يطلق نفس الحدث لكن مع webkitCompassHeading
+    window.addEventListener("deviceorientationabsolute" as any, absoluteHandler as any);
 
     return () => {
-      window.removeEventListener("deviceorientation", handler);
-      if (calibCheckInterval) clearInterval(calibCheckInterval);
+      clearTimeout(timeout);
+      clearTimeout(fallbackTimer);
+      window.removeEventListener("deviceorientation", iosHandler as any);
+      window.removeEventListener("deviceorientationabsolute" as any, absoluteHandler as any);
+      window.removeEventListener("deviceorientation", fallbackHandler);
     };
+  }, [needsIOSPermission, isAbsolute]);
+
+  /* الصوت */
+  const speak = useCallback((text: string) => {
+    if (!voiceOnRef.current) return;
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      const loc = localeRef.current;
+      u.lang = loc === "ar" ? "ar-SA" : loc === "tr" ? "tr-TR" : loc === "id" ? "id-ID" : loc === "fr" ? "fr-FR" : "en-US";
+      u.rate = 0.95;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    } catch {}
   }, []);
 
-  // Animation loop
+  /* لقطة شاشة صحيحة — بنفس قصّ object-cover */
+  const shareSnapshot = useCallback(async () => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!video || !canvas || !container) return;
+    if (!video.videoWidth || !video.videoHeight) return;
+    try {
+      const cw = container.clientWidth;
+      const ch = container.clientHeight;
+      const off = document.createElement("canvas");
+      off.width = cw;
+      off.height = ch;
+      const octx = off.getContext("2d");
+      if (!octx) return;
+
+      // حاكِ object-cover
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      const cRatio = cw / ch;
+      const vRatio = vw / vh;
+      let sx = 0, sy = 0, sWidth = vw, sHeight = vh;
+      if (vRatio > cRatio) {
+        // الفيديو أعرض — نقصّ من الأطراف
+        sWidth = vh * cRatio;
+        sx = (vw - sWidth) / 2;
+      } else {
+        // الفيديو أطول — نقصّ من الأعلى/الأسفل
+        sHeight = vw / cRatio;
+        sy = (vh - sHeight) / 2;
+      }
+      octx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, cw, ch);
+      // الطبقة الشفافة نفس أبعاد الحاوية
+      octx.drawImage(canvas, 0, 0, cw, ch);
+
+      off.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], "qibla.png", { type: "image/png" });
+        try {
+          if ((navigator as any).canShare?.({ files: [file] })) {
+            await (navigator as any).share({
+              files: [file],
+              title: L("اتجاه القبلة", "Qibla Direction", "Kıble Yönü", "Arah Kiblat", "Direction de la Qibla"),
+              text: L("اتجاه القبلة من موقعي", "My Qibla direction", "Konumumdan Kıble yönü", "Arah Kiblat dari lokasi saya", "Direction de la Qibla depuis mon emplacement"),
+            });
+            return;
+          }
+        } catch {}
+        // Fallback: تنزيل مباشر
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "qibla.png"; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }, "image/png");
+    } catch {}
+  }, [L]);
+
+  /* Fullscreen — تزامن الحالة مع خروج المستخدم بـ Esc */
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await containerRef.current?.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {}
+  }, []);
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, []);
+
+  /* Animation loop — يعتمد على refs، لا يُعاد بناؤه عند تغيّر الحالة */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let currentBearing = bearing;
-    let alignedState = false;
     const particles = particlesRef.current;
-    let kaabaSpringScale = 0; // 0..1 for elastic reveal
+    let alignedState = false;
 
+    // resize: يضبط أبعاد الكانفس دون تراكم scale
     const resize = () => {
       const c = containerRef.current;
       if (!c) return;
-      canvas.width = c.clientWidth * window.devicePixelRatio;
-      canvas.height = c.clientHeight * window.devicePixelRatio;
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = c.clientWidth * dpr;
+      canvas.height = c.clientHeight * dpr;
+      canvas.style.width = c.clientWidth + "px";
+      canvas.style.height = c.clientHeight + "px";
     };
     resize();
     window.addEventListener("resize", resize);
+    window.addEventListener("orientationchange", resize);
 
-    // ── Helper: Draw Glass Panel ──
+    const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
     function drawGlassPanel(cx: number, cy: number, w: number, h: number, r: number) {
-      
-      // Frosted glass background
+      if (!ctx) return;
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.3)";
-      ctx.shadowBlur = 20;
+      if (!prefersReducedMotion) {
+        ctx.shadowColor = "rgba(0,0,0,0.3)";
+        ctx.shadowBlur = 20;
+      }
       ctx.fillStyle = C.nightGlass;
       ctx.beginPath();
       ctx.moveTo(cx - w/2 + r, cy);
@@ -347,476 +777,599 @@ function ARCamera({
       ctx.closePath();
       ctx.fill();
       ctx.shadowBlur = 0;
-      // White 1px border
       ctx.strokeStyle = C.whiteGhost;
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.restore();
     }
 
-    let lastTime = 0;
     const draw = (time: number) => {
-      const dt = Math.min((time - lastTime) / 1000, 0.05);
-      lastTime = time;
-      frameCountRef.current++;
-
-      // Adaptive frame rate: idle if no change for 2+ seconds
-      if (time - lastFpsCheck.current > 1000) {
-        isIdleRef.current = frameCountRef.current < 5; // less than 5 updates/sec = idle
-        lastFpsCheck.current = time;
-        frameCountRef.current = 0;
+      // إن لم يعد الفيديو جاهزاً/الصفحة مخفية — استرِح
+      if (document.hidden) {
+        rafRef.current = requestAnimationFrame(draw);
+        return;
       }
 
-      const w = canvas.width / window.devicePixelRatio;
-      const h = canvas.height / window.devicePixelRatio;
+      const dt = Math.min((time - lastFrameTimeRef.current) / 1000, 0.05);
+      lastFrameTimeRef.current = time;
+      frameCountRef.current++;
 
-      ctx.clearRect(0, 0, w, h);
-      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      const currentBearing = bearingRef.current;
+      const loc = localeRef.current;
+      const Lc = makeL(loc);
 
-      // Smooth heading
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx!.clearRect(0, 0, w, h);
+
       const rawHeading = headingRef.current;
       if (rawHeading >= 0) {
-        smoothHeadingRef.current = lerpAngle(smoothHeadingRef.current, rawHeading, Math.min(1, dt * 6));
+        smoothHeadingRef.current = lerpAngle(smoothHeadingRef.current, rawHeading, Math.min(1, dt * 8));
       }
 
       let diff = -1;
       if (rawHeading >= 0) {
-        let d = currentBearing - rawHeading;
-        if (d > 180) d -= 360; if (d < -180) d += 360;
-        diff = Math.abs(d);
+        diff = Math.abs(angleDiff(currentBearing, rawHeading));
       }
 
-      // Smooth angle for arrow
-      if (rawHeading >= 0) {
-        const targetAngle = rawHeading;
-        // Elastic snap when close
-        const snapFactor = diff < 15 ? Math.min(1, dt * 12) : Math.min(1, dt * 6);
-        smoothAngleRef.current = lerpAngle(smoothAngleRef.current, targetAngle, snapFactor);
-      }
-
-      // Alignment with hysteresis (5° on, 14° off)
-      const ON_THRESHOLD = 5;
+      const ON_THRESHOLD = 6;
       const OFF_THRESHOLD = 14;
       const isAligned = diff >= 0 && diff < (alignedState ? OFF_THRESHOLD : ON_THRESHOLD);
 
       if (isAligned) {
         revealProgressRef.current = Math.min(1, revealProgressRef.current + dt * 2);
         if (!alignedState) {
-          // Just aligned — burst particles!
-          particles.emit(w / 2, h / 2 - 20, 30, C.gold);
-          particles.emit(w / 2, h / 2 - 20, 15, C.goldLight);
+          if (!prefersReducedMotion) {
+            particles.emit(w / 2, h / 2 - 20, 30, C.gold);
+            particles.emit(w / 2, h / 2 - 20, 15, C.goldLight);
+          }
           burstDoneRef.current = false;
-          kaabaSpringScale = 0;
-          // Haptic feedback
-          try { navigator.vibrate(200); } catch {}
+          try { if (!prefersReducedMotion) navigator.vibrate?.([200, 100, 100]); } catch {}
+          if (time - alignedSpeakRef.current > 5000) {
+            speak(Lc("القبلة أمامك", "Qibla is ahead", "Kıble karşınızda", "Kiblat di depan", "La Qibla est devant"));
+            alignedSpeakRef.current = time;
+          }
         }
       } else {
         revealProgressRef.current = Math.max(0, revealProgressRef.current - dt * 3);
         burstDoneRef.current = false;
-        kaabaSpringScale = 0;
       }
 
       if (isAligned !== alignedState) {
-        alignedState = isAligned; alignedRef.current = isAligned; setAligned(isAligned);
+        alignedState = isAligned;
+        alignedRef.current = isAligned;
+        setAligned(isAligned);
+        // تحديث النص لقارئ الشاشة
+        if (isAligned) {
+          setSrMessage(Lc("أنت متجه للقبلة الآن", "You are now facing the Qibla", "Şu an Kıble yönündesiniz", "Anda menghadap kiblat", "Vous êtes maintenant orienté vers la Qibla"));
+        }
       }
 
-      // ── UPDATE PARTICLES ──
       particles.update(dt);
 
-      // ── KAABA SPRING SCALE ──
-      if (isAligned || alignedState) {
-        kaabaSpringScale = Math.min(1, kaabaSpringScale + dt * 3);
-        const springVal = Easing.outElastic(kaabaSpringScale);
-      }
+      // خلفيات
+      const botGrad = ctx!.createLinearGradient(0, h - 200, 0, h);
+      botGrad.addColorStop(0, "rgba(0,0,0,0)");
+      botGrad.addColorStop(0.6, "rgba(0,0,0,0.35)");
+      botGrad.addColorStop(1, "rgba(0,0,0,0.75)");
+      ctx!.fillStyle = botGrad;
+      ctx!.fillRect(0, h - 200, w, 200);
 
-      // ════════════════════════════════
-      //  DRAW HUD OVERLAY
-      // ════════════════════════════════
+      const topGrad = ctx!.createLinearGradient(0, 0, 0, 100);
+      topGrad.addColorStop(0, "rgba(0,0,0,0.55)");
+      topGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx!.fillStyle = topGrad;
+      ctx!.fillRect(0, 0, w, 100);
+
+      // تحذير المعايرة — يظهر فقط عند تشويش حقيقي
+      if (calibratingRef.current) {
+        ctx!.fillStyle = "rgba(0,0,0,0.6)";
+        ctx!.fillRect(0, h - 60, w, 60);
+        ctx!.fillStyle = C.amberSoft;
+        ctx!.font = "bold 15px system-ui, -apple-system, sans-serif";
+        ctx!.textAlign = "center";
+        ctx!.textBaseline = "middle";
+        ctx!.fillText(Lc(
+          "🔄 حرّك الجهاز بشكل ٨ لتحسين البوصلة",
+          "🔄 Move your phone in figure-8 to improve compass",
+          "🔄 8 çizin",
+          "🔄 Buat angka 8",
+          "🔄 Bougez en 8"
+        ), w / 2, h - 30);
+      }
 
       const cx = w / 2;
       const cy = h / 2 - 20;
 
-      // ── Semi-transparent gradients (top + bottom) ──
-      const botGrad = ctx.createLinearGradient(0, h - 200, 0, h);
-      botGrad.addColorStop(0, "rgba(0,0,0,0)");
-      botGrad.addColorStop(0.6, "rgba(0,0,0,0.3)");
-      botGrad.addColorStop(1, "rgba(0,0,0,0.7)");
-      ctx.fillStyle = botGrad;
-      ctx.fillRect(0, h - 200, w, 200);
-
-      const topGrad = ctx.createLinearGradient(0, 0, 0, 90);
-      topGrad.addColorStop(0, "rgba(0,0,0,0.5)");
-      topGrad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = topGrad;
-      ctx.fillRect(0, 0, w, 90);
-
-      // ── Calibration warning ──
-      if (calibrating) {
-        ctx.fillStyle = "rgba(0,0,0,0.6)";
-        ctx.fillRect(0, h - 60, w, 60);
-        ctx.fillStyle = C.amberSoft;
-        ctx.font = "bold 15px sans-serif";
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(L("🔄 حرك الجهاز بشكل 8 لمعايرة البوصلة", "🔄 Move your phone in a figure-8 to calibrate", "🔄 Pusulayı kalibre etmek için 8 çizin", "🔄 Gerakkan ponsel membentuk angka 8"), cx, h - 30);
-      }
-
-      // ── Compass Arc (bottom) ──
+      // قوس البوصلة السفلي
       if (rawHeading >= 0 && diff >= 0) {
         const arcCX = cx;
         const arcCY = h - 65;
         const arcR = Math.min(w * 0.35, 130);
 
-        // Glassmorphism background behind arc
         drawGlassPanel(arcCX, arcCY, arcR * 2.2, 100, 16);
 
-        // Background arc track
         const arcStart = -Math.PI * 0.7;
         const arcEnd = Math.PI * 0.7;
         const totalArc = arcEnd - arcStart;
 
-        ctx.beginPath();
-        ctx.arc(arcCX, arcCY, arcR, arcStart, arcEnd);
-        ctx.strokeStyle = C.whiteGhost;
-        ctx.lineWidth = 3;
-        ctx.stroke();
+        ctx!.beginPath();
+        ctx!.arc(arcCX, arcCY, arcR, arcStart, arcEnd);
+        ctx!.strokeStyle = C.whiteGhost;
+        ctx!.lineWidth = 3;
+        ctx!.stroke();
 
-        // Animated pulse on track
-        const pulseT = (Math.sin(time / 600) + 1) / 2;
-        const gradColor = `rgba(123, 108, 246, ${0.15 + pulseT * 0.25})`;
-        ctx.beginPath();
-        ctx.arc(arcCX, arcCY, arcR, arcStart, arcEnd);
-        ctx.strokeStyle = gradColor;
-        ctx.lineWidth = 8;
-        ctx.stroke();
+        if (!prefersReducedMotion) {
+          const pulseT = (Math.sin(time / 600) + 1) / 2;
+          ctx!.beginPath();
+          ctx!.arc(arcCX, arcCY, arcR, arcStart, arcEnd);
+          ctx!.strokeStyle = `rgba(123, 108, 246, ${0.15 + pulseT * 0.25})`;
+          ctx!.lineWidth = 8;
+          ctx!.stroke();
+        }
 
-        // Outer neon glow ring
-        ctx.save();
-        ctx.shadowColor = C.purple;
-        ctx.shadowBlur = 15;
-        ctx.beginPath();
-        ctx.arc(arcCX, arcCY, arcR + 4, arcStart, arcEnd);
-        ctx.strokeStyle = C.purpleGlow + "30";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.restore();
-
-        // Tick marks every 10°
         for (let deg = 0; deg <= 180; deg += 10) {
           const a = arcStart + (deg / 180) * Math.PI;
           const isMain = deg % 30 === 0;
           const r1 = arcR + (isMain ? 4 : 2);
           const r2 = arcR + (isMain ? 14 : 8);
-          ctx.beginPath();
-          ctx.moveTo(arcCX + Math.cos(a) * r1, arcCY + Math.sin(a) * r1);
-          ctx.lineTo(arcCX + Math.cos(a) * r2, arcCY + Math.sin(a) * r2);
-          ctx.strokeStyle = isMain ? C.whiteFaint : C.whiteGhost;
-          ctx.lineWidth = isMain ? 2 : 1;
-          ctx.stroke();
+          ctx!.beginPath();
+          ctx!.moveTo(arcCX + Math.cos(a) * r1, arcCY + Math.sin(a) * r1);
+          ctx!.lineTo(arcCX + Math.cos(a) * r2, arcCY + Math.sin(a) * r2);
+          ctx!.strokeStyle = isMain ? C.whiteFaint : C.whiteGhost;
+          ctx!.lineWidth = isMain ? 2 : 1;
+          ctx!.stroke();
         }
 
-        // Direction arc - filled progress toward Qibla
         const normDiff = Math.min(diff, 60) / 60;
         const markerAngle = arcStart + totalArc * (1 - normDiff);
 
-        // Glowing progress arc
-        ctx.save();
-        ctx.shadowColor = diff < 10 ? C.teal : C.purple;
-        ctx.shadowBlur = 10;
-        ctx.beginPath();
-        ctx.arc(arcCX, arcCY, arcR, arcStart, markerAngle);
-        ctx.strokeStyle = diff < 10 ? C.teal : diff < 20 ? C.purple : C.coral;
-        ctx.lineWidth = 5;
-        ctx.lineCap = "round";
-        ctx.stroke();
-        ctx.restore();
+        ctx!.save();
+        if (!prefersReducedMotion) {
+          ctx!.shadowColor = diff < 10 ? C.teal : C.purple;
+          ctx!.shadowBlur = 10;
+        }
+        ctx!.beginPath();
+        ctx!.arc(arcCX, arcCY, arcR, arcStart, markerAngle);
+        ctx!.strokeStyle = diff < 10 ? C.teal : diff < 20 ? C.purple : C.coral;
+        ctx!.lineWidth = 5;
+        ctx!.lineCap = "round";
+        ctx!.stroke();
+        ctx!.restore();
 
-        // Arrow pointer on arc
         const px = arcCX + (arcR + 18) * Math.cos(markerAngle);
         const py = arcCY + (arcR + 18) * Math.sin(markerAngle);
-        ctx.save();
-        ctx.translate(px, py);
-        ctx.rotate(markerAngle + Math.PI / 2);
-        ctx.shadowColor = C.purple;
-        ctx.shadowBlur = 8;
-        ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(-7, 7); ctx.lineTo(7, 7); ctx.closePath();
-        ctx.fillStyle = diff < 10 ? C.teal : C.purple;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.restore();
+        ctx!.save();
+        ctx!.translate(px, py);
+        ctx!.rotate(markerAngle + Math.PI / 2);
+        if (!prefersReducedMotion) {
+          ctx!.shadowColor = C.purple;
+          ctx!.shadowBlur = 8;
+        }
+        ctx!.beginPath();
+        ctx!.moveTo(0, -10);
+        ctx!.lineTo(-7, 7);
+        ctx!.lineTo(7, 7);
+        ctx!.closePath();
+        ctx!.fillStyle = diff < 10 ? C.teal : C.purple;
+        ctx!.fill();
+        ctx!.restore();
 
-        // Center heading number
-        ctx.fillStyle = C.whiteFaint;
-        ctx.font = "bold 28px sans-serif";
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(`${Math.round(rawHeading)}°`, arcCX, arcCY - 28);
-        ctx.fillStyle = C.whiteGhost;
-        ctx.font = "10px sans-serif";
-        ctx.fillText(L("اتجاه الجهاز", "Device", "Cihaz", "Perangkat"), arcCX, arcCY - 14);
+        ctx!.fillStyle = C.whiteFaint;
+        ctx!.font = "bold 28px system-ui, sans-serif";
+        ctx!.textAlign = "center";
+        ctx!.textBaseline = "middle";
+        ctx!.fillText(`${Math.round(rawHeading)}°`, arcCX, arcCY - 28);
+        ctx!.fillStyle = C.whiteGhost;
+        ctx!.font = "10px system-ui, sans-serif";
+        ctx!.fillText(Lc("اتجاه الجهاز", "Device", "Cihaz", "Perangkat", "Appareil"), arcCX, arcCY - 14);
 
-        // Qibla marker on arc
         const qiblaLocalDeg = ((currentBearing - rawHeading + 360) % 360);
         if (qiblaLocalDeg <= 180) {
           const qiblaAngle = arcStart + (qiblaLocalDeg / 180) * Math.PI;
           const qx = arcCX + Math.cos(qiblaAngle) * (arcR + 24);
           const qy = arcCY + Math.sin(qiblaAngle) * (arcR + 24);
-          // Draw Kaaba mini icon
-          ctx.save();
-          ctx.shadowColor = C.purple;
-          ctx.shadowBlur = 12;
-          ctx.fillStyle = C.gold;
-          ctx.font = "14px sans-serif";
-          ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText("🕋", qx, qy + 2);
-          ctx.shadowBlur = 0;
-          ctx.restore();
+          ctx!.save();
+          ctx!.font = "16px system-ui, sans-serif";
+          ctx!.textAlign = "center";
+          ctx!.textBaseline = "middle";
+          ctx!.fillText("🕋", qx, qy + 2);
+          ctx!.restore();
         }
 
-        // ── CENTRAL GUIDANCE ARROW ──
         if (!alignedState) {
-          let turnAngle = currentBearing - rawHeading;
-          if (turnAngle > 180) turnAngle -= 360; if (turnAngle < -180) turnAngle += 360;
-
-          ctx.save();
-          ctx.translate(cx, cy);
-
-          // Shadow
-          ctx.shadowColor = "rgba(0,0,0,0.5)";
-          ctx.shadowBlur = 8;
-
-          const arrowColor = diff < 10 ? C.teal : diff < 20 ? C.purple : C.coral;
-          const turnDir = turnAngle > 0 ? 1 : -1;
+          let turnAngle = angleDiff(currentBearing, rawHeading);
+          ctx!.save();
+          ctx!.translate(cx, cy);
           const intensity = Math.min(Math.abs(turnAngle) / 30, 1);
-
-          // Compass-needle style arrow (thick gold/purple diamond shape)
+          const turnDir = turnAngle > 0 ? 1 : -1;
           const needleLen = 35 + intensity * 20;
-          ctx.shadowColor = C.purple;
-          ctx.shadowBlur = 15;
+          if (!prefersReducedMotion) {
+            ctx!.shadowColor = C.purple;
+            ctx!.shadowBlur = 15;
+          }
+          ctx!.rotate(-turnDir * intensity * (Math.PI / 4));
 
-          // Arrow diamond body
-          const rotAngle = -turnDir * intensity * (Math.PI / 4);
-          ctx.rotate(rotAngle);
+          ctx!.beginPath();
+          ctx!.moveTo(0, -needleLen);
+          ctx!.lineTo(12, -8);
+          ctx!.lineTo(8, 0);
+          ctx!.lineTo(12, 8);
+          ctx!.lineTo(0, needleLen * 0.4);
+          ctx!.lineTo(-12, 8);
+          ctx!.lineTo(-8, 0);
+          ctx!.lineTo(-12, -8);
+          ctx!.closePath();
 
-          // Diamond/compass needle shape
-          ctx.beginPath();
-          ctx.moveTo(0, -needleLen);          // top tip
-          ctx.lineTo(12, -8);                  // right lobe
-          ctx.lineTo(8, 0);                    // right center
-          ctx.lineTo(12, 8);                   // right bottom
-          ctx.lineTo(0, needleLen * 0.4);      // bottom
-          ctx.lineTo(-12, 8);                  // left bottom
-          ctx.lineTo(-8, 0);                   // left center
-          ctx.lineTo(-12, -8);                 // left lobe
-          ctx.closePath();
-
-          // Gold gradient fill
-          const grad = ctx.createLinearGradient(0, -needleLen, 0, needleLen * 0.4);
+          const grad = ctx!.createLinearGradient(0, -needleLen, 0, needleLen * 0.4);
           grad.addColorStop(0, C.goldLight);
           grad.addColorStop(0.5, C.gold);
           grad.addColorStop(1, C.goldDeep);
-          ctx.fillStyle = grad;
-          ctx.fill();
+          ctx!.fillStyle = grad;
+          ctx!.fill();
+          ctx!.strokeStyle = C.goldDeep;
+          ctx!.lineWidth = 1.5;
+          ctx!.stroke();
+          ctx!.shadowBlur = 0;
 
-          // Gold border
-          ctx.strokeStyle = C.goldDeep;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+          ctx!.beginPath();
+          ctx!.arc(0, 0, 8, 0, Math.PI * 2);
+          ctx!.fillStyle = C.nightDeep;
+          ctx!.fill();
+          ctx!.strokeStyle = C.gold;
+          ctx!.lineWidth = 2;
+          ctx!.stroke();
+          ctx!.restore();
 
-          ctx.shadowBlur = 0;
-
-          // Center circle
-          ctx.beginPath();
-          ctx.arc(0, 0, 8, 0, Math.PI * 2);
-          ctx.fillStyle = C.nightDeep;
-          ctx.fill();
-          ctx.strokeStyle = C.gold;
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          ctx.restore();
-
-          // Turn direction indicator
-          ctx.fillStyle = C.whiteFaint;
-          ctx.font = "bold 16px sans-serif";
-          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx!.fillStyle = C.whiteFaint;
+          ctx!.font = "bold 16px system-ui, sans-serif";
+          ctx!.textAlign = "center";
+          ctx!.textBaseline = "middle";
           const turnIcon = Math.abs(turnAngle) < 5 ? "⬆️" : turnAngle > 0 ? "↩️" : "↪️";
-          ctx.fillText(turnIcon, cx, cy + 80);
+          ctx!.fillText(turnIcon, cx, cy + 80);
 
-          // Instruction text
-          ctx.font = "bold 16px sans-serif";
-          ctx.fillStyle = "rgba(255,255,255,0.9)";
+          ctx!.font = "bold 16px system-ui, sans-serif";
+          ctx!.fillStyle = "rgba(255,255,255,0.9)";
           const turnText = Math.abs(turnAngle) < 5
-            ? L("اتجه للأمام", "Go straight", "Düz ilerleyin", "Lurus ke depan")
+            ? Lc("اتجه للأمام", "Go straight", "Düz ilerleyin", "Lurus", "Tout droit")
             : turnAngle > 0
-              ? L("لف يمينًا", "Turn right", "Sağa dönün", "Belok kanan")
-              : L("لف يسارًا", "Turn left", "Sola dönün", "Belok kiri");
-          ctx.fillText(turnText, cx, cy + 103);
+              ? Lc("لف يمينًا", "Turn right", "Sağa dönün", "Belok kanan", "Tournez à droite")
+              : Lc("لف يسارًا", "Turn left", "Sola dönün", "Belok kiri", "Tournez à gauche");
+          ctx!.fillText(turnText, cx, cy + 103);
 
-          // Degrees remaining
-          ctx.fillStyle = C.whiteGhost;
-          ctx.font = "13px sans-serif";
-          ctx.fillText(
-            L(`باقي ${Math.round(diff)}°`, `${Math.round(diff)}° remaining`, `${Math.round(diff)}° kaldı`, `${Math.round(diff)}° tersisa`),
+          ctx!.fillStyle = C.whiteGhost;
+          ctx!.font = "13px system-ui, sans-serif";
+          ctx!.fillText(
+            Lc(`باقي ${Math.round(diff)}°`, `${Math.round(diff)}° remaining`, `${Math.round(diff)}° kaldı`, `${Math.round(diff)}° tersisa`, `${Math.round(diff)}° restant`),
             cx, cy + 125
           );
         } else {
-          // ── ALIGNED STATE ──
-          ctx.save();
-
-          // Particle burst on first alignment
-          if (!burstDoneRef.current) {
+          ctx!.save();
+          if (!burstDoneRef.current && !prefersReducedMotion) {
             particles.emit(cx, cy - 20, 20, C.purple);
             particles.emit(cx, cy - 20, 10, C.gold);
             burstDoneRef.current = true;
           }
+          particles.draw(ctx!);
 
-          // Draw particles
-          particles.draw(ctx);
-
-          // Kaaba spring reveal
-          const revealScale = Easing.outElastic(Math.min(1, revealProgressRef.current * 2));
-
-          // Glow ring behind Kaaba (purple + gold)
+          const t = Math.min(1, revealProgressRef.current * 2);
+          const revealScale = t < 1 ? Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1 : 1;
           const glowR = 100 * revealScale;
-          const glowGrad = ctx.createRadialGradient(cx, cy - 20, 0, cx, cy - 20, glowR);
+          const glowGrad = ctx!.createRadialGradient(cx, cy - 20, 0, cx, cy - 20, glowR);
           glowGrad.addColorStop(0, `rgba(123,108,246,${0.4 * revealScale})`);
           glowGrad.addColorStop(0.4, `rgba(255,200,87,${0.2 * revealScale})`);
           glowGrad.addColorStop(1, `rgba(123,108,246,0)`);
-          ctx.fillStyle = glowGrad;
-          ctx.beginPath();
-          ctx.arc(cx, cy - 20, glowR, 0, Math.PI * 2);
-          ctx.fill();
+          ctx!.fillStyle = glowGrad;
+          ctx!.beginPath();
+          ctx!.arc(cx, cy - 20, glowR, 0, Math.PI * 2);
+          ctx!.fill();
 
-          // Expanding ripple ring (purple)
-          const rippleR = 60 + 20 * Math.sin(time / 200) * revealScale;
-          ctx.strokeStyle = `rgba(123,108,246,${0.3 * revealScale})`;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(cx, cy - 20, rippleR, 0, Math.PI * 2);
-          ctx.stroke();
+          if (!prefersReducedMotion) {
+            const rippleR = 60 + 20 * Math.sin(time / 200) * revealScale;
+            ctx!.strokeStyle = `rgba(123,108,246,${0.3 * revealScale})`;
+            ctx!.lineWidth = 2;
+            ctx!.beginPath();
+            ctx!.arc(cx, cy - 20, rippleR, 0, Math.PI * 2);
+            ctx!.stroke();
 
-          const rippleR2 = 75 + 25 * Math.sin(time / 250 + 1) * revealScale;
-          ctx.strokeStyle = `rgba(255,200,87,${0.15 * revealScale})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(cx, cy - 20, rippleR2, 0, Math.PI * 2);
-          ctx.stroke();
+            const rippleR2 = 75 + 25 * Math.sin(time / 250 + 1) * revealScale;
+            ctx!.strokeStyle = `rgba(255,200,87,${0.15 * revealScale})`;
+            ctx!.lineWidth = 1;
+            ctx!.beginPath();
+            ctx!.arc(cx, cy - 20, rippleR2, 0, Math.PI * 2);
+            ctx!.stroke();
 
-          // Light rays from top (purple/gold)
-          ctx.save();
-          for (let i = 0; i < 12; i++) {
-            const rayAngle = (i / 12) * Math.PI * 2 + time / 1000;
-            const rStart = 40 * revealScale;
-            const rEnd = (70 + 20 * Math.sin(time / 400 + i)) * revealScale;
-            ctx.beginPath();
-            ctx.moveTo(cx + Math.cos(rayAngle) * rStart, cy - 20 + Math.sin(rayAngle) * rStart);
-            ctx.lineTo(cx + Math.cos(rayAngle) * rEnd, cy - 20 + Math.sin(rayAngle) * rEnd);
-            ctx.strokeStyle = i % 2 === 0 ? `rgba(123,108,246,${0.08 * revealScale})` : `rgba(255,200,87,${0.06 * revealScale})`;
-            ctx.lineWidth = 3;
-            ctx.stroke();
+            for (let i = 0; i < 12; i++) {
+              const rayAngle = (i / 12) * Math.PI * 2 + time / 1000;
+              const rStart = 40 * revealScale;
+              const rEnd = (70 + 20 * Math.sin(time / 400 + i)) * revealScale;
+              ctx!.beginPath();
+              ctx!.moveTo(cx + Math.cos(rayAngle) * rStart, cy - 20 + Math.sin(rayAngle) * rStart);
+              ctx!.lineTo(cx + Math.cos(rayAngle) * rEnd, cy - 20 + Math.sin(rayAngle) * rEnd);
+              ctx!.strokeStyle = i % 2 === 0
+                ? `rgba(123,108,246,${0.08 * revealScale})`
+                : `rgba(255,200,87,${0.06 * revealScale})`;
+              ctx!.lineWidth = 3;
+              ctx!.stroke();
+            }
           }
-          ctx.restore();
-
-          ctx.restore();
+          ctx!.restore();
         }
       }
 
-      // ── HUD Top Info ──
-      ctx.fillStyle = C.whiteFaint;
-      ctx.font = "bold 15px sans-serif";
-      ctx.textAlign = locale === "ar" ? "right" : "left";
-      ctx.textBaseline = "top";
+      // HUD علوي
+      ctx!.fillStyle = C.whiteFaint;
+      ctx!.font = "bold 15px system-ui, sans-serif";
+      ctx!.textAlign = loc === "ar" ? "right" : "left";
+      ctx!.textBaseline = "top";
       const pad = 16;
-      ctx.fillText(
-        L(`اتجاه القبلة: ${currentBearing.toFixed(1)}°`, `Qibla: ${currentBearing.toFixed(1)}°`, `Kıble: ${currentBearing.toFixed(1)}°`, `Kiblat: ${currentBearing.toFixed(1)}°`),
-        locale === "ar" ? w - pad : pad, pad
+      const xPos = loc === "ar" ? w - pad : pad;
+      ctx!.fillText(
+        Lc(`اتجاه القبلة: ${currentBearing.toFixed(1)}°`, `Qibla: ${currentBearing.toFixed(1)}°`, `Kıble: ${currentBearing.toFixed(1)}°`, `Kiblat: ${currentBearing.toFixed(1)}°`, `Qibla: ${currentBearing.toFixed(1)}°`),
+        xPos, pad
       );
 
       if (rawHeading >= 0) {
-        ctx.font = "12px sans-serif";
-        ctx.fillStyle = C.whiteGhost;
-        ctx.fillText(
-          L(`جهازك: ${Math.round(rawHeading)}°`, `Device: ${Math.round(rawHeading)}°`, `Cihaz: ${Math.round(rawHeading)}°`, `Perangkat: ${Math.round(rawHeading)}°`),
-          locale === "ar" ? w - pad : pad, pad + 22
+        ctx!.font = "12px system-ui, sans-serif";
+        ctx!.fillStyle = C.whiteGhost;
+        ctx!.fillText(
+          Lc(`جهازك: ${Math.round(rawHeading)}°`, `Device: ${Math.round(rawHeading)}°`, `Cihaz: ${Math.round(rawHeading)}°`, `Perangkat: ${Math.round(rawHeading)}°`, `Appareil: ${Math.round(rawHeading)}°`),
+          xPos, pad + 22
         );
-        // Distance to Kaaba
-        ctx.fillText(
-          L(`المسافة: ${calcDistance(lat, lng).toLocaleString('en-US')} كم`, `Distance: ${calcDistance(lat, lng).toLocaleString('en-US')} km`, `Mesafe: ${calcDistance(lat, lng).toLocaleString('en-US')} km`, `Jarak: ${calcDistance(lat, lng).toLocaleString('en-US')} km`),
-          locale === "ar" ? w - pad : pad, pad + 40
+        const d = calcDistance(lat, lng);
+        ctx!.fillText(
+          Lc(`المسافة: ${d.toLocaleString('en-US')} كم`, `Distance: ${d.toLocaleString('en-US')} km`, `Mesafe: ${d.toLocaleString('en-US')} km`, `Jarak: ${d.toLocaleString('en-US')} km`, `Distance: ${d.toLocaleString('en-US')} km`),
+          xPos, pad + 40
         );
       }
 
-      rafRef.current = requestAnimationFrame(draw);
+      // Idle detection — تقليل FPS إلى ~15 عند السكون
+      const idle = time - lastActivityRef.current > 3000 && particles.count() === 0;
+      if (idle) {
+        if (idleTimerRef.current) { clearTimeout(idleTimerRef.current); }
+        idleTimerRef.current = setTimeout(() => { rafRef.current = requestAnimationFrame(draw); }, 66);
+      } else {
+        rafRef.current = requestAnimationFrame(draw);
+      }
     };
-    rafRef.current = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(rafRef.current); window.removeEventListener("resize", resize); };
-  }, [locale]); // STABLE deps
 
-  // Increment heading for state display (low freq)
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const h = headingRef.current;
-      if (h >= 0) setHeading(h);
-    }, 500);
-    return () => clearInterval(interval);
-  }, []);
+    rafRef.current = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      if (idleTimerRef.current) { clearTimeout(idleTimerRef.current); idleTimerRef.current = null; }
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("orientationchange", resize);
+    };
+  }, [lat, lng, speak]);
+
+  const accuracyBadge = useMemo(() => {
+    // شارة نصية تصف مصدر البيانات
+    if (!hasSensor) return { text: L("لا يوجد مستشعر", "No sensor", "Sensör yok", "Tak ada sensor", "Aucun capteur"), tone: "red" as const };
+    if (!isAbsolute) return { text: L("تقريبي", "Approximate", "Yaklaşık", "Perkiraan", "Approximatif"), tone: "amber" as const };
+    if (confidence < 0.5) return { text: L("جودة منخفضة", "Low quality", "Düşük kalite", "Kualitas rendah", "Faible qualité"), tone: "amber" as const };
+    if (confidence < 0.8) return { text: L("جيد", "Good", "İyi", "Baik", "Bon"), tone: "emerald" as const };
+    return { text: L("ممتاز", "Excellent", "Mükemmel", "Sangat baik", "Excellent"), tone: "emerald" as const };
+  }, [hasSensor, isAbsolute, confidence, L]);
+
+  const toneClass = accuracyBadge.tone === "red"
+    ? "bg-red-500/80 text-white"
+    : accuracyBadge.tone === "amber"
+      ? "bg-amber-400/90 text-amber-950"
+      : "bg-emerald-500/85 text-white";
 
   return (
-    <div ref={containerRef} className="fixed inset-0 z-50 bg-black overflow-hidden">
-      {/* Camera */}
-      <video ref={videoRef} autoPlay playsInline muted className="absolute inset-0 w-full h-full object-cover" />
+    <div
+      ref={containerRef}
+      className="fixed inset-0 z-50 bg-black overflow-hidden"
+      role="application"
+      aria-label={L("كاميرا اتجاه القبلة", "Qibla Camera", "Kıble Kamerası", "Kamera Kiblat", "Caméra Qibla")}
+    >
+      <video
+        ref={videoRef}
+        autoPlay playsInline muted
+        className="absolute inset-0 w-full h-full object-cover"
+        aria-hidden="true"
+      />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full"
+        aria-hidden="true"
+      />
 
-      {/* Canvas overlay */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+      {/* نص حي لقارئ الشاشة — بديل قابل للقراءة عن Canvas */}
+      <div className="sr-only" role="status" aria-live="polite">
+        {L(
+          `اتجاه القبلة ${bearing.toFixed(1)} درجة من الشمال الجغرافي. جهازك يشير إلى ${headingRef.current >= 0 ? Math.round(headingRef.current) : "؟"} درجة. ${srMessage}`,
+          `Qibla bearing is ${bearing.toFixed(1)} degrees from true north. Your device points to ${headingRef.current >= 0 ? Math.round(headingRef.current) : "?"} degrees. ${srMessage}`,
+          `Kıble açısı ${bearing.toFixed(1)} derece. ${srMessage}`,
+          `Sudut kiblat ${bearing.toFixed(1)} derajat. ${srMessage}`,
+          `Angle de la Qibla ${bearing.toFixed(1)} degrés. ${srMessage}`
+        )}
+      </div>
 
-      {/* Kaaba image overlay when aligned */}
-      {aligned && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ animation: 'kaabaReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both' }}>
+      {/* الكعبة عند المحاذاة */}
+      {aligned && kaabaReady && (
+        <div
+          className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          style={{ animation: 'kaabaReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both' }}
+          aria-hidden="true"
+        >
           <div className="relative animate-bounce-gentle">
-            <img
-              src={kaabaImgRef.current?.src || ''}
-              alt="Kaaba"
-              className="w-48 h-56 md:w-60 md:h-72 object-contain drop-shadow-[0_0_30px_rgba(255,215,0,0.6)]"
-            />
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 text-center">
-              <p className="text-3xl font-bold text-yellow-400 drop-shadow-[0_0_10px_rgba(255,215,0,0.8)]" style={{ animation: 'shimmer 2s ease-in-out infinite' }}>
-                {L("الله أكبر", "Allahu Akbar", "Allahu Ekber", "Allahu Akbar")}
+            {kaabaImgRef.current && (
+              <img
+                src={kaabaImgRef.current.src}
+                alt=""
+                className="w-48 h-56 md:w-60 md:h-72 object-contain drop-shadow-[0_0_30px_rgba(255,215,0,0.6)]"
+              />
+            )}
+            <div className="absolute -top-12 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
+              <p
+                className="text-3xl font-bold text-yellow-400 drop-shadow-[0_0_10px_rgba(255,215,0,0.8)]"
+                style={{ animation: 'shimmer 2s ease-in-out infinite' }}
+              >
+                {L("الله أكبر", "Allahu Akbar", "Allahu Ekber", "Allahu Akbar", "Allahu Akbar")}
               </p>
               <p className="text-sm text-yellow-200 mt-1 opacity-80">
-                {L("القبلة أمامك", "Qibla is ahead", "Kıble karşınızda", "Kiblat di depan Anda")}
+                {L("القبلة أمامك — تقريبي", "Qibla is ahead — approximate", "Kıble karşınızda — yaklaşık", "Kiblat di depan — perkiraan", "La Qibla est devant — approximatif")}
               </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* Camera error */}
-      {camError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/80">
-          <div className="text-center p-6">
-            <p className="text-red-400 font-semibold mb-4 text-lg">⚠️ {camError}</p>
-            <button onClick={onBack} className="bg-white/20 hover:bg-white/30 text-white px-6 py-3 rounded-xl transition-colors">
-              {L("رجوع", "Back", "Geri", "Kembali")}
+      {/* iOS Permission */}
+      {needsIOSPermission && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/85 backdrop-blur-md z-30" role="dialog" aria-modal="true">
+          <div className="text-center p-8 max-w-sm">
+            <div className="text-6xl mb-4" aria-hidden="true">🧭</div>
+            <h2 className="text-white text-xl font-bold mb-3">
+              {L("السماح بمستشعر الاتجاه", "Enable Motion Sensor", "Hareket Sensörünü Aç", "Aktifkan Sensor Gerakan", "Activer le capteur")}
+            </h2>
+            <p className="text-white/70 text-sm mb-6 leading-relaxed">
+              {L(
+                "جهاز iOS يحتاج إذن للوصول إلى مستشعر الاتجاه لعرض القبلة بدقة.",
+                "iOS needs permission to access the orientation sensor for accurate Qibla direction.",
+                "iOS için hareket sensörü izni gerekli.",
+                "iOS memerlukan izin sensor gerakan.",
+                "iOS a besoin d'accéder au capteur."
+              )}
+            </p>
+            <button
+              onClick={requestIOSPermission}
+              className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white font-bold py-4 rounded-xl shadow-lg shadow-purple-500/50 transition-all active:scale-95"
+              autoFocus
+            >
+              ✅ {L("السماح", "Allow", "İzin Ver", "Izinkan", "Autoriser")}
             </button>
           </div>
         </div>
       )}
 
-      {/* Back button */}
-      <button
-        onClick={() => { headingRef.current = -1; onBack(); }}
-        className="absolute top-4 z-10 bg-black/30 hover:bg-black/50 text-white px-4 py-2 rounded-xl transition-colors text-sm backdrop-blur-sm border border-white/10"
+      {/* لا يوجد مستشعر — وضع بديل كامل */}
+      {!hasSensor && !needsIOSPermission && cameraReady && (
+        <div className="absolute inset-x-4 top-16 z-20 bg-amber-500/95 text-amber-950 rounded-xl p-4 text-sm shadow-xl">
+          <strong>⚠️ {L("لا يوجد مستشعر اتجاه", "No orientation sensor", "Sensör bulunamadı", "Tidak ada sensor", "Pas de capteur")}</strong>
+          <p className="mt-1 text-xs leading-relaxed">
+            {L(
+              "استخدم بوصلة عادية ووجّهها إلى:",
+              "Use a regular compass and point it to:",
+              "Normal bir pusula kullanın:",
+              "Gunakan kompas biasa dan arahkan ke:",
+              "Utilisez une boussole classique et pointez vers :"
+            )}{" "}
+            <span className="font-bold text-base">{bearing.toFixed(1)}°</span>
+            {L(" من الشمال الجغرافي.", " from true north.", " gerçek kuzeyden.", " dari utara sebenar.", " du Nord vrai.")}
+          </p>
+          <p className="mt-2 text-xs opacity-80">
+            {L(
+              "الشمال الجغرافي = الشمال المغناطيسي + انحراف موقعك.",
+              "True north = magnetic north + local declination.",
+              "",
+              "",
+              ""
+            )}
+          </p>
+        </div>
+      )}
+
+      {/* خطأ الكاميرا مع خيارات بديلة */}
+      {camError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/85 z-30" role="dialog" aria-modal="true">
+          <div className="text-center p-6 max-w-sm">
+            <div className="text-5xl mb-4" aria-hidden="true">
+              {camErrorKind === "insecure" ? "🔒" :
+               camErrorKind === "denied" ? "🚫" :
+               camErrorKind === "inuse" ? "🎥" :
+               camErrorKind === "notfound" ? "📷" : "⚠️"}
+            </div>
+            <p className="text-red-300 font-semibold mb-4 text-lg">{camError}</p>
+            <div className="flex flex-col gap-3">
+              {camErrorKind !== "insecure" && (
+                <button
+                  onClick={startCamera}
+                  className="w-full bg-purple-600 hover:bg-purple-500 text-white px-6 py-3 rounded-xl font-bold transition-colors active:scale-95"
+                >
+                  🔄 {L("إعادة المحاولة", "Retry", "Tekrar Dene", "Coba Lagi", "Réessayer")}
+                </button>
+              )}
+              <button
+                onClick={onBack}
+                className="w-full bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-xl transition-colors border border-white/20"
+              >
+                {L("العودة — استخدم مدينة أو إدخال يدوي", "Back — use city or manual entry", "Geri — şehir veya manuel", "Kembali — kota atau manual", "Retour — ville ou saisie manuelle")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* شارة الجودة/الدقة (أعلى المنتصف) */}
+      {cameraReady && !camError && (
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1">
+          <div className={`${toneClass} text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-md`}>
+            {accuracyBadge.text}
+          </div>
+          <div className="bg-black/40 backdrop-blur-md text-white/80 text-[10px] px-3 py-1 rounded-full border border-white/10">
+            {L("أبعد الهاتف عن المعادن والمكيفات", "Keep phone away from metal & AC units", "Metalden uzak durun", "Jauhkan dari logam", "Éloignez du métal")}
+          </div>
+        </div>
+      )}
+
+      {/* أزرار التحكم العلوية */}
+      <div
+        className="absolute top-4 z-10 flex gap-2"
         style={locale === "ar" ? { left: 16 } : { right: 16 }}
       >
-        ✕ {L("رجوع", "Back", "Geri", "Kembali")}
+        <button
+          onClick={() => setVoiceOn(v => !v)}
+          className={`bg-black/30 hover:bg-black/50 text-white w-11 h-11 rounded-xl transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center ${voiceOn ? "bg-purple-600/60" : ""}`}
+          aria-label={L("تفعيل الصوت", "Toggle voice", "Sesi aç/kapat", "Suara", "Voix")}
+          aria-pressed={voiceOn}
+        >
+          {voiceOn ? "🔊" : "🔇"}
+        </button>
+        <button
+          onClick={shareSnapshot}
+          className="bg-black/30 hover:bg-black/50 text-white w-11 h-11 rounded-xl transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center"
+          aria-label={L("مشاركة لقطة", "Share snapshot", "Paylaş", "Bagikan", "Partager")}
+        >
+          📤
+        </button>
+        <button
+          onClick={toggleFullscreen}
+          className="bg-black/30 hover:bg-black/50 text-white w-11 h-11 rounded-xl transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center"
+          aria-label={L("ملء الشاشة", "Fullscreen", "Tam ekran", "Layar penuh", "Plein écran")}
+          aria-pressed={isFullscreen}
+        >
+          {isFullscreen ? "🗗" : "⛶"}
+        </button>
+      </div>
+
+      <button
+        onClick={() => { headingRef.current = -1; onBack(); }}
+        className="absolute top-4 z-10 bg-black/30 hover:bg-black/50 text-white px-4 py-2 rounded-xl transition-colors text-sm backdrop-blur-md border border-white/10 font-semibold"
+        style={locale === "ar" ? { right: 16 } : { left: 16 }}
+        aria-label={L("رجوع للإعدادات", "Back to setup", "Ayarlara dön", "Kembali", "Retour")}
+      >
+        ✕ {L("رجوع", "Back", "Geri", "Kembali", "Retour")}
       </button>
 
-      {/* Camera not started */}
-      {!cameraReady && !camError && (
-        <div className="absolute inset-0 flex items-center justify-center">
+      {/* اسم المدينة في الأسفل */}
+      {cityName && cameraReady && (
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 bg-black/40 backdrop-blur-md text-white text-xs px-4 py-2 rounded-full border border-white/10 font-medium">
+          📍 {cityName}
+        </div>
+      )}
+
+      {/* تحميل الكاميرا */}
+      {!cameraReady && !camError && !needsIOSPermission && (
+        <div className="absolute inset-0 flex items-center justify-center z-20">
           <div className="text-center">
-            <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4" />
+            <div className="w-14 h-14 border-4 border-purple-400/30 border-t-purple-400 rounded-full animate-spin mx-auto mb-4" aria-hidden="true" />
             <p className="text-white font-semibold">
-              {L("جاري تشغيل الكاميرا...", "Starting camera...", "Kamera başlatılıyor...", "Memulai kamera...")}
+              {L("جاري تشغيل الكاميرا...", "Starting camera...", "Kamera başlatılıyor...", "Memulai kamera...", "Démarrage caméra...")}
             </p>
           </div>
         </div>
@@ -831,46 +1384,204 @@ function ARCamera({
           0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4); }
           50% { text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 0 40px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.3); }
         }
+        @keyframes bounce-gentle {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-8px); }
+        }
+        .animate-bounce-gentle {
+          animation: bounce-gentle 3s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-bounce-gentle { animation: none; }
+        }
       `}</style>
     </div>
   );
 }
 
-// ─── Setup Screen ───
-type Mode = "idle" | "city" | "manual" | "locating" | "error";
-const seoContent = [
-  `كاميرا القبلة هي أداة ذكية تعرض سهماً أخضر فوق الكاميرا المباشرة لتوضيح اتجاه الكعبة المشرفة بدقة في أي مكان. تساعدك هذه التقنية المتطورة على تحديد قبلة الصلاة بسهولة عبر الواقع المعزز والتوجيه المرئي المباشر.`,
-  `تعتمد الأداة على نظام تحديد المواقع GPS والبوصلة الرقمية لحساب المسار الدائري الأقصر نحو مكة المكرمة بشكل آني. يقوم التطبيق بمعالجة بيانات الموقع والزاوية لرسم خط المسار الأمثل الذي يصلك إلى الكعبة بدقة عالية.`,
-  `لتحقيق أفضل نتيجة، حرك جهازك بحركة رقم 8 في الهواء لمعايرة البوصلة، وتجنب الاقتراب من الأجسام المعدنية التي تؤثر على المجال المغناطيسي. يُفضل إعادة المعايرة عند الانتقال إلى مدينة جديدة لتحديث حسابات الاتجاه بما يتوافق مع إحداثيات الموقع الجديد.`,
-  `يستهلك استخدام كاميرا القبلة النشط نحو 6 إلى 8% من شحن البطارية كل 15 دقيقة نظراً لتشغيل الكاميرا والحساسات في آن واحد. لتقليل استهلاك الطاقة، خفض سطوع الشاشة أثناء الاستخدام أو أغلق التطبيقات العاملة في الخلفية غير الضرورية.`,
-  `تتوافق أداة كاميرا القبلة مع أجهزة iPhone 8 والإصدارات الأحدث، بالإضافة إلى هواتف Android 8.0 فما فوق المزودة بمستشعر الجيروسكوب. تأكد من تحديث نظام تشغيل جهازك والتحقق من توفر حساس الدوران لضمان أداء دقيق ومستقر.`,
-];
+/* ══════════════════════════════════════════════════════════════
+   محتوى SEO — عربي + مفاتيح كل اللغات
+   ملاحظة: صفحة الخادم (page.tsx) هي المسؤولة الأولى عن meta/JSON-LD/hreflang.
+   ما نضعه هنا هو استكمال للمحتوى المرئي فقط.
+   ══════════════════════════════════════════════════════════════ */
+type Mode = "idle" | "city" | "manual" | "locating" | "error" | "preflight";
 
-const faqs = [
-  { question: "ما مدى دقة كاميرا تحديد القبلة؟", answer: "دقة الكاميرا في تحديد القبلة تبلغ حوالي ±2 درجة في الظروف المثالية. تعتمد الدقة على جودة مستشعرات جهازك وعدم وجود تداخلات مغناطيسية قريبة." },
-  { question: "هل يعمل تطبيق كاميرا القبلة بدون إنترنت؟", answer: "نعم، بمجرد تحميل الصفحة يمكنك استخدامها بدون اتصال بالإنترنت. تعتمد وظيفة الكاميرا والبوصلة على مستشعرات الجهاز الداخلية التي لا تحتاج لشبكة." },
-  { question: "كيف يمكن معايرة البوصلة للحصول على نتائج دقيقة؟", answer: "قم بتحريك جهازك بحركة على شكل رقم ثمانية لمدة 15 ثانية على الأقل. هذه الحركة تساعد في إعادة ضبط المستشعر المغناطيسي وتحسين دقة اتجاه القبلة." },
-  { question: "هل يعمل التطبيق على أجهزة Android و iPhone؟", answer: "نعم، يدعم التطبيق أجهزة iPhone 8 وما هو أحدث، بالإضافة إلى أجهزة Android 8.0 وما فوق. تأكد من تحديث نظام تشغيل جهازك للحصول على أفضل أداء." },
-  { question: "هل يجب تشغيل خدمة تحديد الموقع GPS؟", answer: "نعم، يُفضل تشغيل GPS للحصول على اتجاه دقيق للقبلة. الموقع الجغرافي يساعد في حساب زاوية القبلة الصحيحة من مكان تواجدك الحالي." },
-  { question: "ماذا أفعل إذا استمر السهم في الدوران بلا توقف؟", answer: "جرب معايرة البوصلة بحركة رقم ثمانية وابتعد عن الأجسام المعدنية والإلكترونية. التداخلات المغناطيسية القريبة تسبب اضطراباً في قراءة المستشعرات." },
-  { question: "ما الفرق بين هذا التطبيق وتطبيقات البوصلة العادية؟", answer: "يستخدم تطبيق كاميرا القبلة تقنية الواقع المعزز لعرض اتجاه القبلة مباشرة على الصورة الحية من الكاميرا. هذا يوفر تجربة أدق وأسهل من قراءة البوصلة التقليدية." },
-  { question: "هل الانحراف المغناطيسي يؤثر على دقة التطبيق؟", answer: "لا، يتم تصحيح الانحراف المغناطيسي تلقائياً باستخدام بيانات GPS لموقعك الحالي. هذا يضمن أن الاتجاه المعروض هو القبلة الصحيحة وليس الشمال المغناطيسي فقط." },
-  { question: "كم يستهلك التطبيق من البطارية؟", answer: "يستهلك التطبيق حوالي 6 إلى 8% من البطارية كل 15 دقيقة استخدام، لكن تم تحسين استهلاك الطاقة عبر خفض معدل الإطارات تلقائياً عند عدم الحركة." },
-  { question: "هل يمكنني استخدام التطبيق داخل المنزل بالقرب من المعادن؟", answer: "يُنصح بتجنب وجود معادن أو أجهزة إلكترونية على بعد 3 أقدام (حوالي متر) أثناء الاستخدام. المعادن القريبة تسبب تشويشاً في قراءة البوصلة وقد تنحرف الإشارة بمقدار 15 درجة." },
-];
+const seoContentByLocale: Record<Locale, string[]> = {
+  ar: [
+    "كاميرا القبلة أداة مجانية تعرض سهماً فوق الكاميرا المباشرة لتحديد اتجاه الكعبة المشرفة. تعتمد التقنية على الواقع المعزز (AR) لعرض القبلة بشكل مرئي مباشر فوق ما تراه كاميرا هاتفك، وهي أسهل من قراءة البوصلة التقليدية.",
+    "تستخدم الأداة تحديد المواقع GPS ومستشعر البوصلة والجيروسكوب لحساب المسار الدائري الأقصر نحو مكة المكرمة. تُصحّح الأداة الانحراف المغناطيسي حسب موقعك للحصول على القبلة من الشمال الجغرافي وليس المغناطيسي — لكن الدقة النهائية تعتمد على حساس جهازك وبيئتك.",
+    "للحصول على أفضل نتيجة، عاير البوصلة بحركة رقم ٨ في الهواء لعدة ثوانٍ، وابتعد عن الأجسام المعدنية والأجهزة الإلكترونية القوية التي تسبب تشويشاً مغناطيسياً. تظهر الأداة شارة \"تقريبي\" حين لا يوفر المتصفح مصدراً موثوقاً للاتجاه.",
+    "تدعم كاميرا القبلة الأجهزة الحديثة (iOS 13+ وAndroid المزوّد بحساس جيروسكوب/بوصلة) على متصفحات Chrome وSafari وFirefox وEdge وSamsung Internet. الواجهة متاحة بالعربية والإنجليزية والتركية والإندونيسية والفرنسية.",
+    "الأداة تحفظ إعداداتك محلياً في متصفحك فقط ولا تُرسل موقعك لأي خادم. يمكنك اختيار عدم حفظ الموقع، أو حذف الموقع المحفوظ في أي وقت من داخل الأداة.",
+  ],
+  en: [
+    "Qibla Camera is a free web tool that overlays an arrow on your live camera feed to point toward the Kaaba. It uses augmented reality (AR) so you see the direction directly on the view your rear camera captures.",
+    "The tool uses GPS, the compass, and gyroscope on your device to compute the great-circle bearing toward Mecca. Local magnetic declination is applied so the result is relative to true north — but final accuracy depends on your device sensors and environment.",
+    "For best results, calibrate the compass with a figure-8 motion for a few seconds and stay away from metal objects and electronics. A visible badge switches to \"Approximate\" when the browser cannot supply an absolute heading.",
+    "Qibla Camera works on modern iOS 13+ and Android devices with a gyroscope/compass, on Chrome, Safari, Firefox, Edge, and Samsung Internet. The interface is available in Arabic, English, Turkish, Indonesian, and French.",
+    "Your settings are stored only locally in your browser and never sent to a server. You can opt out of saving your location or clear a saved location at any time from inside the tool.",
+  ],
+  tr: [
+    "Kıble Kamerası, canlı kamera görüntüsünün üzerine bir ok yerleştirerek Kâbe'nin yönünü gösteren ücretsiz bir web aracıdır. Artırılmış gerçeklik (AR) sayesinde yönü doğrudan arka kameranın görüntüsünde görürsünüz.",
+    "Araç, cihazınızdaki GPS, pusula ve jiroskopu kullanarak Mekke'ye doğru büyük daire yönünü hesaplar. Konumunuza göre manyetik sapma uygulanır, böylece sonuç gerçek kuzeye göre verilir — nihai doğruluk cihaz sensörlerinize ve ortama bağlıdır.",
+    "En iyi sonuç için pusulayı birkaç saniye 8 şeklinde hareket ettirerek kalibre edin ve metal nesnelerden ile elektronik cihazlardan uzak durun. Tarayıcı mutlak yön sağlayamadığında \"Yaklaşık\" rozeti görünür.",
+    "Kıble Kamerası, jiroskop/pusula içeren iOS 13+ ve Android cihazlarda Chrome, Safari, Firefox, Edge ve Samsung Internet üzerinde çalışır. Arayüz Arapça, İngilizce, Türkçe, Endonezce ve Fransızca sunulmaktadır.",
+    "Ayarlarınız yalnızca tarayıcınızda yerel olarak saklanır ve hiçbir sunucuya gönderilmez. Konumu kaydetmemeyi seçebilir veya kaydedilen konumu istediğiniz zaman araçtan silebilirsiniz.",
+  ],
+  id: [
+    "Kamera Kiblat adalah alat web gratis yang menampilkan panah di atas tampilan kamera langsung untuk mengarah ke Ka'bah. Menggunakan augmented reality (AR) sehingga arah terlihat langsung di layar kamera belakang.",
+    "Alat ini memakai GPS, kompas, dan giroskop pada perangkat untuk menghitung jalur lingkaran besar ke Mekah. Deklinasi magnetik lokal diterapkan agar hasil relatif terhadap utara sebenar — akurasi akhir bergantung pada sensor perangkat dan lingkungan.",
+    "Untuk hasil terbaik, kalibrasi kompas dengan gerakan angka 8 selama beberapa detik dan jauhi benda logam serta elektronik. Sebuah lencana bertuliskan \"Perkiraan\" muncul saat peramban tidak menyediakan arah mutlak.",
+    "Kamera Kiblat berjalan di perangkat iOS 13+ dan Android modern yang memiliki giroskop/kompas, pada Chrome, Safari, Firefox, Edge, dan Samsung Internet. Antarmuka tersedia dalam Arab, Inggris, Turki, Indonesia, dan Prancis.",
+    "Pengaturan Anda hanya disimpan secara lokal di peramban dan tidak dikirim ke server. Anda dapat menonaktifkan penyimpanan lokasi atau menghapus lokasi tersimpan kapan saja.",
+  ],
+  fr: [
+    "Caméra Qibla est un outil web gratuit qui superpose une flèche sur le flux vidéo pour indiquer la Kaaba. Grâce à la réalité augmentée (AR), la direction s'affiche directement sur la vue de la caméra arrière.",
+    "L'outil utilise le GPS, la boussole et le gyroscope de votre appareil pour calculer le grand cercle vers La Mecque. La déclinaison magnétique locale est appliquée pour un résultat par rapport au nord vrai — la précision dépend de vos capteurs et de l'environnement.",
+    "Pour de meilleurs résultats, calibrez la boussole avec un mouvement en 8 pendant quelques secondes, et éloignez-vous des métaux et de l'électronique. Un badge \"Approximatif\" apparaît si le navigateur ne fournit pas de cap absolu.",
+    "Caméra Qibla fonctionne sur iOS 13+ et Android modernes avec gyroscope/boussole, sur Chrome, Safari, Firefox, Edge et Samsung Internet. L'interface est disponible en arabe, anglais, turc, indonésien et français.",
+    "Vos réglages sont stockés uniquement dans votre navigateur et ne sont jamais envoyés à un serveur. Vous pouvez refuser l'enregistrement de la position ou effacer la position sauvegardée à tout moment.",
+  ],
+};
 
-const relatedTools = [
-  { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
-  { title: "التقويم الهجري", icon: "📅", href: "/tools/hijri-converter" },
-  { title: "مواقيت الصلاة", icon: "🕌", href: "/tools/prayer-times" },
-  { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
-  { title: "حاسبة الزكاة", icon: "💰", href: "/tools/zakat-calculator" },
-  { title: "الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
-];
+const faqsByLocale: Record<Locale, { question: string; answer: string }[]> = {
+  ar: [
+    { question: "ما مدى دقة كاميرا تحديد القبلة؟", answer: "الدقة النهائية تعتمد على جودة حساس البوصلة والجيروسكوب في جهازك وعلى بيئتك. في الظروف الجيدة يظهر مؤشر \"ممتاز\" أو \"جيد\"، وعند تداخل مغناطيسي تظهر شارة \"تقريبي\" أو \"جودة منخفضة\". ابتعد عن المعادن والمكيفات وعاير البوصلة بحركة ٨ لأفضل نتيجة." },
+    { question: "هل يعمل التطبيق بدون إنترنت؟", answer: "بعد تحميل الصفحة، حساب زاوية القبلة وقراءة الحساسات يتمّان محلياً بدون إنترنت. لكن الصفحة نفسها تحتاج تحميلاً أولياً عبر الشبكة. لا يعمل حالياً بشكل كامل offline ما لم يُثبَّت Service Worker." },
+    { question: "كيف أعاير البوصلة؟", answer: "حرّك جهازك في الهواء بحركة على شكل رقم ٨ لعدة ثوانٍ. تظهر رسالة تلقائية للمعايرة عندما تكشف الأداة تشويشاً حقيقياً (وليس فقط عند ثبات القراءة)." },
+    { question: "هل يعمل على iPhone و Android؟", answer: "نعم على iPhone بنظام iOS 13 فأحدث (سيطلب زر \"السماح\" لمستشعر الحركة)، وأجهزة Android المزوّدة بحساس بوصلة/جيروسكوب. أجهزة بدون هذه الحساسات ستعمل في وضع بديل بعرض زاوية القبلة رقمياً فقط." },
+    { question: "هل يجب تشغيل GPS؟", answer: "GPS يوفر أدق موقع، لكن يمكنك اختيار مدينتك من قائمة تحوي +150 مدينة، أو إدخال إحداثيات يدوياً. زاوية القبلة تُحسب صحيحة من أي موقع." },
+    { question: "لماذا يستمر السهم في الدوران؟", answer: "غالباً بسبب تشويش مغناطيسي قريب (معدن، مكيف، حاسوب، سماعات كبيرة). ابتعد عن المصدر بمسافة متر وعاير البوصلة. إن استمرت المشكلة قد يكون حساس جهازك غير معايَر أو ضعيف الجودة." },
+    { question: "ما الفرق بين الكاميرا والبوصلة الرقمية العادية؟", answer: "كاميرا القبلة تعرض الاتجاه فوق صورة العالم الحقيقي مباشرة، مما يسهّل التوجّه دون قراءة زوايا. البوصلة الرقمية تعرض رقماً فقط ويحتاج المستخدم لتصوّر الاتجاه." },
+    { question: "هل يتم تصحيح الانحراف المغناطيسي؟", answer: "نعم، الأداة تُقدّر الانحراف المغناطيسي محلياً لموقعك وتاريخك وتطبقه على قراءة الحساس. على أجهزة iOS، يقدّم النظام قراءة \"الشمال الحقيقي\" مباشرة ولا نحتاج لتصحيح إضافي." },
+    { question: "ما استهلاك البطارية؟", answer: "الاستهلاك يعتمد على جهازك وسطوع الشاشة والمدة. الأداة تخفّض معدل الإطارات تلقائياً عند سكون الجهاز، وتوقف الرسم عند إخفاء الصفحة، لتقليل الاستهلاك." },
+    { question: "هل بياناتي محفوظة؟", answer: "لا نُرسل موقعك لأي خادم. الإعدادات تُحفظ فقط في متصفحك (localStorage). يمكنك إيقاف الحفظ أو حذف الموقع المحفوظ من داخل الأداة." },
+    { question: "هل يمكنني حفظ لقطة الشاشة؟", answer: "نعم، انقر زر المشاركة 📤. تستخدم الأداة Web Share API لمشاركة مباشرة عند الدعم، وإلا تنزّل صورة PNG." },
+    { question: "ماذا لو لم يدعم جهازي حساس اتجاه؟", answer: "ستظهر زاوية القبلة رقمياً بحيث يمكنك استعمال بوصلة عادية لتحديد الاتجاه يدوياً." },
+  ],
+  en: [
+    { question: "How accurate is the Qibla camera?", answer: "Final accuracy depends on your device's compass/gyroscope quality and your surroundings. In good conditions the badge reads \"Excellent\" or \"Good\"; with magnetic interference it turns to \"Approximate\" or \"Low quality\". Stay away from metal and AC units, and calibrate with a figure-8 motion for best results." },
+    { question: "Does it work offline?", answer: "Once loaded, Qibla calculation and sensor reading happen locally. The initial page load still needs the network. Full offline support requires a Service Worker (not enabled here yet)." },
+    { question: "How do I calibrate the compass?", answer: "Move your device through a figure-8 motion for a few seconds. The tool prompts calibration only when it detects real jitter, not when the reading is merely stable." },
+    { question: "Does it work on iPhone and Android?", answer: "Yes on iPhone iOS 13+ (an Allow button will appear for motion sensor) and Android devices with a compass/gyroscope. On devices without such sensors, a fallback shows the numeric bearing only." },
+    { question: "Do I have to enable GPS?", answer: "GPS gives the best location; alternatively, pick your city from a 150+ list or enter coordinates manually. Qibla bearing is computed correctly from any point on Earth." },
+    { question: "Why does the arrow keep spinning?", answer: "Usually magnetic interference (metal, AC, computer, large speakers). Move a meter away and calibrate. If it persists, your device sensor may be poorly calibrated or low quality." },
+    { question: "How is this different from a digital compass?", answer: "Qibla Camera draws the direction over the real-world camera feed, so you can orient yourself without reading angles. A digital compass just shows a number." },
+    { question: "Is magnetic declination corrected?", answer: "Yes — declination is estimated locally for your location and date and applied to the heading. On iOS, the system already returns \"true north\", so no extra correction is applied." },
+    { question: "What about battery use?", answer: "Battery use depends on device, screen brightness, and duration. The tool reduces frame rate when the device is idle, and stops drawing when the page is hidden." },
+    { question: "Is my data saved?", answer: "Your location is never sent to a server. Settings are stored locally in your browser (localStorage). You can opt out of saving, or clear a saved location from the tool." },
+    { question: "Can I save a snapshot?", answer: "Yes — tap the 📤 share button. It uses the Web Share API when available, otherwise downloads a PNG." },
+    { question: "What if my device has no orientation sensor?", answer: "A fallback view shows the Qibla bearing numerically so you can use a physical compass to align manually." },
+  ],
+  tr: [
+    { question: "Kıble kamerası ne kadar doğru?", answer: "Doğruluk cihazın pusula/jiroskop kalitesine ve ortama bağlıdır. Manyetik parazitte \"Yaklaşık\" rozeti görünür. Metalden uzak durun ve 8 hareketiyle kalibre edin." },
+    { question: "Çevrimdışı çalışır mı?", answer: "Sayfa yüklendikten sonra hesaplama yerel yapılır; ilk yükleme için ağ gerekir." },
+    { question: "Pusulayı nasıl kalibre ederim?", answer: "Cihazı birkaç saniye 8 şeklinde hareket ettirin. Araç yalnızca gerçek parazit tespit ettiğinde kalibrasyon uyarısı verir." },
+    { question: "iPhone ve Android'de çalışır mı?", answer: "iPhone iOS 13+ ve pusula/jiroskop içeren Android cihazlarda çalışır. Sensörsüz cihazlarda sayısal açı gösterilir." },
+    { question: "GPS gerekli mi?", answer: "En doğru sonuç için GPS önerilir; ancak 150+ şehir listesinden veya manuel koordinatla da çalışır." },
+    { question: "Ok neden sürekli dönüyor?", answer: "Genellikle yakındaki metal veya elektronik cihazlar sebeptir. Bir metre uzaklaşın ve kalibre edin." },
+    { question: "Dijital pusuladan farkı ne?", answer: "Yön canlı kamera görüntüsünün üzerinde çizilir, açı okumak zorunda kalmazsınız." },
+    { question: "Manyetik sapma düzeltiliyor mu?", answer: "Evet, konumunuza ve tarihe göre yerel olarak hesaplanır. iOS zaten gerçek kuzey sağladığı için ek düzeltme uygulanmaz." },
+    { question: "Batarya tüketimi?", answer: "Cihaz sabitken kare hızı düşer, sayfa gizlendiğinde çizim durur." },
+    { question: "Verilerim kaydediliyor mu?", answer: "Konumunuz hiçbir sunucuya gönderilmez. Ayarlar yalnızca tarayıcınızda tutulur; istediğiniz zaman silebilirsiniz." },
+    { question: "Ekran görüntüsü kaydedebilir miyim?", answer: "Evet, 📤 düğmesini kullanın." },
+    { question: "Sensörüm yoksa?", answer: "Kıble açısı sayısal olarak gösterilir; fiziksel bir pusula ile hizalayabilirsiniz." },
+  ],
+  id: [
+    { question: "Seberapa akurat Kamera Kiblat?", answer: "Akurasi tergantung sensor kompas/giroskop dan lingkungan. Saat ada gangguan magnet, muncul lencana \"Perkiraan\". Jauhi logam dan kalibrasi dengan gerakan angka 8." },
+    { question: "Bisa offline?", answer: "Setelah halaman dimuat, perhitungan berjalan lokal; muat awal masih perlu jaringan." },
+    { question: "Cara kalibrasi kompas?", answer: "Gerakkan perangkat dalam pola angka 8 selama beberapa detik. Peringatan hanya muncul saat ada gangguan nyata." },
+    { question: "Berjalan di iPhone dan Android?", answer: "iOS 13+ dan Android dengan kompas/giroskop. Tanpa sensor, ditampilkan sudut numerik saja." },
+    { question: "GPS wajib?", answer: "GPS memberi lokasi paling akurat, tetapi Anda bisa memilih kota dari daftar 150+ atau memasukkan koordinat manual." },
+    { question: "Panah selalu berputar?", answer: "Biasanya karena gangguan magnet dekat. Menjauh sejauh satu meter dan kalibrasi." },
+    { question: "Beda dari kompas digital?", answer: "Arah digambar di atas tampilan kamera langsung — tidak perlu membaca angka sudut." },
+    { question: "Deklinasi magnetik?", answer: "Ya, dihitung lokal berdasarkan lokasi dan tanggal. Pada iOS sudah utara sebenar, tidak ada koreksi tambahan." },
+    { question: "Konsumsi baterai?", answer: "Frame rate berkurang saat idle; menggambar berhenti saat halaman tersembunyi." },
+    { question: "Data disimpan?", answer: "Tidak dikirim ke server. Pengaturan hanya di browser (localStorage). Bisa dinonaktifkan/dihapus dari alat." },
+    { question: "Simpan tangkapan layar?", answer: "Ya, ketuk tombol 📤." },
+    { question: "Tanpa sensor?", answer: "Ditampilkan sudut kiblat secara numerik." },
+  ],
+  fr: [
+    { question: "Quelle est la précision ?", answer: "La précision dépend des capteurs et de l'environnement. En cas d'interférence, le badge devient \"Approximatif\". Éloignez-vous des métaux et calibrez en 8." },
+    { question: "Fonctionne hors ligne ?", answer: "Après le chargement, le calcul est local ; le premier chargement nécessite le réseau." },
+    { question: "Comment calibrer ?", answer: "Bougez l'appareil en 8 pendant quelques secondes. L'avertissement n'apparaît qu'en cas de vraie perturbation." },
+    { question: "iPhone et Android ?", answer: "iOS 13+ et Android avec boussole/gyroscope. Sans capteur, un mode numérique s'affiche." },
+    { question: "GPS obligatoire ?", answer: "GPS est le plus précis ; sinon 150+ villes ou coordonnées manuelles." },
+    { question: "La flèche tourne sans cesse ?", answer: "Interférence magnétique proche. Éloignez-vous d'un mètre et recalibrez." },
+    { question: "Différence avec une boussole numérique ?", answer: "La direction est dessinée par-dessus le flux caméra — pas besoin de lire un angle." },
+    { question: "Correction de déclinaison ?", answer: "Oui, estimée localement selon lieu et date. Sur iOS, déjà nord vrai." },
+    { question: "Batterie ?", answer: "Fréquence réduite en veille ; dessin arrêté si la page est cachée." },
+    { question: "Données ?", answer: "Position jamais envoyée. Réglages en localStorage. Vous pouvez refuser ou effacer." },
+    { question: "Capture ?", answer: "Oui via le bouton 📤." },
+    { question: "Sans capteur ?", answer: "L'angle de la Qibla est affiché en numérique." },
+  ],
+};
 
-export default function Client({ locale = "ar" }: { locale?: "ar" | "en" | "tr" | "id" | "fr" }) {
+const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: string }[]> = {
+  ar: [
+    { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
+    { title: "التقويم الهجري", icon: "📅", href: "/tools/hijri-converter" },
+    { title: "مواقيت الصلاة", icon: "🕌", href: "/tools/prayer-times" },
+    { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
+    { title: "حاسبة الزكاة", icon: "💰", href: "/tools/zakat-calculator" },
+    { title: "الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
+  ],
+  en: [
+    { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
+    { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter" },
+    { title: "Prayer Times", icon: "🕌", href: "/en/tools/prayer-times" },
+    { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
+    { title: "Zakat Calculator", icon: "💰", href: "/en/tools/zakat-calculator" },
+    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/en/tools/fidyah-kaffarah" },
+  ],
+  tr: [
+    { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
+    { title: "Hicri Takvim", icon: "📅", href: "/tr/tools/hijri-converter" },
+    { title: "Namaz Vakitleri", icon: "🕌", href: "/tr/tools/prayer-times" },
+    { title: "Tesbih Sayaç", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
+    { title: "Zekat Hesaplayıcı", icon: "💰", href: "/tr/tools/zakat-calculator" },
+    { title: "Fidye & Keffaret", icon: "🌲", href: "/tr/tools/fidyah-kaffarah" },
+  ],
+  id: [
+    { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
+    { title: "Konverter Hijriah", icon: "📅", href: "/id/tools/hijri-converter" },
+    { title: "Waktu Sholat", icon: "🕌", href: "/id/tools/prayer-times" },
+    { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
+    { title: "Kalkulator Zakat", icon: "💰", href: "/id/tools/zakat-calculator" },
+    { title: "Fidyah & Kafarat", icon: "🌲", href: "/id/tools/fidyah-kaffarah" },
+  ],
+  fr: [
+    { title: "Direction Qibla", icon: "🧭", href: "/fr/tools/qibla-direction" },
+    { title: "Convertisseur Hijri", icon: "📅", href: "/fr/tools/hijri-converter" },
+    { title: "Heures de Prière", icon: "🕌", href: "/fr/tools/prayer-times" },
+    { title: "Compteur Tasbih", icon: "📿", href: "/fr/tools/tasbeeh-counter" },
+    { title: "Calculatrice Zakat", icon: "💰", href: "/fr/tools/zakat-calculator" },
+    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/fr/tools/fidyah-kaffarah" },
+  ],
+};
+
+/* ══════════════════════════════════════════════════════════════
+   Client — الصفحة الرئيسية
+   ══════════════════════════════════════════════════════════════ */
+const LAST_LOCATION_KEY = "qibla_last_location_v3";
+const PRIVACY_KEY = "qibla_privacy_v1"; // "off" = لا تحفظ
+
+interface SavedLocation {
+  lat: number;
+  lng: number;
+  bearing: number;
+  cityKey?: string;
+  cityName?: string;
+  method: "gps" | "city" | "manual";
+  timestamp: number;
+  /** إذا كان الموقع من GPS، نحفظ نسخة مقربة (0.1° ≈ 11km) لحماية الخصوصية */
+  approx?: boolean;
+}
+
+export default function Client({ locale = "ar" }: { locale?: Locale }) {
   const [mode, setMode] = useState<Mode>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [errorHint, setErrorHint] = useState<"insecure" | "denied" | "timeout" | "unavailable" | "">("");
   const [userLat, setUserLat] = useState(0);
   const [userLng, setUserLng] = useState(0);
   const [bearing, setBearing] = useState(0);
@@ -879,132 +1590,678 @@ export default function Client({ locale = "ar" }: { locale?: "ar" | "en" | "tr" 
   const [manualLat, setManualLat] = useState("");
   const [manualLng, setManualLng] = useState("");
   const [showAR, setShowAR] = useState(false);
+  const [citySearch, setCitySearch] = useState("");
+  const [lastLocation, setLastLocation] = useState<SavedLocation | null>(null);
+  const [activeCityName, setActiveCityName] = useState<string>("");
+  const [savePrivacy, setSavePrivacy] = useState(true); // true = يحفظ, false = لا
 
-  const L = (ar: string, en: string, tr: string, id: string) => {
-    if (locale === "ar") return ar; if (locale === "tr") return tr; if (locale === "id") return id; return en;
-  };
+  const L = useMemo(() => makeL(locale), [locale]);
+  const dir = locale === "ar" ? "rtl" : "ltr";
+  const faqs = faqsByLocale[locale];
+  const seoContent = seoContentByLocale[locale];
+  const relatedTools = relatedToolsByLocale[locale];
 
-  const showResult = useCallback((lat: number, lng: number) => {
+  /* استرجاع الإعدادات والموقع الأخير */
+  useEffect(() => {
+    try {
+      const priv = localStorage.getItem(PRIVACY_KEY);
+      if (priv === "off") setSavePrivacy(false);
+      const raw = localStorage.getItem(LAST_LOCATION_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as SavedLocation;
+        if (Date.now() - parsed.timestamp < 30 * 24 * 60 * 60 * 1000) {
+          setLastLocation(parsed);
+        } else {
+          localStorage.removeItem(LAST_LOCATION_KEY);
+        }
+      }
+    } catch {}
+  }, []);
+
+  const togglePrivacy = useCallback(() => {
+    setSavePrivacy(v => {
+      const nv = !v;
+      try {
+        localStorage.setItem(PRIVACY_KEY, nv ? "" : "off");
+        if (!nv) localStorage.removeItem(LAST_LOCATION_KEY);
+      } catch {}
+      if (!nv) setLastLocation(null);
+      return nv;
+    });
+  }, []);
+
+  const clearSavedLocation = useCallback(() => {
+    try { localStorage.removeItem(LAST_LOCATION_KEY); } catch {}
+    setLastLocation(null);
+  }, []);
+
+  const saveLocation = useCallback((loc: SavedLocation) => {
+    if (!savePrivacy) return;
+    try {
+      // خصوصية: إذا GPS، نحفظ نسخة مقربة
+      const stored: SavedLocation = loc.method === "gps"
+        ? { ...loc, lat: Math.round(loc.lat * 10) / 10, lng: Math.round(loc.lng * 10) / 10, approx: true }
+        : loc;
+      localStorage.setItem(LAST_LOCATION_KEY, JSON.stringify(stored));
+      setLastLocation(stored);
+    } catch {}
+  }, [savePrivacy]);
+
+  const showResult = useCallback((lat: number, lng: number, opts: { method: "gps" | "city" | "manual"; cityKey?: string; cityName?: string; } = { method: "gps" }) => {
     const b = calcQiblaBearing(lat, lng);
-    setUserLat(lat); setUserLng(lng); setBearing(b); setShowAR(true);
+    setUserLat(lat);
+    setUserLng(lng);
+    setBearing(b);
+    setActiveCityName(opts.cityName || "");
+    // ما نفتحش الكاميرا فوراً — نعرض شاشة preflight (نقرة مستخدم مباشرة قبل getUserMedia)
+    setMode("preflight");
+    saveLocation({
+      lat, lng, bearing: b,
+      cityKey: opts.cityKey,
+      cityName: opts.cityName,
+      method: opts.method,
+      timestamp: Date.now(),
+    });
+  }, [saveLocation]);
+
+  const openCamera = useCallback(() => {
+    setShowAR(true);
   }, []);
 
   const handleGPS = () => {
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      setErrorMsg(L(
+        "تحديد الموقع يتطلب اتصالاً آمناً (HTTPS).",
+        "Geolocation requires a secure (HTTPS) connection.",
+        "Konum HTTPS bağlantı gerektirir.",
+        "Geolokasi memerlukan koneksi HTTPS.",
+        "La géolocalisation nécessite HTTPS."
+      ));
+      setErrorHint("insecure");
+      setMode("error");
+      return;
+    }
     if (!navigator.geolocation) {
-      setErrorMsg(L("متصفحك لا يدعم تحديد الموقع الجغرافي", "Your browser doesn't support geolocation", "Tarayıcınız konum belirlemeyi desteklemiyor", "Browser Anda tidak mendukung geolokasi"));
-      setMode("error"); return;
+      setErrorMsg(L(
+        "متصفحك لا يدعم تحديد الموقع الجغرافي.",
+        "Your browser doesn't support geolocation.",
+        "Tarayıcınız konum belirlemeyi desteklemiyor.",
+        "Browser Anda tidak mendukung geolokasi.",
+        "Votre navigateur ne supporte pas la géolocalisation."
+      ));
+      setErrorHint("unavailable");
+      setMode("error");
+      return;
     }
     setMode("locating");
     navigator.geolocation.getCurrentPosition(
-      (pos) => showResult(pos.coords.latitude, pos.coords.longitude),
-      () => { setErrorMsg(L("تعذر تحديد موقعك. تأكد أن GPS مفعل.", "Could not determine your location. Make sure GPS is enabled.", "Konumunuz belirlenemedi. GPS'in açık olduğundan emin olun.", "Lokasi tidak dapat ditentukan. Pastikan GPS aktif.")); setMode("error"); },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      (pos) => showResult(pos.coords.latitude, pos.coords.longitude, { method: "gps" }),
+      (err) => {
+        let hint: typeof errorHint = "";
+        let msg = "";
+        if (err.code === err.PERMISSION_DENIED) {
+          hint = "denied";
+          msg = L(
+            "رفضت متصفحك مشاركة الموقع. اسمح به من إعدادات الموقع، أو اختر مدينة بدلاً من GPS.",
+            "You denied location sharing. Allow it in site settings, or pick a city instead of GPS.",
+            "Konum reddedildi. İzin verin veya şehir seçin.",
+            "Lokasi ditolak. Izinkan atau pilih kota.",
+            "Localisation refusée. Autorisez-la ou choisissez une ville."
+          );
+        } else if (err.code === err.TIMEOUT) {
+          hint = "timeout";
+          msg = L(
+            "انتهت مهلة تحديد الموقع. جرب مرة أخرى أو اختر مدينة.",
+            "Location timed out. Try again or pick a city.",
+            "Zaman aşımı. Tekrar deneyin veya şehir seçin.",
+            "Waktu habis. Coba lagi atau pilih kota.",
+            "Délai dépassé. Réessayez ou choisissez une ville."
+          );
+        } else {
+          hint = "unavailable";
+          msg = L(
+            "تعذر تحديد موقعك. تأكد أن GPS مفعل، أو اختر مدينة.",
+            "Could not determine your location. Make sure GPS is enabled, or pick a city.",
+            "Konumunuz belirlenemedi.",
+            "Lokasi tidak dapat ditentukan.",
+            "Impossible de déterminer votre position."
+          );
+        }
+        setErrorMsg(msg);
+        setErrorHint(hint);
+        setMode("error");
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
     );
   };
 
-  const handleCitySelect = () => { if (!selectedCity) return; const city = CITIES[selectedCity]; if (city) showResult(city.lat, city.lng); };
-  const handleManual = () => {
-    const lat = parseFloat(manualLat); const lng = parseFloat(manualLng);
-    if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-      setErrorMsg(L("إحداثيات غير صحيحة", "Invalid coordinates", "Geçersiz koordinatlar", "Koordinat tidak valid")); setMode("error"); return;
-    }
-    showResult(lat, lng);
+  const handleCitySelect = () => {
+    if (!selectedCity) return;
+    const city = CITIES[selectedCity];
+    if (city) showResult(city.lat, city.lng, {
+      method: "city",
+      cityKey: selectedCity,
+      cityName: locale === "ar" ? city.ar : (city.en || city.ar),
+    });
   };
-  const resetAll = () => { setMode("idle"); setErrorMsg(""); setSelectedCountry(""); setSelectedCity(""); setManualLat(""); setManualLng(""); };
 
+  const handleManual = () => {
+    const lat = parseFloat(manualLat);
+    const lng = parseFloat(manualLng);
+    if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      setErrorMsg(L("إحداثيات غير صحيحة", "Invalid coordinates", "Geçersiz koordinatlar", "Koordinat tidak valid", "Coordonnées invalides"));
+      setErrorHint("");
+      setMode("error");
+      return;
+    }
+    showResult(lat, lng, { method: "manual" });
+  };
+
+  const resumeLast = () => {
+    if (!lastLocation) return;
+    showResult(lastLocation.lat, lastLocation.lng, {
+      method: lastLocation.method,
+      cityKey: lastLocation.cityKey,
+      cityName: lastLocation.cityName,
+    });
+  };
+
+  const resetAll = () => {
+    setMode("idle");
+    setErrorMsg("");
+    setErrorHint("");
+    setSelectedCountry("");
+    setSelectedCity("");
+    setManualLat("");
+    setManualLng("");
+    setCitySearch("");
+  };
+
+  /* بحث المدن مع تطبيع العربية + إظهار الدولة */
+  const filteredCities = useMemo(() => {
+    if (!citySearch.trim()) {
+      return selectedCountry
+        ? COUNTRIES[selectedCountry].cities.map(k => ({ key: k, ...CITIES[k] }))
+        : [];
+    }
+    const q = normalize(citySearch);
+    // ترتيب النتائج: تطابق من البداية أعلى، ثم بحسب تكرار الأحرف
+    const results: Array<{ key: string; info: CityInfo; score: number }> = [];
+    for (const [key, c] of Object.entries(CITIES)) {
+      const arN = normalize(c.ar);
+      const enN = normalize(c.en || "");
+      const altN = (c.alt || []).map(normalize);
+      const keyN = key.toLowerCase();
+
+      let score = 0;
+      if (arN === q || enN === q) score = 100;
+      else if (arN.startsWith(q) || enN.startsWith(q) || keyN.startsWith(q)) score = 80;
+      else if (arN.includes(q) || enN.includes(q) || keyN.includes(q)) score = 60;
+      else if (altN.some(a => a.includes(q))) score = 50;
+
+      if (score > 0) results.push({ key, info: c, score });
+    }
+    results.sort((a, b) => b.score - a.score);
+    return results.slice(0, 20).map(r => ({ key: r.key, ...r.info }));
+  }, [citySearch, selectedCountry]);
+
+  /* JSON-LD Schema — نُبقيه هنا كنسخة احتياطية لكن الأفضل نقله إلى page.tsx على الخادم.
+     نتجنب aggregateRating غير الحقيقي. */
+  const jsonLd = useMemo(() => {
+    const softwareApp = {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": L("كاميرا اتجاه القبلة", "Qibla Camera Finder", "Kıble Kamerası", "Kamera Arah Kiblat", "Caméra de Direction Qibla"),
+      "description": L(
+        "أداة مجانية لتحديد اتجاه القبلة عبر الواقع المعزز والكاميرا مع تصحيح الانحراف المغناطيسي.",
+        "Free tool that overlays Qibla direction on your live camera view, with local magnetic declination correction.",
+        "Canlı kamera üzerinde Kıble yönünü gösteren ücretsiz araç.",
+        "Alat gratis untuk menampilkan arah kiblat pada kamera langsung.",
+        "Outil gratuit affichant la direction de la Qibla sur la caméra."
+      ),
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "iOS 13+, Android 8+",
+      "browserRequirements": "Requires JavaScript, Camera, DeviceOrientation API",
+      "inLanguage": locale,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        L("عرض القبلة بالواقع المعزز", "AR Qibla overlay", "AR ile Kıble", "AR Kiblat", "Qibla en AR"),
+        L("+150 مدينة", "150+ cities", "150+ şehir", "150+ kota", "150+ villes"),
+        L("GPS وإدخال يدوي", "GPS and manual input", "GPS ve manuel", "GPS dan manual", "GPS et manuel"),
+        L("تصحيح الانحراف المغناطيسي", "Magnetic declination correction", "Manyetik sapma düzeltmesi", "Koreksi deklinasi", "Correction de déclinaison"),
+        L("مشاركة لقطة", "Snapshot sharing", "Ekran görüntüsü paylaşımı", "Berbagi tangkapan layar", "Partage capture"),
+      ]
+    };
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": locale,
+      "mainEntity": faqs.map(f => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+      }))
+    };
+    const howTo = {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "inLanguage": locale,
+      "name": L("كيفية استخدام كاميرا القبلة", "How to use Qibla Camera", "Kıble Kamerası nasıl kullanılır", "Cara menggunakan Kamera Kiblat", "Comment utiliser la Caméra Qibla"),
+      "totalTime": "PT2M",
+      "supply": [{ "@type": "HowToSupply", "name": L("هاتف بكاميرا وحساس بوصلة", "Phone with camera & compass sensor", "Kameralı ve pusulalı telefon", "Ponsel berkamera dan kompas", "Téléphone avec caméra et boussole") }],
+      "step": [
+        { "@type": "HowToStep", "name": L("تحديد الموقع", "Set location", "Konum ayarla", "Atur lokasi", "Définir la position"), "text": L("اختر GPS أو مدينتك أو أدخل الإحداثيات يدوياً", "Choose GPS, your city, or enter coordinates manually", "GPS, şehir veya manuel koordinat", "Pilih GPS, kota, atau manual", "GPS, ville ou coordonnées") },
+        { "@type": "HowToStep", "name": L("السماح بالكاميرا والاتجاه", "Allow camera & orientation", "Kamera ve sensör izni", "Izin kamera dan sensor", "Autoriser caméra et capteur"), "text": L("انقر زر بدء الكاميرا ثم اسمح بالوصول", "Tap the start camera button and grant access", "Kamera başlat butonuna dokunun", "Ketuk mulai kamera lalu izinkan", "Touchez démarrer et autorisez") },
+        { "@type": "HowToStep", "name": L("توجيه الجهاز", "Point device", "Cihazı yönlendirin", "Arahkan perangkat", "Orientez l'appareil"), "text": L("اتبع السهم لتدوير الهاتف حتى تظهر الكعبة", "Follow the arrow to rotate until the Kaaba appears", "Kabe görünene kadar oku takip edin", "Ikuti panah hingga Ka'bah muncul", "Suivez la flèche jusqu'à voir la Kaaba") },
+      ]
+    };
+    return [softwareApp, faqSchema, howTo];
+  }, [L, locale, faqs]);
+
+  /* ══════════════════════════ Render ══════════════════════════ */
   if (showAR) {
-    return <ARCamera lat={userLat} lng={userLng} bearing={bearing} onBack={() => setShowAR(false)} locale={locale} />;
+    return (
+      <ARCamera
+        lat={userLat}
+        lng={userLng}
+        bearing={bearing}
+        onBack={() => { setShowAR(false); setMode("idle"); }}
+        locale={locale}
+        cityName={activeCityName}
+      />
+    );
   }
 
-  const dir = locale === "ar" ? "rtl" : "ltr";
-
   return (
-    <div className="max-w-[760px] mx-auto" dir={dir}>
-      <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">{L("📸 اتجاه القبلة بالكاميرا", "📸 Qibla Camera Finder", "📸 Kamera ile Kıble Yönü", "📸 Arah Kiblat dengan Kamera")}</h1>
-        <p className="text-sm text-gray-500 mb-6">{L("وجّه كاميرتك نحو القبلة وشاهد الكعبة!", "Point your camera toward Qibla and see the Kaaba!", "Kameranızı Kıble'ye doğrultun ve Kabe'yi görün!", "Arahkan kamera ke kiblat dan lihat Ka'bah!")}</p>
+    <>
+      {/* JSON-LD — يُفضّل أن يُنقل إلى page.tsx (server) لتحسين الفهرسة */}
+      {jsonLd.map((s, i) => (
+        <Script
+          key={i}
+          id={`qibla-jsonld-${i}`}
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+        />
+      ))}
 
-        {mode === "idle" && (
-          <div className="space-y-4">
-            <p className="text-sm font-semibold text-gray-700 mb-2">{L("اختر طريقة تحديد موقعك:", "Choose how to set your location:", "Konumunuzu nasıl ayarlayacaksınız:", "Pilih cara mengatur lokasi Anda:")}</p>
-            <button onClick={handleGPS} className="w-full flex items-center gap-4 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-right">
-              <span className="text-2xl">📍</span>
-              <div><p className="font-bold">{L("GPS تلقائي", "Auto GPS", "Otomatik GPS", "GPS Otomatis")}</p><p className="text-xs opacity-80">{L("الأدق — يستخدم موقعك الحقيقي", "Most accurate — uses your real location", "En doğru — gerçek konumunuzu kullanır", "Paling akurat — gunakan lokasi nyata")}</p></div>
-            </button>
-            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-right">
-              <span className="text-2xl">🏙️</span>
-              <div><p className="font-bold">{L("اختيار مدينة", "Select city", "Şehir seç", "Pilih kota")}</p><p className="text-xs opacity-80">{L("من قائمة 30+ مدينة", "From 30+ cities list", "30+'dan fazla şehir", "30+ kota tersedia")}</p></div>
-            </button>
-            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-right">
-              <span className="text-2xl">📐</span>
-              <div><p className="font-bold">{L("إدخال الإحداثيات", "Manual coordinates", "Manuel koordinat", "Koordinat manual")}</p><p className="text-xs opacity-80">{L("أدخل خط العرض وخط الطول", "Enter latitude and longitude", "Enlem ve boylam girin", "Masukkan lintang dan bujur")}</p></div>
-            </button>
-          </div>
-        )}
+      <div className="max-w-[760px] mx-auto" dir={dir} lang={locale}>
+        <main className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 mb-6">
+          <header className="mb-6">
+            <h1 className="text-2xl md:text-3xl font-extrabold mb-2 bg-gradient-to-r from-purple-700 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
+              📸 {L("اتجاه القبلة بالكاميرا بدون تحميل", "Qibla Camera — No Download", "Kameralı Kıble Yönü — İndirmeden", "Arah Kiblat Kamera — Tanpa Download", "Direction Qibla par Caméra — Sans Téléchargement")}
+            </h1>
+            <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+              {L(
+                "وجّه كاميرتك نحو القبلة. الأداة تعرض شارة \"تقريبي\" أو \"جيد\" أو \"ممتاز\" حسب جودة حساس جهازك.",
+                "Point your camera toward Qibla. The tool shows an Approximate / Good / Excellent badge based on your device sensor quality.",
+                "Kameranızı Kıble yönüne çevirin. Sensör kalitesine göre bir doğruluk rozeti gösterilir.",
+                "Arahkan kamera ke kiblat. Lencana akurasi ditampilkan sesuai kualitas sensor.",
+                "Orientez votre caméra vers la Qibla. Un badge indique la qualité selon vos capteurs."
+              )}
+            </p>
+          </header>
 
-        {mode === "city" && (
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{L("الدولة:", "Country:", "Ülke:", "Negara:")}</label>
-              <select value={selectedCountry} onChange={(e) => { setSelectedCountry(e.target.value); setSelectedCity(""); }} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-green-500 outline-none">
-                <option value="">{L("اختر الدولة...", "Select country...", "Ülke seç...", "Pilih negara...")}</option>
-                {Object.entries(COUNTRIES).map(([code, c]) => (<option key={code} value={code}>{c.ar}</option>))}
-              </select>
+          {/* استئناف آخر موقع + حذف */}
+          {mode === "idle" && lastLocation && (
+            <div className="mb-4 flex items-center gap-2">
+              <button
+                onClick={resumeLast}
+                className="flex-1 flex items-center gap-3 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-2 border-emerald-200 rounded-xl px-4 py-3 transition-all active:scale-[0.98]"
+              >
+                <span className="text-2xl" aria-hidden="true">↩️</span>
+                <div className="flex-1 text-start">
+                  <p className="text-sm font-bold text-emerald-800">
+                    {L("متابعة الاتجاه السابق", "Resume last session", "Son oturuma devam et", "Lanjutkan sesi terakhir", "Reprendre")}
+                  </p>
+                  <p className="text-xs text-emerald-600 mt-0.5">
+                    {lastLocation.cityName || `${lastLocation.lat.toFixed(2)}°, ${lastLocation.lng.toFixed(2)}°`}
+                    {" · "}
+                    {lastLocation.bearing.toFixed(1)}°
+                    {lastLocation.approx && ` · ${L("(مقرّب)", "(approx)", "(yaklaşık)", "(perkiraan)", "(approx.)")}`}
+                  </p>
+                </div>
+                <span className="text-emerald-500 font-bold" aria-hidden="true">→</span>
+              </button>
+              <button
+                onClick={clearSavedLocation}
+                className="text-xs text-gray-500 hover:text-red-600 underline px-2"
+                aria-label={L("حذف الموقع المحفوظ", "Delete saved location", "Kaydedilen konumu sil", "Hapus lokasi tersimpan", "Supprimer la position enregistrée")}
+              >
+                {L("حذف", "Delete", "Sil", "Hapus", "Effacer")}
+              </button>
             </div>
-            {selectedCountry && <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">{L("المدينة:", "City:", "Şehir:", "Kota:")}</label>
-              <select value={selectedCity} onChange={(e) => setSelectedCity(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-green-500 outline-none">
-                <option value="">{L("اختر المدينة...", "Select city...", "Şehir seç...", "Pilih kota...")}</option>
-                {COUNTRIES[selectedCountry]?.cities.map((key) => (<option key={key} value={key}>{CITIES[key].ar}</option>))}
-              </select>
-            </div>}
-            <div className="flex gap-3">
-              <button onClick={handleCitySelect} disabled={!selectedCity} className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">{L("فتح الكاميرا", "Open Camera", "Kamerayı Aç", "Buka Kamera")}</button>
-              <button onClick={resetAll} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl">{L("رجوع", "Back", "Geri", "Kembali")}</button>
+          )}
+
+          {mode === "idle" && (
+            <div className="space-y-3">
+              <p className="text-sm font-semibold text-gray-700 mb-2">
+                {L("اختر طريقة تحديد موقعك:", "Choose location method:", "Konum yöntemi:", "Metode lokasi:", "Méthode de localisation :")}
+              </p>
+
+              <button
+                onClick={handleGPS}
+                className="w-full flex items-center gap-4 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold px-5 py-4 rounded-xl transition-all active:scale-[0.98] shadow-sm hover:shadow-lg text-start"
+              >
+                <span className="text-3xl" aria-hidden="true">📍</span>
+                <div className="flex-1">
+                  <p className="font-bold">{L("GPS تلقائي", "Auto GPS", "Otomatik GPS", "GPS Otomatis", "GPS Auto")}</p>
+                  <p className="text-xs opacity-90">{L("الأدق — يستخدم موقعك الحقيقي", "Most accurate — real location", "En doğru", "Paling akurat", "Le plus précis")}</p>
+                </div>
+                <span className="text-2xl opacity-70" aria-hidden="true">→</span>
+              </button>
+
+              <button
+                onClick={() => setMode("city")}
+                className="w-full flex items-center gap-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold px-5 py-4 rounded-xl transition-all active:scale-[0.98] shadow-sm hover:shadow-lg text-start"
+              >
+                <span className="text-3xl" aria-hidden="true">🏙️</span>
+                <div className="flex-1">
+                  <p className="font-bold">{L("اختيار مدينة", "Select city", "Şehir seç", "Pilih kota", "Sélectionner ville")}</p>
+                  <p className="text-xs opacity-90">{L("من قائمة +150 مدينة", "From 150+ cities", "150+ şehir", "150+ kota", "150+ villes")}</p>
+                </div>
+                <span className="text-2xl opacity-70" aria-hidden="true">→</span>
+              </button>
+
+              <button
+                onClick={() => setMode("manual")}
+                className="w-full flex items-center gap-4 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-bold px-5 py-4 rounded-xl transition-all active:scale-[0.98] shadow-sm hover:shadow-lg text-start"
+              >
+                <span className="text-3xl" aria-hidden="true">📐</span>
+                <div className="flex-1">
+                  <p className="font-bold">{L("إدخال الإحداثيات", "Manual coordinates", "Manuel koordinat", "Koordinat manual", "Coordonnées manuelles")}</p>
+                  <p className="text-xs opacity-90">{L("خط العرض وخط الطول", "Latitude and longitude", "Enlem/boylam", "Lintang/bujur", "Latitude/longitude")}</p>
+                </div>
+                <span className="text-2xl opacity-70" aria-hidden="true">→</span>
+              </button>
+
+              {/* إعداد الخصوصية */}
+              <div className="mt-4 flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+                <div className="text-xs text-gray-700 flex-1 leading-relaxed">
+                  <p className="font-semibold">
+                    🔒 {L("الخصوصية", "Privacy", "Gizlilik", "Privasi", "Confidentialité")}
+                  </p>
+                  <p className="mt-0.5">
+                    {savePrivacy
+                      ? L("سيُحفظ موقعك محلياً فقط (GPS يُقرّب) لمدة 30 يوم.", "Location saved locally only (GPS is rounded) for 30 days.", "Konum yalnızca yerel olarak, yuvarlanarak 30 gün saklanır.", "Lokasi disimpan lokal (dibulatkan) 30 hari.", "Position stockée localement (arrondie) pendant 30 jours.")
+                      : L("لا يتم حفظ موقعك.", "Location is not saved.", "Konum kaydedilmiyor.", "Lokasi tidak disimpan.", "La position n'est pas enregistrée.")
+                    }
+                  </p>
+                </div>
+                <label className="ml-3 rtl:mr-3 rtl:ml-0 inline-flex items-center cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={savePrivacy}
+                    onChange={togglePrivacy}
+                    className="sr-only peer"
+                  />
+                  <div className="w-11 h-6 bg-gray-300 peer-checked:bg-emerald-500 rounded-full relative transition-colors">
+                    <span className={`absolute top-0.5 ${savePrivacy ? (dir === "rtl" ? "right-0.5" : "left-[calc(100%-1.375rem)]") : (dir === "rtl" ? "right-[calc(100%-1.375rem)]" : "left-0.5")} w-5 h-5 bg-white rounded-full shadow transition-all`} />
+                  </div>
+                </label>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {mode === "manual" && (
-          <div className="space-y-4">
-            <div><label className="block text-sm font-semibold text-gray-700 mb-2">Latitude:</label><input type="number" step="any" value={manualLat} onChange={(e) => setManualLat(e.target.value)} placeholder="مثال: 30.0444" className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none" /></div>
-            <div><label className="block text-sm font-semibold text-gray-700 mb-2">Longitude:</label><input type="number" step="any" value={manualLng} onChange={(e) => setManualLng(e.target.value)} placeholder="مثال: 31.2357" className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none" /></div>
-            <div className="flex gap-3">
-              <button onClick={handleManual} disabled={!manualLat || !manualLng} className="flex-1 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">{L("فتح الكاميرا", "Open Camera", "Kamerayı Aç", "Buka Kamera")}</button>
-              <button onClick={resetAll} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl">{L("رجوع", "Back", "Geri", "Kembali")}</button>
+          {mode === "city" && (
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2" htmlFor="city-search">
+                  🔍 {L("ابحث عن مدينتك:", "Search your city:", "Şehir ara:", "Cari kota:", "Rechercher :")}
+                </label>
+                <input
+                  id="city-search"
+                  type="search"
+                  value={citySearch}
+                  onChange={(e) => setCitySearch(e.target.value)}
+                  placeholder={L("مثال: القاهرة، دبي، لندن...", "e.g. Cairo, Dubai, London...", "Örn: İstanbul...", "Contoh: Jakarta...", "Ex: Paris...")}
+                  className="w-full border-2 border-gray-200 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
+                  autoComplete="off"
+                />
+              </div>
+
+              {!citySearch && (
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2" htmlFor="country-select">
+                    🌍 {L("أو اختر الدولة:", "Or select country:", "Ülke seç:", "Pilih negara:", "Pays :")}
+                  </label>
+                  <select
+                    id="country-select"
+                    value={selectedCountry}
+                    onChange={(e) => { setSelectedCountry(e.target.value); setSelectedCity(""); }}
+                    className="w-full border-2 border-gray-200 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm bg-white outline-none transition-colors"
+                  >
+                    <option value="">{L("-- اختر الدولة --", "-- Select country --", "-- Ülke --", "-- Negara --", "-- Pays --")}</option>
+                    {Object.entries(COUNTRIES).map(([code, c]) => (
+                      <option key={code} value={code}>
+                        {locale === "ar" ? c.ar : c.en}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {filteredCities.length > 0 && (
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    {L("اختر المدينة:", "Select city:", "Şehir:", "Kota:", "Ville :")}
+                  </label>
+                  <div className="max-h-64 overflow-y-auto border-2 border-gray-200 rounded-xl divide-y divide-gray-100">
+                    {filteredCities.map((c) => {
+                      const countryName = COUNTRIES[c.country] ? (locale === "ar" ? COUNTRIES[c.country].ar : COUNTRIES[c.country].en) : "";
+                      return (
+                        <button
+                          key={c.key}
+                          onClick={() => setSelectedCity(c.key)}
+                          className={`w-full text-start px-4 py-3 hover:bg-emerald-50 transition-colors flex items-center gap-3 ${selectedCity === c.key ? "bg-emerald-100 font-bold" : ""}`}
+                        >
+                          <span className="text-lg" aria-hidden="true">📍</span>
+                          <div className="flex-1">
+                            <span className="text-sm">{locale === "ar" ? c.ar : (c.en || c.ar)}</span>
+                            {countryName && <span className="text-xs text-gray-500 mx-2">— {countryName}</span>}
+                            <span className="text-xs text-gray-400 block">{c.lat.toFixed(2)}°, {c.lng.toFixed(2)}°</span>
+                          </div>
+                          {selectedCity === c.key && <span className="text-emerald-500" aria-hidden="true">✓</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {citySearch && filteredCities.length === 0 && (
+                <p className="text-center text-gray-500 text-sm py-6">
+                  {L("لم يتم العثور على نتائج", "No results found", "Sonuç yok", "Tidak ditemukan", "Aucun résultat")}
+                </p>
+              )}
+
+              <div className="flex gap-3 pt-2">
+                <button
+                  onClick={handleCitySelect}
+                  disabled={!selectedCity}
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors active:scale-[0.98]"
+                >
+                  ▶️ {L("متابعة", "Continue", "Devam", "Lanjut", "Continuer")}
+                </button>
+                <button
+                  onClick={resetAll}
+                  className="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors"
+                >
+                  {L("رجوع", "Back", "Geri", "Kembali", "Retour")}
+                </button>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {mode === "locating" && (
-          <div className="text-center py-10">
-            <div className="inline-block w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4" />
-            <p className="text-gray-600 font-semibold">{L("جاري تحديد موقعك...", "Detecting your location...", "Konumunuz belirleniyor...", "Mendeteksi lokasi...")}</p>
-          </div>
-        )}
+          {mode === "manual" && (
+            <div className="space-y-4">
+              <div>
+                <label htmlFor="lat-input" className="block text-sm font-semibold text-gray-700 mb-2">
+                  {L("خط العرض (Latitude):", "Latitude:", "Enlem:", "Lintang:", "Latitude :")}
+                </label>
+                <input
+                  id="lat-input"
+                  type="number"
+                  step="any"
+                  min="-90"
+                  max="90"
+                  value={manualLat}
+                  onChange={(e) => setManualLat(e.target.value)}
+                  placeholder="30.0444"
+                  className="w-full border-2 border-gray-200 focus:border-amber-500 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
+                  inputMode="decimal"
+                />
+                <p className="text-xs text-gray-500 mt-1">{L("من -90 إلى 90", "From -90 to 90", "-90 ile 90 arası", "-90 hingga 90", "-90 à 90")}</p>
+              </div>
+              <div>
+                <label htmlFor="lng-input" className="block text-sm font-semibold text-gray-700 mb-2">
+                  {L("خط الطول (Longitude):", "Longitude:", "Boylam:", "Bujur:", "Longitude :")}
+                </label>
+                <input
+                  id="lng-input"
+                  type="number"
+                  step="any"
+                  min="-180"
+                  max="180"
+                  value={manualLng}
+                  onChange={(e) => setManualLng(e.target.value)}
+                  placeholder="31.2357"
+                  className="w-full border-2 border-gray-200 focus:border-amber-500 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
+                  inputMode="decimal"
+                />
+                <p className="text-xs text-gray-500 mt-1">{L("من -180 إلى 180", "From -180 to 180", "-180 ile 180", "-180 hingga 180", "-180 à 180")}</p>
+              </div>
+              <div className="flex gap-3 pt-2">
+                <button
+                  onClick={handleManual}
+                  disabled={!manualLat || !manualLng}
+                  className="flex-1 bg-amber-600 hover:bg-amber-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors active:scale-[0.98]"
+                >
+                  ▶️ {L("متابعة", "Continue", "Devam", "Lanjut", "Continuer")}
+                </button>
+                <button
+                  onClick={resetAll}
+                  className="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors"
+                >
+                  {L("رجوع", "Back", "Geri", "Kembali", "Retour")}
+                </button>
+              </div>
+            </div>
+          )}
 
-        {mode === "error" && (
-          <div className="text-center py-6">
-            <p className="text-red-600 font-semibold mb-4">⚠️ {errorMsg}</p>
-            <button onClick={resetAll} className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl transition-colors">🔄 {L("حاول مرة أخرى", "Try Again", "Tekrar Dene", "Coba Lagi")}</button>
-          </div>
-        )}
+          {/* شاشة preflight — نطلب نقرة صريحة قبل تشغيل الكاميرا */}
+          {mode === "preflight" && (
+            <div className="text-center py-6" role="dialog" aria-labelledby="preflight-title">
+              <div className="text-5xl mb-3" aria-hidden="true">📷</div>
+              <h2 id="preflight-title" className="text-lg font-bold text-gray-800 mb-2">
+                {L("جاهز لبدء الكاميرا", "Ready to start the camera", "Kamerayı başlatmaya hazır", "Siap memulai kamera", "Prêt à démarrer la caméra")}
+              </h2>
+              <p className="text-sm text-gray-600 mb-2">
+                {L(
+                  `اتجاه القبلة من موقعك: ${bearing.toFixed(1)}° من الشمال الجغرافي.`,
+                  `Qibla bearing from your location: ${bearing.toFixed(1)}° from true north.`,
+                  `Konumunuzdan Kıble açısı: ${bearing.toFixed(1)}°.`,
+                  `Sudut kiblat dari lokasi Anda: ${bearing.toFixed(1)}°.`,
+                  `Angle de la Qibla depuis votre position : ${bearing.toFixed(1)}°.`
+                )}
+              </p>
+              <p className="text-xs text-gray-500 mb-6 max-w-md mx-auto leading-relaxed">
+                {L(
+                  "سنطلب إذن الكاميرا ومستشعر الاتجاه. يمكنك أيضاً استخدام الوضع الرقمي بدون كاميرا.",
+                  "We'll ask for camera and orientation sensor permission. You can also use the numeric mode without a camera.",
+                  "Kamera ve sensör izni istenecek. Kamerasız sayısal mod da kullanabilirsiniz.",
+                  "Kami akan meminta izin kamera dan sensor. Anda juga bisa memakai mode numerik tanpa kamera.",
+                  "Nous demanderons l'accès à la caméra et au capteur. Un mode numérique est aussi disponible."
+                )}
+              </p>
+              <div className="flex flex-col gap-3 max-w-xs mx-auto">
+                <button
+                  onClick={openCamera}
+                  className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white font-bold px-6 py-3 rounded-xl transition-colors active:scale-[0.98] shadow-md"
+                  autoFocus
+                >
+                  📸 {L("بدء الكاميرا", "Start Camera", "Kamerayı Başlat", "Mulai Kamera", "Démarrer la caméra")}
+                </button>
+                <div className="text-sm text-gray-700 py-2 px-3 bg-gray-50 rounded-lg">
+                  {L("أو استخدم بوصلة عادية للتوجه إلى:", "Or use a physical compass to point to:", "Fiziksel pusula ile hizalayın:", "Gunakan kompas fisik ke:", "Ou utilisez une boussole physique vers :")}
+                  <span className="font-bold text-lg block mt-1 text-purple-700">{bearing.toFixed(1)}°</span>
+                  <a
+                    href={locale === "ar" ? "/tools/qibla-direction" : `/${locale}/tools/qibla-direction`}
+                    className="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-purple-600 hover:text-purple-800 underline decoration-purple-300 hover:decoration-purple-600 transition-colors"
+                  >
+                    🧭 {L("بوصلة القبلة الرقمية", "Digital Qibla Compass", "Dijital Kıble Pusulası", "Kompas Kiblat Digital", "Boussole Qibla Numérique")} →
+                  </a>
+                </div>
+                <button
+                  onClick={resetAll}
+                  className="text-sm text-gray-600 hover:text-gray-800 underline"
+                >
+                  {L("اختيار موقع مختلف", "Choose a different location", "Farklı konum seç", "Pilih lokasi lain", "Autre position")}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {mode === "locating" && (
+            <div className="text-center py-12" role="status" aria-live="polite">
+              <div className="inline-block w-14 h-14 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4" aria-hidden="true" />
+              <p className="text-gray-700 font-semibold">
+                {L("جاري تحديد موقعك...", "Detecting your location...", "Konum belirleniyor...", "Mendeteksi lokasi...", "Détection en cours...")}
+              </p>
+              <p className="text-gray-500 text-xs mt-2">
+                {L("قد يستغرق ذلك بضع ثوانٍ", "This may take a few seconds", "Birkaç saniye sürebilir", "Mungkin memerlukan beberapa detik", "Peut prendre quelques secondes")}
+              </p>
+            </div>
+          )}
+
+          {mode === "error" && (
+            <div className="text-center py-8">
+              <div className="text-5xl mb-3" aria-hidden="true">
+                {errorHint === "insecure" ? "🔒" : errorHint === "denied" ? "🚫" : errorHint === "timeout" ? "⏱️" : "⚠️"}
+              </div>
+              <p className="text-red-600 font-semibold mb-4 max-w-md mx-auto leading-relaxed">{errorMsg}</p>
+              <div className="flex flex-col gap-2 items-center">
+                <button
+                  onClick={() => { setMode("city"); setErrorMsg(""); setErrorHint(""); }}
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl transition-colors active:scale-[0.98]"
+                >
+                  🏙️ {L("استخدم مدينة بدلاً من GPS", "Use a city instead of GPS", "GPS yerine şehir kullan", "Gunakan kota alih-alih GPS", "Utiliser une ville plutôt que GPS")}
+                </button>
+                <button
+                  onClick={resetAll}
+                  className="text-sm text-blue-600 hover:text-blue-700 underline"
+                >
+                  🔄 {L("العودة للبداية", "Back to start", "Başa dön", "Kembali ke awal", "Retour au début")}
+                </button>
+              </div>
+            </div>
+          )}
+        </main>
+
+        {/* دليل الاستخدام */}
+        <section
+          className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-5 mb-6"
+          aria-labelledby="how-it-works"
+        >
+          <h2 id="how-it-works" className="font-bold text-amber-900 text-lg mb-3 flex items-center gap-2">
+            <span aria-hidden="true">📖</span>
+            {L("كيف تعمل الأداة؟", "How does it work?", "Nasıl çalışır?", "Bagaimana cara kerjanya?", "Comment ça marche ?")}
+          </h2>
+          <ol className="text-sm text-amber-900 space-y-2 list-decimal list-inside marker:text-amber-600 marker:font-bold">
+            <li>{L("اختر موقعك (GPS، مدينة، أو إحداثيات يدوية)", "Select your location (GPS, city, or manual coordinates)", "Konumunuzu seçin", "Pilih lokasi Anda", "Choisissez votre position")}</li>
+            <li>{L("ستظهر شاشة تأكيد ثم انقر \"بدء الكاميرا\"", "A confirm screen appears — tap \"Start Camera\"", "Onay ekranından \"Kamerayı Başlat\"", "Layar konfirmasi lalu \"Mulai Kamera\"", "Écran de confirmation puis \"Démarrer la caméra\"")}</li>
+            <li>{L("اسمح بالوصول للكاميرا ومستشعر الاتجاه", "Grant camera & orientation sensor access", "Kamera ve sensör izni", "Berikan izin kamera dan sensor", "Autorisez la caméra")}</li>
+            <li>{L("راقب شارة الجودة (تقريبي/جيد/ممتاز) واتبع السهم الذهبي", "Watch the quality badge and follow the gold arrow", "Kalite rozetini takip edin", "Perhatikan lencana kualitas", "Suivez le badge de qualité")}</li>
+            <li>{L("عند ظهور الكعبة أنت متجه للقبلة (تقريباً)", "When the Kaaba appears you are (approximately) facing Qibla", "Kabe göründüğünde yaklaşık olarak Kıble'desiniz", "Saat Ka'bah muncul, Anda menghadap kiblat (kira-kira)", "Quand la Kaaba apparaît, vous êtes (approximativement) orienté vers la Qibla")}</li>
+          </ol>
+        </section>
+
+        {/* SEO content, FAQ, related tools */}
+        <SEOContent content={seoContent} lang={locale} />
+        <FAQSection faqs={faqs} lang={locale} />
+        <RelatedTools tools={relatedTools} />
+        <ShareButtons lang={locale} />
       </div>
-
-      <SEOContent content={seoContent} lang="fr" />
-      <FAQSection faqs={faqs} lang="fr" />
-      <RelatedTools tools={relatedTools} />
-      <ShareButtons lang="fr" />
-
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6">
-        <h2 className="font-bold text-amber-900 mb-2">{L("كيف تعمل؟", "How it works?", "Nasıl çalışır?", "Bagaimana cara kerjanya?")}</h2>
-        <ol className="text-sm text-amber-800 space-y-1 list-decimal list-inside">
-          <li>{L("اختر موقعك (GPS أو مدينة أو إحداثيات)", "Select your location (GPS, city, or coordinates)", "Konumunuzu seçin (GPS, şehir veya koordinatlar)", "Pilih lokasi (GPS, kota, atau koordinat)")}</li>
-          <li>{L("وجه كاميرا الهاتف الخلفية للأمام", "Point your rear camera forward", "Arka kamerayı ileri doğrultun", "Arahkan kamera belakang ke depan")}</li>
-          <li>{L("اتبع السهم لتدوير الهاتف نحو القبلة", "Follow the arrow to turn toward Qibla", "Kıble'ye dönmek için oku takip edin", "Ikuti panah untuk berputar ke kiblat")}</li>
-          <li>{L("عند الاتجاه الصحيح — تظهر الكعبة!", "When aligned — the Kaaba appears!", "Hizalandığında — Kabe görünür!", "Saat sejajar — Ka'bah muncul!")}</li>
-        </ol>
-      </div>
-    </div>
+    </>
   );
 }

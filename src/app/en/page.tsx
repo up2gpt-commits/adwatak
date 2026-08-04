@@ -96,7 +96,7 @@ const allTools = [
   { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator", desc: "Islamic inheritance (Faraid) distribution", cat: "Islamic Tools" },
   { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator", desc: "Annual 2.5% zakat obligation", cat: "Islamic Tools" },
   { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction", desc: "Find Qibla direction from your location", cat: "Islamic Tools" },
-  { title: "Qibla Camera AR", icon: "📸", href: "/en/tools/qibla-camera", desc: "See Qibla direction via camera AR", cat: "Islamic Tools" },
+  { title: "Qibla Direction by Camera — No Download", icon: "📸", href: "/en/tools/qibla-camera", desc: "Find Qibla direction via camera — no download", cat: "Islamic Tools" },
   { title: "Prayer Times", icon: "🕐", href: "/en/tools/prayer-times", desc: "Prayer times by your location", cat: "Islamic Tools" },
   { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter", desc: "Digital Tasbeeh for daily dhikr", cat: "Islamic Tools" },
   { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator", desc: "Calculate Umrah costs and step-by-step guide", cat: "Islamic Tools" },
