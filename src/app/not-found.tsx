@@ -31,7 +31,7 @@ export default function NotFound() {
         <p className="text-gray-500 mb-8 max-w-md">Sorry, the page you&apos;re looking for doesn&apos;t exist.</p>
         <div className="flex gap-4">
           <Link href="/en" className="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl no-underline hover:bg-blue-700 transition-colors">⬅️ Back to Home</Link>
-          <Link href="/tools" className="bg-gray-100 text-gray-700 font-semibold px-6 py-3 rounded-xl no-underline hover:bg-gray-200 transition-colors">🗂️ All Tools</Link>
+          <Link href="/en" className="bg-gray-100 text-gray-700 font-semibold px-6 py-3 rounded-xl no-underline hover:bg-gray-200 transition-colors">🗂️ All Tools</Link>
         </div>
       </div>
     );
@@ -58,7 +58,7 @@ export default function NotFound() {
       <p className="text-gray-500 mb-8 max-w-md">عذراً، الصفحة اللي بتدور عليها مش موجودة.</p>
       <div className="flex gap-4">
         <Link href="/" className="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl no-underline hover:bg-blue-700 transition-colors">⬅️ الرجوع للرئيسية</Link>
-        <Link href="/tools" className="bg-gray-100 text-gray-700 font-semibold px-6 py-3 rounded-xl no-underline hover:bg-gray-200 transition-colors">🗂️ كل الأدوات</Link>
+        <Link href="/" className="bg-gray-100 text-gray-700 font-semibold px-6 py-3 rounded-xl no-underline hover:bg-gray-200 transition-colors">🗂️ كل الأدوات</Link>
       </div>
     </div>
   );
