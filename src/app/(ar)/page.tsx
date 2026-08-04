@@ -16,7 +16,7 @@ const visualIcons = [
 export default function Home() {
   return (
     <SearchProvider>
-      {/* Hero — two-column layout */}
+      {/* Hero — premium two-column layout */}
       <section className="hero scroll-fade-in">
         <div className="hero-grid"></div>
         <div className="hero-orb-2"></div>
@@ -31,6 +31,20 @@ export default function Home() {
             <p>
               حاسبات مالية، أدوات إسلامية، محولات نصوص، مولدات، أدوات PDF والمزيد — كلها مجانية ١٠٠٪، بالعربي، وبدون أي تسجيل
             </p>
+
+            {/* CTA buttons */}
+            <div className="hero-cta">
+              <a href="#tools" className="btn-hero btn-hero-primary">
+                استكشف كل الأدوات
+                <svg className="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a href="/blog" className="btn-hero btn-hero-secondary">
+                تصفح المدونة
+              </a>
+            </div>
 
             {/* Trust Badges */}
             <div className="hero-badges">
@@ -65,12 +79,12 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Smart Search — between badges and tools list */}
-      <div className="mt-8 mb-4" data-scroll-target>
-        <SearchBar />
-      </div>
+        {/* Premium Search — inside hero, full width */}
+        <div className="mt-10 mb-2" data-scroll-target>
+          <SearchBar />
+        </div>
+      </section>
 
       {/* Featured / Popular Tools — hides automatically when search is active */}
       <FeaturedTools />

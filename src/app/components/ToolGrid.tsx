@@ -233,7 +233,7 @@ export default function ToolGrid() {
   const currentCat = displayFilter !== "all" ? categoryDescriptions[displayFilter] : null;
 
   return (
-    <div data-tools-section>
+    <div data-tools-section id="tools">
       {/* Category descriptions for SEO */}
       {currentCat && (
         <div className="max-w-[800px] mx-auto mb-6 p-6 bg-white rounded-2xl border border-gray-200">

@@ -17,59 +17,59 @@ const LANGUAGES = [
 // Category labels per language (same category keys for all)
 const CATEGORY_LABELS: Record<string, { key: string; label: string }[]> = {
   ar: [
-    { key: "financial", label: "💰 حاسبات مالية" },
-    { key: "text", label: "📝 أدوات نصية" },
-    { key: "image", label: "🖼️ أدوات الصور" },
-    { key: "pdf", label: "📄 أدوات PDF" },
-    { key: "converters", label: "🔄 محولات" },
-    { key: "generators", label: "⚡ مولدات" },
-    { key: "dev", label: "💻 تطوير ويب" },
-    { key: "islamic", label: "🕌 أدوات إسلامية" },
-    { key: "daily", label: "🌟 أخرى" },
+    { key: "financial", label: "حاسبات مالية" },
+    { key: "text", label: "أدوات نصية" },
+    { key: "image", label: "أدوات الصور" },
+    { key: "pdf", label: "أدوات PDF" },
+    { key: "converters", label: "محولات" },
+    { key: "generators", label: "مولدات" },
+    { key: "dev", label: "تطوير ويب" },
+    { key: "islamic", label: "أدوات إسلامية" },
+    { key: "daily", label: "أخرى" },
   ],
   en: [
-    { key: "financial", label: "💰 Financial" },
-    { key: "text", label: "📝 Text Tools" },
-    { key: "image", label: "🖼️ Image Tools" },
-    { key: "pdf", label: "📄 PDF Tools" },
-    { key: "converters", label: "🔄 Converters" },
-    { key: "generators", label: "⚡ Generators" },
-    { key: "dev", label: "💻 Dev Tools" },
-    { key: "islamic", label: "🕌 Islamic Tools" },
-    { key: "daily", label: "🌟 Other" },
+    { key: "financial", label: "Financial" },
+    { key: "text", label: "Text Tools" },
+    { key: "image", label: "Image Tools" },
+    { key: "pdf", label: "PDF Tools" },
+    { key: "converters", label: "Converters" },
+    { key: "generators", label: "Generators" },
+    { key: "dev", label: "Dev Tools" },
+    { key: "islamic", label: "Islamic Tools" },
+    { key: "daily", label: "Other" },
   ],
   tr: [
-    { key: "financial", label: "💰 Finansal" },
-    { key: "text", label: "📝 Metin" },
-    { key: "image", label: "🖼️ Görsel" },
-    { key: "pdf", label: "📄 PDF" },
-    { key: "converters", label: "🔄 Dönüştürücüler" },
-    { key: "generators", label: "⚡ Oluşturucular" },
-    { key: "dev", label: "💻 Geliştirici" },
-    { key: "islamic", label: "🕌 İslami" },
-    { key: "daily", label: "🌟 Diğer" },
+    { key: "financial", label: "Finansal" },
+    { key: "text", label: "Metin" },
+    { key: "image", label: "Görsel" },
+    { key: "pdf", label: "PDF" },
+    { key: "converters", label: "Dönüştürücüler" },
+    { key: "generators", label: "Oluşturucular" },
+    { key: "dev", label: "Geliştirici" },
+    { key: "islamic", label: "İslami" },
+    { key: "daily", label: "Diğer" },
   ],
   id: [
-    { key: "financial", label: "💰 Keuangan" },
-    { key: "text", label: "📝 Teks" },
-    { key: "image", label: "🖼️ Gambar" },
-    { key: "pdf", label: "📄 PDF" },
-    { key: "converters", label: "🔄 Konverter" },
-    { key: "generators", label: "⚡ Generator" },
-    { key: "dev", label: "💻 Pengembang" },
-    { key: "islamic", label: "🕌 Islami" },
-    { key: "daily", label: "🌟 Lainnya" },
+    { key: "financial", label: "Keuangan" },
+    { key: "text", label: "Teks" },
+    { key: "image", label: "Gambar" },
+    { key: "pdf", label: "PDF" },
+    { key: "converters", label: "Konverter" },
+    { key: "generators", label: "Generator" },
+    { key: "dev", label: "Pengembang" },
+    { key: "islamic", label: "Islami" },
+    { key: "daily", label: "Lainnya" },
   ],
   fr: [
-    { key: "financial", label: "💰 Finance" },
-    { key: "text", label: "📝 Texte" },
-    { key: "image", label: "🖼️ Image" },
-    { key: "pdf", label: "📄 PDF" },
-    { key: "converters", label: "🔄 Convertisseurs" },
-    { key: "generators", label: "⚡ Générateurs" },
-    { key: "dev", label: "💻 Développement" },
-    { key: "islamic", label: "🕌 Islamique" },
-    { key: "daily", label: "🌟 Autres" },
+    { key: "financial", label: "Finance" },
+    { key: "text", label: "Texte" },
+    { key: "image", label: "Image" },
+    { key: "pdf", label: "PDF" },
+    { key: "converters", label: "Convertisseurs" },
+    { key: "generators", label: "Générateurs" },
+    { key: "dev", label: "Développement" },
+    { key: "islamic", label: "Islamique" },
+    { key: "daily", label: "Autres" },
   ],
 };
 
@@ -128,6 +128,19 @@ const BRAND_NAMES: Record<string, string> = {
   tr: "Adwatak",
   id: "Adwatak",
   fr: "Adwatak",
+};
+
+// Clean category icons (outline style)
+const CATEGORY_ICONS: Record<string, string> = {
+  financial: "💰",
+  text: "📝",
+  image: "🖼️",
+  pdf: "📄",
+  converters: "🔄",
+  generators: "⚡",
+  dev: "💻",
+  islamic: "🕌",
+  daily: "🌟",
 };
 
 export default function Header({ lang = "ar" }: HeaderProps) {
@@ -204,9 +217,13 @@ export default function Header({ lang = "ar" }: HeaderProps) {
     <header className="site-header scroll-shadow-header">
       <div className="container">
         <div className="header-inner">
-          {/* Logo */}
-          <a href={activeLang.home} className="logo">
-            <span className="logo-icon">🔧</span>
+          {/* Logo — premium SVG mark */}
+          <a href={activeLang.home} className="logo" aria-label={brandName}>
+            <span className="logo-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </span>
             <span className="logo-text">{brandName}</span>
           </a>
 
@@ -224,13 +241,21 @@ export default function Header({ lang = "ar" }: HeaderProps) {
               onMouseLeave={() => setDdOpen(false)}>
               <button className="dd-btn" onClick={() => setDdOpen(!ddOpen)}
                 aria-label={ddLabel}>
-                🗂️ {ddLabel} <span className="dd-arrow">▾</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1.5" />
+                  <rect width="7" height="7" x="14" y="3" rx="1.5" />
+                  <rect width="7" height="7" x="14" y="14" rx="1.5" />
+                  <rect width="7" height="7" x="3" y="14" rx="1.5" />
+                </svg>
+                {ddLabel}
+                <span className="dd-arrow">▾</span>
               </button>
               {ddOpen && (
                 <div className="dd-menu">
                   {categories.map((cat) => (
                     <a key={cat.key} href={`${catLink}#${cat.key}`}
                       className="dd-item" onClick={() => setDdOpen(false)}>
+                      <span style={{ fontSize: "1rem", flexShrink: 0 }}>{CATEGORY_ICONS[cat.key] || "•"}</span>
                       {cat.label}
                     </a>
                   ))}
@@ -299,14 +324,21 @@ export default function Header({ lang = "ar" }: HeaderProps) {
             {/* Categories dropdown (Mobile) */}
             <div className="dd-mobile-wrap">
               <button className="dd-btn-mobile" onClick={() => setDdOpen(!ddOpen)}
-                aria-label={ddLabel}>
-                🗂️ <span className="dd-arrow">{ddOpen ? "▴" : "▾"}</span>
+                aria-label={ddLabel}
+                title={ddLabel}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="7" height="7" x="3" y="3" rx="1.5" />
+                  <rect width="7" height="7" x="14" y="3" rx="1.5" />
+                  <rect width="7" height="7" x="14" y="14" rx="1.5" />
+                  <rect width="7" height="7" x="3" y="14" rx="1.5" />
+                </svg>
               </button>
               {ddOpen && (
                 <div className="dd-menu-mobile">
                   {categories.map((cat) => (
                     <a key={cat.key} href={`${catLink}#${cat.key}`} onClick={() => setDdOpen(false)}
                       className="dd-mobile-item">
+                      <span style={{ fontSize: "1rem", flexShrink: 0 }}>{CATEGORY_ICONS[cat.key] || "•"}</span>
                       {cat.label}
                     </a>
                   ))}

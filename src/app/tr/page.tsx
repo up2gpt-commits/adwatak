@@ -178,37 +178,87 @@ function TrHomeInner() {
   return (
     <>
       {/* Hero */}
+      {/* Hero — premium two-column layout */}
       <section className="hero scroll-fade-in">
         <div className="hero-grid"></div>
         <div className="hero-orb-2"></div>
-        <div className="hero-badge">
-          <span className="hero-badge-dot"></span>
-          <span>1 Numaralı Ücretsiz Çevrimiçi Araç Platformu</span>
+        <div className="hero-inner">
+          <div className="hero-content">
+            <div className="hero-badge">
+              <span className="hero-badge-dot"></span>
+              <span>1 Numaralı Ücretsiz Çevrimiçi Araç Platformu</span>
+            </div>
+            <h1><span className="hero-gradient-text">İhtiyacınız Olan Her Araç.</span><br />Ücretsiz. Sonsuza Kadar.</h1>
+            <p>
+              Hesaplayıcılar, dönüştürücüler, oluşturucular, PDF araçları ve daha fazlası — %100 ücretsiz, kayıt gerekmez ve hiçbir şey yüklenmez.
+            </p>
+            <div className="hero-cta">
+              <a href="#tools" className="btn-hero btn-hero-primary">
+                Tüm Araçları Keşfet
+                <svg className="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a href="/tr/blog" className="btn-hero btn-hero-secondary">
+                Blogu Oku
+              </a>
+            </div>
+            <div className="hero-badges">
+            <div className="hero-badge-item">
+                <span className="b-icon">🔒</span>
+                <span>%100 Gizli</span>
+              </div>
+            <div className="hero-badge-item">
+                <span className="b-icon">🆓</span>
+                <span>Kayıt gerekmez</span>
+              </div>
+            <div className="hero-badge-item">
+                <span className="b-icon">⚡</span>
+                <span>Anında sonuçlar</span>
+              </div>
+            <div className="hero-badge-item">
+                <span className="b-icon">🌐</span>
+                <span>Çevrimiçi çalışır</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-visual">
+            <div className="hero-icon-grid">
+                <div key={0} className="hero-icon-item" style={{"--i": 0} as React.CSSProperties}>
+                  <span className="hi-icon">🏠</span>
+                  <span className="hi-label">Konut</span>
+                </div>
+                <div key={1} className="hero-icon-item" style={{"--i": 1} as React.CSSProperties}>
+                  <span className="hi-icon">💰</span>
+                  <span className="hi-label">Finans</span>
+                </div>
+                <div key={2} className="hero-icon-item" style={{"--i": 2} as React.CSSProperties}>
+                  <span className="hi-icon">🧮</span>
+                  <span className="hi-label">EMI</span>
+                </div>
+                <div key={3} className="hero-icon-item" style={{"--i": 3} as React.CSSProperties}>
+                  <span className="hi-icon">🔄</span>
+                  <span className="hi-label">Çevir</span>
+                </div>
+                <div key={4} className="hero-icon-item" style={{"--i": 4} as React.CSSProperties}>
+                  <span className="hi-icon">🔳</span>
+                  <span className="hi-label">QR Kod</span>
+                </div>
+                <div key={5} className="hero-icon-item" style={{"--i": 5} as React.CSSProperties}>
+                  <span className="hi-icon">🕌</span>
+                  <span className="hi-label">İslami</span>
+                </div>
+            </div>
+          </div>
         </div>
-        <h1><span className="hero-gradient-text">İhtiyacınız Olan Her Araç.</span><br />Ücretsiz. Sonsuza Kadar.</h1>
-        <p>
-          Hesaplayıcılar, dönüştürücüler, oluşturucular, PDF araçları ve daha fazlası — %100 ücretsiz, kayıt gerekmez ve hiçbir şey yüklenmez.
-        </p>
-        <div className="hero-badges">
-          <div className="hero-badge-item">
-            <span className="b-icon">🔒</span>
-            <span>%100 Gizli</span>
-          </div>
-          <div className="hero-badge-item">
-            <span className="b-icon">🆓</span>
-            <span>Kayıt gerekmez</span>
-          </div>
-          <div className="hero-badge-item">
-            <span className="b-icon">⚡</span>
-            <span>Anında sonuçlar</span>
-          </div>
-          <div className="hero-badge-item">
-            <span className="b-icon">🌐</span>
-            <span>Çevrimiçi çalışır</span>
-          </div>
+
+        {/* Smart Search — inside hero, full width */}
+        <div className="mt-10 mb-2" data-scroll-target>
+          <SearchBar lang="tr" />
         </div>
       </section>
-
       {/* Smart Search */}
       <div className="mt-8 mb-4" data-scroll-target>
         <SearchBar lang="tr" />
@@ -266,7 +316,7 @@ function TrHomeInner() {
         </div>
       )}
 
-      <div data-tools-section>
+      <div data-tools-section id="tools">
         {filtered.length === 0 ? (
           <div className="empty">
             <p className="emoji">🔍</p>
