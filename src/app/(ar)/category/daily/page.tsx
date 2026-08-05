@@ -3,6 +3,7 @@ const tools = [
   { title: "حاسبة BMI", icon: "⚖️", href: "/tools/bmi-calculator", desc: "مؤشر كتلة الجسم — وزنك المثالي" },
   { title: "ساعة إيقاف + مؤقت", icon: "⏱️", href: "/tools/stopwatch", desc: "ساعة إيقاف مع لفات ومؤقت تنازلي" },
   { title: "طارد الناموس بالترددات", icon: "🦟", href: "/tools/mosquito-repellent", desc: "تردد 15,000 هرتز لطرد البعوض" },
+  { title: "مزيل الصمت من الصوت", icon: "🔇", href: "/tools/silence-remover", desc: "احذف الصمت من البودكاست والمقابلات" },
   { title: "عداد حروف السوشيال", icon: "📱", href: "/tools/social-character-counter", desc: "Twitter, Instagram, TikTok والمزيد" },
   { title: "حاسبة السعرات", icon: "🔥", href: "/tools/calorie-calculator", desc: "السعرات الحرارية اليومية" },
   { title: "محلل السعرات بالصور", icon: "📸", href: "/tools/food-calorie-analyzer", desc: "تحليل السعرات من صورة الطعام" },

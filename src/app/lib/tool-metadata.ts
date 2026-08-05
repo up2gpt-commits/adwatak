@@ -1766,6 +1766,26 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "generators",
     schemaCategory: "Design",
   },
+  "silence-remover": {
+    slug: "silence-remover",
+    nameAr: "مزيل الصمت من الصوت",
+    nameEn: "Silence Remover",
+    nameTr: "Sessizlik Giderici",
+    nameId: "Penghapus Keheningan",
+    nameFr: "Suppresseur de Silence",
+    descAr: "احذف أو قصّر فترات الصمت من البودكاست والمقابلات والتسجيلات — معاينة موجة صوتية قبل التصدير",
+    descEn: "Remove or shorten silence from podcasts, interviews and recordings — with waveform preview before export",
+    descTr: "Podcast'lerden, röportajlardan ve kayıtlardan sessizliği kaldırın veya kısaltın — dışa aktarmadan önce dalga biçimi önizlemesi",
+    descId: "Hapus atau perpendek keheningan dari podcast, wawancara, dan rekaman — pratinjau gelombang sebelum ekspor",
+    descFr: "Supprimez ou raccourcissez le silence des podcasts, interviews et enregistrements — aperçu de la forme d'onde avant l'export",
+    categoryAr: "أخرى",
+    categoryEn: "Other",
+    categoryTr: "Diğer",
+    categoryId: "Lainnya",
+    categoryFr: "Autres",
+    categorySlug: "daily",
+    schemaCategory: "Audio",
+  },
 };
 
 /**

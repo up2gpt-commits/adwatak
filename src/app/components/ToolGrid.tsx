@@ -121,6 +121,7 @@ const tools = [
   { title: "حاسبة الوزن المثالي", desc: "احسب وزنك المثالي بناءً على الطول والعمر", icon: "⚖️", href: "/tools/ideal-weight", cat: "daily", keywords: ["وزن", "ideal", "weight"] },
   { title: "ساعة إيقاف + مؤقت", desc: "ساعة إيقاف مع لفات ومؤقت", icon: "⏱️", href: "/tools/stopwatch", cat: "daily", keywords: ["stopwatch", "ساعة", "stop", "مؤقت"] },
   { title: "طارد الناموس بالترددات", desc: "طرد الناموس والبعوض بتردد 15000 هرتز", icon: "🦟", href: "/tools/mosquito-repellent", cat: "daily", keywords: ["ناموس", "بعوض", "طارد", "mosquito", "ذباب", "حشرات"] },
+  { title: "مزيل الصمت من الصوت", desc: "احذف الصمت من البودكاست والتسجيلات بسهولة", icon: "🔇", href: "/tools/silence-remover", cat: "daily", keywords: ["صمت", "silence", "ازالة الصمت", "بودكاست", "podcast", "مونتاج", "قص الصوت"] },
 ];
 
 // Normalize text for fuzzy matching

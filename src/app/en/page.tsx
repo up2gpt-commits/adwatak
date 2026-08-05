@@ -107,6 +107,7 @@ const allTools = [
   { title: "Food Calorie Analyzer", icon: "📸", href: "/en/tools/food-calorie-analyzer", desc: "Snap a photo, get instant calorie analysis", cat: "Other" },
   { title: "Stopwatch & Timer", icon: "⏱️", href: "/en/tools/stopwatch", desc: "Stopwatch with lap tracking", cat: "Other" },
   { title: "Mosquito Repellent Sound", icon: "🦟", href: "/en/tools/mosquito-repellent", desc: "15,000 Hz frequency mosquito deterrent", cat: "Other" },
+  { title: "Silence Remover", icon: "🔇", href: "/en/tools/silence-remover", desc: "Remove or shorten silence from podcasts and recordings", cat: "Other" },
   { title: "Ovulation Calculator", icon: "💡", href: "/en/tools/ovulation-calculator", desc: "Track your fertile window and ovulation days", cat: "Other" },
   { title: "Pregnancy Calculator", icon: "🤰", href: "/en/tools/pregnancy-calculator", desc: "Calculate due date, week, and trimester", cat: "Other" },
 ];

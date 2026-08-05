@@ -179,6 +179,8 @@ function getToolIcon(slug: string): string {
     "ip-lookup": "🌐",
     "encoder": "🔐",
     "stopwatch": "⏱️",
+    "mosquito-repellent": "🦟",
+    "silence-remover": "🔇",
   };
   return icons[slug] || "🔧";
 }

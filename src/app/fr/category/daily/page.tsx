@@ -19,6 +19,7 @@ const tools = [
   { title: "Calculateur IMC", icon: "⚖️", href: "/fr/tools/bmi-calculator", desc: "Indice de Masse Corporelle" },
   { title: "Chronomètre", icon: "⏱️", href: "/fr/tools/stopwatch", desc: "Chronomètre avec tours" },
   { title: "Répulsif Moustique", icon: "🦟", href: "/fr/tools/mosquito-repellent", desc: "Haute fréquence 15 kHz" },
+  { title: "Suppresseur de Silence", icon: "🔇", href: "/fr/tools/silence-remover", desc: "Supprimez ou raccourcissez le silence des podcasts" },
   { title: "Compteur Caractères", icon: "📱", href: "/fr/tools/social-character-counter", desc: "Twitter, Instagram, TikTok" },
   { title: "Calculateur d'Ovulation", icon: "💡", href: "/fr/tools/ovulation-calculator", desc: "Suivez votre fenêtre de fertilité" },
   { title: "Calculateur de Grossesse", icon: "🤰", href: "/fr/tools/pregnancy-calculator", desc: "Date d'accouchement et semaine" },

@@ -105,6 +105,7 @@ const allTools = [
   { title: "Analyseur de Calories Alimentaires", icon: "📸", href: "/fr/tools/food-calorie-analyzer", desc: "Prenez une photo, obtenez une analyse calorique instantanée", cat: "Other" },
   { title: "Chronomètre et Minuteur", icon: "⏱️", href: "/fr/tools/stopwatch", desc: "Chronomètre avec suivi des tours", cat: "Other" },
   { title: "Calculateur d'Ovulation", icon: "💡", href: "/fr/tools/ovulation-calculator", desc: "Suivez votre fenêtre de fertilité et vos jours d'ovulation", cat: "Other" },
+  { title: "Suppresseur de Silence", icon: "🔇", href: "/fr/tools/silence-remover", desc: "Supprimez ou raccourcissez le silence des podcasts et enregistrements", cat: "Other" },
   { title: "Calculateur de Grossesse", icon: "🤰", href: "/fr/tools/pregnancy-calculator", desc: "Calculer la date d'accouchement et la semaine", cat: "Other" },
 ];
 

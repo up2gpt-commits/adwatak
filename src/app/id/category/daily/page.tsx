@@ -9,6 +9,7 @@ const tools = [
   { title: "Kalkulator BMI", icon: "⚖️", href: "/id/tools/bmi-calculator", desc: "Indeks Massa Tubuh" },
   { title: "Kalkulator Kalori", icon: "🔥", href: "/id/tools/calorie-calculator", desc: "Kebutuhan kalori harian" },
   { title: "Pengusir Nyamuk Suara", icon: "🦟", href: "/id/tools/mosquito-repellent", desc: "Frekuensi 15.000 Hz" },
+  { title: "Penghapus Keheningan", icon: "🔇", href: "/id/tools/silence-remover", desc: "Hapus atau perpendek keheningan dari podcast" },
   { title: "Stopwatch", icon: "⏱️", href: "/id/tools/stopwatch", desc: "Stopwatch dengan penghitung putaran" },
   { title: "Kalkulator Usia", icon: "🎂", href: "/id/tools/age-calculator", desc: "Hitung usia dan zodiak" },
   { title: "Kalkulator Ovulasi", icon: "💡", href: "/id/tools/ovulation-calculator", desc: "Lacak masa subur dan hari ovulasi" },

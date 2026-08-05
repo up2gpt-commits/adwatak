@@ -10,6 +10,7 @@ const tools = [
   { title: "Kalori Hesaplama", icon: "🔥", href: "/tr/tools/calorie-calculator", desc: "Günlük kalori ihtiyacı" },
   { title: "Kronometre", icon: "⏱️", href: "/tr/tools/stopwatch", desc: "Tur takipli kronometre" },
   { title: "Sivrisinek Kovucu Ses", icon: "🦟", href: "/tr/tools/mosquito-repellent", desc: "15.000 Hz sivrisinek kovucu" },
+  { title: "Sessizlik Giderici", icon: "🔇", href: "/tr/tools/silence-remover", desc: "Podcast ve kayıtlardan sessizliği kaldırın" },
   { title: "Yumurtlama Hesaplama", icon: "💡", href: "/tr/tools/ovulation-calculator", desc: "Doğurganlık penceresi ve yumurtlama günü" },
   { title: "Gebelik Hesaplama", icon: "🤰", href: "/tr/tools/pregnancy-calculator", desc: "Doğum tarihi ve gebelik haftası" },
   { title: "Word'den PDF'e Dönüştürücü", icon: "📄", href: "/tr/tools/word-to-pdf", desc: "Word dosyalarını PDF'e dönüştürün" },

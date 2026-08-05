@@ -56,6 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "saudi-salary-calculator",
     "uae-salary-calculator",
     "ats-resume-checker",
+    "silence-remover",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
