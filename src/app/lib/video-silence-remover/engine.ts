@@ -55,6 +55,19 @@ export function supportsWebCodecs(): boolean {
   );
 }
 
+/** True when the keep regions cover (almost) the whole duration → nothing to cut. */
+function isNothingToKeep(audioDuration: number, keep: VideoKeepRegion[]): boolean {
+  if (keep.length === 0) return true;
+  if (
+    keep.length === 1 &&
+    keep[0].start <= 0.05 &&
+    keep[0].end >= audioDuration - 0.05
+  ) {
+    return true;
+  }
+  return false;
+}
+
 /** Detect silence from a decoded AudioBuffer and build the shared analysis + keep regions. */
 export function analyzeAudioBuffer(
   buffer: AudioBuffer,
@@ -79,6 +92,47 @@ export function analyzeAudioBuffer(
     keep: keep.map(([start, end]) => ({ start, end })),
     resultBuffer: result,
   };
+}
+
+/**
+ * Build a NEW AudioBuffer containing only the kept regions, concatenated
+ * back-to-back. This buffer's duration equals the sum of keep regions,
+ * which is exactly the duration of the re-timed video timeline.
+ */
+function buildCutAudioBuffer(buffer: AudioBuffer, keep: VideoKeepRegion[]): AudioBuffer {
+  const sr = buffer.sampleRate;
+  const nCh = buffer.numberOfChannels;
+
+  const regions: Array<[number, number]> = keep
+    .map(
+      (r) =>
+        [
+          Math.max(0, Math.min(r.start, buffer.duration)),
+          Math.max(0, Math.min(r.end, buffer.duration)),
+        ] as [number, number]
+    )
+    .filter(([s, e]) => e > s);
+
+  const totalSeconds = regions.reduce((a, [s, e]) => a + (e - s), 0);
+  const totalFrames = Math.max(1, Math.round(totalSeconds * sr));
+
+  const out = new (window.OfflineAudioContext || (window as any).webkitOfflineAudioContext)(nCh, totalFrames, sr).createBuffer(nCh, totalFrames, sr);
+
+  let writeFrame = 0;
+  for (const [s, e] of regions) {
+    const startSample = Math.floor(s * sr);
+    const endSample = Math.min(buffer.length, Math.ceil(e * sr));
+    const n = Math.min(endSample - startSample, totalFrames - writeFrame);
+    if (n <= 0) continue;
+    for (let c = 0; c < nCh; c++) {
+      out.getChannelData(c).set(
+        buffer.getChannelData(c).subarray(startSample, startSample + n),
+        writeFrame
+      );
+    }
+    writeFrame += n;
+  }
+  return out;
 }
 
 /* ===================== MP4 / WebCodecs pipeline ===================== */
@@ -125,13 +179,16 @@ function getCodecDescription(file: any, trackId: number): Uint8Array | undefined
 
 function parseMp4(arrayBuffer: ArrayBuffer): Promise<ParsedMp4> {
   return new Promise((resolve, reject) => {
+    let settled = false;
     // Safety net: if mp4box silently stalls (e.g. a detached/empty buffer),
     // time out so the caller can fall back to the MediaRecorder path.
     const timeout = setTimeout(() => {
-      reject(new Error("PARSE_TIMEOUT"));
-    }, 15000);
+      if (!settled) { settled = true; reject(new Error("PARSE_TIMEOUT")); }
+    }, 20000);
 
-    const done = (fn: () => void) => {
+    const finish = (fn: () => void) => {
+      if (settled) return;
+      settled = true;
       clearTimeout(timeout);
       fn();
     };
@@ -144,11 +201,11 @@ function parseMp4(arrayBuffer: ArrayBuffer): Promise<ParsedMp4> {
 
     file.onError = (e: any) => {
       console.error("[vsr] mp4box onError:", e?.message || e);
-      done(() => reject(new Error("MP4 parse error: " + (e?.message || e))));
+      finish(() => reject(new Error("MP4 parse error: " + (e?.message || e))));
     };
 
     file.onReady = (info: any) => {
-      console.log("[vsr] mp4box onReady fired, videoTracks:", info.videoTracks?.length, "audioTracks:", info.audioTracks?.length);
+      console.log("[vsr] mp4box onReady, videoTracks:", info.videoTracks?.length, "audioTracks:", info.audioTracks?.length);
       try {
         if (info.videoTracks?.length) {
           const t = info.videoTracks[0];
@@ -170,10 +227,10 @@ function parseMp4(arrayBuffer: ArrayBuffer): Promise<ParsedMp4> {
           file.setExtractionOptions(t.id, null, { nbSamples: 4000 });
         }
         file.start();
-        if (!videoTrack && !audioTrack) done(() => reject(new Error("NO_TRACKS")));
+        if (!videoTrack && !audioTrack) finish(() => reject(new Error("NO_TRACKS")));
       } catch (e) {
         console.error("[vsr] onReady threw:", e);
-        done(() => reject(e as Error));
+        finish(() => reject(e as Error));
       }
     };
 
@@ -197,11 +254,11 @@ function parseMp4(arrayBuffer: ArrayBuffer): Promise<ParsedMp4> {
       console.log("[vsr] flush done");
     } catch (e) {
       console.error("[vsr] appendBuffer/flush threw:", e);
-      done(() => reject(e as Error));
+      finish(() => reject(e as Error));
       return;
     }
 
-    done(() => resolve({ videoTrack, audioTrack, videoSamples, audioSamples }));
+    finish(() => resolve({ videoTrack, audioTrack, videoSamples, audioSamples }));
   });
 }
 
@@ -245,10 +302,14 @@ export async function processVideoMP4(
 
   console.log("[vsr] options:", JSON.stringify(options), "keep:", JSON.stringify(keep));
 
+  if (isNothingToKeep(audioBuffer.duration, keep)) throw new Error("NOTHING_TO_REMOVE");
+
   const { videoTrack, videoSamples } = await parseMp4(arrayBuffer);
   console.log("[vsr] parsed:", JSON.stringify({ codec: videoTrack?.codec, w: videoTrack?.width, h: videoTrack?.height, fps: videoTrack?.fps, samples: videoSamples.length, hasDesc: !!videoTrack?.description }));
   if (!videoTrack) throw new Error("NO_VIDEO_TRACK");
-  if (keep.length === 0) throw new Error("NOTHING_TO_REMOVE");
+
+  // Build the cut audio buffer (only kept regions, concatenated)
+  const cutAudio = buildCutAudioBuffer(audioBuffer, keep);
 
   const width = videoTrack.width || 640;
   const height = videoTrack.height || 360;
@@ -270,8 +331,8 @@ export async function processVideoMP4(
     .catch(() => false);
   const canAac = await AudioEncoder.isConfigSupported({
     codec: "mp4a.40.2",
-    sampleRate: audioBuffer.sampleRate,
-    numberOfChannels: audioBuffer.numberOfChannels,
+    sampleRate: cutAudio.sampleRate,
+    numberOfChannels: cutAudio.numberOfChannels,
     bitrate: 128000,
   })
     .then((r) => r.supported)
@@ -315,8 +376,8 @@ export async function processVideoMP4(
     } as any,
     audio: {
       codec: plan.muxAudio,
-      sampleRate: audioBuffer.sampleRate,
-      numberOfChannels: audioBuffer.numberOfChannels,
+      sampleRate: cutAudio.sampleRate,
+      numberOfChannels: cutAudio.numberOfChannels,
     },
     fastStart: "in-memory",
   });
@@ -348,21 +409,21 @@ export async function processVideoMP4(
   });
   audioEncoder.configure({
     codec: plan.audioCodec,
-    sampleRate: audioBuffer.sampleRate,
-    numberOfChannels: audioBuffer.numberOfChannels,
+    sampleRate: cutAudio.sampleRate,
+    numberOfChannels: cutAudio.numberOfChannels,
     bitrate: plan.audioCodec === "opus" ? 128000 : 128000,
   });
 
   // ---- Encode kept audio (AAC/Opus) ----
-  const sr = audioBuffer.sampleRate;
-  const nCh = audioBuffer.numberOfChannels;
-  const totalFrames = audioBuffer.length;
+  const sr = cutAudio.sampleRate;
+  const nCh = cutAudio.numberOfChannels;
+  const totalFrames = cutAudio.length;
   const CHUNK = 4096;
   for (let off = 0; off < totalFrames; off += CHUNK) {
     const n = Math.min(CHUNK, totalFrames - off);
     const data = new Float32Array(nCh * n);
     for (let c = 0; c < nCh; c++) {
-      data.set(audioBuffer.getChannelData(c).subarray(off, off + n), c * n);
+      data.set(cutAudio.getChannelData(c).subarray(off, off + n), c * n);
     }
     const ad = new AudioData({
       format: "f32-planar",
