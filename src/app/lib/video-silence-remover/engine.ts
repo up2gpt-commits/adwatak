@@ -659,15 +659,15 @@ export async function processVideoFallback(
     video.addEventListener("timeupdate", skipCheck);
     video.addEventListener("ended", () => {
       if (settled) return;
-      settled = true;
       cancelAnimationFrame(raf);
       if (recorder.state !== "inactive") recorder.stop();
+      // recorder.onstop handles settled + cleanup + resolve
     });
     video.onerror = () => {
       if (settled) return;
-      settled = true;
       cleanup();
       if (recorder.state !== "inactive") recorder.stop();
+      // recorder.onstop handles settled + resolve
     };
 
     recorder.start(500);
@@ -678,12 +678,12 @@ export async function processVideoFallback(
 
     const timeout = setTimeout(() => {
       if (!settled) {
-        settled = true;
         cancelAnimationFrame(raf);
         try {
           video.pause();
         } catch {}
         if (recorder.state !== "inactive") recorder.stop();
+        // recorder.onstop handles settled + cleanup + resolve
       }
     }, duration * 1000 + 20000);
 
