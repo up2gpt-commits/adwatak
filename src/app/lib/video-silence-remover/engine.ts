@@ -407,8 +407,11 @@ export async function processVideoMP4(
     ...(plan.avcFormat ? { avc: plan.avcFormat } : {}),
   });
 
+  // ---- Encode kept audio (AAC/Opus) ----
+  let audioChunksEncoded = 0;
   const audioEncoder = new AudioEncoder({
     output: (chunk, meta) => {
+      audioChunksEncoded++;
       muxer.addAudioChunk(chunk as any, meta as any);
     },
     error: (e) => {
@@ -421,11 +424,11 @@ export async function processVideoMP4(
     numberOfChannels: cutAudio.numberOfChannels,
     bitrate: plan.audioCodec === "opus" ? 128000 : 128000,
   });
-
-  // ---- Encode kept audio (AAC/Opus) ----
+  // ---- Encode kept audio (AAC/Opus) ---
   const sr = cutAudio.sampleRate;
   const nCh = cutAudio.numberOfChannels;
   const totalFrames = cutAudio.length;
+  console.log("[vsr] cutAudio: sr:", sr, "ch:", nCh, "frames:", totalFrames, "dur:", (totalFrames / sr).toFixed(2) + "s");
   const CHUNK = 4096;
   for (let off = 0; off < totalFrames; off += CHUNK) {
     const n = Math.min(CHUNK, totalFrames - off);
@@ -446,7 +449,8 @@ export async function processVideoMP4(
   }
   await audioEncoder.flush();
   if (encoderError) throw new Error("AUDIO_ENCODE_FAILED");
-  console.log("[vsr] audio encoded OK, sr:", sr, "ch:", nCh, "frames:", totalFrames);
+  if (audioChunksEncoded === 0) throw new Error("AUDIO_ENCODE_EMPTY");
+  console.log("[vsr] audio encoded OK, sr:", sr, "ch:", nCh, "frames:", totalFrames, "chunks:", audioChunksEncoded);
 
   // ---- Decode + re-encode video frames per keep-run (memory bounded) ----
   let runCursor = 0; // keep regions are ordered; frames arrive in PTS order

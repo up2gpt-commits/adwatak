@@ -478,7 +478,10 @@ export default function VideoSilenceRemoverClient({ locale = "ar" }: { locale?: 
             setExporting(false);
             return;
           }
-          // Fallback to MediaRecorder path (e.g. unsupported codec)
+          if (code === "AUDIO_ENCODE_EMPTY") {
+            console.warn("[vsr] audio encode produced 0 chunks — falling back to MediaRecorder");
+          }
+          // Fallback to MediaRecorder path (e.g. unsupported codec, empty audio encode)
           result = await processVideoFallback(originalUrl, originalBuffer, options, setProgress);
         }
       } else {
