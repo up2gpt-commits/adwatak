@@ -298,7 +298,7 @@ export async function processVideoMP4(
   options: VideoOptions,
   onProgress?: (p: number) => void
 ): Promise<VideoProcessResult> {
-  const { keep } = analyzeAudioBuffer(audioBuffer, options);
+  const { keep, resultBuffer: cutAudio } = analyzeAudioBuffer(audioBuffer, options);
 
   console.log("[vsr] options:", JSON.stringify(options), "keep:", JSON.stringify(keep));
 
@@ -308,9 +308,7 @@ export async function processVideoMP4(
   console.log("[vsr] parsed:", JSON.stringify({ codec: videoTrack?.codec, w: videoTrack?.width, h: videoTrack?.height, fps: videoTrack?.fps, samples: videoSamples.length, hasDesc: !!videoTrack?.description }));
   if (!videoTrack) throw new Error("NO_VIDEO_TRACK");
 
-  // Build the cut audio buffer (only kept regions, concatenated)
-  const cutAudio = buildCutAudioBuffer(audioBuffer, keep);
-
+  // cutAudio comes from analyzeAudioBuffer above (#1 change: use processAudio's buffer)
   const width = videoTrack.width || 640;
   const height = videoTrack.height || 360;
   const fps = videoTrack.fps && videoTrack.fps > 0 ? videoTrack.fps : 30;
