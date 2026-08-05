@@ -384,7 +384,15 @@ export async function processVideoMP4(
 
   const videoEncoder = new VideoEncoder({
     output: (chunk, meta) => {
-      muxer.addVideoChunk(chunk as any, (vp9Meta || meta) as any);
+      // BULLETPROOF FIX (Workaround for mp4-muxer 5.2.2 bug):
+      // Even with the patch-package applied, explicitly merge decoderConfig
+      // into the chunk metadata so mp4-muxer can generate vpcC correctly
+      // regardless of whether the constructor patch was applied by the bundler.
+      const finalMeta =
+        plan.muxVideo === "vp9" && vp9Meta?.decoderConfig
+          ? { ...meta, decoderConfig: vp9Meta.decoderConfig }
+          : meta;
+      muxer.addVideoChunk(chunk as any, finalMeta as any);
     },
     error: (e) => {
       encoderError = e;
