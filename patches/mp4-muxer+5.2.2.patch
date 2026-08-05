@@ -1,0 +1,13 @@
+diff --git a/node_modules/mp4-muxer/build/mp4-muxer.mjs b/node_modules/mp4-muxer/build/mp4-muxer.mjs
+index 6434a83..6c22c73 100644
+--- a/node_modules/mp4-muxer/build/mp4-muxer.mjs
++++ b/node_modules/mp4-muxer/build/mp4-muxer.mjs
+@@ -1565,7 +1565,7 @@ prepareTracks_fn = function() {
+         width: __privateGet(this, _options).video.width,
+         height: __privateGet(this, _options).video.height,
+         rotation: __privateGet(this, _options).video.rotation ?? 0,
+-        decoderConfig: null
++        decoderConfig: __privateGet(this, _options).video.decoderConfig || null
+       },
+       // The fallback contains many common frame rates as factors
+       timescale: __privateGet(this, _options).video.frameRate ?? 57600,

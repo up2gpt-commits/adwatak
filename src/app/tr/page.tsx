@@ -105,6 +105,7 @@ const allTools = [
   { title: "Kronometre", icon: "⏱️", href: "/tr/tools/stopwatch", desc: "Tur takipli kronometre", cat: "Diğer" },
   { title: "Yumurtlama Hesaplama", icon: "💡", href: "/tr/tools/ovulation-calculator", desc: "Doğurganlık pencerenizi ve yumurtlama günlerinizi hesaplayın", cat: "Diğer" },
   { title: "Sessizlik Giderici", icon: "🔇", href: "/tr/tools/silence-remover", desc: "Podcast'lerden ve kayıtlardan sessizliği kaldırın veya kısaltın", cat: "Diğer" },
+  { title: "Video Sessizlik Giderici", icon: "🎬", href: "/tr/tools/video-silence-remover", desc: "Videodan sessiz kısımları kaldırın, yüksek kaliteli MP4", cat: "Diğer" },
   { title: "Gebelik Hesaplama", icon: "🤰", href: "/tr/tools/pregnancy-calculator", desc: "Doğum tarihi ve gebelik haftası hesaplama", cat: "Diğer" },
 ];
 

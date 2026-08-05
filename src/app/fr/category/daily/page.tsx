@@ -20,6 +20,7 @@ const tools = [
   { title: "Chronomètre", icon: "⏱️", href: "/fr/tools/stopwatch", desc: "Chronomètre avec tours" },
   { title: "Répulsif Moustique", icon: "🦟", href: "/fr/tools/mosquito-repellent", desc: "Haute fréquence 15 kHz" },
   { title: "Suppresseur de Silence", icon: "🔇", href: "/fr/tools/silence-remover", desc: "Supprimez ou raccourcissez le silence des podcasts" },
+  { title: "Suppresseur de Silence Vidéo", icon: "🎬", href: "/fr/tools/video-silence-remover", desc: "Supprimez les silences des vidéos — MP4 haute qualité" },
   { title: "Compteur Caractères", icon: "📱", href: "/fr/tools/social-character-counter", desc: "Twitter, Instagram, TikTok" },
   { title: "Calculateur d'Ovulation", icon: "💡", href: "/fr/tools/ovulation-calculator", desc: "Suivez votre fenêtre de fertilité" },
   { title: "Calculateur de Grossesse", icon: "🤰", href: "/fr/tools/pregnancy-calculator", desc: "Date d'accouchement et semaine" },

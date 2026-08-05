@@ -122,6 +122,7 @@ const tools = [
   { title: "ساعة إيقاف + مؤقت", desc: "ساعة إيقاف مع لفات ومؤقت", icon: "⏱️", href: "/tools/stopwatch", cat: "daily", keywords: ["stopwatch", "ساعة", "stop", "مؤقت"] },
   { title: "طارد الناموس بالترددات", desc: "طرد الناموس والبعوض بتردد 15000 هرتز", icon: "🦟", href: "/tools/mosquito-repellent", cat: "daily", keywords: ["ناموس", "بعوض", "طارد", "mosquito", "ذباب", "حشرات"] },
   { title: "مزيل الصمت من الصوت", desc: "احذف الصمت من البودكاست والتسجيلات بسهولة", icon: "🔇", href: "/tools/silence-remover", cat: "daily", keywords: ["صمت", "silence", "ازالة الصمت", "بودكاست", "podcast", "مونتاج", "قص الصوت"] },
+  { title: "مزيل الصمت من الفيديو", desc: "احذف فترات الصمت من الفيديو وصدّر MP4 بجودة عالية", icon: "🎬", href: "/tools/video-silence-remover", cat: "daily", keywords: ["صمت", "silence", "فيديو", "video", "ازالة الصمت", "مونتاج", "قص الفيديو", "podcast"] },
 ];
 
 // Normalize text for fuzzy matching

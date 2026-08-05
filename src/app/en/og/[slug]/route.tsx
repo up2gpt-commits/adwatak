@@ -181,6 +181,7 @@ function getToolIcon(slug: string): string {
     "stopwatch": "⏱️",
     "mosquito-repellent": "🦟",
     "silence-remover": "🔇",
+    "video-silence-remover": "🎬",
   };
   return icons[slug] || "🔧";
 }

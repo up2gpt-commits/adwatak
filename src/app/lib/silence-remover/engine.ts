@@ -139,16 +139,15 @@ function buildKeepRegions(
   return { keep, cut: merged };
 }
 
-/** Build the processed buffer. */
-export function processAudio(
-  buffer: AudioBuffer,
-  options: RemoveOptions
-): { result: AudioBuffer; analysis: AnalysisResult; cut: SilenceRegion[] } {
-  const sr = buffer.sampleRate;
-  const duration = buffer.duration;
-  const nCh = buffer.numberOfChannels;
-  const rawRegions = detectSilence(buffer, options);
-
+/**
+ * Compute keep/cut regions (seconds) from raw silence regions + options.
+ * Exported so the video silence remover shares the exact same cutting logic.
+ */
+export function computeKeepRegions(
+  duration: number,
+  rawRegions: SilenceRegion[],
+  options: Pick<RemoveOptions, "paddingMs" | "mode" | "shortenThresholdMs" | "shortenToMs" | "trimOnly">
+): { keep: Array<[number, number]>; cut: SilenceRegion[] } {
   let keep: Array<[number, number]> = [];
   let cut: SilenceRegion[] = [];
   const paddingSec = options.paddingMs / 1000;
@@ -181,6 +180,20 @@ export function processAudio(
     keep = keep2;
     cut = cut2;
   }
+  return { keep, cut };
+}
+
+/** Build the processed buffer. */
+export function processAudio(
+  buffer: AudioBuffer,
+  options: RemoveOptions
+): { result: AudioBuffer; analysis: AnalysisResult; cut: SilenceRegion[] } {
+  const sr = buffer.sampleRate;
+  const duration = buffer.duration;
+  const nCh = buffer.numberOfChannels;
+  const rawRegions = detectSilence(buffer, options);
+
+  const { keep, cut } = computeKeepRegions(duration, rawRegions, options);
 
   // Build result buffer
   const totalSamples = keep.reduce((acc, [a, b]) => acc + Math.round((b - a) * sr), 0);

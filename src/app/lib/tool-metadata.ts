@@ -1786,6 +1786,26 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "daily",
     schemaCategory: "Audio",
   },
+  "video-silence-remover": {
+    slug: "video-silence-remover",
+    nameAr: "مزيل الصمت من الفيديو",
+    nameEn: "Video Silence Remover",
+    nameTr: "Video Sessizlik Giderici",
+    nameId: "Penghapus Keheningan Video",
+    nameFr: "Suppresseur de Silence Vidéo",
+    descAr: "احذف أو قصّر فترات الصمت من الفيديو — معاينة موجة صوتية قبل التصدير بصيغة MP4 بجودة عالية",
+    descEn: "Remove or shorten silence from videos — with waveform preview before exporting to high-quality MP4",
+    descTr: "Videodan sessizliği kaldırın veya kısaltın — dışa aktarmadan önce dalga biçimi önizlemesi, yüksek kaliteli MP4",
+    descId: "Hapus atau perpendek keheningan dari video — pratinjau gelombang sebelum ekspor MP4 berkualitas tinggi",
+    descFr: "Supprimez ou raccourcissez le silence des vidéos — aperçu de la forme d'onde avant export MP4 haute qualité",
+    categoryAr: "أخرى",
+    categoryEn: "Other",
+    categoryTr: "Diğer",
+    categoryId: "Lainnya",
+    categoryFr: "Autres",
+    categorySlug: "daily",
+    schemaCategory: "Video",
+  },
 };
 
 /**
