@@ -1,5 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
-  <rect width="192" height="192" rx="32" fill="#2563eb"/>
-  <text x="96" y="68" text-anchor="middle" font-size="80">🔧</text>
-  <text x="96" y="140" text-anchor="middle" font-size="36" fill="white" font-family="system-ui" font-weight="bold">أدواتك</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C5A46"/>
+      <stop offset="1" stop-color="#073D30"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2D38A"/>
+      <stop offset="1" stop-color="#E6BE63"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#bg)"/>
+  <circle cx="158" cy="34" r="50" fill="#F8F4EC" opacity="0.07"/>
+  <g transform="translate(30, 26) scale(5.5)">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="url(#gold)"/>
+  </g>
+  <text x="96" y="152" text-anchor="middle" font-size="34" fill="#F8F4EC" font-family="system-ui, sans-serif" font-weight="bold">أدواتك</text>
 </svg>

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "80+ أداة عربية مجانية — حاسبات مالية، أدوات إسلامية، محولات، مولدات",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#2563eb",
+    background_color: "#F8F4EC",
+    theme_color: "#0C5A46",
     orientation: "portrait",
     icons: [
       {
