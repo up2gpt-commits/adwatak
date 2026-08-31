@@ -258,6 +258,7 @@ export default function Client() {
         { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
         { title: "مواقيت الصلاة", icon: "🕐", href: "/tools/prayer-times" },
         { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
+        { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
       ]} lang="ar" />
       <ShareButtons lang="ar" />
     </div>

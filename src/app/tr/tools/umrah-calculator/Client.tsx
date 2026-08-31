@@ -257,6 +257,7 @@ export default function Client() {
         { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
         { title: "Namaz Vakitleri", icon: "🕐", href: "/tr/tools/prayer-times" },
         { title: "Tasbih Sayacı", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
+        { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
       ]} lang="tr" />
       <ShareButtons lang="tr" />
     </div>

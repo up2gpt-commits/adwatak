@@ -258,6 +258,7 @@ export default function Client() {
         { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
         { title: "Prayer Times", icon: "🕐", href: "/en/tools/prayer-times" },
         { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
+        { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
       ]} lang="en" />
       <ShareButtons lang="en" />
     </div>

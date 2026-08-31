@@ -257,6 +257,7 @@ export default function Client() {
         { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
         { title: "Waktu Sholat", icon: "🕐", href: "/id/tools/prayer-times" },
         { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
+        { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
       ]} lang="id" />
       <ShareButtons lang="id" />
     </div>

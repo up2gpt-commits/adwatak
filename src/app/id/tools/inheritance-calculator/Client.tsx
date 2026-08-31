@@ -4,6 +4,7 @@
   { title: "Konverter Hijriah", icon: "🌙", href: "/id/tools/hijri-converter" },
   { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
   { title: "Waktu Sholat", icon: "🕐", href: "/id/tools/prayer-times" },
+  { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
 ];const seoContent = [
   "Kalkulator waris Islam — pilih ahli waris yang masih hidup, masukkan nilai harta warisan, dan hitung bagian masing-masing ahli waris sesuai hukum Syariah. Berdasarkan ayat-ayat Al-Qur'an dari Surah An-Nisa.",
   "Hukum waris Islam (Ilm al-Fara'id) menentukan bagian tetap untuk setiap ahli waris. Prosesnya: (1) biaya pemakaman, (2) pelunasan utang, (3) pelaksanaan wasiat (maksimal 1/3), (4) pembagian sisa kepada ahli waris Al-Qur'an.",
