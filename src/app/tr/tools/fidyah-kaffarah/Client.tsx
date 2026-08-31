@@ -238,6 +238,13 @@ export default function Client() {
         { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
         { title: "Tasbih Sayacı", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
       ]} lang="tr" />
+      <RelatedTools tools={[
+        { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
+        { title: "Zekat Hesaplayıcı", icon: "🕌", href: "/tr/tools/zakat-calculator" },
+        { title: "Umre Hesaplayıcı", icon: "🕋", href: "/tr/tools/umrah-calculator" },
+        { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
+        { title: "Tesbih Sayaç", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
+      ]} lang="tr" />
       <ShareButtons lang="tr" />
     </div>
   );

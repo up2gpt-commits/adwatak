@@ -685,6 +685,13 @@ export default function Client() {
         { title: "Zekat Hesaplayıcı", icon: "🕌", href: "/tr/tools/zakat-calculator" },
         { title: "Miras Hesaplayıcı", icon: "📜", href: "/tr/tools/inheritance-calculator" },
       ]} lang="tr" />
+      <RelatedTools tools={[
+        { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
+        { title: "Hicri Takvim", icon: "📅", href: "/tr/tools/hijri-converter" },
+        { title: "Namaz Vakitleri", icon: "🕌", href: "/tr/tools/prayer-times" },
+        { title: "Zekat Hesaplayıcı", icon: "💰", href: "/tr/tools/zakat-calculator" },
+        { title: "Miras Hesaplayıcı", icon: "📜", href: "/tr/tools/inheritance-calculator" },
+      ]} lang="tr" />
       <ShareButtons lang="tr" />
     </div>
   );

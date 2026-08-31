@@ -238,6 +238,13 @@ export default function Client() {
         { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
         { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
       ]} lang="en" />
+      <RelatedTools tools={[
+        { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
+        { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator" },
+        { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator" },
+        { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
+        { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
+      ]} lang="en" />
       <ShareButtons lang="en" />
     </div>
   );

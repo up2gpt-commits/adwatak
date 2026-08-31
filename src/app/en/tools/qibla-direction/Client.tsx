@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from "react";
-import FAQSection from "../../../components/FAQSection";
 import StructuredData, { howToSchema, speakableSchema, toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
@@ -682,6 +682,13 @@ export default function Client() {
         { title: "Prayer Times", icon: "🕐", href: "/en/tools/prayer-times" },
         { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter" },
         { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator" },
+        { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
+      ]} lang="en" />
+      <RelatedTools tools={[
+        { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
+        { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter" },
+        { title: "Prayer Times", icon: "🕌", href: "/en/tools/prayer-times" },
+        { title: "Zakat Calculator", icon: "💰", href: "/en/tools/zakat-calculator" },
         { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
       ]} lang="en" />
       <ShareButtons lang="en" />

@@ -414,6 +414,13 @@ export default function Client() {
         { title: "Kalkulator Zakat", icon: "🕌", href: "/id/tools/zakat-calculator" },
         { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
       ]} lang="id" />
+      <RelatedTools tools={[
+        { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
+        { title: "Konverter Hijriah", icon: "📅", href: "/id/tools/hijri-converter" },
+        { title: "Waktu Sholat", icon: "🕌", href: "/id/tools/prayer-times" },
+        { title: "Kalkulator Zakat", icon: "💰", href: "/id/tools/zakat-calculator" },
+        { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
+      ]} lang="id" />
       <ShareButtons lang="id" />
     </div>
   );

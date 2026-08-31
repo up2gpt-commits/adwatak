@@ -379,6 +379,13 @@ export default function Client() {
         { title: "Calculateur de Zakat", icon: "🕌", href: "/fr/tools/zakat-calculator" },
         { title: "Calculateur d'Héritage", icon: "📜", href: "/fr/tools/inheritance-calculator" },
       ]} lang="fr" />
+      <RelatedTools tools={[
+        { title: "Caméra Qibla (RA)", icon: "📸", href: "/fr/tools/qibla-camera" },
+        { title: "Direction de la Qibla", icon: "🧭", href: "/fr/tools/qibla-direction" },
+        { title: "Convertisseur Hijri", icon: "📅", href: "/fr/tools/hijri-converter" },
+        { title: "Calculatrice Zakat", icon: "💰", href: "/fr/tools/zakat-calculator" },
+        { title: "Calculateur d'Héritage", icon: "📜", href: "/fr/tools/inheritance-calculator" },
+      ]} lang="fr" />
       <ShareButtons lang="fr" />
     </div>
   );
