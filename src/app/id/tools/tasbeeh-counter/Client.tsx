@@ -40,6 +40,7 @@ const relatedTools = [
   { title: "Konversi Hijriah", icon: "📅", href: "/id/tools/hijri-converter" },
   { title: "Kalkulator Waris", icon: "⚖️", href: "/id/tools/inheritance-calculator" },
   { title: "Pengatur Waktu", icon: "⏱️", href: "/id/tools/stopwatch" },
+  { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
 ];
 
 const seoContent = [

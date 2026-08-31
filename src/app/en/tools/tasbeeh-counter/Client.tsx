@@ -40,6 +40,7 @@ const relatedTools = [
   { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter" },
   { title: "Inheritance Calculator", icon: "⚖️", href: "/en/tools/inheritance-calculator" },
   { title: "Stopwatch", icon: "⏱️", href: "/en/tools/stopwatch" },
+  { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
 ];
 
 const seoContent = [

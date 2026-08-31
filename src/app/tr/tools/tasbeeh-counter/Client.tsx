@@ -40,6 +40,7 @@ const relatedTools = [
   { title: "Hicri Çevirici", icon: "📅", href: "/tr/tools/hijri-converter" },
   { title: "Miras Hesaplama", icon: "⚖️", href: "/tr/tools/inheritance-calculator" },
   { title: "Kronometre", icon: "⏱️", href: "/tr/tools/stopwatch" },
+  { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
 ];
 
 const seoContent = [

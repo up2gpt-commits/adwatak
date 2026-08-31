@@ -31,6 +31,7 @@ const relatedTools = [
   { title: "Prayer Times", icon: "🕌", href: "/en/tools/prayer-times" },
   { title: "Compound Interest", icon: "📈", href: "/en/tools/compound-interest" },
   { title: "Profit Margin", icon: "📐", href: "/en/tools/profit-margin" },
+  { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
 ];
 
 const seoContent = [

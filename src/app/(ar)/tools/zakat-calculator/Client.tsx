@@ -31,6 +31,7 @@ const relatedTools = [
   { title: "حاسبة الراتب الصافي", icon: "💵", href: "/tools/salary-calculator" },
   { title: "حاسبة القرض العقاري", icon: "🏠", href: "/tools/mortgage-calculator" },
   { title: "حاسبة العمر", icon: "🎂", href: "/tools/age-calculator" },
+  { title: "اتجاه القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
 ];
 
 const seoContent = [

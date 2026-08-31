@@ -233,6 +233,7 @@ export default function Client() {
         { question: "ما الفرق بين الفدية والكفارة؟", answer: "الكفارة للمخالفات المحرمة، الفدية للعجز عن الواجب." },
       ]} lang="ar" />
       <RelatedTools tools={[
+        { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
         { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
         { title: "حاسبة العمرة", icon: "🕋", href: "/tools/umrah-calculator" },
         { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },

@@ -29,6 +29,7 @@ const relatedTools = [
   { title: "تحويل الأرقام لحروف", icon: "🔢", href: "/tools/number-to-words" },
   { title: "حاسبة الميراث", icon: "📜", href: "/tools/inheritance-calculator" },
   { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
+  { title: "اتجاه القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
 ];
 
 const seoContent = [

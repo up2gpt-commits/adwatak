@@ -711,6 +711,7 @@ export default function Client() {
         { question: "كيف أعرف اتجاه القبلة في فندق أو مكان جديد؟", answer: "افتح الأداة واضغط 'تحديد موقعي' أو اختر مدينتك من القائمة." },
       ]} lang="ar" />
       <RelatedTools tools={[
+        { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
         { title: "مواقيت الصلاة", icon: "🕐", href: "/tools/prayer-times" },
         { title: "تحويل هجري ميلادي", icon: "📅", href: "/tools/hijri-converter" },
         { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },

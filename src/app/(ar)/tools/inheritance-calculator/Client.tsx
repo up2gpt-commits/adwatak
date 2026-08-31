@@ -29,6 +29,7 @@ const relatedTools = [
   { title: "تحويل هجري", icon: "📅", href: "/tools/hijri-converter" },
   { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
   { title: "مواقيت الصلاة", icon: "🕐", href: "/tools/prayer-times" },
+  { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
 ];
 
 const seoContent = [

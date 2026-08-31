@@ -27,7 +27,8 @@ const relatedTools = [
   { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
   { title: "Kalkulator Emas", icon: "🥇", href: "/id/tools/gold-calculator" },
   { title: "Kalkulator Kalori", icon: "🔥", href: "/id/tools/calorie-calculator" },
-  { title: "Konverter Satuan", icon: "📏", href: "/id/tools/unit-converter" }
+  { title: "Konverter Satuan", icon: "📏", href: "/id/tools/unit-converter" },
+  { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
 ];
 const seoContent = [
   "Konverter Hijri gratis kami mengonversi antara tanggal kalender Islam (Hijri) dan Masehi (Barat) secara instan. Masukkan salah satu tanggal untuk melihat padanannya. Cocok untuk melacak tanggal Ramadan, hari raya Islam, merencanakan Haji, dan mengonversi tanggal lahir untuk dokumen resmi.",

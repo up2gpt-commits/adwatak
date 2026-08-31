@@ -31,6 +31,7 @@ const relatedTools = [
   { title: "Namaz Vakitleri", icon: "🕌", href: "/en/tools/prayer-times" },
   { title: "Bileşik Faiz", icon: "📈", href: "/en/tools/compound-interest" },
   { title: "Kar Marjı", icon: "📐", href: "/en/tools/profit-margin" },
+  { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
 ];
 
 const seoContent = [

@@ -545,6 +545,7 @@ export default function Client() {
         { question: "كم مدينة متاحة؟", answer: "أكثر من 60 مدينة في 35+ دولة." },
       ]} lang="ar" />
       <RelatedTools tools={[
+        { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
         { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
         { title: "تحويل هجري ميلادي", icon: "📅", href: "/tools/hijri-converter" },
         { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },

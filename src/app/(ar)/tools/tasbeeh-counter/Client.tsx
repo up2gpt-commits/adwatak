@@ -40,6 +40,7 @@ const relatedTools = [
   { title: "تحويل هجري", icon: "📅", href: "/tools/hijri-converter" },
   { title: "حاسبة الميراث", icon: "⚖️", href: "/tools/inheritance-calculator" },
   { title: "ساعة إيقاف", icon: "⏱️", href: "/tools/stopwatch" },
+  { title: "اتجاه القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
 ];
 
 const seoContent = [

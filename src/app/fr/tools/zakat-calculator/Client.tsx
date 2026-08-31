@@ -31,6 +31,7 @@ const relatedTools = [
   { title: "Heures de Prière", icon: "🕌", href: "/fr/tools/prayer-times" },
   { title: "Intérêts Composés", icon: "📈", href: "/fr/tools/compound-interest" },
   { title: "Marge Bénéficiaire", icon: "📐", href: "/fr/tools/profit-margin" },
+  { title: "Caméra Qibla (RA)", icon: "📸", href: "/fr/tools/qibla-camera" },
 ];
 
 const seoContent = [

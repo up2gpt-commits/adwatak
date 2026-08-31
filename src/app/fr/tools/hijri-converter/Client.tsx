@@ -29,6 +29,7 @@ const relatedTools = [
   { title: "Calculateur d'or", icon: "🥇", href: "/fr/tools/gold-calculator" },
   { title: "Calculateur de Calories", icon: "🔥", href: "/fr/tools/calorie-calculator" },
   { title: "Convertisseur d'Unités", icon: "📏", href: "/fr/tools/unit-converter" },
+  { title: "Caméra Qibla (RA)", icon: "📸", href: "/fr/tools/qibla-camera" },
 ];
 
 const seoContent = [

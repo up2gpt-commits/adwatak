@@ -31,6 +31,7 @@ const relatedTools = [
   { title: "Waktu Sholat", icon: "🕌", href: "/id/tools/prayer-times" },
   { title: "Bunga Majemuk", icon: "📈", href: "/id/tools/compound-interest" },
   { title: "Margin Keuntungan", icon: "📐", href: "/id/tools/profit-margin" },
+  { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
 ];
 
 const seoContent = [

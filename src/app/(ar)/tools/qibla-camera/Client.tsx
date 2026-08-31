@@ -2259,7 +2259,7 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
         {/* SEO content, FAQ, related tools */}
         <SEOContent content={seoContent} lang={locale} />
         <FAQSection faqs={faqs} lang={locale} />
-        <RelatedTools tools={relatedTools} />
+        <RelatedTools tools={relatedTools} lang={locale} />
         <ShareButtons lang={locale} />
       </div>
     </>
