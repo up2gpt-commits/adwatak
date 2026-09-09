@@ -58,6 +58,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "ats-resume-checker",
     "silence-remover",
     "video-silence-remover",
+    "ideal-weight",
+    "lorem-ipsum",
+    "pixel-converter",
+    "signature-maker",
+    "timezone-converter",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
