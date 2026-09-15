@@ -34,6 +34,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "Waktu Sholat", icon: "🕌", href: "/id/tools/prayer-times" },
   { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
   { title: "Kalkulator Zakat", icon: "💰", href: "/id/tools/zakat-calculator" },
@@ -41,6 +42,8 @@ const relatedTools = [
   { title: "Kalkulator Waris", icon: "⚖️", href: "/id/tools/inheritance-calculator" },
   { title: "Pengatur Waktu", icon: "⏱️", href: "/id/tools/stopwatch" },
   { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
+    { title: "Kalkulator Umrah", icon: "🕋", href: "/id/tools/umrah-calculator" },
+    { title: "Fidyah dan Kafarat", icon: "🌲", href: "/id/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

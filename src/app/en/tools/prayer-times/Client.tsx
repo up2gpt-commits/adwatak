@@ -380,11 +380,15 @@ export default function Client() {
         { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
       ]} lang="en" />
       <RelatedTools tools={[
+
         { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
         { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
         { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter" },
         { title: "Zakat Calculator", icon: "💰", href: "/en/tools/zakat-calculator" },
         { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
+    { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator" },
+    { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
+    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/en/tools/fidyah-kaffarah" },
       ]} lang="en" />
       <ShareButtons lang="en" />
     </div>

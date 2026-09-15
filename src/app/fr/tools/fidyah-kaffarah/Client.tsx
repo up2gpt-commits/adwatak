@@ -239,11 +239,15 @@ export default function Client() {
         { title: "Compteur Tasbih", icon: "📿", href: "/fr/tools/tasbeeh-counter" },
       ]} lang="fr" />
       <RelatedTools tools={[
+
         { title: "Caméra Qibla (RA)", icon: "📸", href: "/fr/tools/qibla-camera" },
         { title: "Calculatrice Zakat", icon: "🕌", href: "/fr/tools/zakat-calculator" },
         { title: "Calculateur Omra", icon: "🕋", href: "/fr/tools/umrah-calculator" },
         { title: "Direction de la Qibla", icon: "🧭", href: "/fr/tools/qibla-direction" },
         { title: "Compteur Tasbih", icon: "📿", href: "/fr/tools/tasbeeh-counter" },
+    { title: "Heures de Prière", icon: "🕌", href: "/fr/tools/prayer-times" },
+    { title: "Convertisseur Hijri", icon: "📅", href: "/fr/tools/hijri-converter" },
+    { title: "Calculateur d'Héritage", icon: "📜", href: "/fr/tools/inheritance-calculator" },
       ]} lang="fr" />
       <ShareButtons lang="fr" />
     </div>

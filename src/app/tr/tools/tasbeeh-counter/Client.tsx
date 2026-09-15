@@ -34,6 +34,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "Namaz Vakitleri", icon: "🕌", href: "/tr/tools/prayer-times" },
   { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
   { title: "Zekat Hesaplama", icon: "💰", href: "/tr/tools/zakat-calculator" },
@@ -41,6 +42,8 @@ const relatedTools = [
   { title: "Miras Hesaplama", icon: "⚖️", href: "/tr/tools/inheritance-calculator" },
   { title: "Kronometre", icon: "⏱️", href: "/tr/tools/stopwatch" },
   { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
+    { title: "Umre Hesaplama", icon: "🕋", href: "/tr/tools/umrah-calculator" },
+    { title: "Fidye ve Keffaret", icon: "🌲", href: "/tr/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

@@ -22,6 +22,7 @@ const faqs = [
   { question: "Hijriah di negara non-Muslim?", answer: "Digunakan oleh komunitas Muslim untuk acara keagamaan (Ramadan, Idul Fitri). Pemberi kerja mengakomodasi hari libur keagamaan. Sekolah menandai hari libur Islam. Konverter kami membantu non-Muslim memahami tanggal Islam untuk penjadwalan dan kesadaran budaya." }
 ];
 const relatedTools = [
+
   { title: "Kalkulator Usia", icon: "🎂", href: "/id/tools/age-calculator" },
   { title: "Kalkulator Zakat", icon: "☪️", href: "/id/tools/zakat-calculator" },
   { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
@@ -29,6 +30,11 @@ const relatedTools = [
   { title: "Kalkulator Kalori", icon: "🔥", href: "/id/tools/calorie-calculator" },
   { title: "Konverter Satuan", icon: "📏", href: "/id/tools/unit-converter" },
   { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
+    { title: "Waktu Sholat", icon: "🕌", href: "/id/tools/prayer-times" },
+    { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
+    { title: "Kalkulator Umrah", icon: "🕋", href: "/id/tools/umrah-calculator" },
+    { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
+    { title: "Fidyah dan Kafarat", icon: "🌲", href: "/id/tools/fidyah-kaffarah" },
 ];
 const seoContent = [
   "Konverter Hijri gratis kami mengonversi antara tanggal kalender Islam (Hijri) dan Masehi (Barat) secara instan. Masukkan salah satu tanggal untuk melihat padanannya. Cocok untuk melacak tanggal Ramadan, hari raya Islam, merencanakan Haji, dan mengonversi tanggal lahir untuk dokumen resmi.",

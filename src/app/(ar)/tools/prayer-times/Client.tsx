@@ -545,11 +545,15 @@ export default function Client() {
         { question: "كم مدينة متاحة؟", answer: "أكثر من 60 مدينة في 35+ دولة." },
       ]} lang="ar" />
       <RelatedTools tools={[
+
         { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
         { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
         { title: "تحويل هجري ميلادي", icon: "📅", href: "/tools/hijri-converter" },
         { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
         { title: "حاسبة الميراث", icon: "📜", href: "/tools/inheritance-calculator" },
+    { title: "حاسبة العمرة", icon: "🕋", href: "/tools/umrah-calculator" },
+    { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
+    { title: "حاسبة الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
       ]} lang="ar" />
       <ShareButtons lang="ar" />
     </div>

@@ -1524,7 +1524,9 @@ const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: 
     { title: "مواقيت الصلاة", icon: "🕌", href: "/tools/prayer-times" },
     { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
     { title: "حاسبة الزكاة", icon: "💰", href: "/tools/zakat-calculator" },
-    { title: "الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
+    { title: "الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },    { title: "حاسبة العمرة", icon: "🕋", href: "/tools/umrah-calculator" },
+    { title: "حاسبة الميراث", icon: "📜", href: "/tools/inheritance-calculator" },
+
   ],
   en: [
     { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
@@ -1532,7 +1534,9 @@ const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: 
     { title: "Prayer Times", icon: "🕌", href: "/en/tools/prayer-times" },
     { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
     { title: "Zakat Calculator", icon: "💰", href: "/en/tools/zakat-calculator" },
-    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/en/tools/fidyah-kaffarah" },
+    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/en/tools/fidyah-kaffarah" },    { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator" },
+    { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
+
   ],
   tr: [
     { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
@@ -1540,7 +1544,9 @@ const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: 
     { title: "Namaz Vakitleri", icon: "🕌", href: "/tr/tools/prayer-times" },
     { title: "Tesbih Sayaç", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
     { title: "Zekat Hesaplayıcı", icon: "💰", href: "/tr/tools/zakat-calculator" },
-    { title: "Fidye & Keffaret", icon: "🌲", href: "/tr/tools/fidyah-kaffarah" },
+    { title: "Fidye & Keffaret", icon: "🌲", href: "/tr/tools/fidyah-kaffarah" },    { title: "Umre Hesaplama", icon: "🕋", href: "/tr/tools/umrah-calculator" },
+    { title: "Miras Hesaplayıcı", icon: "📜", href: "/tr/tools/inheritance-calculator" },
+
   ],
   id: [
     { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
@@ -1548,7 +1554,9 @@ const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: 
     { title: "Waktu Sholat", icon: "🕌", href: "/id/tools/prayer-times" },
     { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
     { title: "Kalkulator Zakat", icon: "💰", href: "/id/tools/zakat-calculator" },
-    { title: "Fidyah & Kafarat", icon: "🌲", href: "/id/tools/fidyah-kaffarah" },
+    { title: "Fidyah & Kafarat", icon: "🌲", href: "/id/tools/fidyah-kaffarah" },    { title: "Kalkulator Umrah", icon: "🕋", href: "/id/tools/umrah-calculator" },
+    { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
+
   ],
   fr: [
     { title: "Direction Qibla", icon: "🧭", href: "/fr/tools/qibla-direction" },
@@ -1556,7 +1564,9 @@ const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: 
     { title: "Heures de Prière", icon: "🕌", href: "/fr/tools/prayer-times" },
     { title: "Compteur Tasbih", icon: "📿", href: "/fr/tools/tasbeeh-counter" },
     { title: "Calculatrice Zakat", icon: "💰", href: "/fr/tools/zakat-calculator" },
-    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/fr/tools/fidyah-kaffarah" },
+    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/fr/tools/fidyah-kaffarah" },    { title: "Calculateur de Omra", icon: "🕋", href: "/fr/tools/umrah-calculator" },
+    { title: "Calculateur d'Héritage", icon: "📜", href: "/fr/tools/inheritance-calculator" },
+
   ],
 };
 

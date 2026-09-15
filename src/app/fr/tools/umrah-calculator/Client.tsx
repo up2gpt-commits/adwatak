@@ -254,11 +254,15 @@ export default function Client() {
         { question: "Puis-je visiter Médine avec la Omra ?", answer: "Yes, it is recommended to visit Madinah and the Prophet's Mosque before or after Umrah." },
       ]} lang="fr" />
       <RelatedTools tools={[
+
         { title: "Zakat Calculator", icon: "🕌", href: "/fr/tools/zakat-calculator" },
         { title: "Direction de la Qibla", icon: "🧭", href: "/fr/tools/qibla-direction" },
         { title: "Heures de Prière", icon: "🕐", href: "/fr/tools/prayer-times" },
         { title: "Compteur Tasbih", icon: "📿", href: "/fr/tools/tasbeeh-counter" },
         { title: "Caméra Qibla (RA)", icon: "📸", href: "/fr/tools/qibla-camera" },
+    { title: "Convertisseur Hijri", icon: "📅", href: "/fr/tools/hijri-converter" },
+    { title: "Fidyah et Kaffarah", icon: "🌲", href: "/fr/tools/fidyah-kaffarah" },
+    { title: "Calculateur d'Héritage", icon: "📜", href: "/fr/tools/inheritance-calculator" },
       ]} lang="fr" />
       <ShareButtons lang="fr" />
     </div>

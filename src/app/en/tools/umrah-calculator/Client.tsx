@@ -254,11 +254,15 @@ export default function Client() {
         { question: "Can I visit Madinah with Umrah?", answer: "Yes, it is recommended to visit Madinah and the Prophet's Mosque before or after Umrah." },
       ]} lang="en" />
       <RelatedTools tools={[
+
         { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator" },
         { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
         { title: "Prayer Times", icon: "🕐", href: "/en/tools/prayer-times" },
         { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
         { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
+    { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter" },
+    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/en/tools/fidyah-kaffarah" },
+    { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
       ]} lang="en" />
       <ShareButtons lang="en" />
     </div>

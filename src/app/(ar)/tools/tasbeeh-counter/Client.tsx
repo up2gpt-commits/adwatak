@@ -34,6 +34,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "مواقيت الصلاة", icon: "🕌", href: "/tools/prayer-times" },
   { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
   { title: "حاسبة الزكاة", icon: "💰", href: "/tools/zakat-calculator" },
@@ -41,6 +42,8 @@ const relatedTools = [
   { title: "حاسبة الميراث", icon: "⚖️", href: "/tools/inheritance-calculator" },
   { title: "ساعة إيقاف", icon: "⏱️", href: "/tools/stopwatch" },
   { title: "اتجاه القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
+    { title: "حاسبة العمرة", icon: "🕋", href: "/tools/umrah-calculator" },
+    { title: "حاسبة الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

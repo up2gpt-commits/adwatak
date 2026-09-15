@@ -254,11 +254,15 @@ export default function Client() {
         { question: "هل يمكنني زيارة المدينة مع العمرة؟", answer: "نعم، يُستحب زيارة المدينة المنورة والمسجد النبوي قبل أو بعد أداء العمرة." },
       ]} lang="ar" />
       <RelatedTools tools={[
+
         { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
         { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
         { title: "مواقيت الصلاة", icon: "🕐", href: "/tools/prayer-times" },
         { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
         { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
+    { title: "تحويل هجري ميلادي", icon: "📅", href: "/tools/hijri-converter" },
+    { title: "حاسبة الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
+    { title: "حاسبة الميراث", icon: "📜", href: "/tools/inheritance-calculator" },
       ]} lang="ar" />
       <ShareButtons lang="ar" />
     </div>

@@ -380,11 +380,15 @@ export default function Client() {
         { title: "Kalkulator Warisan", icon: "📜", href: "/id/tools/inheritance-calculator" },
       ]} lang="id" />
       <RelatedTools tools={[
+
         { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
         { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
         { title: "Konverter Hijriah", icon: "📅", href: "/id/tools/hijri-converter" },
         { title: "Kalkulator Zakat", icon: "💰", href: "/id/tools/zakat-calculator" },
         { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
+    { title: "Kalkulator Umrah", icon: "🕋", href: "/id/tools/umrah-calculator" },
+    { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
+    { title: "Fidyah dan Kafarat", icon: "🌲", href: "/id/tools/fidyah-kaffarah" },
       ]} lang="id" />
       <ShareButtons lang="id" />
     </div>

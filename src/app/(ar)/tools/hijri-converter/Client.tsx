@@ -23,6 +23,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "حاسبة العمر", icon: "🎂", href: "/tools/age-calculator" },
   { title: "مواقيت الصلاة", icon: "🕐", href: "/tools/prayer-times" },
   { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
@@ -30,6 +31,10 @@ const relatedTools = [
   { title: "حاسبة الميراث", icon: "📜", href: "/tools/inheritance-calculator" },
   { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
   { title: "اتجاه القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
+    { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
+    { title: "حاسبة العمرة", icon: "🕋", href: "/tools/umrah-calculator" },
+    { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
+    { title: "حاسبة الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

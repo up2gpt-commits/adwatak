@@ -25,6 +25,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "حاسبة الميراث", icon: "📜", href: "/tools/inheritance-calculator" },
   { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
   { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },
@@ -32,6 +33,12 @@ const relatedTools = [
   { title: "حاسبة القرض العقاري", icon: "🏠", href: "/tools/mortgage-calculator" },
   { title: "حاسبة العمر", icon: "🎂", href: "/tools/age-calculator" },
   { title: "اتجاه القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
+    { title: "مواقيت الصلاة", icon: "🕌", href: "/tools/prayer-times" },
+    { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
+    { title: "تحويل هجري ميلادي", icon: "📅", href: "/tools/hijri-converter" },
+    { title: "حاسبة العمرة", icon: "🕋", href: "/tools/umrah-calculator" },
+    { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
+    { title: "حاسبة الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

@@ -239,11 +239,15 @@ export default function Client() {
         { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
       ]} lang="id" />
       <RelatedTools tools={[
+
         { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
         { title: "Kalkulator Zakat", icon: "🕌", href: "/id/tools/zakat-calculator" },
         { title: "Kalkulator Umrah", icon: "🕋", href: "/id/tools/umrah-calculator" },
         { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
         { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
+    { title: "Waktu Sholat", icon: "🕌", href: "/id/tools/prayer-times" },
+    { title: "Konverter Hijriah", icon: "📅", href: "/id/tools/hijri-converter" },
+    { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
       ]} lang="id" />
       <ShareButtons lang="id" />
     </div>

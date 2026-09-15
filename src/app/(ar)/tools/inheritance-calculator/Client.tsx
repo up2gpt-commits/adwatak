@@ -24,12 +24,16 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
   { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
   { title: "تحويل هجري", icon: "📅", href: "/tools/hijri-converter" },
   { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
   { title: "مواقيت الصلاة", icon: "🕐", href: "/tools/prayer-times" },
   { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
+    { title: "حاسبة العمرة", icon: "🕋", href: "/tools/umrah-calculator" },
+    { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter" },
+    { title: "حاسبة الفدية والكفارة", icon: "🌲", href: "/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

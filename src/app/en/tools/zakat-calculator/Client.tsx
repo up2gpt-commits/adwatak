@@ -25,6 +25,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "Gold Calculator", icon: "🥇", href: "/en/tools/gold-calculator" },
   { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
   { title: "Hijri Converter", icon: "🌙", href: "/en/tools/hijri-converter" },
@@ -32,6 +33,10 @@ const relatedTools = [
   { title: "Compound Interest", icon: "📈", href: "/en/tools/compound-interest" },
   { title: "Profit Margin", icon: "📐", href: "/en/tools/profit-margin" },
   { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
+    { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
+    { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator" },
+    { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
+    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/en/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

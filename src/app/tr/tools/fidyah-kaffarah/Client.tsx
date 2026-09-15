@@ -239,11 +239,15 @@ export default function Client() {
         { title: "Tasbih Sayacı", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
       ]} lang="tr" />
       <RelatedTools tools={[
+
         { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
         { title: "Zekat Hesaplayıcı", icon: "🕌", href: "/tr/tools/zakat-calculator" },
         { title: "Umre Hesaplayıcı", icon: "🕋", href: "/tr/tools/umrah-calculator" },
         { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
         { title: "Tesbih Sayaç", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
+    { title: "Namaz Vakitleri", icon: "🕌", href: "/tr/tools/prayer-times" },
+    { title: "Hicri Dönüştürücü", icon: "📅", href: "/tr/tools/hijri-converter" },
+    { title: "Miras Hesaplayıcı", icon: "📜", href: "/tr/tools/inheritance-calculator" },
       ]} lang="tr" />
       <ShareButtons lang="tr" />
     </div>

@@ -25,6 +25,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "Altın Hesaplayıcı", icon: "🥇", href: "/en/tools/gold-calculator" },
   { title: "Miras Hesaplayıcı", icon: "📜", href: "/en/tools/inheritance-calculator" },
   { title: "Hicri Dönüştürücü", icon: "🌙", href: "/en/tools/hijri-converter" },
@@ -32,6 +33,10 @@ const relatedTools = [
   { title: "Bileşik Faiz", icon: "📈", href: "/en/tools/compound-interest" },
   { title: "Kar Marjı", icon: "📐", href: "/en/tools/profit-margin" },
   { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
+    { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
+    { title: "Umre Hesaplama", icon: "🕋", href: "/tr/tools/umrah-calculator" },
+    { title: "Tesbih Sayaç", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
+    { title: "Fidye ve Keffaret", icon: "🌲", href: "/tr/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

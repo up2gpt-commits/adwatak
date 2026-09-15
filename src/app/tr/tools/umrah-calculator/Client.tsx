@@ -253,11 +253,15 @@ export default function Client() {
         { question: "Mekât'ımı nasıl bilirim?", answer: "Beş mekât vardır. Seyahat acentenize danışın." },
       ]} lang="tr" />
       <RelatedTools tools={[
+
         { title: "Zekat Hesaplama", icon: "🕌", href: "/tr/tools/zakat-calculator" },
         { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
         { title: "Namaz Vakitleri", icon: "🕐", href: "/tr/tools/prayer-times" },
         { title: "Tasbih Sayacı", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
         { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
+    { title: "Hicri Dönüştürücü", icon: "📅", href: "/tr/tools/hijri-converter" },
+    { title: "Fidye ve Keffaret", icon: "🌲", href: "/tr/tools/fidyah-kaffarah" },
+    { title: "Miras Hesaplayıcı", icon: "📜", href: "/tr/tools/inheritance-calculator" },
       ]} lang="tr" />
       <ShareButtons lang="tr" />
     </div>

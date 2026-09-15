@@ -253,11 +253,15 @@ export default function Client() {
         { question: "Bagaimana mengetahui Miqat saya?", answer: "Ada lima lokasi Miqat. Tanyakan agen travel Anda." },
       ]} lang="id" />
       <RelatedTools tools={[
+
         { title: "Kalkulator Zakat", icon: "🕌", href: "/id/tools/zakat-calculator" },
         { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
         { title: "Waktu Sholat", icon: "🕐", href: "/id/tools/prayer-times" },
         { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
         { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
+    { title: "Konverter Hijriah", icon: "📅", href: "/id/tools/hijri-converter" },
+    { title: "Fidyah dan Kafarat", icon: "🌲", href: "/id/tools/fidyah-kaffarah" },
+    { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
       ]} lang="id" />
       <ShareButtons lang="id" />
     </div>

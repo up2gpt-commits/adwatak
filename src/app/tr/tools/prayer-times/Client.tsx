@@ -353,11 +353,15 @@ export default function Client() {
         { title: "Miras Hesaplama", icon: "📜", href: "/tr/tools/inheritance-calculator" },
       ]} lang="tr" />
       <RelatedTools tools={[
+
         { title: "Kıble Kamerası (AR)", icon: "📸", href: "/tr/tools/qibla-camera" },
         { title: "Kıble Yönü", icon: "🧭", href: "/tr/tools/qibla-direction" },
         { title: "Hicri Takvim", icon: "📅", href: "/tr/tools/hijri-converter" },
         { title: "Zekat Hesaplayıcı", icon: "💰", href: "/tr/tools/zakat-calculator" },
         { title: "Miras Hesaplayıcı", icon: "📜", href: "/tr/tools/inheritance-calculator" },
+    { title: "Umre Hesaplama", icon: "🕋", href: "/tr/tools/umrah-calculator" },
+    { title: "Tesbih Sayaç", icon: "📿", href: "/tr/tools/tasbeeh-counter" },
+    { title: "Fidye ve Keffaret", icon: "🌲", href: "/tr/tools/fidyah-kaffarah" },
       ]} lang="tr" />
       <ShareButtons lang="tr" />
     </div>

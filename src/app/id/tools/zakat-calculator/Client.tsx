@@ -25,6 +25,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "Kalkulator Emas", icon: "🥇", href: "/id/tools/gold-calculator" },
   { title: "Kalkulator Waris", icon: "📜", href: "/id/tools/inheritance-calculator" },
   { title: "Konverter Hijriah", icon: "🌙", href: "/id/tools/hijri-converter" },
@@ -32,6 +33,10 @@ const relatedTools = [
   { title: "Bunga Majemuk", icon: "📈", href: "/id/tools/compound-interest" },
   { title: "Margin Keuntungan", icon: "📐", href: "/id/tools/profit-margin" },
   { title: "Kamera Kiblat (AR)", icon: "📸", href: "/id/tools/qibla-camera" },
+    { title: "Arah Kiblat", icon: "🧭", href: "/id/tools/qibla-direction" },
+    { title: "Kalkulator Umrah", icon: "🕋", href: "/id/tools/umrah-calculator" },
+    { title: "Penghitung Tasbih", icon: "📿", href: "/id/tools/tasbeeh-counter" },
+    { title: "Fidyah dan Kafarat", icon: "🌲", href: "/id/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

@@ -23,6 +23,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "Age Calculator", icon: "🎂", href: "/en/tools/age-calculator" },
   { title: "Zakat Calculator", icon: "☪️", href: "/en/tools/zakat-calculator" },
   { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
@@ -30,6 +31,11 @@ const relatedTools = [
   { title: "Calorie Calculator", icon: "🔥", href: "/en/tools/calorie-calculator" },
   { title: "Unit Converter", icon: "📏", href: "/en/tools/unit-converter" },
   { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
+    { title: "Prayer Times", icon: "🕌", href: "/en/tools/prayer-times" },
+    { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
+    { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator" },
+    { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
+    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/en/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [

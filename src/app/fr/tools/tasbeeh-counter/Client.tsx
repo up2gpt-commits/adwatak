@@ -34,6 +34,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+
   { title: "Horaires de Prière", icon: "🕌", href: "/fr/tools/prayer-times" },
   { title: "Direction de la Qibla", icon: "🧭", href: "/fr/tools/qibla-direction" },
   { title: "Calculateur de Zakat", icon: "💰", href: "/fr/tools/zakat-calculator" },
@@ -41,6 +42,8 @@ const relatedTools = [
   { title: "Calculateur d'Héritage", icon: "⚖️", href: "/fr/tools/inheritance-calculator" },
   { title: "Chronomètre", icon: "⏱️", href: "/fr/tools/stopwatch" },
   { title: "Caméra Qibla (RA)", icon: "📸", href: "/fr/tools/qibla-camera" },
+    { title: "Calculateur de Omra", icon: "🕋", href: "/fr/tools/umrah-calculator" },
+    { title: "Fidyah et Kaffarah", icon: "🌲", href: "/fr/tools/fidyah-kaffarah" },
 ];
 
 const seoContent = [
