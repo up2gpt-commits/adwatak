@@ -7,6 +7,14 @@ export const metadata: Metadata = {
     "Adwatak est une plateforme gratuite d'outils en ligne proposant plus de 80 outils interactifs en arabe, anglais, turc, indonésien et français — calculatrices, outils islamiques, générateurs et convertisseurs. Sans inscription.",
   alternates: {
     canonical: "https://adwatak.cloud/fr/about",
+    languages: {
+      "ar": "https://adwatak.cloud/about",
+      "en": "https://adwatak.cloud/en/about",
+      "tr": "https://adwatak.cloud/tr/about",
+      "id": "https://adwatak.cloud/id/about",
+      "fr": "https://adwatak.cloud/fr/about",
+      "x-default": "https://adwatak.cloud/about"
+    },
   },
 };
 

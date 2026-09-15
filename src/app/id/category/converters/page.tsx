@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+    alternates: {
+      canonical: "https://adwatak.cloud/id/category/converters",
+      languages: {
+        "ar": "https://adwatak.cloud/category/converters",
+        "en": "https://adwatak.cloud/en/category/converters",
+        "tr": "https://adwatak.cloud/tr/category/converters",
+        "id": "https://adwatak.cloud/id/category/converters",
+        "fr": "https://adwatak.cloud/fr/category/converters",
+        "x-default": "https://adwatak.cloud/category/converters"
+      },
+    },
+
   title: "Konverter",
   description: "Konverter gratis: mata uang, satuan, warna, tanggal Hijriah, usia",
 };

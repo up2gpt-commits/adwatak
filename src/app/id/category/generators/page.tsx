@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+    alternates: {
+      canonical: "https://adwatak.cloud/id/category/generators",
+      languages: {
+        "ar": "https://adwatak.cloud/category/generators",
+        "en": "https://adwatak.cloud/en/category/generators",
+        "tr": "https://adwatak.cloud/tr/category/generators",
+        "id": "https://adwatak.cloud/id/category/generators",
+        "fr": "https://adwatak.cloud/fr/category/generators",
+        "x-default": "https://adwatak.cloud/category/generators"
+      },
+    },
+
   title: "Generator",
   description: "Generator gratis: QR code, barcode, kata sandi, faktur, nama",
 };

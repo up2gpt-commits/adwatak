@@ -8,6 +8,14 @@ export const metadata: Metadata = {
     "Finansal hesaplayıcılar, İslami araçlar ve dijital araçlar hakkında eğitici makaleler ve rehberler.",
   alternates: {
     canonical: "https://adwatak.cloud/tr/blog",
+    languages: {
+      "ar": "https://adwatak.cloud/blog",
+      "en": "https://adwatak.cloud/en/blog",
+      "tr": "https://adwatak.cloud/tr/blog",
+      "id": "https://adwatak.cloud/id/blog",
+      "fr": "https://adwatak.cloud/fr/blog",
+      "x-default": "https://adwatak.cloud/blog"
+    },
   },
 };
 

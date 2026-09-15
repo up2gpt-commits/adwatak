@@ -7,6 +7,14 @@ export const metadata: Metadata = {
     "Terms and conditions for using Adwatak platform — please read these terms before using our website.",
   alternates: {
     canonical: "https://adwatak.cloud/en/terms",
+    languages: {
+      "ar": "https://adwatak.cloud/terms",
+      "en": "https://adwatak.cloud/en/terms",
+      "tr": "https://adwatak.cloud/tr/terms",
+      "id": "https://adwatak.cloud/id/terms",
+      "fr": "https://adwatak.cloud/fr/terms",
+      "x-default": "https://adwatak.cloud/terms"
+    },
   },
 };
 

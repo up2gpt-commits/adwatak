@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+    alternates: {
+      canonical: "https://adwatak.cloud/fr/category/calculators",
+      languages: {
+        "ar": "https://adwatak.cloud/category/calculators",
+        "en": "https://adwatak.cloud/en/category/calculators",
+        "tr": "https://adwatak.cloud/tr/category/calculators",
+        "id": "https://adwatak.cloud/id/category/calculators",
+        "fr": "https://adwatak.cloud/fr/category/calculators",
+        "x-default": "https://adwatak.cloud/category/calculators"
+      },
+    },
+
   title: "Calculatrices Financières",
   description: "Calculez prêts, hypothèques, salaires et intérêts avec nos calculatrices financières gratuites.",
 };

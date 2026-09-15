@@ -8,6 +8,14 @@ export const metadata: Metadata = {
     "Artikel dan panduan edukatif tentang kalkulator keuangan, alat Islami, dan alat digital.",
   alternates: {
     canonical: "https://adwatak.cloud/id/blog",
+    languages: {
+      "ar": "https://adwatak.cloud/blog",
+      "en": "https://adwatak.cloud/en/blog",
+      "tr": "https://adwatak.cloud/tr/blog",
+      "id": "https://adwatak.cloud/id/blog",
+      "fr": "https://adwatak.cloud/fr/blog",
+      "x-default": "https://adwatak.cloud/blog"
+    },
   },
 };
 

@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+    alternates: {
+      canonical: "https://adwatak.cloud/tr/category/islamic",
+      languages: {
+        "ar": "https://adwatak.cloud/category/islamic",
+        "en": "https://adwatak.cloud/en/category/islamic",
+        "tr": "https://adwatak.cloud/tr/category/islamic",
+        "id": "https://adwatak.cloud/id/category/islamic",
+        "fr": "https://adwatak.cloud/fr/category/islamic",
+        "x-default": "https://adwatak.cloud/category/islamic"
+      },
+    },
+
   title: "İslami Araçlar",
   description: "Ücretsiz İslami araçlar: miras, zekat, kıble yönü, namaz vakitleri, tesbih sayacı, umre, fidye ve kaffarat",
 };

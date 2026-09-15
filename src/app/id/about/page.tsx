@@ -7,6 +7,14 @@ export const metadata: Metadata = {
     "Adwatak adalah platform alat online gratis yang menawarkan 80+ alat interaktif — kalkulator, alat Islami, generator, dan konverter. Tanpa pendaftaran.",
   alternates: {
     canonical: "https://adwatak.cloud/id/about",
+    languages: {
+      "ar": "https://adwatak.cloud/about",
+      "en": "https://adwatak.cloud/en/about",
+      "tr": "https://adwatak.cloud/tr/about",
+      "id": "https://adwatak.cloud/id/about",
+      "fr": "https://adwatak.cloud/fr/about",
+      "x-default": "https://adwatak.cloud/about"
+    },
   },
 };
 

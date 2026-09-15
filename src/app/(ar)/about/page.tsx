@@ -3,6 +3,14 @@ export const metadata = {
   description: "أدواتك هي منصة عربية مجانية تقدم 80+ أداة تفاعلية باللغة العربية — حاسبات مالية، أدوات إسلامية، مولدات، ومحولات. بدون تسجيل وبدون إعلانات مزعجة.",
   alternates: {
     canonical: "https://adwatak.cloud/about",
+    languages: {
+      "ar": "https://adwatak.cloud/about",
+      "en": "https://adwatak.cloud/en/about",
+      "tr": "https://adwatak.cloud/tr/about",
+      "id": "https://adwatak.cloud/id/about",
+      "fr": "https://adwatak.cloud/fr/about",
+      "x-default": "https://adwatak.cloud/about"
+    },
   },
 };
 export default function AboutPage() {

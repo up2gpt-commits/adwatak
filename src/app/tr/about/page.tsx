@@ -7,6 +7,14 @@ export const metadata: Metadata = {
     "Adwatak, 80+ interaktif araç sunan ücretsiz bir çevrimiçi araç platformudur — hesaplayıcılar, İslami araçlar, oluşturucular ve dönüştürücüler. Kayıt gerekmez, reklam yok.",
   alternates: {
     canonical: "https://adwatak.cloud/tr/about",
+    languages: {
+      "ar": "https://adwatak.cloud/about",
+      "en": "https://adwatak.cloud/en/about",
+      "tr": "https://adwatak.cloud/tr/about",
+      "id": "https://adwatak.cloud/id/about",
+      "fr": "https://adwatak.cloud/fr/about",
+      "x-default": "https://adwatak.cloud/about"
+    },
   },
 };
 

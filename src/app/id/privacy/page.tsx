@@ -7,6 +7,14 @@ export const metadata: Metadata = {
     "Kebijakan privasi Adwatak — bagaimana kami menangani data Anda, informasi apa yang kami kumpulkan, dan hak Anda sebagai pengguna.",
   alternates: {
     canonical: "https://adwatak.cloud/id/privacy",
+    languages: {
+      "ar": "https://adwatak.cloud/privacy",
+      "en": "https://adwatak.cloud/en/privacy",
+      "tr": "https://adwatak.cloud/tr/privacy",
+      "id": "https://adwatak.cloud/id/privacy",
+      "fr": "https://adwatak.cloud/fr/privacy",
+      "x-default": "https://adwatak.cloud/privacy"
+    },
   },
 };
 

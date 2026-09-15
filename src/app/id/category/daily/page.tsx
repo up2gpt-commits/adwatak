@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+    alternates: {
+      canonical: "https://adwatak.cloud/id/category/daily",
+      languages: {
+        "ar": "https://adwatak.cloud/category/daily",
+        "en": "https://adwatak.cloud/en/category/daily",
+        "tr": "https://adwatak.cloud/tr/category/daily",
+        "id": "https://adwatak.cloud/id/category/daily",
+        "fr": "https://adwatak.cloud/fr/category/daily",
+        "x-default": "https://adwatak.cloud/category/daily"
+      },
+    },
+
   title: "Alat Lainnya",
   description: "Alat gratis: BMI, kalori, stopwatch, kalkulator usia",
 };

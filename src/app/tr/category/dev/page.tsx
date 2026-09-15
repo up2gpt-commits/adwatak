@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+    alternates: {
+      canonical: "https://adwatak.cloud/tr/category/dev",
+      languages: {
+        "ar": "https://adwatak.cloud/category/dev",
+        "en": "https://adwatak.cloud/en/category/dev",
+        "tr": "https://adwatak.cloud/tr/category/dev",
+        "id": "https://adwatak.cloud/id/category/dev",
+        "fr": "https://adwatak.cloud/fr/category/dev",
+        "x-default": "https://adwatak.cloud/category/dev"
+      },
+    },
+
   title: "Geliştirici Araçları",
   description: "Ücretsiz geliştirici araçları: JSON, Base64, hash, SEO, CSS, Markdown, IP",
 };

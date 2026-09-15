@@ -7,6 +7,14 @@ export const metadata: Metadata = {
     "Hubungi Adwatak — kirim pertanyaan, laporkan bug, atau sarankan alat baru. Kami siap membantu Anda.",
   alternates: {
     canonical: "https://adwatak.cloud/id/contact",
+    languages: {
+      "ar": "https://adwatak.cloud/contact",
+      "en": "https://adwatak.cloud/en/contact",
+      "tr": "https://adwatak.cloud/tr/contact",
+      "id": "https://adwatak.cloud/id/contact",
+      "fr": "https://adwatak.cloud/fr/contact",
+      "x-default": "https://adwatak.cloud/contact"
+    },
   },
 };
 

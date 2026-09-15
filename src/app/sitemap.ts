@@ -7,7 +7,7 @@ import { getAllFRPosts } from "@/lib/blog-fr";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://adwatak.cloud";
-  const today = "2026-07-03";
+  const lastmod = new Date().toISOString().split("T")[0];
 
   const locales = ["", "en", "tr", "id", "fr"] as const;
 
@@ -111,23 +111,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
       entries.push({
         url,
-        lastModified: today,
+        lastModified: lastmod,
         changeFrequency: path === "" ? "daily" as const : "weekly" as const,
         priority: path === "" ? 1.0 : path === "/en" || path === "/tr" || path === "/id" || path === "/fr" ? 0.9 : 0.8,
         alternates: { languages: alternates },
       });
     }
 
-    // Category pages (AR only has content, others get redirect — so only include AR)
-    if (locale === "") {
-      for (const catPath of categoryPaths) {
-        entries.push({
-          url: `${baseUrl}${catPath}`,
-          lastModified: today,
-          changeFrequency: "weekly" as const,
-          priority: 0.7,
-        });
+    // Category pages — every locale serves a real 200 page (verified), so list them all
+    for (const catPath of categoryPaths) {
+      const catAlternates: Record<string, string> = {};
+      for (const l of locales) {
+        catAlternates[l === "" ? "x-default" : l] = `${baseUrl}${l === "" ? "" : `/${l}`}${catPath}`;
       }
+      entries.push({
+        url: `${baseUrl}${prefix}${catPath}`,
+        lastModified: lastmod,
+        changeFrequency: "weekly" as const,
+        priority: locale === "" ? 0.8 : 0.7,
+        alternates: { languages: catAlternates },
+      });
     }
   }
 
@@ -150,7 +153,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
       entries.push({
         url,
-        lastModified: today,
+        lastModified: lastmod,
         changeFrequency: "weekly" as const,
         priority: toolLocale === "" ? 0.9 : 0.8,
         alternates: { languages: alternates },
@@ -192,7 +195,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
       entries.push({
         url,
-        lastModified: today,
+        lastModified: lastmod,
         changeFrequency: "monthly" as const,
         priority: blogLocale === "" ? 0.7 : 0.6,
         ...(Object.keys(alternates).length > 0 ? { alternates: { languages: alternates } } : {}),

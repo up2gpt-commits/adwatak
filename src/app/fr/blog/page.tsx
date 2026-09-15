@@ -8,6 +8,14 @@ export const metadata: Metadata = {
     "Articles et guides éducatifs sur les calculateurs financiers, les outils islamiques et les outils numériques.",
   alternates: {
     canonical: "https://adwatak.cloud/fr/blog",
+    languages: {
+      "ar": "https://adwatak.cloud/blog",
+      "en": "https://adwatak.cloud/en/blog",
+      "tr": "https://adwatak.cloud/tr/blog",
+      "id": "https://adwatak.cloud/id/blog",
+      "fr": "https://adwatak.cloud/fr/blog",
+      "x-default": "https://adwatak.cloud/blog"
+    },
   },
 };
 

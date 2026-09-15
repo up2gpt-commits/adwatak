@@ -4,6 +4,14 @@ export const metadata = {
     "شروط استخدام منصة أدواتك — يرجى قراءة هذه الشروط قبل استخدام الموقع.",
   alternates: {
     canonical: "https://adwatak.cloud/terms",
+    languages: {
+      "ar": "https://adwatak.cloud/terms",
+      "en": "https://adwatak.cloud/en/terms",
+      "tr": "https://adwatak.cloud/tr/terms",
+      "id": "https://adwatak.cloud/id/terms",
+      "fr": "https://adwatak.cloud/fr/terms",
+      "x-default": "https://adwatak.cloud/terms"
+    },
   },
 };
 export default function TermsPage() {

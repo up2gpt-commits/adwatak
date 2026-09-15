@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+    alternates: {
+      canonical: "https://adwatak.cloud/id/category/calculators",
+      languages: {
+        "ar": "https://adwatak.cloud/category/calculators",
+        "en": "https://adwatak.cloud/en/category/calculators",
+        "tr": "https://adwatak.cloud/tr/category/calculators",
+        "id": "https://adwatak.cloud/id/category/calculators",
+        "fr": "https://adwatak.cloud/fr/category/calculators",
+        "x-default": "https://adwatak.cloud/category/calculators"
+      },
+    },
+
   title: "Kalkulator Keuangan",
   description: "Kalkulator keuangan gratis: KPR, pinjaman pribadi, EMI, bunga majemuk, margin keuntungan, gaji, PPN, harga emas",
 };

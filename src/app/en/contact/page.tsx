@@ -7,6 +7,14 @@ export const metadata: Metadata = {
     "Get in touch with Adwatak — send us a message, report an issue, or suggest a new tool. We'd love to hear from you.",
   alternates: {
     canonical: "https://adwatak.cloud/en/contact",
+    languages: {
+      "ar": "https://adwatak.cloud/contact",
+      "en": "https://adwatak.cloud/en/contact",
+      "tr": "https://adwatak.cloud/tr/contact",
+      "id": "https://adwatak.cloud/id/contact",
+      "fr": "https://adwatak.cloud/fr/contact",
+      "x-default": "https://adwatak.cloud/contact"
+    },
   },
 };
 

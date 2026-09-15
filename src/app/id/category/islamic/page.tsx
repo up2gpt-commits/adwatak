@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+    alternates: {
+      canonical: "https://adwatak.cloud/id/category/islamic",
+      languages: {
+        "ar": "https://adwatak.cloud/category/islamic",
+        "en": "https://adwatak.cloud/en/category/islamic",
+        "tr": "https://adwatak.cloud/tr/category/islamic",
+        "id": "https://adwatak.cloud/id/category/islamic",
+        "fr": "https://adwatak.cloud/fr/category/islamic",
+        "x-default": "https://adwatak.cloud/category/islamic"
+      },
+    },
+
   title: "Alat Islami",
   description: "Alat Islami gratis: kalkulator waris, zakat, arah kiblat, waktu sholat, tasbih digital, umrah, fidyah & kaffarah",
 };

@@ -7,6 +7,14 @@ export const metadata: Metadata = {
     "Politique de confidentialité d'Adwatak — comment nous traitons vos données, les informations que nous collectons et vos droits en tant qu'utilisateur.",
   alternates: {
     canonical: "https://adwatak.cloud/fr/privacy",
+    languages: {
+      "ar": "https://adwatak.cloud/privacy",
+      "en": "https://adwatak.cloud/en/privacy",
+      "tr": "https://adwatak.cloud/tr/privacy",
+      "id": "https://adwatak.cloud/id/privacy",
+      "fr": "https://adwatak.cloud/fr/privacy",
+      "x-default": "https://adwatak.cloud/privacy"
+    },
   },
 };
 
