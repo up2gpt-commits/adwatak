@@ -1,5 +1,5 @@
 interface RelatedToolsProps {
-  tools: Array<{ title: string; icon: string; href: string }>;
+  tools: Array<{ title: string; icon: string; href: string; desc?: string }>;
   lang?: "ar" | "en" | "tr" | "id" | "fr";
 }
 

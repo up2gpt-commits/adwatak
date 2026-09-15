@@ -32,6 +32,7 @@ const tools = [
   { title: "حاسبة الراتب الصافي", desc: "راتبك بعد التأمينات والاستقطاعات", icon: "💵", href: "/tools/salary-calculator", cat: "financial", keywords: ["salary", "راتب", "مرتب"] },
   { title: "حاسبة الفائدة المركبة", desc: "احسب عائد استثمارك مع الفائدة المركبة", icon: "📈", href: "/tools/compound-interest", cat: "financial", keywords: ["compound", "فائدة", "استثمار"] },
   { title: "حاسبة الذهب", desc: "احسب قيمة الذهب والزكاة والنصاب", icon: "🥇", href: "/tools/gold-calculator", cat: "financial", keywords: ["gold", "ذهب"] },
+  { title: "سعر الذهب والعملات اليوم", desc: "أسعار الذهب والعملات الحية لحظة بلحظة", icon: "📈", href: "/tools/gold-and-currency-prices", cat: "financial", keywords: ["gold price", "سعر الذهب", "أسعار العملات", "سعر الدولار"] },
   { title: "حاسبة تقسيط السيارة", desc: "احسب أقساط تمويل السيارة", icon: "🚗", href: "/tools/car-installment", cat: "financial", keywords: ["car", "سيارة", "تمويل"] },
   { title: "حاسبة النسبة المئوية", desc: "حساب النسبة المئوية بثلاث طرق", icon: "🧮", href: "/tools/percentage-calculator", cat: "financial", keywords: ["نسبة", "percent", "٪"] },
   { title: "حاسبة المدة بين تاريخين", desc: "الفرق بين تاريخين باليوم والشهر والسنة", icon: "📆", href: "/tools/date-duration", cat: "financial", keywords: ["تاريخ", "مدة", "فرق", "days"] },

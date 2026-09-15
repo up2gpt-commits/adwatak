@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "barcode-generator", "base64-encoder",
     "bio-generator", "bmi-calculator", "calorie-calculator", "car-installment",
     "color-converter", "compound-interest", "currency-converter", "emi-calculator",
-    "encoder", "gold-calculator", "hash-generator", "hijri-converter",
+    "encoder", "gold-calculator", "gold-and-currency-prices", "hash-generator", "hijri-converter",
     "inheritance-calculator", "installment-calculator",
     "json-formatter", "loan-calculator", "mortgage-calculator",
     "name-generator", "number-to-words", "password-generator", "pdf-compressor",

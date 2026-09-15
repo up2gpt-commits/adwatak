@@ -25,6 +25,26 @@ export interface ToolMeta {
 }
 
 export const TOOLS_META: Record<string, ToolMeta> = {
+  "gold-and-currency-prices": {
+    slug: "gold-and-currency-prices",
+    nameAr: "سعر الذهب والعملات اليوم",
+    nameEn: "Gold & Currency Prices Today",
+    nameTr: "Altın ve Döviz Fiyatları",
+    nameId: "Harga Emas & Mata Uang Hari Ini",
+    nameFr: "Prix de l'Or et des Devises",
+    descAr: "أسعار الذهب الحية بالدولار والريال والجنيه مع جدول أسعار العملات العربية والأجنبية وتحديث تلقائي",
+    descEn: "Live gold prices in USD, SAR and EGP with a table of Arab and world currency exchange rates, auto-refreshed",
+    descTr: "USD, SAR ve EGP cinsinden canlı altın fiyatları ve Arap ile dünya döviz kurları tablosu",
+    descId: "Harga emas langsung dalam USD, SAR dan EGP dengan tabel nilai tukar mata uang Arab dan dunia",
+    descFr: "Prix de l'or en direct en USD, SAR et EGP avec un tableau des taux de change arabes et mondiaux",
+    categoryAr: "مالية",
+    categoryEn: "Finance",
+    categoryTr: "Finans",
+    categoryId: "Keuangan",
+    categoryFr: "Finance",
+    categorySlug: "calculators",
+    schemaCategory: "FinanceApplication",
+  },
   "mortgage-calculator": {
     slug: "mortgage-calculator",
     nameAr: "حاسبة القرض العقاري",
