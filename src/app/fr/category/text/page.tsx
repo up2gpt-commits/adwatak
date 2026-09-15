@@ -11,28 +11,28 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/text"
     },
   },
-  title: "Text Tools — Adawatak",
-  description: "Word counter, text case converter, number to words, text cleaner, text compare, and more text editing tools.",
+  title: "Outils Texte",
+  description: "Comptez, convertissez, comparez et analysez du texte avec nos outils gratuits.",
 };
 
 const tools = [
-  { title: "Word Counter", icon: "📝", href: "/fr/tools/word-counter", desc: "Count words, characters, and sentences" },
-  { title: "Text Case Converter", icon: "🔤", href: "/fr/tools/text-case", desc: "Upper, lower, title, sentence case" },
-  { title: "Numbers to Words", icon: "🔢", href: "/fr/tools/number-to-words", desc: "Convert numbers to English words" },
-  { title: "Arabic Lorem Ipsum", icon: "📃", href: "/fr/tools/arabic-lorem", desc: "Arabic placeholder text for designs" },
-  { title: "Text Cleaner", icon: "🧹", href: "/fr/tools/text-cleaner", desc: "Remove spaces, breaks, HTML tags" },
-  { title: "Text Compare", icon: "⚖️", href: "/fr/tools/text-compare", desc: "Compare two texts and find differences" },
-  { title: "Plagiarism Checker", icon: "🚫", href: "/fr/tools/plagiarism-checker", desc: "Check text originality" },
-  { title: "Grammar Checker", icon: "✍️", href: "/fr/tools/grammar-checker", desc: "Check spelling and punctuation" },
-  { title: "Paraphrasing Tool", icon: "✏️", href: "/fr/tools/paraphrasing-tool", desc: "Rewrite text in a new style" },
-  { title: "AI Content Detector", icon: "🤖", href: "/fr/tools/ai-content-detector", desc: "Detect AI vs human-written text" },
+  { title: "Compteur de Mots", icon: "📝", href: "/fr/tools/word-counter", desc: "Compter les mots, caractères, phrases" },
+  { title: "Convertisseur de Casse", icon: "🔤", href: "/fr/tools/text-case", desc: "Majuscules, minuscules, titre, casse de phrase" },
+  { title: "Nombre en Lettres", icon: "🔢", href: "/fr/tools/number-to-words", desc: "Convertir les nombres en lettres" },
+  { title: "Générateur de Lorem Ipsum", icon: "📄", href: "/fr/tools/arabic-lorem", desc: "Générer du texte de remplissage" },
+  { title: "Nettoyeur de Texte", icon: "🧹", href: "/fr/tools/text-cleaner", desc: "Supprimer les espaces, sauts de ligne, balises HTML" },
+  { title: "Comparateur de Texte", icon: "⚖️", href: "/fr/tools/text-compare", desc: "Trouver les différences entre deux textes" },
+  { title: "Vérificateur de Plagiat", icon: "🚫", href: "/fr/tools/plagiarism-checker", desc: "Vérifier l'originalité du texte" },
+  { title: "Correcteur Grammatical", icon: "📝", href: "/fr/tools/grammar-checker", desc: "Vérifier l'orthographe et la ponctuation" },
+  { title: "Outil de Paraphrase", icon: "✏️", href: "/fr/tools/paraphrasing-tool", desc: "Réécrire le texte dans un nouveau style" },
+  { title: "Détecteur de Contenu IA", icon: "🤖", href: "/fr/tools/ai-content-detector", desc: "Détecter le texte écrit par IA ou humain" },
 ];
 
 export default function TextCategory() {
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
-      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📝 Text Tools</h1>
-      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Edit, format, compare, and analyze text with our free text tools.</p>
+      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Outils Texte</h1>
+      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Comptez, convertissez, comparez et analysez du texte avec nos outils gratuits.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
         {tools.map((t, i) => (
           <a key={i} href={t.href} style={{ background: "white", borderRadius: "16px", padding: "20px", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" }}>
@@ -44,7 +44,7 @@ export default function TextCategory() {
         ))}
       </div>
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All text processing is done in your browser. Nothing is uploaded to any server. Privacy guaranteed. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tout le traitement du texte se fait dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
     </div>
   );

@@ -11,28 +11,28 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/daily"
     },
   },
-  title: "Daily Tools — Adawatak",
-  description: "BMI calculator, stopwatch, social character counter. Useful everyday tools.",
+  title: "Autres",
+  description: "Outils pratiques du quotidien — santé, cuisine, productivité et plus encore.",
 };
 
 const tools = [
-  { title: "Calculateur IMC", icon: "⚖️", href: "/fr/tools/bmi-calculator", desc: "Indice de Masse Corporelle" },
-  { title: "Chronomètre", icon: "⏱️", href: "/fr/tools/stopwatch", desc: "Chronomètre avec tours" },
-  { title: "Répulsif Moustique", icon: "🦟", href: "/fr/tools/mosquito-repellent", desc: "Haute fréquence 15 kHz" },
-  { title: "Suppresseur de Silence", icon: "🔇", href: "/fr/tools/silence-remover", desc: "Supprimez ou raccourcissez le silence des podcasts" },
-  { title: "Suppresseur de Silence Vidéo", icon: "🎬", href: "/fr/tools/video-silence-remover", desc: "Supprimez les silences des vidéos — MP4 haute qualité" },
-  { title: "Compteur Caractères", icon: "📱", href: "/fr/tools/social-character-counter", desc: "Twitter, Instagram, TikTok" },
-  { title: "Calculateur d'Ovulation", icon: "💡", href: "/fr/tools/ovulation-calculator", desc: "Suivez votre fenêtre de fertilité" },
-  { title: "Calculateur de Grossesse", icon: "🤰", href: "/fr/tools/pregnancy-calculator", desc: "Date d'accouchement et semaine" },
-  { title: "Convertisseur Word en PDF", icon: "📄", href: "/fr/tools/word-to-pdf", desc: "Convertissez vos .docx en PDF" },
-  { title: "Convertisseur PDF en JPG/PNG", icon: "🖼️", href: "/fr/tools/pdf-to-jpg", desc: "Convertissez vos pages PDF en images" },
+  { title: "Calculateur d'IMC", icon: "⚖️", href: "/fr/tools/bmi-calculator", desc: "Indice de Masse Corporelle avec système métrique/impérial" },
+  { title: "Chronomètre et Minuteur", icon: "⏱️", href: "/fr/tools/stopwatch", desc: "Chronomètre avec suivi des tours" },
+  { title: "Répulsif Anti-Moustiques", icon: "🦟", href: "/fr/tools/mosquito-repellent", desc: "Son haute fréquence pour éloigner les moustiques" },
+  { title: "Suppresseur de Silence", icon: "🔇", href: "/fr/tools/silence-remover", desc: "Supprimez ou raccourcissez le silence des podcasts et enregistrements" },
+  { title: "Suppresseur de Silence Vidéo", icon: "🎬", href: "/fr/tools/video-silence-remover", desc: "Supprimez les silences des vidéos, export MP4 haute qualité" },
+  { title: "Compteur de Caractères Sociaux", icon: "📱", href: "/fr/tools/social-character-counter", desc: "Compter les caractères pour Twitter, Instagram, etc" },
+  { title: "Calculateur d'Ovulation", icon: "💡", href: "/fr/tools/ovulation-calculator", desc: "Suivez votre fenêtre de fertilité et vos jours d'ovulation" },
+  { title: "Calculateur de Grossesse", icon: "🤰", href: "/fr/tools/pregnancy-calculator", desc: "Calculer la date d'accouchement et la semaine" },
+  { title: "Convertisseur Word en PDF", icon: "📄", href: "/fr/tools/word-to-pdf", desc: "Convertissez vos .docx en PDF — gratuit et privé" },
+  { title: "Convertisseur PDF en JPG/PNG", icon: "🖼️", href: "/fr/tools/pdf-to-jpg", desc: "Convertissez vos pages PDF en images — gratuit et privé" },
 ];
 
 export default function DailyCategory() {
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
-      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🌟 Daily Tools</h1>
-      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Simple and useful tools for your everyday needs.</p>
+      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Autres</h1>
+      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Outils pratiques du quotidien — santé, cuisine, productivité et plus encore.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
         {tools.map((t, i) => (
           <a key={i} href={t.href} style={{ background: "white", borderRadius: "16px", padding: "20px", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" }}>
@@ -44,7 +44,7 @@ export default function DailyCategory() {
         ))}
       </div>
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All tools run 100% in your browser — no uploads, no servers. Your data stays on your device. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tous les outils fonctionnent dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
     </div>
   );

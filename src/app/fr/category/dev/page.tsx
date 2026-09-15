@@ -11,28 +11,28 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/dev"
     },
   },
-  title: "Developer Tools — Adawatak",
-  description: "JSON formatter, Base64 encoder, hash generator, SEO audit. Tools for developers.",
+  title: "Outils Développeur",
+  description: "Outils pour développeurs — JSON, encodage, hachage, SEO et débogage.",
 };
 
 const tools = [
-  { title: "JSON Formatter", icon: "📋", href: "/fr/tools/json-formatter", desc: "Format and beautify JSON" },
-  { title: "Base64 Encoder", icon: "🔄", href: "/fr/tools/base64-encoder", desc: "Encode and decode Base64" },
-  { title: "Hash Generator", icon: "#️⃣", href: "/fr/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512" },
-  { title: "SEO Audit", icon: "🔍", href: "/fr/tools/seo-audit", desc: "Analyze your site's SEO health" },
-  { title: "CSS Minifier", icon: "🎨", href: "/fr/tools/css-minifier", desc: "Minify CSS files" },
-  { title: "IP Lookup", icon: "🌐", href: "/fr/tools/ip-lookup", desc: "Look up IP addresses and networks" },
-  { title: "UUID Generator", icon: "🔑", href: "/fr/tools/uuid-generator", desc: "Generate UUID v4 identifiers" },
-  { title: "Encryption Tool", icon: "🔒", href: "/fr/tools/encryption-tool", desc: "Caesar Cipher, Base64, text reversal" },
-  { title: "Markdown Editor", icon: "📝", href: "/fr/tools/markdown-editor", desc: "Write Markdown with live preview" },
-  { title: "SEO Content Generator", icon: "🚀", href: "/fr/tools/seo-content-generator", desc: "Generate 5 unique SEO articles from one keyword" },
+  { title: "Formateur JSON", icon: "📋", href: "/fr/tools/json-formatter", desc: "Formater, valider et minifier JSON" },
+  { title: "Encodeur Base64", icon: "📦", href: "/fr/tools/base64-encoder", desc: "Encoder et décoder des chaînes Base64" },
+  { title: "Générateur de Hachage", icon: "🔑", href: "/fr/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512" },
+  { title: "Audit SEO", icon: "🔍", href: "/fr/tools/seo-audit", desc: "Analyse SEO gratuite de site web" },
+  { title: "Minificateur CSS", icon: "🎨", href: "/fr/tools/css-minifier", desc: "Minifier et formater le code CSS" },
+  { title: "Recherche IP", icon: "🌐", href: "/fr/tools/ip-lookup", desc: "Informations sur n'importe quelle adresse IP" },
+  { title: "Générateur UUID", icon: "🆔", href: "/fr/tools/uuid-generator", desc: "Générer des identifiants UUID v4/v7" },
+  { title: "Outil de Chiffrement", icon: "🔐", href: "/fr/tools/encryption-tool", desc: "Chiffrer et déchiffrer du texte en toute sécurité" },
+  { title: "Éditeur Markdown", icon: "📝", href: "/fr/tools/markdown-editor", desc: "Écrire en Markdown avec aperçu en direct" },
+  { title: "Générateur de Contenu SEO", icon: "📝", href: "/fr/tools/seo-content-generator", desc: "Générer du contenu optimisé pour le SEO" },
 ];
 
 export default function DevCategory() {
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
-      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>💻 Developer Tools</h1>
-      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Essential tools for developers: formatters, encoders, audits, and generators.</p>
+      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Outils Développeur</h1>
+      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Outils pour développeurs — JSON, encodage, hachage, SEO et débogage.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
         {tools.map((t, i) => (
           <a key={i} href={t.href} style={{ background: "white", borderRadius: "16px", padding: "20px", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" }}>
@@ -44,7 +44,7 @@ export default function DevCategory() {
         ))}
       </div>
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All developer tools run in your browser. No server uploads, no limits, no registration required. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tous les outils fonctionnent dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
     </div>
   );

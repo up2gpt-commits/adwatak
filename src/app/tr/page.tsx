@@ -261,10 +261,6 @@ function TrHomeInner() {
           <SearchBar lang="tr" />
         </div>
       </section>
-      {/* Smart Search */}
-      <div className="mt-8 mb-4" data-scroll-target>
-        <SearchBar lang="tr" />
-      </div>
 
       {/* Featured — hides when searching or category selected */}
       {!isSearching && !activeCat && (

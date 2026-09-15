@@ -261,10 +261,6 @@ function IdHomeInner() {
           <SearchBar lang="id" />
         </div>
       </section>
-      {/* Smart Search */}
-      <div className="mt-8 mb-4" data-scroll-target>
-        <SearchBar lang="id" />
-      </div>
 
       {/* Featured — hides when searching or category selected */}
       {!isSearching && !activeCat && (
@@ -368,7 +364,7 @@ function IdHomeInner() {
             Adwatak adalah platform alat online gratis dengan 80+ utilitas untuk kebutuhan sehari-hari. Kami menyediakan kalkulator keuangan (KPR, pinjaman, EMI, PPN, margin laba), alat Islami (waris, zakat, waktu sholat, kiblat), alat teks (penghitung kata, tata bahasa, deteksi plagiarisme), alat PDF (gabung, kompres, konversi), generator (QR code, barcode, kata sandi, faktur), dan alat pengembang (JSON, Base64, hash, audit SEO).
           </p>
           <p className="mb-3">
-            Semua alat berjalan langsung di peramban Anda — tidak ada yang diunggah ke server kami. Privasi Anda adalah prioritas kami. Tanpa akun, tanpa pelacakan, tanpa iklan.
+            Semua alat berjalan langsung di peramban Anda — tidak ada yang diunggah ke server kami. Privasi Anda adalah prioritas kami. Tanpa akun, dan tanpa pelacakan berkas Anda.
           </p>
           <p>
             Punya saran alat? <a href="mailto:contact@adwatak.cloud" className="text-blue-600 font-semibold no-underline hover:underline">Hubungi kami</a> dan kami akan segera menambahkannya.

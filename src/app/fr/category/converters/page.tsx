@@ -11,22 +11,22 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/converters"
     },
   },
-  title: "Converters — Adawatak",
-  description: "PDF merge, image to PDF, unit converter, color converter. All converters work in your browser.",
+  title: "Convertisseurs",
+  description: "Convertissez des fichiers et des unités — PDF, images, devises et mesures.",
 };
 
 const tools = [
-  { title: "PDF Merger", icon: "📎", href: "/fr/tools/pdf-merger", desc: "Combine multiple PDFs into one" },
-  { title: "Image to PDF", icon: "🖼️", href: "/fr/tools/image-to-pdf", desc: "Convert images to PDF" },
-  { title: "Unit Converter", icon: "📐", href: "/fr/tools/unit-converter", desc: "Length, weight, volume, temperature" },
-  { title: "Color Converter", icon: "🎨", href: "/fr/tools/color-converter", desc: "HEX ↔ RGB ↔ HSL with preview" },
+  { title: "Fusionneur PDF", icon: "📎", href: "/fr/tools/pdf-merger", desc: "Combiner plusieurs PDF en un seul" },
+  { title: "Image en PDF", icon: "📄", href: "/fr/tools/image-to-pdf", desc: "Convertir des images en PDF" },
+  { title: "Convertisseur d'Unités", icon: "📏", href: "/fr/tools/unit-converter", desc: "Longueur, poids, température, volume" },
+  { title: "Convertisseur de Couleurs", icon: "🎨", href: "/fr/tools/color-converter", desc: "HEX ↔ RVB ↔ TSL avec aperçu" },
 ];
 
 export default function ConvertersCategory() {
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
-      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🔄 Converters</h1>
-      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Convert files, units, and colors — all in your browser.</p>
+      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Convertisseurs</h1>
+      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Convertissez des fichiers et des unités — PDF, images, devises et mesures.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
         {tools.map((t, i) => (
           <a key={i} href={t.href} style={{ background: "white", borderRadius: "16px", padding: "20px", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" }}>
@@ -38,7 +38,7 @@ export default function ConvertersCategory() {
         ))}
       </div>
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All conversions happen in your browser. Nothing is uploaded. Designed for privacy and speed. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Toutes les conversions sont effectuées dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
     </div>
   );

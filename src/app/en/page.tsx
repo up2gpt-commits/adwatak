@@ -268,15 +268,15 @@ function EnHomeInner() {
         </div>
       </section>
 
-      {/* Why Adawatak — content for AdSense / value signal */}
+      {/* Why Adwatak — content for AdSense / value signal */}
       <section className="max-w-3xl mx-auto px-4 mb-8 scroll-fade-in">
         <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
-          <h2 className="text-lg font-bold text-gray-900 mb-3">Why Adawatak?</h2>
+          <h2 className="text-lg font-bold text-gray-900 mb-3">Why Adwatak?</h2>
           <p className="text-sm text-gray-600 leading-7 mb-3">
-            Adawatak (أدواتك) is a free online tools platform built for everyday use — from financial planning and Islamic calculations to text processing, PDF manipulation, and developer utilities. Every tool runs entirely in your browser, so your data stays private. No signup, no uploads, no tracking.
+            Adwatak (أدواتك) is a free online tools platform built for everyday use — from financial planning and Islamic calculations to text processing, PDF manipulation, and developer utilities. Every tool runs entirely in your browser, so your data stays private. No signup, no uploads, no tracking.
           </p>
           <p className="text-sm text-gray-600 leading-7 mb-3">
-            We serve a global audience across five languages: English, Arabic, Turkish, Indonesian, and French. Whether you need a mortgage calculator for a home purchase, a QR code for your business card, or a keyword research tool for SEO, Adawatak has you covered with 80+ free utilities.
+            We serve a global audience across five languages: English, Arabic, Turkish, Indonesian, and French. Whether you need a mortgage calculator for a home purchase, a QR code for your business card, or a keyword research tool for SEO, Adwatak has you covered with 80+ free utilities.
           </p>
           <p className="text-sm text-gray-600 leading-7">
             All tools are developed with privacy-first architecture — client-side processing means your sensitive financial data, personal documents, and private text never reach a server. We believe useful tools should be accessible to everyone, everywhere, without barriers.
@@ -378,14 +378,14 @@ function EnHomeInner() {
       {/* SEO Content */}
       <div className="mt-16 p-8 scroll-fade-in bg-white rounded-2xl border border-gray-200" style={{ marginTop: "56px" }}>
         <h2 className="text-xl font-extrabold text-gray-900 mb-4">
-          🔧 Adawatak — The Free Online Tools Hub
+          🔧 Adwatak — The Free Online Tools Hub
         </h2>
         <div className="text-sm text-gray-600 leading-8">
           <p className="mb-3">
-            Adawatak is a completely free online tools platform with 80+ utilities for everyday use. We offer financial calculators (mortgage, loan, EMI, VAT, profit margin), Islamic tools (inheritance, zakat, prayer times, qibla), text tools (word counter, grammar checker, plagiarism detector), PDF tools (merge, compress, convert), generators (QR codes, barcodes, passwords, invoices), and developer tools (JSON, Base64, hash, SEO audit).
+            Adwatak is a completely free online tools platform with 80+ utilities for everyday use. We offer financial calculators (mortgage, loan, EMI, VAT, profit margin), Islamic tools (inheritance, zakat, prayer times, qibla), text tools (word counter, grammar checker, plagiarism detector), PDF tools (merge, compress, convert), generators (QR codes, barcodes, passwords, invoices), and developer tools (JSON, Base64, hash, SEO audit).
           </p>
           <p className="mb-3">
-            All tools run directly in your browser — nothing is uploaded to our servers. Your privacy is our priority. No account needed, no tracking, no ads.
+            All tools run directly in your browser — nothing is uploaded to our servers. Your privacy is our priority. No account needed, and no tracking of your files.
           </p>
           <p>
             Have a tool suggestion? <a href="mailto:contact@adwatak.cloud" className="text-blue-600 font-semibold no-underline hover:underline">Contact us</a> and we'll add it soon.
