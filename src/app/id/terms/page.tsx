@@ -1,9 +1,9 @@
 import TermsPage from "@/app/(ar)/terms/page";
 
 export const metadata = {
-  title: "Ketentuan Layanan — Adawatak",
+  title: "Ketentuan Layanan",
   description:
-    "Ketentuan penggunaan platform Adawatak — harap baca ketentuan ini sebelum menggunakan situs.",
+    "Ketentuan penggunaan platform Adwatak — harap baca ketentuan ini sebelum menggunakan situs.",
   alternates: {
     canonical: "https://adwatak.cloud/id/terms",
   },

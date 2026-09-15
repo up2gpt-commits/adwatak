@@ -120,7 +120,7 @@ export default function Client() {
     <div className="max-w-[820px] mx-auto">
       <StructuredData data={toolSchema("keyword-research", "Outil de Recherche de Mots-Clés", "https://adwatak.cloud/fr/tools/keyword-research", "fr")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="fr" category="SEO Tools" categorySlug="seo" toolName="Outil de Recherche de Mots-Clés" />
+      <Breadcrumb lang="fr" category="Outils Développeur" categorySlug="seo" toolName="Outil de Recherche de Mots-Clés" />
       <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
         <div className="text-center mb-6">
           <span className="text-5xl">🔍</span>

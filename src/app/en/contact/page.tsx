@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Adawatak",
+  title: "Contact Us",
   description:
-    "Get in touch with Adawatak — send us a message, report an issue, or suggest a new tool. We'd love to hear from you.",
+    "Get in touch with Adwatak — send us a message, report an issue, or suggest a new tool. We'd love to hear from you.",
   alternates: {
     canonical: "https://adwatak.cloud/en/contact",
   },

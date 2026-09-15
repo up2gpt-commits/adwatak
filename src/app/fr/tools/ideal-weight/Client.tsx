@@ -61,7 +61,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("Calculateur de Poids Idéal", "Calculez votre poids idéal avec les formules Devine, Robinson, Miller et Hamwi — gratuit", "https://adwatak.cloud/fr/tools/ideal-weight", "fr", "Health")} />
       <StructuredData data={breadcrumbSchema([{ name: "Accueil", url: "https://adwatak.cloud/fr" }, { name: "Outils Santé", url: "https://adwatak.cloud/fr/tools" }, { name: "Calculateur de Poids Idéal", url: "https://adwatak.cloud/fr/tools/ideal-weight" }])} />
-      <Breadcrumb lang="fr" category="Outils Santé" categorySlug="tools" toolName="Calculateur de Poids Idéal" />
+      <Breadcrumb lang="fr" category="Calculatrices Financières" categorySlug="tools" toolName="Calculateur de Poids Idéal" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">⚖️ Calculateur de Poids Idéal</h1>

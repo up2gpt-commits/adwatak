@@ -9,7 +9,7 @@ import ShareButtons from "../../../components/ShareButtons";
 
 const faqs = [
   { question: "Apa itu AI Essay Writer?", answer: "Alat gratis untuk menghasilkan esai terstruktur. Pilih topik, jenis esai, dan panjangnya untuk mendapatkan esai lengkap dengan pendahuluan, paragraf isi, dan kesimpulan." },
-  { question: "Apakah ini gratis?", answer: "Ya, 100% gratis. Tanpa registrasi, tanpa batasan, tanpa iklan." },
+  { question: "Apakah ini gratis?", answer: "Ya, 100% gratis. Tanpa registrasi, tanpa batasan." },
   { question: "Jenis esai apa saja yang tersedia?", answer: "Tersedia: Argumentatif, Deskriptif, Naratif, Ekspositori, dan Persuasif. Setiap jenis memiliki struktur yang berbeda." },
   { question: "Apakah mendukung bahasa Arab?", answer: "Ya, mendukung bahasa Arab dan Inggris dengan lancar." },
   { question: "Pilihan panjang apa saja?", answer: "Pendek (~300 kata), Sedang (~600 kata), Panjang (~1000 kata)." },
@@ -190,7 +190,7 @@ export default function ClientId() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("AI Essay Writer", "Tulis artikel lengkap dengan AI", "https://adwatak.cloud/id/tools/ai-essay-writer", "id", "Alat Teks")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="id" category="Alat Teks" categorySlug="tools" toolName="Penulis Esai AI" />
+      <Breadcrumb lang="id" category="Generator" categorySlug="tools" toolName="Penulis Esai AI" />
       
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">✍️ Penulis Esai AI</h1>

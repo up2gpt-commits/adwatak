@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Adawatak",
+  title: "Privacy Policy",
   description:
-    "Adawatak privacy policy — how we handle your data, what information we collect, and your rights as a user.",
+    "Adwatak privacy policy — how we handle your data, what information we collect, and your rights as a user.",
   alternates: {
     canonical: "https://adwatak.cloud/en/privacy",
   },
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <div className="text-gray-600 leading-relaxed space-y-4">
           <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">Our Commitment to Privacy</h2>
           <p>
-            At <strong>Adawatak</strong>, your privacy is our priority. All tools run locally in
+            At <strong>Adwatak</strong>, your privacy is our priority. All tools run locally in
             your browser — your data is never sent to any server. We do not collect personal
             information when you use our tools.
           </p>

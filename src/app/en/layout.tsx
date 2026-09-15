@@ -14,10 +14,10 @@ const baseUrl = "https://adwatak.cloud";
 
 export const metadata: Metadata = {
   title: {
-    default: "Adawatak — Free Online Tools",
-    template: "%s — Adawatak",
+    default: "Adwatak — Free Online Tools",
+    template: "%s — Adwatak",
   },
-  description: "Free online tools for everyone — calculators, converters, generators, and more. No signup, no ads. 40+ tools available.",
+  description: "Free online tools for everyone — calculators, converters, generators, and more. No signup required. 80+ tools available.",
   keywords: ["tools", "calculators", "converters", "generators", "free tools", "online tools"],
   metadataBase: new URL(baseUrl),
   alternates: {
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Adawatak",
-    title: "Adawatak — 80+ Free Online Tools",
+    siteName: "Adwatak",
+    title: "Adwatak — 80+ Free Online Tools",
     description: "Adwatak is the #1 free online tools platform. 80+ tools: calculators, converters, QR generators, PDF tools, text tools, image tools, Islamic tools, and AI tools. 100% free, no signup.",
     url: `${baseUrl}/en`,
     images: [
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         url: `${baseUrl}/og-en.png`,
         width: 1200,
         height: 630,
-        alt: "Adawatak — 80+ Free Online Tools",
+        alt: "Adwatak — 80+ Free Online Tools",
       },
     ],
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@adawatak",
     creator: "@adawatak",
-    title: "Adawatak — 80+ Free Online Tools",
+    title: "Adwatak — 80+ Free Online Tools",
     description: "Adwatak: 80+ free online tools. Calculators, converters, generators, PDF, text, image & Islamic tools. No signup. Free forever.",
     images: [`${baseUrl}/og-en.png`],
   },
@@ -80,7 +80,7 @@ export default async function EnLayout({ children }: { children: React.ReactNode
             <div className="footer footer-brand">
               <div className="footer-logo">
                 <span>🔧</span>
-                <span>Adawatak</span>
+                <span>Adwatak</span>
               </div>
               <p className="footer-desc">
                 Free online tools platform with 80+ calculators, converters, generators, and utilities — all running in your browser. No signup, no uploads, no tracking.
@@ -157,7 +157,7 @@ export default async function EnLayout({ children }: { children: React.ReactNode
           </div>
 
           <div className="copyright scroll-fade-in">
-            © {new Date().getFullYear()} Adawatak — All rights reserved | adwatak.cloud | For everyone, everywhere 🌍
+            © {new Date().getFullYear()} Adwatak — All rights reserved | adwatak.cloud | For everyone, everywhere 🌍
           </div>
         </div>
       </footer>

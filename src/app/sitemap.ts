@@ -77,6 +77,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const idBlogSlugs = getAllIdPosts().map((p) => p.slug);
   const frBlogSlugs = getAllFRPosts().map((p) => p.slug);
 
+  // slug → locales that actually have a post with that slug (drives hreflang truth)
+  const slugLocaleMap = new Map<string, string[]>();
+  for (const { locale, slugs } of [
+    { locale: "", slugs: arBlogSlugs },
+    { locale: "en", slugs: enBlogSlugs },
+    { locale: "tr", slugs: trBlogSlugs },
+    { locale: "id", slugs: idBlogSlugs },
+    { locale: "fr", slugs: frBlogSlugs },
+  ]) {
+    for (const s of slugs) {
+      const arr = slugLocaleMap.get(s) ?? [];
+      if (!arr.includes(locale)) arr.push(locale);
+      slugLocaleMap.set(s, arr);
+    }
+  }
+  const presentLocales = (slug: string) => slugLocaleMap.get(slug) ?? [];
+  const slugsWithLocale = (locale: string, slug: string) =>
+    (slugLocaleMap.get(slug) ?? []).includes(locale);
+
   const entries: MetadataRoute.Sitemap = [];
 
   // Static pages + categories with hreflang
@@ -150,13 +169,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const { slugs, locale: blogLocale } of blogEntries) {
     const prefix = blogLocale === "" ? "" : `/${blogLocale}`;
+    const localePath = (l: string) =>
+      l === ""
+        ? `${baseUrl}/blog`
+        : l === "ar"
+          ? `${baseUrl}/blog`
+          : `${baseUrl}/${l}/blog`;
     for (const slug of slugs) {
       const url = `${baseUrl}${prefix}/blog/${slug}`;
+      // Only declare hreflang for locales that ACTUALLY have this slug.
+      // Declaring a locale that 404s invalidates the whole cluster for Google.
       const alternates: Record<string, string> = {};
-      if (blogLocale === "" || blogLocale === "en") {
-        alternates["ar"] = `${baseUrl}/blog/${slug}`;
-        alternates["en"] = `${baseUrl}/en/blog/${slug}`;
-        alternates["x-default"] = `${baseUrl}/blog/${slug}`;
+      for (const l of presentLocales(slug)) {
+        alternates[l === "" ? "ar" : l] = `${localePath(l)}/${slug}`;
+      }
+      const hasAr = slugsWithLocale("", slug);
+      const hasEn = slugsWithLocale("en", slug);
+      if (hasAr || hasEn) {
+        alternates["x-default"] = hasAr
+          ? `${baseUrl}/blog/${slug}`
+          : `${baseUrl}/en/blog/${slug}`;
       }
       entries.push({
         url,

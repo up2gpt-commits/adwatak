@@ -51,7 +51,7 @@ const faqs = [
   { question: "What is search volume?", answer: "The estimated number of monthly searches for a keyword. High volume (1000+) = more traffic potential but harder to rank. Low volume (10-100) = easier to rank but less traffic. Best strategy: mix of high and low volume keywords." },
   { question: "How many keywords to target per page?", answer: "Start with 1-3 main keywords per page and 5-10 related keywords. Good strategy: 30% easy keywords (0-30 difficulty), 50% medium (30-60), 20% hard (60+). This gives quick wins while building long-term authority." },
   { question: "Can I use this for SEO?", answer: "Yes — keyword research is the foundation of SEO. Use it to plan blog posts, product pages, category pages, and even video content. Google ranks content that matches search intent. Keyword research reveals what searchers want." },
-  { question: "Is this tool free?", answer: "Yes, 100% free. No signup, no usage limits, no hidden fees. Adawatak provides free SEO tools for everyone." },
+  { question: "Is this tool free?", answer: "Yes, 100% free. No signup, no usage limits, no hidden fees. Adwatak provides free SEO tools for everyone." },
   { question: "What is the best beginner strategy?", answer: "Step 1: Brainstorm 10 seed keywords about your topic. Step 2: Use our tool to expand each into related terms. Step 3: Filter for low competition + medium volume keywords. Step 4: Create one piece of content per keyword. Step 5: Track rankings and double down on what works." },
   { question: "How many keyword suggestions per search?", answer: "Our tool generates hundreds of related keyword suggestions per seed keyword, complete with volume, competition, and difficulty data." },
 ];

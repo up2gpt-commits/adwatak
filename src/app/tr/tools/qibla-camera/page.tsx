@@ -1,7 +1,7 @@
 import Client from "@/app/(ar)/tools/qibla-camera/Client";
 
 export const metadata = {
-  title: "Kamera ile Kıble Yönü | Adwatak",
+  title: "Kamera ile Kıble Yönü",
   description:
     "Telefon kameranızı kullanarak Kıble yönünü gerçek zamanlı bulun — doğru hizalandığınızda Kabe'yi gösteren etkileşimli AR pusulası",
   alternates: {

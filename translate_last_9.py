@@ -36,7 +36,7 @@ DO NOT CHANGE:
 - Code syntax, imports, JSX tags, className, variable names, component names
 - URLs (keep /tr/)
 - Numbers, emojis, $, %, special characters
-- The word "Adwatak" or "Adawatak"
+- The word "Adwatak" or "Adwatak"
 - Keep the file format exactly as-is (single line minified)
 
 Return ONLY the complete translated file inside ```tsx ... ``` block.

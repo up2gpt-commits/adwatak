@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dönüştürücüler — Adwatak",
+  title: "Dönüştürücüler",
   description: "Ücretsiz dönüştürücüler: döviz, birim, renk, Hicri tarih, yaş hesaplama",
 };
 
@@ -11,6 +11,9 @@ const tools = [
   { title: "Renk Çevirici", icon: "🎨", href: "/tr/tools/color-converter", desc: "HEX ↔ RGB ↔ HSL" },
   { title: "Hicri Tarih Çevirici", icon: "📅", href: "/tr/tools/hijri-converter", desc: "Hicri ↔ Miladi dönüşüm" },
   { title: "Yaş Hesaplama", icon: "🎂", href: "/tr/tools/age-calculator", desc: "Yaş ve burç hesaplama" },
+  { title: "Piksel Dönüştürücü", icon: "🔄", href: "/tr/tools/pixel-converter", desc: "Pikselleri santimetre, inç ve noktaya dönüştürün — ve tersi" },
+  { title: "Sıcaklık Dönüştürücü", icon: "🔄", href: "/tr/tools/temperature-converter", desc: "Sıcaklıkları Celsius, Fahrenheit ve Kelvin arasında dönüştürün" },
+  { title: "Saat Dilimi Dönüştürücü", icon: "🔄", href: "/tr/tools/timezone-converter", desc: "Farklı saat dilimleri arasında zaman dönüşümü — 100+ şehir desteği" },
 ];
 
 export default function ConvertersCategory() {

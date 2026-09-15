@@ -96,6 +96,7 @@ const faqs = [
 ];
 
 const relatedTools = [
+  { title: "Live Gold &amp; Currency Prices", icon: "📈", href: "/en/tools/gold-and-currency-prices" },
   { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator" },
   { title: "Currency Converter", icon: "💱", href: "/en/tools/currency-converter" },
   { title: "Profit Margin", icon: "📈", href: "/en/tools/profit-margin" },

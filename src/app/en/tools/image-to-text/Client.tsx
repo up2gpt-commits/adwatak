@@ -9,7 +9,7 @@ import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
   { question: "What is Image to Text OCR?", answer: "Image to Text OCR extracts text from any image — books, documents, signs, screenshots. Uses advanced AI (Gemma 4 Vision) for highly accurate text extraction supporting Arabic and English." },
-  { question: "Is it free?", answer: "Yes, 100% free. No registration, no usage limits, no ads." },
+  { question: "Is it free?", answer: "Yes, 100% free. No registration and no usage limits." },
   { question: "Do you upload my images to a server?", answer: "Yes, images are sent to our server for AI processing and deleted immediately. We do not store any images." },
   { question: "How accurate is the AI OCR?", answer: "Very high! We use Google DeepMind's Gemma 4 Vision AI — much more accurate than traditional Tesseract OCR engines. Supports Arabic, English, and mixed languages." },
   { question: "What image formats are supported?", answer: "All common formats: JPG, PNG, WEBP, BMP, GIF." },
@@ -151,7 +151,7 @@ export default function Client() {
       <StructuredData data={toolSchema("Image to Text OCR", "Extract text from images using AI OCR — Free, fast, accurate", "https://adwatak.cloud/en/tools/image-to-text", "en", "Tools")} />
       <StructuredData data={faqSchema(faqs)} />
       {/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("How to use this tool", "Free online tool. Works directly in your browser. No registration required.", [{name:"Open the tool",text:"Navigate to this tool page on Adawatak"},{name:"Enter your data",text:"Fill in the required fields"},{name:"Get results",text:"Click the calculate or generate button"},{name:"Use or share",text:"Copy, download, or share the results"}],"less than a minute","en")} />
+      <StructuredData data={howToSchema("How to use this tool", "Free online tool. Works directly in your browser. No registration required.", [{name:"Open the tool",text:"Navigate to this tool page on Adwatak"},{name:"Enter your data",text:"Fill in the required fields"},{name:"Get results",text:"Click the calculate or generate button"},{name:"Use or share",text:"Copy, download, or share the results"}],"less than a minute","en")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
       <Breadcrumb lang="en" category="Other Tools" categorySlug="tools" toolName="Image to Text OCR" />

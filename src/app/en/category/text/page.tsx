@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/text"
     },
   },
-  title: "Text Tools — Adawatak",
+  title: "Text Tools",
   description: "Word counter, text case converter, number to words, text cleaner, text compare, and more text editing tools.",
 };
 
@@ -26,6 +26,11 @@ const tools = [
   { title: "Grammar Checker", icon: "✍️", href: "/en/tools/grammar-checker", desc: "Check spelling and punctuation" },
   { title: "Paraphrasing Tool", icon: "✏️", href: "/en/tools/paraphrasing-tool", desc: "Rewrite text in a new style" },
   { title: "AI Content Detector", icon: "🤖", href: "/en/tools/ai-content-detector", desc: "Detect AI vs human-written text" },
+  { title: "English Lorem Ipsum Generator", icon: "📝", href: "/en/tools/lorem-ipsum", desc: "Generate English Lorem Ipsum placeholder text — random paragraphs for mockups, designs, and prototypes" },
+  { title: "Typing Speed Test", icon: "📝", href: "/en/tools/typing-test", desc: "Measure your typing speed in Arabic and English — interactive typing test" },
+  { title: "Social Media Character Counter", icon: "📝", href: "/en/tools/social-character-counter", desc: "Count characters for Twitter, Instagram, TikTok posts — stay within limits" },
+  { title: "Bio Generator", icon: "📝", href: "/en/tools/bio-generator", desc: "Create an attractive bio — for social media and professional profiles" },
+  { title: "ATS Resume Checker", icon: "📝", href: "/en/tools/ats-resume-checker", desc: "Analyze your resume against any job description — keyword matching, match score, and optimization suggestions" },
 ];
 
 export default function TextCategory() {

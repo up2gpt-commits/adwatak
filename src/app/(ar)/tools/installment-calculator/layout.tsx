@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "حاسبة التقسيط | أدواتك",
+  title: "حاسبة التقسيط",
   description: "احسب قيمة القسط الشهري لأي عملية تقسيط بسهولة",
 };
 

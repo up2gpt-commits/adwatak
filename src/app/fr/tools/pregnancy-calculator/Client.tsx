@@ -114,7 +114,7 @@ export default function PregnancyCalculator() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6">
-      <Breadcrumb category="Alat Lainnya" categorySlug="daily" toolName="Calculateur de Grossesse" />
+      <Breadcrumb category="Autres" categorySlug="daily" toolName="Calculateur de Grossesse" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🤰 Calculateur de Grossesse</h1>

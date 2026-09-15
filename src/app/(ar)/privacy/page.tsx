@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "سياسة الخصوصية — أدواتك",
+  title: "سياسة الخصوصية",
   description: "سياسة الخصوصية لمنصة أدواتك — كيف نتعامل مع بياناتك، ما المعلومات التي نجمعها، وحقوقك كمستخدم.",
   alternates: {
     canonical: "https://adwatak.cloud/privacy",

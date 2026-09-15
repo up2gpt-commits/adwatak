@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Alat Islami — Adwatak",
+  title: "Alat Islami",
   description: "Alat Islami gratis: kalkulator waris, zakat, arah kiblat, waktu sholat, tasbih digital, umrah, fidyah & kaffarah",
 };
 

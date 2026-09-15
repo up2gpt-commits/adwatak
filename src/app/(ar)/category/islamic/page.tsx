@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "الأدوات الإسلامية — أدواتك",
+  title: "الأدوات الإسلامية",
   description: "أدوات إسلامية: حاسبة الميراث، حاسبة الزكاة، تحويل هجري ميلادي، حاسبة العمر، اتجاه القبلة، مواقيت الصلاة. مبنية على أسس شرعية صحيحة.",
   alternates: { canonical: "https://adwatak.cloud/category/islamic" },
 };

@@ -32,7 +32,7 @@ const seoContent = [
   "Rédacteur de dissertations IA gratuit - générez des dissertations structurées avec introduction, développement et conclusion. Choisissez parmi les types argumentatif, descriptif, narratif, explicatif et persuasif.",
   "Parfait pour les étudiants, les écrivains, les blogueurs et les créateurs de contenu.",
   "Génération de dissertations assistée par IA avec une structure et une mise en forme professionnelles.",
-  "100% free, works in your browser, no registration needed.",
+  "100 % gratuit, fonctionne dans votre navigateur, sans inscription."
 ];
 
 const INTROS: Record<string, Record<string, ((t: string) => string)[]>> = {
@@ -196,7 +196,7 @@ export default function ClientEn() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("AI Essay Writer", "Rédigez des articles complets avec l'IA", "https://adwatak.cloud/fr/tools/ai-essay-writer", "fr", "Text Tools")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="fr" category="Text Tools" categorySlug="tools" toolName="Rédacteur d'essai IA" />
+      <Breadcrumb lang="fr" category="Générateurs" categorySlug="tools" toolName="Rédacteur d'essai IA" />
       
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">✍️ Rédacteur IA</h1>

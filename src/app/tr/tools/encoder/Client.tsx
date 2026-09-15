@@ -69,7 +69,7 @@ return (
       {/* GEO: Speakable — marks key content for AI/voice engines */}
       <StructuredData data={speakableSchema(["h1", "h2", "main"])}
       />
-      <Breadcrumb lang="tr" category="Web Geliştirme" categorySlug="dev" toolName="Kodlama Aracı" />
+      <Breadcrumb lang="tr" category="Geliştirici Araçları" categorySlug="dev" toolName="Kodlama Aracı" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🔧 Kodlama Aracı</h1>
         <p className="text-sm text-gray-500 mb-6">Metinleri kodlama ve kod çözme</p>

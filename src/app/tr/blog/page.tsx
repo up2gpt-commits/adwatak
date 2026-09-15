@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getAllTrPosts } from "@/lib/blog-tr";
 
 export const metadata: Metadata = {
-  title: "Blog — Adwatak",
+  title: "Blog",
   description:
     "Finansal hesaplayıcılar, İslami araçlar ve dijital araçlar hakkında eğitici makaleler ve rehberler.",
   alternates: {

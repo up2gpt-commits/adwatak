@@ -91,7 +91,7 @@ export default function Client() {
       <StructuredData data={breadcrumbSchema(breadcrumbItems)} />
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
 
-      <Breadcrumb lang="fr" category="Autres Outils" categorySlug="daily" toolName="Répulsif Moustique Sonore" />
+      <Breadcrumb lang="fr" category="Autres" categorySlug="daily" toolName="Répulsif Moustique Sonore" />
 
       {/* Main Player Card */}
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">

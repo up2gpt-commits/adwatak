@@ -8,18 +8,54 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
-  { question: "Birim dönüştürücü nedir?", answer: "Dönüştürs values between different measurement units within the same category: length (meters/feet), weight (kg/lbs), temperature (C/F/K), volume (liters/gallons), area (sq m/acres), and more. Essential for science, travel, cooking, and international business." },
-  { question: "Neden birim dönüştürücü kullanmalı?", answer: "International differences: US uses imperial (miles, pounds, Fahrenheit). Rest of world uses metric (km, kg, Celsius). Recipes, travel planning, online shopping, car specs (mph vs km/h), and scientific calculations all need accurate conversion." },
-  { question: "How to convert Celsius to Fahrenheit?", answer: "Formula: F = (C × 9/5) + 32. 0°C = 32°F. 100°C = 212°F. 25°C = 77°F. For quick mental: double Celsius, add 30 (approximate). 25 × 2 = 50 + 30 = 80°F (exact: 77°F)." },
-  { question: "How to convert kg to lbs?", answer: "1 kg = 2.20462 lbs. 80 kg = 176.4 lbs. Quick: multiply by 2.2. 80 × 2.2 = 176 lbs. For lbs to kg: divide by 2.2. 176 ÷ 2.2 = 80 kg. Our converter gives exact decimal results." },
-  { question: "Miles to kilometers?", answer: "1 mile = 1.60934 km. 60 mph = 96.5 km/h. Quick: multiply by 1.6. 60 × 1.6 = 96 km/h. For km to miles: divide by 1.6. 100 km/h ÷ 1.6 = 62.5 mph." },
-  { question: "Inches to centimeters?", answer: "1 inch = 2.54 cm. 5'9\" (69 inches) = 69 × 2.54 = 175.26 cm. Quick: multiply inches by 2.5. 69 × 2.5 = 172.5 cm (close enough for most purposes)." },
-  { question: "How to convert between units of area?", answer: "1 sq meter = 10.764 sq feet. 1 acre = 4,047 sq meters. 1 hectare = 10,000 sq meters = 2.471 acres. 1 sq km = 0.386 sq miles. Use square of the length conversion factor." },
-  { question: "Volume conversions?", answer: "1 liter = 0.264 gallons (US). 1 gallon (US) = 3.785 liters. 1 cup = 237 ml. 1 fl oz = 29.57 ml. 1 cubic meter = 264 gallons. Our converter handles all common volume units." },
-  { question: "What is an astronomical unit (AU)?", answer: "Distance from Earth to Sun: ~149.6 million km (93 million miles). 1 light-year = 63,241 AU. 1 parsec = 206,265 AU. Used for measuring solar system distances. Our converter doesn't include AU but supports major metric/imperial categories." },
-  { question: "Digital storage conversions?", answer: "1 KB = 1024 B. 1 MB = 1024 KB. 1 GB = 1024 MB. 1 TB = 1024 GB. 1 PB = 1024 TB. Note: hard drive manufacturers use decimal (1 GB = 1,000,000,000 B), not binary. 1 TB drive = 931 GB actual usable space." },
-  { question: "Speed conversions?", answer: "1 mph = 1.609 km/h = 0.447 m/s. 1 knot = 1.852 km/h = 1.151 mph. Mach 1 = 1,235 km/h at sea level (varies with altitude). Our converter handles mph, km/h, and m/s." },
-  { question: "What are the base SI units?", answer: "Meter (length), Kilogram (mass), Second (time), Ampere (current), Kelvin (temperature), Mole (amount), Candela (luminance). All other SI units derive from these 7. Our converter covers the most common derived units." },
+  {
+    "question": "Birim dönüştürücü nedir?",
+    "answer": "Dönüştürer, aynı kategoride farklı ölçü birimleri arasında değerleri dönüştürür: uzunluk (meters/feet), ağırlık (kg/lbs), sıcaklık (C/F/K), hacim (liters/gallons), alan (sq m/acres) ve daha fazlası. Bilim, seyahat, yemek pişirme ve uluslararası iş dünyası için vazgeçilmezdir."
+  },
+  {
+    "question": "Neden birim dönüştürücü kullanmalı?",
+    "answer": "Uluslararası farklar: ABD imperial birimleri (miles, pounds, Fahrenheit) kullanır. Dünya genelinde metrik sistem (km, kg, Celsius) yaygındır. Yemek tarifleri, seyahat planlaması, online alışveriş, araç teknik özellikleri (mph vs km/h) ve bilimsel hesaplamaların tümünde doğru birim dönüşümü gereklidir."
+  },
+  {
+    "question": "Celsius'ten Fahrenheit'a nasıl dönüştürülür?",
+    "answer": "Formula: F = (C × 9/5) + 32. 0°C = 32°F. 100°C = 212°F. 25°C = 77°F. For quick mental: double Celsius, add 30 (approximate). 25 × 2 = 50 + 30 = 80°F (exact: 77°F)."
+  },
+  {
+    "question": "kg'dan lbs'e nasıl dönüştürülür?",
+    "answer": "1 kg = 2.20462 lbs. 80 kg = 176.4 lbs. Quick: multiply by 2.2. 80 × 2.2 = 176 lbs. For lbs to kg: divide by 2.2. 176 ÷ 2.2 = 80 kg. Our converter gives exact decimal results."
+  },
+  {
+    "question": "Miles to kilometers?",
+    "answer": "1 mile = 1.60934 km. 60 mph = 96.5 km/h. Quick: multiply by 1.6. 60 × 1.6 = 96 km/h. For km to miles: divide by 1.6. 100 km/h ÷ 1.6 = 62.5 mph."
+  },
+  {
+    "question": "Inches to centimeters?",
+    "answer": "1 inch = 2.54 cm. 5'9\" (69 inches) = 69 × 2.54 = 175.26 cm. Quick: multiply inches by 2.5. 69 × 2.5 = 172.5 cm (close enough for most purposes)."
+  },
+  {
+    "question": "Alan birimleri arasında nasıl dönüştürülür?",
+    "answer": "1 kare metre = 10.764 kare feet. 1 acre = 4,047 kare metre. 1 hektar = 10,000 kare metre = 2.471 acre. 1 kare km = 0.386 kare mil. Uzunluk dönüşüm katsayısının karesini kullanın."
+  },
+  {
+    "question": "Volume conversions?",
+    "answer": "1 liter = 0.264 gallons (US). 1 gallon (US) = 3.785 liters. 1 cup = 237 ml. 1 fl oz = 29.57 ml. 1 cubic meter = 264 gallons. Our converter handles all common volume units."
+  },
+  {
+    "question": "Astronomik birim (AU) nedir?",
+    "answer": "Dünya-Güneş arası mesafe: ~149,6 milyon km (93 milyon mil). 1 ışık yılı = 63.241 AU. 1 parsek = 206.265 AU. Güneş sistemindeki mesafeleri ölçmek için kullanılır. Dönüşümcümüz AU içermez ancak temel metrik/imperyal kategorilerini destekler."
+  },
+  {
+    "question": "Digital storage conversions?",
+    "answer": "1 KB = 1024 B. 1 MB = 1024 KB. 1 GB = 1024 MB. 1 TB = 1024 GB. 1 PB = 1024 TB. Note: hard drive manufacturers use decimal (1 GB = 1,000,000,000 B), not binary. 1 TB drive = 931 GB actual usable space."
+  },
+  {
+    "question": "Speed conversions?",
+    "answer": "1 mph = 1.609 km/h = 0.447 m/s. 1 knot = 1.852 km/h = 1.151 mph. Mach 1 = 1,235 km/h at sea level (varies with altitude). Our converter handles mph, km/h, and m/s."
+  },
+  {
+    "question": "Temel SI birimleri nelerdir?",
+    "answer": "Metre (uzunluk), kilogram (kütle), saniye (zaman), amper (akım), kelvin (sıcaklık), mol (madde miktarı), kandela (aydınlık). Diğer tüm SI birimleri bu 7 birimden türetilir. Dönüşümcümüz en yaygın türev birimleri kapsar."
+  }
 ];
 
 const relatedTools = [
@@ -32,12 +68,12 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "Our free Unit Dönüştürer handles length, weight, temperature, volume, area, and speed conversions instantly. Switch between metric and imperial systems with a single click. Perfect for travel, cooking, science, international business, and everyday calculations.",
+  "Ücretsiz Unit Dönüştürer'ümüz uzunluk, ağırlık, sıcaklık, hacim, alan ve hız dönüşümlerini anında gerçekleştirir. Tek tıkla metrik ve imperiyal sistemler arasında geçiş yapın. Seyahat, yemek pişirme, bilim, uluslararası iş dünyası ve günlük hesaplamalar için idealdir.",
   "Categories: Length (meters, feet, inches, miles, km). Weight (kg, lbs, oz, stones). Temperature (°C, °F, K). Volume (L, gal, cups, fl oz). Area (sq m, sq ft, acres, hectares). Speed (km/h, mph, m/s). More categories coming soon.",
   "Example conversions: 100 kg = 220.5 lbs. 1 mile = 1.609 km. 30°C = 86°F. 1 gallon = 3.785 liters. 1 acre = 4,047 sq m. 60 km/h = 37.3 mph. All conversions use exact conversion factors, not approximations.",
-  "Why it matters: The USA, Myanmar, and Liberia are the only countries using imperial measurement. The rest of the world uses metric. If you travel, shop online internationally, or work with global partners, a unit converter is essential.",
-  "Related: Use our BMI Calculator which uses metric units. The Calorie Calculator needs weight in kg. The Gold Calculator uses grams and ounces. The Age Calculator works with Gregorian dates. All tools work together seamlessly.",
-  "Our converter is entirely browser-based — no server calls, no tracking. Type any value, select units, get instant accurate results. Free for unlimited use."
+  "Neden önemli: ABD, Myanmar ve Liberya, imperiyal ölçüm sistemi kullanan tek ülkelerdir. Dünyanın geri kalanı metrik sistemi kullanır. Yurt dışına seyahat ediyorsanız, uluslararası çevrimiçi alışveriş yapıyorsanız veya küresel iş ortaklarıyla çalışıyorsanız, birim dönüştürücü vazgeçilmezdir.",
+  "İlgili: Metrik birimler kullanan BMI Hesaplayıcı'mızı deneyin. Kalori Hesaplayıcı ağırlığı kg cinsinden gerektirir. Altın Hesaplayıcı grams ve ounces kullanır. Yaş Hesaplayıcı Gregoryen takvim tarihleriyle çalışır. Tüm araçlar kusursuz bir uyum içinde birlikte çalışır.",
+  "Dönüştürücümüz tamamen tarayıcı tabanlıdır — sunucu çağrısı yapılmaz, takip yapılmaz. Herhangi bir değer girin, birimleri seçin, anında doğru sonuçları alın. Sınırsız kullanım için tamamen ücretsizdir."
 ];
 
 export default function Client() {
@@ -78,7 +114,7 @@ const schemaCategory = "Utility";
 const schemaUrl = "https://adwatak.cloud/tr/tools/unit-converter";
 const breadcrumbItems = [
   { name: "Home", url: "https://adwatak.cloud/tr" },
-  { name: "Dönüştürücüler", url: "https://adwatak.cloud/tr/category/calculators" },
+  { name: "Dönüştürücüler", url: "https://adwatak.cloud/tr/category/converters" },
   { name: "Birim Dönüştürücü", url: "https://adwatak.cloud/tr/tools/unit-converter" },
 ];
 return (
@@ -89,11 +125,11 @@ return (
       {/* GEO: Speakable — yapay zeka/ses motorları için işaretli içerik */}
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
       {/* GEO: HowTo — adim adim kullanim */}
-      <StructuredData data={howToSchema("Bu araci nasil kullanirim", "Tarayicinizda calisan ucretsiz arac. Kayit gerektirmez.", [{name:"Araci acin",text:"Adwatak sitesinde bu arac sayfasina gidin"},{name:"Verilerinizi girin",text:"Gerekli alanlari doldurun"},{name:"Sonuc alin",text:"Hesapla veya olustur butonuna tiklayin"},{name:"Kullanin veya paylasin",text:"Sonucu kopyalayin, indirin veya paylasin"}],"bir dakikadan az","tr")} />
+      <StructuredData data={howToSchema("Bu aracı nasıl kullanırım", "Tarayıcınızda çalışan ücretsiz araç. Kayıt gerektirmez.", [{name:"Aracı açın",text:"Adwatak sitesinde bu araç sayfasına gidin"},{name:"Verilerinizi girin",text:"Gerekli alanları doldurun"},{name:"Sonuç alın",text:"Hesapla veya oluştur butonuna tıklayın"},{name:"Kullanın veya paylaşın",text:"Sonucu kopyalayın, indirin veya paylaşın"}],"bir dakikadan az","tr")} />
       {/* GEO: Speakable — AI/ses motorlari */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
 
-      <Breadcrumb category="Diğer Araçlar" categorySlug="utility-tools" toolName="Birim Dönüştürücü" />
+      <Breadcrumb category="Dönüştürücüler" categorySlug="utility-tools" toolName="Birim Dönüştürücü" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">📏 Birim Dönüştürücü</h1>
         <p className="text-sm text-gray-500 mb-6">Metrik ve emperyal birimler arasında dönüşüm — uzunluk, ağırlıktemperature, volume, area, speed</p>

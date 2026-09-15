@@ -210,7 +210,7 @@ export default function Client() {
   "Determine kaffarah amounts easily.",
   "Based on Islamic rulings and local prices.",
   "Fulfill your religious obligations accurately.",
-  "Free online fidyah and kaffarah calculator.",
+  "Ücretsiz online fidye ve keffaret hesaplama aracı."
 ];
 
       <SEOContent content={[

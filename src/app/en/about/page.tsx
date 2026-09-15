@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Us — Adawatak",
+  title: "About Us",
   description:
-    "Adawatak is a free online tools platform offering 80+ interactive tools in Arabic and English — calculators, Islamic tools, generators, and converters. No signup, no ads.",
+    "Adwatak is a free online tools platform offering 80+ interactive tools in Arabic and English — calculators, Islamic tools, generators, and converters. No signup required.",
   alternates: {
     canonical: "https://adwatak.cloud/en/about",
   },
@@ -14,12 +14,12 @@ export default function AboutPage() {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="bg-white rounded-2xl p-8 border border-gray-100 mb-6 shadow-sm">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">About Adawatak</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">About Adwatak</h1>
         <div className="w-16 h-1 bg-blue-600 rounded-full mb-6" />
 
         <div className="text-gray-600 leading-relaxed space-y-4">
           <p>
-            <strong>Adawatak</strong> (أدواتك — "Your Tools") is a free online tools platform
+            <strong>Adwatak</strong> (أدواتك — "Your Tools") is a free online tools platform
             offering high-quality interactive tools in both Arabic and English. We believe digital
             tools should be accessible to everyone — free, easy to use, and requiring no account
             creation.
@@ -54,7 +54,7 @@ export default function AboutPage() {
             </li>
           </ul>
 
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">Why Adawatak?</h2>
+          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">Why Adwatak?</h2>
           <ul className="list-disc pl-6 space-y-2">
             <li>100% free — no hidden fees, no premium plans</li>
             <li>No registration — use any tool instantly</li>

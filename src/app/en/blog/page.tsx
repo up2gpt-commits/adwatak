@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getAllEnPosts } from "@/lib/blog-en";
 
 export const metadata: Metadata = {
-  title: "Blog — Adawatak",
+  title: "Blog",
   description:
     "Educational articles and guides about financial calculators, Islamic tools, and digital tools. Learn how to make the most of our free online tools.",
   alternates: {
@@ -115,9 +115,9 @@ export default function EnBlogPage() {
 
       {/* SEO Content */}
       <div className="mt-12 bg-gray-50 rounded-2xl p-6 border">
-        <h2 className="font-bold text-lg mb-3">About Adawatak Blog</h2>
+        <h2 className="font-bold text-lg mb-3">About Adwatak Blog</h2>
         <p className="text-gray-600 text-sm leading-relaxed">
-          Adawatak Blog provides educational content and simplified guides for financial
+          Adwatak Blog provides educational content and simplified guides for financial
           calculators and digital tools. Our goal is to help you understand and calculate on
           your own — whether it is a mortgage, Zakat, or a currency conversion. All articles
           are regularly updated.

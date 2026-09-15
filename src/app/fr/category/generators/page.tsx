@@ -23,6 +23,9 @@ const tools = [
   { title: "Nombre Aléatoire", icon: "🎲", href: "/fr/tools/random-number", desc: "Nombres aléatoires dans n'importe quelle plage" },
   { title: "Générateur de Noms", icon: "👤", href: "/fr/tools/name-generator", desc: "Générer des noms arabes et anglais" },
   { title: "Générateur de Code-Barres", icon: "📊", href: "/fr/tools/barcode-generator", desc: "Créer des codes-barres pour les produits" },
+  { title: "Lecteur QR Code", icon: "⚙️", href: "/fr/tools/qr-reader", desc: "Lisez les codes QR depuis le navigateur" },
+  { title: "Rédacteur IA", icon: "⚙️", href: "/fr/tools/ai-essay-writer", desc: "Rédigez des articles avec l'IA" },
+  { title: "Créateur de Signature", icon: "⚙️", href: "/fr/tools/signature-maker", desc: "Créez une signature numérique professionnelle — dessinez ou tapez votre signature et téléchargez en PNG transparent gratuit" },
 ];
 
 export default function GeneratorsCategory() {

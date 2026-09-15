@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "مولد كلمات السر | أدواتك",
+  title: "مولد كلمات السر",
   description: "أنشئ كلمات سر قوية وآمنة بطول وخصائص مخصصة مجاناً",
 };
 

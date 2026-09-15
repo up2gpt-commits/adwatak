@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "مولد QR Code | أدواتك",
+  title: "مولد QR Code",
   description: "إنشاء QR Code مجاني لأي رابط أو نص أو رقم هاتف",
 };
 

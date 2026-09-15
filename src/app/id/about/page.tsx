@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Tentang Kami — Adwatak",
+  title: "Tentang Kami",
   description:
-    "Adwatak adalah platform alat online gratis yang menawarkan 80+ alat interaktif — kalkulator, alat Islami, generator, dan konverter. Tanpa pendaftaran, tanpa iklan.",
+    "Adwatak adalah platform alat online gratis yang menawarkan 80+ alat interaktif — kalkulator, alat Islami, generator, dan konverter. Tanpa pendaftaran.",
   alternates: {
     canonical: "https://adwatak.cloud/id/about",
   },
@@ -19,7 +19,7 @@ export default function AboutPage() {
 
         <div className="text-gray-600 leading-relaxed space-y-4">
           <p>
-            <strong>Adawatak</strong> (Arab: أدواتك — "Alat Anda") adalah platform alat online gratis
+            <strong>Adwatak</strong> (Arab: أدواتك — "Alat Anda") adalah platform alat online gratis
             yang menawarkan alat interaktif berkualitas tinggi dalam bahasa Arab, Inggris, Turki, dan Indonesia. Kami percaya
             alat digital harus dapat diakses oleh semua orang — gratis, mudah digunakan, dan tidak perlu membuat akun.
           </p>

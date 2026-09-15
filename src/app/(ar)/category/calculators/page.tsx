@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Financial Calculators — Adawatak",
+  title: "Financial Calculators",
   description: "Free financial calculators for mortgage, personal loans, EMI, installment plans, profit margin, VAT, net salary, currency conversion, compound interest, and gold — all in one place.",
   alternates: { canonical: "https://adwatak.cloud/category/calculators" },
 };

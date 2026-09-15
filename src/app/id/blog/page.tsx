@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getAllIdPosts } from "@/lib/blog-id";
 
 export const metadata: Metadata = {
-  title: "Blog — Adwatak",
+  title: "Blog",
   description:
     "Artikel dan panduan edukatif tentang kalkulator keuangan, alat Islami, dan alat digital.",
   alternates: {

@@ -183,7 +183,7 @@ export default function Client() {
       { name: "Optimisez votre CV", text: "Utilisez la liste des mots-clés manquants pour améliorer votre CV et ré-analyser" },
     ], "moins d'une minute", "fr")} />
     <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
-    <Breadcrumb category="Outils de Texte" categorySlug="text" toolName="Vérificateur de CV ATS" />
+    <Breadcrumb category="Outils Texte" categorySlug="text" toolName="Vérificateur de CV ATS" />
     <div className="bg-[#F5EDE0] rounded-2xl border border-[#D4C5A9] p-4 sm:p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">📄 Vérificateur de CV ATS</h1>
       <p className="text-sm text-gray-500 mb-6">Analysez votre CV par rapport à une description de poste — correspondance de mots-clés, score et suggestions d'optimisation</p>

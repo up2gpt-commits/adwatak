@@ -9,7 +9,7 @@ import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
   { question: "Apa itu OCR Gambar ke Teks?", answer: "OCR Gambar ke Teks mengekstrak teks dari gambar apa pun — buku, dokumen, rambu, tangkapan layar. Menggunakan AI canggih (Gemma 4 Vision) untuk ekstraksi teks yang sangat akurat mendukung bahasa Arab dan Inggris." },
-  { question: "Apakah ini gratis?", answer: "Ya, 100% gratis. Tanpa registrasi, tanpa batasan penggunaan, tanpa iklan." },
+  { question: "Apakah ini gratis?", answer: "Ya, 100% gratis. Tanpa registrasi, tanpa batasan penggunaan." },
   { question: "Apakah Anda mengunggah gambar saya ke server?", answer: "Ya, gambar dikirim ke server kami untuk pemrosesan AI dan segera dihapus. Kami tidak menyimpan gambar apa pun." },
   { question: "Seberapa akurat OCR AI ini?", answer: "Sangat tinggi! Kami menggunakan AI Gemma 4 Vision dari Google DeepMind — jauh lebih akurat daripada mesin OCR Tesseract tradisional. Mendukung bahasa Arab, Inggris, dan campuran." },
   { question: "Format gambar apa yang didukung?", answer: "Semua format umum: JPG, PNG, WEBP, BMP, GIF." },
@@ -151,7 +151,7 @@ export default function Client() {
       <StructuredData data={toolSchema("Image to Text OCR", "Extract text from images using AI OCR — Free, fast, accurate", "https://adwatak.cloud/id/tools/image-to-text", "en", "Alat")} />
       <StructuredData data={faqSchema(faqs)} />
       {/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Cara menggunakan alat ini", "Free online tool. Works directly in your browser. No registration required.", [{name:"Buka alat",text:"Arahkan ke halaman alat ini di Adawatak"},{name:"Masukkan data Anda",text:"Isi kolom yang diperlukan"},{name:"Dapatkan hasil",text:"Klik tombol hitung atau buat"},{name:"Gunakan atau bagikan",text:"Salin, unduh, atau bagikan hasilnya"}],"kurang dari satu menit","id")} />
+      <StructuredData data={howToSchema("Cara menggunakan alat ini", "Alat online gratis. Bekerja langsung di browser Anda. Tanpa registrasi.", [{name:"Buka alat",text:"Arahkan ke halaman alat ini di Adwatak"},{name:"Masukkan data Anda",text:"Isi kolom yang diperlukan"},{name:"Dapatkan hasil",text:"Klik tombol hitung atau buat"},{name:"Gunakan atau bagikan",text:"Salin, unduh, atau bagikan hasilnya"}],"kurang dari satu menit","id")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
       <Breadcrumb lang="id" category="Alat Lainnya" categorySlug="tools" toolName="Gambar ke Teks OCR" />

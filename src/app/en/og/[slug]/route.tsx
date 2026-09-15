@@ -10,7 +10,7 @@ export async function GET(
   const { slug } = await params;
   const tool = TOOLS_META[slug];
 
-  const nameEn = tool?.nameEn || "Adawatak";
+  const nameEn = tool?.nameEn || "Adwatak";
   const descEn = tool?.descEn || "80+ free online tools";
   const icon = getToolIcon(slug);
 
@@ -92,7 +92,7 @@ export async function GET(
             color: "#475569",
           }}
         >
-          <span>🔧 Adawatak</span>
+          <span>🔧 Adwatak</span>
         </div>
 
         <div

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Financial Calculators — Adawatak",
+  title: "Financial Calculators",
   description: "Free financial calculators: mortgage, loan, EMI, compound interest, profit margin, salary, VAT, gold price",
 };
 
@@ -14,6 +14,14 @@ const tools = [
   { title: "UAE Salary Calculator", icon: "🇦🇪", href: "/en/tools/uae-salary-calculator", desc: "Net salary after pension and UI deductions" },
   { title: "Saudi Salary Calculator", icon: "🇸🇦", href: "/en/tools/saudi-salary-calculator", desc: "Net salary after GOSI and Saned deductions" },
   { title: "Salary Calculator", icon: "💵", href: "/en/tools/salary-calculator", desc: "Gross to net salary" },
+  { title: "Gold & Currency Prices Today", icon: "🧮", href: "/en/tools/gold-and-currency-prices", desc: "Live gold prices in USD, SAR and EGP with a table of Arab and world currency exchange rates, auto-refreshed" },
+  { title: "Installment Calculator", icon: "🧮", href: "/en/tools/installment-calculator", desc: "Calculate installment payments for any purchase — cars, electronics, shopping" },
+  { title: "VAT Calculator", icon: "🧮", href: "/en/tools/vat-calculator", desc: "Calculate VAT — Saudi Arabia 15%, UAE 5%, Egypt 14%, Bahrain 10%" },
+  { title: "Gold Calculator", icon: "🧮", href: "/en/tools/gold-calculator", desc: "Calculate gold value in SAR — gold zakat, nisab, and today's per gram price" },
+  { title: "Car Installment Calculator", icon: "🧮", href: "/en/tools/car-installment", desc: "Calculate car loan installments — with down payment, interest rate, and financing period" },
+  { title: "Date Duration Calculator", icon: "🧮", href: "/en/tools/date-duration", desc: "Calculate the difference between two dates in days, months, and years" },
+  { title: "Ideal Weight Calculator", icon: "🧮", href: "/en/tools/ideal-weight", desc: "Calculate your ideal weight based on height, age, and gender" },
+  { title: "Percentage Calculator", icon: "🧮", href: "/en/tools/percentage-calculator", desc: "Calculate percentages three ways — fast and accurate" },
 ];
 
 export default function CalculatorsCategory() {

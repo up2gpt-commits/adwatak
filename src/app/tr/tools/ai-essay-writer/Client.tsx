@@ -196,7 +196,7 @@ export default function ClientTr() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("AI Essay Writer", "AI ile komple makaleler yazın", "https://adwatak.cloud/tr/tools/ai-essay-writer", "tr", "Metin Araçları")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="tr" category="Metin Araçları" categorySlug="tools" toolName="AI Essay Writer" />
+      <Breadcrumb lang="tr" category="Oluşturucular" categorySlug="tools" toolName="AI Essay Writer" />
       
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">✍️ AI Makale Yazarı</h1>

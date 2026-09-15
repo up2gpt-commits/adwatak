@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Adwatak",
+  title: "Terms of Service",
   description:
     "Terms and conditions for using Adwatak platform — please read these terms before using our website.",
   alternates: {

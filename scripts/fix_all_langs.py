@@ -169,7 +169,7 @@ def fix_locale(locale, keywords, name):
         
         prompt = f"""Translate these English UI strings to {name} (Bahasa {name}).
 Keep all formatting, emoji, special characters exactly as they are.
-Do NOT translate domain names (Adwatak, Adawatak) or URLs.
+Do NOT translate domain names (Adwatak, Adwatak) or URLs.
 Translate naturally for a tool website.
 Return ONLY valid JSON with the same keys.
 

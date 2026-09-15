@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Hubungi Kami — Adwatak",
+  title: "Hubungi Kami",
   description:
     "Hubungi Adwatak — kirim pertanyaan, laporkan bug, atau sarankan alat baru. Kami siap membantu Anda.",
   alternates: {

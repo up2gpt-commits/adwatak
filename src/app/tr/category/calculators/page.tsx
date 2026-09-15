@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Finansal Hesaplamalar — Adwatak",
+  title: "Finansal Hesaplamalar",
   description: "Ücretsiz finansal hesaplamalar: konut kredisi, kişisel kredi, EMI, bileşik faiz, kar marjı, maaş, KDV, altın fiyatı",
 };
 
@@ -15,6 +15,13 @@ const tools = [
   { title: "Net Maaş Hesaplama", icon: "💵", href: "/tr/tools/salary-calculator", desc: "Kesintiler sonrası net maaş" },
   { title: "KDV Hesaplama", icon: "🏛️", href: "/tr/tools/vat-calculator", desc: "KDV ekleme veya çıkarma" },
   { title: "Altın Hesaplama", icon: "🥇", href: "/tr/tools/gold-calculator", desc: "Altın değeri ve gram fiyatı" },
+  { title: "Altın ve Döviz Fiyatları", icon: "🧮", href: "/tr/tools/gold-and-currency-prices", desc: "USD, SAR ve EGP cinsinden canlı altın fiyatları ve Arap ile dünya döviz kurları tablosu" },
+  { title: "Taksit Hesaplama", icon: "🧮", href: "/tr/tools/installment-calculator", desc: "Herhangi bir alışveriş için taksit ödemelerini hesaplayın — araba, elektronik, alışveriş" },
+  { title: "Araba Taksit Hesaplama", icon: "🧮", href: "/tr/tools/car-installment", desc: "Araba kredisi taksitlerini hesaplayın — peşinat, faiz oranı ve vade ile" },
+  { title: "Tarih Farkı Hesaplayıcı", icon: "🧮", href: "/tr/tools/date-duration", desc: "İki tarih arasındaki farkı gün, ay ve yıl olarak hesaplayın" },
+  { title: "İdeal Kilo Hesaplayıcı", icon: "🧮", href: "/tr/tools/ideal-weight", desc: "Boy, yaş ve cinsiyete göre ideal kilonuzu hesaplayın" },
+  { title: "Yüzde Hesaplayıcı", icon: "🧮", href: "/tr/tools/percentage-calculator", desc: "Yüzdeleri üç şekilde hesaplayın — hızlı ve doğru" },
+  { title: "Suudi Maaş Hesaplama", icon: "🧮", href: "/tr/tools/saudi-salary-calculator", desc: "Suudi Arabistan'da GOSI sosyal sigorta ve Saned kesintileriyle net maaşınızı hesaplayın — ücretsiz, kayıt gerekmez" },
 ];
 
 export default function CalculatorsCategory() {

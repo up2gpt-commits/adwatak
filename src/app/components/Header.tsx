@@ -124,7 +124,7 @@ const DD_LABELS: Record<string, string> = {
 // Brand names
 const BRAND_NAMES: Record<string, string> = {
   ar: "أدواتك",
-  en: "Adawatak",
+  en: "Adwatak",
   tr: "Adwatak",
   id: "Adwatak",
   fr: "Adwatak",

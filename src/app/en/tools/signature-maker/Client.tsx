@@ -208,7 +208,7 @@ export default function SignatureMakerClient() {
     },
     {
       question: "Is this tool free?",
-      answer: "Yes — completely free, no signup required, no ads, and no data collection. Works offline after the first page load.",
+      answer: "Yes — completely free, no signup required, and no data collection. Works offline after the first page load.",
     },
   ];
 
@@ -222,7 +222,7 @@ export default function SignatureMakerClient() {
   ];
 
   const seoContent = [
-    "Free online Signature Maker — create a digital signature by drawing or typing. Download as transparent PNG or high-quality JPG. No signup, no ads.",
+    "Free online Signature Maker — create a digital signature by drawing or typing. Download as transparent PNG or high-quality JPG. No signup required.",
     "Draw mode: use your mouse or finger to create a natural handwritten signature. Choose from 6 colors and 3 pen sizes for the perfect look.",
     "Type mode: enter your name and convert it to a signature-style design. Perfect when you need a quick, clean signature without drawing.",
     "Download options: PNG with transparent background for placing on any document, or JPG with white background for general use.",

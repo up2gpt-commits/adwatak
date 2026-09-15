@@ -28,7 +28,7 @@ const faqs = [
   { question: "How do I know when I've completed a set?", answer: "When you reach the target count (33 or 34), the counter circle turns green briefly and a completion message appears. You can then move to the next dhikr or reset and start again." },
   { question: "Can I change the target count?", answer: "The target counts are set according to the Sunnah: 33 for most dhikr and 34 for Takbir (Allahu Akbar). These cannot be changed individually, but the counter will continue counting beyond the target if you wish." },
   { question: "What are morning and evening adhkar?", answer: "Morning adhkar (Adhkar al-Sabah) and evening adhkar (Adhkar al-Masa) are recommended supplications to recite after Fajr and Asr/Maghrib. They include various dhikr from the Quran and Sunnah. This counter helps you track your recitations." },
-  { question: "Is this tool free?", answer: "Yes — completely free, no signup required, no ads, no data collection. Works on all devices: mobile, tablet, and desktop." },
+  { question: "Is this tool free?", answer: "Yes — completely free, no signup required, no data collection. Works on all devices: mobile, tablet, and desktop." },
   { question: "Can I use it during prayer?", answer: "It's recommended to put away your phone during prayer to maintain focus (khushu'). Use the Tasbeeh Counter before or after prayer instead." },
   { question: "What dhikr should I say after prayer?", answer: "After every obligatory prayer, the Sunnah is to say: 'Subhan Allah' 33 times, 'Alhamdulillah' 33 times, 'Allahu Akbar' 34 times (total 100). The Prophet ﷺ said: 'Whoever does this, his sins will be forgiven even if they are like the foam of the sea.' (Sahih Muslim)" },
 ];

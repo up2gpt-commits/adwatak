@@ -8,18 +8,54 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
-  { question: "Marge brute vs marge nette ?", answer: "Gross margin only accounts for direct cost of goods. Net margin subtracts everything — overhead, marketing, taxes. A cafe might have 70% gross margin on coffee but only 10% net after rent and staff. Both matter for different decisions." },
-  { question: "Qu'est-ce qu'une bonne marge bénéficiaire ?", answer: "Depends on industry: restaurants 3-9%, software 15-25%, retail 2-5%, consulting 20-40%, manufacturing 5-15%. A 5% net margin is solid for grocery but terrible for consulting. Benchmark against your specific industry." },
-  { question: "Taux de marque vs marge — quelle est la différence ?", answer: "Markup = profit / cost × 100. Margin = profit / price × 100. $60 cost, $100 price: markup = 66.7%, margin = 40%. If you want 40% margin, you must mark up by 66.7% — not 40%. This is the most common pricing mistake." },
-  { question: "Comment calculer le prix de vente à partir de la marge ?", answer: "Selling Price = Cost ÷ (1 - Desired Margin). Example: cost = $60, desired margin = 40%. Price = $60 ÷ 0.6 = $100. If you want 50% margin: $60 ÷ 0.5 = $120. Always calculate margin this way, not by adding a percentage to cost." },
-  { question: "Comment calculer le coût à partir du prix et de la marge ?", answer: "Cost = Price × (1 - Margin). Example: selling at $100, want 40% margin. Max cost = $100 × 0.6 = $60. If your cost is higher than $60, you can't achieve 40% margin at $100 price. Either raise price or lower costs." },
-  { question: "Qu'est-ce qu'une marge bénéficiaire saine pour une startup ?", answer: "For SaaS startups, 20-40% net margin at scale is excellent. Early stage: focus on 60-80% gross margins (common for SaaS). If gross margin is below 50%, your pricing model or cost structure needs serious review before scaling." },
-  { question: "Comment calculer le point mort ?", answer: "Break-Even = Fixed Costs ÷ Contribution Margin per Unit. Contribution Margin = Price - Variable Cost per Unit. Example: fixed costs $10,000, price $100, variable cost $60 → CM = $40 → BE = 250 units. Every sale after 250 = pure profit." },
-  { question: "Quelle est la différence entre la marge brute et la marge sur coût variable ?", answer: "Gross margin = (Revenue - COGS) ÷ Revenue. Contribution margin = (Revenue - Variable Costs) ÷ Revenue. COGS is just the product cost. Contribution margin includes ALL variable costs (product + commissions + packaging + shipping). Contribution margin is more useful for pricing decisions." },
-  { question: "Une marge bénéficiaire de 50 % est-elle bonne ?", answer: "50% gross margin is excellent in most industries. But remember: from that 50%, you deduct rent 10%, salaries 15%, marketing 5%, utilities 2% → net profit ≈ 18% only. Gross margin is NOT net profit. Always think in terms of net margin for business health." },
-  { question: "Comment puis-je améliorer ma marge bénéficiaire ?", answer: "1) Negotiate with suppliers for lower costs. 2) Raise prices gradually. 3) Reduce inventory waste. 4) Sell higher-margin products alongside low-margin ones. 5) Bundle products instead of individual discounts. 6) Automate processes to cut operational costs. 7) Focus on repeat customers — they cost less to acquire." },
-  { question: "La marge bénéficiaire peut-elle dépasser 100 % ?", answer: "Profit margin (margin %) can NEVER exceed 100% because it's profit ÷ price. Profit can't be larger than the price. However, markup CAN exceed 100%. Example: cost $10, price $100 → margin = 90%, markup = 900%. Don't confuse the two!" },
-  { question: "Qu'est-ce qu'une bonne marge bénéficiaire pour le commerce électronique ?", answer: "E-commerce averages 10-20% net margin. Top performers hit 25-40%. The challenge: ads (10-30% of revenue), shipping (5-15%), returns (5-20%), payment processing (2-3%). To net 15%, you need at least 45% gross margin. Use this calculator to work backwards from your desired net margin." },
+  {
+    "question": "Marge brute vs marge nette ?",
+    "answer": "La marge brute ne tient compte que du coût direct des marchandises. La marge nette déduit tout — charges, marketing, impôts. Un café peut afficher 70 % de marge brute sur le café mais seulement 10 % de marge nette après loyer et personnel. Les deux sont essentielles pour des décisions différentes."
+  },
+  {
+    "question": "Qu'est-ce qu'une bonne marge bénéficiaire ?",
+    "answer": "Cela dépend du secteur : restaurants 3-9 %, logiciels 15-25 %, commerce de détail 2-5 %, conseil 20-40 %, fabrication 5-15 %. Une marge nette de 5 % est solide pour l'épicerie mais insuffisante pour le conseil. Comparez-vous aux normes de votre secteur spécifique."
+  },
+  {
+    "question": "Taux de marque vs marge — quelle est la différence ?",
+    "answer": "Majoration = bénéfice / coût × 100. Marge = bénéfice / prix × 100. Coût de $60, prix de $100 : majoration = 66,7 %, marge = 40 %. Pour viser une marge de 40 %, il faut majorer de 66,7 % — et non de 40 %. C'est l'erreur de tarification la plus fréquente."
+  },
+  {
+    "question": "Comment calculer le prix de vente à partir de la marge ?",
+    "answer": "Prix de vente = Coût ÷ (1 - Marge souhaitée). Exemple : coût = $60, marge souhaitée = 40 %. Prix = $60 ÷ 0.6 = $100. Pour une marge de 50 % : $60 ÷ 0.5 = $120. Calculez toujours la marge ainsi, et non en ajoutant un pourcentage au coût."
+  },
+  {
+    "question": "Comment calculer le coût à partir du prix et de la marge ?",
+    "answer": "Coût = Prix × (1 - Marge). Exemple : vente à $100, marge de 40 %. Coût max = $100 × 0.6 = $60. Si votre coût dépasse $60, vous ne pouvez pas atteindre 40 % de marge à $100. Soit augmentez le prix, soit réduisez les coûts."
+  },
+  {
+    "question": "Qu'est-ce qu'une marge bénéficiaire saine pour une startup ?",
+    "answer": "Pour les startups SaaS, une marge nette de 20-40 % à l'échelle est excellente. En phase précoce : visez des marges brutes de 60-80 % (fréquent en SaaS). Si la marge brute passe sous 50 %, votre modèle de tarification ou votre structure de coûts mérite un examen sérieux avant tout passage à l'échelle."
+  },
+  {
+    "question": "Comment calculer le point mort ?",
+    "answer": "Break-Even = Fixed Costs ÷ Contribution Margin per Unit. Contribution Margin = Price - Variable Cost per Unit. Example: fixed costs $10,000, price $100, variable cost $60 → CM = $40 → BE = 250 units. Every sale after 250 = pure profit."
+  },
+  {
+    "question": "Quelle est la différence entre la marge brute et la marge sur coût variable ?",
+    "answer": "Marge brute = (Chiffre d'affaires - COGS) ÷ Chiffre d'affaires. Marge de contribution = (Chiffre d'affaires - Coûts variables) ÷ Chiffre d'affaires. Le COGS ne représente que le coût du produit. La marge de contribution inclut TOUS les coûts variables (produit + commissions + emballage + livraison). La marge de contribution est plus utile pour les décisions tarifaires."
+  },
+  {
+    "question": "Une marge bénéficiaire de 50 % est-elle bonne ?",
+    "answer": "Une marge brute de 50 % est excellente dans la plupart des secteurs. Mais souvenez-vous : sur ces 50 %, vous déduisez loyer 10 %, salaires 15 %, marketing 5 %, charges 2 % → bénéfice net ≈ 18 % seulement. La marge brute n'est PAS le bénéfice net. Pensez toujours en marge nette pour la santé de votre entreprise."
+  },
+  {
+    "question": "Comment puis-je améliorer ma marge bénéficiaire ?",
+    "answer": "1) Négociez avec vos fournisseurs pour réduire vos coûts. 2) Augmentez vos prix progressivement. 3) Réduisez les pertes de stock. 4) Vendez des produits à haute marge aux côtés de ceux à faible marge. 5) Proposez des packs plutôt que des remises individuelles. 6) Automatisez les processus pour réduire les coûts opérationnels. 7) Misez sur les clients récurrents — leur coût d'acquisition est moindre."
+  },
+  {
+    "question": "La marge bénéficiaire peut-elle dépasser 100 % ?",
+    "answer": "La marge bénéficiaire (marge %) ne peut JAMAIS dépasser 100 %, car c'est le profit ÷ le prix. Le profit ne peut pas être supérieur au prix. En revanche, la majoration PEUT dépasser 100 %. Exemple : coût $10, prix $100 → marge = 90 %, majoration = 900 %. Ne confondez pas les deux !"
+  },
+  {
+    "question": "Qu'est-ce qu'une bonne marge bénéficiaire pour le commerce électronique ?",
+    "answer": "Le e-commerce atteint en moyenne une marge nette de 10-20 %. Les meilleurs performent entre 25 et 40 %. Les défis : publicités (10-30 % du CA), livraison (5-15 %), retours (5-20 %), traitement des paiements (2-3 %). Pour dégager 15 % nets, il faut au moins 45 % de marge brute. Utilisez cette calculatrice pour partir à rebours de votre marge nette cible."
+  }
 ];
 
 const relatedTools = [
@@ -32,12 +68,12 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "The Profit Margin Calculator is an essential tool for business owners, entrepreneurs, and e-commerce sellers. Calculate profit margin, markup, selling price, or cost instantly — enter any two values and get the rest automatically.",
-  "Understanding the difference between margin and markup is critical for pricing. Margin tells you what percentage of each sale is profit. Markup tells you how much you added on top of cost. Confusing the two is the most common pricing mistake in business.",
-  "Example: You buy a product for $60 and sell for $100. Profit = $40. Margin = 40 ÷ 100 × 100 = 40%. Markup = 40 ÷ 60 × 100 = 66.7%. If you say 'add 40% to cost' — that's markup, and it only gives you 28.6% margin. Use this calculator to avoid the markup-vs-margin trap.",
-  "Why does margin vary by industry? Grocery stores operate on 1-3% net margin because they sell high volume. Jewelry stores work on 20-40% because sales are infrequent. Software companies reach 20-40% because marginal costs are near zero. Knowing your industry standard helps you set realistic targets.",
-  "This profit margin calculator supports three methods: (A) From Cost and Selling Price → get margin and markup. (B) From Cost and Desired Margin → get the selling price. (C) From Selling Price and Desired Margin → get the maximum allowable cost. Perfect for pricing products and managing costs.",
-  "Pro tip: Don't confuse gross margin with net profit. Gross margin only deducts product cost. Net profit deducts everything: rent, salaries, marketing, utilities, maintenance. Use this calculator for initial pricing, then factor in all other costs for true net profit.",
+  "Le Profit Margin Calculator est un outil indispensable pour les dirigeants d'entreprise, les entrepreneurs et les vendeurs e-commerce. Calculez la marge bénéficiaire, la majoration, le prix de vente ou le coût en un instant — saisissez deux valeurs et obtenez le reste automatiquement.",
+  "Comprendre la différence entre marge et majoration est essentiel pour la fixation des prix. La marge indique quelle part de chaque vente est profit. La majoration dit combien vous avez ajouté au-dessus du coût. Confondre les deux est l'erreur de tarification la plus courante en entreprise.",
+  "Exemple : vous achetez un produit à $60 et le vendez à $100. Bénéfice = $40. Marge = 40 ÷ 100 × 100 = 40 %. Majoration = 40 ÷ 60 × 100 = 66,7 %. Si vous dites « ajouter 40 % au coût », c'est une majoration, et cela ne vous donne que 28,6 % de marge. Utilisez ce calculateur pour éviter le piège majoration-marge.",
+  "Pourquoi la marge varie-t-elle selon le secteur ? Les supermarchés opèrent avec une marge nette de 1-3 % car ils vendent en très gros volumes. Les bijouteries fonctionnent sur 20-40 % car les ventes sont moins fréquentes. Les entreprises logicielles atteignent 20-40 % car les coûts marginaux sont quasi nuls. Connaître la norme de votre secteur vous aide à fixer des objectifs réalistes.",
+  "Ce calculateur de marge bénéficiaire prend en charge trois méthodes : (A) À partir du coût et du prix de vente → obtenir marge et majoration. (B) À partir du coût et de la marge souhaitée → obtenir le prix de vente. (C) À partir du prix de vente et de la marge souhaitée → obtenir le coût maximal acceptable. Parfait pour fixer les prix et gérer les coûts.",
+  "Astuce : Ne confondez pas la marge brute et le bénéfice net. La marge brute ne déduit que le coût du produit. Le bénéfice net déduit tout : loyer, salaires, marketing, charges, entretien. Utilisez cette calculatrice pour fixer vos prix initiaux, puis intégrez tous les autres coûts pour obtenir le bénéfice net réel."
 ];
 
 interface Scenario { name: string; cost: number; price: number; margin: number; markup: number; profit: number }
@@ -106,7 +142,7 @@ export default function Client() {
       <StructuredData data={breadcrumbSchema([{ name: "Accueil", url: "https://adwatak.cloud/fr" }, { name: "Calculateurs Financiers", url: "https://adwatak.cloud/fr/category/calculators" }, { name: "Marge Bénéficiaire", url: "https://adwatak.cloud/fr/tools/profit-margin" }])} />
       <StructuredData data={howToSchema("How to use the Profit Margin Calculator", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{ name: "Ouvrir l'outil", text: "Navigate to the Profit Margin Calculator on Adwatak" }, { name: "Entrez vos données", text: "Fill in cost, price, or desired margin (any 2 values)" }, { name: "Click Calculate", text: "Press the calculate button to get results instantly" }, { name: "Save scenarios", text: "Compare multiple products using the Scenario feature" }], "moins d'une minute", "fr")} />
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
-      <Breadcrumb lang="fr" category="Calculateurs Financiers" categorySlug="calculatrices" toolName="Calculateur de marge bénéficiaire" />
+      <Breadcrumb lang="fr" category="Calculatrices Financières" categorySlug="calculatrices" toolName="Calculateur de marge bénéficiaire" />
 
       {/* Main Calculator Card */}
       <div className={cardStyle}>

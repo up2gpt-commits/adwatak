@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "شروط الخدمة — أدواتك",
+  title: "شروط الخدمة",
   description:
     "شروط استخدام منصة أدواتك — يرجى قراءة هذه الشروط قبل استخدام الموقع.",
   alternates: {

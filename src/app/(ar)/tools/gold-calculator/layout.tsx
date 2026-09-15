@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 const OG_URL = "https://adwatak.cloud/og/gold-calculator-ar.jpg";
 export const metadata: Metadata = {
-  title: "حاسبة سعر الذهب والمصنعية | أدواتك",
+  title: "حاسبة سعر الذهب والمصنعية",
   description:
     "أسعار الذهب الحية بالدولار والريال والجنيه — حساب المصنعية والزكاة — أدق حاسبة ذهب عربية",
   openGraph: {

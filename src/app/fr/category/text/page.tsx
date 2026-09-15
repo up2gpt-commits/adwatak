@@ -26,6 +26,11 @@ const tools = [
   { title: "Correcteur Grammatical", icon: "📝", href: "/fr/tools/grammar-checker", desc: "Vérifier l'orthographe et la ponctuation" },
   { title: "Outil de Paraphrase", icon: "✏️", href: "/fr/tools/paraphrasing-tool", desc: "Réécrire le texte dans un nouveau style" },
   { title: "Détecteur de Contenu IA", icon: "🤖", href: "/fr/tools/ai-content-detector", desc: "Détecter le texte écrit par IA ou humain" },
+  { title: "Générateur Lorem Ipsum Anglais", icon: "📝", href: "/fr/tools/lorem-ipsum", desc: "Générez du texte Lorem Ipsum anglais — paragraphes aléatoires pour maquettes et prototypes" },
+  { title: "Test de Frappe", icon: "📝", href: "/fr/tools/typing-test", desc: "Testez votre vitesse de frappe" },
+  { title: "Compteur Réseaux", icon: "📝", href: "/fr/tools/social-character-counter", desc: "Compteur pour réseaux sociaux" },
+  { title: "Générateur de Bio", icon: "📝", href: "/fr/tools/bio-generator", desc: "Générez des biographies" },
+  { title: "Vérificateur de CV ATS", icon: "📝", href: "/fr/tools/ats-resume-checker", desc: "Analysez votre CV par rapport à une description de poste — correspondance de mots-clés, score et suggestions d'optimisation" },
 ];
 
 export default function TextCategory() {

@@ -31,12 +31,13 @@ function resolveLocale(
   return "ar";
 }
 
-// Root metadata — only applies to pages that don't override it
+// Root metadata — only applies to pages that don't override it.
+// NOTE: intentionally a plain-string title with NO `template`. Each locale layout
+// (ar/en/tr/id/fr) owns its own `template`, so the brand suffix is applied exactly
+// once. Adding a template here leaked the Arabic "— أدواتك" suffix onto every
+// non-Arabic locale AND double-suffixed Arabic pages.
 export const metadata: Metadata = {
-  title: {
-    default: "أدواتك — كل الأدوات اللي محتاجها بالعربي",
-    template: "%s — أدواتك",
-  },
+  title: "أدواتك — كل الأدوات اللي محتاجها بالعربي",
   description: "مجموعة أدوات مجانية بالكامل باللغة العربية — حاسبات مالية، ميراث، زكاة، تحويل هجري، QR Code وأكثر. 80+ أداة بدون تسجيل.",
   metadataBase: new URL(baseUrl),
   alternates: {
@@ -126,7 +127,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <DynamicHtmlLang />
-        <StructuredData data={orgSchema("https://adwatak.cloud")} />
+        <StructuredData data={orgSchema("https://adwatak.cloud", lang as "ar" | "en" | "tr" | "id" | "fr")} />
         <StructuredData data={websiteSchema(lang as "ar" | "en" | "tr" | "id" | "fr")} />
         {children}
       </body>

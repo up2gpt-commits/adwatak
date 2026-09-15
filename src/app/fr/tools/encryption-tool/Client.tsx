@@ -46,7 +46,7 @@ export default function ClientEn(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Outil de Chiffrement","Encrypt and decrypt text","https://adwatak.cloud/fr/tools/encryption-tool","fr","Outils Développement")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="fr" category="Outils Développement" categorySlug="tools" toolName="Outil de chiffrement"/>
+    <Breadcrumb lang="fr" category="Outils Développeur" categorySlug="tools" toolName="Outil de chiffrement"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">🔐 Outil de Chiffrement</h1>
       <p className="text-sm text-gray-500 mb-6">Chiffrez et déchiffrez du texte en toute sécurité</p>
@@ -55,7 +55,7 @@ export default function ClientEn(){
           <select value={mode} onChange={e=>setMode(e.target.value)} className="px-3 py-3 border border-gray-300 rounded-lg text-sm bg-white">
             <option value="caesar">Caesar Cipher</option>
             <option value="base64">Base64</option>
-            <option value="reverse">Reverse Text</option>
+            <option value="reverse">Inverser le texte</option>
           </select>
           <select value={action} onChange={e=>setAction(e.target.value)} className="px-3 py-3 border border-gray-300 rounded-lg text-sm bg-white">
             <option value="encrypt">Encrypt</option>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi — Adwatak",
+  title: "Kebijakan Privasi",
   description:
     "Kebijakan privasi Adwatak — bagaimana kami menangani data Anda, informasi apa yang kami kumpulkan, dan hak Anda sebagai pengguna.",
   alternates: {

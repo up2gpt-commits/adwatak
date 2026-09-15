@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Oluşturucular — Adwatak",
+  title: "Oluşturucular",
   description: "Ücretsiz oluşturucular: QR kod, barkod, şifre, fatura, isim",
 };
 
@@ -13,6 +13,9 @@ const tools = [
   { title: "Fatura Oluşturucu", icon: "🧾", href: "/tr/tools/invoice-generator", desc: "Profesyonel faturalar" },
   { title: "WhatsApp Bağlantı", icon: "💬", href: "/tr/tools/whatsapp-link", desc: "Doğrudan WhatsApp bağlantısı" },
   { title: "Rastgele Sayı", icon: "🎲", href: "/tr/tools/random-number", desc: "Herhangi aralıkta sayı" },
+  { title: "İsim Oluşturucu", icon: "⚙️", href: "/tr/tools/name-generator", desc: "Arapça ve İngilizce isimler oluşturun — projeler, karakterler ve oyunlar için" },
+  { title: "AI Makale Yazarı", icon: "⚙️", href: "/tr/tools/ai-essay-writer", desc: "Yapay zeka ile tam makaleler yazın — konu, tür ve uzunluk seçin" },
+  { title: "İmza Oluşturucu", icon: "⚙️", href: "/tr/tools/signature-maker", desc: "Profesyonel dijital imza oluşturun — imzanızı çizin veya yazın, şeffaf PNG olarak ücretsiz indirin" },
 ];
 
 export default function GeneratorsCategory() {

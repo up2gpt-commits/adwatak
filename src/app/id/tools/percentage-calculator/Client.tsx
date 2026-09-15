@@ -66,7 +66,7 @@ export default function Client() {
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Kalkulator Persentase","Calculate percentages quickly","https://adwatak.cloud/id/tools/percentage-calculator","en","Kalkulator")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="id" category="Kalkulator" categorySlug="tools" toolName="Kalkulator Persentase"/>
+    <Breadcrumb lang="id" category="Kalkulator Keuangan" categorySlug="tools" toolName="Kalkulator Persentase"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">📊 Kalkulator Persentase</h1>
       <p className="text-sm text-gray-500 mb-6">Hitung persentase dengan cepat dan mudah</p>

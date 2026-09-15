@@ -8,16 +8,46 @@ import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
 const faqs = [
-  { question: "Qu'est-ce que l'encodage ?", answer: "Converting data from one format to another for safe transport or storage. Common types: Base64 (binary data), URL Encoding (web links), and HTML Entities (safe text)." },
-  { question: "Quelle est la différence entre le Base64 et l'encodage URL ?", answer: "Base64 convertit toutes les données (images, fichiers) en texte ASCII lisible — utilisé dans les API et les URL de données. L'encodage d'URL convertit les caractères non autorisés dans les URL (%20 pour l'espace, %3F pour le point d'interrogation)." },
-  { question: "Qu'est-ce que l'encodage des entités HTML ?", answer: "Conversion des caractères spéciaux en entités HTML — par exemple, < → &lt;, > → &gt;, & → &amp;. Empêche les attaques XSS et assure un rendu correct dans les navigateurs." },
-  { question: "L'encodage est-il un chiffrement sécurisé ?", answer: "No! Encoding is not encryption. It can be easily reversed. Don't use it to protect sensitive data. Use AES or RSA for real encryption." },
-  { question: "Quand dois-je utiliser l'encodage d'URL ?", answer: "When building URLs with spaces or special characters — e.g., 'search tools' → 'search+tools'. Browsers require URL Encoding for proper link handling." },
-  { question: "Quand dois-je utiliser l'encodage Base64 ?", answer: "Embedding images in HTML (Data URL: <img src='data:...'>), transmitting data in JSON APIs, sending attachments in email (MIME)." },
-  { question: "Quelle est la différence entre encodeURI et encodeURIComponent ?", answer: "encodeURI : encode une URL complète (préserve / : ?). encodeURIComponent : encode un segment d'URL (encode TOUS les caractères spéciaux). Utilisez encodeURIComponent pour les paramètres de requête." },
-  { question: "L'encodage affecte-t-il la taille des données ?", answer: "Oui — Base64 augmente la taille d'environ 33 %. L'encodage d'URL varie en fonction du nombre de caractères spéciaux encodés. Les entités HTML ajoutent une surcharge minimale." },
-  { question: "Comment décoder du texte en JavaScript ?", answer: "Base64 : atob(str) pour décoder, btoa(str) pour encoder. URL : decodeURIComponent(str) pour décoder, encodeURIComponent(str) pour encoder. HTML : utilisez DOMParser ou une bibliothèque." },
-  { question: "Quelles sont les erreurs d'encodage courantes ?", answer: "Oublier d'encoder le texte arabe/autre avant de l'envoyer dans les URL (provoque du texte illisible). Utiliser Base64 pour le chiffrement (non sécurisé). Oublier de décoder avant d'afficher le texte aux utilisateurs." },
+  {
+    "question": "Qu'est-ce que l'encodage ?",
+    "answer": "Conversion de données d'un format à un autre pour un transfert ou un stockage en toute sécurité. Types courants : Base64 (données binaires), URL Encoding (liens web) et entités HTML (texte sécurisé)."
+  },
+  {
+    "question": "Quelle est la différence entre le Base64 et l'encodage URL ?",
+    "answer": "Base64 convertit toutes les données (images, fichiers) en texte ASCII lisible — utilisé dans les API et les URL de données. L'encodage d'URL convertit les caractères non autorisés dans les URL (%20 pour l'espace, %3F pour le point d'interrogation)."
+  },
+  {
+    "question": "Qu'est-ce que l'encodage des entités HTML ?",
+    "answer": "Conversion des caractères spéciaux en entités HTML — par exemple, < → &lt;, > → &gt;, & → &amp;. Empêche les attaques XSS et assure un rendu correct dans les navigateurs."
+  },
+  {
+    "question": "L'encodage est-il un chiffrement sécurisé ?",
+    "answer": "Non ! L'encodage n'est pas du chiffrement. Il s'inverse facilement. N'utilisez pas l'encodage pour protéger des données sensibles. Utilisez AES ou RSA pour un chiffrement véritable."
+  },
+  {
+    "question": "Quand dois-je utiliser l'encodage d'URL ?",
+    "answer": "Lors de la création d'URL contenant des espaces ou des caractères spéciaux — p. ex. « search tools » → « search+tools ». Les navigateurs requièrent l'URL Encoding pour un traitement correct des liens."
+  },
+  {
+    "question": "Quand dois-je utiliser l'encodage Base64 ?",
+    "answer": "Embedding images in HTML (Data URL: <img src='data:...'>), transmitting data in JSON APIs, sending attachments in email (MIME)."
+  },
+  {
+    "question": "Quelle est la différence entre encodeURI et encodeURIComponent ?",
+    "answer": "encodeURI : encode une URL complète (préserve / : ?). encodeURIComponent : encode un segment d'URL (encode TOUS les caractères spéciaux). Utilisez encodeURIComponent pour les paramètres de requête."
+  },
+  {
+    "question": "L'encodage affecte-t-il la taille des données ?",
+    "answer": "Oui — Base64 augmente la taille d'environ 33 %. L'encodage d'URL varie en fonction du nombre de caractères spéciaux encodés. Les entités HTML ajoutent une surcharge minimale."
+  },
+  {
+    "question": "Comment décoder du texte en JavaScript ?",
+    "answer": "Base64 : atob(str) pour décoder, btoa(str) pour encoder. URL : decodeURIComponent(str) pour décoder, encodeURIComponent(str) pour encoder. HTML : utilisez DOMParser ou une bibliothèque."
+  },
+  {
+    "question": "Quelles sont les erreurs d'encodage courantes ?",
+    "answer": "Oublier d'encoder le texte arabe/autre avant de l'envoyer dans les URL (provoque du texte illisible). Utiliser Base64 pour le chiffrement (non sécurisé). Oublier de décoder avant d'afficher le texte aux utilisateurs."
+  }
 ];
 
 const relatedTools = [
@@ -30,8 +60,8 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "En ligne gratuit encoder and decoder tool supporting three methods: Base64 encoding/decoding for binary data transmission, URL encoding/decoding for safe web links, and HTML entity encoding for XSS-safe text. Everything runs in your browser — no data is sent to any server.",
-  "Every web developer needs to understand encoding: Base64 for image data and API payloads, URL Encoding for query parameters and links, and HTML Entities for preventing XSS attacks in web applications.",
+  "Outil gratuit en ligne d'encodage/décodage prenant en charge trois méthodes : encodage/décodage Base64 pour la transmission de données binaires, encodage/décodage d'URL pour des liens web sûrs, et encodage d'entités HTML pour un texte protégé contre le XSS. Tout s'exécute dans votre navigateur — aucune donnée n'est envoyée sur un serveur.",
+  "Tout développeur web doit comprendre l'encodage : Base64 pour les données d'images et les payloads d'API, l'encodage d'URL pour les paramètres de requête et les liens, et les entités HTML pour prévenir les attaques XSS dans les applications web.",
   "L'encodage n'est PAS du chiffrement — toute donnée encodée peut être inversée trivialement. Utilisez l'encodage pour la représentation et le transport, pas pour la sécurité. Pour la protection, utilisez bcrypt (mots de passe) ou TLS (transport).",
   "Cet outil fonctionne entièrement côté client — votre texte ne quitte jamais votre navigateur. Confidentialité totale garantie."
 ];
@@ -53,7 +83,7 @@ export default function Client() {
   };
 
   const schemaName = "Encodeur/Décodeur URL";
-const schemaDesc = `Free online encoder and decoder tool for Base64, URL encoding, and more.`;
+const schemaDesc = `Outil gratuit d'encodage et de décodage pour Base64, l'encodage d'URL et plus encore.`;
 const schemaCategory = "Utility";
 const schemaUrl = "https://adwatak.cloud/fr/tools/encoder";
 const breadcrumbItems = [
@@ -73,7 +103,7 @@ return (
           {name:"Copy the result", text:"Utilisez le bouton copier ou sélectionnez la sortie encodée/décodée"}
         ], "moins d'une minute", "fr")} />
         <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
-      <Breadcrumb lang="fr" category="Développement" categorySlug="dev" toolName="Encodeur/Décodeur d'URL" />
+      <Breadcrumb lang="fr" category="Outils Développeur" categorySlug="dev" toolName="Encodeur/Décodeur d'URL" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🔧 Encodeur/Décodeur URL</h1>
         <p className="text-sm text-gray-500 mb-6">Encodez et décodez du texte en plusieurs formats</p>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Alat Pengembang — Adwatak",
+  title: "Alat Pengembang",
   description: "Alat pengembang gratis: JSON, Base64, hash, SEO, CSS, Markdown, IP",
 };
 
@@ -13,6 +13,11 @@ const tools = [
   { title: "Pengecil CSS", icon: "🎨", href: "/id/tools/css-minifier", desc: "Minify dan format CSS" },
   { title: "Editor Markdown", icon: "📝", href: "/id/tools/markdown-editor", desc: "Markdown dengan pratinjau langsung" },
   { title: "Pencarian IP", icon: "🌐", href: "/id/tools/ip-lookup", desc: "Informasi alamat IP" },
+  { title: "Alat Enkripsi", icon: "💻", href: "/id/tools/encryption-tool", desc: "Enkripsi dan dekripsi teks — enkripsi simetris dan aman" },
+  { title: "Alat Riset Kata Kunci", icon: "💻", href: "/id/tools/keyword-research", desc: "Temukan kata kunci yang disarankan — gratis dan cepat" },
+  { title: "Encoder/Decoder URL", icon: "💻", href: "/id/tools/encoder", desc: "Enkode dan dekode URL — enkode dan dekode URL instan" },
+  { title: "Pembuat Konten SEO", icon: "💻", href: "/id/tools/seo-content-generator", desc: "Hasilkan konten yang dioptimalkan untuk mesin pencari — didukung AI" },
+  { title: "Generator UUID", icon: "💻", href: "/id/tools/uuid-generator", desc: "Generator UUID online gratis untuk versi v4 dan v7. Antarmuka sederhana, hasil instan, tanpa penyimpanan data." },
 ];
 
 export default function DevCategory() {

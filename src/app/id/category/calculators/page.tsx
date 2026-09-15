@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Kalkulator Keuangan — Adwatak",
+  title: "Kalkulator Keuangan",
   description: "Kalkulator keuangan gratis: KPR, pinjaman pribadi, EMI, bunga majemuk, margin keuntungan, gaji, PPN, harga emas",
 };
 
@@ -16,6 +16,12 @@ const tools = [
   { title: "Kalkulator PPN", icon: "🏛️", href: "/id/tools/vat-calculator", desc: "Tambah atau kurangi PPN" },
   { title: "Kalkulator Emas", icon: "🥇", href: "/id/tools/gold-calculator", desc: "Nilai emas dan harga per gram" },
   { title: "Kalkulator Cicilan", icon: "📊", href: "/id/tools/installment-calculator", desc: "Rencana cicilan pembelian" },
+  { title: "Harga Emas & Mata Uang Hari Ini", icon: "🧮", href: "/id/tools/gold-and-currency-prices", desc: "Harga emas langsung dalam USD, SAR dan EGP dengan tabel nilai tukar mata uang Arab dan dunia" },
+  { title: "Kalkulator Cicilan Mobil", icon: "🧮", href: "/id/tools/car-installment", desc: "Hitung cicilan pembiayaan mobil — dengan uang muka, suku bunga, dan jangka waktu" },
+  { title: "Kalkulator Durasi Tanggal", icon: "🧮", href: "/id/tools/date-duration", desc: "Hitung perbedaan antara dua tanggal dalam hari, bulan, dan tahun" },
+  { title: "Kalkulator Berat Ideal", icon: "🧮", href: "/id/tools/ideal-weight", desc: "Hitung berat ideal Anda berdasarkan tinggi, usia, dan jenis kelamin" },
+  { title: "Kalkulator Persentase", icon: "🧮", href: "/id/tools/percentage-calculator", desc: "Hitung persentase tiga cara — cepat dan akurat" },
+  { title: "Kalkulator Gaji Arab Saudi", icon: "🧮", href: "/id/tools/saudi-salary-calculator", desc: "Hitung gaji bersih Anda di Arab Saudi dengan potongan asuransi sosial GOSI dan Saned — gratis, tanpa daftar" },
 ];
 
 export default function CalculatorsCategory() {

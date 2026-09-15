@@ -14,10 +14,10 @@ const baseUrl = "https://adwatak.cloud";
 
 export const metadata: Metadata = {
   title: {
-    default: "Adawatak — Alat Online Gratis",
-    template: "%s — Adawatak",
+    default: "Adwatak — Alat Online Gratis",
+    template: "%s — Adwatak",
   },
-  description: "Alat online gratis untuk semua — kalkulator, konverter, generator, dan banyak lagi. Tidak perlu daftar, tanpa iklan. 80+ alat.",
+  description: "Alat online gratis untuk semua — kalkulator, konverter, generator, dan banyak lagi. Tidak perlu daftar. 80+ alat.",
   keywords: ["alat", "kalkulator", "konverter", "generator", "alat gratis", "alat online"],
   metadataBase: new URL(baseUrl),
   alternates: {

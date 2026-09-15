@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "تحويل الأرقام لكلمات عربية | أدواتك",
+  title: "تحويل الأرقام لكلمات عربية",
   description: "حوّل أي رقم إلى كلمات عربية — مثال: 1500 → ألف وخمسمائة",
 };
 

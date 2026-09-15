@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "المدونة | أدواتك",
+  title: "المدونة",
   description: "مقالات وشروحات حول الأدوات المالية والحاسبات والمواضيع التقنية والإسلامية",
   alternates: {
     canonical: "https://adwatak.cloud/blog",

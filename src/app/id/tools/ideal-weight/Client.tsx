@@ -61,7 +61,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("Pengukur Berat Badan Ideal", "Hitung berat badan ideal Anda menggunakan formula Devine, Robinson, Miller, dan Hamwi — gratis", "https://adwatak.cloud/id/tools/ideal-weight", "id", "Health")} />
       <StructuredData data={breadcrumbSchema([{ name: "Beranda", url: "https://adwatak.cloud/id" }, { name: "Alat Kesehatan", url: "https://adwatak.cloud/id/tools" }, { name: "Pengukur Berat Badan Ideal", url: "https://adwatak.cloud/id/tools/ideal-weight" }])} />
-      <Breadcrumb lang="id" category="Alat Kesehatan" categorySlug="tools" toolName="Pengukur Berat Badan Ideal" />
+      <Breadcrumb lang="id" category="Kalkulator Keuangan" categorySlug="tools" toolName="Pengukur Berat Badan Ideal" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">⚖️ Pengukur Berat Badan Ideal</h1>

@@ -8,16 +8,46 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
-  { question: "Qu'est-ce que l'OCR Image vers Texte ?", answer: "L'OCR Image vers Texte extrait du texte de n'importe quelle image — livres, documents, panneaux, captures d'écran. Utilise une IA avancée (Gemma 4 Vision) pour une extraction de texte très précise prenant en charge l'arabe et l'anglais." },
-  { question: "Est-ce gratuit ?", answer: "Oui, 100% gratuit. Pas d'inscription, pas de limites d'utilisation, pas de publicités." },
-  { question: "Téléchargez-vous mes images sur un serveur ?", answer: "Oui, les images sont envoyées à notre serveur pour le traitement IA et supprimées immédiatement. Nous ne stockons aucune image." },
-  { question: "Quelle est la précision de l'OCR IA ?", answer: "Very high! We use Google DeepMind's Gemma 4 Vision AI — much more accurate than traditional Tesseract OCR engines. Supports Arabic, English, and mixed languages." },
-  { question: "Quels formats d'image sont pris en charge ?", answer: "Tous les formats courants : JPG, PNG, WEBP, BMP, GIF." },
-  { question: "Fonctionne-t-il sur mobile ?", answer: "Oui, entièrement responsive sur tous les appareils." },
-  { question: "Prend-il en charge l'arabe et l'anglais ensemble ?", answer: "Oui, il gère parfaitement l'arabe, l'anglais et le texte mixte dans la même image." },
-  { question: "Que faire si les résultats ne sont pas précis ?", answer: "Utilisez une image de meilleure qualité avec un texte plus clair. L'IA fonctionne mieux avec des images bien éclairées et haute résolution." },
-  { question: "Puis-je l'utiliser commercialement ?", answer: "Oui, les résultats sont gratuits pour un usage personnel et commercial." },
-  { question: "Est-il mis à jour ?", answer: "Yes, powered by Google DeepMind's latest Gemma 4 Vision model." },
+  {
+    "question": "Qu'est-ce que l'OCR Image vers Texte ?",
+    "answer": "L'OCR Image vers Texte extrait du texte de n'importe quelle image — livres, documents, panneaux, captures d'écran. Utilise une IA avancée (Gemma 4 Vision) pour une extraction de texte très précise prenant en charge l'arabe et l'anglais."
+  },
+  {
+    "question": "Est-ce gratuit ?",
+    "answer": "Oui, 100% gratuit. Pas d'inscription, pas de limites d'utilisation."
+  },
+  {
+    "question": "Téléchargez-vous mes images sur un serveur ?",
+    "answer": "Oui, les images sont envoyées à notre serveur pour le traitement IA et supprimées immédiatement. Nous ne stockons aucune image."
+  },
+  {
+    "question": "Quelle est la précision de l'OCR IA ?",
+    "answer": "Très élevé ! Nous utilisons l'IA Gemma 4 Vision de Google DeepMind — bien plus précise que les moteurs OCR Tesseract traditionnels. Prend en charge l'arabe, l'anglais et les langues mixtes."
+  },
+  {
+    "question": "Quels formats d'image sont pris en charge ?",
+    "answer": "Tous les formats courants : JPG, PNG, WEBP, BMP, GIF."
+  },
+  {
+    "question": "Fonctionne-t-il sur mobile ?",
+    "answer": "Oui, entièrement responsive sur tous les appareils."
+  },
+  {
+    "question": "Prend-il en charge l'arabe et l'anglais ensemble ?",
+    "answer": "Oui, il gère parfaitement l'arabe, l'anglais et le texte mixte dans la même image."
+  },
+  {
+    "question": "Que faire si les résultats ne sont pas précis ?",
+    "answer": "Utilisez une image de meilleure qualité avec un texte plus clair. L'IA fonctionne mieux avec des images bien éclairées et haute résolution."
+  },
+  {
+    "question": "Puis-je l'utiliser commercialement ?",
+    "answer": "Oui, les résultats sont gratuits pour un usage personnel et commercial."
+  },
+  {
+    "question": "Est-il mis à jour ?",
+    "answer": "Yes, powered by Google DeepMind's latest Gemma 4 Vision model."
+  }
 ];
 
 const relatedTools = [
@@ -30,8 +60,8 @@ const relatedTools = [
 const seoContent = [
   "OCR Image vers Texte gratuit alimenté par l'IA — extraire du texte de n'importe quelle image avec une haute précision en utilisant Google DeepMind Gemma 4 Vision. Prend en charge l'arabe et l'anglais.",
   "Parfait pour les étudiants, les avocats, les comptables et les journalistes. Plus précis que l'OCR Tesseract traditionnel.",
-  "Powered by Google DeepMind's Gemma 4 Vision AI model for state-of-the-art text extraction.",
-  "Vos images sont traitées en toute sécurité et supprimées immédiatement — aucun stockage.",
+  "Propulsé par le modèle d'IA Gemma 4 Vision de Google DeepMind pour une extraction de texte de pointe.",
+  "Vos images sont traitées en toute sécurité et supprimées immédiatement — aucun stockage."
 ];
 
 export default function Client() {
@@ -151,7 +181,7 @@ export default function Client() {
       <StructuredData data={toolSchema("Image to Text OCR", "Extraire du texte à partir d'images en utilisant l'OCR IA — Gratuit, rapide, précis", "https://adwatak.cloud/fr/tools/image-to-text", "fr", "Tools")} />
       <StructuredData data={faqSchema(faqs)} />
       {/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Accéder à la page de cet outil sur Adawatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
+      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Accéder à la page de cet outil sur Adwatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
       <Breadcrumb lang="fr" category="Autres" categorySlug="tools" toolName="Image vers texte OCR" />

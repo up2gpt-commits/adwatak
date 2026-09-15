@@ -64,7 +64,7 @@ export default function Client() {
   }
 
   const schemaName = "Pembuat Kode QR";
-  const schemaDesc = "Free online QR Code Generator - create QR codes for URLs, text, and more";
+  const schemaDesc = "Generator Kode QR online gratis - buat kode QR untuk URL, teks, dan lainnya";
   const schemaUrl = "https://adwatak.cloud/id/tools/qr-generator";
 
   return (
@@ -72,10 +72,10 @@ export default function Client() {
       <StructuredData data={toolSchema(schemaName, schemaDesc, schemaUrl, "en", "Utility")} />
       <StructuredData data={faqSchema(faqs)} />
       <StructuredData data={breadcrumbSchema([{ name: "Home", url: "https://adwatak.cloud/id" }, { name: "Alat Pengembang", url: "https://adwatak.cloud/id/category/dev" }, { name: "Pembuat Kode QR", url: schemaUrl }])} />
-      <StructuredData data={howToSchema("Cara menggunakan alat ini", "Free online tool. Works directly in your browser. No registration required.", [{ name: "Open the tool", text: "Navigate to this tool page on Adawatak" }, { name: "Enter your data", text: "Fill in the required fields" }, { name: "Get results", text: "Click the calculate or generate button" }, { name: "Use or share", text: "Copy, download, or share the results" }], "less than a minute", "id")} />
+      <StructuredData data={howToSchema("Cara menggunakan alat ini", "Alat online gratis. Bekerja langsung di browser Anda. Tanpa registrasi.", [{ name: "Open the tool", text: "Navigate to this tool page on Adwatak" }, { name: "Enter your data", text: "Fill in the required fields" }, { name: "Get results", text: "Click the calculate or generate button" }, { name: "Use or share", text: "Copy, download, or share the results" }], "less than a minute", "id")} />
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
 
-      <Breadcrumb category="Alat Pengembang" categorySlug="developer-tools" toolName="Pembuat Kode QR" />
+      <Breadcrumb category="Generator" categorySlug="developer-tools" toolName="Pembuat Kode QR" />
       
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6 dark:bg-gray-800 dark:border-gray-700">
         <h1 className="text-2xl font-extrabold mb-1 dark:text-white">📱 Pembuat Kode QR</h1>

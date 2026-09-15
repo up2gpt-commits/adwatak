@@ -43,14 +43,14 @@ function buildFaqSchema(faqs: { question: string; answer: string }[]) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) return { title: "المقال غير موجود | أدواتك" };
+  if (!post) return { title: "المقال غير موجود" };
   const baseUrl = "https://adwatak.cloud";
   return {
-    title: `${post.title} | أدواتك`,
+    title: post.title,
     description: post.excerpt,
     alternates: { canonical: `${baseUrl}/blog/${slug}` },
     openGraph: {
-      title: `${post.title} | أدواتك`,
+      title: post.title,
       description: post.excerpt,
       url: `${baseUrl}/blog/${slug}`,
       type: "article",
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} | أدواتك`,
+      title: post.title,
       description: post.excerpt,
       images: [slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/ar.jpg` : `${baseUrl}/og-ar.png`],
     },

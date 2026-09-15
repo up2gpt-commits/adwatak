@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Alat Lainnya — Adwatak",
+  title: "Alat Lainnya",
   description: "Alat gratis: BMI, kalori, stopwatch, kalkulator usia",
 };
 
@@ -27,6 +27,7 @@ const tools = [
   { title: "PDF ke Word", icon: "📄", href: "/id/tools/pdf-to-word", desc: "Konversi PDF ke Word" },
   { title: "Konverter Word ke PDF", icon: "📄", href: "/id/tools/word-to-pdf", desc: "Konversi .docx ke PDF gratis" },
   { title: "Konverter PDF ke JPG/PNG", icon: "🖼️", href: "/id/tools/pdf-to-jpg", desc: "Konversi halaman PDF ke gambar" },
+  { title: "Analisis Kalori Makanan", icon: "🧰", href: "/id/tools/food-calorie-analyzer", desc: "Alat analisis kalori makanan berbasis AI gratis — foto makanan apa pun dan dapatkan detail kalori, protein, karbohidrat, dan lemak secara instan" },
 ];
 
 export default function DailyCategory() {

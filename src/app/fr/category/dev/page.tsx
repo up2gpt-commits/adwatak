@@ -26,6 +26,8 @@ const tools = [
   { title: "Outil de Chiffrement", icon: "🔐", href: "/fr/tools/encryption-tool", desc: "Chiffrer et déchiffrer du texte en toute sécurité" },
   { title: "Éditeur Markdown", icon: "📝", href: "/fr/tools/markdown-editor", desc: "Écrire en Markdown avec aperçu en direct" },
   { title: "Générateur de Contenu SEO", icon: "📝", href: "/fr/tools/seo-content-generator", desc: "Générer du contenu optimisé pour le SEO" },
+  { title: "Recherche de Mots-clés", icon: "💻", href: "/fr/tools/keyword-research", desc: "Recherchez des mots-clés SEO" },
+  { title: "Encodeur/Décodeur", icon: "💻", href: "/fr/tools/encoder", desc: "Encodez et décodez du texte" },
 ];
 
 export default function DevCategory() {

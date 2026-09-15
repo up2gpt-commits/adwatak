@@ -8,18 +8,54 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
-  { question: "What is a unit converter?", answer: "Converts values between different measurement units within the same category: length (meters/feet), weight (kg/lbs), temperature (C/F/K), volume (liters/gallons), area (sq m/acres), and more. Essential for science, travel, cooking, and international business." },
-  { question: "Pourquoi utiliser un convertisseur d'unités ?", answer: "International differences: US uses imperial (miles, pounds, Fahrenheit). Rest of world uses metric (km, kg, Celsius). Recipes, travel planning, online shopping, car specs (mph vs km/h), and scientific calculations all need accurate conversion." },
-  { question: "How to convert Celsius to Fahrenheit?", answer: "Formula: F = (C × 9/5) + 32. 0°C = 32°F. 100°C = 212°F. 25°C = 77°F. For quick mental: double Celsius, add 30 (approximate). 25 × 2 = 50 + 30 = 80°F (exact: 77°F)." },
-  { question: "How to convert kg to lbs?", answer: "1 kg = 2.20462 lbs. 80 kg = 176.4 lbs. Quick: multiply by 2.2. 80 × 2.2 = 176 lbs. For lbs to kg: divide by 2.2. 176 ÷ 2.2 = 80 kg. Our converter gives exact decimal results." },
-  { question: "Miles to kilometers?", answer: "1 mile = 1.60934 km. 60 mph = 96.5 km/h. Quick: multiply by 1.6. 60 × 1.6 = 96 km/h. For km to miles: divide by 1.6. 100 km/h ÷ 1.6 = 62.5 mph." },
-  { question: "Inches to centimeters?", answer: "1 inch = 2.54 cm. 5'9\" (69 inches) = 69 × 2.54 = 175.26 cm. Quick: multiply inches by 2.5. 69 × 2.5 = 172.5 cm (close enough for most purposes)." },
-  { question: "How to convert between units of area?", answer: "1 sq meter = 10.764 sq feet. 1 acre = 4,047 sq meters. 1 hectare = 10,000 sq meters = 2.471 acres. 1 sq km = 0.386 sq miles. Use square of the length conversion factor." },
-  { question: "Volume conversions?", answer: "1 liter = 0.264 gallons (US). 1 gallon (US) = 3.785 liters. 1 cup = 237 ml. 1 fl oz = 29.57 ml. 1 cubic meter = 264 gallons. Our converter handles all common volume units." },
-  { question: "What is an astronomical unit (AU)?", answer: "Distance from Earth to Sun: ~149.6 million km (93 million miles). 1 light-year = 63,241 AU. 1 parsec = 206,265 AU. Used for measuring solar system distances. Our converter doesn't include AU but supports major metric/imperial categories." },
-  { question: "Digital storage conversions?", answer: "1 KB = 1024 B. 1 MB = 1024 KB. 1 GB = 1024 MB. 1 TB = 1024 GB. 1 PB = 1024 TB. Note: hard drive manufacturers use decimal (1 GB = 1,000,000,000 B), not binary. 1 TB drive = 931 GB actual usable space." },
-  { question: "Speed conversions?", answer: "1 mph = 1.609 km/h = 0.447 m/s. 1 knot = 1.852 km/h = 1.151 mph. Mach 1 = 1,235 km/h at sea level (varies with altitude). Our converter handles mph, km/h, and m/s." },
-  { question: "What are the base SI units?", answer: "Meter (length), Kilogram (mass), Second (time), Ampere (current), Kelvin (temperature), Mole (amount), Candela (luminance). All other SI units derive from these 7. Our converter covers the most common derived units." },
+  {
+    "question": "What is a unit converter?",
+    "answer": "Convertit les valeurs entre différentes unités de mesure au sein de la même catégorie : longueur (meters/feet), poids (kg/lbs), température (C/F/K), volume (liters/gallons), surface (sq m/acres) et plus. Indispensable pour la science, les voyages, la cuisine et le commerce international."
+  },
+  {
+    "question": "Pourquoi utiliser un convertisseur d'unités ?",
+    "answer": "Différences internationales : les États-Unis utilisent le système impérial (miles, pounds, Fahrenheit). Le reste du monde utilise le système métrique (km, kg, Celsius). Recettes, organisation de voyages, achats en ligne, spécifications automobiles (mph vs km/h) et calculs scientifiques nécessitent tous une conversion précise."
+  },
+  {
+    "question": "Comment convertir les Celsius en Fahrenheit ?",
+    "answer": "Formula: F = (C × 9/5) + 32. 0°C = 32°F. 100°C = 212°F. 25°C = 77°F. For quick mental: double Celsius, add 30 (approximate). 25 × 2 = 50 + 30 = 80°F (exact: 77°F)."
+  },
+  {
+    "question": "Comment convertir des kg en lbs ?",
+    "answer": "1 kg = 2.20462 lbs. 80 kg = 176.4 lbs. Quick: multiply by 2.2. 80 × 2.2 = 176 lbs. For lbs to kg: divide by 2.2. 176 ÷ 2.2 = 80 kg. Our converter gives exact decimal results."
+  },
+  {
+    "question": "Miles to kilometers?",
+    "answer": "1 mile = 1,60934 km. 60 mph = 96,5 km/h. Astuce : multipliez par 1,6. 60 × 1,6 = 96 km/h. Pour passer des km aux miles : divisez par 1,6. 100 km/h ÷ 1,6 = 62,5 mph."
+  },
+  {
+    "question": "Inches to centimeters?",
+    "answer": "1 inch = 2.54 cm. 5'9\" (69 inches) = 69 × 2.54 = 175.26 cm. Quick: multiply inches by 2.5. 69 × 2.5 = 172.5 cm (close enough for most purposes)."
+  },
+  {
+    "question": "Comment convertir entre les unités de surface ?",
+    "answer": "1 sq meter = 10.764 sq feet. 1 acre = 4,047 sq meters. 1 hectare = 10,000 sq meters = 2.471 acres. 1 sq km = 0.386 sq miles. Utilisez le carré du facteur de conversion de la longueur."
+  },
+  {
+    "question": "Volume conversions?",
+    "answer": "1 liter = 0.264 gallons (US). 1 gallon (US) = 3.785 liters. 1 cup = 237 ml. 1 fl oz = 29.57 ml. 1 cubic meter = 264 gallons. Our converter handles all common volume units."
+  },
+  {
+    "question": "Qu'est-ce qu'une unité astronomique (UA) ?",
+    "answer": "Distance entre la Terre et le Soleil : ~149.6 millions de km (93 millions de miles). 1 année-lumière = 63,241 AU. 1 parsec = 206,265 AU. Utilisé pour mesurer les distances du système solaire. Notre convertisseur n'inclut pas les AU mais prend en charge les principales catégories métriques et impériales."
+  },
+  {
+    "question": "Digital storage conversions?",
+    "answer": "1 KB = 1024 B. 1 MB = 1024 KB. 1 GB = 1024 MB. 1 TB = 1024 GB. 1 PB = 1024 TB. Note: hard drive manufacturers use decimal (1 GB = 1,000,000,000 B), not binary. 1 TB drive = 931 GB actual usable space."
+  },
+  {
+    "question": "Speed conversions?",
+    "answer": "1 mph = 1.609 km/h = 0.447 m/s. 1 knot = 1.852 km/h = 1.151 mph. Mach 1 = 1,235 km/h at sea level (varies with altitude). Our converter handles mph, km/h, and m/s."
+  },
+  {
+    "question": "Quelles sont les unités de base du SI ?",
+    "answer": "Mètre (longueur), Kilogramme (masse), Seconde (temps), Ampère (courant), Kelvin (température), Mole (quantité), Candela (luminance). Toutes les autres unités SI sont dérivées de ces 7. Notre convertisseur couvre les unités dérivées les plus courantes."
+  }
 ];
 
 const relatedTools = [
@@ -32,12 +68,12 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "Notre Unit Converter handles length, weight, temperature, volume, area, and speed conversions instantly. Switch between metric and imperial systems with a single click. Perfect for travel, cooking, science, international business, and everyday calculations.",
+  "Notre Unit Converter effectue instantanément des conversions de longueur, poids, température, volume, surface et vitesse. Passez du système métrique au système impérial en un clic. Parfait pour les voyages, la cuisine, la science, le commerce international et les calculs du quotidien.",
   "Categories: Length (meters, feet, inches, miles, km). Weight (kg, lbs, oz, stones). Temperature (°C, °F, K). Volume (L, gal, cups, fl oz). Area (sq m, sq ft, acres, hectares). Speed (km/h, mph, m/s). More categories coming soon.",
   "Example conversions: 100 kg = 220.5 lbs. 1 mile = 1.609 km. 30°C = 86°F. 1 gallon = 3.785 liters. 1 acre = 4,047 sq m. 60 km/h = 37.3 mph. All conversions use exact conversion factors, not approximations.",
-  "Why it matters: The USA, Myanmar, and Liberia are the only countries using imperial measurement. The rest of the world uses metric. If you travel, shop online internationally, or work with global partners, a unit converter is essential.",
-  "Related: Use our BMI Calculator which uses metric units. The Calorie Calculator needs weight in kg. The Gold Calculator uses grams and ounces. The Age Calculator works with Gregorian dates. All tools work together seamlessly.",
-  "Our converter is entirely browser-based — no server calls, no tracking. Type any value, select units, get instant accurate results. Free for unlimited use."
+  "Pourquoi c'est important : les États-Unis, le Myanmar et le Libéria sont les seuls pays à utiliser le système impérial. Le reste du monde utilise le système métrique. Si vous voyagez, faites des achats en ligne à l'international ou travaillez avec des partenaires mondiaux, un convertisseur d'unités est indispensable.",
+  "Lié : utilisez notre Calculateur d'IMC, basé sur les unités métriques. Le Calculateur de Calories nécessite un poids en kg. Le Calculateur d'Or utilise les grammes et les onces. Le Calculateur d'Âge fonctionne avec les dates grégoriennes. Tous les outils fonctionnent ensemble sans accroc.",
+  "Notre convertisseur est entièrement basé sur le navigateur — aucun appel serveur, aucun suivi. Saisissez n'importe quelle valeur, sélectionnez les unités, obtenez des résultats instantanés et précis. Gratuit, utilisation illimitée."
 ];
 
 export default function Client() {
@@ -78,7 +114,7 @@ const schemaCategory = "Utility";
 const schemaUrl = "https://adwatak.cloud/fr/tools/unit-converter";
 const breadcrumbItems = [
   { name: "Accueil", url: "https://adwatak.cloud/fr" },
-  { name: "Convertisseurs", url: "https://adwatak.cloud/fr/category/calculators" },
+  { name: "Convertisseurs", url: "https://adwatak.cloud/fr/category/converters" },
   { name: "Convertisseur d'Unités", url: "https://adwatak.cloud/fr/tools/unit-converter" },
 ];
 return (
@@ -89,11 +125,11 @@ return (
       {/* GEO: Speakable — marks key content for AI/voice engines (ChatGPT, Perplexity, Google Assistant) */}
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
       {/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adawatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
+      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adwatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
 
-      <Breadcrumb category="Autres" categorySlug="outils-utilitaires" toolName="Convertisseur d'unités" />
+      <Breadcrumb category="Convertisseurs" categorySlug="outils-utilitaires" toolName="Convertisseur d'unités" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">Convertisseur d'Unités</h1>
         <p className="text-sm text-gray-500 mb-6">Convertissez entre unités de mesure</p>

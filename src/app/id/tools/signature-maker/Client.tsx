@@ -76,7 +76,7 @@ export default function SignatureMakerClientId() {
     { question: "Apakah tanda tangan ini aman?", answer: "Semua berjalan di browser Anda — tidak ada data yang dikirim ke server. Tanda tangan Anda tidak pernah meninggalkan perangkat Anda." },
     { question: "Bagaimana cara menyimpan dengan latar transparan?", answer: "Klik tombol 'Unduh PNG'. Format PNG mendukung transparansi sehingga tanda tangan bisa diletakkan di dokumen mana pun." },
     { question: "Bisa dipakai di HP?", answer: "Ya! Bekerja di semua perangkat termasuk HP dan tablet. Gambar dengan jari di layar sentuh." },
-    { question: "Apakah alat ini gratis?", answer: "Ya — gratis 100%, tanpa pendaftaran, tanpa iklan, tanpa pengumpulan data." },
+    { question: "Apakah alat ini gratis?", answer: "Ya — gratis 100%, tanpa pendaftaran, tanpa pengumpulan data." },
   ];
 
   const seoContent = [

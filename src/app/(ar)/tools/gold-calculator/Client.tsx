@@ -83,12 +83,13 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { title: "حاسبة الزكاة", icon: "🕌", href: "/ar/tools/zakat-calculator" },
-  { title: "محول العملات", icon: "💱", href: "/ar/tools/currency-converter" },
-  { title: "هامش الربح", icon: "📈", href: "/ar/tools/profit-margin" },
-  { title: "حاسبة القسط الشهري", icon: "🏦", href: "/ar/tools/emi-calculator" },
-  { title: "حاسبة الضريبة", icon: "🏛️", href: "/ar/tools/vat-calculator" },
-  { title: "الفائدة المركبة", icon: "📊", href: "/ar/tools/compound-interest" },
+  { title: "أسعار الذهب والعملات مباشر", icon: "📈", href: "/tools/gold-and-currency-prices" },
+  { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
+  { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },
+  { title: "هامش الربح", icon: "📈", href: "/tools/profit-margin" },
+  { title: "حاسبة القسط الشهري", icon: "🏦", href: "/tools/emi-calculator" },
+  { title: "حاسبة الضريبة", icon: "🏛️", href: "/tools/vat-calculator" },
+  { title: "الفائدة المركبة", icon: "📊", href: "/tools/compound-interest" },
 ];
 
 const seoContent = [

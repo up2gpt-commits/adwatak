@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Geliştirici Araçları — Adwatak",
+  title: "Geliştirici Araçları",
   description: "Ücretsiz geliştirici araçları: JSON, Base64, hash, SEO, CSS, Markdown, IP",
 };
 
@@ -13,6 +13,11 @@ const tools = [
   { title: "CSS Küçültücü", icon: "🎨", href: "/tr/tools/css-minifier", desc: "CSS küçültme/biçimlendirme" },
   { title: "Markdown Düzenleyici", icon: "📝", href: "/tr/tools/markdown-editor", desc: "Canlı önizlemeli Markdown" },
   { title: "IP Sorgulama", icon: "🌐", href: "/tr/tools/ip-lookup", desc: "IP adresi bilgisi" },
+  { title: "Şifreleme Aracı", icon: "💻", href: "/tr/tools/encryption-tool", desc: "Metinleri şifreleyin ve şifresini çözün — simetrik ve güvenli şifreleme" },
+  { title: "Anahtar Kelime Araştırma Aracı", icon: "💻", href: "/tr/tools/keyword-research", desc: "Önerilen anahtar kelimeleri bulun — ücretsiz ve hızlı" },
+  { title: "URL Kodlayıcı/Kod Çözücü", icon: "💻", href: "/tr/tools/encoder", desc: "URL'leri kodlayın ve kodunu çözün — anında URL kodlama ve kod çözme" },
+  { title: "SEO İçerik Oluşturucu", icon: "💻", href: "/tr/tools/seo-content-generator", desc: "Arama motorları için optimize edilmiş içerik oluşturun — yapay zeka destekli" },
+  { title: "UUID Oluşturucu", icon: "💻", href: "/tr/tools/uuid-generator", desc: "v4 ve v7 için ücretsiz online UUID oluşturucu. Basit arayüz, anlık sonuçlar, veri depolaması yok." },
 ];
 
 export default function DevCategory() {

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "عن الموقع — أدواتك",
+  title: "عن الموقع",
   description: "أدواتك هي منصة عربية مجانية تقدم 80+ أداة تفاعلية باللغة العربية — حاسبات مالية، أدوات إسلامية، مولدات، ومحولات. بدون تسجيل وبدون إعلانات مزعجة.",
   alternates: {
     canonical: "https://adwatak.cloud/about",

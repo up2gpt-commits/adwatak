@@ -24,11 +24,11 @@ const relatedTools=[
 {title:"Convertisseur de Couleurs",icon:"🎨",href:"/fr/tools/color-converter"},
 ];
 const seoContent=[
-"Free Image Resizer — change image dimensions online. Upload, set dimensions, and download. Everything in your browser — no server upload. Supports JPG, PNG, WebP.",
-"Ideal for designers, website owners, and marketers. Standardize image dimensions and improve site loading speed. Properly sized images enhance UX and SEO.",
-"Keep aspect ratio option prevents distortion. Canvas-powered processing ensures quality. Preview before downloading.",
-"All processing is local in your browser using HTML Canvas. Your data never leaves your device. Complete privacy and security.",
-"Tip: Keep a backup of the original. Use WebP for web for the best quality-to-size ratio.",
+  "Redimensionnement d'images gratuit — modifiez les dimensions de vos images en ligne. Téléversez, définissez les dimensions et téléchargez. Tout se passe dans votre navigateur — aucun envoi sur serveur. Compatible JPG, PNG, WebP.",
+  "Idéal pour les designers, les propriétaires de sites web et les marketers. Standardisez les dimensions de vos images et améliorez la vitesse de chargement de votre site. Des images aux bonnes dimensions renforcent l'UX et le SEO.",
+  "Keep aspect ratio option prevents distortion. Canvas-powered processing ensures quality. Preview before downloading.",
+  "Tout le traitement s'effectue localement dans votre navigateur via HTML Canvas. Vos données ne quittent jamais votre appareil. Confidentialité et sécurité totales.",
+  "Astuce : Conservez une copie de l'original. Utilisez WebP pour le web pour le meilleur ratio qualité/taille."
 ];
 export default function Client(){
 const[image,setImage]=useState<{url:string;file:File;width:number;height:number}|null>(null);
@@ -39,10 +39,10 @@ const onW=(v:number)=>{setW(v);if(keepRatio&&image)setH(Math.round(v*(image.heig
 const onH=(v:number)=>{setH(v);if(keepRatio&&image)setW(Math.round(v*(image.width/image.height)));};
 return(<div className="max-w-[760px] mx-auto">
 {/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adawatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
+      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adwatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
       {/* GEO: Speakable — AI/voice engines */}
 {/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adawatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
+      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adwatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
 <Breadcrumb lang="fr" category="Autres" categorySlug="image" toolName="Redimensionneur d'image"/>

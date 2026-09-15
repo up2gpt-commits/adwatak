@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "صورة إلى PDF | أدواتك",
+  title: "صورة إلى PDF",
   description: "حوّل الصور إلى ملف PDF مجاناً",
 };
 

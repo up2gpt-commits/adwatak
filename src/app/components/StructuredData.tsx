@@ -13,11 +13,18 @@ export default function StructuredData({ data }: { data: Record<string, unknown>
 // Core schemas (SEO)
 // ══════════════════════════════════════════
 
-export function orgSchema(pageUrl?: string) {
+export function orgSchema(pageUrl?: string, lang: "ar" | "en" | "tr" | "id" | "fr" = "ar") {
+  const ORG_DESCS: Record<string, string> = {
+    ar: "منصة أدوات مجانية — حاسبات مالية، أدوات إسلامية، مولدات، محولات وأكثر",
+    en: "Free online tools platform — calculators, converters, generators. No signup required.",
+    tr: "Ücretsiz çevrimiçi araç platformu — hesaplayıcılar, dönüştürücüler, oluşturucular. Kayıt gerekmez.",
+    id: "Platform alat online gratis — kalkulator, konverter, generator. Tanpa registrasi.",
+    fr: "Plateforme d'outils en ligne gratuits — calculatrices, convertisseurs, générateurs. Sans inscription.",
+  };
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "أدواتك — Adawatak",
+    name: "أدواتك — Adwatak",
     url: pageUrl || "https://adwatak.cloud",
     logo: {
       "@type": "ImageObject",
@@ -25,10 +32,12 @@ export function orgSchema(pageUrl?: string) {
       width: 512,
       height: 512,
     },
-    description: "Free online tools platform — calculators, converters, generators. أدوات مجانية باللغة العربية — حاسبات مالية، أدوات إسلامية، مولدات، محولات وأكثر",
+    description: ORG_DESCS[lang] ?? ORG_DESCS.ar,
     sameAs: [
       "https://twitter.com/adawatak",
-      "https://facebook.com/adawatak",
+      // Facebook: the vanity /adawatak slug resolves to an unrelated account
+      // ("Adaw Atak"). Use the real page URL (same one linked in the site footer).
+      "https://www.facebook.com/people/Adwatak-Cloud-%D8%A7%D8%AF%D9%88%D8%A7%D8%AA%D9%83/61590469507527/",
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -39,11 +48,16 @@ export function orgSchema(pageUrl?: string) {
 }
 
 export function websiteSchema(lang: "ar" | "en" | "tr" | "id" | "fr" = "ar") {
-  const name = lang === "ar" ? "أدواتك" : "Adawatak";
-  const desc = lang === "ar"
-    ? "مجموعة أدوات مجانية بالكامل باللغة العربية — حاسبات مالية، أدوات إسلامية، مولدات، محولات وأكثر"
-    : "Free online tools — calculators, converters, generators, and more. No signup required.";
-  const prefix = lang === "ar" ? "" : lang === "tr" ? "tr/" : lang === "id" ? "id/" : "en/";
+  const name = lang === "ar" ? "أدواتك" : "Adwatak";
+  const DESCS: Record<string, string> = {
+    ar: "مجموعة أدوات مجانية بالكامل باللغة العربية — حاسبات مالية، أدوات إسلامية، مولدات، محولات وأكثر",
+    en: "Free online tools — calculators, converters, generators, and more. No signup required.",
+    tr: "Ücretsiz çevrimiçi araçlar — hesaplayıcılar, dönüştürücüler, oluşturucular ve daha fazlası. Kayıt gerekmez.",
+    id: "Alat online gratis — kalkulator, konverter, generator, dan lainnya. Tanpa registrasi.",
+    fr: "Outils en ligne gratuits — calculatrices, convertisseurs, générateurs et plus encore. Sans inscription.",
+  };
+  const desc = DESCS[lang] ?? DESCS.en;
+  const prefix = lang === "ar" ? "" : `${lang}/`;
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -55,7 +69,7 @@ export function websiteSchema(lang: "ar" | "en" | "tr" | "id" | "fr" = "ar") {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `https://adwatak.cloud/${lang === "en" ? "en/" : ""}?q={search_term_string}`,
+        urlTemplate: `https://adwatak.cloud/${prefix}?q={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },
@@ -104,7 +118,7 @@ export function toolSchema(
     inLanguage: lang === "ar" ? "ar" : lang === "tr" ? "tr" : "en",
     author: {
       "@type": "Organization",
-      name: "Adawatak",
+      name: "Adwatak",
       url: "https://adwatak.cloud",
     },
   };
@@ -227,7 +241,7 @@ export function articleSchema(
   url: string,
   datePublished: string,
   dateModified: string,
-  authorName: string = "Adawatak",
+  authorName: string = "Adwatak",
   imageUrl?: string,
   lang: "ar" | "en" | "tr" | "id" | "fr" = "ar"
 ) {
@@ -248,7 +262,7 @@ export function articleSchema(
     image: imageUrl || "https://adwatak.cloud/og-ar.png",
     publisher: {
       "@type": "Organization",
-      name: "Adawatak",
+      name: "Adwatak",
       url: "https://adwatak.cloud",
       logo: {
         "@type": "ImageObject",

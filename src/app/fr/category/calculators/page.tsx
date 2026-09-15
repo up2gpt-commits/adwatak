@@ -13,6 +13,15 @@ const tools = [
   { title: "Marge Bénéficiaire", icon: "📐", href: "/fr/tools/profit-margin", desc: "Calculer la marge et la majoration" },
   { title: "Calculateur de Salaire EAU", icon: "🇦🇪", href: "/fr/tools/uae-salary-calculator", desc: "Salaire net après déductions retraite et assurance chômage" },
   { title: "Calculateur de Salaire", icon: "💵", href: "/fr/tools/salary-calculator", desc: "Salaire brut en net après déductions" },
+  { title: "Prix de l'Or et des Devises", icon: "🧮", href: "/fr/tools/gold-and-currency-prices", desc: "Prix de l'or en direct en USD, SAR et EGP avec un tableau des taux de change arabes et mondiaux" },
+  { title: "Calculateur d'Échéances", icon: "🧮", href: "/fr/tools/installment-calculator", desc: "Calculez les mensualités pour tout type de prêt" },
+  { title: "Calculateur de TVA", icon: "🧮", href: "/fr/tools/vat-calculator", desc: "Calculez la TVA, prix HT et TTC" },
+  { title: "Calculateur d'Or", icon: "🧮", href: "/fr/tools/gold-calculator", desc: "Calculez la valeur de l'or selon le poids et le carat" },
+  { title: "Calculateur Auto", icon: "🧮", href: "/fr/tools/car-installment", desc: "Calculez les mensualités de financement automobile" },
+  { title: "Durée Entre Dates", icon: "🧮", href: "/fr/tools/date-duration", desc: "Calculez la durée exacte entre deux dates" },
+  { title: "Poids Idéal", icon: "🧮", href: "/fr/tools/ideal-weight", desc: "Calculez votre poids idéal selon votre taille" },
+  { title: "Calculateur de Pourcentage", icon: "🧮", href: "/fr/tools/percentage-calculator", desc: "Calculez des pourcentages facilement" },
+  { title: "Calculateur de Salaire Saoudien", icon: "🧮", href: "/fr/tools/saudi-salary-calculator", desc: "Calculez votre salaire net en Arabie Saoudite avec les déductions GOSI et Saned — gratuit, sans inscription" },
 ];
 
 export default function CalculatorsCategory() {

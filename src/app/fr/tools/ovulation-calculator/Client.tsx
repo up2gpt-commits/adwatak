@@ -180,7 +180,7 @@ export default function OvulationCalculator() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6">
-      <Breadcrumb category="Daily Tools" categorySlug="daily" toolName="Calculateur d'Ovulation" />
+      <Breadcrumb category="Autres" categorySlug="daily" toolName="Calculateur d'Ovulation" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">💡 Calculateur d'Ovulation</h1>

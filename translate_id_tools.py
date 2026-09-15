@@ -176,7 +176,7 @@ def translate_file(filepath):
     prompt = f"""Translate the following English UI strings to NATURAL Indonesian (Bahasa Indonesia).
 Keep all formatting, emoji, $ signs, numbers, and special characters EXACTLY as they are.
 Translate ONLY the text content. Do NOT add or remove any characters beyond translation.
-Do NOT translate domain-specific names like 'Adwatak', 'Adawatak' or URLs.
+Do NOT translate domain-specific names like 'Adwatak', 'Adwatak' or URLs.
 
 Return ONLY a valid JSON object with the same keys and translated values.
 

@@ -9,7 +9,7 @@ import ShareButtons from "../../../components/ShareButtons";
 
 const faqs = [
   { question: "What is AI Essay Writer?", answer: "A free tool to generate structured essays. Choose your topic, essay type, and length to get a complete essay with introduction, body paragraphs, and conclusion." },
-  { question: "Is it free?", answer: "Yes, 100% free. No registration, no limits, no ads." },
+  { question: "Is it free?", answer: "Yes, 100% free. No registration and no limits." },
   { question: "What essay types are available?", answer: "Available: Argumentative, Descriptive, Narrative, Expository, and Persuasive. Each type has a different structure." },
   { question: "Does it support Arabic?", answer: "Yes, supports both Arabic and English fluently." },
   { question: "What length options?", answer: "Short (~300 words), Medium (~600 words), Long (~1000 words)." },

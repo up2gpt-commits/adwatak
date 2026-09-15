@@ -26,6 +26,19 @@ const tools = [
   { title: "Calculateur de Grossesse", icon: "🤰", href: "/fr/tools/pregnancy-calculator", desc: "Calculer la date d'accouchement et la semaine" },
   { title: "Convertisseur Word en PDF", icon: "📄", href: "/fr/tools/word-to-pdf", desc: "Convertissez vos .docx en PDF — gratuit et privé" },
   { title: "Convertisseur PDF en JPG/PNG", icon: "🖼️", href: "/fr/tools/pdf-to-jpg", desc: "Convertissez vos pages PDF en images — gratuit et privé" },
+  { title: "Suppression Arrière-plan", icon: "🧰", href: "/fr/tools/background-remover", desc: "Supprimez l'arrière-plan des images" },
+  { title: "Image vers Texte (OCR)", icon: "🧰", href: "/fr/tools/image-to-text", desc: "Extrayez le texte des images (OCR)" },
+  { title: "Redimensionneur Image", icon: "🧰", href: "/fr/tools/image-resizer", desc: "Redimensionnez vos images" },
+  { title: "Compresseur Image", icon: "🧰", href: "/fr/tools/image-compressor", desc: "Compressez vos images" },
+  { title: "Image vers PDF", icon: "🧰", href: "/fr/tools/image-to-pdf", desc: "Convertissez des images en PDF" },
+  { title: "Miniatures YouTube", icon: "🧰", href: "/fr/tools/youtube-thumbnail-downloader", desc: "Téléchargez les miniatures YouTube" },
+  { title: "Fusionneur PDF", icon: "🧰", href: "/fr/tools/pdf-merger", desc: "Fusionnez plusieurs PDF" },
+  { title: "Diviseur PDF", icon: "🧰", href: "/fr/tools/pdf-splitter", desc: "Divisez un PDF en fichiers" },
+  { title: "Compresseur PDF", icon: "🧰", href: "/fr/tools/pdf-compressor", desc: "Compressez les fichiers PDF" },
+  { title: "PDF vers Word", icon: "🧰", href: "/fr/tools/pdf-to-word", desc: "Convertissez PDF en Word" },
+  { title: "Calculateur d'Âge", icon: "🧰", href: "/fr/tools/age-calculator", desc: "Calculez votre âge exact en années, mois, jours" },
+  { title: "Calculateur de Calories", icon: "🧰", href: "/fr/tools/calorie-calculator", desc: "Calculez vos besoins caloriques quotidiens" },
+  { title: "Analyseur Alimentaire", icon: "🧰", href: "/fr/tools/food-calorie-analyzer", desc: "Analyse calorique par photo" },
 ];
 
 export default function DailyCategory() {

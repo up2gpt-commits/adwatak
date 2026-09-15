@@ -1,7 +1,7 @@
-# Adawatak (أدواتك) — Free Online Tools Platform
+# Adwatak (أدواتك) — Free Online Tools Platform
 > https://adwatak.cloud
 
-Adawatak (أدواتك) is a free online tools platform with 60+ tools in Arabic, English, Turkish, and Indonesian. All tools run client-side in the browser — no signup, no uploads, fully private.
+Adwatak (أدواتك) is a free online tools platform with 60+ tools in Arabic, English, Turkish, and Indonesian. All tools run client-side in the browser — no signup, no uploads, fully private.
 
 ## Tool Categories
 - Financial Calculators: mortgage, loan, EMI, salary, VAT, profit margin, installment, compound interest, gold, currency converter
@@ -44,5 +44,5 @@ Adawatak (أدواتك) is a free online tools platform with 60+ tools in Arabic
 - Structured data: WebApplication, FAQPage, HowTo, Speakable, BreadcrumbList on every tool page
 
 ## About
-Adawatak (أدواتك) serves users across the Arab world and globally. Built with Next.js, deployed on Vercel.
+Adwatak (أدواتك) serves users across the Arab world and globally. Built with Next.js, deployed on Vercel.
 Contact: contact@adwatak.cloud

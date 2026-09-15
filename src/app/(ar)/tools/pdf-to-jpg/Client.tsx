@@ -64,12 +64,12 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { title: "تحويل Word إلى PDF", icon: "📄", href: "/ar/tools/word-to-pdf" },
-  { title: "PDF إلى Word", icon: "📄", href: "/ar/tools/pdf-to-word" },
-  { title: "دمج PDF", icon: "📎", href: "/ar/tools/pdf-merger" },
-  { title: "تقسيم PDF", icon: "✂️", href: "/ar/tools/pdf-splitter" },
-  { title: "ضغط PDF", icon: "📦", href: "/ar/tools/pdf-compressor" },
-  { title: "صور إلى PDF", icon: "🖼️", href: "/ar/tools/image-to-pdf" },
+  { title: "تحويل Word إلى PDF", icon: "📄", href: "/tools/word-to-pdf" },
+  { title: "PDF إلى Word", icon: "📄", href: "/tools/pdf-to-word" },
+  { title: "دمج PDF", icon: "📎", href: "/tools/pdf-merger" },
+  { title: "تقسيم PDF", icon: "✂️", href: "/tools/pdf-splitter" },
+  { title: "ضغط PDF", icon: "📦", href: "/tools/pdf-compressor" },
+  { title: "صور إلى PDF", icon: "🖼️", href: "/tools/image-to-pdf" },
 ];
 
 export default function PdfToJpg() {

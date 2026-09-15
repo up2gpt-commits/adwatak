@@ -9,18 +9,54 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
-  { question: "Qu'est-ce qu'un code QR ?", answer: "Code Quick Response — un code-barres 2D lisible par les smartphones et les scanners. Stocke des URL, du texte, des informations de contact, des identifiants Wi-Fi, etc. Les codes QR peuvent contenir jusqu'à 4 296 caractères alphanumériques ou 2 953 octets de données binaires." },
-  { question: "Comment scanner un code QR ?", answer: "Most smartphones: open camera app, point at QR code. iPhone: Camera app detects automatically. Android: Google Lens or Camera app. No separate app needed on modern phones. Third-party scanners offer more features (history, export)." },
-  { question: "Les codes QR peuvent-ils avoir des couleurs ?", answer: "Yes — but ensure contrast. Dark-on-light is standard (black on white). Inverted (white on black) works. Colored QR codes need sufficient contrast — light blue on dark blue works, pastel on white doesn't. High contrast = fast scanning." },
-  { question: "Quelle quantité de données un code QR peut-il contenir ?", answer: "Version 40 (largest): 4,296 alphanumeric chars, 7,089 numeric digits, 2,953 bytes, or 1,817 Chinese characters (Kanji mode). For URLs, keep under 500 chars for smaller, faster-scanning codes." },
-  { question: "Quelle est la différence entre les versions de QR code ?", answer: "Version 1 (21×21 modules, 25 chars) to Version 40 (177×177 modules, 4,296 chars). Each version adds 4 modules per side. Higher version = more data = larger more complex code. Error correction also affects size." },
-  { question: "Qu'est-ce que la correction d'erreur ?", answer: "QR codes have Reed-Solomon error correction. Levels: L (7% damage recovery), M (15%), Q (25%), H (30%). For advertising, use L or M. For industrial/medical, use H. Higher correction = larger QR code but survives more damage." },
-  { question: "Pourquoi utiliser un générateur de code QR ?", answer: "So your customers don't type long URLs manually. One scan opens your site, dials your number, or joins your Wi-Fi. QR codes boost engagement — restaurants saw 40%+ menu views after switching to QR. They're also touch-free (hygienic)." },
-  { question: "QR vs barcode?", answer: "Barcode: vertical lines, numeric only (12-25 digits), scans in one direction. QR: square with 3 finder patterns, alphanumeric + binary + Kanji, scans in 2 directions. QR is faster, holds 100x more data, and works with any camera." },
-  { question: "Les codes QR sont-ils sécurisés ?", answer: "QR codes themselves are just data containers. The risk is in what you scan — 'QRishing' attacks replace legitimate QR stickers with malicious ones. Always preview the URL before opening. Our tool generates clean, standard QR codes for your safe use." },
-  { question: "Les codes QR peuvent-ils expirer ?", answer: "L'image QR n'expire jamais — c'est un encodage statique de vos données. Mais si l'URL vers laquelle elle pointe change ou si le lien est rompu, le QR devient inutile. Pour les codes QR dynamiques pouvant être mis à jour, utilisez un raccourcisseur d'URL comme intermédiaire." },
-  { question: "Quelle est la taille minimale d'un code QR pour l'impression ?", answer: "At least 2×2 cm (0.8 inches) for print. Larger = easier scanning. For screens, 1×1 cm is sufficient. Always test-scan from the expected viewing distance before mass printing. Low contrast or glossy surfaces may need larger sizes." },
-  { question: "Comment suivre les scans QR ?", answer: "Use a short URL (bit.ly, or a tracking link) instead of the direct URL. The QR encodes the short URL, which redirects with analytics. This way you know scan count, location, device type, and time. Without tracking, you won't know how many people scanned." },
+  {
+    "question": "Qu'est-ce qu'un code QR ?",
+    "answer": "Code Quick Response — un code-barres 2D lisible par les smartphones et les scanners. Stocke des URL, du texte, des informations de contact, des identifiants Wi-Fi, etc. Les codes QR peuvent contenir jusqu'à 4 296 caractères alphanumériques ou 2 953 octets de données binaires."
+  },
+  {
+    "question": "Comment scanner un code QR ?",
+    "answer": "Most smartphones: open camera app, point at QR code. iPhone: Camera app detects automatically. Android: Google Lens or Camera app. No separate app needed on modern phones. Third-party scanners offer more features (history, export)."
+  },
+  {
+    "question": "Les codes QR peuvent-ils avoir des couleurs ?",
+    "answer": "Oui — mais assurez-vous du contraste. Du sombre sur clair est la norme (noir sur blanc). L'inverse (blanc sur noir) fonctionne. Les codes QR colorés exigent un contraste suffisant — un bleu clair sur bleu foncé fonctionne, un pastel sur blanc non. Contraste élevé = scan rapide."
+  },
+  {
+    "question": "Quelle quantité de données un code QR peut-il contenir ?",
+    "answer": "Version 40 (la plus grande) : 4 296 caractères alphanumériques, 7 089 chiffres, 2 953 octets, ou 1 817 caractères chinois (mode Kanji). Pour les URL, restez sous 500 caractères pour des codes plus petits et un scan plus rapide."
+  },
+  {
+    "question": "Quelle est la différence entre les versions de QR code ?",
+    "answer": "De la version 1 (21×21 modules, 25 caractères) à la version 40 (177×177 modules, 4 296 caractères). Chaque version ajoute 4 modules par côté. Version plus élevée = plus de données = code plus grand et plus complexe. La correction d'erreurs influence aussi la taille."
+  },
+  {
+    "question": "Qu'est-ce que la correction d'erreur ?",
+    "answer": "Les codes QR intègrent une correction d'erreurs Reed-Solomon. Niveaux : L (7 % de tolérance aux dommages), M (15 %), Q (25 %), H (30 %). Pour la publicité, utilisez L ou M. Pour l'industriel/le médical, utilisez H. Plus de correction = code QR plus grand mais plus résistant aux dégradations."
+  },
+  {
+    "question": "Pourquoi utiliser un générateur de code QR ?",
+    "answer": "Pour que vos clients n'aient plus à saisir de longues URL manuellement. Un scan ouvre votre site, compose votre numéro ou connecte à votre Wi-Fi. Les codes QR renforcent l'engagement — les restaurants ont constaté plus de 40 % de vues de menu après leur bascule vers le QR. Ils sont aussi sans contact (hygiéniques)."
+  },
+  {
+    "question": "QR vs barcode?",
+    "answer": "Code-barres : lignes verticales, numérique uniquement (12-25 chiffres), lecture dans un seul sens. QR : carré avec 3 motifs de position, alphanumérique + binaire + kanji, lecture dans les deux sens. Le QR est plus rapide, contient 100 fois plus de données et fonctionne avec n'importe quelle caméra."
+  },
+  {
+    "question": "Les codes QR sont-ils sécurisés ?",
+    "answer": "Les codes QR ne sont que des conteneurs de données. Le risque réside dans ce que vous scannez : les attaques de « QRishing » remplacent les autocollants QR légitimes par des QR malveillants. Prévisualisez toujours l'URL avant de l'ouvrir. Notre outil génère des codes QR propres et standardisés pour une utilisation en toute sécurité."
+  },
+  {
+    "question": "Les codes QR peuvent-ils expirer ?",
+    "answer": "L'image QR n'expire jamais — c'est un encodage statique de vos données. Mais si l'URL vers laquelle elle pointe change ou si le lien est rompu, le QR devient inutile. Pour les codes QR dynamiques pouvant être mis à jour, utilisez un raccourcisseur d'URL comme intermédiaire."
+  },
+  {
+    "question": "Quelle est la taille minimale d'un code QR pour l'impression ?",
+    "answer": "Au minimum 2×2 cm (0,8 pouce) pour l'impression. Plus grand = scan plus facile. Pour les écrans, 1×1 cm suffit. Testez toujours le scan depuis la distance de visionnage prévue avant impression en série. Un faible contraste ou des surfaces brillantes peuvent nécessiter des tailles plus grandes."
+  },
+  {
+    "question": "Comment suivre les scans QR ?",
+    "answer": "Utilisez une URL courte (bit.ly ou un lien de suivi) plutôt que l'URL directe. Le QR encode l'URL courte, qui redirige avec des données analytiques. Vous pouvez ainsi suivre le nombre de scans, la localisation, le type d'appareil et l'heure. Sans suivi, vous ne saurez pas combien de personnes ont scanné."
+  }
 ];
 
 const relatedTools = [
@@ -33,9 +69,9 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "Generate free QR codes online instantly. No signup, no uploads, no tracking. Works entirely in your browser using client-side QR code generation — your data never leaves your device.",
-  "Create QR codes for URLs, text, phone numbers, SMS, Wi-Fi networks, and vCards. Download as high-quality PNG images ready for print, web, or social media use.",
-  "Our QR code generator uses the standard qrcode library and creates fully compliant QR codes with Reed-Solomon error correction. Every code passes all standard QR scanner validation.",
+  "Générez des codes QR gratuits en ligne instantanément. Aucune inscription, aucun téléchargement, aucun suivi. Fonctionne entièrement dans votre navigateur grâce à la génération de codes QR côté client — vos données ne quittent jamais votre appareil.",
+  "Créez des codes QR pour URLs, texte, numéros de téléphone, SMS, réseaux Wi-Fi et vCards. Téléchargez en images PNG haute qualité, prêtes pour l'impression, le web ou les réseaux sociaux.",
+  "Notre générateur de codes QR utilise la bibliothèque standard qrcode et crée des codes QR entièrement conformes avec correction d'erreurs Reed-Solomon. Chaque code passe toutes les validations standard des lecteurs QR."
 ];
 
 export default function Client() {
@@ -71,17 +107,17 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema(schemaName, schemaDesc, schemaUrl, "fr", "Utility")} />
       <StructuredData data={faqSchema(faqs)} />
-      <StructuredData data={breadcrumbSchema([{ name: "Accueil", url: "https://adwatak.cloud/fr" }, { name: "Développement", url: "https://adwatak.cloud/fr/category/dev" }, { name: "Générateur QR Code", url: schemaUrl }])} />
-      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{ name: "Ouvrir l'outil", text: "Navigate to this tool page on Adawatak" }, { name: "Entrez vos données", text: "Remplissez les champs requis" }, { name: "Obtenez les résultats", text: "Cliquez sur le bouton Calculer ou Générer" }, { name: "Utilisez ou partagez", text: "Copiez, téléchargez ou partagez les résultats" }], "moins d'une minute", "fr")} />
+      <StructuredData data={breadcrumbSchema([{ name: "Accueil", url: "https://adwatak.cloud/fr" }, { name: "Développement", url: "https://adwatak.cloud/fr/category/generators" }, { name: "Générateur QR Code", url: schemaUrl }])} />
+      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{ name: "Ouvrir l'outil", text: "Navigate to this tool page on Adwatak" }, { name: "Entrez vos données", text: "Remplissez les champs requis" }, { name: "Obtenez les résultats", text: "Cliquez sur le bouton Calculer ou Générer" }, { name: "Utilisez ou partagez", text: "Copiez, téléchargez ou partagez les résultats" }], "moins d'une minute", "fr")} />
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
 
-      <Breadcrumb category="Développement" categorySlug="developer-tools" toolName="Générateur de code QR" />
+      <Breadcrumb category="Générateurs" categorySlug="developer-tools" toolName="Générateur de code QR" />
       
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6 dark:bg-gray-800 dark:border-gray-700">
         <h1 className="text-2xl font-extrabold mb-1 dark:text-white">📱 QR Code Generator</h1>
         <p className="text-sm text-gray-500 mb-6 dark:text-gray-400">Générez des codes QR personnalisés</p>
         
-        <label className="block text-sm font-semibold text-gray-700 mb-1.5 dark:text-gray-300">URL or Text</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-1.5 dark:text-gray-300">URL ou texte</label>
         <input
           type="text"
           value={url}

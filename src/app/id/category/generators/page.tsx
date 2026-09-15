@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Generator — Adwatak",
+  title: "Generator",
   description: "Generator gratis: QR code, barcode, kata sandi, faktur, nama",
 };
 
@@ -13,6 +13,9 @@ const tools = [
   { title: "Pembuat Faktur", icon: "🧾", href: "/id/tools/invoice-generator", desc: "Faktur profesional" },
   { title: "Pembuat Tautan WhatsApp", icon: "💬", href: "/id/tools/whatsapp-link", desc: "Tautan langsung ke WhatsApp" },
   { title: "Pembuat Angka Acak", icon: "🎲", href: "/id/tools/random-number", desc: "Angka acak dalam rentang tertentu" },
+  { title: "Pembuat Nama", icon: "⚙️", href: "/id/tools/name-generator", desc: "Hasilkan nama Indonesia dan Inggris — untuk proyek, karakter, dan game" },
+  { title: "Penulis Esai AI", icon: "⚙️", href: "/id/tools/ai-essay-writer", desc: "Tulis artikel lengkap dengan AI — pilih topik, jenis, dan panjang" },
+  { title: "Pembuat Tanda Tangan", icon: "⚙️", href: "/id/tools/signature-maker", desc: "Buat tanda tangan digital profesional — gambar atau ketik tanda tangan Anda dan unduh sebagai PNG transparan gratis" },
 ];
 
 export default function GeneratorsCategory() {

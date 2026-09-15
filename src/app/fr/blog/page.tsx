@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getAllFRPosts } from "@/lib/blog-fr";
 
 export const metadata: Metadata = {
-  title: "Blog — Adawatak",
+  title: "Blog",
   description:
     "Articles et guides éducatifs sur les calculateurs financiers, les outils islamiques et les outils numériques.",
   alternates: {
@@ -47,7 +47,7 @@ export default function FrBlogPage() {
       <div className="text-center mb-10">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">📝 Blog</h1>
         <p className="text-gray-500">
-          Guides and articles to help you get the most out of our tools
+          Guides et articles pour tirer le meilleur parti de nos outils
         </p>
       </div>
 
@@ -115,9 +115,9 @@ export default function FrBlogPage() {
 
       {/* SEO Content */}
       <div className="mt-12 bg-gray-50 rounded-2xl p-6 border">
-        <h2 className="font-bold text-lg mb-3">About Adawatak Blog</h2>
+        <h2 className="font-bold text-lg mb-3">About Adwatak Blog</h2>
         <p className="text-gray-600 text-sm leading-relaxed">
-          Adawatak Blog provides educational content and simplified guides for financial
+          Adwatak Blog provides educational content and simplified guides for financial
           calculators and digital tools. Our goal is to help you understand and calculate on
           your own — whether it is a mortgage, Zakat, or a currency conversion. All articles
           are regularly updated.

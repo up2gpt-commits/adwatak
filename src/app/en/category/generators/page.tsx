@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/generators"
     },
   },
-  title: "Generators — Adawatak",
+  title: "Generators",
   description: "QR code generator, WhatsApp link, password generator, invoice generator, random number generator.",
 };
 
@@ -23,6 +23,9 @@ const tools = [
   { title: "Random Number Generator", icon: "🎲", href: "/en/tools/random-number", desc: "Random numbers within a range" },
   { title: "Name Generator", icon: "👤", href: "/en/tools/name-generator", desc: "Arabic and English name generator" },
   { title: "Barcode Generator", icon: "📊", href: "/en/tools/barcode-generator", desc: "Generate barcodes for products" },
+  { title: "QR Code Reader", icon: "⚙️", href: "/en/tools/qr-reader", desc: "Read QR codes from images or camera — fast and accurate reader" },
+  { title: "AI Essay Writer", icon: "⚙️", href: "/en/tools/ai-essay-writer", desc: "Write complete articles with AI — choose topic, type, and length" },
+  { title: "Signature Maker", icon: "⚙️", href: "/en/tools/signature-maker", desc: "Create a professional digital signature — draw or type your signature and download as transparent PNG free" },
 ];
 
 export default function GeneratorsCategory() {
@@ -41,7 +44,7 @@ export default function GeneratorsCategory() {
         ))}
       </div>
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All generators are 100% free. No signup, no limits, no ads. Create professional outputs instantly. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All generators are 100% free. No signup, no limits, no watermarks. Create professional outputs instantly. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
       </div>
     </div>
   );

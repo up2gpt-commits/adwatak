@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Metin Araçları — Adwatak",
+  title: "Metin Araçları",
   description: "Ücretsiz metin araçları: kelime sayacı, metin dönüştürücü, intihal denetimi",
 };
 
@@ -18,6 +18,9 @@ const tools = [
   { title: "Yazma Hızı Testi", icon: "⌨️", href: "/tr/tools/typing-test", desc: "WPM yazma hızı" },
   { title: "Sosyal Medya Karakter Sayacı", icon: "📱", href: "/tr/tools/social-character-counter", desc: "Sosyal medya karakter sayma" },
   { title: "Arapça Lorem Ipsum", icon: "📄", href: "/tr/tools/arabic-lorem", desc: "Yer tutucu metin" },
+  { title: "İngilizce Lorem Ipsum Oluşturucu", icon: "📝", href: "/tr/tools/lorem-ipsum", desc: "İngilizce Lorem Ipsum yer tutucu metni oluşturun — tasarımlar ve prototipler için rastgele paragraflar" },
+  { title: "Biyografi Oluşturucu", icon: "📝", href: "/tr/tools/bio-generator", desc: "Çekici bir biyografi oluşturun — sosyal medya ve profesyonel profiller için" },
+  { title: "ATS Özgeçmiş Denetleyicisi", icon: "📝", href: "/tr/tools/ats-resume-checker", desc: "Özgeçmişinizi iş ilanına göre analiz edin — anahtar kelime eşleştirme, uyum puanı ve optimizasyon önerileri" },
 ];
 
 export default function TextCategory() {

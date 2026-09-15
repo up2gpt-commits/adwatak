@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Konverter — Adwatak",
+  title: "Konverter",
   description: "Konverter gratis: mata uang, satuan, warna, tanggal Hijriah, usia",
 };
 
@@ -10,6 +10,9 @@ const tools = [
   { title: "Konverter Satuan", icon: "📏", href: "/id/tools/unit-converter", desc: "Panjang, berat, suhu, volume" },
   { title: "Konverter Warna", icon: "🎨", href: "/id/tools/color-converter", desc: "HEX ↔ RGB ↔ HSL" },
   { title: "Konversi Hijriah ↔ Masehi", icon: "📅", href: "/id/tools/hijri-converter", desc: "Konversi tanggal Hijriah dan Masehi" },
+  { title: "Konverter Piksel", icon: "🔄", href: "/id/tools/pixel-converter", desc: "Konversi piksel ke sentimeter, inci, dan titik — dan sebaliknya" },
+  { title: "Konverter Suhu", icon: "🔄", href: "/id/tools/temperature-converter", desc: "Konversi suhu antara Celsius, Fahrenheit, dan Kelvin" },
+  { title: "Konverter Zona Waktu", icon: "🔄", href: "/id/tools/timezone-converter", desc: "Konversi waktu antara zona waktu berbeda — dukungan untuk 100+ kota" },
 ];
 
 export default function ConvertersCategory() {

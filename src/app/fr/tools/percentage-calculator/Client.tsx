@@ -35,7 +35,7 @@ export default function Client() {
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Percentage Calculator","Calculate percentages quickly","https://adwatak.cloud/fr/tools/percentage-calculator","fr","Calculateurs")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="fr" category="Calculateurs" categorySlug="tools" toolName="Calculateur de pourcentage"/>
+    <Breadcrumb lang="fr" category="Calculatrices Financières" categorySlug="tools" toolName="Calculateur de pourcentage"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">📊 Calculateur de Pourcentage</h1>
       <p className="text-sm text-gray-500 mb-6">Calculez des pourcentages facilement</p>

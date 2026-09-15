@@ -65,6 +65,7 @@ const THRESHOLD_COMPARE = 110;
 const faqs = [{"question": "Altın fiyatı nasıl hesaplanır?", "answer": "Altının spot fiyatı, Londra Külçe Piyasası Birliği (LBMA) tarafından belirlenir. Aracımız canlı fiyatları çeker ve USD, SAR (3.75'e sabitli) ve EGP'ye (canlı kur) çevirir. Gram fiyatı: ons ÷ 31.1035 × (ayar ÷ 24)."}, {"question": "İşçilik ücreti (making charge) nedir?", "answer": "İşçilik ücreti, satıcının ham altın değerinin üzerine eklediği ücrettir: işçilik, tasarım, pazarlama ve kâr. Hesaplayıcımız satıcının toplam fiyatını ham altın değeriyle karşılaştırarak gram başına işçilik ücretini belirler ve size fiyatın rekabetçi (<$45/g), makul ($45-75), karşılaştırma gerektiren ($75-110) veya pazarlık gerektiren (>$110) olduğunu söyler."}, {"question": "İthal ürünler neden daha pahalı?", "answer": "İthal altın takılar ek gümrük vergilerine tabidir. Hesaplayıcımız ithal parçalar için beklenen işçilik ücretine 1.46× çarpanı uygular. 3g altı küçük parçalar 1.3×, 10g altı parçalar 1.15× çarpan alır."}, {"question": "24K, 22K, 21K ve 18K arasındaki fark nedir?", "answer": "24K = %99.9 saf altın — yumuşak, takı için uygun değil. 22K (%91.7) külçe ve sikke için yaygın. 21K (%87.5) Körfez takılarında popüler. 18K (%75) dünya çapında kaliteli takılar için standart — daha sert ve dayanıklı."}, {"question": "Altın Zekatı nasıl hesaplanır?", "answer": "Altın Zekatı, sahip olduğunuz altının piyasa değerinin %2.5'idir (nisabı aşarsa — ~85g 24K altın). Zekat hesaplayıcımız altın ağırlığınızı ve ayarınızı girmenizi sağlar, zekat miktarını gösterir. Zekat, yatırım veya tasarruf amaçlı altın için ödenir."}, {"question": "Altın fiyatlarını günlük ne etkiler?", "answer": "Altın fiyatları: ABD doları gücü (ters ilişki), faiz oranları (düşük faiz = yüksek altın), enflasyon beklentileri, jeopolitik gerilimler, merkez bankası alımları ve düğün sezonlarında takı talebinden etkilenir."}];
 
 const relatedTools = [
+  { title: "Canlı Altın ve Döviz Fiyatları", icon: "📈", href: "/tr/tools/gold-and-currency-prices" },
   { title: "Zekat Hesaplayıcı", icon: "🕌", href: "/tr/tools/zakat-calculator" },
   { title: "Döviz Çevirici", icon: "💱", href: "/tr/tools/currency-converter" },
   { title: "Profit Margin", icon: "📈", href: "/tr/tools/profit-margin" },
@@ -281,7 +282,7 @@ export default function Client() {
       <StructuredData
         data={howToSchema(
           "How to use the gold price and craftsmanship calculator",
-          "Free online tool. Works directly in your browser. No registration required.",
+          "Ücretsiz çevrimiçi araç. Doğrudan tarayıcınızda çalışır. Kayıt gerekmez.",
           [
             { name: "View live price", text: "See current 24K gold price in USD, SAR, or EGP" },
             { name: "Check all karats", text: "View per-gram prices for 24K, 22K, 21K, and 18K" },
@@ -301,7 +302,7 @@ export default function Client() {
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
 
       <Breadcrumb
-        category="Financial Calculators"
+        category="Finansal Hesaplamalar"
         categorySlug="calculators"
         toolName="Gold Calculator"
       />

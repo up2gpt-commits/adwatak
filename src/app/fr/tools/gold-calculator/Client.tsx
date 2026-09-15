@@ -65,6 +65,7 @@ const THRESHOLD_COMPARE = 110;
 const faqs = [{"question": "Comment le prix de l'or est-il calculé ?", "answer": "Le prix spot de l'or est déterminé par le London Bullion Market Association (LBMA). Notre outil récupère les prix en direct et les convertit en USD, SAR (ancré à 3.75) et EGP (taux en direct). Prix au gramme : once ÷ 31.1035 × (carat ÷ 24)."}, {"question": "Qu'est-ce que les frais de fabrication (making charge) ?", "answer": "Les frais de fabrication sont la commission du revendeur au-dessus de la valeur de l'or brut : main-d'œuvre, design, marketing et profit. Notre calculateur compare le prix total du revendeur à la valeur de l'or brut pour déterminer les frais de fabrication par gramme — puis vous indique si le prix est compétitif (<45$/g), juste (45-75$), nécessite comparaison (75-110$), ou nécessite négociation (>110$)."}, {"question": "Pourquoi les pièces importées coûtent-elles plus cher ?", "answer": "Les bijoux en or importés sont soumis à des droits de douane supplémentaires. Notre calculateur applique un multiplicateur de 1.46× sur les frais de fabrication attendus pour les pièces importées. Les petites pièces de moins de 3g obtiennent un multiplicateur de 1.3×, celles de moins de 10g un multiplicateur de 1.15×."}, {"question": "Différence entre 24K, 22K, 21K et 18K ?", "answer": "24K = 99.9% d'or pur — mou, pas idéal pour les bijoux. 22K (91.7%) courant pour lingots et pièces. 21K (87.5%) populaire dans les bijoux du Golfe. 18K (75%) standard mondial pour la bijouterie fine — plus dur et plus durable."}, {"question": "Comment calculer la Zakat sur l'or ?", "answer": "La Zakat sur l'or est de 2.5% de la valeur marchande de l'or que vous possédez (si elle dépasse le Nisab — ~85g d'or 24K). Notre calculateur de Zakat vous aide : entrez le poids et le carat de votre or, et il affiche la Zakat due."}, {"question": "Qu'est-ce qui affecte les prix de l'or quotidiennement ?", "answer": "Les prix de l'or sont affectés par : la force du dollar USD (corrélation inverse), les taux d'intérêt (taux bas = or élevé), les attentes d'inflation, les tensions géopolitiques, les achats des banques centrales, la demande de bijoux en saison de mariages."}];
 
 const relatedTools = [
+  { title: "Prix de l'Or et Devises en Direct", icon: "📈", href: "/fr/tools/gold-and-currency-prices" },
   { title: "Calculateur de Zakat", icon: "🕌", href: "/fr/tools/zakat-calculator" },
   { title: "Convertisseur de Devises", icon: "💱", href: "/fr/tools/currency-converter" },
   { title: "Profit Margin", icon: "📈", href: "/fr/tools/profit-margin" },
@@ -281,7 +282,7 @@ export default function Client() {
       <StructuredData
         data={howToSchema(
           "How to use the gold price and craftsmanship calculator",
-          "Free online tool. Works directly in your browser. No registration required.",
+          "100 % gratuit, fonctionne dans votre navigateur, sans inscription.",
           [
             { name: "View live price", text: "See current 24K gold price in USD, SAR, or EGP" },
             { name: "Check all karats", text: "View per-gram prices for 24K, 22K, 21K, and 18K" },
@@ -301,7 +302,7 @@ export default function Client() {
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
 
       <Breadcrumb
-        category="Financial Calculators"
+        category="Calculatrices Financières"
         categorySlug="calculators"
         toolName="Gold Calculator"
       />

@@ -39,14 +39,14 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const post = getIdPostBySlug(slug);
-  if (!post) return { title: "Post Tidak Ditemukan | Adwatak" };
+  if (!post) return { title: "Post Tidak Ditemukan" };
   const baseUrl = "https://adwatak.cloud";
   return {
-    title: `${post.title} | Adwatak`,
+    title: post.title,
     description: post.excerpt,
     alternates: { canonical: `${baseUrl}/id/blog/${slug}` },
     openGraph: {
-      title: `${post.title} | Adwatak`,
+      title: post.title,
       description: post.excerpt,
       url: `${baseUrl}/id/blog/${slug}`,
       type: "article",
@@ -56,7 +56,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} | Adwatak`,
+      title: post.title,
       description: post.excerpt,
       images: [slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/id.jpg` : `${baseUrl}/og-id.png`],
     },

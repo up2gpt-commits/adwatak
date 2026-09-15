@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "أدواتك — Adawatak",
+    name: "أدواتك — Adwatak",
     short_name: "أدواتك",
     description: "80+ أداة عربية مجانية — حاسبات مالية، أدوات إسلامية، محولات، مولدات",
     start_url: "/",

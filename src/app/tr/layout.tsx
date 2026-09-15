@@ -14,8 +14,8 @@ const baseUrl = "https://adwatak.cloud";
 
 export const metadata: Metadata = {
   title: {
-    default: "Adawatak — Ücretsiz Çevrimiçi Araçlar",
-    template: "%s — Adawatak",
+    default: "Adwatak — Ücretsiz Çevrimiçi Araçlar",
+    template: "%s — Adwatak",
   },
   description: "Herkes için ücretsiz çevrimiçi araçlar — hesaplayıcılar, dönüştürücüler, oluşturucular ve daha fazlası. Kayıt gerekmez, reklam yok. 80+ araç.",
   keywords: ["araçlar", "hesaplayıcılar", "dönüştürücüler", "oluşturucular", "ücretsiz araçlar", "çevrimiçi araçlar"],

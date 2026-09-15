@@ -20,6 +20,11 @@ const tools = [
   { title: "Image en PDF", icon: "📄", href: "/fr/tools/image-to-pdf", desc: "Convertir des images en PDF" },
   { title: "Convertisseur d'Unités", icon: "📏", href: "/fr/tools/unit-converter", desc: "Longueur, poids, température, volume" },
   { title: "Convertisseur de Couleurs", icon: "🎨", href: "/fr/tools/color-converter", desc: "HEX ↔ RVB ↔ TSL avec aperçu" },
+  { title: "Convertisseur Hijri", icon: "🔄", href: "/fr/tools/hijri-converter", desc: "Convertissez entre Hijri et Grégorien" },
+  { title: "Convertisseur de Devises", icon: "🔄", href: "/fr/tools/currency-converter", desc: "Convertissez les devises en temps réel" },
+  { title: "Convertisseur Pixel", icon: "🔄", href: "/fr/tools/pixel-converter", desc: "Convertissez pixels en centimètres" },
+  { title: "Convertisseur Température", icon: "🔄", href: "/fr/tools/temperature-converter", desc: "Convertissez entre Celsius, Fahrenheit, Kelvin" },
+  { title: "Convertisseur Fuseau Horaire", icon: "🔄", href: "/fr/tools/timezone-converter", desc: "Convertissez les fuseaux horaires" },
 ];
 
 export default function ConvertersCategory() {

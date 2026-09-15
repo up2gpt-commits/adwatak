@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Hakkımızda — Adwatak",
+  title: "Hakkımızda",
   description:
     "Adwatak, 80+ interaktif araç sunan ücretsiz bir çevrimiçi araç platformudur — hesaplayıcılar, İslami araçlar, oluşturucular ve dönüştürücüler. Kayıt gerekmez, reklam yok.",
   alternates: {
@@ -19,7 +19,7 @@ export default function AboutPage() {
 
         <div className="text-gray-600 leading-relaxed space-y-4">
           <p>
-            <strong>Adawatak</strong> (أدواتك — "Araçların") is a free online tools platform
+            <strong>Adwatak</strong> (أدواتك — "Araçların") is a free online tools platform
             offering high-quality interactive tools in both Arabic and English. We believe digital
             tools should be accessible to everyone — free, easy to use, and requiring no account
             creation.

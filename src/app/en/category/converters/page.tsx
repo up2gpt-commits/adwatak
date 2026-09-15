@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/converters"
     },
   },
-  title: "Converters — Adawatak",
+  title: "Converters",
   description: "PDF merge, image to PDF, unit converter, color converter. All converters work in your browser.",
 };
 
@@ -20,6 +20,11 @@ const tools = [
   { title: "Image to PDF", icon: "🖼️", href: "/en/tools/image-to-pdf", desc: "Convert images to PDF" },
   { title: "Unit Converter", icon: "📐", href: "/en/tools/unit-converter", desc: "Length, weight, volume, temperature" },
   { title: "Color Converter", icon: "🎨", href: "/en/tools/color-converter", desc: "HEX ↔ RGB ↔ HSL with preview" },
+  { title: "Hijri ↔ Gregorian Converter", icon: "🔄", href: "/en/tools/hijri-converter", desc: "Convert dates between Hijri and Gregorian — accurate date converter with current Hijri year" },
+  { title: "Currency Converter", icon: "🔄", href: "/en/tools/currency-converter", desc: "Convert between Arabic and world currencies — SAR, USD, EUR, GBP, AED with live rates" },
+  { title: "Pixel Converter", icon: "🔄", href: "/en/tools/pixel-converter", desc: "Convert pixels to centimeters, inches, and points — and reverse" },
+  { title: "Temperature Converter", icon: "🔄", href: "/en/tools/temperature-converter", desc: "Convert temperatures between Celsius, Fahrenheit, and Kelvin" },
+  { title: "Timezone Converter", icon: "🔄", href: "/en/tools/timezone-converter", desc: "Convert time between different timezones — support for 100+ cities" },
 ];
 
 export default function ConvertersCategory() {

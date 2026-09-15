@@ -10,18 +10,54 @@ import SEOContent from "../../../components/SEOContent";
 function fmt(n: number) { return n.toLocaleString("en-US", { maximumFractionDigits: 2 }); }
 
 const faqs = [
-  { question: "Qu'est-ce que la Zakat ?", answer: "Zakat is the third pillar of Islam — an obligatory charity of 2.5% of wealth held for one lunar year. It applies to cash, gold, silver, investments, business inventory, and rental income above the Nisab threshold." },
-  { question: "Qu'est-ce que le Nisab ?", answer: "Le seuil minimum de richesse avant que la Zakat ne soit due. Nisab = valeur de 85 g d'or ou de 595 g d'argent (utilisez la valeur la plus basse, celle de l'argent, pour inclure davantage de personnes). En 2024 : environ 5 000 à 6 000 $ (85 g d'or) ou 500 à 600 $ (595 g d'argent). La plupart des savants recommandent le Nisab basé sur l'argent." },
-  { question: "Quels biens sont éligibles à la Zakat ?", answer: "Cash (bank accounts, savings), gold and silver (including jewelry by most scholars), stocks and investments, business inventory (not fixed assets), rental income, cryptocurrency (growing consensus), loans you expect to be repaid." },
-  { question: "Quels biens sont exonérés de la Zakat ?", answer: "Primary residence, personal car, business equipment, household furniture, debts owed to others, salary before you receive it, retirement accounts (401k/IRA — unvested or inaccessible portions). Contested by some scholars." },
-  { question: "Quand la Zakat est-elle due ?", answer: "After one lunar year (355 days) of holding wealth above Nisab. Choose a fixed date (e.g., Ramadan 1st) to simplify calculation. Pay at any time during the year. Many pay in Ramadan for multiplied rewards." },
-  { question: "Qui reçoit la Zakat ?", answer: "Eight categories from Quran 9:60: the poor, the needy, Zakat administrators, those whose hearts are to be reconciled, slaves/captives, those in debt, for Allah's cause (fi sabilillah), and the stranded traveler." },
-  { question: "La Zakat peut-elle être payée à l'avance ?", answer: "Yes, you can pay Zakat before the year ends if you're sure wealth will stay above Nisab. Some scholars allow paying months in advance. Calculate at year-end and pay immediately — don't delay." },
-  { question: "Zakat on gold jewelry?", answer: "Most scholars: gold jewelry is Zakat-eligible at 2.5%. Some (Hanafi): jewelry for permissible use is exempt. To be safe, calculate Zakat on jewelry value. Check with your scholar for their ruling." },
-  { question: "Zakat on stocks?", answer: "Two methods: (1) 2.5% of total stock value (easier, conservative). (2) Zakat only on the portion representing company assets (cash + inventory + receivables). For index funds: method 1 is simpler. For individual stocks: method 2 is more accurate." },
-  { question: "Zakat on rental income?", answer: "Zakat is 2.5% of the net rental income received during the year (after expenses, mortgage payments). Not the property value itself. If rent = $24,000/year, expenses = $8,000, net = $16,000, Zakat = $400." },
-  { question: "La Zakat peut-elle être donnée à la famille ?", answer: "Yes, to eligible relatives whom you're not financially obligated to support: siblings, cousins, aunts, uncles, in-laws. Not to parents, children, or spouse (you must support them anyway). Intention matters — give as Zakat, not a gift." },
-  { question: "La Zakat peut-elle être donnée à des non-musulmans ?", answer: "According to Abu Hanifa and many contemporary scholars: Zakat can be given to poor non-Muslims, especially those in need. This builds community relations. Most scholars agree it can be given to 'those whose hearts are to be reconciled.'" },
+  {
+    "question": "Qu'est-ce que la Zakat ?",
+    "answer": "La Zakat est le troisième pilier de l'islam — une aumône obligatoire de 2,5 % du patrimoine détenu pendant une année lunaire. Elle s'applique aux liquidités, à l'or, à l'argent, aux investissements, au stock commercial et aux revenus locatifs dépassant le seuil du Nisab."
+  },
+  {
+    "question": "Qu'est-ce que le Nisab ?",
+    "answer": "Le seuil minimum de richesse avant que la Zakat ne soit due. Nisab = valeur de 85 g d'or ou de 595 g d'argent (utilisez la valeur la plus basse, celle de l'argent, pour inclure davantage de personnes). En 2024 : environ 5 000 à 6 000 $ (85 g d'or) ou 500 à 600 $ (595 g d'argent). La plupart des savants recommandent le Nisab basé sur l'argent."
+  },
+  {
+    "question": "Quels biens sont éligibles à la Zakat ?",
+    "answer": "Liquidités (comptes bancaires, épargne), or et argent (y compris bijoux selon la plupart des savants), actions et investissements, stock commercial (hors immobilisations), revenus locatifs, cryptomonnaies (consensus croissant), prêts que vous vous attendez à recouvrer."
+  },
+  {
+    "question": "Quels biens sont exonérés de la Zakat ?",
+    "answer": "Résidence principale, véhicule personnel, matériel professionnel, mobilier domestique, dettes envers autrui, salaire avant sa réception, comptes de retraite (401k/IRA — parts non acquises ou inaccessibles). Point contesté par certains savants."
+  },
+  {
+    "question": "Quand la Zakat est-elle due ?",
+    "answer": "Après une année lunaire (355 jours) de richesse au-dessus du Nisab. Choisissez une date fixe (ex. : 1er Ramadan) pour simplifier le calcul. Payez à tout moment de l'année. Beaucoup paient pendant le Ramadan pour des récompenses multipliées."
+  },
+  {
+    "question": "Qui reçoit la Zakat ?",
+    "answer": "Huit catégories selon le Coran (9:60) : les pauvres, les indigents, les responsables de la Zakat, ceux dont les cœurs sont à concilier, les esclaves/captifs, les endettés, pour la cause d'Allah (fi sabilillah) et le voyageur en détresse."
+  },
+  {
+    "question": "La Zakat peut-elle être payée à l'avance ?",
+    "answer": "Oui, vous pouvez payer la Zakat avant la fin de l'année si vous êtes certain que votre richesse restera au-dessus du Nisab. Certains savants autorisent le paiement avec quelques mois d'avance. Calculez en fin d'année et payez immédiatement — ne tardez pas."
+  },
+  {
+    "question": "Zakat on gold jewelry?",
+    "answer": "La plupart des savants : les bijoux en or sont soumis à la Zakat au taux de 2,5 %. Certains (école hanafite) : les bijoux à usage licite sont exempts. Par précaution, calculez la Zakat sur la valeur des bijoux. Consultez votre savant pour sa décision."
+  },
+  {
+    "question": "Zakat on stocks?",
+    "answer": "Deux méthodes : (1) 2,5 % de la valeur totale des actions (plus simple, conservateur). (2) Zakat uniquement sur la part représentant les actifs de l'entreprise (trésorerie + stocks + créances). Pour les fonds indiciels : la méthode 1 est plus simple. Pour les actions individuelles : la méthode 2 est plus précise."
+  },
+  {
+    "question": "Zakat on rental income?",
+    "answer": "Le zakat représente 2,5 % du revenu locatif net perçu au cours de l'année (après déduction des frais et des remboursements d'hypothèque). Pas sur la valeur du bien lui-même. Si loyer = 24 000 $/an, frais = 8 000 $, net = 16 000 $, zakat = 400 $."
+  },
+  {
+    "question": "La Zakat peut-elle être donnée à la famille ?",
+    "answer": "Oui, aux proches éligibles dont vous n'avez pas l'obligation de subvenir aux besoins : frères et sœurs, cousins, tantes, oncles, parents par alliance. Pas aux parents, aux enfants ni au conjoint (vous devez les subvenir de toute façon). L'intention compte — donnez en tant que zakat, pas en cadeau."
+  },
+  {
+    "question": "La Zakat peut-elle être donnée à des non-musulmans ?",
+    "answer": "Selon Abu Hanifa et de nombreux savants contemporains : le zakat peut être donné aux non-musulmans pauvres, en particulier ceux dans le besoin. Cela renforce les liens communautaires. La majorité des savants s'accordent pour dire qu'il peut être versé à « ceux qu'il faut rallier »."
+  }
 ];
 
 const relatedTools = [
@@ -40,12 +76,12 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "Our Zakat Calculator helps Muslims calculate their annual Zakat obligation accurately. Enter your cash savings, gold/silver value, investments, and business inventory. The calculator automatically checks Nisab threshold and calculates 2.5% of Zakat-eligible wealth.",
+  "Notre Calculateur de Zakat aide les musulmans à calculer précisément leur obligation annuelle de Zakat. Saisissez votre épargne en espèces, la valeur de votre or/argent, vos investissements et votre stock professionnel. Le calculateur vérifie automatiquement le seuil de Nisab et calcule 2,5 % des biens assujettis à la Zakat.",
   "Example: $15,000 in savings, $5,000 in gold, $10,000 in stocks, $3,000 business inventory. Total Zakatable wealth = $33,000. Above Nisab ($500-6,000 depending on calculation). Zakat = $33,000 × 2.5% = $825. Due annually.",
   "Calculation steps: (1) Determine your Zakat date (same day each lunar year). (2) List all Zakatable assets: cash, gold, silver, stocks, business inventory, rental income, cryptocurrency. (3) Subtract immediate debts and expenses. (4) Check if remaining exceeds Nisab. (5) Pay 2.5%.",
-  "Gold Nisab: 85g × current gold price per gram. Silver Nisab: 595g × current silver price. Using silver Nisab ($500-600) includes more wealth and is recommended by many scholars. Check current gold/silver prices in our Gold Calculator.",
-  "Related: Use our Gold Calculator to get accurate gold value for Zakat. The Inheritance Calculator helps with Islamic estate planning. The Hijri Converter tracks the lunar year for your Zakat anniversary date.",
-  "Tip: Maintain a Zakat spreadsheet throughout the year. Record major changes in wealth quarterly. When Zakat month arrives, calculations take 10 minutes. Donating in Ramadan multiplies rewards. Use our calculator to ensure accuracy — incorrect Zakat is not accepted."
+  "Nisab de l'or : 85 g × prix actuel de l'or au gramme. Nisab de l'argent : 595 g × prix actuel de l'argent. Utiliser le Nisab de l'argent ($500-600) inclut davantage de patrimoine et est recommandé par de nombreux savants. Consultez les prix actuels de l'or/de l'argent dans notre Calculateur de l'or.",
+  "Contenus liés : utilisez notre Calculatrice de l'or pour obtenir une valeur exacte de l'or pour le Zakat. La Calculatrice de succession facilite la planification successoriale islamique. Le Convertisseur hégirien suit l'année lunaire pour la date anniversaire de votre Zakat.",
+  "Astuce : Tenez un tableur de Zakat toute l'année. Notez les variations majeures de votre patrimoine chaque trimestre. Le mois de la Zakat venu, les calculs ne prennent que 10 minutes. La charité en Ramadan multiplie les récompenses. Utilisez notre calculatrice pour garantir l'exactitude — une Zakat erronée n'est pas acceptée."
 ];
 
 export default function Client() {
@@ -67,7 +103,7 @@ const schemaCategory = "Utility";
 const schemaUrl = "https://adwatak.cloud/fr/tools/zakat-calculator";
 const breadcrumbItems = [
   { name: "Accueil", url: "https://adwatak.cloud/fr" },
-  { name: "Islamique", url: "https://adwatak.cloud/fr/category/calculators" },
+  { name: "Islamique", url: "https://adwatak.cloud/fr/category/islamic" },
   { name: "Calculateur de Zakat", url: "https://adwatak.cloud/fr/tools/zakat-calculator" },
 ];
 return (
@@ -78,7 +114,7 @@ return (
       {/* GEO: Speakable — marks key content for AI/voice engines (ChatGPT, Perplexity, Google Assistant) */}
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
       {/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adawatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
+      <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adwatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
 

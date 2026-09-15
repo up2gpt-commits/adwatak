@@ -28,7 +28,7 @@ const faqs = [
   { question: "Bagaimana saya tahu sudah menyelesaikan satu set?", answer: "Ketika Anda mencapai hitungan target (33 atau 34), lingkaran penghitung berubah warna menjadi hijau sesaat dan pesan penyelesaian muncul. Anda kemudian bisa berpindah ke zikir berikutnya atau mereset penghitung." },
   { question: "Bisakah saya mengubah hitungan target?", answer: "Hitungan target ditetapkan sesuai dengan Sunnah: 33 untuk sebagian besar zikir dan 34 untuk Takbir (Allahu Akbar). Ini tidak bisa diubah secara individual, tetapi penghitung akan terus menghitung melebihi target jika Anda mau." },
   { question: "Apa itu zikir pagi dan petang?", answer: "Zikir pagi (Adhkar al-Sabah) dan zikir petang (Adhkar al-Masa) adalah doa-doa yang dianjurkan untuk dibaca setelah Subuh dan Ashar/Maghrib. Penghitung ini membantu Anda melacak bacaan zikir tersebut." },
-  { question: "Apakah alat ini gratis?", answer: "Ya — sepenuhnya gratis, tidak perlu pendaftaran, tanpa iklan, tanpa pengumpulan data. Berfungsi di semua perangkat: ponsel, tablet, dan desktop." },
+  { question: "Apakah alat ini gratis?", answer: "Ya — sepenuhnya gratis, tidak perlu pendaftaran, tanpa pengumpulan data. Berfungsi di semua perangkat: ponsel, tablet, dan desktop." },
   { question: "Bisakah digunakan selama sholat?", answer: "Disarankan untuk meletakkan ponsel Anda selama sholat untuk menjaga konsentrasi (khusyuk). Gunakan Penghitung Tasbih sebelum atau sesudah sholat." },
   { question: "Zikir apa yang dibaca setelah sholat?", answer: "Setiap sholat wajib, sunnah membaca: 'Subhan Allah' 33 kali, 'Alhamdulillah' 33 kali, 'Allahu Akbar' 34 kali (total 100). Nabi ﷺ bersabda: 'Barangsiapa melakukan ini, dosanya akan diampuni sebanyak buih laut.' (Shahih Muslim)" },
 ];

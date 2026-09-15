@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "رابط واتساب مباشر | أدواتك",
+  title: "رابط واتساب مباشر",
   description: "أنشئ رابط يفتح محادثة واتساب مباشرة مع رقم محدد ورسالة مخصصة",
 };
 

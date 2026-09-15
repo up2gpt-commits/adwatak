@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "دمج ملفات PDF | أدواتك",
+  title: "دمج ملفات PDF",
   description: "ادمج عدة ملفات PDF في ملف واحد مجاناً",
 };
 

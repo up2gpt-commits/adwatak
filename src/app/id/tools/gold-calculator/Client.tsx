@@ -65,6 +65,7 @@ const THRESHOLD_COMPARE = 110;
 const faqs = [{"question": "Bagaimana harga emas dihitung?", "answer": "Harga spot emas ditentukan oleh London Bullion Market Association (LBMA). Alat kami mengambil harga langsung dan mengonversinya ke USD, SAR (dipatok di 3.75), dan EGP (kurs langsung). Harga per gram: ons ÷ 31.1035 × (karat ÷ 24)."}, {"question": "Apa itu biaya pembuatan (making charge)?", "answer": "Biaya pembuatan adalah biaya dealer di atas nilai emas murni: tenaga kerja, desain, pemasaran, dan laba. Kalkulator kami membandingkan total harga dealer dengan nilai emas murni untuk menentukan biaya pembuatan per gram — lalu memberi tahu Anda apakah harga kompetitif (<$45/g), wajar ($45-75), perlu perbandingan ($75-110), atau perlu negosiasi (>$110)."}, {"question": "Mengapa barang impor lebih mahal?", "answer": "Perhiasan emas impor dikenakan bea masuk tambahan. Kalkulator kami menerapkan pengali 1.46× pada biaya pembuatan untuk barang impor. Barang kecil di bawah 3g mendapat pengali 1.3×, di bawah 10g mendapat 1.15×."}, {"question": "Apa perbedaan 24K, 22K, 21K, dan 18K?", "answer": "24K = 99.9% emas murni — lunak, tidak ideal untuk perhiasan. 22K (91.7%) umum untuk koin dan batangan. 21K (87.5%) populer di perhiasan Teluk. 18K (75%) standar dunia untuk perhiasan halus — lebih keras dan tahan lama."}, {"question": "Bagaimana menghitung Zakat emas?", "answer": "Zakat Emas adalah 2.5% dari nilai pasar emas yang Anda miliki (jika melebihi Nisab — ~85g emas 24K). Kalkulator Zakat kami membantu: masukkan berat dan karat emas Anda, maka akan muncul Zakat yang wajib dibayarkan."}, {"question": "Apa yang memengaruhi harga emas harian?", "answer": "Harga emas dipengaruhi oleh: kekuatan USD (korelasi terbalik), suku bunga (rendah = emas tinggi), ekspektasi inflasi, ketegangan geopolitik, pembelian bank sentral, permintaan perhiasan musim pernikahan."}];
 
 const relatedTools = [
+  { title: "Harga Emas &amp; Mata Uang Live", icon: "📈", href: "/id/tools/gold-and-currency-prices" },
   { title: "Kalkulator Zakat", icon: "🕌", href: "/id/tools/zakat-calculator" },
   { title: "Konverter Mata Uang", icon: "💱", href: "/id/tools/currency-converter" },
   { title: "Profit Margin", icon: "📈", href: "/id/tools/profit-margin" },
@@ -281,7 +282,7 @@ export default function Client() {
       <StructuredData
         data={howToSchema(
           "How to use the gold price and craftsmanship calculator",
-          "Free online tool. Works directly in your browser. No registration required.",
+          "Alat online gratis. Bekerja langsung di browser Anda. Tanpa registrasi.",
           [
             { name: "View live price", text: "See current 24K gold price in USD, SAR, or EGP" },
             { name: "Check all karats", text: "View per-gram prices for 24K, 22K, 21K, and 18K" },
@@ -301,7 +302,7 @@ export default function Client() {
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
 
       <Breadcrumb
-        category="Financial Calculators"
+        category="Kalkulator Keuangan"
         categorySlug="calculators"
         toolName="Gold Calculator"
       />

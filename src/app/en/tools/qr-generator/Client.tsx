@@ -75,7 +75,7 @@ export default function Client() {
       <StructuredData data={toolSchema(schemaName, schemaDesc, schemaUrl, "en", "Utility")} />
       <StructuredData data={faqSchema(faqs)} />
       <StructuredData data={breadcrumbSchema([{ name: "Home", url: "https://adwatak.cloud/en" }, { name: "Dev Tools", url: "https://adwatak.cloud/en/category/dev" }, { name: "QR Code Generator", url: schemaUrl }])} />
-      <StructuredData data={howToSchema("How to use this tool", "Free online tool. Works directly in your browser. No registration required.", [{ name: "Open the tool", text: "Navigate to this tool page on Adawatak" }, { name: "Enter your data", text: "Fill in the required fields" }, { name: "Get results", text: "Click the calculate or generate button" }, { name: "Use or share", text: "Copy, download, or share the results" }], "less than a minute", "en")} />
+      <StructuredData data={howToSchema("How to use this tool", "Free online tool. Works directly in your browser. No registration required.", [{ name: "Open the tool", text: "Navigate to this tool page on Adwatak" }, { name: "Enter your data", text: "Fill in the required fields" }, { name: "Get results", text: "Click the calculate or generate button" }, { name: "Use or share", text: "Copy, download, or share the results" }], "less than a minute", "en")} />
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
 
       <Breadcrumb category="Dev Tools" categorySlug="developer-tools" toolName="QR Code Generator" />

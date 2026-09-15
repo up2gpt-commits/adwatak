@@ -10,7 +10,7 @@ export function createToolMetadata(
   lang: "ar" | "en" = "ar",
   extraKeywords?: string[]
 ): Metadata {
-  const title = lang === "ar" ? `${name} | أدواتك` : `${name} | Adawatak`;
+  const title = lang === "ar" ? `${name} | أدواتك` : `${name} | Adwatak`;
   const locale = lang === "ar" ? "ar_SA" : "en_US";
   const baseUrl = lang === "ar" ? "https://adwatak.cloud" : `https://adwatak.cloud/${lang}`;
   const canonical = lang === "ar"
@@ -33,7 +33,7 @@ export function createToolMetadata(
       title,
       description: description.substring(0, 200),
       url: canonical,
-      siteName: lang === "ar" ? "أدواتك" : "Adawatak",
+      siteName: lang === "ar" ? "أدواتك" : "Adwatak",
       locale,
       type: "website",
     },

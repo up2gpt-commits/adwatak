@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/dev"
     },
   },
-  title: "Developer Tools — Adawatak",
+  title: "Developer Tools",
   description: "JSON formatter, Base64 encoder, hash generator, SEO audit. Tools for developers.",
 };
 
@@ -26,6 +26,8 @@ const tools = [
   { title: "Encryption Tool", icon: "🔒", href: "/en/tools/encryption-tool", desc: "Caesar Cipher, Base64, text reversal" },
   { title: "Markdown Editor", icon: "📝", href: "/en/tools/markdown-editor", desc: "Write Markdown with live preview" },
   { title: "SEO Content Generator", icon: "🚀", href: "/en/tools/seo-content-generator", desc: "Generate 5 unique SEO articles from one keyword" },
+  { title: "Keyword Research Tool", icon: "💻", href: "/en/tools/keyword-research", desc: "Find suggested keywords — free and fast" },
+  { title: "URL Encoder/Decoder", icon: "💻", href: "/en/tools/encoder", desc: "Encode and decode URLs — instant URL encoding and decoding" },
 ];
 
 export default function DevCategory() {

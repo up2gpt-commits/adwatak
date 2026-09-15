@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "حاسبة القرض العقاري | أدواتك",
+  title: "حاسبة القرض العقاري",
   description: "احسب القسط الشهري للقرض العقاري — إجمالي الفائدة وجدول الاستفلال بالكامل",
 };
 

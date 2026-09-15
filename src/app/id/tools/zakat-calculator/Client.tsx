@@ -67,7 +67,7 @@ const schemaCategory = "Utility";
 const schemaUrl = "https://adwatak.cloud/id/tools/zakat-calculator";
 const breadcrumbItems = [
   { name: "Home", url: "https://adwatak.cloud/id" },
-  { name: "Alat Islami", url: "https://adwatak.cloud/id/category/calculators" },
+  { name: "Alat Islami", url: "https://adwatak.cloud/id/category/islamic" },
   { name: "Kalkulator Zakat", url: "https://adwatak.cloud/id/tools/zakat-calculator" },
 ];
 return (
@@ -78,7 +78,7 @@ return (
       {/* GEO: Speakable — marks key content for AI/voice engines (ChatGPT, Perplexity, Google Assistant) */}
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
       {/* GEO: HowTo — step by step for AI engines */}
-      <StructuredData data={howToSchema("Cara menggunakan alat ini", "Free online tool. Works directly in your browser. No registration required.", [{name:"Buka alat",text:"Arahkan ke halaman alat ini di Adawatak"},{name:"Masukkan data Anda",text:"Isi kolom yang diperlukan"},{name:"Dapatkan hasil",text:"Klik tombol hitung atau hasilkan"},{name:"Gunakan atau bagikan",text:"Salin, unduh, atau bagikan hasilnya"}],"kurang dari satu menit","id")} />
+      <StructuredData data={howToSchema("Cara menggunakan alat ini", "Alat online gratis. Bekerja langsung di browser Anda. Tanpa registrasi.", [{name:"Buka alat",text:"Arahkan ke halaman alat ini di Adwatak"},{name:"Masukkan data Anda",text:"Isi kolom yang diperlukan"},{name:"Dapatkan hasil",text:"Klik tombol hitung atau hasilkan"},{name:"Gunakan atau bagikan",text:"Salin, unduh, atau bagikan hasilnya"}],"kurang dari satu menit","id")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
 

@@ -41,24 +41,24 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const post = getFRPostBySlug(slug);
-  if (!post) return { title: "Article introuvable | Adawatak" };
+  if (!post) return { title: "Article introuvable" };
   const baseUrl = "https://adwatak.cloud";
   return {
-    title: `${post.title} | Adawatak`,
+    title: post.title,
     description: post.excerpt,
     alternates: { canonical: `${baseUrl}/fr/blog/${slug}` },
     openGraph: {
-      title: `${post.title} | Adawatak`,
+      title: post.title,
       description: post.excerpt,
       url: `${baseUrl}/fr/blog/${slug}`,
       type: "article",
-      siteName: "Adawatak",
+      siteName: "Adwatak",
       locale: "fr_FR",
       images: [{ url: slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/fr.jpg` : `${baseUrl}/og-fr.png`, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} | Adawatak`,
+      title: post.title,
       description: post.excerpt,
       images: [slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/fr.jpg` : `${baseUrl}/og-fr.png`],
     },
@@ -89,7 +89,7 @@ export default async function FrBlogPost({
     datePublished: post.date,
     dateModified: post.date,
     inLanguage: "fr",
-    author: { "@type": "Organization", name: "Adawatak" },
+    author: { "@type": "Organization", name: "Adwatak" },
     image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/fr.jpg" : "https://adwatak.cloud/og-fr.png",
   };
 

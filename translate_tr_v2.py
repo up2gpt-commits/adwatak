@@ -35,7 +35,7 @@ IMPORTANT RULES:
    - URLs (keep /tr/... not /en/...)
    - Numbers, emojis, $, %, symbols
    - howToSchema and speakableSchema comments
-   - The word "Adwatak" or "Adawatak"
+   - The word "Adwatak" or "Adwatak"
 
 3. Return the COMPLETE file with only the translations applied.
 4. Keep all code intact - don't reformat or restructure.

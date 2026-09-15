@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Alat Teks — Adwatak",
+  title: "Alat Teks",
   description: "Alat teks gratis: penghitung kata, konversi huruf, pemeriksa plagiarisme",
 };
 
@@ -18,6 +18,9 @@ const tools = [
   { title: "Tes Kecepatan Mengetik", icon: "⌨️", href: "/id/tools/typing-test", desc: "Kecepatan mengetik (KPM)" },
   { title: "Penghitung Karakter Sosmed", icon: "📱", href: "/id/tools/social-character-counter", desc: "Twitter, Instagram, TikTok" },
   { title: "Lorem Ipsum Arab", icon: "📄", href: "/id/tools/arabic-lorem", desc: "Teks placeholder Arab" },
+  { title: "Generator Lorem Ipsum Inggris", icon: "📝", href: "/id/tools/lorem-ipsum", desc: "Hasilkan teks placeholder Lorem Ipsum bahasa Inggris — paragraf acak untuk mockup, desain, dan prototipe" },
+  { title: "Pembuat Bio", icon: "📝", href: "/id/tools/bio-generator", desc: "Buat bio yang menarik — untuk media sosial dan profil profesional" },
+  { title: "Pemeriksa Resume ATS", icon: "📝", href: "/id/tools/ats-resume-checker", desc: "Analisis resume Anda terhadap deskripsi pekerjaan — pencocokan kata kunci, skor kecocokan, dan saran optimasi" },
 ];
 
 export default function TextCategory() {
