@@ -4949,5 +4949,79 @@ md5sum /yol/dosya       # Linux</code></pre>
 
       <h2>Sonuç</h2>
       <p>Hash doğrulaması saniyeler sürer ve sizi bozuk veya kötü amaçlı yazılım çalıştırmaktan kurtarabilir. İster işletim sisteminizin yerleşik komut satırı araçlarını ister hızlı bir tarayıcı tabanlı seçeneği kullanın, süreç aynıdır: hash'i oluşturun, resmi olanla karşılaştırın ve yalnızca tam olarak eşleşirlerse devam edin. MD5, SHA-1, SHA-256, SHA-384 ve SHA-512 hash'lerini anında hesaplamak için ücretsiz <a href="/en/tools/hash-generator">Hash Oluşturucu</a>'yu deneyin — her şey tarayıcınızda yerel olarak çalışır, böylece hash'ini aldığınız hiçbir şey cihazınızdan asla ayrılmaz.</p>`,
+  },
+
+  {
+    slug: "islamic-digital-tools-master-guide-2026",
+    title: "İslami Uygulamalar ve Dijital Araçlar: Kapsamlı Pratik Rehberiniz (2026)",
+    excerpt:
+      "Tüm ücretsiz dijital İslami araçlar için kapsamlı merkezî rehber: namaz vakitleri, kıble yönü, zekat hesaplama, hicri tarih çevirici, umre hesaplama, dijital tesbih ve fidye-keffaret hesaplama — her aracın dinî dayanağı, kullanım ölçüleri ve sıkça sorulan sorularıyla birlikte.",
+    content: `
+<h2>İslami Uygulamalar ve Dijital Araçlar: Kapsamlı Pratik Rehberiniz (2026)</h2>
+<p>Din artık dijital hayatınızdan ayrı bir şey değil. Cebinizde taşıdığınız telefonunuz bugün malınızın zekatını hesaplayabilir, dünyanın herhangi bir şehrinde size kıble yönünü gösterebilir, namaz vakitlerini saniyesi saniyesine hatırlatabilir ve tesbihlerinizi sayabilir. Bu makale, internetteki tüm ücretsiz İslami araçlar için merkezi rehberinizdir: ne yaparlar, nasıl kullanılırlar ve şer'an ne işe yararlar.</p>
+<h2>Neden zaten dijital İslami araçlara ihtiyaç duyuyoruz?</h2>
+<p>İslam'da ibadet zaman, mekan ve malla bağlantılıdır: Fecrin doğuşu ve güneşin zevaliyle vakitlenen namaz, Kâbe yönüyle belirlenen kıble, nisapları belirtilmiş zekat ve hilallerle hesaplanan süreler. Bu hesaplamalardan birindeki hata bir ibadeti kaçırabilir veya geçersiz kılabilir. Dijital araçlar dinde bir bid'at değildir — onlar astronomların, miras âlimlerinin ve muhasebecilerin yaptığı hesaplamaların ta kendisidir; ancak her Müslüman için saniyeler içinde ücretsiz olarak erişilebilir hale gelmiştir.</p>
+<p>Şer'i kaide açıktır: <strong>Vesile, maksadın hükmünü alır</strong>. Ticaretinizin zekatını hesaplayan hesap makinesi, muhasebecinin işinin bir uzantısıdır; kıble aracı ise pusula ve astronomun işinin uzantısıdır. Önemli olan aracın şekli değil, hesabın doğruluğudur.</p>
+<h2>1. Namaz Vakitleri Hesaplayıcısı — Ezanın doğruluğu cebinizde</h2>
+<p>Namaz vakitleri, şehrinizin semasındaki güneşin astronomik konumundan hesaplanır: ufkun 18 derece altındaki güneş açısı çoğu kuruluşa göre fecri belirler, güneşin zevali ise öğleyi belirler. Kuruluşlar arasında küçük farklılıklar vardır (Mısır 19.5 derece, Ümmü'l-Kura 18.5, Karatin 18), bu nedenle iki uygulama arasında birkaç dakikalık fark bulabilirsiniz — her ikisi de kendi yöntemine göre doğrudur.</p>
+<p>💡 <strong><a href="/tr/tools/prayer-times">Ücretsiz namaz vakitleri hesaplayıcısını</a> deneyin — şehriniz için bugünün ve tüm ayın vakitlerini otomatik konum belirleme ile gösterir.</strong></p>
+<h2>2. Kıble Yönü — Kâbe'nin azamet açısından telefonunuzun pusulasına</h2>
+<p>Herhangi bir şehirde kıble yönü, konumunuzdan Kâbe-i Müşerrefe'ye olan büyük daire açısıdır. Bu açı harita üzerinde düz bir çizgiyle çizilir ve telefon bunu manyetik kuzey yönüyle karşılaştırarak size oku gösterir. Örneğin Mısır'da kıble güneydoğudur (yaklaşık 136 derece), Türkiye'de ise kuzeydoğuya doğru yaklaşık 160 derecedir — çünkü dünya küreseldir ve çizgi en kısa yolu takip eder.</p>
+<p>💡 <strong>Kıblenizi şimdi <a href="/tr/tools/qibla-direction">harita üzerinde kıble yönü aracıyla</a> belirleyin veya kameranızın görüntüsü üzerinde oku doğrudan gösteren <a href="/tr/tools/qibla-camera">artırılmış gerçeklik kamera kıble aracını</a> kullanın.</strong></p>
+<h2>3. Zekat Hesaplayıcısı — Nisaptan ödenmesi gereken miktara</h2>
+<p>Para zekatı, mal nisabına ulaşıp üzerinden bir yıl geçtiğinde kırkta birdir (%2.5). Nisap 85 gram altına denktir ve değeri altın fiyatıyla birlikte günlük olarak değişir — işte dijital hesaplayıcının tam olarak üstesinden geldiği şey budur: bugünün altın fiyatını getirir ve nisabı yerel para biriminizde anında hesaplar.</p>
+
+<p>Ticaret mallarının zekatı, malın piyasa değerinden hesaplanır; hisse senetlerinin zekatının kendine özgü detayları vardır; altın ve gümüşün zekatı ise ziynet eşyası mı yoksa birikim amaçlı mı olduğuna göre farklılık gösterir. Tüm bu durumlar ayrıntılı rehberde ele alınmıştır.</p>
+<p>💡 <strong><a href="/tr/tools/zakat-calculator">Kapsamlı Zekat Hesaplayıcı</a> ile başlayın — nakit, altın, hisse senetleri ve ticaret mallarını nisap ve ödenmesi gereken miktarı belirterek kapsar. Tam fıkhi anlayış için <a href="/tr/blog/how-to-calculate-zakat">adım adım zekat hesaplama rehberini</a> okuyun.</strong></p>
+<h2>4. Hicri Takvim ve Dönüştürücü — Haram Ayları İdrak Etmek</h2>
+<p>Hicri yıl kameri olup (354 gün) güneş yılından yaklaşık 11 gün kısadır; böylece ibadetler mevsimler arasında kayar. Dijital dönüştürücü, astronomik hesaplama hassasiyetiyle miladi tarihten hicri tarihi ve tersini okur; Ramazan, Hac ve yaklaşan haram ayların vakitlerini belirler.</p>
+<p>💡 <strong><a href="/tr/tools/hijri-converter">Hicri Tarih Dönüştürücü</a> karşılık gelen tarihi anında verir, ayrıca tam bir aylık takvim görünümü sunar.</strong></p>
+<h2>5. Umre ve Hac Hesaplayıcısı — İbadeti Rakamlarla Düzenlemek</h2>
+<p>Umrenin rükünleri: ihram, tavaf, sa'y, tıraş. Ancak bunlarla birlikte düzenlenmesi gereken masraflar da vardır: ibadet, konaklama ve ulaşım giderleri. Hesaplayıcı bu rakamları toplar ve yolculuk öncesinde manevi yolculuğun tam maliyetini tahmin eder.</p>
+<p>💡 <strong><a href="/tr/tools/umrah-calculator">Umre Maliyet Hesaplayıcısı</a> ülkenizden Mekke'ye kadar ibadet masraflarını tahmin eder.</strong></p>
+<h2>6. Dijital Tesbih ve Elektronik Zikir</h2>
+<p>Kalpten tesbih saymak kolaydır, ancak sayıyı tesbih ile tam yapmak daha isabetlidir. Dijital tesbih, sayıyı kaydeder, zikir zinciri ile gündüz ve gece hatırlatmalarını oluşturur; bazıları internet bağlantısı olmadan da çalışır.</p>
+<p>💡 <strong><a href="/tr/tools/tasbeeh-counter">Dijital Tesbih</a> — tarayıcıda çalışan, sayıyı otomatik kaydeden ve sabah-akşam zikirlerini içeren tesbih sayacı.</strong></p>
+<h2>7. Fidye ve Keffaret Hesaplayıcısı — Şer'i Ruhsatların Rakamları</h2>
+<p>Ramazan'da mazereti nedeniyle orucunu bozan kişiye her gün için kaza veya bir yoksulu doyurma fidyesi gerekir; fidye, o beldenin halkının yemek ölçüsü olan bir müd veya değeriyle takdir edilir. Keffaretler farklılık gösterir (zıhar keffareti, yemin keffareti, hata ile öldürme keffareti) ve her birinin hesabı ayrıdır. Dijital hesaplayıcı, bu şer'i miktarları yerel para biriminde rakamlara dönüştürür.</p>
+<p>💡 <strong><a href="/tr/tools/fidyah-kaffarah">Fidye ve Keffaret Hesaplayıcısı</a> oruç bozulan günlerin doyurma ve nakit değerini ile farklı keffaretleri hesaplar.</strong></p>
+<h2>8. Uzmanlaşmış Zekat: Hisse Senetleri, Gayrimenkuller ve Dijital Para Birimleri</h2>
+<p>Günümüz Müslümanı, ilk dönem fakihlerinin sahip olmadığı detaylara sahiptir: hisse senedi portföyleri, kiralık gayrimenkuller, dijital para birimleri. Fıkıh bu çağdaş meselelere cevap vermiştir ve kurallar yerleşiktir: yatırım amaçlı hisse senetleri, alım-satıma elverişli kısmıyla zekatlanır; kiralanan gayrimenkul, sonraki âlimlerin çoğunluğunun görüşüne göre kira gelirinden zekatlanır; dijital para birimlerinin ise düzenlenmiş çağdaş görüşleri vardır.</p>
+
+<p>💡 <strong>Detaylı rehberler: <a href="/tr/blog/zakat-on-stocks-investment-portfolios-2026">Hisse Senetleri ve Yatırım Portföylerinin Zekatı</a>, <a href="/tr/blog/zakat-on-real-estate-rental-income-2026">Gayrimenkul ve Kira Gelirlerinin Zekatı</a> ve <a href="/tr/blog/zakat-on-cryptocurrency-digital-assets-2026">Dijital Para Birimlerinin Zekatı</a>.</strong></p>
+<h2>İbadette Dijital Araçlara Güvenmek Caiz mi?</h2>
+<p>Kural: Doğruluk esastır. Doğru astronomik hesaplamaya dayanan, kurumunu ve referansını belirten uygulama itibar edilen bir araçtır; ancak her beşerî araçta hata olabilir. Yine de teyit etmek vaciptir: Eğer mesele kesinlik arz ediyorsa (te'vil yapmayanlar için namaz vakitlerinin sınırları gibi), en ihtiyatlısı birden fazla kaynağa başvurmaktır. En iyisini Allah bilir.</p>
+<p>En önemli istisna: <strong>Ramazan hilalinin görülmesi</strong>. Uygulamalar hilal için "astronomik vakti" hesaplar; ancak ayın girişinde itibar edilen, şer'î rüyet veya Şaban'ın otuza tamamlanmasıdır — Ramazan'ın ilk gününü belirlemede yalnızca uygulamaya güvenmeyin.</p>
+<h2>İbadette Teknoloji Kullanımının Ölçüleri</h2>
+<p>İbadetinizi ve dijital emanetinizi birlikte koruyan beş ölçü:</p>
+<p><strong>1. Hız değil, doğruluk önce gelir:</strong> Astronomik veya fıkhî referansını belirtmeyen araç, nispeti olmayan bir araçtır. Hesap yöntemini gösteren araçları tercih edin.</p>
+<p><strong>2. Konum gizliliği:</strong> Vakit ve kıble araçları konumunuzu okur — bunları harici sunuculara göndermediğinden emin olun. En iyisi tarayıcınızda yerel olarak çalışanlardır.</p>
+<p><strong>3. Hesap makinesi fetvanın yerini tutmaz:</strong> Hesap makinesi, programlandığı yönteme göre hesaplar; fetva ise olayların, nisap miktarlarının ve niyetlerin değişmesiyle değişir. Hassas ictihadî meselelerde ilim ehline sorun.</p>
+<p><strong>4. Malî gizlilik:</strong> Malî rakamlarınızı kayıt gerektirmeyen, tarayıcıda çalışan araçlara girin; verilerinizi sunucularında saklayan formlara değil.</p>
+<p><strong>5. Ayın ilk gününün tespitinde teyit:</strong> Ramazan hilalinde geçtiği üzere — astronomik hesap bir tercih aracıdır, şer'î sabit ise resmî mercilerden talep edilir.</p>
+<h2>Dijital İslami Araçlar Hakkında Sıkça Sorulan Sorular</h2>
+<h3>İnternet üzerinden zekat hesaplamak şer'an doğru mudur?</h3>
+<p>Evet, itibar edilen fıkhî ölçütlere (altın nisabı, üzerinden bir yıl geçmesi, kırkta bir) dayanıyor ve titizlikle programlanmışsa doğrudur. Hesap makinesi bir hesaplama aracıdır, fetva değildir; itibar edilen her araç fıkhî yöntemini ortaya koyar ve ihtilaflı meselelerde belirli bir görüşe dayandığını belirtir.</p>
+<h3>Namaz vakitleri uygulamalar arasında neden farklılık gösterir?</h3>
+<p>Çünkü her uygulama farklı bir hesap kurumunu (Ümmü'l-Kurâ, Mısır, Kratin, ISNA) veya farklı bir fecir ve yatsı ufuk açısını esas alabilir. Farklar birkaç dakika olup her biri kendi kurumunun yöntemine göre doğrudur ve kaynak birdir: güneşin konumunun hesaplanması. Ülkenizde benimsenen kurumu seçin.</p>
+<h3>Telefonla kıble yönü belirleme aracı ne kadar hassastır?</h3>
+
+<p>Kıble açısının astronomik hesaplaması son derece yüksektir (bir dereceden az hata). Pratikte hata, yakındaki metallerden ve kablolardan etkilenen telefon pusulasından kaynaklanır. Kullanmadan önce pusulayı kalibre etmek (telefonu 8 şeklinde hareket ettirmek) doğruluğu büyük ölçüde artırır; şüpheye düştüğünde tam bir daire çiz ve o bölgenin halkına sor.</p>
+<h3>Dijital tesbih bidat mıdır?</h3>
+<p>Tesbihin kendisi hakkında alimler geçmişte ihtilaf etmişlerdir; çoğunluk, ibadet için değil sayım için caiz olduğu görüşündedir. Dijital tesbih de farklı değildir: o bir sayım aracıdır. Sayıda itkan (titizlik) sabit bir sünnettir: «Yedi bin kişi bağışlanmıştır...» Sayıyı gafletle değil, hıfz (kalp huzuru) ile birlikte yapmak daha hayırlıdır.</p>
+<h3>Altın zekatı hesaplayıcısına ve günlük fiyatına nasıl güvenirim?</h3>
+<p>İtibarlı hesaplayıcılar altın fiyatını doğrudan kaynaklardan çeker ve güncelleme tarihini gösterir. Nisap miktarına ulaşmak şarttır, üzerinden bir yıl geçmesi de şarttır. Fiyattan şüpheye düştüğünde kuyumcudan veya bankadan zekat günündeki fiyatı öğren ve elle gir — iyi bir araç manuel girişi kabul eder.</p>
+<h3>Fidye ile keffaret arasındaki fark nedir?</h3>
+<p>Fidye, bir mazeret nedeniyle ibadetin tamamlanamaması durumunda verilendir (örneğin oruca gücü yetmeyenin Ramazan günleri için yoksulları doyurması). Keffaret ise kasıtlı ihlal durumunda verilendir (örneğin Ramazan gündüzünde cinsel ilişki keffareti). Birincisi daha hafif, ikincisi daha ağırdır; her birinin sünnette belirlenmiş bir miktarı vardır.</p>
+<h3>Zekatın elektronik olarak ödenmesi caiz midir?</h3>
+<p>Asıl olan zekatın fakire elden, onun vekiline veya güvenilir bir kuruma teslim edilmesidir. Doğrudan fakire veya resmi güvenilir bir kuruma elektronik transfer caizdir ve hakkın sahibine ulaştığından emin olunduğunda maslahatı gerçekleştirir.</p>
+<h3>Geçmişte zekat hesabımda hata yaptıysam düzeltmem gerekir mi?</h3>
+<p>Kim zekatını doğru sandığı bir hesapla verip sonradan eksik olduğu ortaya çıkarsa, öğrendiği anda farkı öder; ictihadda hata nedeniyle günah yoktur. En doğrusunu Allah bilir.</p>
+<h2>Özet: Telefonun ibadetinin anahtarıdır</h2>
+<p>Namaz vakitlerinden hisse senedi zekatına kadar dijital İslami araçlar, fıkıh alimlerinin hesaplamalarını metin kitaplarından her Müslümanın ekranına taşıdı. Onları kendi kurallarıyla kullan: yöntemini göstereni seç, mahremiyetini koru ve hesaplayıcıyı fetva yerine koyma. Sonra malının zekatını yıl tamamlanmadan hesapla, vakti girmeden kıbleyi belirle ve namaza çağrılmadan önce şehrinin vakitlerini öğren.</p>`,
+    date: "2026-09-15",
+    category: "İslami Araçlar",
+    readTime: "10 dakika okuma",
+    keywords: ["İslami uygulamalar", "dijital İslami araçlar", "namaz vakitleri", "kıble yönü", "zekat hesaplama", "hicri tarih çevirici", "dijital tesbih", "fidye ve keffaret hesaplama", "hisse senedi zekatı", "gayrimenkul zekatı", "kripto para zekatı", "Müslümanlar için ücretsiz araçlar"],
   }
 ];
