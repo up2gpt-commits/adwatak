@@ -2,6 +2,10 @@ import type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap } from "./ty
 import { health } from "./health";
 import { islamic } from "./islamic";
 import { finance } from "./finance";
+import { codes } from "./codes";
+import { writing } from "./writing";
+import { documents } from "./documents";
+import { images } from "./images";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -9,7 +13,15 @@ export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
  * سجل محتوى SEO العميق — نقطة الوصول الوحيدة.
  * لإضافة محتوى أداة: افتح ملف العنقود المناسب وأضف مدخلًا بنفس الـ slug.
  */
-const CLUSTERS: Record<string, ToolSeoMap>[] = [islamic, health, finance];
+const CLUSTERS: Record<string, ToolSeoMap>[] = [
+  islamic,
+  health,
+  finance,
+  codes,
+  writing,
+  documents,
+  images,
+];
 
 const REGISTRY: Record<string, ToolSeoMap> = CLUSTERS.reduce(
   (acc, cluster) => {
