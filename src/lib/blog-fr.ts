@@ -10,7 +10,7 @@ export interface BlogPost {
 }
 
 export function getAllFRPosts(): BlogPost[] {
-  return frBlogPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return [...frBlogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export function getFRPostBySlug(slug: string): BlogPost | undefined {

@@ -10,7 +10,7 @@ export interface BlogPost {
 }
 
 export function getAllIdPosts(): BlogPost[] {
-  return idBlogPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return [...idBlogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export function getIdPostBySlug(slug: string): BlogPost | undefined {

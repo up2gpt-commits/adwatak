@@ -10,7 +10,7 @@ export interface BlogPost {
 }
 
 export function getAllTrPosts(): BlogPost[] {
-  return trBlogPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return [...trBlogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export function getTrPostBySlug(slug: string): BlogPost | undefined {

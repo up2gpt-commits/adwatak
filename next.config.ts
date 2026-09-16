@@ -69,7 +69,10 @@ const nextConfig: NextConfig = {
       // REMOVED: breaks Arabic (ar) route group at /blog/* — 2026-07-06
       // Only add per-slug redirects for EN-only posts indexed by Google
       { source: "/blog/boost-productivity-free-online-tools-2026", destination: "/en/blog/boost-productivity-free-online-tools-2026", permanent: true },
-      { source: "/blog/smart-money-moves-2026-personal-finance-guide", destination: "/en/blog/smart-money-moves-2026-personal-finance-guide", permanent: true },
+      // REMOVED 2026-09-16: smart-money-moves-2026-personal-finance-guide now exists
+      // as a REAL Arabic post in blog.ts → this redirect hijacked the valid AR URL
+      // and served 308 instead of 200 (Redirect error in GSC). EN version is still
+      // reachable directly at /en/blog/smart-money-moves-2026-personal-finance-guide.
     ];
   },
   async headers() {

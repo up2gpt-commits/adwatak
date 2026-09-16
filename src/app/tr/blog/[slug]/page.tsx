@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTrPostBySlug, getAllTrPosts } from "@/lib/blog-tr";
+import { blogAlternates } from "@/lib/blog-alternates";
 
 export async function generateStaticParams() {
   const posts = getAllTrPosts();
@@ -44,7 +45,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `${baseUrl}/tr/blog/${slug}` },
+    alternates: { canonical: `${baseUrl}/tr/blog/${slug}`, languages: blogAlternates(slug) },
     openGraph: {
       title: post.title,
       description: post.excerpt,

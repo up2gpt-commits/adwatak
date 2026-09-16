@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts } from "@/lib/blog";
+import { blogAlternates } from "@/lib/blog-alternates";
 
 export async function generateStaticParams() {
   const posts = getAllPosts();
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `${baseUrl}/blog/${slug}` },
+    alternates: { canonical: `${baseUrl}/blog/${slug}`, languages: blogAlternates(slug) },
     openGraph: {
       title: post.title,
       description: post.excerpt,
