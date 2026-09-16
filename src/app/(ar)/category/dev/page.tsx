@@ -1,4 +1,6 @@
-export const metadata = { title: "أدوات تطوير الويب — أدواتك", description: "JSON Formatter، Base64 Encoder، Hash Generator. أدوات ضرورية للمطورين.", alternates: { canonical: "https://adwatak.cloud/category/dev" } };
+import { categoryAlternates } from "@/lib/category-alternates";
+
+export const metadata = { title: "أدوات تطوير الويب", description: "JSON Formatter، Base64 Encoder، Hash Generator. أدوات ضرورية للمطورين.", alternates: { canonical: "https://adwatak.cloud/category/dev", languages: categoryAlternates("dev") } };
 const tools = [
   { title: "JSON Formatter", icon: "📋", href: "/tools/json-formatter", desc: "تنسيق وتجميل ملفات JSON" },
   { title: "Base64 Encoder", icon: "🔄", href: "/tools/base64-encoder", desc: "تشفير وفك تشفير Base64" },

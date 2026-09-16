@@ -1,0 +1,71 @@
+import type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap } from "./types";
+import { health } from "./health";
+import { islamic } from "./islamic";
+import { finance } from "./finance";
+
+export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
+
+/**
+ * سجل محتوى SEO العميق — نقطة الوصول الوحيدة.
+ * لإضافة محتوى أداة: افتح ملف العنقود المناسب وأضف مدخلًا بنفس الـ slug.
+ */
+const CLUSTERS: Record<string, ToolSeoMap>[] = [islamic, health, finance];
+
+const REGISTRY: Record<string, ToolSeoMap> = CLUSTERS.reduce(
+  (acc, cluster) => {
+    for (const [slug, entry] of Object.entries(cluster)) {
+      acc[slug] = { ...(acc[slug] ?? {}), ...entry };
+    }
+    return acc;
+  },
+  {} as Record<string, ToolSeoMap>
+);
+
+function normalizeLang(lang?: string): SeoLang {
+  return (["ar", "en", "tr", "id", "fr"] as const).includes(lang as SeoLang)
+    ? (lang as SeoLang)
+    : "ar";
+}
+
+/** محتوى أداة بلغة محددة (أو undefined لو مفيش محتوى بعد) */
+export function getToolSeo(slug: string, lang?: string): ToolSeoEntry | undefined {
+  const entry = REGISTRY[slug];
+  if (!entry) return undefined;
+  return entry[normalizeLang(lang)];
+}
+
+/** أقسام H2 بكلمات مفتاحية */
+export function getToolSeoHeadings(slug: string, lang?: string): SeoHeading[] {
+  return getToolSeo(slug, lang)?.headings ?? [];
+}
+
+/** أسئلة شائعة إضافية بصيغة البحث */
+export function getToolSeoFaqs(slug: string, lang?: string): SeoFaq[] {
+  return getToolSeo(slug, lang)?.faqs ?? [];
+}
+
+/** اللقب/الوصف — مع رجوع آمن للقيم الافتراضية */
+export function getToolSeoTitle(slug: string, lang?: string): string | undefined {
+  const t = getToolSeo(slug, lang)?.title;
+  return typeof t === "string" && t.trim().length > 0 ? t.trim() : undefined;
+}
+
+export function getToolSeoDescription(slug: string, lang?: string): string | undefined {
+  const d = getToolSeo(slug, lang)?.description;
+  return typeof d === "string" && d.trim().length > 0 ? d.trim() : undefined;
+}
+
+/** استخراج الـ slug من مسار الصفحة الحالي (يعمل مع كل اللغات) */
+export function slugFromPathname(pathname: string | null | undefined): string | undefined {
+  if (!pathname) return undefined;
+  const clean = pathname.split("?")[0].split("#")[0];
+  const m = clean.match(/\/tools\/([^/]+)\/?$/);
+  return m ? decodeURIComponent(m[1]) : undefined;
+}
+
+/** استخراج اللغة من مسار الصفحة */
+export function langFromPathname(pathname: string | null | undefined): SeoLang {
+  if (!pathname) return "ar";
+  const m = pathname.match(/^\/(en|tr|id|fr)(\/|$)/);
+  return m ? (m[1] as SeoLang) : "ar";
+}

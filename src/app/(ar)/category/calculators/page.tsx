@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
-  title: "Financial Calculators",
-  description: "Free financial calculators for mortgage, personal loans, EMI, installment plans, profit margin, VAT, net salary, currency conversion, compound interest, and gold — all in one place.",
-  alternates: { canonical: "https://adwatak.cloud/category/calculators" },
+  title: "الحاسبات المالية",
+  description: "حاسبات مالية مجانية: القرض العقاري، القرض الشخصي، EMI، التقسيط، هامش الربح، ضريبة القيمة المضافة، صافي الراتب، تحويل العملات، الفائدة المركبة، والذهب.",
+  alternates: { canonical: "https://adwatak.cloud/category/calculators", languages: categoryAlternates("calculators") },
 };
 
 const tools = [

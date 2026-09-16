@@ -1,7 +1,9 @@
+import { categoryAlternates } from "@/lib/category-alternates";
+
 export const metadata = {
   title: "الأدوات الإسلامية",
   description: "أدوات إسلامية: حاسبة الميراث، حاسبة الزكاة، تحويل هجري ميلادي، حاسبة العمر، اتجاه القبلة، مواقيت الصلاة. مبنية على أسس شرعية صحيحة.",
-  alternates: { canonical: "https://adwatak.cloud/category/islamic" },
+  alternates: { canonical: "https://adwatak.cloud/category/islamic", languages: categoryAlternates("islamic") },
 };
 
 const tools = [

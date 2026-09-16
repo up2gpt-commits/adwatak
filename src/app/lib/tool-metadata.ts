@@ -1,3 +1,5 @@
+import { getToolSeoDescription, getToolSeoTitle } from "./tool-seo";
+
 /**
  * Tool metadata for SEO — shared across all tools
  * Each tool gets: title, description, category, breadcrumb path
@@ -1837,8 +1839,12 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
 
   const name = lang === "ar" ? tool.nameAr : lang === "tr" ? tool.nameTr : lang === "id" ? tool.nameId : lang === "fr" ? tool.nameFr : tool.nameEn;
   const desc = lang === "ar" ? tool.descAr : lang === "tr" ? tool.descTr : lang === "id" ? tool.descId : lang === "fr" ? tool.descFr : tool.descEn;
+  // لقب/وصف مُحسَّن SEO من سجل tool-seo، مع الرجوع للاسم والوصف الافتراضيين
+  const seoTitle = getToolSeoTitle(slug, lang);
+  const seoDesc = getToolSeoDescription(slug, lang);
   // Don't append site name — root layout template adds "%s — أدواتك" automatically
-  const title = name;
+  const title = seoTitle ?? name;
+  const metaDesc = seoDesc ?? desc;
   const canonical = lang === "ar"
     ? `https://adwatak.cloud/tools/${slug}`
     : lang === "tr"
@@ -1851,7 +1857,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
 
   return {
     title,
-    description: desc.substring(0, 160),
+    description: metaDesc.substring(0, 160),
     alternates: {
       canonical,
       languages: {
@@ -1865,7 +1871,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
     },
     openGraph: {
       title,
-      description: desc.substring(0, 200),
+      description: metaDesc.substring(0, 200),
       url: canonical,
       siteName: lang === "ar" ? "أدواتك" : "Adwatak",
       locale: lang === "ar" ? "ar_SA" : lang === "tr" ? "tr_TR" : lang === "id" ? "id_ID" : lang === "fr" ? "fr_FR" : "en_US",
@@ -1890,7 +1896,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
     twitter: {
       card: "summary_large_image" as const,
       title,
-      description: desc.substring(0, 200),
+      description: metaDesc.substring(0, 200),
       images: [
         lang === "ar"
           ? `https://adwatak.cloud/og/${slug}`

@@ -30,9 +30,13 @@ export function blogAlternates(slug: string): Record<string, string> {
   if (hasId) langs.id = `${BASE}/id/blog/${slug}`;
   if (hasFr) langs.fr = `${BASE}/fr/blog/${slug}`;
 
-  // x-default points at the primary market (Arabic) when available, else English
+  // x-default: السوق الأساسي (العربية) وإلا الإنجليزية، وإلا نسخة اللغة الوحيدة نفسها.
+  // بدونه يفقد العنقود لغة fallback ويُرفض إعلان hreflang للصفحة.
   if (hasAr) langs["x-default"] = `${BASE}/blog/${slug}`;
   else if (hasEn) langs["x-default"] = `${BASE}/en/blog/${slug}`;
+  else if (hasTr) langs["x-default"] = `${BASE}/tr/blog/${slug}`;
+  else if (hasId) langs["x-default"] = `${BASE}/id/blog/${slug}`;
+  else if (hasFr) langs["x-default"] = `${BASE}/fr/blog/${slug}`;
 
   return langs;
 }

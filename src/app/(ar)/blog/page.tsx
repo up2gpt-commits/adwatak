@@ -13,6 +13,7 @@ export const metadata: Metadata = {
       "tr": "https://adwatak.cloud/tr/blog",
       "id": "https://adwatak.cloud/id/blog",
       "fr": "https://adwatak.cloud/fr/blog",
+      "x-default": "https://adwatak.cloud/blog",
     },
   },
 };
