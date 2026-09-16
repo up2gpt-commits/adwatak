@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { generateToolMetadata, generateBreadcrumbSchema } from "@/app/lib/tool-metadata";
+import { generateBreadcrumbSchema } from "@/app/lib/tool-metadata";
+import { generateToolMetadata } from "@/app/lib/tool-meta-seo";
 import MortgageCalculatorClient from "./MortgageCalculatorClient";
 
 // ── SEO Metadata ──

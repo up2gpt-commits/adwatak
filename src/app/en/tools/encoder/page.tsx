@@ -1,4 +1,4 @@
-import { generateToolMetadata } from "@/app/lib/tool-metadata";
+import { generateToolMetadata } from "@/app/lib/tool-meta-seo";
 import Client from "./Client";
 
 export const metadata = generateToolMetadata("encoder", "en")!;
