@@ -63,6 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "pixel-converter",
     "signature-maker",
     "timezone-converter",
+    "today-matches",
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);

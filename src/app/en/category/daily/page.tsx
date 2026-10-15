@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/daily"
     },
   },
-  title: "Daily Tools",
+  title: "PDF, Image & Calculator Tools — Everyday Utilities for Free",
   description: "BMI calculator, stopwatch, social character counter. Useful everyday tools.",
 };
 
@@ -40,11 +40,185 @@ const tools = [
   { title: "PDF Compressor", icon: "🧰", href: "/en/tools/pdf-compressor", desc: "Reduce PDF file size — smart compression while maintaining quality" },
   { title: "PDF to Word", icon: "🧰", href: "/en/tools/pdf-to-word", desc: "Convert PDF to editable Word text — local processing, no file upload needed" },
   { title: "Age Calculator", icon: "🧰", href: "/en/tools/age-calculator", desc: "Calculate your age in Hijri and Gregorian — years, months, days, and your zodiac sign" },
+  { title: "Today's Football Matches", icon: "⚽", href: "/en/tools/today-matches", desc: "Today's fixtures, kick-off times and live scores" },
 ];
 
 export default function DailyCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adwatak.cloud/en" },
+      { "@type": "ListItem", "position": 2, "name": "Daily Tools", "item": "https://adwatak.cloud/en/category/daily" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Daily Tools",
+    numberOfItems: 24,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "BMI Calculator",
+              "url": "https://adwatak.cloud/en/tools/bmi-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Stopwatch + Timer",
+              "url": "https://adwatak.cloud/en/tools/stopwatch"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mosquito Repellent Sound",
+              "url": "https://adwatak.cloud/en/tools/mosquito-repellent"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Silence Remover",
+              "url": "https://adwatak.cloud/en/tools/silence-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Video Silence Remover",
+              "url": "https://adwatak.cloud/en/tools/video-silence-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Social Character Counter",
+              "url": "https://adwatak.cloud/en/tools/social-character-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Calorie Calculator",
+              "url": "https://adwatak.cloud/en/tools/calorie-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Food Calorie Analyzer",
+              "url": "https://adwatak.cloud/en/tools/food-calorie-analyzer"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Ovulation Calculator",
+              "url": "https://adwatak.cloud/en/tools/ovulation-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Pregnancy Calculator",
+              "url": "https://adwatak.cloud/en/tools/pregnancy-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Word to PDF Converter",
+              "url": "https://adwatak.cloud/en/tools/word-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "PDF to JPG / PNG",
+              "url": "https://adwatak.cloud/en/tools/pdf-to-jpg"
+        },
+        {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "ATS Resume Checker",
+              "url": "https://adwatak.cloud/en/tools/ats-resume-checker"
+        },
+        {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Background Remover",
+              "url": "https://adwatak.cloud/en/tools/background-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Image to Text (OCR)",
+              "url": "https://adwatak.cloud/en/tools/image-to-text"
+        },
+        {
+              "@type": "ListItem",
+              "position": 16,
+              "name": "Image Resizer",
+              "url": "https://adwatak.cloud/en/tools/image-resizer"
+        },
+        {
+              "@type": "ListItem",
+              "position": 17,
+              "name": "Image Compressor",
+              "url": "https://adwatak.cloud/en/tools/image-compressor"
+        },
+        {
+              "@type": "ListItem",
+              "position": 18,
+              "name": "Image to PDF",
+              "url": "https://adwatak.cloud/en/tools/image-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 19,
+              "name": "YouTube Thumbnail Downloader",
+              "url": "https://adwatak.cloud/en/tools/youtube-thumbnail-downloader"
+        },
+        {
+              "@type": "ListItem",
+              "position": 20,
+              "name": "PDF Merger",
+              "url": "https://adwatak.cloud/en/tools/pdf-merger"
+        },
+        {
+              "@type": "ListItem",
+              "position": 21,
+              "name": "PDF Splitter",
+              "url": "https://adwatak.cloud/en/tools/pdf-splitter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 22,
+              "name": "PDF Compressor",
+              "url": "https://adwatak.cloud/en/tools/pdf-compressor"
+        },
+        {
+              "@type": "ListItem",
+              "position": 23,
+              "name": "PDF to Word",
+              "url": "https://adwatak.cloud/en/tools/pdf-to-word"
+        },
+        {
+              "@type": "ListItem",
+              "position": 24,
+              "name": "Age Calculator",
+              "url": "https://adwatak.cloud/en/tools/age-calculator"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/en" className="hover:text-blue-600">Home</a>
+        <span>›</span>
+        <span className="text-gray-700">Daily Tools</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🌟 Daily Tools</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Simple and useful tools for your everyday needs.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

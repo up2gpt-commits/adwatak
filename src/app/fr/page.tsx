@@ -108,6 +108,7 @@ const allTools = [
   { title: "Suppresseur de Silence", icon: "🔇", href: "/fr/tools/silence-remover", desc: "Supprimez ou raccourcissez le silence des podcasts et enregistrements", cat: "Autres" },
   { title: "Suppresseur de Silence Vidéo", icon: "🎬", href: "/fr/tools/video-silence-remover", desc: "Supprimez les silences des vidéos, export MP4 haute qualité", cat: "Autres" },
   { title: "Calculateur de Grossesse", icon: "🤰", href: "/fr/tools/pregnancy-calculator", desc: "Calculer la date d'accouchement et la semaine", cat: "Autres" },
+  { title: "Matchs du Jour", icon: "⚽", href: "/fr/tools/today-matches", desc: "Programme du jour, heures de coup d'envoi et scores en direct", cat: "Autres" },
 ];
 
 const featuredTools = [

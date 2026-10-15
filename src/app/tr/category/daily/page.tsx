@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Diğer Araçlar",
+  title: "PDF, Görsel ve Hesaplayıcı Araçları — Günlük Ücretsiz Araçlar",
   description: "Ücretsiz araçlar: VKİ, kalori, kronometre, yaş hesaplama",
 };
 
@@ -40,11 +40,173 @@ const tools = [
   { title: "PDF'den Word'e", icon: "🧰", href: "/tr/tools/pdf-to-word", desc: "PDF'i düzenlenebilir Word metnine dönüştürün — yerel işlem, dosya yükleme gerektirmez" },
   { title: "Yaş Hesaplama", icon: "🧰", href: "/tr/tools/age-calculator", desc: "Hicri ve Miladi olarak yaşınızı hesaplayın — yıl, ay, gün ve burcunuz" },
   { title: "Fotoğrafla Kalori Analizi", icon: "🧰", href: "/tr/tools/food-calorie-analyzer", desc: "Ücretsiz yapay zeka destekli kalori analiz aracı — herhangi bir öğünün fotoğrafını çekin, anlık kalori, protein, karbonhidrat ve yağ detaylarını alın" },
+  { title: "Bugünün Maçları", icon: "⚽", href: "/tr/tools/today-matches", desc: "Bugünün fikstürü ve canlı skorlar" },
 ];
 
 export default function DailyCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://adwatak.cloud/tr" },
+      { "@type": "ListItem", "position": 2, "name": "Diğer Araçlar", "item": "https://adwatak.cloud/tr/category/daily" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Diğer Araçlar",
+    numberOfItems: 22,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "VKİ Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/bmi-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Kalori Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/calorie-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Kronometre",
+              "url": "https://adwatak.cloud/tr/tools/stopwatch"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Sivrisinek Kovucu Ses",
+              "url": "https://adwatak.cloud/tr/tools/mosquito-repellent"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Sessizlik Giderici",
+              "url": "https://adwatak.cloud/tr/tools/silence-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Video Sessizlik Giderici",
+              "url": "https://adwatak.cloud/tr/tools/video-silence-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Yumurtlama Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/ovulation-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Gebelik Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/pregnancy-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Word'den PDF'e Dönüştürücü",
+              "url": "https://adwatak.cloud/tr/tools/word-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "PDF'den JPG/PNG Dönüştürücü",
+              "url": "https://adwatak.cloud/tr/tools/pdf-to-jpg"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Arka Plan Kaldırma",
+              "url": "https://adwatak.cloud/tr/tools/background-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Görselden Metin (OCR)",
+              "url": "https://adwatak.cloud/tr/tools/image-to-text"
+        },
+        {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Görsel Boyutlandırma",
+              "url": "https://adwatak.cloud/tr/tools/image-resizer"
+        },
+        {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Görsel Sıkıştırma",
+              "url": "https://adwatak.cloud/tr/tools/image-compressor"
+        },
+        {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Görselden PDF'e",
+              "url": "https://adwatak.cloud/tr/tools/image-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 16,
+              "name": "YouTube Küçük Resim İndirici",
+              "url": "https://adwatak.cloud/tr/tools/youtube-thumbnail-downloader"
+        },
+        {
+              "@type": "ListItem",
+              "position": 17,
+              "name": "PDF Birleştirme",
+              "url": "https://adwatak.cloud/tr/tools/pdf-merger"
+        },
+        {
+              "@type": "ListItem",
+              "position": 18,
+              "name": "PDF Ayırma",
+              "url": "https://adwatak.cloud/tr/tools/pdf-splitter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 19,
+              "name": "PDF Sıkıştırma",
+              "url": "https://adwatak.cloud/tr/tools/pdf-compressor"
+        },
+        {
+              "@type": "ListItem",
+              "position": 20,
+              "name": "PDF'den Word'e",
+              "url": "https://adwatak.cloud/tr/tools/pdf-to-word"
+        },
+        {
+              "@type": "ListItem",
+              "position": 21,
+              "name": "Yaş Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/age-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 22,
+              "name": "Fotoğrafla Kalori Analizi",
+              "url": "https://adwatak.cloud/tr/tools/food-calorie-analyzer"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/tr" className="hover:text-blue-600">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-700">Diğer Araçlar</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>⚖️ Diğer Araçlar</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz araçlar: VKİ, kalori, kronometre, yaş hesaplama</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

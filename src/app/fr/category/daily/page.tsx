@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/daily"
     },
   },
-  title: "Autres",
+  title: "Outils PDF, Images et Calculatrices — Utilitaires Quotidiens Gratuits",
   description: "Outils pratiques du quotidien — santé, cuisine, productivité et plus encore.",
 };
 
@@ -39,11 +39,179 @@ const tools = [
   { title: "Calculateur d'Âge", icon: "🧰", href: "/fr/tools/age-calculator", desc: "Calculez votre âge exact en années, mois, jours" },
   { title: "Calculateur de Calories", icon: "🧰", href: "/fr/tools/calorie-calculator", desc: "Calculez vos besoins caloriques quotidiens" },
   { title: "Analyseur Alimentaire", icon: "🧰", href: "/fr/tools/food-calorie-analyzer", desc: "Analyse calorique par photo" },
+  { title: "Matchs du Jour", icon: "⚽", href: "/fr/tools/today-matches", desc: "Programme du jour et scores en direct" },
 ];
 
 export default function DailyCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://adwatak.cloud/fr" },
+      { "@type": "ListItem", "position": 2, "name": "Autres", "item": "https://adwatak.cloud/fr/category/daily" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Autres",
+    numberOfItems: 23,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Calculateur d'IMC",
+              "url": "https://adwatak.cloud/fr/tools/bmi-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Chronomètre et Minuteur",
+              "url": "https://adwatak.cloud/fr/tools/stopwatch"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Répulsif Anti-Moustiques",
+              "url": "https://adwatak.cloud/fr/tools/mosquito-repellent"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Suppresseur de Silence",
+              "url": "https://adwatak.cloud/fr/tools/silence-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Suppresseur de Silence Vidéo",
+              "url": "https://adwatak.cloud/fr/tools/video-silence-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Compteur de Caractères Sociaux",
+              "url": "https://adwatak.cloud/fr/tools/social-character-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Calculateur d'Ovulation",
+              "url": "https://adwatak.cloud/fr/tools/ovulation-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Calculateur de Grossesse",
+              "url": "https://adwatak.cloud/fr/tools/pregnancy-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Convertisseur Word en PDF",
+              "url": "https://adwatak.cloud/fr/tools/word-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Convertisseur PDF en JPG/PNG",
+              "url": "https://adwatak.cloud/fr/tools/pdf-to-jpg"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Suppression Arrière-plan",
+              "url": "https://adwatak.cloud/fr/tools/background-remover"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Image vers Texte (OCR)",
+              "url": "https://adwatak.cloud/fr/tools/image-to-text"
+        },
+        {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Redimensionneur Image",
+              "url": "https://adwatak.cloud/fr/tools/image-resizer"
+        },
+        {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Compresseur Image",
+              "url": "https://adwatak.cloud/fr/tools/image-compressor"
+        },
+        {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Image vers PDF",
+              "url": "https://adwatak.cloud/fr/tools/image-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 16,
+              "name": "Miniatures YouTube",
+              "url": "https://adwatak.cloud/fr/tools/youtube-thumbnail-downloader"
+        },
+        {
+              "@type": "ListItem",
+              "position": 17,
+              "name": "Fusionneur PDF",
+              "url": "https://adwatak.cloud/fr/tools/pdf-merger"
+        },
+        {
+              "@type": "ListItem",
+              "position": 18,
+              "name": "Diviseur PDF",
+              "url": "https://adwatak.cloud/fr/tools/pdf-splitter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 19,
+              "name": "Compresseur PDF",
+              "url": "https://adwatak.cloud/fr/tools/pdf-compressor"
+        },
+        {
+              "@type": "ListItem",
+              "position": 20,
+              "name": "PDF vers Word",
+              "url": "https://adwatak.cloud/fr/tools/pdf-to-word"
+        },
+        {
+              "@type": "ListItem",
+              "position": 21,
+              "name": "Calculateur d'Âge",
+              "url": "https://adwatak.cloud/fr/tools/age-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 22,
+              "name": "Calculateur de Calories",
+              "url": "https://adwatak.cloud/fr/tools/calorie-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 23,
+              "name": "Analyseur Alimentaire",
+              "url": "https://adwatak.cloud/fr/tools/food-calorie-analyzer"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/fr" className="hover:text-blue-600">Accueil</a>
+        <span>›</span>
+        <span className="text-gray-700">Autres</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Autres</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Outils pratiques du quotidien — santé, cuisine, productivité et plus encore.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

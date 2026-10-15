@@ -107,6 +107,7 @@ const allTools = [
   { title: "Penghapus Keheningan", icon: "🔇", href: "/id/tools/silence-remover", desc: "Hapus atau perpendek keheningan dari podcast dan rekaman", cat: "Lainnya" },
   { title: "Penghapus Keheningan Video", icon: "🎬", href: "/id/tools/video-silence-remover", desc: "Hapus bagian hening dari video, ekspor MP4 berkualitas tinggi", cat: "Lainnya" },
   { title: "Kalkulator Kehamilan", icon: "🤰", href: "/id/tools/pregnancy-calculator", desc: "Hitung tanggal lahir, minggu, dan trimester", cat: "Lainnya" },
+  { title: "Pertandingan Hari Ini", icon: "⚽", href: "/id/tools/today-matches", desc: "Jadwal hari ini, waktu kick-off, dan skor langsung", cat: "Lainnya" },
 ];
 
 const featuredTools = [

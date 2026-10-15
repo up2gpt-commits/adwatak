@@ -124,6 +124,7 @@ const tools = [
   { title: "طارد الناموس بالترددات", desc: "طرد الناموس والبعوض بتردد 15000 هرتز", icon: "🦟", href: "/tools/mosquito-repellent", cat: "daily", keywords: ["ناموس", "بعوض", "طارد", "mosquito", "ذباب", "حشرات"] },
   { title: "مزيل الصمت من الصوت", desc: "احذف الصمت من البودكاست والتسجيلات بسهولة", icon: "🔇", href: "/tools/silence-remover", cat: "daily", keywords: ["صمت", "silence", "ازالة الصمت", "بودكاست", "podcast", "مونتاج", "قص الصوت"] },
   { title: "مزيل الصمت من الفيديو", desc: "احذف فترات الصمت من الفيديو وصدّر MP4 بجودة عالية", icon: "🎬", href: "/tools/video-silence-remover", cat: "daily", keywords: ["صمت", "silence", "فيديو", "video", "ازالة الصمت", "مونتاج", "قص الفيديو", "podcast"] },
+  { title: "مباريات اليوم", desc: "مواعيد مباريات اليوم ونتائجها المباشرة لحظة بلحظة", icon: "⚽", href: "/tools/today-matches", cat: "daily", keywords: ["مباريات اليوم", "مباريات", "بث مباشر", "نتائج مباشرة", "دوري أبطال أوروبا"] },
 ];
 
 // Normalize text for fuzzy matching

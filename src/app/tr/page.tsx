@@ -107,6 +107,7 @@ const allTools = [
   { title: "Sessizlik Giderici", icon: "🔇", href: "/tr/tools/silence-remover", desc: "Podcast'lerden ve kayıtlardan sessizliği kaldırın veya kısaltın", cat: "Diğer" },
   { title: "Video Sessizlik Giderici", icon: "🎬", href: "/tr/tools/video-silence-remover", desc: "Videodan sessiz kısımları kaldırın, yüksek kaliteli MP4", cat: "Diğer" },
   { title: "Gebelik Hesaplama", icon: "🤰", href: "/tr/tools/pregnancy-calculator", desc: "Doğum tarihi ve gebelik haftası hesaplama", cat: "Diğer" },
+  { title: "Bugünün Maçları", icon: "⚽", href: "/tr/tools/today-matches", desc: "Bugünün fikstürü, başlama saatleri ve canlı skorlar", cat: "Diğer" },
 ];
 
 const featuredTools = [

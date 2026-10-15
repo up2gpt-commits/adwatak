@@ -111,6 +111,7 @@ const allTools = [
   { title: "Video Silence Remover", icon: "🎬", href: "/en/tools/video-silence-remover", desc: "Remove silent parts from video and export high-quality MP4", cat: "Other" },
   { title: "Ovulation Calculator", icon: "💡", href: "/en/tools/ovulation-calculator", desc: "Track your fertile window and ovulation days", cat: "Other" },
   { title: "Pregnancy Calculator", icon: "🤰", href: "/en/tools/pregnancy-calculator", desc: "Calculate due date, week, and trimester", cat: "Other" },
+  { title: "Today's Football Matches", icon: "⚽", href: "/en/tools/today-matches", desc: "Today's fixtures, kick-off times and live scores", cat: "Other" },
 ];
 
 const featuredTools = [
