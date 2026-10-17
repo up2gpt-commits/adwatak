@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -190,7 +190,7 @@ export default function ClientId() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("AI Essay Writer", "Tulis artikel lengkap dengan AI", "https://adwatak.cloud/id/tools/ai-essay-writer", "id", "Alat Teks")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="id" category="Generator" categorySlug="tools" toolName="Penulis Esai AI" />
+      <StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Generator","url":"https://adwatak.cloud/id/category/generators"},{"name":"Penulis Esai AI","url":"https://adwatak.cloud/id/tools/ai-essay-writer"}])} /><Breadcrumb lang="id" category="Generator" categorySlug="generators" toolName="Penulis Esai AI" />
       
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">✍️ Penulis Esai AI</h1>

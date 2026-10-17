@@ -7,6 +7,7 @@ export interface BlogPost {
   category: string;
   readTime: string;
   keywords: string[];
+  draft?: boolean;
 }
 
 export function getAllPosts(): BlogPost[] {

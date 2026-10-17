@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -67,7 +67,7 @@ export default function Client(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Temperature Converter","Convert Celsius, Fahrenheit, Kelvin","https://adwatak.cloud/id/tools/temperature-converter","en","Konverter")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="id" category="Konverter" categorySlug="tools" toolName="Konverter Suhu"/>
+    <StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Konverter","url":"https://adwatak.cloud/id/category/converters"},{"name":"Konverter Suhu","url":"https://adwatak.cloud/id/tools/temperature-converter"}])} /><Breadcrumb lang="id" category="Konverter" categorySlug="converters" toolName="Konverter Suhu"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">Konverter Suhu</h1>
       <p className="text-sm text-gray-500 mb-6">Konversi antara Celsius, Fahrenheit, dan Kelvin</p>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Metin Araçları",
+  title: "Kelime Sayacı, Harf Dönüştürücü ve Dil Bilgisi Kontrol Aracı",
   description: "Ücretsiz metin araçları: kelime sayacı, metin dönüştürücü, intihal denetimi",
 };
 
@@ -36,8 +36,127 @@ const tools = [
 ];
 
 export default function TextCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://adwatak.cloud/tr" },
+      { "@type": "ListItem", "position": 2, "name": "Metin Araçları", "item": "https://adwatak.cloud/tr/category/text" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Metin Araçları",
+    numberOfItems: 15,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Kelime Sayacı",
+              "url": "https://adwatak.cloud/tr/tools/word-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Metin Dönüştürücü",
+              "url": "https://adwatak.cloud/tr/tools/text-case"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Sayıyı Yazıya Çevirme",
+              "url": "https://adwatak.cloud/tr/tools/number-to-words"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Metin Temizleyici",
+              "url": "https://adwatak.cloud/tr/tools/text-cleaner"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Metin Karşılaştırma",
+              "url": "https://adwatak.cloud/tr/tools/text-compare"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "AI İçerik Dedektörü",
+              "url": "https://adwatak.cloud/tr/tools/ai-content-detector"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "İntihal Denetleyici",
+              "url": "https://adwatak.cloud/tr/tools/plagiarism-checker"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Dil Bilgisi Denetleyici",
+              "url": "https://adwatak.cloud/tr/tools/grammar-checker"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Paraphrase Aracı",
+              "url": "https://adwatak.cloud/tr/tools/paraphrasing-tool"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Yazma Hızı Testi",
+              "url": "https://adwatak.cloud/tr/tools/typing-test"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Sosyal Medya Karakter Sayacı",
+              "url": "https://adwatak.cloud/tr/tools/social-character-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Arapça Lorem Ipsum",
+              "url": "https://adwatak.cloud/tr/tools/arabic-lorem"
+        },
+        {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "İngilizce Lorem Ipsum Oluşturucu",
+              "url": "https://adwatak.cloud/tr/tools/lorem-ipsum"
+        },
+        {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Biyografi Oluşturucu",
+              "url": "https://adwatak.cloud/tr/tools/bio-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "ATS Özgeçmiş Denetleyicisi",
+              "url": "https://adwatak.cloud/tr/tools/ats-resume-checker"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/tr" className="hover:text-blue-600">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-700">Metin Araçları</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📝 Metin Araçları</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz metin araçları: kelime sayacı, metin dönüştürücü, intihal denetimi</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

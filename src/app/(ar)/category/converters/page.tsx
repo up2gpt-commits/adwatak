@@ -1,6 +1,6 @@
 import { categoryAlternates } from "@/lib/category-alternates";
 
-export const metadata = { title: "محولات الملفات والوحدات", description: "دمج PDF، صورة إلى PDF، تحويل الوحدات، تحويل الألوان. كل المحولات تعمل في المتصفح.", alternates: { canonical: "https://adwatak.cloud/category/converters", languages: categoryAlternates("converters") } };
+export const metadata = { title: "حوّل التاريخ والعملات والوحدات — محوّلات دقيقة ومجانية", description: "دمج PDF، صورة إلى PDF، تحويل الوحدات، تحويل الألوان. كل المحولات تعمل في المتصفح.", alternates: { canonical: "https://adwatak.cloud/category/converters", languages: categoryAlternates("converters") } };
 const tools = [
   { title: "دمج ملفات PDF", icon: "📎", href: "/tools/pdf-merger", desc: "ادمج عدة PDF في ملف واحد" },
   { title: "صورة إلى PDF", icon: "🖼️", href: "/tools/image-to-pdf", desc: "حوّل الصور إلى ملف PDF" },
@@ -8,8 +8,61 @@ const tools = [
   { title: "تحويل الألوان", icon: "🎨", href: "/tools/color-converter", desc: "HEX ↔ RGB ↔ HSL مع معاينة" },
 ];
 export default function ConvertersCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwatak.cloud/" },
+      { "@type": "ListItem", "position": 2, "name": "محولات الملفات والوحدات", "item": "https://adwatak.cloud/category/converters" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "محولات الملفات والوحدات",
+    numberOfItems: 4,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "دمج ملفات PDF",
+              "url": "https://adwatak.cloud/tools/pdf-merger"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "صورة إلى PDF",
+              "url": "https://adwatak.cloud/tools/image-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "تحويل الوحدات",
+              "url": "https://adwatak.cloud/tools/unit-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "تحويل الألوان",
+              "url": "https://adwatak.cloud/tools/color-converter"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/" className="hover:text-blue-600">الرئيسية</a>
+        <span>›</span>
+        <span className="text-gray-700">محولات الملفات والوحدات</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <nav style={{ fontSize: "0.85rem", color: "#94a3b8", marginBottom: "20px", display: "flex", alignItems: "center", gap: "8px" }}><a href="/" style={{ color: "#2563eb" }}>الرئيسية</a><span>›</span><span style={{ color: "#64748b" }}>محولات</span></nav>
       <div style={{ background: "white", borderRadius: "16px", padding: "32px", border: "1px solid #e2e8f0", marginBottom: "24px" }}>
         <h1 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>🔄 محولات الملفات والوحدات</h1>

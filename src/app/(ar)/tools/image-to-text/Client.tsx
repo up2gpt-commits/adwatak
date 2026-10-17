@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useCallback } from "react";
-import StructuredData, { howToSchema, speakableSchema, toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { howToSchema, speakableSchema, toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";
@@ -153,7 +153,7 @@ export default function Client() {
       {/* GEO: Speakable — marks key content for AI/voice engines */}
       <StructuredData data={speakableSchema(["h1", "h2", "main"])}
       />
-      <Breadcrumb lang="ar" category="أدوات أخرى" categorySlug="tools" toolName="استخراج النص من الصور" />
+      <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"أدوات الصور","url":"https://adwatak.cloud/category/daily"},{"name":"استخراج النص من الصور","url":"https://adwatak.cloud/tools/image-to-text"}])} /><Breadcrumb lang="ar" category="أدوات أخرى" categorySlug="daily" toolName="استخراج النص من الصور" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">👁️ استخراج النص من الصور</h1>
         <p className="text-sm text-gray-500 mb-6">استخراج النصوص من الصور بالذكاء الاصطناعي — أسرع وأدق من OCR التقليدي</p>

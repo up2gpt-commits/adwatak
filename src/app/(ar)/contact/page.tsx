@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "اتصل بنا",
+  title: "تواصل معنا — أدواتك، صفحة الدعم والمساعدة لجميع استفساراتكم",
   description:
     "تواصل مع فريق أدواتك — أرسل استفسارك، أبلغ عن مشكلة، أو اقترح أداة جديدة. نحن هنا لمساعدتك.",
   alternates: {
@@ -19,8 +19,25 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwatak.cloud/" },
+      { "@type": "ListItem", "position": 2, "name": "اتصل بنا", "item": "https://adwatak.cloud/contact" },
+    ],
+  };
   return (
     <div className="max-w-4xl mx-auto">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/" className="hover:text-blue-600">الرئيسية</a>
+        <span>›</span>
+        <span className="text-gray-700">اتصل بنا</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="bg-white rounded-2xl p-8 border border-gray-100 mb-6 shadow-sm">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">اتصل بنا</h1>
         <p className="text-gray-400 text-sm mb-6">يسعدنا تواصلك معنا</p>

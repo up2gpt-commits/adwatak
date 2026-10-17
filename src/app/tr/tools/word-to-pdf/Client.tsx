@@ -1,4 +1,5 @@
 "use client";
+import StructuredData, { breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import { useState, useRef } from "react";
 import SEOContent from "../../../components/SEOContent";
 import FAQSection from "../../../components/FAQSection";
@@ -150,7 +151,7 @@ export default function WordToPdf() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6">
-      <Breadcrumb category="PDF Araçları" categorySlug="pdf" toolName="Word'den PDF'e" />
+      <StructuredData data={breadcrumbSchema([{"name":"Ana Sayfa","url":"https://adwatak.cloud/tr"},{"name":"PDF Araçları","url":"https://adwatak.cloud/tr/category/daily"},{"name":"Word'den PDF'e Dönüştürücü","url":"https://adwatak.cloud/tr/tools/word-to-pdf"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb category="PDF Araçları" categorySlug="pdf" toolName="Word'den PDF'e" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">📄 Word'den PDF'e Dönüştürücü</h1>

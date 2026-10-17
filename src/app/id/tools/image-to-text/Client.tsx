@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useCallback } from "react";
-import StructuredData, { speakableSchema, toolSchema, faqSchema,howToSchema } from "../../../components/StructuredData";
+import StructuredData, { speakableSchema, toolSchema, faqSchema, howToSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";
@@ -154,7 +154,7 @@ export default function Client() {
       <StructuredData data={howToSchema("Cara menggunakan alat ini", "Alat online gratis. Bekerja langsung di browser Anda. Tanpa registrasi.", [{name:"Buka alat",text:"Arahkan ke halaman alat ini di Adwatak"},{name:"Masukkan data Anda",text:"Isi kolom yang diperlukan"},{name:"Dapatkan hasil",text:"Klik tombol hitung atau buat"},{name:"Gunakan atau bagikan",text:"Salin, unduh, atau bagikan hasilnya"}],"kurang dari satu menit","id")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
-      <Breadcrumb lang="id" category="Alat Lainnya" categorySlug="tools" toolName="Gambar ke Teks OCR" />
+      <StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Alat Lainnya","url":"https://adwatak.cloud/id/category/daily"},{"name":"Gambar ke Teks (OCR)","url":"https://adwatak.cloud/id/tools/image-to-text"}])} /><Breadcrumb lang="id" category="Alat Lainnya" categorySlug="daily" toolName="Gambar ke Teks OCR" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">👁️ OCR Gambar ke Teks</h1>
         <p className="text-sm text-gray-500 mb-6">Extract text from images using AI — faster and more accurate than traditional OCR</p>

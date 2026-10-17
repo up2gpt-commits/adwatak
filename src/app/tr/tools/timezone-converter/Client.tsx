@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
@@ -37,7 +37,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("Saat Dilimi Dönüştürücü", "Dünyadaki saat dilimleri arasında zaman dönüşümü yapın — ücretsiz", "https://adwatak.cloud/tr/tools/timezone-converter", "tr", "Converters")} />
       <StructuredData data={breadcrumbSchema([{ name: "Ana Sayfa", url: "https://adwatak.cloud/tr" }, { name: "Dönüştürücüler", url: "https://adwatak.cloud/tr/tools" }, { name: "Saat Dilimi Dönüştürücü", url: "https://adwatak.cloud/tr/tools/timezone-converter" }])} />
-      <Breadcrumb lang="tr" category="Dönüştürücüler" categorySlug="tools" toolName="Saat Dilimi Dönüştürücü" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="tr" category="Dönüştürücüler" categorySlug="tools" toolName="Saat Dilimi Dönüştürücü" />
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">🌍 Saat Dilimi Dönüştürücü</h1>
         <p className="text-gray-600 mb-6">İki saat dilimi arasında anında dönüşüm</p>

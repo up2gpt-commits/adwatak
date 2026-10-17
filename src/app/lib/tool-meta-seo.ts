@@ -1,6 +1,57 @@
 import { TOOLS_META } from "./tool-metadata";
 import { getToolSeoDescription, getToolSeoTitle } from "./tool-seo";
 
+/** Strip tags/entities and collapse whitespace. */
+function plain(text: string): string {
+  return (text || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Cut at a word boundary. `ellipsis=false` is used for <title> text: Google renders the
+ * title verbatim, and a stray "…" in the middle of a SERP title looks auto-generated.
+ */
+function clipWords(text: string, max: number, tidy = false, ellipsis = true): string {
+  const t = plain(text);
+  if (t.length <= max) return t;
+  const cut = t.slice(0, ellipsis ? Math.max(1, max - 1) : max);
+  const sp = cut.lastIndexOf(" ");
+  let out = sp > max * 0.5 ? cut.slice(0, sp) : cut;
+  if (tidy) {
+    out = out.replace(/[.,;:،؛—–-]+$/, "");
+    // never end a title on a dangling connector ("احسب القسط الشهري و" / "for the")
+    const dangling = /\s+(?:و|أو|في|من|إلى|على|عن|مع|ثم|the|a|an|and|or|of|with|for|to|in|on|dan|atau|dan|ve|ile|de|du|des|et|le|la|les)$/i;
+    for (let i = 0; i < 2; i++) out = out.replace(dangling, "");
+  }
+  const trimmed = out.trim();
+  return ellipsis ? `${trimmed}…` : trimmed;
+}
+
+/**
+ * Build the title that the root layout will render as `{title} — {brand}`.
+ *
+ * Two failure modes are fixed here, both measured on the live site:
+ *   - 20 tools rendered titles over 60 chars (cut off in the SERP)
+ *   - 210 tools rendered titles under 30 chars ("Tool — Adwatak"), which Google
+ *     rewrites by pulling arbitrary page text. Those get enriched with the tool's
+ *     real localized description instead.
+ */
+export function buildToolSerpTitle(core: string, desc: string, brand: string, min = 30, max = 60): string {
+  const suffix = ` — ${brand}`;
+  const t = plain(core);
+  if ((t + suffix).length > max) return clipWords(t, max - suffix.length, true, false);
+  if ((t + suffix).length < min && desc) {
+    const room = max - suffix.length - t.length - 3;
+    const extra = clipWords(desc, room, true, false);
+    if (extra.length >= 8) return `${t} — ${extra}`;
+  }
+  return t;
+}
+
 /**
  * Generate Next.js Metadata for a tool page
  */
@@ -13,9 +64,11 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
   // لقب/وصف مُحسَّن SEO من سجل tool-seo، مع الرجوع للاسم والوصف الافتراضيين
   const seoTitle = getToolSeoTitle(slug, lang);
   const seoDesc = getToolSeoDescription(slug, lang);
-  // Don't append site name — root layout template adds "%s — أدواتك" automatically
-  const title = seoTitle ?? name;
-  const metaDesc = seoDesc ?? desc;
+  const brand = lang === "ar" ? "أدواتك" : "Adwatak";
+  // The root layout template appends " — أدواتك" to whatever we return here, so the
+  // 30–60 character window is enforced against the final rendered title.
+  const title = buildToolSerpTitle(seoTitle ?? name, desc, brand);
+  const metaDesc = plain(seoDesc ?? desc);
   const canonical = lang === "ar"
     ? `https://adwatak.cloud/tools/${slug}`
     : lang === "tr"
@@ -28,7 +81,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
 
   return {
     title,
-    description: metaDesc.substring(0, 160),
+    description: clipWords(metaDesc, 158, true),
     alternates: {
       canonical,
       languages: {
@@ -42,7 +95,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
     },
     openGraph: {
       title,
-      description: metaDesc.substring(0, 200),
+      description: clipWords(metaDesc, 200, true),
       url: canonical,
       siteName: lang === "ar" ? "أدواتك" : "Adwatak",
       locale: lang === "ar" ? "ar_SA" : lang === "tr" ? "tr_TR" : lang === "id" ? "id_ID" : lang === "fr" ? "fr_FR" : "en_US",
@@ -67,7 +120,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
     twitter: {
       card: "summary_large_image" as const,
       title,
-      description: metaDesc.substring(0, 200),
+      description: clipWords(metaDesc, 200, true),
       images: [
         lang === "ar"
           ? `https://adwatak.cloud/og/${slug}`

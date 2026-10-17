@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/converters"
     },
   },
-  title: "Converters",
+  title: "Convert Date, Currency, Units & Temperature — Free Online Tools",
   description: "PDF merge, image to PDF, unit converter, color converter. All converters work in your browser.",
 };
 
@@ -28,8 +28,91 @@ const tools = [
 ];
 
 export default function ConvertersCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adwatak.cloud/en" },
+      { "@type": "ListItem", "position": 2, "name": "Converters", "item": "https://adwatak.cloud/en/category/converters" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Converters",
+    numberOfItems: 9,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "PDF Merger",
+              "url": "https://adwatak.cloud/en/tools/pdf-merger"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Image to PDF",
+              "url": "https://adwatak.cloud/en/tools/image-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Unit Converter",
+              "url": "https://adwatak.cloud/en/tools/unit-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Color Converter",
+              "url": "https://adwatak.cloud/en/tools/color-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Hijri ↔ Gregorian Converter",
+              "url": "https://adwatak.cloud/en/tools/hijri-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Currency Converter",
+              "url": "https://adwatak.cloud/en/tools/currency-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Pixel Converter",
+              "url": "https://adwatak.cloud/en/tools/pixel-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Temperature Converter",
+              "url": "https://adwatak.cloud/en/tools/temperature-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Timezone Converter",
+              "url": "https://adwatak.cloud/en/tools/timezone-converter"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/en" className="hover:text-blue-600">Home</a>
+        <span>›</span>
+        <span className="text-gray-700">Converters</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🔄 Converters</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Convert files, units, and colors — all in your browser.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

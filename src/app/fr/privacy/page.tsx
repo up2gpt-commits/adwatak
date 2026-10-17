@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Politique de Confidentialité",
+  title: "Politique de Confidentialité — Comment Adwatak Protège Vos Données Personnelles",
   description:
     "Politique de confidentialité d'Adwatak — comment nous traitons vos données, les informations que nous collectons et vos droits en tant qu'utilisateur.",
   alternates: {
@@ -19,8 +19,25 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://adwatak.cloud/fr" },
+      { "@type": "ListItem", "position": 2, "name": "Politique de confidentialité", "item": "https://adwatak.cloud/fr/privacy" },
+    ],
+  };
   return (
     <div className="max-w-4xl mx-auto">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/fr" className="hover:text-blue-600">Accueil</a>
+        <span>›</span>
+        <span className="text-gray-700">Politique de confidentialité</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="bg-white rounded-2xl p-8 border border-gray-100 mb-6 shadow-sm">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Politique de confidentialité</h1>
         <p className="text-gray-400 text-sm mb-6">Dernière mise à jour : mai 2026</p>

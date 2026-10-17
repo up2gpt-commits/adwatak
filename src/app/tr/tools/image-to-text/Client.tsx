@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useCallback } from "react";
-import StructuredData, { speakableSchema, toolSchema, faqSchema,howToSchema } from "../../../components/StructuredData";
+import StructuredData, { speakableSchema, toolSchema, faqSchema, howToSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";
@@ -154,7 +154,7 @@ export default function Client() {
       <StructuredData data={howToSchema("Bu aracı nasıl kullanırım", "Tarayıcınızda çalışan ücretsiz araç. Kayıt gerektirmez.", [{name:"Aracı açın",text:"Adwatak sitesinde bu araç sayfasına gidin"},{name:"Verilerinizi girin",text:"Gerekli alanları doldurun"},{name:"Sonuç alın",text:"Hesapla veya oluştur butonuna tıklayın"},{name:"Kullanın veya paylaşın",text:"Sonucu kopyalayın, indirin veya paylaşın"}],"bir dakikadan az","tr")} />
       {/* GEO: Speakable — AI/ses motorlari */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
-      <Breadcrumb lang="tr" category="Diğer Araçlar" categorySlug="tools" toolName="Goruntuden Metin" />
+      <StructuredData data={breadcrumbSchema([{"name":"Ana Sayfa","url":"https://adwatak.cloud/tr"},{"name":"Diğer Araçlar","url":"https://adwatak.cloud/tr/category/daily"},{"name":"Görselden Metin (OCR)","url":"https://adwatak.cloud/tr/tools/image-to-text"}])} /><Breadcrumb lang="tr" category="Diğer Araçlar" categorySlug="daily" toolName="Goruntuden Metin" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">👁️ Görüntüden Metin OCR</h1>
         <p className="text-sm text-gray-500 mb-6">Yapay zeka ile görüntülerden metin çıkarın — geleneksel OCR'dan daha hızlı ve daha doğru</p>

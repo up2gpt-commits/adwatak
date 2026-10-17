@@ -1,5 +1,5 @@
 "use client";import { useState, useRef } from "react";
-import StructuredData,{toolSchema,faqSchema,breadcrumbSchema, speakableSchema,howToSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema, speakableSchema, howToSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";
 const faqs=[
@@ -45,7 +45,7 @@ return(<div className="max-w-[760px] mx-auto">
       <StructuredData data={howToSchema("Comment utiliser cet outil", "Outil gratuit en ligne. Fonctionne dans votre navigateur. Aucune inscription requise.", [{name:"Ouvrir l'outil",text:"Navigate to this tool page on Adwatak"},{name:"Entrez vos données",text:"Remplissez les champs requis"},{name:"Obtenez les résultats",text:"Cliquez sur le bouton Calculer ou Générer"},{name:"Utilisez ou partagez",text:"Copiez, téléchargez ou partagez les résultats"}],"moins d'une minute","fr")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
-<Breadcrumb lang="fr" category="Autres" categorySlug="image" toolName="Redimensionneur d'image"/>
+<StructuredData data={breadcrumbSchema([{"name":"Accueil","url":"https://adwatak.cloud/fr"},{"name":"Autres","url":"https://adwatak.cloud/fr/category/daily"},{"name":"Redimensionneur Image","url":"https://adwatak.cloud/fr/tools/image-resizer"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="fr" category="Autres" categorySlug="image" toolName="Redimensionneur d'image"/>
 <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
 <h1 className="text-2xl font-extrabold mb-1">🖼️ Redimensionneur Image</h1><p className="text-sm text-gray-500 mb-6">Redimensionnez vos images en ligne</p>
 <input type="file" accept="image/*" onChange={handleImage} className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 mb-4" />

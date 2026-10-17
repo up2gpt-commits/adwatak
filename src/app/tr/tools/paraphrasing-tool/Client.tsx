@@ -1,5 +1,5 @@
 "use client";import { useState } from "react";
-import StructuredData,{toolSchema,faqSchema,breadcrumbSchema, speakableSchema,howToSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema, speakableSchema, howToSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";
 const faqs=[
@@ -43,7 +43,7 @@ return(<div className="max-w-[760px] mx-auto">
       <StructuredData data={howToSchema("Bu aracı nasıl kullanırım", "Tarayıcınızda çalışan ücretsiz araç. Kayıt gerektirmez.", [{name:"Aracı açın",text:"Adwatak sitesinde bu araç sayfasına gidin"},{name:"Verilerinizi girin",text:"Gerekli alanları doldurun"},{name:"Sonuç alın",text:"Hesapla veya oluştur butonuna tıklayın"},{name:"Kullanın veya paylaşın",text:"Sonucu kopyalayın, indirin veya paylaşın"}],"bir dakikadan az","tr")} />
       {/* GEO: Speakable — AI/ses motorlari */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
-<Breadcrumb lang="tr" category="Metin Araçları" categorySlug="text" toolName="Metin Yeniden Yazma Aracı"/>
+<StructuredData data={breadcrumbSchema([{"name":"Ana Sayfa","url":"https://adwatak.cloud/tr"},{"name":"Metin Araçları","url":"https://adwatak.cloud/tr/category/text"},{"name":"Paraphrase Aracı","url":"https://adwatak.cloud/tr/tools/paraphrasing-tool"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="tr" category="Metin Araçları" categorySlug="text" toolName="Metin Yeniden Yazma Aracı"/>
 <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
 <h1 className="text-2xl font-extrabold mb-1">✏️ Metin Yeniden Yazma Aracı</h1><p className="text-sm text-gray-500 mb-6">Metni orijinal anlamını koruyarak yeni bir tarzda yeniden yazın</p>
 <textarea value={text} onChange={(e)=>setText(e.target.value)} className="w-full h-[180px] p-4 border-2 border-gray-200 rounded-xl text-base outline-none font-inherit resize-y" placeholder="Yeniden yazılacak metni yapıştırın..." />

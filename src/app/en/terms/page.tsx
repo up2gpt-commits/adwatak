@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
+  title: "Terms of Service — Rules and Conditions for Using Adwatak Free Tools",
   description:
     "Terms and conditions for using Adwatak platform — please read these terms before using our website.",
   alternates: {
@@ -19,8 +19,25 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adwatak.cloud/en" },
+      { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://adwatak.cloud/en/terms" },
+    ],
+  };
   return (
     <div className="max-w-4xl mx-auto">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/en" className="hover:text-blue-600">Home</a>
+        <span>›</span>
+        <span className="text-gray-700">Terms of Service</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="bg-white rounded-2xl p-8 border border-gray-100 mb-6 shadow-sm">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Terms of Service</h1>
         <p className="text-sm text-gray-400 mb-6">Last updated: June 2026</p>

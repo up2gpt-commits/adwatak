@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
@@ -38,7 +38,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("Convertisseur de Fuseaux Horaires", "Convertissez l'heure entre fuseaux horaires dans le monde — gratuit", "https://adwatak.cloud/fr/tools/timezone-converter", "fr", "Converters")} />
       <StructuredData data={breadcrumbSchema([{ name: "Accueil", url: "https://adwatak.cloud/fr" }, { name: "Convertisseurs", url: "https://adwatak.cloud/fr/tools" }, { name: "Convertisseur de Fuseaux Horaires", url: "https://adwatak.cloud/fr/tools/timezone-converter" }])} />
-      <Breadcrumb lang="fr" category="Convertisseurs" categorySlug="tools" toolName="Convertisseur de Fuseaux Horaires" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="fr" category="Convertisseurs" categorySlug="tools" toolName="Convertisseur de Fuseaux Horaires" />
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">🌍 Convertisseur de Fuseaux Horaires</h1>
         <p className="text-gray-600 mb-6">Convertissez l'heure entre deux fuseaux horaires instantanément</p>

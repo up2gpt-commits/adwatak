@@ -100,7 +100,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("Ideal Weight Calculator", "Calculate your ideal body weight using Devine, Robinson, Miller, and Hamwi formulas — free online tool", "https://adwatak.cloud/en/tools/ideal-weight", "en", "Health")} />
       <StructuredData data={breadcrumbSchema([{ name: "Home", url: "https://adwatak.cloud/en" }, { name: "Health Tools", url: "https://adwatak.cloud/en/tools" }, { name: "Ideal Weight Calculator", url: "https://adwatak.cloud/en/tools/ideal-weight" }])} />
-      <Breadcrumb lang="en" category="Health Tools" categorySlug="tools" toolName="Ideal Weight Calculator" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="en" category="Health Tools" categorySlug="tools" toolName="Ideal Weight Calculator" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">⚖️ Ideal Weight Calculator</h1>

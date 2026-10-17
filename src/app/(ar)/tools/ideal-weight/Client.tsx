@@ -91,7 +91,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("حاسبة الوزن المثالي", "احسب وزنك المثالي باستخدام معادلات ديفين، روبنسون، ميلر، وهامفي — أداة مجانية", "https://adwatak.cloud/tools/ideal-weight", "ar", "Health")} />
       <StructuredData data={breadcrumbSchema([{ name: "الرئيسية", url: "https://adwatak.cloud" }, { name: "أدوات الصحة", url: "https://adwatak.cloud/tools" }, { name: "حاسبة الوزن المثالي", url: "https://adwatak.cloud/tools/ideal-weight" }])} />
-      <Breadcrumb lang="ar" category="أدوات الصحة" categorySlug="tools" toolName="حاسبة الوزن المثالي" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="ar" category="أدوات الصحة" categorySlug="tools" toolName="حاسبة الوزن المثالي" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">⚖️ حاسبة الوزن المثالي</h1>

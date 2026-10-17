@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Dönüştürücüler",
+  title: "Tarih, Döviz, Birim ve Sıcaklık Dönüştürücü — Ücretsiz",
   description: "Ücretsiz dönüştürücüler: döviz, birim, renk, Hicri tarih, yaş hesaplama",
 };
 
@@ -29,8 +29,85 @@ const tools = [
 ];
 
 export default function ConvertersCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://adwatak.cloud/tr" },
+      { "@type": "ListItem", "position": 2, "name": "Dönüştürücüler", "item": "https://adwatak.cloud/tr/category/converters" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Dönüştürücüler",
+    numberOfItems: 8,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Döviz Çevirici",
+              "url": "https://adwatak.cloud/tr/tools/currency-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Birim Çevirici",
+              "url": "https://adwatak.cloud/tr/tools/unit-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Renk Çevirici",
+              "url": "https://adwatak.cloud/tr/tools/color-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Hicri Tarih Çevirici",
+              "url": "https://adwatak.cloud/tr/tools/hijri-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Yaş Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/age-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Piksel Dönüştürücü",
+              "url": "https://adwatak.cloud/tr/tools/pixel-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Sıcaklık Dönüştürücü",
+              "url": "https://adwatak.cloud/tr/tools/temperature-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Saat Dilimi Dönüştürücü",
+              "url": "https://adwatak.cloud/tr/tools/timezone-converter"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/tr" className="hover:text-blue-600">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-700">Dönüştürücüler</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>💱 Dönüştürücüler</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz dönüştürücüler: döviz, birim, renk, Hicri tarih, yaş hesaplama</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -74,7 +74,7 @@ export default function ClientEn(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Date Duration Calculator","Calculate duration between two dates","https://adwatak.cloud/id/tools/date-duration","en","Alat Harian")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="id" category="Kalkulator Keuangan" categorySlug="tools" toolName="Kalkulator Durasi Tanggal"/>
+    <StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Kalkulator Keuangan","url":"https://adwatak.cloud/id/category/calculators"},{"name":"Kalkulator Durasi Tanggal","url":"https://adwatak.cloud/id/tools/date-duration"}])} /><Breadcrumb lang="id" category="Kalkulator Keuangan" categorySlug="calculators" toolName="Kalkulator Durasi Tanggal"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">📅 Kalkulator Durasi Tanggal</h1>
       <p className="text-sm text-gray-500 mb-6">Hitung hari, bulan, tahun antara dua tanggal</p>

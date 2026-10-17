@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "شروط الخدمة",
+  title: "شروط الخدمة — أحكام和使用 منصة أدواتك الإلكترونية المجانية",
   description:
     "شروط استخدام منصة أدواتك — يرجى قراءة هذه الشروط قبل استخدام الموقع.",
   alternates: {
@@ -15,8 +15,25 @@ export const metadata = {
   },
 };
 export default function TermsPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwatak.cloud/" },
+      { "@type": "ListItem", "position": 2, "name": "شروط الخدمة", "item": "https://adwatak.cloud/terms" },
+    ],
+  };
   return (
     <div style={{ maxWidth: "760px", margin: "0 auto" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/" className="hover:text-blue-600">الرئيسية</a>
+        <span>›</span>
+        <span className="text-gray-700">شروط الخدمة</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div style={{ background: "white", borderRadius: "16px", padding: "40px", border: "1px solid #e2e8f0", marginBottom: "24px" }}>
         <h1 style={{ fontSize: "1.8rem", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>شروط الخدمة</h1>
         <p style={{ color: "#94a3b8", fontSize: "0.85rem", marginBottom: "24px" }}>آخر تحديث: يونيو 2026</p>

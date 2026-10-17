@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -132,7 +132,7 @@ export default function Client(){
   return(<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("كاتب المقالات AI","كتابة مقالات كاملة بالذكاء الاصطناعي","https://adwatak.cloud/tools/ai-essay-writer","ar","Text Tools")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="ar" category="أدوات نصية" categorySlug="tools" toolName="كاتب المقالات AI"/>
+    <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"مولدات","url":"https://adwatak.cloud/category/generators"},{"name":"كاتب المقالات AI","url":"https://adwatak.cloud/tools/ai-essay-writer"}])} /><Breadcrumb lang="ar" category="أدوات نصية" categorySlug="generators" toolName="كاتب المقالات AI"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">✍️ كاتب المقالات AI</h1>
       <p className="text-sm text-gray-500 mb-6">كتابة مقالات كاملة منظمة</p>

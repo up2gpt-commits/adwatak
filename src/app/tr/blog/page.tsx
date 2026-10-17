@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllTrPosts } from "@/lib/blog-tr";
+import { buildBreadcrumbSchema } from "@/lib/blog-seo";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog — Ücretsiz Online Araç Rehberleri",
   description:
     "Finansal hesaplayıcılar, İslami araçlar ve dijital araçlar hakkında eğitici makaleler ve rehberler.",
   alternates: {
@@ -49,8 +50,22 @@ export default function TrBlogPage() {
     (p) => !TR_CONTENT_CLUSTERS.some((c) => c.categories.includes(p.category))
   );
 
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "Ana Sayfa", url: "https://adwatak.cloud/tr" },
+    { name: "Blog", url: "https://adwatak.cloud/tr/blog" },
+  ]);
+
   return (
     <div className="max-w-4xl mx-auto">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-6">
+        <Link href="/tr" className="hover:text-blue-600">Ana Sayfa</Link>
+        <span>›</span>
+        <span className="text-gray-700">Blog</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="text-center mb-10">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">📝 Blog</h1>
         <p className="text-gray-500">

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -79,7 +79,7 @@ export default function ClientEn(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Alat Enkripsi","Encrypt and decrypt text","https://adwatak.cloud/id/tools/encryption-tool","en","Alat Pengembang")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="id" category="Alat Pengembang" categorySlug="tools" toolName="Alat Enkripsi"/>
+    <StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Alat Pengembang","url":"https://adwatak.cloud/id/category/dev"},{"name":"Alat Enkripsi","url":"https://adwatak.cloud/id/tools/encryption-tool"}])} /><Breadcrumb lang="id" category="Alat Pengembang" categorySlug="dev" toolName="Alat Enkripsi"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">🔐 Alat Enkripsi</h1>
       <p className="text-sm text-gray-500 mb-6">Enkripsi dan dekripsi teks menggunakan berbagai metode</p>

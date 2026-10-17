@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Financial Calculators",
+  title: "Financial Calculators — Loans, Mortgages, VAT, Salary & More",
   description: "Free financial calculators: mortgage, loan, EMI, compound interest, profit margin, salary, VAT, gold price",
 };
 
@@ -37,8 +37,133 @@ const tools = [
 ];
 
 export default function CalculatorsCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adwatak.cloud/en" },
+      { "@type": "ListItem", "position": 2, "name": "Financial Calculators", "item": "https://adwatak.cloud/en/category/calculators" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Financial Calculators",
+    numberOfItems: 16,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Mortgage Calculator",
+              "url": "https://adwatak.cloud/en/tools/mortgage-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Loan Calculator",
+              "url": "https://adwatak.cloud/en/tools/loan-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "EMI Calculator",
+              "url": "https://adwatak.cloud/en/tools/emi-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Compound Interest",
+              "url": "https://adwatak.cloud/en/tools/compound-interest"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Profit Margin",
+              "url": "https://adwatak.cloud/en/tools/profit-margin"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "UAE Salary Calculator",
+              "url": "https://adwatak.cloud/en/tools/uae-salary-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Saudi Salary Calculator",
+              "url": "https://adwatak.cloud/en/tools/saudi-salary-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Salary Calculator",
+              "url": "https://adwatak.cloud/en/tools/salary-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Gold & Currency Prices Today",
+              "url": "https://adwatak.cloud/en/tools/gold-and-currency-prices"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Installment Calculator",
+              "url": "https://adwatak.cloud/en/tools/installment-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "VAT Calculator",
+              "url": "https://adwatak.cloud/en/tools/vat-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Gold Calculator",
+              "url": "https://adwatak.cloud/en/tools/gold-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Car Installment Calculator",
+              "url": "https://adwatak.cloud/en/tools/car-installment"
+        },
+        {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Date Duration Calculator",
+              "url": "https://adwatak.cloud/en/tools/date-duration"
+        },
+        {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Ideal Weight Calculator",
+              "url": "https://adwatak.cloud/en/tools/ideal-weight"
+        },
+        {
+              "@type": "ListItem",
+              "position": 16,
+              "name": "Percentage Calculator",
+              "url": "https://adwatak.cloud/en/tools/percentage-calculator"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/en" className="hover:text-blue-600">Home</a>
+        <span>›</span>
+        <span className="text-gray-700">Financial Calculators</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>💰 Financial Calculators</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Free calculators for loans, mortgages, investments, and personal finance.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

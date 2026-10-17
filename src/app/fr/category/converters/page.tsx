@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/converters"
     },
   },
-  title: "Convertisseurs",
+  title: "Convertisseurs de Date, Devise, Unités et Température — Gratuit",
   description: "Convertissez des fichiers et des unités — PDF, images, devises et mesures.",
 };
 
@@ -28,8 +28,91 @@ const tools = [
 ];
 
 export default function ConvertersCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://adwatak.cloud/fr" },
+      { "@type": "ListItem", "position": 2, "name": "Convertisseurs", "item": "https://adwatak.cloud/fr/category/converters" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Convertisseurs",
+    numberOfItems: 9,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Fusionneur PDF",
+              "url": "https://adwatak.cloud/fr/tools/pdf-merger"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Image en PDF",
+              "url": "https://adwatak.cloud/fr/tools/image-to-pdf"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Convertisseur d'Unités",
+              "url": "https://adwatak.cloud/fr/tools/unit-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Convertisseur de Couleurs",
+              "url": "https://adwatak.cloud/fr/tools/color-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Convertisseur Hijri",
+              "url": "https://adwatak.cloud/fr/tools/hijri-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Convertisseur de Devises",
+              "url": "https://adwatak.cloud/fr/tools/currency-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Convertisseur Pixel",
+              "url": "https://adwatak.cloud/fr/tools/pixel-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Convertisseur Température",
+              "url": "https://adwatak.cloud/fr/tools/temperature-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Convertisseur Fuseau Horaire",
+              "url": "https://adwatak.cloud/fr/tools/timezone-converter"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/fr" className="hover:text-blue-600">Accueil</a>
+        <span>›</span>
+        <span className="text-gray-700">Convertisseurs</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Convertisseurs</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Convertissez des fichiers et des unités — PDF, images, devises et mesures.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

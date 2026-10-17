@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
@@ -68,7 +68,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("Timezone Converter", "Convert time between time zones worldwide — free online timezone converter", "https://adwatak.cloud/en/tools/timezone-converter", "en", "Converters")} />
       <StructuredData data={breadcrumbSchema([{ name: "Home", url: "https://adwatak.cloud/en" }, { name: "Converters", url: "https://adwatak.cloud/en/tools" }, { name: "Timezone Converter", url: "https://adwatak.cloud/en/tools/timezone-converter" }])} />
-      <Breadcrumb lang="en" category="Converters" categorySlug="tools" toolName="Timezone Converter" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="en" category="Converters" categorySlug="tools" toolName="Timezone Converter" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">🌍 Timezone Converter</h1>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllFRPosts } from "@/lib/blog-fr";
+import { buildBreadcrumbSchema } from "@/lib/blog-seo";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog — Guides et astuces outils en ligne gratuits",
   description:
     "Articles et guides éducatifs sur les calculateurs financiers, les outils islamiques et les outils numériques.",
   alternates: {
@@ -50,8 +51,22 @@ export default function FrBlogPage() {
     (p) => !EN_CONTENT_CLUSTERS.some((c) => c.categories.includes(p.category))
   );
 
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "Accueil", url: "https://adwatak.cloud/fr" },
+    { name: "Blog", url: "https://adwatak.cloud/fr/blog" },
+  ]);
+
   return (
     <div className="max-w-4xl mx-auto">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-6">
+        <Link href="/fr" className="hover:text-blue-600">Accueil</Link>
+        <span>›</span>
+        <span className="text-gray-700">Blog</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="text-center mb-10">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">📝 Blog</h1>
         <p className="text-gray-500">

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -40,7 +40,7 @@ export default function Client(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("محول درجة الحرارة","تحويل بين Celsius و Fahrenheit و Kelvin","https://adwatak.cloud/tools/temperature-converter","ar","Converters")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="ar" category="محولات" categorySlug="tools" toolName="محول درجة الحرارة"/>
+    <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"محولات","url":"https://adwatak.cloud/category/converters"},{"name":"محول درجة الحرارة","url":"https://adwatak.cloud/tools/temperature-converter"}])} /><Breadcrumb lang="ar" category="محولات" categorySlug="converters" toolName="محول درجة الحرارة"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">🌡️ محول درجة الحرارة</h1>
       <p className="text-sm text-gray-500 mb-6">تحويل بين Celsius و Fahrenheit و Kelvin</p>

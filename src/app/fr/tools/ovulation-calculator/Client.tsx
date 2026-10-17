@@ -1,4 +1,5 @@
 "use client";
+import StructuredData, { breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import { useState, useMemo } from "react";
 import SEOContent from "../../../components/SEOContent";
 import FAQSection from "../../../components/FAQSection";
@@ -180,7 +181,7 @@ export default function OvulationCalculator() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6">
-      <Breadcrumb category="Autres" categorySlug="daily" toolName="Calculateur d'Ovulation" />
+      <StructuredData data={breadcrumbSchema([{"name":"Accueil","url":"https://adwatak.cloud/fr"},{"name":"Autres","url":"https://adwatak.cloud/fr/category/daily"},{"name":"Calculateur d'Ovulation","url":"https://adwatak.cloud/fr/tools/ovulation-calculator"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb category="Autres" categorySlug="daily" toolName="Calculateur d'Ovulation" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">💡 Calculateur d'Ovulation</h1>

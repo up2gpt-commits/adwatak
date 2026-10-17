@@ -3,37 +3,14 @@ import { notFound } from "next/navigation";
 import { getEnPostBySlug, getAllEnPosts } from "@/lib/blog-en";
 import { blogAlternates } from "@/lib/blog-alternates";
 
+import { extractFaqFromHtml, buildFaqSchema, buildBreadcrumbSchema, fitSerpTitle, fitMetaDescription } from "@/lib/blog-seo";
+import { withBlogExtra } from "@/lib/blog-extra";
 export async function generateStaticParams() {
   const posts = getAllEnPosts();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-/** Extract FAQ pairs from blog post HTML content */
-function extractFaqFromHtml(html: string): { question: string; answer: string }[] {
-  const faqs: { question: string; answer: string }[] = [];
-  const faqRegex = /<h3[^>]*>([^<]+)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
-  let match;
-  while ((match = faqRegex.exec(html)) !== null) {
-    const question = match[1].trim();
-    const answer = match[2].trim().replace(/<[^>]*>/g, "").trim();
-    if (question && answer) {
-      faqs.push({ question, answer });
-    }
-  }
-  return faqs;
-}
 
-function buildFaqSchema(faqs: { question: string; answer: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
-}
 
 export async function generateMetadata({
   params,
@@ -45,12 +22,12 @@ export async function generateMetadata({
   if (!post) return { title: "Post Not Found" };
   const baseUrl = "https://adwatak.cloud";
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: { absolute: fitSerpTitle(post.title, "Adwatak") },
+    description: fitMetaDescription(post.excerpt),
     alternates: { canonical: `${baseUrl}/en/blog/${slug}`, languages: blogAlternates(slug) },
     openGraph: {
       title: post.title,
-      description: post.excerpt,
+      description: fitMetaDescription(post.excerpt),
       url: `${baseUrl}/en/blog/${slug}`,
       type: "article",
       siteName: "Adwatak",
@@ -60,7 +37,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: post.title,
-      description: post.excerpt,
+      description: fitMetaDescription(post.excerpt),
       images: [slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/en.jpg` : `${baseUrl}/og-en.png`],
     },
   };
@@ -85,7 +62,7 @@ export default async function EnBlogPost({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.excerpt,
+    description: fitMetaDescription(post.excerpt),
     url: `https://adwatak.cloud/en/blog/${slug}`,
     datePublished: post.date,
     dateModified: post.date,
@@ -94,9 +71,15 @@ export default async function EnBlogPost({
     image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/en.jpg" : "https://adwatak.cloud/og-en.png",
   };
 
-  const faqs = extractFaqFromHtml(post.content);
+  const bodyHtml = withBlogExtra(post.content, slug, "en");
+  const faqs = extractFaqFromHtml(bodyHtml);
   const faqSchema = faqs.length >= 3 ? buildFaqSchema(faqs) : null;
 
+  const breadcrumbJsonLd = buildBreadcrumbSchema([
+    { name: "Home", url: "https://adwatak.cloud/en" },
+    { name: "Blog", url: "https://adwatak.cloud/en/blog" },
+    { name: post.title, url: `https://adwatak.cloud/en/blog/${slug}` },
+  ]);
   return (
     <div className="max-w-3xl mx-auto">
       <script
@@ -109,6 +92,10 @@ export default async function EnBlogPost({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-500 mb-6">
         <Link href="/en" className="hover:text-blue-600">
@@ -146,7 +133,7 @@ export default async function EnBlogPost({
 
         <div
           className="prose prose-lg max-w-none text-gray-700 leading-loose"
-          dangerouslySetInnerHTML={{ __html: post.content }}
+          dangerouslySetInnerHTML={{ __html: bodyHtml }}
         />
       </article>
 

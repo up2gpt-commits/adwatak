@@ -1,7 +1,7 @@
 import TermsPage from "@/app/(ar)/terms/page";
 
 export const metadata = {
-  title: "Ketentuan Layanan",
+  title: "Ketentuan Layanan — Syarat dan Ketentuan Menggunakan Alat Gratis Adwatak",
   description:
     "Ketentuan penggunaan platform Adwatak — harap baca ketentuan ini sebelum menggunakan situs.",
   alternates: {
@@ -17,6 +17,28 @@ export const metadata = {
   },
 };
 
-export default function Page() {
-  return <TermsPage />;
+export default function Page() {  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://adwatak.cloud/id" },
+      { "@type": "ListItem", "position": 2, "name": "Ketentuan Layanan", "item": "https://adwatak.cloud/id/terms" },
+    ],
+  };
+
+  return (
+    <>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/id" className="hover:text-blue-600">Beranda</a>
+        <span>›</span>
+        <span className="text-gray-700">Ketentuan Layanan</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <TermsPage />
+    </>
+
+  );
 }

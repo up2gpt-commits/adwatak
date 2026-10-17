@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  turbopack: {
-    root: "/home/ops123/adwatak",
-  },
   async redirects() {
     return [
       // ── Singular /tool/* → plural /tools/* (catch SEO 404s from external links) ──

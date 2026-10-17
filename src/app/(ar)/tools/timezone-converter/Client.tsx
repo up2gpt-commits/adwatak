@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
@@ -59,7 +59,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("محول المناطق الزمنية", "حول الوقت بين المناطق الزمنية حول العالم — أداة مجانية", "https://adwatak.cloud/tools/timezone-converter", "ar", "Converters")} />
       <StructuredData data={breadcrumbSchema([{ name: "الرئيسية", url: "https://adwatak.cloud" }, { name: "محولات", url: "https://adwatak.cloud/tools" }, { name: "محول المناطق الزمنية", url: "https://adwatak.cloud/tools/timezone-converter" }])} />
-      <Breadcrumb lang="ar" category="محولات" categorySlug="tools" toolName="محول المناطق الزمنية" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="ar" category="محولات" categorySlug="tools" toolName="محول المناطق الزمنية" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">🌍 محول المناطق الزمنية</h1>

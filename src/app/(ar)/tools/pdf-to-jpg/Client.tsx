@@ -1,4 +1,5 @@
 "use client";
+import StructuredData, { breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import { useState, useRef, useCallback } from "react";
 import SEOContent from "../../../components/SEOContent";
 import FAQSection from "../../../components/FAQSection";
@@ -190,7 +191,7 @@ export default function PdfToJpg() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6">
-      <Breadcrumb category="أدوات PDF" categorySlug="pdf" toolName="تحويل PDF إلى صور" />
+      <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"أدوات PDF","url":"https://adwatak.cloud/category/daily"},{"name":"تحويل PDF إلى صور","url":"https://adwatak.cloud/tools/pdf-to-jpg"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb category="أدوات PDF" categorySlug="pdf" toolName="تحويل PDF إلى صور" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🖼️ تحويل PDF إلى صور (JPG/PNG)</h1>

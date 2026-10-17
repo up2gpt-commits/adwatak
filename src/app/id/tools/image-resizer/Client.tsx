@@ -1,5 +1,5 @@
 "use client";import { useState, useRef } from "react";
-import StructuredData,{toolSchema,faqSchema,breadcrumbSchema, speakableSchema,howToSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema, speakableSchema, howToSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";
 const faqs = [
@@ -45,7 +45,7 @@ return(<div className="max-w-[760px] mx-auto">
       <StructuredData data={howToSchema("How to use this tool", "Alat online gratis. Bekerja langsung di browser Anda. Tanpa registrasi.", [{name:"Buka alat",text:"Arahkan ke halaman alat ini di Adwatak"},{name:"Masukkan data Anda",text:"Isi kolom yang diperlukan"},{name:"Dapatkan hasil",text:"Klik tombol hitung atau hasilkan"},{name:"Gunakan atau bagikan",text:"Salin, unduh, atau bagikan hasilnya"}],"less than a minute","id")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
-<Breadcrumb lang="id" category="Alat Lainnya" categorySlug="image" toolName="Pengubah Ukuran Gambar"/>
+<StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Alat Lainnya","url":"https://adwatak.cloud/id/category/daily"},{"name":"Pengubah Ukuran Gambar","url":"https://adwatak.cloud/id/tools/image-resizer"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="id" category="Alat Lainnya" categorySlug="image" toolName="Pengubah Ukuran Gambar"/>
 <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
 <h1 className="text-2xl font-extrabold mb-1">🖼️ Pengubah Ukuran Gambar</h1><p className="text-sm text-gray-500 mb-6">Ubah dimensi gambar — di browser Anda, tanpa unggahan server</p>
 <input type="file" accept="image/*" onChange={handleImage} className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 mb-4" />

@@ -1,54 +1,96 @@
 import type { Metadata } from "next";
+import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
-    alternates: {
-      canonical: "https://adwatak.cloud/tr/category/dev",
-      languages: {
-        "ar": "https://adwatak.cloud/category/dev",
-        "en": "https://adwatak.cloud/en/category/dev",
-        "tr": "https://adwatak.cloud/tr/category/dev",
-        "id": "https://adwatak.cloud/id/category/dev",
-        "fr": "https://adwatak.cloud/fr/category/dev",
-        "x-default": "https://adwatak.cloud/category/dev"
-      },
-    },
-
-  title: "Geliştirici Araçları",
-  description: "Ücretsiz geliştirici araçları: JSON, Base64, hash, SEO, CSS, Markdown, IP",
+  title: "Geliştirici Araçları — Web Geliştirme ve Kodlama",
+  description: "Ücretsiz geliştirici araçları: JSON Formatter, Base64 Encoder, Hash Generator, CSS Minifier, Markdown Editor, IP Lookup, URL Encoder, SEO Audit, Anahtar Kelime Arama ve SEO İçerik Üretici.",
+  alternates: { canonical: "https://adwatak.cloud/tr/category/dev", languages: categoryAlternates("dev") },
 };
 
 const tools = [
-  { title: "JSON Biçimlendirici", icon: "📋", href: "/tr/tools/json-formatter", desc: "JSON biçimlendirme ve doğrulama" },
-  { title: "Base64 Kodlayıcı", icon: "📦", href: "/tr/tools/base64-encoder", desc: "Base64 kodlama/kod çözme" },
-  { title: "Hash Oluşturucu", icon: "🔑", href: "/tr/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512" },
-  { title: "SEO Denetim", icon: "🔍", href: "/tr/tools/seo-audit", desc: "Ücretsiz SEO analizi" },
-  { title: "CSS Küçültücü", icon: "🎨", href: "/tr/tools/css-minifier", desc: "CSS küçültme/biçimlendirme" },
-  { title: "Markdown Düzenleyici", icon: "📝", href: "/tr/tools/markdown-editor", desc: "Canlı önizlemeli Markdown" },
-  { title: "IP Sorgulama", icon: "🌐", href: "/tr/tools/ip-lookup", desc: "IP adresi bilgisi" },
-  { title: "Şifreleme Aracı", icon: "💻", href: "/tr/tools/encryption-tool", desc: "Metinleri şifreleyin ve şifresini çözün — simetrik ve güvenli şifreleme" },
-  { title: "Anahtar Kelime Araştırma Aracı", icon: "💻", href: "/tr/tools/keyword-research", desc: "Önerilen anahtar kelimeleri bulun — ücretsiz ve hızlı" },
-  { title: "URL Kodlayıcı/Kod Çözücü", icon: "💻", href: "/tr/tools/encoder", desc: "URL'leri kodlayın ve kodunu çözün — anında URL kodlama ve kod çözme" },
-  { title: "SEO İçerik Oluşturucu", icon: "💻", href: "/tr/tools/seo-content-generator", desc: "Arama motorları için optimize edilmiş içerik oluşturun — yapay zeka destekli" },
-  { title: "UUID Oluşturucu", icon: "💻", href: "/tr/tools/uuid-generator", desc: "v4 ve v7 için ücretsiz online UUID oluşturucu. Basit arayüz, anlık sonuçlar, veri depolaması yok." },
+  { title: "JSON Formatter", icon: "📋", href: "/tr/tools/json-formatter", desc: "JSON kodunu biçimlendir ve geçerliliğini kontrol et" },
+  { title: "Base64 Encoder", icon: "🔄", href: "/tr/tools/base64-encoder", desc: "Metin ve görseller için Base64 şifreleme ve çözümleme" },
+  { title: "Hash Generator", icon: "#️⃣", href: "/tr/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512 anında hash üret" },
+  { title: "CSS Minifier", icon: "🗜️", href: "/tr/tools/css-minifier", desc: "CSS kodunu tek tıkla küçült veya güzelleştir" },
+  { title: "Markdown Editor", icon: "✏️", href: "/tr/tools/markdown-editor", desc: "Markdown yaz ve canlı önizle" },
+  { title: "IP Lookup", icon: "🌐", href: "/tr/tools/ip-lookup", desc: "Herhangi bir IP adresinin coğrafi bilgisini öğren" },
+  { title: "URL Encoder", icon: "🔗", href: "/tr/tools/encoder", desc: "URL kodlama, çözme ve kaçış işlemleri" },
+  { title: "SEO Denetimi", icon: "🔍", href: "/tr/tools/seo-audit", desc: "Tam SEO analizi ve hata raporu" },
+  { title: "Anahtar Kelime Arama", icon: "🎯", href: "/tr/tools/keyword-research", desc: "SEO büyümesi için önerilen anahtar kelimeler" },
+  { title: "SEO İçerik Üretici", icon: "✨", href: "/tr/tools/seo-content-generator", desc: "Yapay zeka ile SEO uyumlu içerik oluştur" },
+  { title: "UUID Oluşturucu", icon: "🔑", href: "/tr/tools/uuid-generator", desc: "Veritabanları ve API'ler için benzersiz ID'ler" },
 ];
 
 export default function DevCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://adwatak.cloud/tr" },
+      { "@type": "ListItem", position: 2, name: "Geliştirici Araçları", item: "https://adwatak.cloud/tr/category/dev" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Geliştirici Araçları",
+    numberOfItems: 11,
+    itemListElement: tools.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.title,
+      url: `https://adwatak.cloud${t.href}`,
+    })),
+  };
   return (
-    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
-      <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📋 Geliştirici Araçları</h1>
-      <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz geliştirici araçları: JSON, Base64, hash, SEO, CSS, Markdown, IP</p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
-        {tools.map((t, i) => (
-          <a key={i} href={t.href} style={{ background: "white", borderRadius: "16px", padding: "20px", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" }}>
-            <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-              <span style={{ fontSize: "2rem" }}>{t.icon}</span>
-              <div><div style={{ fontWeight: 700, fontSize: "1rem" }}>{t.title}</div><div style={{ fontSize: "0.875rem", color: "#64748b" }}>{t.desc}</div></div>
+    <div className="max-w-[900px] mx-auto">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/tr" className="hover:text-blue-600">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-700">Geliştirici Araçları</span>
+      </nav>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+      <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
+        <a href="/tr" className="text-blue-600 no-underline">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-500">Geliştirici</span>
+      </nav>
+      <div className="bg-white rounded-2xl p-8 border border-gray-200 mb-6">
+        <h1 className="text-2xl font-extrabold text-gray-900 mb-2">💻 Geliştirici Araçları</h1>
+        <p className="text-sm text-gray-500 leading-relaxed">
+          Web geliştiricileri ve mühendisler için profesyonel ücretsiz araçlar koleksiyonu. API yanıtlarınızı düzenlemek ve doğrulamak için JSON Formatter, metin ve görselleri kodlamak için Base64 Encoder, dosya bütünlüğünü kontrol etmek için MD5 ve SHA-256 Hash Generator. CSS Minifier prodüksiyon için stilleri sıkıştırır, Markdown Editor ise gerçek zamanlı önizleme sunar. Herhangi bir IP adresinin coğrafi ve sağlayıcı bilgilerini ortaya çıkaran IP Lookup, URL kodlama ve çözme işlemlerini yapan URL Encoder dahil. Ayrıca: site analizi için SEO Denetimi, içerik stratejisi için Anahtar Kelime Arama, yapay zekalı SEO İçerik Üretici ve veritabanı/API'ler için benzersiz tanımlayıcılar sağlayan UUID Oluşturucu.
+        </p>
+      </div>
+      <div className="tools-grid">
+        {tools.map((tool) => (
+          <a key={tool.href} href={tool.href} className="tool-card">
+            <div className="tool-card-inner">
+              <span className="tool-icon">{tool.icon}</span>
+              <div>
+                <h3 className="tool-title">{tool.title}</h3>
+                <p className="tool-desc">{tool.desc}</p>
+              </div>
             </div>
           </a>
         ))}
       </div>
-      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
-        <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tüm hesaplamalar tarayıcınızda yapılır. Hiçbir veri sunucuya gönderilmez. <a href="/tr" style={{ color: "#2563eb" }}>← Ana Sayfa</a></p>
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "JSON Formatter ile JSON Validator arasındaki fark nedir?", a: "JSON Formatter kodunuzu okunabilir hale getirmek için boşluk ve girintiler ekler. JSON Validator JSON sözdiziminizin doğru olup olmadığını kontrol eder ve hataları gösterir. Aracımız her iki özelliği de tek arayüzde birleştirir." },
+          { q: "Bu araçlar hassas veriler için güvenli mi?", a: "Evet — tüm araçlar tamamen tarayıcınızda çalışır. Sunucuya hiçbir veri yüklenmez, bu nedenle bilgileriniz her zaman gizli ve güvende kalır." },
+          { q: "Büyük bir dosya için nasıl hash oluşturabilirim?", a: "Hash Generator'ü kullanın: metninizi yapıştırın veya dosya yükleyin, ardından MD5, SHA-1, SHA-256 veya SHA-512 hash'lerini anında elde edin. İndirmeleri doğrulamak ve dosyaları karşılaştırmak için faydalıdır." },
+          { q: "SEO Denetimi ne kontrol eder?", a: "SEO Denetimi, sayfanızdaki başlık, meta açıklama, heading yapısı ve bağlantılar konusunda sorunları tarar. Rapor, güçlü yönleri, zayıf noktaları ve sıralamayı iyileştirmeye yönelik eyleme geçirilebilir önerileri vurgular." },
+        ].map((faq, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{faq.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{faq.a}</div>
+          </div>
+        ))}
+      </div>
+      <div className="text-center mt-8">
+        <a href="/tr" className="text-blue-600 no-underline font-semibold">← Tüm araçlara dön</a>
       </div>
     </div>
   );

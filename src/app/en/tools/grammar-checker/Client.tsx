@@ -1,5 +1,5 @@
 "use client";import { useState } from "react";
-import StructuredData,{toolSchema,faqSchema,breadcrumbSchema, speakableSchema,howToSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema, speakableSchema, howToSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";
 const faqs=[
@@ -43,7 +43,7 @@ return(<div className="max-w-[760px] mx-auto">
       <StructuredData data={howToSchema("How to use this tool", "Free online tool. Works directly in your browser. No registration required.", [{name:"Open the tool",text:"Navigate to this tool page on Adwatak"},{name:"Enter your data",text:"Fill in the required fields"},{name:"Get results",text:"Click the calculate or generate button"},{name:"Use or share",text:"Copy, download, or share the results"}],"less than a minute","en")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
-<Breadcrumb lang="en" category="Text Tools" categorySlug="text" toolName="Grammar Checker"/>
+<StructuredData data={breadcrumbSchema([{"name":"Home","url":"https://adwatak.cloud/en"},{"name":"Text Tools","url":"https://adwatak.cloud/en/category/text"},{"name":"Grammar Checker","url":"https://adwatak.cloud/en/tools/grammar-checker"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="en" category="Text Tools" categorySlug="text" toolName="Grammar Checker"/>
 <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
 <h1 className="text-2xl font-extrabold mb-1">📝 Grammar Checker</h1>
 <p className="text-sm text-gray-500 mb-6">Check grammar, spelling, and punctuation errors</p>

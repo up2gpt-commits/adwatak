@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -46,7 +46,7 @@ export default function ClientEn(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Outil de Chiffrement","Encrypt and decrypt text","https://adwatak.cloud/fr/tools/encryption-tool","fr","Outils Développement")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="fr" category="Outils Développeur" categorySlug="tools" toolName="Outil de chiffrement"/>
+    <StructuredData data={breadcrumbSchema([{"name":"Accueil","url":"https://adwatak.cloud/fr"},{"name":"Outils Développeur","url":"https://adwatak.cloud/fr/category/dev"},{"name":"Chiffrement de Texte","url":"https://adwatak.cloud/fr/tools/encryption-tool"}])} /><Breadcrumb lang="fr" category="Outils Développeur" categorySlug="dev" toolName="Outil de chiffrement"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">🔐 Outil de Chiffrement</h1>
       <p className="text-sm text-gray-500 mb-6">Chiffrez et déchiffrez du texte en toute sécurité</p>

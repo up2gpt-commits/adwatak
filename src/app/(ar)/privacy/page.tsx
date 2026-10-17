@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "سياسة الخصوصية",
+  title: "سياسة الخصوصية — كيف نحمي بياناتكم الشخصية على منصة أدواتك",
   description: "سياسة الخصوصية لمنصة أدواتك — كيف نتعامل مع بياناتك، ما المعلومات التي نجمعها، وحقوقك كمستخدم.",
   alternates: {
     canonical: "https://adwatak.cloud/privacy",
@@ -14,8 +14,25 @@ export const metadata = {
   },
 };
 export default function PrivacyPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwatak.cloud/" },
+      { "@type": "ListItem", "position": 2, "name": "سياسة الخصوصية", "item": "https://adwatak.cloud/privacy" },
+    ],
+  };
   return (
     <div style={{ maxWidth: "760px", margin: "0 auto" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/" className="hover:text-blue-600">الرئيسية</a>
+        <span>›</span>
+        <span className="text-gray-700">سياسة الخصوصية</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div style={{ background: "white", borderRadius: "16px", padding: "40px", border: "1px solid #e2e8f0", marginBottom: "24px" }}>
         <h1 style={{ fontSize: "1.8rem", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>سياسة الخصوصية</h1>
         <p style={{ color: "#94a3b8", fontSize: "0.85rem", marginBottom: "24px" }}>آخر تحديث: مايو 2026</p>

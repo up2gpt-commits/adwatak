@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -196,7 +196,7 @@ export default function ClientTr() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("AI Essay Writer", "AI ile komple makaleler yazın", "https://adwatak.cloud/tr/tools/ai-essay-writer", "tr", "Metin Araçları")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="tr" category="Oluşturucular" categorySlug="tools" toolName="AI Essay Writer" />
+      <StructuredData data={breadcrumbSchema([{"name":"Ana Sayfa","url":"https://adwatak.cloud/tr"},{"name":"Oluşturucular","url":"https://adwatak.cloud/tr/category/generators"},{"name":"AI Makale Yazarı","url":"https://adwatak.cloud/tr/tools/ai-essay-writer"}])} /><Breadcrumb lang="tr" category="Oluşturucular" categorySlug="generators" toolName="AI Essay Writer" />
       
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">✍️ AI Makale Yazarı</h1>

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -54,7 +54,7 @@ export default function Client(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("تشفير النصوص","تشفير وفك تشفير النصوص بعدة طرق","https://adwatak.cloud/tools/encryption-tool","ar","Developer Tools")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="ar" category="أدوات مطورين" categorySlug="tools" toolName="تشفير النصوص"/>
+    <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"أدوات المطورين","url":"https://adwatak.cloud/category/dev"},{"name":"أداة التشفير","url":"https://adwatak.cloud/tools/encryption-tool"}])} /><Breadcrumb lang="ar" category="أدوات مطورين" categorySlug="dev" toolName="تشفير النصوص"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">🔐 تشفير النصوص</h1>
       <p className="text-sm text-gray-500 mb-6">تشفير وفك تشفير النصوص بأكثر من طريقة</p>

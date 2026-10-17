@@ -1,4 +1,5 @@
 "use client";
+import StructuredData, { breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import Script from "next/script";
 
@@ -2268,7 +2269,7 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
 
         {/* SEO content, FAQ, related tools */}
         <SEOContent content={seoContent} lang={locale} />
-        <FAQSection faqs={faqs} lang={locale} />
+        <StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Alat Islami","url":"https://adwatak.cloud/id/category/islamic"},{"name":"Arah Kiblat dengan Kamera — Tanpa Download","url":"https://adwatak.cloud/id/tools/qibla-camera"}])} /><StructuredData data={faqSchema(faqs)} /><FAQSection faqs={faqs} lang={locale} />
         <RelatedTools tools={relatedTools} />
         <ShareButtons lang={locale} />
       </div>

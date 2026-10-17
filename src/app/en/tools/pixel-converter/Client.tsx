@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
@@ -62,7 +62,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("Pixel Converter", "Convert pixels to cm, inches, mm, points, and picas at any DPI — free online pixel converter", "https://adwatak.cloud/en/tools/pixel-converter", "en", "Converters")} />
       <StructuredData data={breadcrumbSchema([{ name: "Home", url: "https://adwatak.cloud/en" }, { name: "Converters", url: "https://adwatak.cloud/en/tools" }, { name: "Pixel Converter", url: "https://adwatak.cloud/en/tools/pixel-converter" }])} />
-      <Breadcrumb lang="en" category="Converters" categorySlug="tools" toolName="Pixel Converter" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="en" category="Converters" categorySlug="tools" toolName="Pixel Converter" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">🔲 Pixel Converter</h1>

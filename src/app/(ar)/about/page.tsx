@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "عن الموقع",
+  title: "منصة أدواتك — كل الأدوات المجانية باللغة العربية: حاسبات، محولات، أداه Islamic",
   description: "أدواتك هي منصة عربية مجانية تقدم 80+ أداة تفاعلية باللغة العربية — حاسبات مالية، أدوات إسلامية، مولدات، ومحولات. بدون تسجيل وبدون إعلانات مزعجة.",
   alternates: {
     canonical: "https://adwatak.cloud/about",
@@ -14,8 +14,25 @@ export const metadata = {
   },
 };
 export default function AboutPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwatak.cloud/" },
+      { "@type": "ListItem", "position": 2, "name": "عن أدواتك", "item": "https://adwatak.cloud/about" },
+    ],
+  };
   return (
     <div style={{ maxWidth: "760px", margin: "0 auto" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/" className="hover:text-blue-600">الرئيسية</a>
+        <span>›</span>
+        <span className="text-gray-700">عن أدواتك</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div style={{ background: "white", borderRadius: "16px", padding: "40px", border: "1px solid #e2e8f0", marginBottom: "24px" }}>
         <h1 style={{ fontSize: "1.8rem", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>عن أدواتك</h1>
         <div style={{ width: "60px", height: "4px", background: "#2563eb", borderRadius: "2px", marginBottom: "24px" }} />

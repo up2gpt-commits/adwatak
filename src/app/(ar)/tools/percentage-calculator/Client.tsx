@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -37,7 +37,7 @@ export default function Client() {
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("حاسبة النسبة المئوية","حساب النسب المئوية بسرعة","https://adwatak.cloud/tools/percentage-calculator","ar","Calculators")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="ar" category="حاسبات" categorySlug="tools" toolName="حاسبة النسبة المئوية"/>
+    <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"حاسبات","url":"https://adwatak.cloud/category/calculators"},{"name":"حاسبة النسبة المئوية","url":"https://adwatak.cloud/tools/percentage-calculator"}])} /><Breadcrumb lang="ar" category="حاسبات" categorySlug="calculators" toolName="حاسبة النسبة المئوية"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">📊 حاسبة النسبة المئوية</h1>
       <p className="text-sm text-gray-500 mb-6">حساب النسب المئوية بسرعة وسهولة</p>

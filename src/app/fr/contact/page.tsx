@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contactez-Nous — Obtenez du Soutien de l'Équipe Adwatak",
   description:
     "Contactez Adwatak — envoyez-nous un message, signalez un problème ou suggérez un nouvel outil. Nous sommes là pour vous aider.",
   alternates: {
@@ -19,8 +19,25 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://adwatak.cloud/fr" },
+      { "@type": "ListItem", "position": 2, "name": "Contactez-nous", "item": "https://adwatak.cloud/fr/contact" },
+    ],
+  };
   return (
     <div className="max-w-4xl mx-auto">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/fr" className="hover:text-blue-600">Accueil</a>
+        <span>›</span>
+        <span className="text-gray-700">Contactez-nous</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="bg-white rounded-2xl p-8 border border-gray-100 mb-6 shadow-sm">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Contactez-nous</h1>
         <p className="text-gray-400 text-sm mb-6">Nous serions ravis de vous entendre</p>

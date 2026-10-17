@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
@@ -33,7 +33,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("Konverter Piksel", "Konversi piksel ke cm, inci, mm, point, dan pica pada DPI berapa pun — gratis", "https://adwatak.cloud/id/tools/pixel-converter", "id", "Converters")} />
       <StructuredData data={breadcrumbSchema([{ name: "Beranda", url: "https://adwatak.cloud/id" }, { name: "Konverter", url: "https://adwatak.cloud/id/tools" }, { name: "Konverter Piksel", url: "https://adwatak.cloud/id/tools/pixel-converter" }])} />
-      <Breadcrumb lang="id" category="Konverter" categorySlug="tools" toolName="Konverter Piksel" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="id" category="Konverter" categorySlug="tools" toolName="Konverter Piksel" />
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">🔲 Konverter Piksel</h1>
         <p className="text-gray-600 mb-6">Konversi piksel ke unit fisik — cm, inci, mm, point, pica</p>

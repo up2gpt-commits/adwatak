@@ -1,7 +1,7 @@
 import TermsPage from "@/app/(ar)/terms/page";
 
 export const metadata = {
-  title: "Hizmet Şartları",
+  title: "Hizmet Şartları — Adwatak Ücretsiz Araçlarını Kullanmanın Koşulları",
   description:
     "Adwatak platformunun kullanım şartları — siteyi kullanmadan önce lütfen bu şartları okuyun.",
   alternates: {
@@ -17,6 +17,28 @@ export const metadata = {
   },
 };
 
-export default function Page() {
-  return <TermsPage />;
+export default function Page() {  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://adwatak.cloud/tr" },
+      { "@type": "ListItem", "position": 2, "name": "Hizmet Şartları", "item": "https://adwatak.cloud/tr/terms" },
+    ],
+  };
+
+  return (
+    <>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/tr" className="hover:text-blue-600">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-700">Hizmet Şartları</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <TermsPage />
+    </>
+
+  );
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -35,7 +35,7 @@ export default function Client() {
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Percentage Calculator","Calculate percentages quickly","https://adwatak.cloud/fr/tools/percentage-calculator","fr","Calculateurs")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="fr" category="Calculatrices Financières" categorySlug="tools" toolName="Calculateur de pourcentage"/>
+    <StructuredData data={breadcrumbSchema([{"name":"Accueil","url":"https://adwatak.cloud/fr"},{"name":"Calculatrices Financières","url":"https://adwatak.cloud/fr/category/calculators"},{"name":"Calculateur de Pourcentage","url":"https://adwatak.cloud/fr/tools/percentage-calculator"}])} /><Breadcrumb lang="fr" category="Calculatrices Financières" categorySlug="calculators" toolName="Calculateur de pourcentage"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">📊 Calculateur de Pourcentage</h1>
       <p className="text-sm text-gray-500 mb-6">Calculez des pourcentages facilement</p>

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 import SEOContent from "../../../components/SEOContent";
@@ -120,7 +120,7 @@ export default function Client() {
     <div className="max-w-[820px] mx-auto">
       <StructuredData data={toolSchema("keyword-research", "Outil de Recherche de Mots-Clés", "https://adwatak.cloud/fr/tools/keyword-research", "fr")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="fr" category="Outils Développeur" categorySlug="seo" toolName="Outil de Recherche de Mots-Clés" />
+      <StructuredData data={breadcrumbSchema([{"name":"Accueil","url":"https://adwatak.cloud/fr"},{"name":"Outils Développeur","url":"https://adwatak.cloud/fr/category/dev"},{"name":"Recherche de Mots-clés","url":"https://adwatak.cloud/fr/tools/keyword-research"}])} /><Breadcrumb lang="fr" category="Outils Développeur" categorySlug="seo" toolName="Outil de Recherche de Mots-Clés" />
       <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
         <div className="text-center mb-6">
           <span className="text-5xl">🔍</span>

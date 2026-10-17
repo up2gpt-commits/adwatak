@@ -1,7 +1,7 @@
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata = {
-  title: "الأدوات الإسلامية",
+  title: "مواقيت الصلاة, القبلة, الزكاة, الميراث — أدوات إسلامية متكاملة",
   description: "أدوات إسلامية: حاسبة الميراث، حاسبة الزكاة، تحويل هجري ميلادي، حاسبة العمر، اتجاه القبلة، مواقيت الصلاة. مبنية على أسس شرعية صحيحة.",
   alternates: { canonical: "https://adwatak.cloud/category/islamic", languages: categoryAlternates("islamic") },
 };
@@ -20,8 +20,97 @@ const tools = [
 ];
 
 export default function IslamicCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwatak.cloud/" },
+      { "@type": "ListItem", "position": 2, "name": "الأدوات الإسلامية", "item": "https://adwatak.cloud/category/islamic" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "الأدوات الإسلامية",
+    numberOfItems: 10,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "حاسبة الميراث الإسلامي",
+              "url": "https://adwatak.cloud/tools/inheritance-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "حاسبة الزكاة",
+              "url": "https://adwatak.cloud/tools/zakat-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "تحويل هجري ميلادي",
+              "url": "https://adwatak.cloud/tools/hijri-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "حاسبة العمر",
+              "url": "https://adwatak.cloud/tools/age-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "اتجاه القبلة",
+              "url": "https://adwatak.cloud/tools/qibla-direction"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "اتجاه القبلة بالكاميرا",
+              "url": "https://adwatak.cloud/tools/qibla-camera"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "مواقيت الصلاة",
+              "url": "https://adwatak.cloud/tools/prayer-times"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "المسبحة الإلكترونية",
+              "url": "https://adwatak.cloud/tools/tasbeeh-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "حاسبة العمرة",
+              "url": "https://adwatak.cloud/tools/umrah-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "حاسبة الفدية والكفارة",
+              "url": "https://adwatak.cloud/tools/fidyah-kaffarah"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/" className="hover:text-blue-600">الرئيسية</a>
+        <span>›</span>
+        <span className="text-gray-700">الأدوات الإسلامية</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <nav style={{ fontSize: "0.85rem", color: "#94a3b8", marginBottom: "20px", display: "flex", alignItems: "center", gap: "8px" }}>
         <a href="/" style={{ color: "#2563eb", textDecoration: "none" }}>الرئيسية</a>
         <span>›</span>

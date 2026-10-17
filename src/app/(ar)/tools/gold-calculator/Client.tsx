@@ -1,13 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import StructuredData, {
-  speakableSchema,
-  toolSchema,
-  faqSchema,
-  breadcrumbSchema,
-  howToSchema,
-} from "../../../components/StructuredData";
+import StructuredData, { speakableSchema, toolSchema, faqSchema, breadcrumbSchema, howToSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";
@@ -95,7 +89,7 @@ const relatedTools = [
 const seoContent = [
   "أهلاً بك في حاسبة سعر الذهب والمصنعية على أدواتك — أداتك الشاملة لمتابعة أسعار الذهب الحية بالدولار والريال والجنيه، وحساب المصنعية، وتقدير الزكاة. سواء كنت تشتري ذهب في الرياض أو تستثمر في سبائك أو تتابع السعر في القاهرة، احصل على حسابات دقيقة فورية بناءً على بيانات السوق العالمية من LBMA.",
   "حاسبة المصنعية هي الميزة الأبرز: أدخل الوزن والعيار والسعر الذي عرضه التاجر — أداتنا تحسب فوراً قيمة الذهب الخام والضريبة (15% عادية أو 5% للسبائك) والمصنعية لكل جرام. نظام تقييم ذكي يخبرك هل السعر تنافسي، معقول، يحتاج مقارنة، أو يحتاج تفاوض — لتمكينك من قرار شراء واعٍ.",
-  "تابع اتجاه سعر الذهب لآخر 30 يوماً من خلال الرسم البياني للتاريخ. استخدم حاسبة الزكاة لتحديد زكاة الذهب السنوية الواجبة (2.5% من القيمة السوقية). كل الحسابات تراعي conventions السوق المحلي: الريال مربوط عند 3.75/دولار، سعر الجنيه يتحدث مباشر.",
+  "تابع اتجاه سعر الذهب لآخر 30 يوماً من خلال الرسم البياني للتاريخ. استخدم حاسبة الزكاة لتحديد زكاة الذهب السنوية الواجبة (2.5% من القيمة السوقية). كل الحسابات تراعي أعراف السوق المحلي: الريال مربوط عند 3.75/دولار، وسعر الجنيه يتحدّث مباشرةً.",
 ];
 
 // ─── Price Badge ──────────────────────────────────────────
@@ -222,7 +216,7 @@ export default function Client() {
     <>
       <StructuredData data={howToSchema("كيفية استخدام حاسبة الذهب والمصنعية", "أداة مجانية بالكامل. تعمل مباشرة في المتصفح بدون تسجيل.", [{ name: "عرض السعر الحي", text: "شاهد سعر الذهب عيار 24 بالدولار والريال والجنيه" }, { name: "فحص جميع العيارات", text: "شاهد أسعار الجرام لعيارات 24 و22 و21 و18" }, { name: "حساب المصنعية", text: "أدخل الوزن والعيار وسعر التاجر لتحصل على المصنعية والتقييم" }, { name: "حساب الزكاة", text: "أدخل وزن الذهب والعيار لمعرفة الزكاة المستحقة" }], "أقل من دقيقة", "ar")} />
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
-      <Breadcrumb category="حاسبات مالية" categorySlug="calculators" toolName="حاسبة الذهب" />
+      <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"الحاسبات المالية","url":"https://adwatak.cloud/category/calculators"},{"name":"حاسبة الذهب","url":"https://adwatak.cloud/tools/gold-calculator"}])} /><Breadcrumb category="حاسبات مالية" categorySlug="calculators" toolName="حاسبة الذهب" />
 
       <div className="bg-[#F5EDE0] rounded-2xl border border-[#D4C5A9] p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🥇 حاسبة سعر الذهب والمصنعية</h1>

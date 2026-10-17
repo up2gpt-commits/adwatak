@@ -1,5 +1,5 @@
 "use client";import { useState } from "react";
-import StructuredData,{toolSchema,faqSchema,breadcrumbSchema, speakableSchema,howToSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema, speakableSchema, howToSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";
 const faqs = [
@@ -43,7 +43,7 @@ return(<div className="max-w-[760px] mx-auto">
       <StructuredData data={howToSchema("How to use this tool", "Alat online gratis. Bekerja langsung di browser Anda. Tanpa registrasi.", [{name:"Buka alat",text:"Arahkan ke halaman alat ini di Adwatak"},{name:"Masukkan data Anda",text:"Isi kolom yang diperlukan"},{name:"Dapatkan hasil",text:"Klik tombol hitung atau hasilkan"},{name:"Gunakan atau bagikan",text:"Salin, unduh, atau bagikan hasilnya"}],"less than a minute","id")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />
-<Breadcrumb lang="id" category="Alat Teks" categorySlug="text" toolName="Alat Parafrase"/>
+<StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Alat Teks","url":"https://adwatak.cloud/id/category/text"},{"name":"Alat Parafrase","url":"https://adwatak.cloud/id/tools/paraphrasing-tool"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="id" category="Alat Teks" categorySlug="text" toolName="Alat Parafrase"/>
 <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
 <h1 className="text-2xl font-extrabold mb-1">✏️ Alat Parafrase</h1><p className="text-sm text-gray-500 mb-6">Rewrite text in a new style while preserving the original meaning</p>
 <textarea value={text} onChange={(e)=>setText(e.target.value)} className="w-full h-[180px] p-4 border-2 border-gray-200 rounded-xl text-base outline-none font-inherit resize-y" placeholder="Tempel teks untuk diparafrase..." />

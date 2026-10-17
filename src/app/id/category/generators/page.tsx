@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Generator",
+  title: "Generator QR Code, Barcode, Kata Sandi dan Faktur — Gratis",
   description: "Generator gratis: QR code, barcode, kata sandi, faktur, nama",
 };
 
@@ -31,8 +31,97 @@ const tools = [
 ];
 
 export default function GeneratorsCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://adwatak.cloud/id" },
+      { "@type": "ListItem", "position": 2, "name": "Generator", "item": "https://adwatak.cloud/id/category/generators" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Generator",
+    numberOfItems: 10,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pembuat Kode QR",
+              "url": "https://adwatak.cloud/id/tools/qr-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Pembaca Kode QR",
+              "url": "https://adwatak.cloud/id/tools/qr-reader"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Pembuat Barcode",
+              "url": "https://adwatak.cloud/id/tools/barcode-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Pembuat Kata Sandi",
+              "url": "https://adwatak.cloud/id/tools/password-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Pembuat Faktur",
+              "url": "https://adwatak.cloud/id/tools/invoice-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Pembuat Tautan WhatsApp",
+              "url": "https://adwatak.cloud/id/tools/whatsapp-link"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Pembuat Angka Acak",
+              "url": "https://adwatak.cloud/id/tools/random-number"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Pembuat Nama",
+              "url": "https://adwatak.cloud/id/tools/name-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Penulis Esai AI",
+              "url": "https://adwatak.cloud/id/tools/ai-essay-writer"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Pembuat Tanda Tangan",
+              "url": "https://adwatak.cloud/id/tools/signature-maker"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/id" className="hover:text-blue-600">Beranda</a>
+        <span>›</span>
+        <span className="text-gray-700">Generator</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>⚡ Generator</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Generator gratis: QR code, barcode, kata sandi, faktur, nama</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

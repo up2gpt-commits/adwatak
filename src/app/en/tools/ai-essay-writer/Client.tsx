@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -198,7 +198,7 @@ export default function ClientEn() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("AI Essay Writer", "Write complete articles with AI", "https://adwatak.cloud/en/tools/ai-essay-writer", "en", "Text Tools")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="en" category="Text Tools" categorySlug="tools" toolName="AI Essay Writer" />
+      <StructuredData data={breadcrumbSchema([{"name":"Home","url":"https://adwatak.cloud/en"},{"name":"Generators","url":"https://adwatak.cloud/en/category/generators"},{"name":"AI Essay Writer","url":"https://adwatak.cloud/en/tools/ai-essay-writer"}])} /><Breadcrumb lang="en" category="Text Tools" categorySlug="generators" toolName="AI Essay Writer" />
       
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">✍️ AI Essay Writer</h1>

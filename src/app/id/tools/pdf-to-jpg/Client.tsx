@@ -1,4 +1,5 @@
 "use client";
+import StructuredData, { breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import { useState, useRef, useCallback } from "react";
 import SEOContent from "../../../components/SEOContent";
 import FAQSection from "../../../components/FAQSection";
@@ -190,7 +191,7 @@ export default function PdfToJpg() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6">
-      <Breadcrumb category="Alat PDF" categorySlug="pdf" toolName="Konverter PDF ke JPG/PNG" />
+      <StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Alat PDF","url":"https://adwatak.cloud/id/category/daily"},{"name":"Konverter PDF ke JPG/PNG","url":"https://adwatak.cloud/id/tools/pdf-to-jpg"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb category="Alat PDF" categorySlug="pdf" toolName="Konverter PDF ke JPG/PNG" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🖼️ Konverter PDF ke JPG/PNG</h1>

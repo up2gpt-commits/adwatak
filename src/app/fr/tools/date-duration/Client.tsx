@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -40,7 +40,7 @@ export default function ClientEn(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Date Duration Calculator","Calculer la durée entre deux dates","https://adwatak.cloud/fr/tools/date-duration","fr","Outils quotidiens")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="fr" category="Calculatrices Financières" categorySlug="tools" toolName="Calculateur de durée entre dates"/>
+    <StructuredData data={breadcrumbSchema([{"name":"Accueil","url":"https://adwatak.cloud/fr"},{"name":"Calculatrices Financières","url":"https://adwatak.cloud/fr/category/calculators"},{"name":"Durée Entre Dates","url":"https://adwatak.cloud/fr/tools/date-duration"}])} /><Breadcrumb lang="fr" category="Calculatrices Financières" categorySlug="calculators" toolName="Calculateur de durée entre dates"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">📅 Calculateur de Durée</h1>
       <p className="text-sm text-gray-500 mb-6">Calculez la durée entre deux dates</p>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "İslami Araçlar",
+  title: "Namaz Vakitleri, Kıble, Zekat ve Miras — İslami Araçlar",
   description: "Ücretsiz İslami araçlar: miras, zekat, kıble yönü, namaz vakitleri, tesbih sayacı, umre, fidye ve kaffarat",
 };
 
@@ -29,8 +29,85 @@ const tools = [
 ];
 
 export default function IslamicCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://adwatak.cloud/tr" },
+      { "@type": "ListItem", "position": 2, "name": "İslami Araçlar", "item": "https://adwatak.cloud/tr/category/islamic" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "İslami Araçlar",
+    numberOfItems: 8,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "İslami Miras Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/inheritance-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Zekat Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/zakat-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Kıble Yönü",
+              "url": "https://adwatak.cloud/tr/tools/qibla-direction"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Kıble Kamera AR",
+              "url": "https://adwatak.cloud/tr/tools/qibla-camera"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Namaz Vakitleri",
+              "url": "https://adwatak.cloud/tr/tools/prayer-times"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Tasbih Sayacı",
+              "url": "https://adwatak.cloud/tr/tools/tasbeeh-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Umre Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/umrah-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Fidye ve Kaffarat",
+              "url": "https://adwatak.cloud/tr/tools/fidyah-kaffarah"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/tr" className="hover:text-blue-600">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-700">İslami Araçlar</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📜 İslami Araçlar</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz İslami araçlar: miras, zekat, kıble yönü, namaz vakitleri, tesbih sayacı, umre hesaplama, fidye ve kaffarat</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

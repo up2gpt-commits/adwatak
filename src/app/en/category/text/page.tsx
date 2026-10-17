@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/text"
     },
   },
-  title: "Text Tools",
+  title: "Word Counter, Case Converter & Grammar Checker — Free Text Tools",
   description: "Word counter, text case converter, number to words, text cleaner, text compare, and more text editing tools.",
 };
 
@@ -34,8 +34,127 @@ const tools = [
 ];
 
 export default function TextCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adwatak.cloud/en" },
+      { "@type": "ListItem", "position": 2, "name": "Text Tools", "item": "https://adwatak.cloud/en/category/text" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Text Tools",
+    numberOfItems: 15,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Word Counter",
+              "url": "https://adwatak.cloud/en/tools/word-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Text Case Converter",
+              "url": "https://adwatak.cloud/en/tools/text-case"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Numbers to Words",
+              "url": "https://adwatak.cloud/en/tools/number-to-words"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Arabic Lorem Ipsum",
+              "url": "https://adwatak.cloud/en/tools/arabic-lorem"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Text Cleaner",
+              "url": "https://adwatak.cloud/en/tools/text-cleaner"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Text Compare",
+              "url": "https://adwatak.cloud/en/tools/text-compare"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Plagiarism Checker",
+              "url": "https://adwatak.cloud/en/tools/plagiarism-checker"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Grammar Checker",
+              "url": "https://adwatak.cloud/en/tools/grammar-checker"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Paraphrasing Tool",
+              "url": "https://adwatak.cloud/en/tools/paraphrasing-tool"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "AI Content Detector",
+              "url": "https://adwatak.cloud/en/tools/ai-content-detector"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "English Lorem Ipsum Generator",
+              "url": "https://adwatak.cloud/en/tools/lorem-ipsum"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Typing Speed Test",
+              "url": "https://adwatak.cloud/en/tools/typing-test"
+        },
+        {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Social Media Character Counter",
+              "url": "https://adwatak.cloud/en/tools/social-character-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Bio Generator",
+              "url": "https://adwatak.cloud/en/tools/bio-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "ATS Resume Checker",
+              "url": "https://adwatak.cloud/en/tools/ats-resume-checker"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/en" className="hover:text-blue-600">Home</a>
+        <span>›</span>
+        <span className="text-gray-700">Text Tools</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📝 Text Tools</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Edit, format, compare, and analyze text with our free text tools.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

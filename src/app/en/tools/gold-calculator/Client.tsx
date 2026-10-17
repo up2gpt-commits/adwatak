@@ -1,13 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import StructuredData, {
-  speakableSchema,
-  toolSchema,
-  faqSchema,
-  breadcrumbSchema,
-  howToSchema,
-} from "../../../components/StructuredData";
+import StructuredData, { speakableSchema, toolSchema, faqSchema, breadcrumbSchema, howToSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";
@@ -336,7 +330,7 @@ export default function Client() {
       />
       <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
 
-      <Breadcrumb
+      <StructuredData data={breadcrumbSchema([{"name":"Home","url":"https://adwatak.cloud/en"},{"name":"Financial Calculators","url":"https://adwatak.cloud/en/category/calculators"},{"name":"Gold Calculator","url":"https://adwatak.cloud/en/tools/gold-calculator"}])} /><Breadcrumb
         category="Financial Calculators"
         categorySlug="calculators"
         toolName="Gold Calculator"

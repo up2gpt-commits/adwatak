@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -43,7 +43,7 @@ export default function Client(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("المدة بين تاريخين","حساب المدة بالأيام والشهور والسنين","https://adwatak.cloud/tools/date-duration","ar","Daily Tools")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="ar" category="أدوات يومية" categorySlug="tools" toolName="المدة بين تاريخين"/>
+    <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"حاسبات","url":"https://adwatak.cloud/category/calculators"},{"name":"حاسبة المدة بين تاريخين","url":"https://adwatak.cloud/tools/date-duration"}])} /><Breadcrumb lang="ar" category="أدوات يومية" categorySlug="calculators" toolName="المدة بين تاريخين"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">📅 المدة بين تاريخين</h1>
       <p className="text-sm text-gray-500 mb-6">احسب المدة بالأيام والشهور والسنين</p>

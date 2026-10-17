@@ -7,6 +7,7 @@ export interface BlogPost {
   category: string;
   readTime: string;
   keywords: string[];
+  draft?: boolean;
 }
 
 export function getAllTrPosts(): BlogPost[] {
@@ -4323,9 +4324,21 @@ h`,
     slug: "emi-calculator-guide-2026",
     title: "EMI Hesaplama Rehberi 2026 — Aylık Kredi Ödemelerini Profesyonel Gibi Hesaplayın",
     excerpt: "Eşit Aylık Taksitlerin (EMI) hesaplanması hakkında bilmeniz gereken her şey: formül, ödemenizi etkileyen faktörler, pratik örnekler ve faizden tasarruf etmek için akıllı ipuçları. Kredi ödemenizi şimdi hesaplayın!",
-    content: `<h2>Giriş: Neden Bir EMI Hesaplayıcıya İhtiyacınız Var</h2>`,
+    content: `<h2>Giriş: Neden Bir EMI Hesaplayıcıya İhtiyacınız Var</h2>
+<p>EMI (Eşit Aylık Taksit), kredinin principal ve faiz dahil toplam tutarını eşit parçalara böler. Her ay ödeyeceğiniz tutarı bilmek, bütçenizi planlamanın en pratik yoludur. Bizim <a href="/tr/tools/emi-calculator">EMI Hesaplayıcımız</a> ile formülü uygulayarak sonucu saniyeler içinde görün.</p>
+<h2>EMI Formülü Nedir?</h2>
+<p>Standart EMI formülü şu şekildedir:<br><strong>EMI = [P × R × (1+R)^N] / [(1+R)^N - 1]</strong><br>Burada P = ana para (principal), R = aylık faiz oranı (yıllık oran ÷ 12 ÷ 100), N = toplam ödeme sayısı (ay).</p>
+<p>Örnek: 100.000 TL kredi, yıllık %25 faiz, 24 ay vadeli. Aylık faiz = 25 ÷ 12 ÷ 100 = 0,02083. EMI = [100.000 × 0,02083 × (1,02083)^24] / [(1,02083)^24 - 1] ≈ 5.893 TL. Toplam ödeme = 5.893 × 24 = 141.432 TL. Ödenen toplam faiz = 41.432 TL.</p>
+<h2>EMI'yi Etkileyen Faktörler</h2>
+<ul><li><strong>Ana para:</strong> Ne kadar çok borç alırsanız, EMI o kadar artar.</li><li><strong>Faiz oranı:</strong> Yüzde puanları farkı bile aylık taksidi önemli ölçüde değiştirir.</li><li><strong>Vade:</strong> Daha uzun vade = daha düşük EMI ama toplamda daha çok faiz.</li></ul>
+<h2>FAZLA FAİZDEN NASIL KURTULURUM?</h2>
+<p>1) Daha kısa vade seçin. 36 ay yerine 24 ay, faizi %30'e kadar azaltabilir.<br>2) Düşük faiz oranlı bankaya başvurun. Nakit kredisi çoğu zaman taşıt creditinden daha ucuzdur.<br>3) Ekstra taksit ödeyin. Yılda bir kez ek ödeme yapmak principal'i hızla düşürür ve faizi kısaltır.<br>4) Kredi skorunuzu yükseltin. Daha yüksek skor = daha düşük faiz.</p>`,
     keywords: [
-      "[\"EMI hesaplama\"]",
+      "EMI hesaplama",
+      "aylık kredi ödemesi nasıl hesaplanır",
+      "emi formülü örnek",
+      "kredi taksit hesaplayıcı",
+      "faiz ve ana para hesabı",
     ],
     category: "Finansal Hesap Makineleri",
     readTime: "",

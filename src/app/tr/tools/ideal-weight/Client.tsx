@@ -61,7 +61,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("İdeal Kilo Hesaplayıcı", "Devine, Robinson, Miller ve Hamwi formülleri ile ideal kilonuzu hesaplayın — ücretsiz", "https://adwatak.cloud/tr/tools/ideal-weight", "tr", "Health")} />
       <StructuredData data={breadcrumbSchema([{ name: "Ana Sayfa", url: "https://adwatak.cloud/tr" }, { name: "Sağlık Araçları", url: "https://adwatak.cloud/tr/tools" }, { name: "İdeal Kilo Hesaplayıcı", url: "https://adwatak.cloud/tr/tools/ideal-weight" }])} />
-      <Breadcrumb lang="tr" category="Finansal Hesaplamalar" categorySlug="tools" toolName="İdeal Kilo Hesaplayıcı" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="tr" category="Finansal Hesaplamalar" categorySlug="tools" toolName="İdeal Kilo Hesaplayıcı" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">⚖️ İdeal Kilo Hesaplayıcı</h1>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Finansal Hesaplamalar",
+  title: "Finansal Hesaplamalar — Kredi, Konut, KDV ve Maaş Hesaplayıcıları",
   description: "Ücretsiz finansal hesaplamalar: konut kredisi, kişisel kredi, EMI, bileşik faiz, kar marjı, maaş, KDV, altın fiyatı",
 };
 
@@ -37,8 +37,133 @@ const tools = [
 ];
 
 export default function CalculatorsCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://adwatak.cloud/tr" },
+      { "@type": "ListItem", "position": 2, "name": "Finansal Hesaplamalar", "item": "https://adwatak.cloud/tr/category/calculators" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Finansal Hesaplamalar",
+    numberOfItems: 16,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Konut Kredisi Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/mortgage-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Kişisel Kredi Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/loan-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "EMI Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/emi-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Bileşik Faiz Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/compound-interest"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Kâr Marjı Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/profit-margin"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "BAE Maaş Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/uae-salary-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Net Maaş Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/salary-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "KDV Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/vat-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Altın Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/gold-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Altın ve Döviz Fiyatları",
+              "url": "https://adwatak.cloud/tr/tools/gold-and-currency-prices"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Taksit Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/installment-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Araba Taksit Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/car-installment"
+        },
+        {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Tarih Farkı Hesaplayıcı",
+              "url": "https://adwatak.cloud/tr/tools/date-duration"
+        },
+        {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "İdeal Kilo Hesaplayıcı",
+              "url": "https://adwatak.cloud/tr/tools/ideal-weight"
+        },
+        {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Yüzde Hesaplayıcı",
+              "url": "https://adwatak.cloud/tr/tools/percentage-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 16,
+              "name": "Suudi Maaş Hesaplama",
+              "url": "https://adwatak.cloud/tr/tools/saudi-salary-calculator"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/tr" className="hover:text-blue-600">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-700">Finansal Hesaplamalar</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🏠 Finansal Hesaplamalar</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz finansal hesaplamalar: konut kredisi, kişisel kredi, EMI, bileşik faiz, kar marjı, maaş, KDV, altın fiyatı</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

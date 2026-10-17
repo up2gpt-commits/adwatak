@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Alat Teks",
+  title: "Penghitung Kata, Konverter Huruf dan Pemeriksa Tata Bahasa",
   description: "Alat teks gratis: penghitung kata, konversi huruf, pemeriksa plagiarisme",
 };
 
@@ -36,8 +36,127 @@ const tools = [
 ];
 
 export default function TextCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://adwatak.cloud/id" },
+      { "@type": "ListItem", "position": 2, "name": "Alat Teks", "item": "https://adwatak.cloud/id/category/text" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Alat Teks",
+    numberOfItems: 15,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Penghitung Kata & Karakter",
+              "url": "https://adwatak.cloud/id/tools/word-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Konversi Huruf Teks",
+              "url": "https://adwatak.cloud/id/tools/text-case"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Angka ke Huruf",
+              "url": "https://adwatak.cloud/id/tools/number-to-words"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Pembersih Teks",
+              "url": "https://adwatak.cloud/id/tools/text-cleaner"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Perbandingan Teks",
+              "url": "https://adwatak.cloud/id/tools/text-compare"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Detektor Konten AI",
+              "url": "https://adwatak.cloud/id/tools/ai-content-detector"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Pemeriksa Plagiarisme",
+              "url": "https://adwatak.cloud/id/tools/plagiarism-checker"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Pemeriksa Tata Bahasa",
+              "url": "https://adwatak.cloud/id/tools/grammar-checker"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Alat Parafrase",
+              "url": "https://adwatak.cloud/id/tools/paraphrasing-tool"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Tes Kecepatan Mengetik",
+              "url": "https://adwatak.cloud/id/tools/typing-test"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Penghitung Karakter Sosmed",
+              "url": "https://adwatak.cloud/id/tools/social-character-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Lorem Ipsum Arab",
+              "url": "https://adwatak.cloud/id/tools/arabic-lorem"
+        },
+        {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Generator Lorem Ipsum Inggris",
+              "url": "https://adwatak.cloud/id/tools/lorem-ipsum"
+        },
+        {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Pembuat Bio",
+              "url": "https://adwatak.cloud/id/tools/bio-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Pemeriksa Resume ATS",
+              "url": "https://adwatak.cloud/id/tools/ats-resume-checker"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/id" className="hover:text-blue-600">Beranda</a>
+        <span>›</span>
+        <span className="text-gray-700">Alat Teks</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📝 Alat Teks</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Alat teks gratis: penghitung kata, konversi huruf, pemeriksa plagiarisme</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

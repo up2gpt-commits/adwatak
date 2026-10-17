@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { auth } from "@/auth";
 
 /**
  * Proxy (Next.js 16 — renamed from Middleware)
@@ -11,6 +12,8 @@ import type { NextRequest } from "next/server";
  *
  * Only triggers auto-detect on entry pages (/, /en, /tr).
  * Deep links are never redirected — shared URLs work.
+ *
+ * Also handles admin auth protection for /admin/* routes.
  */
 
 // ── Constants ────────────────────────────────────────────────────
@@ -191,7 +194,7 @@ function setApiTokenCookie(response: NextResponse, request: NextRequest, toolNam
 
 // ── Proxy Handler ────────────────────────────────────────────────
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // ── /api/* — security + CORS gate ─────────────────────────────
@@ -220,10 +223,22 @@ export function proxy(request: NextRequest) {
     }
 
     // Apply CORS + security headers to the normal /api response
-    return applyApiSecurity(request, NextResponse.next());
-  }
+      return applyApiSecurity(request, NextResponse.next());
+    }
 
-  // ── Set x-locale header for server-side <html lang> detection ──
+      // ── Admin Auth Protection ─────────────────────────────────────
+      // Check if this is an admin route and user is authenticated
+      if (pathname.startsWith("/admin")) {
+        const session = await auth();
+        if (!session) {
+          const url = request.nextUrl.clone();
+          url.pathname = "/auth/signin";
+          url.searchParams.set("callbackUrl", pathname);
+          return NextResponse.redirect(url);
+        }
+      }
+
+      // ── Set x-locale header for server-side <html lang> detection ──
   // This runs before layouts render, so RootLayout reads the correct
   // locale from headers() and sets <html lang={locale}> in the very
   // first byte of HTML — critical for Google Bot (no JS rendering needed).

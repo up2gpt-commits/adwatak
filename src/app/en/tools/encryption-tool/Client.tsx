@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
@@ -79,7 +79,7 @@ export default function ClientEn(){
   return (<div className="max-w-[760px] mx-auto">
     <StructuredData data={toolSchema("Encryption Tool","Encrypt and decrypt text","https://adwatak.cloud/en/tools/encryption-tool","en","Developer Tools")}/>
     <StructuredData data={faqSchema(faqs)}/>
-    <Breadcrumb lang="en" category="Developer Tools" categorySlug="tools" toolName="Encryption Tool"/>
+    <StructuredData data={breadcrumbSchema([{"name":"Home","url":"https://adwatak.cloud/en"},{"name":"Developer Tools","url":"https://adwatak.cloud/en/category/dev"},{"name":"Encryption Tool","url":"https://adwatak.cloud/en/tools/encryption-tool"}])} /><Breadcrumb lang="en" category="Developer Tools" categorySlug="dev" toolName="Encryption Tool"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">🔐 Encryption Tool</h1>
       <p className="text-sm text-gray-500 mb-6">Encrypt and decrypt text using multiple methods</p>

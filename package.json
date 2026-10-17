@@ -22,6 +22,7 @@
     "mp4-muxer": "^5.2.2",
     "mp4box": "^2.4.1",
     "next": "16.2.6",
+    "next-auth": "^5.0.0-beta.32",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.0.227",
     "postcss": "^8.5.15",

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Konverter",
+  title: "Konverter Tanggal, Mata Uang, Satuan dan Suhu — Gratis",
   description: "Konverter gratis: mata uang, satuan, warna, tanggal Hijriah, usia",
 };
 
@@ -28,8 +28,79 @@ const tools = [
 ];
 
 export default function ConvertersCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://adwatak.cloud/id" },
+      { "@type": "ListItem", "position": 2, "name": "Konverter", "item": "https://adwatak.cloud/id/category/converters" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Konverter",
+    numberOfItems: 7,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Konverter Mata Uang",
+              "url": "https://adwatak.cloud/id/tools/currency-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Konverter Satuan",
+              "url": "https://adwatak.cloud/id/tools/unit-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Konverter Warna",
+              "url": "https://adwatak.cloud/id/tools/color-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Konversi Hijriah ↔ Masehi",
+              "url": "https://adwatak.cloud/id/tools/hijri-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Konverter Piksel",
+              "url": "https://adwatak.cloud/id/tools/pixel-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Konverter Suhu",
+              "url": "https://adwatak.cloud/id/tools/temperature-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Konverter Zona Waktu",
+              "url": "https://adwatak.cloud/id/tools/timezone-converter"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/id" className="hover:text-blue-600">Beranda</a>
+        <span>›</span>
+        <span className="text-gray-700">Konverter</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🔄 Konverter</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Konverter gratis: mata uang, satuan, warna, tanggal Hijriah</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

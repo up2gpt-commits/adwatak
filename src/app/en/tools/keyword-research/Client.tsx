@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, faqSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 import SEOContent from "../../../components/SEOContent";
@@ -121,7 +121,7 @@ export default function Client() {
     <div className="max-w-[820px] mx-auto">
       <StructuredData data={toolSchema("keyword-research", "Keyword Research Tool", "https://adwatak.cloud/en/tools/keyword-research", "en")} />
       <StructuredData data={faqSchema(faqs)} />
-      <Breadcrumb lang="en" category="SEO Tools" categorySlug="seo" toolName="Keyword Research" />
+      <StructuredData data={breadcrumbSchema([{"name":"Home","url":"https://adwatak.cloud/en"},{"name":"Developer Tools","url":"https://adwatak.cloud/en/category/dev"},{"name":"Keyword Research Tool","url":"https://adwatak.cloud/en/tools/keyword-research"}])} /><Breadcrumb lang="en" category="SEO Tools" categorySlug="seo" toolName="Keyword Research" />
       <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
         <div className="text-center mb-6">
           <span className="text-5xl">🔍</span>

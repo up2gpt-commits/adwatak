@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import StructuredData, { toolSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import StructuredData, { toolSchema, breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import FAQSection from "../../../components/FAQSection";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
@@ -46,7 +46,7 @@ export default function Client() {
     <div className="max-w-[760px] mx-auto">
       <StructuredData data={toolSchema("محول البكسل", "حول البكسل إلى سم، بوصة، مم، نقاط، وبيكاس بأي DPI — أداة مجانية", "https://adwatak.cloud/tools/pixel-converter", "ar", "Converters")} />
       <StructuredData data={breadcrumbSchema([{ name: "الرئيسية", url: "https://adwatak.cloud" }, { name: "محولات", url: "https://adwatak.cloud/tools" }, { name: "محول البكسل", url: "https://adwatak.cloud/tools/pixel-converter" }])} />
-      <Breadcrumb lang="ar" category="محولات" categorySlug="tools" toolName="محول البكسل" />
+      <StructuredData data={faqSchema(faqs)} /><Breadcrumb lang="ar" category="محولات" categorySlug="tools" toolName="محول البكسل" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">🔲 محول البكسل</h1>

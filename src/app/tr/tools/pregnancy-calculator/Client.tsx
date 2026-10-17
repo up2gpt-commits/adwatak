@@ -1,4 +1,5 @@
 "use client";
+import StructuredData, { breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import { useState, useMemo } from "react";
 import SEOContent from "../../../components/SEOContent";
 import FAQSection from "../../../components/FAQSection";
@@ -114,7 +115,7 @@ export default function PregnancyCalculator() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6">
-      <Breadcrumb category="Diğer Araçlar" categorySlug="daily" toolName="Gebelik Hesaplama" />
+      <StructuredData data={breadcrumbSchema([{"name":"Ana Sayfa","url":"https://adwatak.cloud/tr"},{"name":"Diğer Araçlar","url":"https://adwatak.cloud/tr/category/daily"},{"name":"Gebelik Hesaplama","url":"https://adwatak.cloud/tr/tools/pregnancy-calculator"}])} /><StructuredData data={faqSchema(faqs)} /><Breadcrumb category="Diğer Araçlar" categorySlug="daily" toolName="Gebelik Hesaplama" />
 
       <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🤰 Gebelik Hesaplama</h1>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Oluşturucular",
+  title: "QR Kod, Barkod, Şifre ve Fatura Oluşturucu — Ücretsiz",
   description: "Ücretsiz oluşturucular: QR kod, barkod, şifre, fatura, isim",
 };
 
@@ -31,8 +31,97 @@ const tools = [
 ];
 
 export default function GeneratorsCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://adwatak.cloud/tr" },
+      { "@type": "ListItem", "position": 2, "name": "Oluşturucular", "item": "https://adwatak.cloud/tr/category/generators" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Oluşturucular",
+    numberOfItems: 10,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "QR Kod Oluşturucu",
+              "url": "https://adwatak.cloud/tr/tools/qr-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "QR Kod Okuyucu",
+              "url": "https://adwatak.cloud/tr/tools/qr-reader"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Barkod Oluşturucu",
+              "url": "https://adwatak.cloud/tr/tools/barcode-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Şifre Oluşturucu",
+              "url": "https://adwatak.cloud/tr/tools/password-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Fatura Oluşturucu",
+              "url": "https://adwatak.cloud/tr/tools/invoice-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "WhatsApp Bağlantı",
+              "url": "https://adwatak.cloud/tr/tools/whatsapp-link"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Rastgele Sayı",
+              "url": "https://adwatak.cloud/tr/tools/random-number"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "İsim Oluşturucu",
+              "url": "https://adwatak.cloud/tr/tools/name-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "AI Makale Yazarı",
+              "url": "https://adwatak.cloud/tr/tools/ai-essay-writer"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "İmza Oluşturucu",
+              "url": "https://adwatak.cloud/tr/tools/signature-maker"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/tr" className="hover:text-blue-600">Ana Sayfa</a>
+        <span>›</span>
+        <span className="text-gray-700">Oluşturucular</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🔳 Oluşturucular</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz oluşturucular: QR kod, barkod, şifre, fatura, isim</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

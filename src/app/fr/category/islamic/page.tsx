@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/islamic"
     },
   },
-  title: "Outils Islamiques",
+  title: "Horaires de Prière, Qibla, Zakat et Héritage — Outils Islamiques",
   description: "Outils islamiques — Zakat, héritage, horaires de prière, Qibla et calendrier Hijri.",
 };
 
@@ -29,8 +29,97 @@ const tools = [
 ];
 
 export default function IslamicCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://adwatak.cloud/fr" },
+      { "@type": "ListItem", "position": 2, "name": "Outils Islamiques", "item": "https://adwatak.cloud/fr/category/islamic" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Outils Islamiques",
+    numberOfItems: 10,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Calculateur d'Héritage",
+              "url": "https://adwatak.cloud/fr/tools/inheritance-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Calculateur de Zakat",
+              "url": "https://adwatak.cloud/fr/tools/zakat-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Convertisseur de Date Hijri",
+              "url": "https://adwatak.cloud/fr/tools/hijri-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Calculateur d'Âge",
+              "url": "https://adwatak.cloud/fr/tools/age-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Direction de la Qibla",
+              "url": "https://adwatak.cloud/fr/tools/qibla-direction"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Caméra Qibla",
+              "url": "https://adwatak.cloud/fr/tools/qibla-camera"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Horaires de Prière",
+              "url": "https://adwatak.cloud/fr/tools/prayer-times"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Compteur de Tasbih",
+              "url": "https://adwatak.cloud/fr/tools/tasbeeh-counter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Calculateur d'Omra",
+              "url": "https://adwatak.cloud/fr/tools/umrah-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Fidyah et Kaffarah",
+              "url": "https://adwatak.cloud/fr/tools/fidyah-kaffarah"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/fr" className="hover:text-blue-600">Accueil</a>
+        <span>›</span>
+        <span className="text-gray-700">Outils Islamiques</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Outils Islamiques</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Outils islamiques — Zakat, héritage, horaires de prière, Qibla et calendrier Hijri.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>

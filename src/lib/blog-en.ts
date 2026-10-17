@@ -7,6 +7,7 @@ export interface BlogPost {
   category: string;
   readTime: string;
   keywords: string[];
+  draft?: boolean;
 }
 
 export function getAllEnPosts(): BlogPost[] {
@@ -4290,7 +4291,7 @@ table, th, td { border: 1px solid #ddd; }
   {
     slug: "umrah-cost-guide-2026",
     title: "Umrah Pilgrimage Cost Guide 2026",
-    excerpt: "",
+    excerpt: "Complete 2026 Umrah cost breakdown — visa, flights, accommodation, food, and local transport. Use our free Umrah Calculator to estimate your total pilgrimage budget in dollars or riyals.",
     date: "2026-07-04",
     category: "Islamic & Religion",
     readTime: "10 min read",

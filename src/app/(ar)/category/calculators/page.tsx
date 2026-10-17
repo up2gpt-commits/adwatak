@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
-  title: "الحاسبات المالية",
+  title: "احسب القروض والأقساط والفائدة — حاسبات مالية مجانية",
   description: "حاسبات مالية مجانية: القرض العقاري، القرض الشخصي، EMI، التقسيط، هامش الربح، ضريبة القيمة المضافة، صافي الراتب، تحويل العملات، الفائدة المركبة، والذهب.",
   alternates: { canonical: "https://adwatak.cloud/category/calculators", languages: categoryAlternates("calculators") },
 };
@@ -23,8 +23,109 @@ const tools = [
 ];
 
 export default function CalculatorsCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://adwatak.cloud/" },
+      { "@type": "ListItem", "position": 2, "name": "الحاسبات المالية", "item": "https://adwatak.cloud/category/calculators" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "الحاسبات المالية",
+    numberOfItems: 12,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "حاسبة القرض العقاري",
+              "url": "https://adwatak.cloud/tools/mortgage-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "حاسبة القرض الشخصي",
+              "url": "https://adwatak.cloud/tools/loan-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "حاسبة التقسيط",
+              "url": "https://adwatak.cloud/tools/installment-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "حاسبة EMI",
+              "url": "https://adwatak.cloud/tools/emi-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "حاسبة هامش الربح",
+              "url": "https://adwatak.cloud/tools/profit-margin"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "حاسبة الضريبة المضافة",
+              "url": "https://adwatak.cloud/tools/vat-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "حاسبة الراتب الإماراتي",
+              "url": "https://adwatak.cloud/tools/uae-salary-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "حاسبة الراتب السعودي",
+              "url": "https://adwatak.cloud/tools/saudi-salary-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "حاسبة الراتب الصافي",
+              "url": "https://adwatak.cloud/tools/salary-calculator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "محوّل العملات",
+              "url": "https://adwatak.cloud/tools/currency-converter"
+        },
+        {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "حاسبة الفائدة المركبة",
+              "url": "https://adwatak.cloud/tools/compound-interest"
+        },
+        {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "حاسبة الذهب",
+              "url": "https://adwatak.cloud/tools/gold-calculator"
+        }
+  ],
+  };
   return (
     <div className="max-w-[900px] mx-auto">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/" className="hover:text-blue-600">الرئيسية</a>
+        <span>›</span>
+        <span className="text-gray-700">الحاسبات المالية</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
         <a href="/" className="text-blue-600 no-underline">الرئيسية</a>
         <span>›</span>

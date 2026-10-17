@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/generators"
     },
   },
-  title: "Generators",
+  title: "QR Codes, Barcodes, Passwords & Invoices — Free Generator Tools",
   description: "QR code generator, WhatsApp link, password generator, invoice generator, random number generator.",
 };
 
@@ -29,8 +29,97 @@ const tools = [
 ];
 
 export default function GeneratorsCategory() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://adwatak.cloud/en" },
+      { "@type": "ListItem", "position": 2, "name": "Generators", "item": "https://adwatak.cloud/en/category/generators" },
+    ],
+  };
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Generators",
+    numberOfItems: 10,
+    itemListElement: [
+        {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "QR Code Generator",
+              "url": "https://adwatak.cloud/en/tools/qr-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "WhatsApp Link",
+              "url": "https://adwatak.cloud/en/tools/whatsapp-link"
+        },
+        {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Password Generator",
+              "url": "https://adwatak.cloud/en/tools/password-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Invoice Generator",
+              "url": "https://adwatak.cloud/en/tools/invoice-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Random Number Generator",
+              "url": "https://adwatak.cloud/en/tools/random-number"
+        },
+        {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Name Generator",
+              "url": "https://adwatak.cloud/en/tools/name-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Barcode Generator",
+              "url": "https://adwatak.cloud/en/tools/barcode-generator"
+        },
+        {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "QR Code Reader",
+              "url": "https://adwatak.cloud/en/tools/qr-reader"
+        },
+        {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "AI Essay Writer",
+              "url": "https://adwatak.cloud/en/tools/ai-essay-writer"
+        },
+        {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Signature Maker",
+              "url": "https://adwatak.cloud/en/tools/signature-maker"
+        }
+  ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
+        <a href="/en" className="hover:text-blue-600">Home</a>
+        <span>›</span>
+        <span className="text-gray-700">Generators</span>
+      </nav>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>⚡ Generators</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Create QR codes, invoices, passwords, and more — instantly and free.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "16px" }}>
