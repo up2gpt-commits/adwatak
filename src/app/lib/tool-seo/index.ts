@@ -6,6 +6,7 @@ import { codes } from "./codes";
 import { writing } from "./writing";
 import { documents } from "./documents";
 import { images } from "./images";
+import { daily } from "./daily";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -21,6 +22,7 @@ const CLUSTERS: Record<string, ToolSeoMap>[] = [
   writing,
   documents,
   images,
+  daily,
 ];
 
 const REGISTRY: Record<string, ToolSeoMap> = CLUSTERS.reduce(

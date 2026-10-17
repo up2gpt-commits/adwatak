@@ -37,6 +37,16 @@ export const LEAGUES: LeagueDef[] = [
     },
   },
   {
+    slug: "ksa.kings.cup",
+    name: {
+      ar: "كأس خادم الحرمين الشريفين",
+      en: "Saudi King's Cup",
+      tr: "Suudi Kral Kupası",
+      id: "Piala Raja Saudi",
+      fr: "Coupe du Roi d'Arabie saoudite",
+    },
+  },
+  {
     slug: "uefa.champions",
     featured: true,
     name: {
@@ -174,6 +184,17 @@ export const LEAGUES: LeagueDef[] = [
     },
   },
   {
+    slug: "caf.confed",
+    featured: true,
+    name: {
+      ar: "كأس الكونفدرالية الأفريقية",
+      en: "CAF Confederation Cup",
+      tr: "CAF Konfederasyon Kupası",
+      id: "Piala Konfederasi CAF",
+      fr: "Coupe de la Confédération CAF",
+    },
+  },
+  {
     slug: "afc.champions",
     featured: true,
     name: {
@@ -182,6 +203,16 @@ export const LEAGUES: LeagueDef[] = [
       tr: "AFC Şampiyonlar Ligi Elite",
       id: "Liga Champions AFC Elite",
       fr: "Ligue des Champions AFC Elite",
+    },
+  },
+  {
+    slug: "afc.cup",
+    name: {
+      ar: "دوري أبطال آسيا 2",
+      en: "AFC Champions League Two",
+      tr: "AFC Şampiyonlar Ligi Two",
+      id: "Liga Champions AFC Two",
+      fr: "Ligue des Champions AFC Two",
     },
   },
   {
