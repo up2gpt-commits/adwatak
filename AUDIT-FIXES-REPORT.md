@@ -313,3 +313,85 @@ urllib.request.urlopen("https://adwatak.cloud/tr/tools/<slug>?cb=<ts>")
 ### سجل نشر B3
 - `dpl_J3EsbsVa7f1nwty5CTroZjhQdGXB` → READY — `productionUrl: https://adwatak.cloud`
 - دفعة المتابعة (رفع pdf-merger / temperature-converter / css-minifier فوق 600) → READY كذلك، وأعيد القياس الحي فطابقت الأرقام أعلاه.
+
+---
+
+## الجولة الرابعة — إصلاح نثر السيو (C)
+
+بعد إزالة مصفوفات `seoContent` المتسرّبة (commit `4674015`) ظهرت عيبتان كانتا مخفيتين خلف النص المتسرّب: (أ) نثر سيو إنجليزي على صفحات `id`/`fr`، (ب) إحصاءات مُختلقة لا أساس لها. أُصلحتا وأُثبتتا حيًّا. **الكوميت الأساس `ff35fb8`** (5 كوميتات: واحدة لكل 3–4 ملفات).
+
+### الوظيفة (أ) — ترجمة نثر سيو إنجليزي إلى لغة الصفحة (10 ملفات)
+| الملف | المصفوفة | العمل |
+|---|---|---|
+| `id/tools/date-duration/Client.tsx` | `seo` (5) | تُرجمت للإنكليزية الأصلية → إندونيسية + أسقِطت الإحصاءات (تداخل مع ب) |
+| `id/tools/encryption-tool/Client.tsx` | `seo` (5) | إنجليزي → إندونيسي |
+| `id/tools/grammar-checker/Client.tsx` | `seoContent` (5) | إنجليزي → إندونيسي |
+| `id/tools/image-resizer/Client.tsx` | `seoContent` (5) | إنجليزي → إندونيسي |
+| `id/tools/paraphrasing-tool/Client.tsx` | `seoContent` (5) | إنجليزي → إندونيسي |
+| `id/tools/percentage-calculator/Client.tsx` | `seo` (5) | إنجليزي → إندونيسي (الأمثلة الرقمية الرياضية بقيت) |
+| `id/tools/temperature-converter/Client.tsx` | `seo` (2) | إنجليزي → إندونيسي |
+| `fr/tools/encryption-tool/Client.tsx` | `seo` (2) | إنجليزي → فرنسي |
+| `fr/tools/percentage-calculator/Client.tsx` | `seo` (2) | إنجليزي → فرنسي |
+| `fr/tools/temperature-converter/Client.tsx` | `seo` (2) | إنجليزي → فرنسي |
+
+البنية حُفظت (مصفوفة واحدة، نفس عدد السلاسل). لم تُلمَس أي كتلة `metadata`/canonical/hreflang.
+
+### الوظيفة (ب) — إزالة الإحصائيات المُختلقة (9 ملفات)
+| الملف | المُزال |
+|---|---|
+| `en/tools/ai-content-detector` | `up to 90%` / `90% accuracy` («Texts over 500 words achieve…») → «Longer texts give the model more signal» |
+| `en/tools/background-remover` | `30% more` («sale 30% more») → «A clean white background is the standard for product listings…» |
+| `en/tools/calorie-calculator` | `80% of the time` + `30% more` (في FAQ: «eat 20-30% more») → صياغة وصفيّة بلا نسبة |
+| `en/tools/compound-interest` | `3% more` («Monthly compounding adds ~3% more») → «More frequent compounding produces a slightly higher final balance» |
+| `en/tools/date-duration` | `over 25%` / `over 90%` / `up to 50%` / `over 85%` (و`100% accuracy` و«30 دقيقة أسبوعيًا» غير قابلة للتحقّق) |
+| `en/tools/typing-test` | `70% accuracy` («80 WPM at 70% accuracy = 56 effective WPM») |
+| `en/tools/word-counter` | `68% more` («average 68% more organic traffic») |
+| `id/tools/date-duration` | نفس الأربعة، مع الترجمة إلى الإندونيسية |
+| `fr/tools/typing-test` | `70% accuracy` (كانت السلسلة إنجليزية في صفحة فرنسية → تُرجمت للفرنسية ونُزعت النسبة) |
+
+بقيت الأرقام الحقيقية: ثوابت الصيغ، أمثلة التمرين الرياضية المضبوطة، عوامل النشاط، وما شابه. لا توجد نسبة أداء/دقّة/تحسّن مجهولة المصدر في أي من الصفحات التسع.
+
+### بوابات التحقق
+```bash
+cd /home/ops123/adwatak
+npx tsc --noEmit                            # EXIT=0
+npx next build                              # EXIT=0
+python3 scripts/vdeploy.py --skip-build     # "تم النشر ✅"
+```
+
+### إثبات حي (curl) — الـ11 سلسلة المحرّمة على الصفحات التسع
+بعد تجريد `<script>` وقطع `<body>`، فحص الـHTML الكامل:
+```
+'90% accuracy': 0    'up to 90%': 0     '30% more': 0
+'80% of the time': 0 '3% more': 0       'over 25%': 0
+'over 90%': 0        'over 85%': 0      'up to 50%': 0
+'70% accuracy': 0    '68% more': 0
+```
+وجميع الجمل الإنجليزية القديمة على صفحات `id`/`fr` العشر: `old_en=none`، وفحص كاشف الإنجليزية الصارم على صفحات `id` السبع = **0 جملة إنجليزية**.
+
+### الجرد الحي: رمز الحالة + H1 + FAQPage + عدد الكلمات
+| الصفحة | code | H1 | FAQPage | كلمات |
+|---|---|---|---|---|
+| `/id/tools/date-duration` | 200 | 1 | ✓ | 809 |
+| `/id/tools/encryption-tool` | 200 | 1 | ✓ | 877 |
+| `/id/tools/grammar-checker` | 200 | 1 | ✓ | 602 |
+| `/id/tools/image-resizer` | 200 | 1 | ✓ | 554 |
+| `/id/tools/paraphrasing-tool` | 200 | 1 | ✓ | 606 |
+| `/id/tools/percentage-calculator` | 200 | 1 | ✓ | 778 |
+| `/id/tools/temperature-converter` | 200 | 1 | ✓ | 577 |
+| `/fr/tools/encryption-tool` | 200 | 1 | ✓ | 639 |
+| `/fr/tools/percentage-calculator` | 200 | 1 | ✓ | 700 |
+| `/fr/tools/temperature-converter` | 200 | 1 | ✓ | 545 |
+| `/en/tools/ai-content-detector` | 200 | 1 | ✓ | 754 |
+| `/en/tools/background-remover` | 200 | 1 | ✓ | 587 |
+| `/en/tools/calorie-calculator` | 200 | 1 | ✓ | 958 |
+| `/en/tools/compound-interest` | 200 | 1 | ✓ | 930 |
+| `/en/tools/date-duration` | 200 | 1 | ✓ | 815 |
+| `/en/tools/typing-test` | 200 | 1 | ✓ | 748 |
+| `/en/tools/word-counter` | 200 | 1 | ✓ | 905 |
+| `/fr/tools/typing-test` | 200 | 1 | ✓ | 917 |
+
+لا صفحة نزلت تحت 400 كلمة (الأدنى 545). `src/proxy.ts` لم يُلمَس، ولم يُعَد أي كود AdSense.
+
+### سجل النشر
+- `dpl_Hccqd2HQn4SAdeYZmeCJsZu92bdX` → READY — `productionUrl: https://adwatak.cloud` (رسالة CLI: «تم النشر ✅»)
