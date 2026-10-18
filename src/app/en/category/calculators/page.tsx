@@ -209,6 +209,15 @@ export default function CalculatorsCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All calculations are performed in your browser. No data is sent to any server. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
       </div>
+      {/* thin-expansion-prose */}
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "12px" }}>{"Choosing the right financial calculator"}</h2>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Financial questions fall into a few recurring shapes, and each has a tool that fits. Loan payments use an amortised formula that turns a principal, an interest rate, and a term into a fixed monthly instalment. Compound growth uses a different formula, where the frequency of compounding changes the result. Tax and percentage problems are pure arithmetic, but the common mistake is applying the rate in the wrong order."}</p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Start from the question, not the tool. If you need to know what a purchase will cost each month, an instalment calculator answers it directly. If you need to know what a sum will grow into, reach for the compound-interest tool and set the compounding period to match the account. Reading the formula the tool uses is the fastest way to trust its output."}</p>
+        <h2 style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: "20px", marginBottom: "12px" }}>{"Reading results carefully before you act"}</h2>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Every calculator is only as reliable as the figures you type. Check whether the interest rate is annual or monthly and whether the term is in months or years, because swapping the two changes the answer completely. Loan formulas assume a fixed rate, so on a variable product the real payment can move over time and the figure shown is an estimate rather than a promise."}</p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Rates set by law, such as a sales tax or a contribution, change from time to time, so confirm the current value with the relevant authority before relying on it for anything official. Investment projections ignore fees, withdrawals, and taxes unless the tool says otherwise, and none of this is financial advice. All the calculations run in your browser, so your figures are not sent to a server."}</p>
+      </div>
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
         {[
