@@ -47,7 +47,7 @@ const relatedTools = [
   {title:"Konverter Warna",icon:"🎨",href:"/id/tools/color-converter"},
   {title:"Konverter Mata Uang",icon:"💱",href:"/id/tools/currency-converter"},
 ];
-const seo = ["Free Temperature Converter — convert between Celsius, Fahrenheit, and Kelvin instantly. Simple and accurate.", "Perfect for students, scientists, and travelers."];
+const seo = ["Konverter Suhu Gratis — ubah satuan antara Celsius, Fahrenheit, dan Kelvin secara instan. Sederhana dan akurat.", "Cocok untuk pelajar, ilmuwan, dan wisatawan."];
 
 function toC(v:number,u:string){if(u==="C")return v;if(u==="F")return(v-32)*5/9;return v-273.15;}
 function fromC(v:number,u:string){if(u==="C")return v;if(u==="F")return v*9/5+32;return v+273.15;}

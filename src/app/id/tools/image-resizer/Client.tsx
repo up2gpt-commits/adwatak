@@ -24,11 +24,11 @@ const relatedTools=[
 {title:"Konverter Warna",icon:"🎨",href:"/id/tools/color-converter"},
 ];
 const seoContent=[
-"Free Image Resizer — change image dimensions online. Upload, set dimensions, and download. Everything in your browser — no server upload. Supports JPG, PNG, WebP.",
-"Ideal for designers, website owners, and marketers. Standardize image dimensions and improve site loading speed. Properly sized images enhance UX and SEO.",
-"Keep aspect ratio option prevents distortion. Canvas-powered processing ensures quality. Preview before downloading.",
-"All processing is local in your browser using HTML Canvas. Your data never leaves your device. Complete privacy and security.",
-"Tip: Keep a backup of the original. Use WebP for web for the best quality-to-size ratio.",
+"Pengubah Ukuran Gambar Gratis — ubah dimensi gambar secara online. Unggah, atur dimensi, lalu unduh. Semuanya berjalan di browser Anda — tanpa unggah ke server. Mendukung JPG, PNG, WebP.",
+"Ideal untuk desainer, pemilik situs web, dan pemasar. Seragamkan dimensi gambar dan tingkatkan kecepatan pemuatan situs. Gambar dengan ukuran yang tepat meningkatkan pengalaman pengguna dan SEO.",
+"Opsi pertahankan rasio aspek mencegah distorsi. Pemrosesan berbasis Canvas menjaga kualitas. Pratinjau sebelum mengunduh.",
+"Semua pemrosesan dilakukan secara lokal di browser Anda menggunakan HTML Canvas. Data Anda tidak pernah meninggalkan perangkat. Privasi dan keamanan sepenuhnya terjaga.",
+"Tips: Simpan cadangan gambar asli. Gunakan WebP untuk web agar rasio kualitas terhadap ukuran terbaik.",
 ];
 export default function Client(){
 const[image,setImage]=useState<{url:string;file:File;width:number;height:number}|null>(null);

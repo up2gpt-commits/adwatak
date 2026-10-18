@@ -25,11 +25,11 @@ const relatedTools=[
 {title:"Pembuat Nama",icon:"🏷️",href:"/id/tools/name-generator"},
 ];
 const seoContent=[
-"Free Paraphrasing Tool — rewrite text in a new style while preserving meaning. Paste text and click paraphrase for an instant alternative version with statistics.",
-"Ideal for content writers, bloggers, students, and marketers. Produce original multi-version content. Improve SEO by avoiding duplicate content.",
-"Each paraphrase shows: original and new word count, number of changes, and a brief explanation. The result is ready to copy and use immediately.",
-"The tool supports Arabic, English, and mixed-language texts. Handles academic, marketing, literary, and technical content with high accuracy.",
-"Tip: Use the tool for a first draft, then add your personal touch. The best results come from blending AI with human creativity.",
+"Alat Parafrase Gratis — tulis ulang teks dalam gaya baru tanpa mengubah maknanya. Tempelkan teks lalu klik parafrase untuk mendapatkan versi alternatif instan beserta statistiknya.",
+"Ideal untuk penulis konten, blogger, pelajar, dan pemasar. Hasilkan konten orisinal dengan beberapa versi. Tingkatkan SEO dengan menghindari konten duplikat.",
+"Setiap hasil parafrase menampilkan: jumlah kata asli dan kata baru, jumlah perubahan, serta penjelasan singkat. Hasilnya siap disalin dan langsung digunakan.",
+"Alat ini mendukung teks Arab, Inggris, dan campuran bahasa. Menangani konten akademik, pemasaran, sastra, dan teknis dengan akurasi tinggi.",
+"Tips: Gunakan alat ini untuk draf pertama, lalu tambahkan sentuhan pribadi Anda. Hasil terbaik lahir dari perpaduan antara AI dan kreativitas manusia.",
 ];
 export default function Client(){
 const[text,setText]=useState("");const[result,setResult]=useState<any>(null);const[loading,setLoading]=useState(false);const[error,setError]=useState("");const[copied,setCopied]=useState(false);
