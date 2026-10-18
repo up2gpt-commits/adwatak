@@ -6,7 +6,7 @@ import { buildBreadcrumbSchema } from "@/lib/blog-seo";
 export const metadata: Metadata = {
   title: "Blog — Panduan & Tips Alat Online Gratis",
   description:
-    "Artikel dan panduan edukatif tentang kalkulator keuangan, alat Islami, dan alat digital.",
+    "Kumpulan artikel dan panduan praktis untuk 80+ alat online gratis: kalkulator, konverter, PDF, teks, gambar, alat Islami, dan AI. Semua mudah dipakai.",
   alternates: {
     canonical: "https://adwatak.cloud/id/blog",
     languages: {

@@ -6,7 +6,7 @@ import { buildBreadcrumbSchema } from "@/lib/blog-seo";
 export const metadata: Metadata = {
   title: "Blog — Guides et astuces outils en ligne gratuits",
   description:
-    "Articles et guides éducatifs sur les calculateurs financiers, les outils islamiques et les outils numériques.",
+    "Découvrez nos articles et guides pratiques sur plus de 80 outils gratuits en ligne : calculatrices, convertisseurs, PDF, texte, image, outils islamiques et IA.",
   alternates: {
     canonical: "https://adwatak.cloud/fr/blog",
     languages: {

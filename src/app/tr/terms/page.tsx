@@ -3,7 +3,7 @@ import TermsPage from "@/app/(ar)/terms/page";
 export const metadata = {
   title: "Hizmet Şartları — Kullanım Koşulları",
   description:
-    "Adwatak platformunun kullanım şartları — siteyi kullanmadan önce lütfen bu şartları okuyun.",
+    "Ücretsiz çevrimiçi araçların kullanım koşullarını inceleyin; kullanım kuralları, ücretsiz erişim ve kullanıcı sorumluluğu hakkında bilgi edinin.",
   alternates: {
     canonical: "https://adwatak.cloud/tr/terms",
     languages: {

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Conditions d'Utilisation des Outils",
   description:
-    "Conditions générales d'utilisation de la plateforme Adwatak — veuillez lire ces conditions avant d'utiliser notre site.",
+    "Conditions d'utilisation de nos 80 outils gratuits en ligne : calculatrices, convertisseurs, PDF, texte, image, islamique et IA. À lire avant toute utilisation.",
   alternates: {
     canonical: "https://adwatak.cloud/fr/terms",
     languages: {

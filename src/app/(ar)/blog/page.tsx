@@ -5,7 +5,7 @@ import { buildBreadcrumbSchema } from "@/lib/blog-seo";
 
 export const metadata: Metadata = {
   title: "المدونة — مقالات وشروحات عن الأدوات المجانية",
-  description: "مقالات وشروحات حول الأدوات المالية والحاسبات والمواضيع التقنية والإسلامية",
+  description: "مقالات وشروحات تفصيلية لأكثر من 80 أداة مجانية أونلاين: حاسبات ومالية، محولات وحدات، PDF وصور ونصوص، أدوات إسلامية وذكاء اصطناعي، مع نصائح عملية لاستخدامها.",
   alternates: {
     canonical: "https://adwatak.cloud/blog",
     languages: {

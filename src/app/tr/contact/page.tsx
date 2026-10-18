@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Bize Ulaşın — Destek ve Yardım",
   description:
-    "Adwatak ile iletişime geçin — sorunuzu gönderin, hata bildirin veya yeni bir araç önerin. Sizden haber almak isteriz.",
+    "Ücretsiz online araçlar için iletişim sayfası: soru sorun, hata bildirin veya yeni araç önerin. 80+ araç hakkında hızlı yanıt alın, geri bildiriminizi paylaşın.",
   alternates: {
     canonical: "https://adwatak.cloud/tr/contact",
     languages: {

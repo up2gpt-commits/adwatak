@@ -3,7 +3,7 @@ import TermsPage from "@/app/(ar)/terms/page";
 export const metadata = {
   title: "Ketentuan Layanan — Syarat Penggunaan",
   description:
-    "Ketentuan penggunaan platform Adwatak — harap baca ketentuan ini sebelum menggunakan situs.",
+    "Baca ketentuan penggunaan situs alat online gratis dengan 80+ tools kalkulator, konverter, PDF, teks, gambar, Islami, dan AI sebelum mulai memakai layanan.",
   alternates: {
     canonical: "https://adwatak.cloud/id/terms",
     languages: {

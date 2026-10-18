@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Terms of Service — Rules for Using Our Tools",
   description:
-    "Terms and conditions for using Adwatak platform — please read these terms before using our website.",
+    "Read the terms and conditions for using our free online tools, covering calculators, converters, PDF, text, image, Islamic and AI utilities and your rights.",
   alternates: {
     canonical: "https://adwatak.cloud/en/terms",
     languages: {

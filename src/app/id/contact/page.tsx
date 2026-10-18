@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Hubungi Kami — Dukungan dan Bantuan",
   description:
-    "Hubungi Adwatak — kirim pertanyaan, laporkan bug, atau sarankan alat baru. Kami siap membantu Anda.",
+    "Hubungi tim kami untuk pertanyaan, laporan bug, atau usulan alat baru di situs 80+ alat gratis: kalkulator, konverter, PDF, teks, gambar, Islami, dan AI.",
   alternates: {
     canonical: "https://adwatak.cloud/id/contact",
     languages: {

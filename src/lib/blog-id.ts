@@ -897,7 +897,7 @@ const idBlogPosts: BlogPost[] = [
   {
     slug: "panduan-fidyah-kaffarah-2026",
     title: "Fidyah dan Kaffarah dalam Islam — Panduan Lengkap",
-    excerpt: "Panduan lengkap tentang Fidyah dan Kaffarah dalam Islam: apa itu, kapan diwajibkan, cara menghitungnya.",
+    excerpt: "Panduan lengkap tentang Fidyah dan Kaffarah dalam Islam: apa itu, kapan diwajibkan, cara menghitungnya, serta tata cara membayar agar ibadah puasa tetap sah.",
     date: "2026-06-08",
     category: "Alat Islami",
     readTime: "13 menit membaca",
@@ -1634,7 +1634,7 @@ const idBlogPosts: BlogPost[] = [
     slug: "digital-tasbeeh-guide-2026",
     title: "Tasbih Digital — Panduan Lengkap Zikir Harian Islami",
     excerpt:
-      "Panduan lengkap tentang tasbih digital dan dzikir harian Islam (Adhkar): jenis-jenis dzikir, keutama",
+      "Panduan lengkap tentang tasbih digital dan dzikir harian Islam (Adhkar): jenis-jenis dzikir, keutamaan, dan cara memakainya agar ibadah lebih konsisten.",
     date: "2026-06-08",
     category: "Islami",
     readTime: "14 menit baca",
@@ -2643,7 +2643,7 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
     slug: "zakat-on-cryptocurrency-digital-assets-2026",
     title: "Apakah Zakat Wajib atas Cryptocurrency? Panduan Lengkap untuk 2026",
     excerpt:
-      "Penjelasan zakat mata uang kripto: pelajari dengan tepat cara menghitung zakat atas Bitcoin,",
+      "Penjelasan zakat mata uang kripto: pelajari dengan tepat cara menghitung zakat atas Bitcoin agar ibadah dan kewajiban finansial Anda tetap sesuai syariat.",
     date: "2026-06-03",
     category: "Keuangan Islam",
     readTime: "14 menit baca",

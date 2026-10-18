@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: "Adwatak — Alat Online Gratis",
     template: "%s — Adwatak",
   },
-  description: "Alat online gratis untuk semua — kalkulator, konverter, generator, dan banyak lagi. Tidak perlu daftar. 80+ alat.",
+  description: "Akses 80+ alat online gratis: kalkulator, konverter, PDF, teks, gambar, alat Islami, dan AI. Praktis tanpa daftar, langsung pakai di browser.",
   keywords: ["alat", "kalkulator", "konverter", "generator", "alat gratis", "alat online"],
   metadataBase: new URL(baseUrl),
   alternates: {

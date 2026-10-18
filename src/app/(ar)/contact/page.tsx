@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "تواصل معنا — الدعم والمساعدة",
   description:
-    "تواصل مع فريق أدواتك — أرسل استفسارك، أبلغ عن مشكلة، أو اقترح أداة جديدة. نحن هنا لمساعدتك.",
+    "تواصل مع فريق موقع الأدوات المجانية: أرسل استفسارك عن أدوات الحاسبة والتحويل وPDF والنصوص والصور والذكاء الاصطناعي، أبلغ عن مشكلة أو اقترح أداة جديدة.",
   alternates: {
     canonical: "https://adwatak.cloud/contact",
     languages: {

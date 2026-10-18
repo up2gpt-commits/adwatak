@@ -1472,7 +1472,7 @@ QR kod oluşturma araçlarının kendisi veri toplamaz; <a href="https://adwatak
   {
     slug: "umre-maliyet-rehberi-2026",
     title: "Umre Maliyeti 2026 — Her Ülkeden Umre Hesaplama Rehberi",
-    excerpt: "2026 umre maliyeti rehberi: uçak biletleri, konaklama, ulaşım, umre vizesi.",
+    excerpt: "2026 umre maliyeti rehberi: uçak biletleri, konaklama, ulaşım ve umre vizesi giderlerini kalem kalem öğrenin, bütçenizi önceden planlayın.",
     date: "2026-06-08",
     category: "İslami Araçlar",
     readTime: "11 dakika okuma",

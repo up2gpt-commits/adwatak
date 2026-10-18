@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacy Policy — How We Protect Your Data",
   description:
-    "Adwatak privacy policy — how we handle your data, what information we collect, and your rights as a user.",
+    "Read our privacy policy to learn what data our 80+ free online tools collect, how calculators, converters, PDF and AI tools handle it, and your user rights.",
   alternates: {
     canonical: "https://adwatak.cloud/en/privacy",
     languages: {

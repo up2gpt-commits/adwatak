@@ -38,7 +38,7 @@ function resolveLocale(
 // non-Arabic locale AND double-suffixed Arabic pages.
 export const metadata: Metadata = {
   title: "أدواتك — كل الأدوات اللي محتاجها بالعربي",
-  description: "مجموعة أدوات مجانية بالكامل باللغة العربية — حاسبات مالية، ميراث، زكاة، تحويل هجري، QR Code وأكثر. 80+ أداة بدون تسجيل.",
+  description: "أدوات مجانية أونلاين بالعربية: حاسبات مالية وزكاة وميراث، تحويل هجري وميلادي، PDF، نصوص، صور، أدوات إسلامية وذكاء اصطناعي. أكثر من 80 أداة بدون تسجيل.",
   metadataBase: new URL(baseUrl),
   alternates: {
     canonical: baseUrl,

@@ -6,7 +6,7 @@ import { buildBreadcrumbSchema } from "@/lib/blog-seo";
 export const metadata: Metadata = {
   title: "Blog — Ücretsiz Online Araç Rehberleri",
   description:
-    "Finansal hesaplayıcılar, İslami araçlar ve dijital araçlar hakkında eğitici makaleler ve rehberler.",
+    "Hesaplayıcılar, dönüştürücüler, PDF, metin, görsel, İslami ve yapay zeka araçlarına dair rehberler ve eğitici makaleler içeren ücretsiz blog.",
   alternates: {
     canonical: "https://adwatak.cloud/tr/blog",
     languages: {
