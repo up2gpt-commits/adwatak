@@ -17,6 +17,10 @@ const seoContent = [
   "Piksel-fiziksel dönüşümü anlamak, duyarlı web tasarımı, görsel boyutlandırma, belge düzeni ve grafiklerinizin ekranlar ve baskı ortamlarında doğru görüntülenmesini sağlamak için kritiktir.",
   "DPI (inç başına nokta), bir inçe kaç piksel sığacağını belirler. 300 DPI'da, 900px'lik bir görüntü 3 inç basılır. 72 DPI'da (standart ekran), aynı 900px 12,5 inç görüntülenir.",
   "Tasarım maketleri, baskı düzenleri, simge boyutlandırma, CSS medya sorguları veya hassas piksel-fiziksel ölçüm dönüşümleri gerektiren herhangi bir proje için ücretsiz Piksel Dönüştürücümüzü kullanın.",
+  "Araç nasıl çalışır: Girdiğiniz piksel değeri seçtiğiniz DPI ile ilişkilendirilir ve fiziksel uzunluk inç = piksel / DPI formülüyle hesaplanır. Bulunan inç değeri santimetre, milimetre, punto ve pikaya çevrilerek tüm birimler aynı anda gösterilir. Tüm hesaplama tarayıcınızda yapılır.",
+  "Ne zaman gerekir: Bir görselin baskıda kaç santimetre çıkacağını öğrenmek, kartvizit veya broşür tasarlarken doğru ölçüyü hesaplamak, ekran ve baskı arasında tutarlı simge boyutları seçmek, CSS'te fiziksel birime bağlı bir ölçü belirlemek için kullanılır.",
+  "Girdi ve çıktı: Girdi, piksel cinsinden bir sayı ve seçtiğiniz DPI değeridir (web için 72, baskı için 300 yaygındır). Çıktı, aynı uzunluğun inç, santimetre, milimetre, punto ve pika cinsinden karşılıklarıdır.",
+  "Doğruluk sınırları: Dönüşüm, seçtiğiniz DPI'a göre birebir doğrudur; ancak gerçek baskı sonucu yazıcının çözünürlüğüne ve kâğıt boyutuna göre değişebilir. Ekran üreticileri DPI yerine genellikle PPI kullandığı için, tasarımı üretime göndermeden önce matbaanızın beklediği değeri doğrulamanız önerilir.",
 ];
 
 const faqs = [
@@ -25,6 +29,8 @@ const faqs = [
   { question: "Web tasarımı için standart DPI nedir?", answer: "72 DPI web ekranları için geleneksel standarttır. Ancak modern yüksek DPI ekranlar (Retina) 144-300 DPI kullanır. Tasarımınızın farklı DPI ayarlarında nasıl ölçeklendiğini görmek için dönüştürücümüzü kullanın." },
   { question: "Baskı tasarımı için piksel dönüştürebilir miyim?", answer: "Evet! Baskı tipik olarak 300 DPI kullanır. Piksel boyutlarınızı girin ve DPI'ı 300'e ayarlayarak inç veya santimetre cinsinden tam baskı boyutunu görün. Broşürler, el ilanları ve posterler için mükemmeldir." },
   { question: "PPI ve DPI arasındaki fark nedir?", answer: "PPI (İnç Başına Piksel) ekranlar içindir, DPI (İnç Başına Nokta) baskı içindir. Genellikle birbirinin yerine kullanılırlar. Dönüştürücümüz her ikisi için de çalışır." },
+  { question: "72 DPI ile 300 DPI arasındaki fark nedir?", answer: "DPI, bir inçe kaç piksel sığacağını belirler. 72 DPI ekranlar için geleneksel değerdir ve piksel başına daha büyük fiziksel boyut verir; 300 DPI ise baskıda keskin sonuç için kullanılır ve aynı piksel sayısını daha küçük bir alana sığdırır." },
+  { question: "Santimetre dışında başka birimlerde de sonuç alabilir miyim?", answer: "Evet. Araç her dönüşümde inç, santimetre, milimetre, punto ve pika birimlerini birlikte gösterir, böylece tasarım ve baskı iş akışınıza uygun olanı seçebilirsiniz." },
 ];
 
 export default function Client() {
