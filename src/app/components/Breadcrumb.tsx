@@ -1,3 +1,7 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 interface BreadcrumbProps {
   category: string;
   categorySlug: string;
@@ -5,28 +9,46 @@ interface BreadcrumbProps {
   lang?: "ar" | "en" | "tr" | "id" | "fr";
 }
 
-// Valid category paths — only links to real pages
+function langFromPath(pathname: string): "ar" | "en" | "tr" | "id" | "fr" {
+  const m = pathname.match(/^\/(en|tr|id|fr)(\/|$)/);
+  return (m ? m[1] : "ar") as "ar" | "en" | "tr" | "id" | "fr";
+}
+
+// Valid category paths — only links to real pages.
+// Keys include the localized slugs some Clients pass, so every tool page links to a live hub.
 const CATEGORY_PATHS: Record<string, string> = {
   calculators: "calculators",
+  calculatrices: "calculators",
   converters: "converters",
   text: "text",
+  "text-tools": "text",
   generators: "generators",
   dev: "dev",
+  "developer-tools": "dev",
+  seo: "dev",
+  "security-tools": "dev",
   islamic: "islamic",
   daily: "daily",
+  tools: "daily",
+  "utility-tools": "daily",
+  "outils-utilitaires": "daily",
+  "social-tools": "daily",
+  "outils-sociaux": "daily",
   image: "daily",      // image tools live under "daily" section
   pdf: "daily",        // pdf tools live under "daily" section
 };
 
-export default function Breadcrumb({ category, categorySlug, toolName, lang = "en" }: BreadcrumbProps) {
+export default function Breadcrumb({ category, categorySlug, toolName, lang }: BreadcrumbProps) {
+  const pathname = usePathname() || "/";
+  const active = lang ?? langFromPath(pathname);
   const homeText =
-    lang === "ar" ? "الرئيسية"
-    : lang === "tr" ? "Ana Sayfa"
-    : lang === "id" ? "Beranda"
-    : lang === "fr" ? "Accueil"
+    active === "ar" ? "الرئيسية"
+    : active === "tr" ? "Ana Sayfa"
+    : active === "id" ? "Beranda"
+    : active === "fr" ? "Accueil"
     : "Home";
-  const homeHref = lang === "ar" ? "/" : `/${lang}`;
-  const prefix = lang === "ar" ? "" : `/${lang}`;
+  const homeHref = active === "ar" ? "/" : `/${active}`;
+  const prefix = active === "ar" ? "" : `/${active}`;
 
   // Build category link — only link to valid category pages
   const catPath = CATEGORY_PATHS[categorySlug] || null;
