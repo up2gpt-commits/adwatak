@@ -178,7 +178,7 @@ export default function Client() {
         </div>
       </div>
       <SEOContent content={seoContent} lang="id" />
-      <FAQSection faqs={faqs} lang="en" />
+      <FAQSection faqs={faqs} lang="id" />
       <RelatedTools tools={relatedTools} lang="id" />
       <ShareButtons lang="id" />
     </div>

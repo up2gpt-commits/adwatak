@@ -24,7 +24,7 @@ const faqs = [
   {
     question: "Quelle est la précision de l'analyseur de calories alimentaires ?",
     answer:
-      "La précision dépend de la qualité et de la clarté de l'image. Des photos claires et bien éclairées atteignent une précision de 80 à 90 %. Les images floues ou les plats mélangés peuvent être moins précis. Utilisez les résultats comme une référence utile, pas comme un substitut à un avis diététique professionnel.",
+      "La précision dépend de la qualité et de la clarté de l'image. Des photos claires et bien éclairées donnent les résultats les plus fiables ; les images floues ou les plats mélangés peuvent être moins précis. Utilisez les résultats comme une référence utile, pas comme un substitut à un avis diététique professionnel.",
   },
   {
     question: "Quel type de photos fonctionne le mieux ?",

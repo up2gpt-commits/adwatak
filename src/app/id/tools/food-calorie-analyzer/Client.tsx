@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     question: "Seberapa akurat alat analisis kalori ini?",
-    answer: "Akurasi tergantung pada kualitas gambar. Foto yang jelas dan terang mencapai akurasi 80-90%. Gambar buram mungkin kurang akurat. Gunakan hasil sebagai referensi, bukan pengganti saran dokter gizi.",
+    answer: "Akurasi tergantung pada kualitas gambar. Foto yang jelas dan terang memberikan hasil paling akurat. Gambar buram mungkin kurang akurat. Gunakan hasil sebagai referensi, bukan pengganti saran dokter gizi.",
   },
   {
     question: "Foto seperti apa yang paling baik?",
@@ -343,7 +343,7 @@ export default function Client() {
       </div>
 
       <SEOContent content={seoContent} lang="id" />
-      <FAQSection faqs={faqs} lang="en" />
+      <FAQSection faqs={faqs} lang="id" />
       <RelatedTools tools={relatedTools} lang="id" />
       <ShareButtons lang="id" />
 

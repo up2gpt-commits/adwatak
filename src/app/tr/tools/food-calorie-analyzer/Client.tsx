@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     question: "Kalori analiz aracı ne kadar doğru?",
-    answer: "Doğruluk, fotoğraf kalitesine bağlıdır. Net, iyi aydınlatılmış fotoğraflar %80-90 doğruluk sağlar. Bulanık görüntüler daha az doğru olabilir. Sonuçları profesyonel diyet tavsiyesinin yerine değil, yardımcı bir referans olarak kullanın.",
+    answer: "Doğruluk, fotoğraf kalitesine bağlıdır. Net, iyi aydınlatılmış fotoğraflar en doğru sonucu verir. Bulanık görüntüler daha az doğru olabilir. Sonuçları profesyonel diyet tavsiyesinin yerine değil, yardımcı bir referans olarak kullanın.",
   },
   {
     question: "Hangi tür fotoğraflar daha iyi sonuç verir?",
@@ -342,7 +342,7 @@ export default function Client() {
       </div>
 
       <SEOContent content={seoContent} lang="tr" />
-      <FAQSection faqs={faqs} lang="en" />
+      <FAQSection faqs={faqs} lang="tr" />
       <RelatedTools tools={relatedTools} lang="tr" />
       <ShareButtons lang="tr" />
 
