@@ -197,3 +197,75 @@ Production      https://adawatak-onuw3jslk-up2gpt-8789s-projects.vercel.app
 - منطق `src/proxy.ts` لم يُمَس. سكربت Google Analytics لم يُمَس.
 - صفحات الخصوصية/الشروط (boilerplate) تُركت دون حشو.
 - حقول `metadata` (العنوان/الوصف/canonical/hreflang) للصفحات العشر تُركت كما ضُبطت في الجولة 1.
+
+---
+
+# الجولة الثالثة (Round 3) — الربط الداخلي متعدد اللغات + FAQ المدونة التركية
+
+قياس حي أولًا (`scripts/seo_audit_full.py` → 738 صفحة، `seo_keyword_coverage.py` = 120/120، زحف رسم بياني للروابط الداخلي)، ثم بناء أعلى البنود قيمةً ونشرها والتحقق منها على النطاق الحي.
+
+## القائمة المرتّبة للفرص (مرتبة بالأثر × الجهد)
+
+| # | المحور | الفرصة | الأثر | القرار |
+|---|---|---|---|---|
+| 1 | ربط داخلي | 23 صفحة يتيمة (بلا أي رابط داخلي وارد): 7 `fr/category/*` + 7 `id/category/*` + 7 مقالات `fr/blog/*` + أداتان عربيتان | عالٍ | ✅ بُني |
+| 2 | فجوة متعدد اللغات | 6 مقالات مدونة تركية بلا FAQ ظاهر وبلا مخطط `FAQPage` | متوسط-عالٍ | ✅ بُني |
+| 3 | عُمق محتوى | وسيط كلمات الأدوات (ar 958/en 832/tr 628/fr 830) — `tr` الأضعف | متوسط | ⏳ الجولة القادمة (محتوى، ليس قالبًا) |
+| 4 | عُمق محتوى | فئتا `ar` الرقيقتان: `/category/converters` (366 كلمة) و `/category/generators` (362) | منخفض-متوسط | ⏳ الجولة القادمة |
+| 5 | فجوات كلمات مفتاحية | `seo_keyword_coverage.py` = **120/120 (100%)**؛ كل عبارات الطبقة الثالثة موجودة فعليًا على الصفحات الحية | — | ⛔ مُغلَق |
+| 6 | صحة الزحف | 6 صفحات `non-200` في الجولة السابقة — كلها أخطاء جلب عابرة (status 0) تعود 200 | منخفض | ⛔ ليس عيبًا حقيقيًا |
+
+## ما بُني هذه الجولة
+
+**1) إصلاح جذر مشكلة الروابط اليتيمة في مسار التنقّل (`Breadcrumb.tsx`)**
+كانت مكوّنات `Client.tsx` في `fr`/`id` تستدعي `<Breadcrumb/>` **دون تمرير اللغة**، فيسقط المكوّن إلى الافتراضي `/en` — ما ولّد 14 رابط فئة + وجّه عناوين الأدوات إلى `/en`. الآن المكوّن **يستنبط اللغة من المسار** (`usePathname` + `langFromPath`، نفس نمط `SEOContent.tsx`)، إضافةً إلى **خريطة أسماء فئات مترجمة** (`calculatrices`→`calculators`، `developer-tools`→`dev`، `outils-utilitaires`→`daily` …) لأن بعض الصفحات كانت تمرّر شرائح فئات فرنسية/إندونيسية لا تُطابق المفاتيح، فلا يُرسل أي رابط فئة أصلًا. نتيجةً لذلك: **كل الصفحات الـ455 في اللغات الخمس** تبني رابط فئة صحيحًا الآن — دون تحرير أي من ملفات الـClient.
+
+**2) إصلاح فهرس مدونة الفرنسية (`fr/blog/page.tsx`)**
+كانت كل روابط المقالات تشير إلى `/en/blog/${slug}` (نسخة إنجليزية) وواجهة إنجليزية. صُحّحت إلى `/fr/blog/${slug}` (33 رابطًا) مع تعريب كامل (العنوان، «Plus d'articles»)، ومجموعات المحتوى صارت `FR_CONTENT_CLUSTERS` بعناوين فرنسية. أُلغيت يتامة 26 مقالًا فرنسيًا.
+
+**3) FAQ كامل + مخطط `FAQPage` لستة مقالات تركية**
+أُضيفت 6 مدخلات `"tr__<slug>"` في `src/lib/blog-extra.ts` (تركية أصلية: `<h2>Sıkça Sorulan Sorular</h2>` + 4 أسئلة/أجوبة ظاهرة + قسم أدوات ذات صلة). المقالات: `how-to-calculate-mortgage`, `how-to-create-strong-passwords-guide-2026`, `pdf-to-word-converter-free-guide-2026`, `protect-your-privacy-online-2026`, `simple-vs-compound-interest`, `youtube-thumbnail-downloader-guide`. تغطية FAQ للمدونة صارت **42/42** في `tr`.
+
+**4) ربط أداتين عربيتين يتيمتين من الصفحة الرئيسية**
+أُضيفت `lorem-ipsum` و`signature-maker` إلى `ToolGrid.tsx` (شبكة الأدوات بالصفحة الرئيسية).
+
+## قبل / بعد (زحف حي)
+
+| المؤشر | قبل | بعد |
+|---|---|---|
+| صفحات يتيمة (بلا رابط داخلي وارد) | **23** | **0** |
+| روابط مقالات `/en/blog/*` في فهرس المدونة الفرنسي | 26 | **0** |
+| مقالات مدونة تركية بلا `FAQPage` | 6 | **0** |
+| صفحات `non-200` (زحف) | 6 | 3 (كلها عابرة، تعود 200) |
+| أخطاء JSON-LD | 0 | 0 |
+| `adsbygoogle` / `pagead2` | 0 | 0 |
+
+## أدلة التحقق الحية (curl على adwatak.cloud)
+
+- `non-200` المتبقية عابرة: `/tr/tools/bmi-calculator`, `/tr/tools/loan-calculator`, `/tr/tools/paraphrasing-tool` → **200** عند إعادة الطلب.
+- مسار التنقّل: `/fr/tools/bmi-calculator` → `/fr` + `/fr/category/calculators` · `/id/tools/qr-generator` → `/id` + `/id/category/dev` · `/tr/...` → `/tr/...` · `/tools/bmi-calculator` → `/` + `/category/daily` · `/en/...` → `/en/...`.
+- فهرس المدونة الفرنسي: 33 رابط `/fr/blog/*` و**0** رابط `/en/blog/*`، و«Plus d'articles» / «À propos du blog Adawatak» ظاهرة.
+- المقالات التركية الستة: `FAQPage` موجود + 4 أسئلة `<h3>…?</h3>` ظاهرة في DOM لكل مقال.
+- الصفحة الرئيسية: روابط `/tools/lorem-ipsum` و`/tools/signature-maker` موجودة.
+- سلامة meta: canonical مطابق ذاتيًا وhreflang (6 بدائل) على عيّنة ar/en/tr/id/fr، وH1 واحد لكل صفحة.
+- صفحات `about/contact` (5 لغات): 580–1047 كلمة، canonical سليم — لا انحدار.
+
+## ما لم يُغيَّر عن قصد (الجولة 3)
+- منطق `src/proxy.ts` لم يُمَس. سكربت Google Analytics وموضع تعليق AdSense في `src/app/layout.tsx` لم يُمَسّا.
+- الشريحة `lorem-ipsum` تظهر بعنوان «مولد Lorem Ipsum (إنجليزي)» لتمييزها عن «مولد النص العربي».
+- لم تُضَف أي تقييمات/أرقام مُلفّقة.
+
+## قائمة الجولة القادمة (Backlog)
+1. **رابط الأداتين الجديدتين في بقية اللغات** (`/en|/tr|/id|/fr/tools/lorem-ipsum|signature-maker`) وربطهما من الفئات الصحيحة لا من «daily» فقط.
+2. **إثراء فئتي `ar` الرقيقتين** (`/category/converters`, `/category/generators`) إلى 500+ كلمة.
+3. **عمق المحتوى التركي** (وسيط 628 كلمة مقابل 830+ لبقية اللغات) على مستوى القالب ثم slug-specifically.
+4. مراجعة ادعاء الوصف الفرنسي «sans publicité» في القالب مقابل مسار AdSense.
+5. تصحيح `scripts/roadmap-state.json` (`ats-resume-checker` مُعلَّم `done:false` وهو حيّ ويعمل).
+
+## إجراءات بشرية مطلوبة
+- **AdSense**: متابعة طلب المراجعة من اللوحة (لا كود) — كما في قائمة الجولة 2.
+- لا شيء آخر يتطلب تدخلًا يدويًا.
+
+## سجل النشر
+- `dpl_DQYvx79LWWfyNU1YA9DnqEva2sF4` → READY (صفحة FR + TR FAQ + أدوات AR)
+- `dpl_8x2L7WmXyxSXDTTSxa2JLPG5bm9k` → READY (إصلاح Breadcrumb الشامل) — `productionUrl: https://adwatak.cloud`
