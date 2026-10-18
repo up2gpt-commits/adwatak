@@ -195,6 +195,43 @@ export default function ContactPage() {
         ))}
       </div>
 
+      <div className="bg-white rounded-2xl p-8 border border-gray-200 mb-6">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">İletişim kurarken dikkat edilecekler</h2>
+        <div className="text-gray-600 leading-relaxed space-y-4">
+          <p>
+            Mesajınızı göndermeden önce konunun doğru kategoride olduğundan emin olun; formdaki konu
+            seçimi mesajın hangi ekibe yönlendirileceğini belirler. Genel soru, hata bildirimi, araç
+            önerisi ve reklam konuları farklı kişiler tarafından okunur, bu yüzden yanlış kategori
+            seçimi yanıtı geciktirir. Mesajınız birden fazla konuyu kapsıyorsa en baskın olanı seçin
+            ve diğerlerini mesaj metninde açıklayın.
+          </p>
+          <p>
+            Hata bildirirken yeniden oluşturma adımlarını sırayla yazın; hangi tarayıcıyı ve cihazı
+            kullandığınızı, sayfanın tam adresini ve beklediğiniz sonucu ekleyin. Ekran görüntüsü
+            eklemek sorunu tek seferde anlamamızı sağlar. Araç mobilde mi masaüstünde mi başarısız
+            oldu, bağlantınız yavaş mıydı, bunları belirtmek de önemlidir.
+          </p>
+          <p>
+            Öneri gönderirken iş akışınızı anlatın: hangi verileri gireceksiniz, hangi çıktıya
+            ihtiyacınız var ve bunu ne sıklıkla kullanacaksınız. Genel talepler yerine somut örnekler
+            öncelik alır. Tüm istekleri aynı anda yapamayız, ancak her öneriyi kaydedip düzenli
+            olarak değerlendiririz.
+          </p>
+          <p>
+            Yanıt süresi iş günlerinde genellikle yirmi dört ila kırk sekiz saattir; karmaşık talepler
+            daha uzun sürebilir. Üç iş günü içinde dönüş alamazsanız mesajı yeniden gönderin. E-posta
+            adresinizin doğru yazıldığından emin olun; yanlış bir adres yanıtı size ulaştırmaz. Spam
+            klasörünü de kontrol etmeyi unutmayın.
+          </p>
+          <p>
+            Reklam ve iş birliği sorularında faaliyetinizin niteliğini, istediğiniz biçimi ve
+            öngörülen süreyi belirtin; herhangi bir anlaşmadan önce nelerin mümkün olduğunu ve
+            koşulları açıklarız. Yanıltıcı içerik ya da araçların kullanımını engelleyen reklamlar
+            yayınlamıyoruz.
+          </p>
+        </div>
+      </div>
+
       <div className="text-center mt-8">
         <Link href="/tr" className="text-blue-600 hover:text-blue-700 font-semibold no-underline">← Ana Sayfa</Link>
       </div>
