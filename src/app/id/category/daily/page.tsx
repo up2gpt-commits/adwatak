@@ -252,6 +252,15 @@ export default function DailyCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Semua alat berjalan di browser Anda. Tidak ada data yang dikirim ke server. <a href="/id" style={{ color: "#2563eb" }}>← Beranda</a></p>
       </div>
+      {/* thin-expansion-prose */}
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "12px" }}>{"Memilih alat harian yang tepat untuk tugas cepat"}</h2>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Alat harian dirancang untuk tugas singkat yang muncul tiba-tiba: menghitung usia, mengubah satuan, mengecek jumlah kata, atau membuat kode dengan cepat. Karena sifatnya sesaat, yang paling menentukan adalah seberapa cepat alat itu memberi hasil dan apakah hasilnya bisa langsung dipakai. Alat yang menuntut pendaftaran atau unggahan berkas justru menghambat, terutama untuk pekerjaan yang hanya membutuhkan satu angka."}</p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Banyak tugas harian sebenarnya berkaitan dengan konversi atau hitungan dasar. Mengubah ukuran sepatu, menghitung selisih tanggal, atau menyesuaikan resep untuk porsi berbeda semuanya bertumpu pada satu operasi sederhana. Mengenali operasi intinya membantu Anda memilih alat yang benar dan memeriksa hasilnya secara wajar tanpa perlu menghafal rumus."}</p>
+        <h2 style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: "20px", marginBottom: "12px" }}>{"Kebiasaan memakai alat harian secara aman"}</h2>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Meski sebagian besar alat berjalan di peramban tanpa mengirim data, tetaplah berhati-hati dengan informasi pribadi. Menghitung usia atau mengubah satuan tidak menuntut nama lengkap atau nomor identitas, jadi cukup masukkan angka yang benar-benar diperlukan. Kebiasaan ini melindungi Anda sekaligus menjaga hasil tetap sederhana."}</p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Biasakan mengecek hasil dengan cara kedua yang sederhana, misalnya membalik operasi konversi atau membandingkan dengan perkiraan kasar. Bila dua cara memberi jarak yang jauh, kemungkinan ada kesalahan satuan. Terakhir, catat pengaturan yang sering dipakai agar tidak perlu mengulang pencarian setiap kali membutuhkannya."}</p>
+      </div>
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Pertanyaan Umum</h2>
         {[
