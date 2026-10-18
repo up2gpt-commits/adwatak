@@ -24,7 +24,7 @@ const faqs = [
   {
     question: "How accurate is the food calorie analyzer?",
     answer:
-      "Accuracy depends on image quality and clarity. Clear, well-lit photos achieve 80-90% accuracy. Blurry images or mixed dishes may be less accurate. Use the results as a helpful reference, not a substitute for professional dietary advice.",
+      "Accuracy depends on image quality and clarity. A clear, well-lit photo of a single dish gives the most reliable estimate; blurry photos, mixed dishes, or hidden ingredients make the estimate less accurate. Use the results as a helpful reference, not a substitute for professional dietary advice.",
   },
   {
     question: "What kind of photos work best?",

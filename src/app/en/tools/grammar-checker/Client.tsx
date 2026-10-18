@@ -4,7 +4,7 @@ import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from
 import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";
 const faqs=[
 {question:"What is a Grammar Checker?",answer:"A free tool that checks grammar, spelling, and punctuation errors using AI. Supports Arabic and English. Provides detailed corrections with explanations."},
-{question:"How accurate is it?",answer:"High accuracy exceeding 85%. Detects over 20 types of errors including spelling, grammar, punctuation, and style issues."},
+{question:"How accurate is it?",answer:"High accuracy. Detects over 20 types of errors including spelling, grammar, punctuation, and style issues."},
 {question:"What error types does it detect?",answer:"Spelling mistakes, grammar errors (subject-verb agreement, tense), punctuation issues, common word confusions, and readability problems."},
 {question:"What is the Readability Score?",answer:"A 0-100 score indicating how easy your text is to read. 80-100: very readable. 60-79: moderate. Below 60: needs simplification."},
 {question:"Is it completely free?",answer:"Yes, 100% free. No registration, no limits, no paid plans. Just paste and check."},

@@ -4,7 +4,7 @@ import Breadcrumb from "../../../components/Breadcrumb";import ShareButtons from
 import FAQSection from "../../../components/FAQSection";import RelatedTools from "../../../components/RelatedTools";import SEOContent from "../../../components/SEOContent";
 const faqs = [
 {question:"Apa itu Pemeriksa Tata Bahasa?",answer:"Alat gratis yang memeriksa kesalahan tata bahasa, ejaan, dan tanda baca menggunakan AI. Mendukung Arabic dan Inggris. Memberikan koreksi terperinci dengan penjelasan."},
-{question:"Seberapa akurat alat ini?",answer:"Akurasi tinggi melebihi 85%. Mendeteksi lebih dari 20 jenis kesalahan termasuk ejaan, tata bahasa, tanda baca, dan masalah gaya."},
+{question:"Seberapa akurat alat ini?",answer:"Akurasi tinggi. Mendeteksi lebih dari 20 jenis kesalahan termasuk ejaan, tata bahasa, tanda baca, dan masalah gaya."},
 {question:"Jenis kesalahan apa yang dideteksi?",answer:"Kesalahan ejaan, kesalahan tata bahasa (kesesuaian subjek-kata kerja, kala), masalah tanda baca, kebingungan kata umum, dan masalah keterbacaan."},
 {question:"Apa itu Skor Keterbacaan?",answer:"Skor 0-100 yang menunjukkan seberapa mudah teks Anda dibaca. 80-100: sangat mudah dibaca. 60-79: sedang. Di bawah 60: perlu disederhanakan."},
 {question:"Apakah ini sepenuhnya gratis?",answer:"Ya, 100% gratis. Tanpa registrasi, tanpa batasan, tanpa paket berbayar. Cukup tempel dan periksa."},

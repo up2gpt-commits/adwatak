@@ -5,7 +5,7 @@
   },
   {
     "question": "İntihal tespiti ne kadar doğrudur?",
-    "answer": "85% üzerinde yüksek doğruluk. Yapay zeka, tekrarlayan kalıpları, alışılmadık ifadeleri ve özgün olmayan yapıları tespit eder. Ancak hiçbir araç %100 doğru değildir — birincil referans olarak kullanın."
+    "answer": "Yüksek doğruluk. Yapay zeka, tekrarlayan kalıpları, alışılmadık ifadeleri ve özgün olmayan yapıları tespit eder. Ancak hiçbir araç %100 doğru değildir — birincil referans olarak kullanın."
   },
   {
     "question": "Arapça ve İngilizce destekleniyor mu?",
