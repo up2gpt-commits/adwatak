@@ -9,6 +9,7 @@ import { images } from "./images";
 import { daily } from "./daily";
 import { extra } from "./extra";
 import { extra2 } from "./extra2";
+import { extra3 } from "./extra3";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -41,6 +42,7 @@ const REGISTRY: Record<string, ToolSeoMap> = CLUSTERS.reduce(
 for (const [slug, langMap] of [
   ...Object.entries(extra),
   ...Object.entries(extra2),
+  ...Object.entries(extra3),
 ]) {
   REGISTRY[slug] = REGISTRY[slug] ?? {};
   for (const [lang, e] of Object.entries(langMap)) {
