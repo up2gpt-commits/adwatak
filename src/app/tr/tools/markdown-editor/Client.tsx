@@ -29,7 +29,7 @@
   },
   {
     "question": "Tamamen ücretsiz mi?",
-    "answer": "Evet, %100 ücretsiz. Kayıt yok, sınır yok, reklam yok."
+    "answer": "Evet, %100 ücretsiz. Kayıt yok, sınır yok."
   },
   {
     "question": "Mobilde çalışıyor mu?",

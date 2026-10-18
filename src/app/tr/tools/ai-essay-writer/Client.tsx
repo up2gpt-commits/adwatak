@@ -9,7 +9,7 @@ import ShareButtons from "../../../components/ShareButtons";
 
 const faqs = [
   { question: "AI Makale Yazarı nedir?", answer: "Yapay zeka destekli ücretsiz makale oluşturma aracı. Konunuzu, makale türünü ve uzunluğu seçin, araç sizin için giriş, gelişme ve sonuç bölümleriyle eksiksiz bir makale oluştursun." },
-  { question: "Ücretsiz mi?", answer: "Evet, %100 ücretsiz. Kayıt gerektirmez, sınır yok, reklam yok." },
+  { question: "Ücretsiz mi?", answer: "Evet, %100 ücretsiz. Kayıt gerektirmez, sınır yok." },
   { question: "Hangi makale türleri mevcut?", answer: "Mevcut türler: Tartışmacı, Betimleyici, Öyküleyici, Açıklayıcı ve İkna Edici. Her türün farklı bir yapısı vardır." },
   { question: "Arapça destekliyor mu?", answer: "Evet, hem Arapça hem de İngilizceyi akıcı bir şekilde destekler." },
   { question: "Hangi uzunluk seçenekleri var?", answer: "Kısa (~300 kelime), Orta (~600 kelime), Uzun (~1000 kelime)." },

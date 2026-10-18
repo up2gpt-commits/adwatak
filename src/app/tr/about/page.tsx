@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Hakkında — Ücretsiz Çevrimiçi Araçlar",
   description:
-    "Adwatak, 80+ interaktif araç sunan ücretsiz bir çevrimiçi araç platformudur — hesaplayıcılar, İslami araçlar, oluşturucular ve dönüştürücüler. Kayıt gerekmez, reklam yok.",
+    "Adwatak, 80+ interaktif araç sunan ücretsiz bir çevrimiçi araç platformudur — hesaplayıcılar, İslami araçlar, oluşturucular ve dönüştürücüler. Kayıt gerekmez, tamamen ücretsiz.",
   alternates: {
     canonical: "https://adwatak.cloud/tr/about",
     languages: {

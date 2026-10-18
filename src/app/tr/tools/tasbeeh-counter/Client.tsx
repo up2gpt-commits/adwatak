@@ -28,7 +28,7 @@ const faqs = [
   { question: "Bir seti tamamladığımı nasıl bilirim?", answer: "Hedef sayıya (33 veya 34) ulaştığınızda, sayacı çemberi yeşil renge döner ve bir tamamlaj mesajı görünür. Ardından sonraki zikre geçebilir veya sayacı sıfırlayabilirsiniz." },
   { question: "Hedef sayıyı değiştirebilir miyim?", answer: "Hedef sayılar sünnete göre belirlenmiştir: çoğu zikir için 33, Tekbir (Allahu Ekber) için 34. Bunlar ayrı ayrı değiştirilemez, ancak isterseniz sayacı hedeften sonra da devam ettirebilirsiniz." },
   { question: "Sabah ve akşam zikirleri nelerdir?", answer: "Sabah zikirleri (Ezkâr-ı Sebah) ve akşam zikirleri (Ezkâr-ı Mesâ), sabah ve ikindi/akşam namazlarından sonra okunması tavsiye edilen dualardır. Bu sayacı, bu zikirlerinizi takip etmenize yardımcı olur." },
-  { question: "Bu araç ücretsiz mi?", answer: "Evet — tamamen ücretsiz, kayıt gerektirmez, reklam yok, veri toplamaz. Tüm cihazlarda çalışır: mobil, tablet ve masaüstü." },
+  { question: "Bu araç ücretsiz mi?", answer: "Evet — tamamen ücretsiz, kayıt gerektirmez, veri toplamaz. Tüm cihazlarda çalışır: mobil, tablet ve masaüstü." },
   { question: "Namaz sırasında kullanabilir miyim?", answer: "Namaz sırasında huzuru (huşû) korumak için telefonunuzu bir kenara koymanız tavsiye edilir. Tasbih Sayacını namazdan önce veya sonra kullanın." },
   { question: "Namazdan sonra hangi zikirleri okumalıyım?", answer: "Her farz namazdan sonra sünnet: 'Sübhaneke' 33 defa, 'Elhamdülillah' 33 defa, 'Allahu Ekber' 34 defa (toplam 100). Hz. Peygamber ﷺ: 'Bunu yapanın günahları denizin köpüğü kadar olsa bile bağışlanır.' buyurmuştur. (Sahih Müslim)" },
 ];

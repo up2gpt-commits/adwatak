@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: "Adwatak — Outils en Ligne Gratuits",
     template: "%s — Adwatak",
   },
-  description: "Des outils en ligne gratuits pour tous — calculatrices, convertisseurs, générateurs et plus encore. 80+ outils. Sans inscription, sans publicité.",
+  description: "Des outils en ligne gratuits pour tous — calculatrices, convertisseurs, générateurs et plus encore. 80+ outils. Sans inscription, gratuit.",
   keywords: ["outils", "calculatrices", "convertisseurs", "générateurs", "outils gratuits", "outils en ligne"],
   metadataBase: new URL(baseUrl),
   alternates: {

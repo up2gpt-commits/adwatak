@@ -9,7 +9,7 @@ import ShareButtons from "../../../components/ShareButtons";
 
 const faqs = [
   { question: "Qu'est-ce que AI Essay Writer ?", answer: "Un outil gratuit pour générer des dissertations structurées. Choisissez votre sujet, le type de dissertation et la longueur pour obtenir une dissertation complète avec introduction, paragraphes de développement et conclusion." },
-  { question: "Est-ce gratuit ?", answer: "Oui, 100% gratuit. Pas d'inscription, pas de limites, pas de publicité." },
+  { question: "Est-ce gratuit ?", answer: "Oui, 100% gratuit. Pas d'inscription, pas de limites." },
   { question: "Quels types de dissertations sont disponibles ?", answer: "Disponibles : Argumentatif, Descriptif, Narratif, Explicatif et Persuasif. Chaque type a une structure différente." },
   { question: "Prend-il en charge l'arabe ?", answer: "Oui, prend en charge l'arabe et l'anglais couramment." },
   { question: "Quelles options de longueur ?", answer: "Court (~300 mots), Moyen (~600 mots), Long (~1000 mots)." },

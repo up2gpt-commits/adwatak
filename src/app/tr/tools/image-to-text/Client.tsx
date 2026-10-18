@@ -9,7 +9,7 @@ import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
   { question: "Görüntüden Metin OCR nedir?", answer: "Görüntüden Metin OCR, herhangi bir görüntüden metin çıkarır — kitaplar, belgeler, tabelalar, ekran görüntüleri. Arapça ve İngilizce'yi destekleyen yüksek doğruluklu metin çıkarma için gelişmiş yapay zeka (Gemma 4 Vision) kullanır." },
-  { question: "Ücretsiz mi?", answer: "Evet, %100 ücretsiz. Kayıt yok, kullanım sınırı yok, reklam yok." },
+  { question: "Ücretsiz mi?", answer: "Evet, %100 ücretsiz. Kayıt yok, kullanım sınırı yok." },
   { question: "Görüntülerimi bir sunucuya yüklüyor musunuz?", answer: "Evet, görüntüler yapay zeka işleme için sunucumuza gönderilir ve hemen silinir. Hiçbir görüntüyü saklamayız." },
   { question: "Yapay zeka OCR ne kadar doğru?", answer: "Çok yüksek! Google DeepMind'ın Gemma 4 Vision yapay zekasını kullanıyoruz — geleneksel Tesseract OCR motorlarından çok daha doğru. Arapça, İngilizce ve karışık dilleri destekler." },
   { question: "Hangi görüntü formatları destekleniyor?", answer: "Tüm yaygın formatlar: JPG, PNG, WEBP, BMP, GIF." },

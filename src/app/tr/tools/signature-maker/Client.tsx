@@ -83,7 +83,7 @@ export default function SignatureMakerClientTr() {
     { question: "İmza güvenli mi?", answer: "Her şey tarayıcınızda yerel olarak çalışır — hiçbir veri sunucuya gönderilmez. İmzanız cihazınızdan asla ayrılmaz." },
     { question: "Şeffaf arka planlı imzayı nasıl kaydederim?", answer: "'PNG İndir' butonuna tıklayın. PNG formatı şeffaflığı destekler, böylece imzanız herhangi bir belgeye sorunsuz yerleştirilebilir." },
     { question: "Bunu telefonda kullanabilir miyim?", answer: "Evet! İmza Oluşturucu tüm cihazlarda çalışır. Dokunmatik ekranlarda parmağınızla imzanızı çizebilirsiniz." },
-    { question: "Araç ücretsiz mi?", answer: "Evet — tamamen ücretsiz, kayıt gerekmez, reklam yok, veri toplama yok." },
+    { question: "Araç ücretsiz mi?", answer: "Evet — tamamen ücretsiz, kayıt gerekmez, veri toplama yok." },
   ];
 
   const seoContent = [

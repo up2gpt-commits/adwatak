@@ -77,7 +77,7 @@ export default function SignatureMakerClientFr() {
     { question: "La signature est-elle sécurisée ?", answer: "Tout fonctionne localement dans votre navigateur — aucune donnée n'est envoyée à un serveur. Votre signature ne quitte jamais votre appareil." },
     { question: "Comment sauvegarder avec un fond transparent ?", answer: "Cliquez sur 'Télécharger PNG'. Le format PNG supporte la transparence, votre signature peut être placée sur n'importe quel document." },
     { question: "Puis-je l'utiliser sur mon téléphone ?", answer: "Oui ! Fonctionne sur tous les appareils, y compris les téléphones et tablettes. Dessinez avec votre doigt sur les écrans tactiles." },
-    { question: "L'outil est-il gratuit ?", answer: "Oui — entièrement gratuit, sans inscription, sans publicité, sans collecte de données." },
+    { question: "L'outil est-il gratuit ?", answer: "Oui — entièrement gratuit, sans inscription, sans collecte de données." },
   ];
 
   const seoContent = [
