@@ -25,11 +25,11 @@ const relatedTools=[
 {title:"Pembersih Teks",icon:"🧹",href:"/id/tools/text-cleaner"},
 ];
 const seoContent=[
-"Free Grammar Checker — check grammar, spelling, and punctuation errors. Paste text and click check for instant analysis with error count, readability score, and detailed corrections.",
-"Ideal for writers, students, editors, and marketers. Improve text quality before publishing. Ensures professional, error-free writing.",
-"AI-powered detection of over 20 error types. Each correction includes the error, suggestion, and explanation. An educational tool as much as a checking tool.",
-"The Readability Score helps evaluate text clarity. Clear texts achieve better reader engagement and higher search engine rankings.",
-"Tip: Use before publishing any important content. Results are instant. Review corrections carefully — some depend on context.",
+"Pemeriksa Tata Bahasa Gratis — periksa kesalahan tata bahasa, ejaan, dan tanda baca. Tempelkan teks lalu klik periksa untuk analisis instan lengkap dengan jumlah kesalahan, skor keterbacaan, dan koreksi terperinci.",
+"Ideal untuk penulis, pelajar, editor, dan pemasar. Tingkatkan kualitas teks sebelum dipublikasikan. Menjamin tulisan yang profesional dan bebas kesalahan.",
+"Deteksi berbasis AI untuk lebih dari 20 jenis kesalahan. Setiap koreksi mencakup kesalahan, saran, dan penjelasan. Alat ini sekaligus berfungsi sebagai sarana belajar, bukan sekadar alat pemeriksa.",
+"Skor Keterbacaan membantu menilai kejelasan teks. Teks yang jelas menghasilkan keterlibatan pembaca yang lebih baik dan peringkat mesin pencari yang lebih tinggi.",
+"Tips: Gunakan sebelum mempublikasikan konten penting apa pun. Hasilnya instan. Tinjau koreksi dengan saksama — sebagian bergantung pada konteks.",
 ];
 export default function Client(){
 const[text,setText]=useState("");const[result,setResult]=useState<any>(null);const[loading,setLoading]=useState(false);const[error,setError]=useState("");
