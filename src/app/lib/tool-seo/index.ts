@@ -8,6 +8,7 @@ import { documents } from "./documents";
 import { images } from "./images";
 import { daily } from "./daily";
 import { extra } from "./extra";
+import { extra2 } from "./extra2";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -37,7 +38,10 @@ const REGISTRY: Record<string, ToolSeoMap> = CLUSTERS.reduce(
 );
 
 // ترجمة الأقسام العميقة للغات الرقيقة — تُلحَق بأقسام H2 الموجودة بدل استبدالها.
-for (const [slug, langMap] of Object.entries(extra)) {
+for (const [slug, langMap] of [
+  ...Object.entries(extra),
+  ...Object.entries(extra2),
+]) {
   REGISTRY[slug] = REGISTRY[slug] ?? {};
   for (const [lang, e] of Object.entries(langMap)) {
     const key = lang as SeoLang;
