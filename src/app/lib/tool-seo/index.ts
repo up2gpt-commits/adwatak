@@ -7,6 +7,7 @@ import { writing } from "./writing";
 import { documents } from "./documents";
 import { images } from "./images";
 import { daily } from "./daily";
+import { extra } from "./extra";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -34,6 +35,19 @@ const REGISTRY: Record<string, ToolSeoMap> = CLUSTERS.reduce(
   },
   {} as Record<string, ToolSeoMap>
 );
+
+// ترجمة الأقسام العميقة للغات الرقيقة — تُلحَق بأقسام H2 الموجودة بدل استبدالها.
+for (const [slug, langMap] of Object.entries(extra)) {
+  REGISTRY[slug] = REGISTRY[slug] ?? {};
+  for (const [lang, e] of Object.entries(langMap)) {
+    const key = lang as SeoLang;
+    const prev = REGISTRY[slug][key];
+    REGISTRY[slug][key] = {
+      ...(prev ?? {}),
+      headings: [...(prev?.headings ?? []), ...(e.headings ?? [])],
+    };
+  }
+}
 
 function normalizeLang(lang?: string): SeoLang {
   return (["ar", "en", "tr", "id", "fr"] as const).includes(lang as SeoLang)

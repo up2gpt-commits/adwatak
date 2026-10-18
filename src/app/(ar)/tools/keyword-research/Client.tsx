@@ -2,6 +2,8 @@
 import { useState } from "react";
 import StructuredData, { toolSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import Breadcrumb from "../../../components/Breadcrumb";
+import SEOContent from "../../../components/SEOContent";
+import FAQSection from "../../../components/FAQSection";
 import ShareButtons from "../../../components/ShareButtons";
 
 const LANG = "ar";
@@ -58,11 +60,24 @@ function DifficultyBar({ score }: { score: number }) {
 }
 
 const seoContent=[
-  "Research keywords for your SEO strategy with our free AI-powered keyword research tool. Enter a seed keyword and get hundreds of related keyword suggestions with monthly search volume, competition level, and difficulty scores.",
-  "Perfect for content creators, bloggers, and SEO professionals. Find low-competition keywords (easy wins) to rank faster, discover long-tail keyword opportunities, and plan your content calendar based on real data.",
-  "Each keyword result shows: Monthly search volume (how many people search for this term), Competition level (low/medium/high), Difficulty score (0-100), and Recommended content type. Use the analysis dashboard to quickly identify the best opportunities.",
-  "Tip: Focus on keywords with low competition (green badge) and medium difficulty (30-60). These offer the best balance of search volume vs. ranking difficulty. Avoid keywords with 80+ difficulty unless you have a strong domain.",
-  "Start with seed keywords from your niche (e.g., 'mortgage calculator' for finance). Our tool generates hundreds of related terms you might have missed. Build content clusters around your best keywords for maximum SEO impact.",
+  "ابحث عن الكلمات المفتاحية لاستراتيجية تحسين محركات البحث الخاصة بك باستخدام أداة البحث عن الكلمات المفتاحية المجانية المدعومة بالذكاء الاصطناعي. أدخل كلمة مفتاحية أساسية واحصل على مئات الاقتراحات للكلمات المفتاحية ذات الصلة مع حجم البحث الشهري ومستوى المنافسة ودرجات الصعوبة.",
+  "مثالي لمنشئي المحتوى والمدونين ومتخصصي تحسين محركات البحث. اعثر على الكلمات المفتاحية منخفضة المنافسة (المكاسب السهلة) لتحتل المراتب بشكل أسرع، واكتشف فرص الكلمات المفتاحية الطويلة الذيل، وخطط لتقويم المحتوى الخاص بك بناءً على بيانات حقيقية.",
+  "تُظهر كل نتيجة كلمة مفتاحية: حجم البحث الشهري (عدد الأشخاص الذين يبحثون عن هذا المصطلح)، ومستوى المنافسة (منخفض/متوسط/مرتفع)، ودرجة الصعوبة (0-100)، ونوع المحتوى الموصى به. استخدم لوحة تحليل البيانات لتحديد أفضل الفرص بسرعة.",
+  "نصيحة: ركز على الكلمات المفتاحية ذات المنافسة المنخفضة (الشارة الخضراء) والصعوبة المتوسطة (30-60). فهي توفر أفضل توازن بين حجم البحث وصعوبة الترتيب. تجنب الكلمات المفتاحية التي تبلغ صعوبتها 80 أو أكثر ما لم يكن لديك نطاق قوي.",
+  "ابدأ بالكلمات المفتاحية الأساسية من مجالك (مثل 'حاسبة الرهن العقاري' للتمويل). تولد أداتنا مئات المصطلحات ذات الصلة التي ربما فاتتك. أنشئ مجموعات محتوى حول أفضل كلماتك المفتاحية لتحقيق أقصى تأثير في تحسين محركات البحث.",
+];
+
+const faqs=[
+  { question: "ما هو بحث الكلمات المفتاحية؟", answer: "بحث الكلمات المفتاحية هو عملية العثور على المصطلحات التي يبحث عنها الناس في مجالك. يساعدك على إنشاء محتوى يتصدر نتائج Google، ويجذب زيارات مستهدفة، وينمّي جمهورك. بدون بحث الكلمات المفتاحية، فإنك تنشر المحتوى بشكل عشوائي." },
+  { question: "لماذا يُعدّ بحث الكلمات المفتاحية مهمًا؟", answer: "93% من التجارب عبر الإنترنت تبدأ من محرك بحث. التصدر للكلمات المفتاحية الصحيحة يعني زيارات مجانية ومستمرة. وبدونه، يُدفن محتواك. يُظهر لك بحث الكلمات المفتاحية بالضبط ما يريد جمهورك قراءته." },
+  { question: "الكلمات المفتاحية القصيرة مقابل الطويلة؟", answer: "القصيرة = كلمة أو كلمتان، حجم بحث مرتفع، منافسة عالية (مثل: 'أدوات SEO'). الطويلة = 3 كلمات أو أكثر، حجم بحث أقل، منافسة أقل (مثل: 'أفضل أدوات بحث الكلمات المفتاحية المجانية لتحسين محركات البحث'). الكلمات الطويلة تحقق تحويلات أفضل — 70% من زيارات البحث تأتي من الاستعلامات الطويلة." },
+  { question: "ما هي صعوبة الكلمة المفتاحية؟", answer: "درجة (0-100) تقدّر مدى صعوبة التصدر لكلمة مفتاحية. 0-30 = سهلة (يمكن للمواقع الجديدة التصدر)، 30-60 = متوسطة (تحتاج محتوى قويًا)، 60-80 = صعبة (تحتاج روابط خلفية)، 80+ = صعبة جدًا (للنطاقات الراسخة فقط). ابدأ بالانتصارات السهلة." },
+  { question: "ما هو حجم البحث؟", answer: "العدد التقديري للعمليات البحثية الشهرية لكلمة مفتاحية. الحجم المرتفع (1000+) = إمكانات زيارات أكبر لكن التصدر أصعب. الحجم المنخفض (10-100) = التصدر أسهل لكن زيارات أقل. أفضل استراتيجية: مزيج من الكلمات المفتاحية عالية ومنخفضة الحجم." },
+  { question: "كم عدد الكلمات المفتاحية المستهدفة لكل صفحة؟", answer: "ابدأ بـ 1-3 كلمات مفتاحية رئيسية لكل صفحة و5-10 كلمات مفتاحية ذات صلة. استراتيجية جيدة: 30% كلمات سهلة (صعوبة 0-30)، 50% متوسطة (30-60)، 20% صعبة (60+). هذا يمنحك انتصارات سريعة مع بناء السلطة على المدى الطويل." },
+  { question: "هل يمكنني استخدام هذا لتحسين محركات البحث؟", answer: "نعم — بحث الكلمات المفتاحية هو أساس تحسين محركات البحث. استخدمه لتخطيط مقالات المدونة وصفحات المنتجات وصفحات الفئات وحتى محتوى الفيديو. تُرتّب Google المحتوى الذي يطابق نية البحث. يكشف بحث الكلمات المفتاحية عما يريده الباحثون." },
+  { question: "هل هذه الأداة مجانية؟", answer: "نعم، مجانية 100%. لا تسجيل، لا حدود للاستخدام، لا رسوم خفية. توفّر أدواتك أدوات SEO مجانية للجميع." },
+  { question: "ما هي أفضل استراتيجية للمبتدئين؟", answer: "الخطوة 1: اكتب 10 كلمات مفتاحية أولية حول موضوعك. الخطوة 2: استخدم أداتنا لتوسيع كل كلمة إلى مصطلحات ذات صلة. الخطوة 3: صفِّ النتائج للكلمات منخفضة المنافسة ومتوسطة الحجم. الخطوة 4: أنشئ قطعة محتوى واحدة لكل كلمة مفتاحية. الخطوة 5: تتبّع الترتيب وركّز على ما ينجح." },
+  { question: "كم عدد اقتراحات الكلمات المفتاحية لكل بحث؟", answer: "تولّد أداتنا مئات من اقتراحات الكلمات المفتاحية ذات الصلة لكل كلمة مفتاحية أولية، مع بيانات حجم البحث والمنافسة والصعوبة." },
 ];
 
 export default function Client() {
@@ -202,6 +217,8 @@ export default function Client() {
         </>
       )}
 
+      <SEOContent content={seoContent} lang="ar" />
+      <FAQSection faqs={faqs} lang="ar" />
       <ShareButtons lang="ar" />
     </div>
   );
