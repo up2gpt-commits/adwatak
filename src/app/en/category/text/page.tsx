@@ -200,6 +200,15 @@ export default function TextCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All text processing is done in your browser. Nothing is uploaded to any server. Privacy guaranteed. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
       </div>
+      {/* thin-expansion-prose */}
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "12px" }}>{"Choosing the right text tool for the job"}</h2>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Text work splits into three broad tasks: measuring, transforming, and generating. Counters and character limit checkers measure an existing string, so you can fit a post, a meta description, or a title within a platform limit. Converters change case, encoding, or format without altering the meaning. Generators create new text from a prompt or a template, and their output always needs a human pass before it is used."}</p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Picking well starts with the output you need. If a task must be exact and reversible, use a transform tool; if it must fit a hard limit, reach for a counter; if it must be original, use a generator and then edit. Mixing these up wastes time, because a generator cannot guarantee a character count and a counter cannot rewrite a clumsy sentence for you."}</p>
+        <h2 style={{ fontSize: "1.15rem", fontWeight: 700, marginTop: "20px", marginBottom: "12px" }}>{"Working with Arabic and mixed-direction text"}</h2>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"Arabic introduces issues that tools built only for English often mishandle. Counting by spaces is a rough guide at best, since the count changes when diacritics are present, and punctuation attached to a word can be read as part of it. Mixed Arabic and Latin lines also move the caret in ways that surprise editors, so check the result visually rather than trusting the cursor position alone."}</p>
+        <p style={{ fontSize: "0.9rem", color: "#64748b", lineHeight: 1.7, marginBottom: "12px" }}>{"When you copy text between tools, watch for characters that look identical but are encoded differently, such as the Arabic and Latin forms of a comma or the two kinds of hyphen. These hidden differences can break a duplicate check or a search. Paste into a plain-text field first when in doubt, and keep a copy of the original in case a transformation is not what you wanted."}</p>
+      </div>
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
         {[
