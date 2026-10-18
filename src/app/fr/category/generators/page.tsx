@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/generators"
     },
   },
-  title: "Générateurs QR Code, Codes-barres, Mots de Passe et Factures",
+  title: "Générateurs — QR, Codes-barres, Factures",
   description: "Générez codes QR, mots de passe, factures, codes-barres et nombres aléatoires.",
 };
 

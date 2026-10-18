@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/text"
     },
   },
-  title: "Compteur de Mots, Convertisseur de Cas et Correcteur — Outils Texte",
+  title: "Outils Texte — Mots et Caractères",
   description: "Comptez, convertissez, comparez et analysez du texte avec nos outils gratuits.",
 };
 

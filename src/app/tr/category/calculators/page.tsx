@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Finansal Hesaplamalar — Kredi, Konut, KDV ve Maaş Hesaplayıcıları",
+  title: "Finansal Hesaplayıcılar — Kredi, KDV, Maaş",
   description: "Ücretsiz finansal hesaplamalar: konut kredisi, kişisel kredi, EMI, bileşik faiz, kar marjı, maaş, KDV, altın fiyatı",
 };
 

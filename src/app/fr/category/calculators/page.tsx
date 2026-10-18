@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Calculatrices Financières — Prêts, Hippos, TVA et Salaires",
+  title: "Calculatrices — Prêts, TVA, Salaires",
   description: "Calculez prêts, hypothèques, salaires et intérêts avec nos calculatrices financières gratuites.",
 };
 

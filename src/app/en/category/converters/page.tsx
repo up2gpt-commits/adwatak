@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/converters"
     },
   },
-  title: "Convert Date, Currency, Units & Temperature — Free Online Tools",
+  title: "Converters — Date, Currency, Units",
   description: "PDF merge, image to PDF, unit converter, color converter. All converters work in your browser.",
 };
 

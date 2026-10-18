@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/text"
     },
   },
-  title: "Word Counter, Case Converter & Grammar Checker — Free Text Tools",
+  title: "Text Tools — Word Counter & Case",
   description: "Word counter, text case converter, number to words, text cleaner, text compare, and more text editing tools.",
 };
 

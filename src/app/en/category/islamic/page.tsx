@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/islamic"
     },
   },
-  title: "Prayer Times, Qibla, Zakat & Inheritance — Islamic Calculator Tools",
+  title: "Islamic Tools — Prayer, Qibla & Zakat",
   description: "Qibla direction, prayer times, zakat calculator, Hijri calendar, inheritance calculator. Islamic tools for Muslims worldwide.",
 };
 

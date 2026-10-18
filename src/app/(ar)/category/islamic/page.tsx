@@ -1,7 +1,7 @@
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata = {
-  title: "مواقيت الصلاة, القبلة, الزكاة, الميراث — أدوات إسلامية متكاملة",
+  title: "أدوات إسلامية — الصلاة والقبلة والزكاة",
   description: "أدوات إسلامية: حاسبة الميراث، حاسبة الزكاة، تحويل هجري ميلادي، حاسبة العمر، اتجاه القبلة، مواقيت الصلاة. مبنية على أسس شرعية صحيحة.",
   alternates: { canonical: "https://adwatak.cloud/category/islamic", languages: categoryAlternates("islamic") },
 };

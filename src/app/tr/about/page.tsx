@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Adwatak Hakkında — Türk ve Dünya Kullanıcıları için Ücretsiz Çevrimiçi Araçlar",
+  title: "Hakkında — Ücretsiz Çevrimiçi Araçlar",
   description:
     "Adwatak, 80+ interaktif araç sunan ücretsiz bir çevrimiçi araç platformudur — hesaplayıcılar, İslami araçlar, oluşturucular ve dönüştürücüler. Kayıt gerekmez, reklam yok.",
   alternates: {

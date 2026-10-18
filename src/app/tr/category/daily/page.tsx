@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "PDF, Görsel ve Hesaplayıcı Araçları — Günlük Ücretsiz Araçlar",
+  title: "PDF, Görsel ve Günlük Araçlar",
   description: "Ücretsiz araçlar: VKİ, kalori, kronometre, yaş hesaplama",
 };
 

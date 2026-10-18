@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/generators"
     },
   },
-  title: "QR Codes, Barcodes, Passwords & Invoices — Free Generator Tools",
+  title: "Generators — QR, Barcode & Invoices",
   description: "QR code generator, WhatsApp link, password generator, invoice generator, random number generator.",
 };
 

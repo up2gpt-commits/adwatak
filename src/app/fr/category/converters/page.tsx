@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/converters"
     },
   },
-  title: "Convertisseurs de Date, Devise, Unités et Température — Gratuit",
+  title: "Convertisseurs — Date, Devise, Unités",
   description: "Convertissez des fichiers et des unités — PDF, images, devises et mesures.",
 };
 

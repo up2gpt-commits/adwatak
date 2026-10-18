@@ -11,18 +11,29 @@ export async function GET(
 ) {
   const { slug } = await params;
 
-  // Try static file first: public/og/{slug}.jpg
-  const staticPath = path.join(process.cwd(), "public", "og", `${slug}.jpg`);
-  if (fs.existsSync(staticPath)) {
-    const buffer = fs.readFileSync(staticPath);
-    return new NextResponse(buffer, {
-      headers: {
-        "Content-Type": "image/jpeg",
-        "Cache-Control": "public, max-age=31536000, immutable",
-      },
-    });
+  // Try a per-slug static image first: public/og/{slug}.jpg or public/og/{slug}-ar.jpg
+  for (const candidate of [`${slug}-ar.jpg`, `${slug}.jpg`]) {
+    const staticPath = path.join(process.cwd(), "public", "og", candidate);
+    if (fs.existsSync(staticPath)) {
+      const buffer = fs.readFileSync(staticPath);
+      return new NextResponse(buffer, {
+        headers: {
+          "Content-Type": "image/jpeg",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        },
+      });
+    }
   }
 
-  // Fallback: redirect to generic OG image
-  return NextResponse.redirect(new URL("/og/og-ar.png", _request.url));
+  // Fallback: serve the generic Arabic OG image directly as bytes.
+  // NOTE: never redirect from a force-static route — `request.url` resolves to the
+  // build-time origin (http://localhost:3000) and leaks it into production.
+  const fallbackPath = path.join(process.cwd(), "public", "og-ar.png");
+  const fallback = fs.readFileSync(fallbackPath);
+  return new NextResponse(fallback, {
+    headers: {
+      "Content-Type": "image/png",
+      "Cache-Control": "public, max-age=86400",
+    },
+  });
 }

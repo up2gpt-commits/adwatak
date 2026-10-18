@@ -68,7 +68,14 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
   // The root layout template appends " — أدواتك" to whatever we return here, so the
   // 30–60 character window is enforced against the final rendered title.
   const title = buildToolSerpTitle(seoTitle ?? name, desc, brand);
-  const metaDesc = plain(seoDesc ?? desc);
+  // Meta description: prefer the richer of the registry copy and the localized
+  // TOOLS_META description. Both are curated; picking the longer one avoids a
+  // regression when only one of the two has been expanded to 145–160 chars.
+  const metaDesc = plain(
+    [seoDesc, desc]
+      .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+      .sort((a, b) => b.length - a.length)[0] ?? ""
+  );
   const canonical = lang === "ar"
     ? `https://adwatak.cloud/tools/${slug}`
     : lang === "tr"

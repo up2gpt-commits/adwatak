@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Konverter Tanggal, Mata Uang, Satuan dan Suhu — Gratis",
+  title: "Konverter — Tanggal, Mata Uang, Satuan",
   description: "Konverter gratis: mata uang, satuan, warna, tanggal Hijriah, usia",
 };
 

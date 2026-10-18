@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "QR Kod, Barkod, Şifre ve Fatura Oluşturucu — Ücretsiz",
+  title: "Oluşturucular — QR, Barkod, Fatura",
   description: "Ücretsiz oluşturucular: QR kod, barkod, şifre, fatura, isim",
 };
 

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Generator QR Code, Barcode, Kata Sandi dan Faktur — Gratis",
+  title: "Generator — QR, Barcode, Faktur",
   description: "Generator gratis: QR code, barcode, kata sandi, faktur, nama",
 };
 

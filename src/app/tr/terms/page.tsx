@@ -1,7 +1,7 @@
 import TermsPage from "@/app/(ar)/terms/page";
 
 export const metadata = {
-  title: "Hizmet Şartları — Adwatak Ücretsiz Araçlarını Kullanmanın Koşulları",
+  title: "Hizmet Şartları — Kullanım Koşulları",
   description:
     "Adwatak platformunun kullanım şartları — siteyi kullanmadan önce lütfen bu şartları okuyun.",
   alternates: {

@@ -1,6 +1,6 @@
 import { categoryAlternates } from "@/lib/category-alternates";
 
-export const metadata = { title: "QR Code, باركود, كلمات سر, فواتير — مولدات مجانية احترافية", description: "مولد QR Code، رابط واتساب، مولد كلمات سر، مولد فواتير، مولد أرقام عشوائية، مولد أسماء.", alternates: { canonical: "https://adwatak.cloud/category/generators", languages: categoryAlternates("generators") } };
+export const metadata = { title: "مولدات QR وباركود وفواتير وكلمات سر", description: "مولد QR Code، رابط واتساب، مولد كلمات سر، مولد فواتير، مولد أرقام عشوائية، مولد أسماء.", alternates: { canonical: "https://adwatak.cloud/category/generators", languages: categoryAlternates("generators") } };
 const tools = [
   { title: "مولد QR Code", icon: "🔳", href: "/tools/qr-generator", desc: "إنشاء QR Code لرابط أو نص" },
   { title: "رابط واتساب مباشر", icon: "💬", href: "/tools/whatsapp-link", desc: "رابط يفتح واتساب مباشرة" },

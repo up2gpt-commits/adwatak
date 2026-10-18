@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Alat PDF, Gambar dan Kalkulator — Utilitas Sehari-hari Gratis",
+  title: "PDF, Gambar dan Alat Harian",
   description: "Alat gratis: BMI, kalori, stopwatch, kalkulator usia",
 };
 

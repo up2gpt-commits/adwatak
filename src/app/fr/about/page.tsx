@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "À Propos d'Adwatak — Plateforme Gratuite d'Outils en Ligne pour Tous",
+  title: "À Propos — Plateforme d'Outils en Ligne Gratuite",
   description:
     "Adwatak est une plateforme gratuite d'outils en ligne proposant plus de 80 outils interactifs en arabe, anglais, turc, indonésien et français — calculatrices, outils islamiques, générateurs et convertisseurs. Sans inscription.",
   alternates: {

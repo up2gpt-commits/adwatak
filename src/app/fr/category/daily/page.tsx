@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/daily"
     },
   },
-  title: "Outils PDF, Images et Calculatrices — Utilitaires Quotidiens Gratuits",
+  title: "Outils PDF, Images et Quotidiens",
   description: "Outils pratiques du quotidien — santé, cuisine, productivité et plus encore.",
 };
 

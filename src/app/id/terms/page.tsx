@@ -1,7 +1,7 @@
 import TermsPage from "@/app/(ar)/terms/page";
 
 export const metadata = {
-  title: "Ketentuan Layanan — Syarat dan Ketentuan Menggunakan Alat Gratis Adwatak",
+  title: "Ketentuan Layanan — Syarat Penggunaan",
   description:
     "Ketentuan penggunaan platform Adwatak — harap baca ketentuan ini sebelum menggunakan situs.",
   alternates: {

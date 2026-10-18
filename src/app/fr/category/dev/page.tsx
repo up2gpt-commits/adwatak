@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
-  title: "Outils Développeur — Développement Web et Coding",
+  title: "Outils Développeur — Web et Code",
   description: "Outils gratuits pour développeurs : formateur JSON, encodeur Base64, générateur de hash, minificateur CSS, éditeur Markdown, recherche IP, encodeur URL, audit SEO, recherche mots-clés, générateur de contenu SEO.",
   alternates: { canonical: "https://adwatak.cloud/fr/category/dev", languages: categoryAlternates("dev") },
 };

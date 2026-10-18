@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Tarih, Döviz, Birim ve Sıcaklık Dönüştürücü — Ücretsiz",
+  title: "Dönüştürücüler — Tarih, Döviz, Birim",
   description: "Ücretsiz dönüştürücüler: döviz, birim, renk, Hicri tarih, yaş hesaplama",
 };
 

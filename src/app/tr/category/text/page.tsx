@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Kelime Sayacı, Harf Dönüştürücü ve Dil Bilgisi Kontrol Aracı",
+  title: "Metin Araçları — Kelime ve Harf",
   description: "Ücretsiz metin araçları: kelime sayacı, metin dönüştürücü, intihal denetimi",
 };
 

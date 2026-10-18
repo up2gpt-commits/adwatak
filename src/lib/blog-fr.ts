@@ -1489,7 +1489,7 @@ const frBlogPosts: BlogPost[] = [
     slug: "digital-tasbeeh-guide-2026",
     title: "Tasbih numérique — Un guide complet des invocations quotidiennes islamiques",
     excerpt:
-      "A complete guide to digital tasbeeh and daily Islamic remembrances (Adhkar): types of remembrances, their virtues, how to use a digital tasbeeh counter, and the best times for dhikr. Discover how to make remembrance of Allah part of your daily routine.",
+      "Guide complet du tasbeeh numérique et des adhkar quotidiens : types, vertus, utilisation du compteur et meilleurs moments pour le dhikr. Intégrez le rappel d'Allah à votre routine.",
     date: "2026-06-08",
     category: "Islamique",
     readTime: "14 min de lecture",
@@ -1644,7 +1644,7 @@ const frBlogPosts: BlogPost[] = [
     slug: "fidyah-kaffarah-complete-guide-2026",
     title: "Fidyah et Kaffarah en Islam — Guide complet de l'expiation",
     excerpt:
-      "Complete guide to Fidyah and Kaffarah in Islam: what they are, when they are required, how to calculate them, the difference between them, and practical examples for fasting, oaths, and Hajj violations.",
+      "Guide complet sur la Fidyah et la Kaffarah en Islam : définitions, cas d'obligation, calcul, différences et exemples pratiques pour le jeûne, les serments et les violations du Hajj.",
     date: "2026-06-08",
     category: "Islamique",
     readTime: "15 min de lecture",
@@ -2046,7 +2046,7 @@ L'IMC est un outil. Ce n'est pas votre ennemi, ni votre médecin. Utilisez-le av
   },
   {
     slug: "best-free-online-image-compressor-2026",
-    title: "Best Free Online Image Compressor 2026 — Reduce Image Size Without Losing Quality",
+    title: "Meilleur compresseur d'images en ligne gratuit 2026 — Réduisez sans perdre en qualité",
     excerpt:
       "Réduisez la taille des fichiers image sans perte de qualité. Guide sur la compression avec perte et sans perte, les formats pris en charge et des instructions étape par étape.",
     date: "2026-06-19",
@@ -2328,7 +2328,7 @@ Adwatak Cloud coche toutes les cases. Il est rapide, gratuit et conçu pour de v
     slug: "how-to-create-strong-passwords-guide-2026",
     title: "Comment créer des mots de passe forts — Guide gratuit du générateur de mots de passe 2026",
     excerpt:
-      "Learn how to create strong, hack-proof passwords using a free online password generator. Complete guide with tips for password security, managers, and 2FA.",
+      "Découvrez comment créer des mots de passe robustes et inviolables avec un générateur gratuit. Guide complet : sécurité, gestionnaires et 2FA.",
     date: "2026-06-19",
     category: "Sécurité",
     readTime: "8 min de lecture",
@@ -2465,7 +2465,7 @@ Adwatak Cloud coche toutes les cases. Il est rapide, gratuit et conçu pour de v
     slug: "remove-image-background-online-free-guide",
     title: "Comment supprimer l'arrière-plan d'une image en ligne gratuitement – Meilleurs outils et techniques 2026",
     excerpt:
-      "Learn how to remove image backgrounds online for free in 2026. Step-by-step guide to AI background removal, pixel-perfect cutouts, and choosing the best tool.",
+      "Apprenez à supprimer les arrière-plans d'images en ligne gratuitement en 2026. Guide étape par étape : suppression IA, découpes parfaites et choix du meilleur outil.",
     date: "2026-06-20",
     category: "Technologie",
     readTime: "13 min de lecture",
@@ -2635,7 +2635,7 @@ Adwatak Cloud coche toutes les cases. Il est rapide, gratuit et conçu pour de v
     slug: "best-color-palette-generator-web-design",
     title: "Meilleur générateur gratuit de palettes de couleurs pour le design web – Créez des combinaisons de couleurs époustouflantes",
     excerpt:
-      "Discover the best free color palette generators for web design in 2026. Learn color theory \u2014 complementary, analogous, triadic \u2014 and create stunning color schemes.",
+      "Découvrez les meilleurs générateurs de palettes de couleurs gratuits pour le web en 2026. Maîtrisez la théorie des couleurs et créez des schemes sublimes.",
     date: "2026-06-20",
     category: "Design",
     readTime: "17 min de lecture",
@@ -2782,7 +2782,7 @@ Adwatak Cloud coche toutes les cases. Il est rapide, gratuit et conçu pour de v
     slug: "best-time-management-techniques-2026",
     title: "10 techniques de gestion du temps qui fonctionnent vraiment (prouvées par la science)",
     excerpt:
-      "Stop wasting time on ineffective productivity hacks. These 10 science-backed time management techniques will transform how you work — from the Pomodoro Technique to Deep Work, GTD, and the 80/20 Rule.",
+      "Arrêtez de perdre du temps avec des astuces productivité inefficaces. Ces 10 techniques de gestion du temps validées par la science vont transformer votre façon de travailler : Pomodoro, Deep Work, GTD, règle 80/20.",
     date: "2026-06-20",
     category: "Productivité",
     readTime: "16 min de lecture",

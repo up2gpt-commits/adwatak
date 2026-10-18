@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Penghitung Kata, Konverter Huruf dan Pemeriksa Tata Bahasa",
+  title: "Alat Teks — Kata dan Huruf",
   description: "Alat teks gratis: penghitung kata, konversi huruf, pemeriksa plagiarisme",
 };
 

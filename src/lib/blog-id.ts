@@ -2661,169 +2661,164 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
       "apakah zakat wajib bitcoin",
       "zakat cryptocurrency pendapat ulama",
     ],
-    content: `<h2>Is Zakat Due on Cryptocurrency in 2026?</h2>
-      <p>Yes, Zakat is generally due on cryptocurrency holdings in 2026 according to the majority of contemporary Islamic scholars and fiqh councils. Cryptocurrency — including Bitcoin, Ethereum, stablecoins, and other digital tokens — is considered <strong>mal (wealth)</strong> in Islamic jurisprudence. If your crypto holdings meet the Nisab threshold (equivalent to 85 grams of gold or 595 grams of silver) and you have held them for one lunar year (Hawl), you owe <strong>2.5% Zakat</strong> on the total market value at the time your Zakat year ends. The rate is calculated based on the <strong>current market value in your local currency</strong>, not the price you originally paid. This guide covers everything: scholar opinions, step-by-step calculations, NFTs, DeFi, stablecoins, and the most common mistakes people make.</p>
+    content: `<h2>Apakah Zakat Wajib atas Cryptocurrency pada 2026?</h2>
+      <p>Ya, Zakat secara umum wajib atas kepemilikan cryptocurrency pada 2026 menurut mayoritas ulama kontemporer dan dewan fiqh. Cryptocurrency — termasuk Bitcoin, Ethereum, stablecoin, dan token digital lainnya — dianggap sebagai <strong>mal (harta)</strong> dalam hukum Islam. Jika kepemilikan crypto Anda memenuhi ambang Nisab (setara dengan 85 gram emas atau 595 gram perak) dan Anda telah menyimpannya selama satu tahun lunar (Hawl), Anda wajib membayar <strong>Zakat 2,5%</strong> atas total nilai pasar pada saat tahun Zakat Anda berakhir. Tarif dihitung berdasarkan <strong>nilai pasar saat ini dalam mata uang lokal Anda</strong>, bukan harga yang Anda bayarkan semula. Panduan ini mencakup semuanya: pendapat ulama, perhitungan langkah demi langkah, NFT, DeFi, stablecoin, dan kesalahan paling umum yang dilakukan orang.</p>
 
-      <h2>Why Do Scholars Say Cryptocurrency Is Zakatable?</h2>
-      <p>The question of whether cryptocurrency is Zakatable has been addressed by several major Islamic institutions and scholars. Here is the reasoning:</p>
+      <h2>Mengapa Ulama Mengatakan Cryptocurrency Wajib Dizakati?</h2>
+      <p>Pertanyaan apakah cryptocurrency wajib dizakati telah dibahas oleh beberapa lembaga dan ulama Islam utama. Berikut alasannya:</p>
       <ul>
-        <li><strong>It is mal (wealth):</strong> Cryptocurrency has monetary value, can be exchanged for goods and services, and is actively traded. In Islamic jurisprudence, anything that functions as a medium of exchange or store of value is subject to Zakat.</li>
-        <li><strong>It grows and appreciates:</strong> Like cash and gold, cryptocurrency can increase in value. The concept of <strong>nama (growth)</strong> in wealth triggers the obligation of Zakat.</li>
-        <li><strong>It is owned and controlled:</strong> You hold the private keys or have custody through an exchange. Ownership (milkiyyah) is a condition for Zakat.</li>
-        <li><strong>Major scholarly bodies agree:</strong> The International Islamic Fiqh Academy (IIFA), the European Council for Fatwa and Research (ECFR), and prominent scholars including Dr. Yousef Al-Qaradawi and Mufti Taqi Usmani have all affirmed that cryptocurrency is Zakatable when it meets Nisab conditions.</li>
+        <li><strong>Ini adalah mal (harta):</strong> Cryptocurrency memiliki nilai moneter, dapat ditukar dengan barang dan jasa, dan diperdagangkan secara aktif. Dalam hukum Islam, apa pun yang berfungsi sebagai alat tukar atau penyimpan nilai tunduk pada Zakat.</li>
+        <li><strong>Ia tumbuh dan meningkat nilainya:</strong> Seperti uang tunai dan emas, cryptocurrency dapat meningkat nilainya. Konsep <strong>nama (pertumbuhan)</strong> dalam harta memicu kewajiban Zakat.</li>
+        <li><strong>Ia dimiliki dan dikendalikan:</strong> Anda memegang private key atau memiliki kustodi melalui bursa. Kepemilikan (milkiyyah) adalah syarat untuk Zakat.</li>
+        <li><strong>Lembaga-lembaga ulama utama sepakat:</strong> International Islamic Fiqh Academy (IIFA), European Council for Fatwa and Research (ECFR), dan ulama terkemuka termasuk Dr. Yousef Al-Qaradawi dan Mufti Taqi Usmani semuanya telah menegaskan bahwa cryptocurrency wajib dizakati ketika memenuhi syarat Nisab.</li>
       </ul>
-      <p>The key condition: your crypto must be held as an <strong>investment or store of value</strong>. If you are actively trading it like a day trader (buying and selling within short periods), some scholars treat it as trade goods, which has slightly different Zakat rules — but the 2.5% rate on current market value still applies at the end of your Zakat year.</p>
+      <p>Syarat utamanya: crypto Anda harus disimpan sebagai <strong>investasi atau penyimpan nilai</strong>. Jika Anda secara aktif memperdagangkannya seperti day trader (membeli dan menjual dalam periode singkat), sebagian ulama memperlakukannya sebagai barang dagangan, yang memiliki aturan Zakat sedikit berbeda — tetapi tarif 2,5% atas nilai pasar saat ini tetap berlaku pada akhir tahun Zakat Anda.</p>
 
-      <h2>How Do You Calculate Zakat on Cryptocurrency Step by Step?</h2>
-      <p>Calculating Zakat on your crypto holdings follows the same principles as any other Zakatable asset. Here is the exact process:</p>
+      <h2>Bagaimana Cara Menghitung Zakat atas Cryptocurrency Langkah demi Langkah?</h2>
+      <p>Menghitung Zakat atas kepemilikan crypto Anda mengikuti prinsip yang sama seperti aset wajib zakat lainnya. Berikut proses persisnya:</p>
 
-      <h3>Step 1: Determine Your Zakat Due Date</h3>
-      <p>Your Zakat year (Hawl) begins on the date your wealth first reached the Nisab threshold. Many Muslims set their Zakat date to <strong>1st Ramadan</strong> or <strong>1st Muharram</strong> for convenience. Mark this date and calculate annually from it.</p>
+      <h3>Langkah 1: Tentukan Tanggal Jatuh Tempo Zakat Anda</h3>
+      <p>Tahun Zakat Anda (Hawl) dimulai pada tanggal ketika harta Anda pertama kali mencapai ambang Nisab. Banyak Muslim menetapkan tanggal Zakat mereka pada <strong>1 Ramadan</strong> atau <strong>1 Muharram</strong> untuk kemudahan. Tandai tanggal ini dan hitung setiap tahun darinya.</p>
 
-      <h3>Step 2: Check the Total Value of Your Crypto Holdings</h3>
-      <p>On your Zakat due date, check the <strong>total market value</strong> of all your cryptocurrency holdings across all wallets and exchanges. This includes:</p>
+      <h3>Langkah 2: Periksa Total Nilai Kepemilikan Crypto Anda</h3>
+      <p>Pada tanggal jatuh tempo Zakat Anda, periksa <strong>total nilai pasar</strong> dari semua kepemilikan cryptocurrency Anda di semua dompet dan bursa. Ini mencakup:</p>
       <ul>
-        <li>Bitcoin (BTC), Ethereum (ETH), and all altcoins</li>
-        <li>Stablecoins (USDT, USDC, DAI, etc.)</li>
-        <li>Tokens held in DeFi protocols, staking, or liquidity pools</li>
-        <li>NFTs held as investments (not personal use)</li>
-        <li>Crypto in cold storage, hot wallets, and exchange accounts</li>
+        <li>Bitcoin (BTC), Ethereum (ETH), dan semua altcoin</li>
+        <li>Stablecoin (USDT, USDC, DAI, dll.)</li>
+        <li>Token yang disimpan dalam protokol DeFi, staking, atau liquidity pool</li>
+        <li>NFT yang disimpan sebagai investasi (bukan penggunaan pribadi)</li>
+        <li>Crypto di cold storage, hot wallet, dan akun bursa</li>
       </ul>
-      <p>Use the <strong>spot price at the close of your Zakat date</strong> in your local currency. Do not average prices over the year — use the value on the exact day.</p>
+      <p>Gunakan <strong>harga spot pada penutupan tanggal Zakat Anda</strong> dalam mata uang lokal Anda. Jangan merata-ratakan harga sepanjang tahun — gunakan nilai pada hari yang tepat.</p>
 
-      <h3>Step 3: Compare Against the Nisab Threshold</h3>
-      <p>Check if your total crypto value meets or exceeds the Nisab. You can use either the gold or silver standard — most scholars recommend using whichever is <strong>more beneficial to the poor</strong> (i.e., the lower threshold, which is usually silver):</p>
+      <h3>Langkah 3: Bandingkan dengan Ambang Nisab</h3>
+      <p>Periksa apakah total nilai crypto Anda memenuhi atau melebihi Nisab. Anda dapat menggunakan standar emas atau perak — sebagian besar ulama menganjurkan menggunakan yang <strong>lebih bermanfaat bagi orang miskin</strong> (yaitu ambang yang lebih rendah, yang biasanya perak):</p>
       <ul>
-        <li><strong>Gold Nisab:</strong> 85 grams of 24k gold (~$6,375 at $75/gram)</li>
-        <li><strong>Silver Nisab:</strong> 595 grams of silver (~$476 at $0.80/gram)</li>
+        <li><strong>Nisab Emas:</strong> 85 gram emas 24k (~$6.375 pada $75/gram)</li>
+        <li><strong>Nisab Perak:</strong> 595 gram perak (~$476 pada $0,80/gram)</li>
       </ul>
-      <p>Using the silver standard means more people will owe Zakat, which increases charity distribution. Many contemporary scholars recommend this approach.</p>
+      <p>Menggunakan standar perak berarti lebih banyak orang akan wajib membayar Zakat, yang meningkatkan distribusi amal. Banyak ulama kontemporer menganjurkan pendekatan ini.</p>
 
-      <h3>Step 4: Apply the 2.5% Rate</h3>
-      <p>If your holdings meet the Nisab, calculate 2.5% of the total market value:</p>
+      <h3>Langkah 4: Terapkan Tarif 2,5%</h3>
+      <p>Jika kepemilikan Anda memenuhi Nisab, hitung 2,5% dari total nilai pasar:</p>
       <div class="bg-gray-100 rounded-xl p-4 my-4 text-center font-mono text-lg">
-        Zakat = Total Crypto Value × 0.025
+        Zakat = Total Nilai Crypto × 0,025
       </div>
 
-      <h3>Step 5: Pay in Your Preferred Currency</h3>
-      <p>You can pay Zakat in cryptocurrency itself (sending the equivalent value to eligible recipients) or convert to fiat currency and pay in cash. Both methods are accepted by scholars.</p>
-
-
-      <h2>What Is the Zakat on $10,000 Worth of Bitcoin?</h2>
-      <p>Here is a practical example. Suppose you hold $10,000 worth of Bitcoin on your Zakat due date:</p>
+      <h3>Langkah 5: Bayar dalam Mata Uang Pilihan Anda</h3>
+      <p>Anda dapat membayar Zakat dalam cryptocurrency itu sendiri (mengirim nilai setara kepada penerima yang berhak) atau mengonversinya ke mata uang fiat dan membayar tunai. Kedua metode diterima oleh ulama.</p><h2>Apa Itu Zakat atas Bitcoin Senilai $10.000?</h2>
+      <p>Berikut adalah contoh praktis. Misalkan Anda memiliki Bitcoin senilai $10.000 pada tanggal jatuh tempo Zakat Anda:</p>
       <ul>
-        <li>Total crypto value: <strong>$10,000</strong></li>
-        <li>Nisab threshold (silver standard): <strong>~$476</strong></li>
-        <li>Does it meet Nisab? <strong>Yes ($10,000 > $476)</strong></li>
-        <li>Zakat owed: <strong>$10,000 × 2.5% = $250</strong></li>
+        <li>Total nilai kripto: <strong>$10.000</strong></li>
+        <li>Ambang batas Nisab (standar perak): <strong>~$476</strong></li>
+        <li>Apakah memenuhi Nisab? <strong>Ya ($10.000 > $476)</strong></li>
+        <li>Zakat yang harus dibayar: <strong>$10.000 × 2,5% = $250</strong></li>
       </ul>
-      <p>If you also hold $5,000 in Ethereum and $2,000 in stablecoins, your total Zakatable crypto is $17,000, and your Zakat would be <strong>$17,000 × 2.5% = $425</strong>.</p>
+      <p>Jika Anda juga memiliki $5.000 dalam Ethereum dan $2.000 dalam stablecoin, total kripto yang wajib dizakati adalah $17.000, dan Zakat Anda adalah <strong>$17.000 × 2,5% = $425</strong>.</p>
 
-      <h2>Do You Pay Zakat on Lost or Inaccessible Crypto?</h2>
-      <p>This is a common and important question. If you have lost access to your cryptocurrency — for example, you lost your private keys, forgot your exchange password, or sent funds to a wrong address — the Zakat obligation depends on the situation:</p>
+      <h2>Apakah Anda Membayar Zakat atas Kripto yang Hilang atau Tidak Dapat Diakses?</h2>
+      <p>Ini adalah pertanyaan yang umum dan penting. Jika Anda kehilangan akses ke cryptocurrency Anda — misalnya, Anda kehilangan private key, lupa kata sandi bursa, atau mengirim dana ke alamat yang salah — kewajiban Zakat bergantung pada situasinya:</p>
       <ul>
-        <li><strong>Permanently lost:</strong> If there is no realistic way to recover the funds, Zakat is not due because you no longer have control over the wealth.</li>
-        <li><strong>Temporarily inaccessible:</strong> If you believe you may recover access (e.g., through a password recovery process), Zakat remains due because the wealth still exists and is technically yours.</li>
-        <li><strong>Stolen crypto:</strong> If your crypto was stolen and cannot be recovered, Zakat is not due on the stolen amount.</li>
+        <li><strong>Hilang secara permanen:</strong> Jika tidak ada cara yang realistis untuk memulihkan dana, Zakat tidak wajib karena Anda tidak lagi memiliki kendali atas kekayaan tersebut.</li>
+        <li><strong>Tidak dapat diakses sementara:</strong> Jika Anda yakin mungkin dapat memulihkan akses (misalnya, melalui proses pemulihan kata sandi), Zakat tetap wajib karena kekayaan tersebut masih ada dan secara teknis milik Anda.</li>
+        <li><strong>Kripto yang dicuri:</strong> Jika kripto Anda dicuri dan tidak dapat dipulihkan, Zakat tidak wajib atas jumlah yang dicuri.</li>
       </ul>
-      <p>Keep records of any lost or inaccessible crypto for your own documentation.</p>
+      <p>Simpan catatan atas kripto yang hilang atau tidak dapat diakses untuk dokumentasi Anda sendiri.</p>
 
-      <h2>Is Zakat Due on Stablecoins Like USDT and USDC?</h2>
-      <p>Yes. Stablecoins are Zakatable because they function as a store of value and medium of exchange. A stablecoin pegged to the US dollar is treated the same as holding US dollars for Zakat purposes. If you hold $5,000 in USDT, that is equivalent to holding $5,000 in cash — and Zakat is due on it at 2.5% if it meets the Nisab threshold and has been held for one lunar year.</p>
-      <p>This is particularly important for Muslims who keep their savings in stablecoins to avoid volatility. The Zakat obligation does not disappear just because the asset is stable.</p>
+      <h2>Apakah Zakat Wajib atas Stablecoin Seperti USDT dan USDC?</h2>
+      <p>Ya. Stablecoin wajib dizakati karena berfungsi sebagai penyimpan nilai dan alat tukar. Stablecoin yang dipatok ke dolar AS diperlakukan sama dengan memegang dolar AS untuk tujuan Zakat. Jika Anda memiliki $5.000 dalam USDT, itu setara dengan memegang $5.000 dalam bentuk tunai — dan Zakat wajib atasnya sebesar 2,5% jika memenuhi ambang batas Nisab dan telah dimiliki selama satu tahun lunar.</p>
+      <p>Ini sangat penting bagi umat Muslim yang menyimpan tabungan mereka dalam stablecoin untuk menghindari volatilitas. Kewajiban Zakat tidak hilang hanya karena aset tersebut stabil.</p>
 
-      <h2>How Do You Calculate Zakat on NFTs and Digital Collectibles?</h2>
-      <p>NFTs (Non-Fungible Tokens) are treated differently depending on their purpose:</p>
+      <h2>Bagaimana Cara Menghitung Zakat atas NFT dan Koleksi Digital?</h2>
+      <p>NFT (Non-Fungible Token) diperlakukan berbeda tergantung pada tujuannya:</p>
       <ul>
-        <li><strong>NFTs held as investments:</strong> If you purchased NFTs hoping they will appreciate in value, they are Zakatable. Calculate 2.5% of their current market value on your Zakat date.</li>
-        <li><strong>NFTs for personal use:</strong> If you bought an NFT for personal enjoyment (e.g., digital art for your collection), most scholars say Zakat is not due on personal-use items.</li>
-        <li><strong>Valuation challenge:</strong> NFTs can be illiquid and hard to price. Use the most recent comparable sale price or the floor price of the collection as a reasonable estimate.</li>
+        <li><strong>NFT yang dipegang sebagai investasi:</strong> Jika Anda membeli NFT dengan harapan nilainya akan meningkat, NFT tersebut wajib dizakati. Hitung 2,5% dari nilai pasar saat ini pada tanggal Zakat Anda.</li>
+        <li><strong>NFT untuk penggunaan pribadi:</strong> Jika Anda membeli NFT untuk kenikmatan pribadi (misalnya, seni digital untuk koleksi Anda), sebagian besar ulama mengatakan Zakat tidak wajib atas barang-barang untuk penggunaan pribadi.</li>
+        <li><strong>Tantangan penilaian:</strong> NFT bisa tidak likuid dan sulit diberi harga. Gunakan harga penjualan terbaru yang sebanding atau harga dasar koleksi sebagai perkiraan yang wajar.</li>
       </ul>
 
-      <h2>What About Zakat on Staked or DeFi Crypto?</h2>
-      <p>Crypto that is staked, locked in DeFi protocols, or earning yield is still Zakatable. You owe Zakat on the <strong>full current market value</strong> of staked tokens, including any accumulated rewards. The fact that the funds are locked does not remove the Zakat obligation — you still own the wealth.</p>
-      <p>For DeFi yield farming or liquidity pool tokens, use the total value of your position (your share of the pool plus any unclaimed rewards) on your Zakat due date.</p>
+      <h2>Bagaimana dengan Zakat atas Kripto yang Di-stake atau di DeFi?</h2>
+      <p>Kripto yang di-stake, dikunci dalam protokol DeFi, atau menghasilkan imbal hasil tetap wajib dizakati. Anda wajib membayar Zakat atas <strong>nilai pasar saat ini secara penuh</strong> dari token yang di-stake, termasuk imbalan yang terakumulasi. Fakta bahwa dana tersebut terkunci tidak menghilangkan kewajiban Zakat — Anda tetap memiliki kekayaan tersebut.</p>
+      <p>Untuk yield farming DeFi atau token liquidity pool, gunakan total nilai posisi Anda (bagian Anda dari pool ditambah imbalan yang belum diklaim) pada tanggal jatuh tempo Zakat Anda.</p>
 
-      <h2>Common Mistakes People Make When Paying Crypto Zakat</h2>
-      <p>Avoid these frequent errors:</p>
+      <h2>Kesalahan Umum yang Dilakukan Orang Saat Membayar Zakat Kripto</h2>
+      <p>Hindari kesalahan-kesalahan yang sering terjadi berikut ini:</p>
 
       <ul>
-        <li><strong>Using the purchase price instead of current value:</strong> Zakat is based on the <em>current</em> market value, not what you paid. If you bought Bitcoin at $20,000 and it is now worth $60,000, you calculate Zakat on $60,000.</li>
-        <li><strong>Forgetting small wallets:</strong> Add up ALL wallets, exchanges, and DeFi positions. Many people forget about small balances across multiple platforms.</li>
-        <li><strong>Not accounting for stablecoins:</strong> Stablecoins are Zakatable. Do not exclude them just because they are "stable."</li>
-        <li><strong>Waiting for the "perfect" price:</strong> Calculate Zakat based on the price on your Zakat due date. Do not try to time the market.</li>
-        <li><strong>Confusing Zakat with income tax:</strong> Zakat is 2.5% of your <em>total accumulated wealth</em>, not your annual income. It is a wealth tax, not an income tax.</li>
-        <li><strong>Not keeping records:</strong> Document your holdings, prices, and calculations on your Zakat date for future reference.</li>
+        <li><strong>Menggunakan harga beli alih-alih nilai saat ini:</strong> Zakat didasarkan pada nilai pasar <em>saat ini</em>, bukan harga yang Anda bayarkan. Jika Anda membeli Bitcoin seharga $20.000 dan sekarang bernilai $60.000, Anda menghitung Zakat atas $60.000.</li>
+        <li><strong>Melupakan dompet kecil:</strong> Jumlahkan SEMUA dompet, bursa, dan posisi DeFi. Banyak orang lupa tentang saldo kecil di berbagai platform.</li>
+        <li><strong>Tidak memperhitungkan stablecoin:</strong> Stablecoin wajib dizakati. Jangan mengecualikannya hanya karena "stabil."</li>
+        <li><strong>Menunggu harga yang "sempurna":</strong> Hitung Zakat berdasarkan harga pada tanggal jatuh tempo Zakat Anda. Jangan mencoba menebak waktu pasar.</li>
+        <li><strong>Mengacaukan Zakat dengan pajak penghasilan:</strong> Zakat adalah 2,5% dari <em>total kekayaan yang terakumulasi</em>, bukan penghasilan tahunan Anda. Ini adalah pajak kekayaan, bukan pajak penghasilan.</li>
+        <li><strong>Tidak menyimpan catatan:</strong> Dokumentasikan kepemilikan, harga, dan perhitungan Anda pada tanggal Zakat untuk referensi di masa mendatang.</li>
       </ul>
 
-      <h2>Can You Pay Zakat Using Cryptocurrency?</h2>
-      <p>Yes, you can pay Zakat using cryptocurrency, but with an important condition: the recipient must <strong>benefit from it</strong>. This means:</p>
+      <h2>Apakah Anda Bisa Membayar Zakat Menggunakan Cryptocurrency?</h2><p>Ya, Anda dapat membayar Zakat menggunakan mata uang kripto, tetapi dengan syarat penting: penerima harus <strong>mendapatkan manfaat darinya</strong>. Artinya:</p>
       <ul>
-        <li>The recipient should be able to convert the crypto to local currency or use it directly.</li>
-        <li>Many Islamic charities now accept cryptocurrency donations, including crypto Zakat.</li>
-        <li>If the recipient cannot use crypto, you should convert to fiat currency first.</li>
+        <li>Penerima harus dapat mengonversi kripto ke mata uang lokal atau menggunakannya secara langsung.</li>
+        <li>Banyak lembaga amal Islam kini menerima donasi mata uang kripto, termasuk Zakat kripto.</li>
+        <li>Jika penerima tidak dapat menggunakan kripto, Anda harus mengonversinya ke mata uang fiat terlebih dahulu.</li>
       </ul>
-      <p>Always ensure your Zakat reaches eligible recipients as defined in Quran 9:60 — the eight categories including the poor, the needy, and those in debt.</p>
+      <p>Selalu pastikan Zakat Anda sampai kepada penerima yang berhak sebagaimana didefinisikan dalam Quran 9:60 — delapan kategori termasuk orang miskin, orang yang membutuhkan, dan orang yang berutang.</p>
 
-      <h2>How Does Crypto Zakat Compare to Traditional Zakat?</h2>
-      <p>The principles are identical. Here is a quick comparison:</p>
+      <h2>Bagaimana Perbandingan Zakat Kripto dengan Zakat Tradisional?</h2>
+      <p>Prinsipnya identik. Berikut perbandingan singkatnya:</p>
       <ul>
-        <li><strong>Cash savings:</strong> 2.5% of total savings held for one year</li>
-        <li><strong>Gold and silver:</strong> 2.5% of market value if above 85g gold / 595g silver</li>
-        <li><strong>Cryptocurrency:</strong> 2.5% of total market value if above Nisab</li>
-        <li><strong>Stocks and investments:</strong> 2.5% of current market value</li>
+        <li><strong>Tabungan tunai:</strong> 2,5% dari total tabungan yang disimpan selama satu tahun</li>
+        <li><strong>Emas dan perak:</strong> 2,5% dari nilai pasar jika melebihi 85g emas / 595g perak</li>
+        <li><strong>Mata uang kripto:</strong> 2,5% dari total nilai pasar jika melebihi Nisab</li>
+        <li><strong>Saham dan investasi:</strong> 2,5% dari nilai pasar saat ini</li>
       </ul>
-      <p>The only difference is the asset class. The Zakat rate, Nisab threshold, and Hawl (one-year holding period) remain the same. Use our <a href="/id/tools/zakat-calculator">Zakat Calculator</a> to simplify your calculations.</p>
+      <p>Satu-satunya perbedaan adalah kelas asetnya. Tarif Zakat, ambang Nisab, dan Hawl (periode kepemilikan satu tahun) tetap sama. Gunakan <a href="/id/tools/zakat-calculator">Kalkulator Zakat</a> kami untuk menyederhanakan perhitungan Anda.</p>
 
-      <h2>What If Your Crypto Portfolio Is Below Nisab?</h2>
-      <p>If your total cryptocurrency holdings are below the Nisab threshold on your Zakat due date, you do not owe Zakat on crypto specifically. However, remember that Zakat is calculated on your <strong>total combined wealth</strong> — including cash, gold, silver, investments, and crypto. If your combined assets meet the Nisab, Zakat is due on the total amount, not just the crypto portion.</p>
+      <h2>Bagaimana Jika Portofolio Kripto Anda di Bawah Nisab?</h2>
+      <p>Jika total kepemilikan mata uang kripto Anda berada di bawah ambang Nisab pada tanggal jatuh tempo Zakat Anda, Anda tidak wajib membayar Zakat secara khusus atas kripto. Namun, ingatlah bahwa Zakat dihitung berdasarkan <strong>total kekayaan gabungan</strong> Anda — termasuk uang tunai, emas, perak, investasi, dan kripto. Jika aset gabungan Anda memenuhi Nisab, Zakat wajib dibayarkan atas jumlah totalnya, bukan hanya bagian kriptonya.</p>
 
-      <h2>Summary: Your Crypto Zakat Checklist</h2>
-      <p>Follow this checklist every Zakat year:</p>
+      <h2>Ringkasan: Daftar Periksa Zakat Kripto Anda</h2>
+      <p>Ikuti daftar periksa ini setiap tahun Zakat:</p>
       <ul>
-        <li>✅ Determine your Zakat due date (Hawl anniversary)</li>
-        <li>✅ Add up ALL crypto across wallets, exchanges, and DeFi</li>
-        <li>✅ Check current market value in your local currency</li>
-        <li>✅ Include stablecoins, staked tokens, and NFT investments</li>
-        <li>✅ Compare total against Nisab (gold or silver standard)</li>
-        <li>✅ Calculate 2.5% of total value</li>
-        <li>✅ Pay Zakat in crypto or fiat to eligible recipients</li>
-        <li>✅ Keep records for next year</li>
+        <li>✅ Tentukan tanggal jatuh tempo Zakat Anda (hari jadi Hawl)</li>
+        <li>✅ Jumlahkan SEMUA kripto di seluruh dompet, bursa, dan DeFi</li>
+        <li>✅ Periksa nilai pasar saat ini dalam mata uang lokal Anda</li>
+        <li>✅ Sertakan stablecoin, token yang di-staking, dan investasi NFT</li>
+        <li>✅ Bandingkan totalnya dengan Nisab (standar emas atau perak)</li>
+        <li>✅ Hitung 2,5% dari total nilai</li>
+        <li>✅ Bayar Zakat dalam kripto atau fiat kepada penerima yang berhak</li>
+        <li>✅ Simpan catatan untuk tahun berikutnya</li>
       </ul>
-      <p>For a complete overview of Zakat rules and calculations, read our <a href="/en/blog/how-to-calculate-zakat">Complete Guide to Calculating Zakat</a>. To calculate Zakat on your gold holdings, see <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">How to Calculate Zakat on Gold in 2026</a>. For inheritance distribution, visit our <a href="/en/blog/islamic-inheritance-distribution-guide">Islamic Inheritance Distribution Guide</a>.</p>
+      <p>Untuk gambaran lengkap tentang aturan dan perhitungan Zakat, baca <a href="/en/blog/how-to-calculate-zakat">Panduan Lengkap Menghitung Zakat</a> kami. Untuk menghitung Zakat atas kepemilikan emas Anda, lihat <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">Cara Menghitung Zakat atas Emas pada 2026</a>. Untuk pembagian warisan, kunjungi <a href="/en/blog/islamic-inheritance-distribution-guide">Panduan Pembagian Warisan Islam</a> kami.</p>
 
-      <h2>Frequently Asked Questions (FAQ)</h2>
+      <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
 
-      <h3>Is Zakat obligatory on Bitcoin and Ethereum?</h3>
-      <p>Yes, the majority of contemporary Islamic scholars consider Bitcoin, Ethereum, and other cryptocurrencies to be Zakatable wealth. If your holdings meet the Nisab threshold (85 grams of gold or 595 grams of silver equivalent) and you have held them for one lunar year, you owe 2.5% Zakat on the current market value. This position has been affirmed by the International Islamic Fiqh Academy and numerous individual scholars including Mufti Taqi Usmani and Dr. Yousef Al-Qaradawi. The reasoning is that cryptocurrency functions as a store of value and medium of exchange, which qualifies it as mal (wealth) in Islamic jurisprudence.</p>
+      <h3>Apakah Zakat wajib atas Bitcoin dan Ethereum?</h3>
+      <p>Ya, mayoritas ulama Islam kontemporer menganggap Bitcoin, Ethereum, dan mata uang kripto lainnya sebagai kekayaan yang wajib dizakati. Jika kepemilikan Anda memenuhi ambang Nisab (setara 85 gram emas atau 595 gram perak) dan Anda telah menyimpannya selama satu tahun lunar, Anda wajib membayar Zakat 2,5% atas nilai pasar saat ini. Pendapat ini telah ditegaskan oleh Akademi Fikih Islam Internasional dan banyak ulama individual termasuk Mufti Taqi Usmani dan Dr. Yousef Al-Qaradawi. Alasannya adalah mata uang kripto berfungsi sebagai penyimpan nilai dan alat tukar, yang menjadikannya memenuhi kualifikasi sebagai mal (kekayaan) dalam yurisprudensi Islam.</p>
 
 
-      <h3>How do I calculate Zakat on cryptocurrency if the price changes every day?</h3>
-      <p>Zakat is calculated based on the market value of your holdings on your specific Zakat due date — the anniversary of when your wealth first reached Nisab. You do not average prices over the year or use the highest/lowest price. Simply check the total value of all your crypto holdings on that exact date and apply the 2.5% rate. Many Muslims choose a fixed date like the 1st of Ramadan to make this easier. If your Zakat date falls on a weekend or holiday, use the closing price of the nearest trading day.</p>
+      <h3>Bagaimana cara menghitung Zakat atas mata uang kripto jika harganya berubah setiap hari?</h3>
+      <p>Zakat dihitung berdasarkan nilai pasar kepemilikan Anda pada tanggal jatuh tempo Zakat Anda yang spesifik — hari jadi ketika kekayaan Anda pertama kali mencapai Nisab. Anda tidak merata-ratakan harga sepanjang tahun atau menggunakan harga tertinggi/terendah. Cukup periksa total nilai semua kepemilikan kripto Anda pada tanggal tersebut dan terapkan tarif 2,5%. Banyak Muslim memilih tanggal tetap seperti 1 Ramadan untuk mempermudah hal ini. Jika tanggal Zakat Anda jatuh pada akhir pekan atau hari libur, gunakan harga penutupan hari perdagangan terdekat.</p>
 
-      <h3>Do I pay Zakat on cryptocurrency I bought less than a year ago?</h3>
-      <p>This depends on your overall wealth. The Hawl (one-year holding period) applies to your total Zakatable wealth, not to individual assets. If your total wealth has been above Nisab for one full lunar year, you owe Zakat on everything you own on your Zakat date — including crypto you bought last month. However, if you only recently acquired wealth and have not yet completed a full Hawl, Zakat is not yet due. Track your Zakat anniversary date carefully.</p>
+      <h3>Apakah saya membayar Zakat atas mata uang kripto yang saya beli kurang dari setahun yang lalu?</h3>
+      <p>Ini bergantung pada kekayaan keseluruhan Anda. Hawl (periode kepemilikan satu tahun) berlaku untuk total kekayaan Anda yang wajib dizakati, bukan untuk aset individual. Jika total kekayaan Anda telah berada di atas Nisab selama satu tahun lunar penuh, Anda wajib membayar Zakat atas semua yang Anda miliki pada tanggal Zakat Anda — termasuk kripto yang Anda beli bulan lalu. Namun, jika Anda baru saja memperoleh kekayaan dan belum menyelesaikan Hawl penuh, Zakat belum wajib dibayarkan. Lacak tanggal hari jadi Zakat Anda dengan cermat.</p>
 
-      <h3>Is Zakat due on cryptocurrency that has lost value?</h3>
-      <p>Yes. Even if your cryptocurrency has decreased in value since you bought it, Zakat is still due if the remaining value meets the Nisab threshold. You calculate Zakat based on the current market value, not your purchase price. For example, if you bought Bitcoin worth $20,000 and it is now worth $8,000, you calculate Zakat on $8,000 — provided this amount still meets the Nisab when combined with your other Zakatable assets.</p>
+      <h3>Apakah Zakat wajib atas mata uang kripto yang telah kehilangan nilai?</h3><p>Ya. Bahkan jika mata uang kripto Anda telah turun nilainya sejak Anda membelinya, Zakat tetap wajib jika nilai yang tersisa memenuhi ambang Nisab. Anda menghitung Zakat berdasarkan nilai pasar saat ini, bukan harga pembelian Anda. Sebagai contoh, jika Anda membeli Bitcoin senilai $20.000 dan sekarang bernilai $8.000, Anda menghitung Zakat atas $8.000 — asalkan jumlah ini masih memenuhi Nisab ketika digabungkan dengan aset wajib zakat Anda yang lain.</p>
 
-      <h3>Can I give Zakat in Bitcoin instead of cash?</h3>
-      <p>Yes, you can pay Zakat using Bitcoin or other cryptocurrencies, provided the recipient can actually benefit from it. Many Islamic charities now accept crypto donations. The key principle in Islamic law is that Zakat must reach eligible recipients in a form they can use. If the recipient cannot convert or use cryptocurrency, you should convert to fiat currency first. The amount given should equal 2.5% of your total Zakatable wealth valued on your Zakat due date.</p>
+      <h3>Bisakah saya memberikan Zakat dalam bentuk Bitcoin alih-alih uang tunai?</h3>
+      <p>Ya, Anda dapat membayar Zakat menggunakan Bitcoin atau mata uang kripto lainnya, asalkan penerima benar-benar dapat memanfaatkannya. Banyak lembaga amal Islam kini menerima donasi kripto. Prinsip utama dalam hukum Islam adalah bahwa Zakat harus sampai kepada penerima yang berhak dalam bentuk yang dapat mereka gunakan. Jika penerima tidak dapat mengonversi atau menggunakan mata uang kripto, Anda harus mengonversinya ke mata uang fiat terlebih dahulu. Jumlah yang diberikan harus setara dengan 2,5% dari total kekayaan wajib zakat Anda yang dinilai pada tanggal jatuh tempo Zakat Anda.</p>
 
-      <h3>What if I hold cryptocurrency on an exchange that does not allow withdrawals?</h3>
-      <p>If your crypto is on an exchange that restricts withdrawals (due to regulatory issues, platform problems, or other reasons), Zakat is still technically due because you still own the wealth. However, if you genuinely cannot access or use the funds, some scholars provide flexibility — you would pay Zakat on those funds once you regain access. Document the situation carefully and consult a knowledgeable scholar for your specific case.</p>
+      <h3>Bagaimana jika saya menyimpan mata uang kripto di bursa yang tidak mengizinkan penarikan?</h3>
+      <p>Jika kripto Anda berada di bursa yang membatasi penarikan (karena masalah regulasi, masalah platform, atau alasan lain), Zakat secara teknis tetap wajib karena Anda masih memiliki kekayaan tersebut. Namun, jika Anda benar-benar tidak dapat mengakses atau menggunakan dana tersebut, sebagian ulama memberikan kelonggaran — Anda akan membayar Zakat atas dana tersebut setelah Anda kembali mendapatkan akses. Dokumentasikan situasi ini dengan cermat dan konsultasikan dengan ulama yang berpengetahuan untuk kasus spesifik Anda.</p>
 
-      <h3>Do I owe Zakat on airdrops and free tokens I received?</h3>
-      <p>If you received free tokens through airdrops, forks, or promotional giveaways, Zakat is due on them once you have held them for one lunar year and their combined value meets the Nisab. The Zakat year for these tokens begins when you receive them and gain control over them (i.e., when you can transfer or sell them). If the tokens are worthless or you cannot sell them, Zakat is not due on them.</p>
+      <h3>Apakah saya berutang Zakat atas airdrop dan token gratis yang saya terima?</h3>
+      <p>Jika Anda menerima token gratis melalui airdrop, fork, atau pembagian promosi, Zakat wajib atas token tersebut setelah Anda menyimpannya selama satu tahun lunar dan nilai gabungannya memenuhi Nisab. Tahun Zakat untuk token ini dimulai ketika Anda menerimanya dan mendapatkan kendali atasnya (yaitu, ketika Anda dapat mentransfer atau menjualnya). Jika token tersebut tidak bernilai atau Anda tidak dapat menjualnya, Zakat tidak wajib atas token tersebut.</p>
 
-      <h3>Is Zakat due on cryptocurrency mining rewards?</h3>
-      <p>Yes. Cryptocurrency mining rewards are considered earned wealth and are Zakatable. If you mine crypto regularly, each batch of rewards begins its own Hawl period from the date you receive it. However, most scholars allow you to combine all your crypto holdings and calculate Zakat on the total value on a single annual date, which is simpler and more practical for miners.</p>
+      <h3>Apakah Zakat wajib atas imbalan penambangan mata uang kripto?</h3>
+      <p>Ya. Imbalan penambangan mata uang kripto dianggap sebagai kekayaan yang diperoleh dan wajib zakat. Jika Anda menambang kripto secara rutin, setiap kelompok imbalan memulai periode Hawl-nya sendiri sejak tanggal Anda menerimanya. Namun, sebagian besar ulama mengizinkan Anda menggabungkan semua kepemilikan kripto Anda dan menghitung Zakat atas total nilai pada satu tanggal tahunan, yang lebih sederhana dan lebih praktis bagi para penambang.</p>
 
-      <h3>Should I use the gold Nisab or silver Nisab for crypto Zakat?</h3>
-      <p>You can use either, but most contemporary scholars recommend using the standard that results in more Zakat being paid (i.e., the lower threshold). Since the silver Nisab is significantly lower in monetary terms than the gold Nisab, using the silver standard means more people will owe Zakat, which benefits more recipients. At current prices, the silver Nisab is approximately $400-500, while the gold Nisab is approximately $6,000-7,000. Using the silver standard is the more cautious and charitable approach.</p>
+      <h3>Haruskah saya menggunakan Nisab emas atau Nisab perak untuk Zakat kripto?</h3>
+      <p>Anda dapat menggunakan salah satunya, tetapi sebagian besar ulama kontemporer menyarankan menggunakan standar yang menghasilkan lebih banyak Zakat yang dibayarkan (yaitu, ambang yang lebih rendah). Karena Nisab perak secara moneter jauh lebih rendah daripada Nisab emas, menggunakan standar perak berarti lebih banyak orang akan berutang Zakat, yang menguntungkan lebih banyak penerima. Pada harga saat ini, Nisab perak sekitar $400-500, sedangkan Nisab emas sekitar $6.000-7.000. Menggunakan standar perak adalah pendekatan yang lebih hati-hati dan lebih dermawan.</p>
 
-      <h3>What happens if I cannot afford to pay my full crypto Zakat?</h3>
-      <p>Zakat is only obligatory on those who have wealth above the Nisab threshold. If you genuinely cannot pay, note that Zakat is calculated on your net wealth — not your income. If your crypto is your only asset and it has dropped significantly, you may no longer meet the Nisab. However, if you have the means to pay, Zakat is a religious obligation and takes priority over discretionary spending. If you owe Zakat from previous years, make a reasonable plan to pay it as soon as possible.</p>
+      <h3>Apa yang terjadi jika saya tidak mampu membayar seluruh Zakat kripto saya?</h3>
+      <p>Zakat hanya wajib bagi mereka yang memiliki kekayaan di atas ambang Nisab. Jika Anda benar-benar tidak mampu membayar, ketahuilah bahwa Zakat dihitung atas kekayaan bersih Anda — bukan penghasilan Anda. Jika kripto Anda adalah satu-satunya aset Anda dan nilainya telah turun secara signifikan, Anda mungkin tidak lagi memenuhi Nisab. Namun, jika Anda memiliki kemampuan untuk membayar, Zakat adalah kewajiban agama dan lebih diprioritaskan daripada pengeluaran diskresioner. Jika Anda berutang Zakat dari tahun-tahun sebelumnya, buatlah rencana yang wajar untuk membayarnya sesegera mungkin.</p>
 <h3>Apakah ada perbedaan antara cara ulama Sunni dan Syiah memperlakukan zakat kripto?</h3>
       <p>Prinsip dasarnya serupa, tetapi ada beberapa perbedaan. Ulama Sunni umumnya menerapkan tarif zakat standar 2,5% pada mata uang kripto seperti halnya pada kekayaan lainnya. Ulama Syiah biasanya menerapkan Khums (20%) pada tabungan dan keuntungan bersih tahunan, yang mencakup keuntungan kripto. Metode perhitungannya berbeda — fikih Syiah sering menghitung berdasarkan peningkatan bersih selama setahun, bukan total kepemilikan. Konsultasikan dengan ulama dari tradisi spesifik Anda untuk panduan yang tepat.</p>
 
@@ -2832,9 +2827,9 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
   },
   {
     slug: "islamic-inheritance-distribution-guide",
-    title: "Islamic Inheritance Distribution — Complete Shariah Guide 2026",
+    title: "Pembagian Warisan Islam — Panduan Syariah Lengkap 2026",
     excerpt:
-      "Learn how Islamic inheritance works: fixed shares, heirs categories, step-by-step distribution with real examples, and common mistakes to avoid.",
+      "Pelajari cara kerja warisan Islam: bagian tetap, kategori ahli waris, pembagian langkah demi langkah dengan contoh nyata, dan kesalahan umum yang harus dihindari.",
     date: "2026-06-02",
     category: "Islami",
     readTime: "11 menit baca",
@@ -2843,157 +2838,155 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
       "pembagian waris syariah",
       "mirats",
     ],
-    content: `<h2>What Is Islamic Inheritance (Al-Mirath)?</h2>
-      <p>In Islam, the distribution of a deceased person's estate is not left to personal preference or cultural tradition. Allah ﷻ Himself outlined precise rules for inheritance in the Quran, making <strong>Al-Mirath</strong> (the inherited estate) one of the most detailed areas of Islamic law.</p>
-      <p>The science of inheritance distribution is called <strong>Al-Faraid</strong> (الفرائض), derived from the Arabic word "Faridah" meaning an obligatory duty. It is a precise mathematical system that ensures every rightful heir receives their divinely ordained share.</p>
-      <p>Understanding Islamic inheritance is essential for every Muslim — not just scholars. When a family member passes away, knowing the correct shares prevents disputes, injustice, and the sin of consuming wealth unlawfully.</p>
+    content: `<h2>Apa Itu Warisan Islam (Al-Mirath)?</h2>
+      <p>Dalam Islam, pembagian harta warisan seseorang yang meninggal tidak diserahkan kepada preferensi pribadi atau tradisi budaya. Allah ﷻ sendiri telah menetapkan aturan-aturan yang tepat untuk warisan dalam Al-Quran, menjadikan <strong>Al-Mirath</strong> (harta warisan) sebagai salah satu bidang hukum Islam yang paling terperinci.</p>
+      <p>Ilmu pembagian warisan disebut <strong>Al-Faraid</strong> (الفرائض), yang berasal dari kata Arab "Faridah" yang berarti kewajiban. Ini adalah sistem matematika yang tepat yang memastikan setiap ahli waris yang berhak menerima bagiannya yang telah ditetapkan oleh Allah.</p>
+      <p>Memahami warisan Islam sangat penting bagi setiap Muslim — bukan hanya bagi para ulama. Ketika seorang anggota keluarga meninggal, mengetahui bagian yang benar mencegah perselisihan, ketidakadilan, dan dosa memakan harta secara tidak sah.</p>
 
-      <h2>The Three Types of Heirs in Islam</h2>
-      <p>Islamic inheritance law categorizes heirs into three distinct groups based on how they receive their share:</p>
+      <h2>Tiga Jenis Ahli Waris dalam Islam</h2>
+      <p>Hukum warisan Islam mengategorikan ahli waris menjadi tiga kelompok berbeda berdasarkan cara mereka menerima bagiannya:</p>
 
-      <h3>1. Ashab al-Furud (أصحاب الفروض) — Fixed-Share Heirs</h3>
-      <p>These heirs receive a <strong>specific, predetermined fraction</strong> mentioned in the Quran. There are 12 fixed-share heirs in total:</p>
+      <h3>1. Ashab al-Furud (أصحاب الفروض) — Ahli Waris Bagian Tetap</h3>
+      <p>Ahli waris ini menerima <strong>pecahan tertentu yang telah ditentukan</strong> yang disebutkan dalam Al-Quran. Ada 12 ahli waris bagian tetap secara total:</p>
       <ul>
-        <li><strong>Husband:</strong> 1/2 (if no children) or 1/4 (if children exist)</li>
-        <li><strong>Wife:</strong> 1/4 (if no children) or 1/8 (if children exist)</li>
-        <li><strong>Father:</strong> 1/6 (if children exist) or residual share (if no children)</li>
-        <li><strong>Mother:</strong> 1/6 (if children or multiple siblings exist) or 1/3 (if no children and no multiple siblings)</li>
-        <li><strong>Daughter:</strong> 1/2 (if only one daughter, no son) or 2/3 shared among multiple daughters</li>
-        <li><strong>Full sister:</strong> 1/2 (if only one, no father, no children) or 2/3 shared among multiple sisters</li>
-        <li><strong>Paternal grandmother:</strong> 1/6</li>
-        <li><strong>Maternal grandmother:</strong> 1/6</li>
-        <li><strong>Paternal half-sister:</strong> 1/6 (if only one, with a full sister)</li>
-        <li><strong>Maternal half-sibling:</strong> 1/6 (if 1–3 siblings) or 1/3 (if 4+ siblings)</li>
+        <li><strong>Suami:</strong> 1/2 (jika tidak ada anak) atau 1/4 (jika ada anak)</li>
+        <li><strong>Istri:</strong> 1/4 (jika tidak ada anak) atau 1/8 (jika ada anak)</li>
+        <li><strong>Ayah:</strong> 1/6 (jika ada anak) atau bagian sisa (jika tidak ada anak)</li>
+        <li><strong>Ibu:</strong> 1/6 (jika ada anak atau beberapa saudara) atau 1/3 (jika tidak ada anak dan tidak ada beberapa saudara)</li>
+        <li><strong>Anak perempuan:</strong> 1/2 (jika hanya satu anak perempuan, tidak ada anak laki-laki) atau 2/3 dibagi di antara beberapa anak perempuan</li>
+        <li><strong>Saudara perempuan sekandung:</strong> 1/2 (jika hanya satu, tidak ada ayah, tidak ada anak) atau 2/3 dibagi di antara beberapa saudara perempuan</li>
+        <li><strong>Nenek dari pihak ayah:</strong> 1/6</li>
+        <li><strong>Nenek dari pihak ibu:</strong> 1/6</li>
+        <li><strong>Saudara perempuan seayah:</strong> 1/6 (jika hanya satu, bersama saudara perempuan sekandung)</li>
+        <li><strong>Saudara seibu:</strong> 1/6 (jika 1–3 saudara) atau 1/3 (jika 4+ saudara)</li>
       </ul>
 
-      <h3>2. Asabat (العصبات) — Residual Heirs</h3>
-      <p>These heirs receive whatever remains <strong>after</strong> the fixed-share heirs have been given their portions. The primary residual heirs are:</p>
+      <h3>2. Asabat (العصبات) — Ahli Waris Sisa</h3>
+      <p>Ahli waris ini menerima apa pun yang tersisa <strong>setelah</strong> ahli waris bagian tetap diberikan bagiannya. Ahli waris sisa utama adalah:</p>
       <ul>
-        <li><strong>Son</strong> (and his male descendants)</li>
-        <li><strong>Father</strong> (when no children exist)</li>
-        <li><strong>Full brother</strong> (when no father or children exist)</li>
-        <li><strong>Paternal half-brother</strong></li>
-        <li><strong>Uncle and his male descendants</strong></li>
+        <li><strong>Anak laki-laki</strong> (dan keturunan laki-lakinya)</li>
+        <li><strong>Ayah</strong> (ketika tidak ada anak)</li>
+        <li><strong>Saudara laki-laki sekandung</strong> (ketika tidak ada ayah atau anak)</li>
+        <li><strong>Saudara laki-laki seayah</strong></li>
+        <li><strong>Paman dan keturunan laki-lakinya</strong></li>
       </ul>
-      <p>A key rule: <strong>a son makes his sister a residual heir too</strong>. If there is one son and one daughter, the daughter receives half of what the son receives (2:1 ratio based on Quran 4:11).</p>
+      <p>Aturan penting: <strong>seorang anak laki-laki menjadikan saudara perempuannya juga sebagai ahli waris sisa</strong>. Jika ada satu anak laki-laki dan satu anak perempuan, anak perempuan menerima setengah dari apa yang diterima anak laki-laki (rasio 2:1 berdasarkan Quran 4:11).</p>
 
-      <h3>3. Dhawu al-Arham (ذوو الأرحام) — Distant Kindred</h3>
-      <p>These are relatives who are neither fixed-share nor residual heirs. They inherit <strong>only if</strong> there are no fixed-share or residual heirs remaining. Examples include maternal uncles, aunts, and their children.</p>
+      <h3>3. Dhawu al-Arham (ذوو الأرحام) — Kerabat Jauh</h3>
+      <p>Mereka adalah kerabat yang bukan ahli waris bagian tetap maupun ahli waris sisa. Mereka mewarisi <strong>hanya jika</strong> tidak ada ahli waris bagian tetap atau ahli waris sisa yang tersisa. Contohnya termasuk paman dari pihak ibu, bibi, dan anak-anak mereka.</p>
 
-      <h2>Step-by-Step: How to Distribute an Islamic Estate</h2>
-      <p>Follow these steps to correctly distribute an estate according to Shariah:</p>
+      <h2>Langkah demi Langkah: Cara Membagi Harta Warisan Islam</h2>
+      <p>Ikuti langkah-langkah ini untuk membagi harta warisan dengan benar menurut Syariah:</p>
 
-      <h3>Step 1: Deduct Funeral and Administrative Expenses</h3>
-      <p>From the total estate, first deduct reasonable funeral costs, burial expenses, and any administrative fees for settling the estate.</p>
+      <h3>Langkah 1: Kurangi Biaya Pemakaman dan Administrasi</h3>
+      <p>Dari total harta warisan, pertama-tama kurangi biaya pemakaman yang wajar, biaya penguburan, dan biaya administrasi apa pun untuk menyelesaikan harta warisan.</p>
 
-      <h3>Step 2: Pay Off Debts</h3>
-      <p>All outstanding debts must be paid before distribution — whether owed to people or to Allah (unpaid Zakat, unfulfilled vows, unperformed Hajj).</p>
+      <h3>Langkah 2: Lunasi Utang</h3>
+      <p>Semua utang yang belum dibayar harus dilunasi sebelum pembagian — baik utang kepada manusia maupun kepada Allah (Zakat yang belum dibayar, nazar yang belum ditunaikan, Haji yang belum dilaksanakan).</p>
 
-      <h3>Step 3: Execute the Wasiyyah (Will)</h3>
-      <p>The deceased's will can allocate <strong>up to one-third</strong> of the remaining estate to non-heirs (charity, friends, etc.). The remaining two-thirds goes to the legal heirs.</p>
+      <h3>Langkah 3: Laksanakan Wasiyyah (Wasiat)</h3>
+      <p>Wasiat orang yang meninggal dapat mengalokasikan <strong>hingga sepertiga</strong> dari harta warisan yang tersisa kepada bukan ahli waris (amal, teman, dll.). Dua pertiga sisanya diberikan kepada ahli waris yang sah.</p>
 
-      <h3>Step 4: Distribute to Fixed-Share Heirs</h3>
-      <p>Calculate and distribute the fixed Quranic shares to all eligible heirs.</p>
+      <h3>Langkah 4: Bagikan kepada Ahli Waris Bagian Tetap</h3>
+      <p>Hitung dan bagikan bagian tetap menurut Al-Quran kepada semua ahli waris yang berhak.</p>
 
-      <h3>Step 5: Distribute the Remainder to Residual Heirs</h3>
-      <p>Whatever remains goes to the residual heirs (sons, brothers, etc.). If there are no residual heirs, the remainder is redistributed among fixed-share heirs proportionally (a process called <strong>Al-Awl</strong> or <strong>Al-Radd</strong>, depending on the school of thought).</p>
+      <h3>Langkah 5: Bagikan Sisanya kepada Ahli Waris Sisa</h3>
+      <p>Apa pun yang tersisa diberikan kepada ahli waris sisa (anak laki-laki, saudara laki-laki, dll.). Jika tidak ada ahli waris sisa, sisanya dibagikan kembali di antara ahli waris bagian tetap secara proporsional (proses yang disebut <strong>Al-Awl</strong> atau <strong>Al-Radd</strong>, tergantung pada mazhab).</p>
 
-      <h2>Practical Example: Distributing $360,000</h2>
-      <p>Let us work through a real example. A man passes away leaving:</p>
+      <h2>Contoh Praktis: Membagi $360.000</h2>
+      <p>Mari kita kerjakan sebuah contoh nyata. Seorang pria meninggal dan meninggalkan:</p>
 
       <ul>
-        <li><strong>Estate after debts and expenses:</strong> $360,000</li>
-        <li><strong>Heirs:</strong> Wife, 2 daughters, father, mother</li>
+        <li><strong>Harta warisan setelah utang dan biaya:</strong> $360.000</li>
+        <li><strong>Ahli waris:</strong> Istri, 2 anak perempuan, ayah, ibu</li>
       </ul>
 
-      <h3>Calculating the Shares</h3>
-      <ul>
-        <li><strong>Wife:</strong> 1/8 (because children exist) → $360,000 × 1/8 = <strong>$45,000</strong></li>
-        <li><strong>2 Daughters:</strong> 2/3 shared equally → $360,000 × 2/3 = <strong>$240,000</strong> ($120,000 each)</li>
-        <li><strong>Father:</strong> 1/6 → $360,000 × 1/6 = <strong>$60,000</strong></li>
-        <li><strong>Mother:</strong> 1/6 → $360,000 × 1/6 = <strong>$60,000</strong></li>
+      <h3>Menghitung Bagian</h3><ul>
+        <li><strong>Istri:</strong> 1/8 (karena ada anak) → $360.000 × 1/8 = <strong>$45.000</strong></li>
+        <li><strong>2 Anak Perempuan:</strong> 2/3 dibagi rata → $360.000 × 2/3 = <strong>$240.000</strong> (masing-masing $120.000)</li>
+        <li><strong>Ayah:</strong> 1/6 → $360.000 × 1/6 = <strong>$60.000</strong></li>
+        <li><strong>Ibu:</strong> 1/6 → $360.000 × 1/6 = <strong>$60.000</strong></li>
       </ul>
 
       <div class="bg-gray-100 rounded-xl p-4 my-4 text-center font-mono text-lg">
-        Total shares: 1/8 + 2/3 + 1/6 + 1/6 = 3/24 + 16/24 + 4/24 + 4/4 = 27/24
+        Total bagian: 1/8 + 2/3 + 1/6 + 1/6 = 3/24 + 16/24 + 4/24 + 4/4 = 27/24
       </div>
 
-      <p>The sum exceeds 1 (27/24), so we apply <strong>Al-Awl</strong> (proportional reduction). The base is adjusted from 24 to 27:</p>
+      <p>Jumlahnya melebihi 1 (27/24), jadi kami menerapkan <strong>Al-Awl</strong> (pengurangan proporsional). Basis disesuaikan dari 24 menjadi 27:</p>
       <ul>
-        <li><strong>Wife:</strong> 3/27 → $360,000 × 3/27 = <strong>$40,000</strong></li>
-        <li><strong>2 Daughters:</strong> 16/27 → $360,000 × 16/27 = <strong>$213,333</strong> ($106,667 each)</li>
-        <li><strong>Father:</strong> 4/27 → $360,000 × 4/27 = <strong>$53,333</strong></li>
-        <li><strong>Mother:</strong> 4/27 → $360,000 × 4/27 = <strong>$53,333</strong></li>
+        <li><strong>Istri:</strong> 3/27 → $360.000 × 3/27 = <strong>$40.000</strong></li>
+        <li><strong>2 Anak Perempuan:</strong> 16/27 → $360.000 × 16/27 = <strong>$213.333</strong> (masing-masing $106.667)</li>
+        <li><strong>Ayah:</strong> 4/27 → $360.000 × 4/27 = <strong>$53.333</strong></li>
+        <li><strong>Ibu:</strong> 4/27 → $360.000 × 4/27 = <strong>$53.333</strong></li>
       </ul>
       <div class="bg-green-50 border border-green-200 rounded-xl p-4 my-4">
-        <p class="font-bold text-green-800">Total distributed: $40,000 + $213,333 + $53,333 + $53,333 = $360,000 ✓</p>
+        <p class="font-bold text-green-800">Total yang didistribusikan: $40.000 + $213.333 + $53.333 + $53.333 = $360.000 ✓</p>
       </div>
 
-      <h2>Common Mistakes in Islamic Inheritance</h2>
-      <p>Many Muslim families unknowingly distribute estates incorrectly. Here are the most common errors:</p>
+      <h2>Kesalahan Umum dalam Warisan Islam</h2>
+      <p>Banyak keluarga Muslim tanpa sadar membagikan harta warisan secara keliru. Berikut adalah kesalahan yang paling umum:</p>
       <ul>
-        <li>❌ <strong>Ignoring the will limit:</strong> Allocating more than 1/3 to non-heirs without heirs' consent</li>
-        <li>❌ <strong>Excluding female heirs:</strong> Some cultures deny daughters or sisters their rightful share — this is a major sin</li>
-        <li>❌ <strong>Not paying debts first:</strong> Distributing the estate before settling debts</li>
-        <li>❌ <strong>Confusing schools of thought:</strong> Al-Radd (redistribution of surplus) is applied differently across the four madhabs</li>
-        <li>❌ <strong>Forgetting the son-daughter ratio:</strong> A son receives twice the share of a daughter (Quran 4:11)</li>
-        <li>❌ <strong>Assuming grandchildren are excluded:</strong> If a son predeceased the grandfather, his children may still have rights (this varies by madhab)</li>
+        <li>❌ <strong>Mengabaikan batas wasiat:</strong> Mengalokasikan lebih dari 1/3 kepada bukan ahli waris tanpa persetujuan ahli waris</li>
+        <li>❌ <strong>Mengucilkan ahli waris perempuan:</strong> Beberapa budaya menolak hak anak perempuan atau saudara perempuan — ini adalah dosa besar</li>
+        <li>❌ <strong>Tidak membayar utang terlebih dahulu:</strong> Membagikan harta warisan sebelum menyelesaikan utang</li>
+        <li>❌ <strong>Mencampuradukkan mazhab:</strong> Al-Radd (pengembalian sisa) diterapkan secara berbeda di antara empat mazhab</li>
+        <li>❌ <strong>Melupakan rasio anak laki-laki dan perempuan:</strong> Anak laki-laki menerima dua kali bagian anak perempuan (Al-Quran 4:11)</li>
+        <li>❌ <strong>Menganggap cucu dikecualikan:</strong> Jika seorang anak laki-laki meninggal sebelum kakeknya, anak-anaknya mungkin masih memiliki hak (ini berbeda menurut mazhab)</li>
       </ul>
 
-      <h2>Who Cannot Inherit in Islam?</h2>
-      <p>There are specific conditions that prevent inheritance:</p>
+      <h2>Siapa yang Tidak Dapat Mewarisi dalam Islam?</h2>
+      <p>Ada kondisi tertentu yang menghalangi warisan:</p>
       <ul>
-        <li><strong>Difference of religion:</strong> A non-Muslim does not inherit from a Muslim relative, and vice versa (according to the majority opinion)</li>
-        <li><strong>Homicide:</strong> The killer does not inherit from their victim, even if accidental (majority opinion includes accidental killing)</li>
-        <li><strong>Slavery:</strong> A slave does not inherit (historical ruling)</li>
+        <li><strong>Perbedaan agama:</strong> Seorang non-Muslim tidak mewarisi dari kerabat Muslim, dan sebaliknya (menurut pendapat mayoritas)</li>
+        <li><strong>Pembunuhan:</strong> Pembunuh tidak mewarisi dari korbannya, bahkan jika tidak sengaja (pendapat mayoritas mencakup pembunuhan tidak sengaja)</li>
+        <li><strong>Perbudakan:</strong> Seorang budak tidak mewarisi (ketetapan historis)</li>
       </ul>
 
-      <h2>The Importance of Writing an Islamic Will (Wasiyyah)</h2>
-      <p>The Prophet Muhammad ﷺ said: <em>"It is not permissible for any Muslim who has something to bequeath to sleep for two nights except that his will is written and kept ready with him."</em> (Sahih al-Bukhari 2738)</p>
-      <p>An Islamic will should include:</p>
+      <h2>Pentingnya Menulis Wasiat Islam (Wasiyyah)</h2>
+      <p>Nabi Muhammad ﷺ bersabda: <em>"Tidaklah pantas bagi seorang Muslim yang memiliki sesuatu untuk diwasiatkan tidur selama dua malam kecuali wasiatnya tertulis dan siap bersamanya."</em> (Sahih al-Bukhari 2738)</p>
+      <p>Wasiat Islam sebaiknya mencakup:</p>
       <ul>
-        <li>Your debts and who should pay them</li>
-        <li>Bequests up to 1/3 of the estate (to charity, non-heirs, etc.)</li>
-        <li>A declaration that the remaining 2+ thirds will be distributed according to Faraid</li>
-        <li>Appointment of an executor (Wasi) to oversee the distribution</li>
-        <li>Guardianship arrangements for minor children</li>
+        <li>Utang-utang Anda dan siapa yang harus membayarnya</li>
+        <li>Wasiat hingga 1/3 dari harta warisan (untuk amal, bukan ahli waris, dll.)</li>
+        <li>Pernyataan bahwa 2/3 sisanya akan dibagikan menurut Faraid</li>
+        <li>Penunjukan pelaksana wasiat (Wasi) untuk mengawasi pembagian</li>
+        <li>Pengaturan perwalian untuk anak-anak yang masih di bawah umur</li>
       </ul>
 
-      <h2>Related Tools You May Find Useful</h2>
-      <p>Planning your estate involves more than just inheritance. You may also want to explore:</p>
+      <h2>Alat Terkait yang Mungkin Berguna untuk Anda</h2>
+      <p>Merencanakan harta warisan melibatkan lebih dari sekadar warisan. Anda mungkin juga ingin menjelajahi:</p>
 
       <ul>
-        <li><a href="/id/tools/zakat-calculator" class="text-blue-600 hover:underline">Zakat Calculator</a> — Ensure your Zakat obligations are met during your lifetime</li>
-        <li><a href="/id/tools/hijri-converter" class="text-blue-600 hover:underline">Hijri Date Converter</a> — Track important dates for estate planning</li>
-        <li><a href="/id/tools/gold-calculator" class="text-blue-600 hover:underline">Gold Calculator</a> — Value your gold assets for accurate estate calculation</li>
-        <li><a href="/id/tools/currency-converter" class="text-blue-600 hover:underline">Currency Converter</a> — Convert assets held in multiple currencies</li>
+        <li><a href="/id/tools/zakat-calculator" class="text-blue-600 hover:underline">Kalkulator Zakat</a> — Pastikan kewajiban Zakat Anda terpenuhi selama hidup Anda</li>
+        <li><a href="/id/tools/hijri-converter" class="text-blue-600 hover:underline">Konverter Tanggal Hijriah</a> — Lacak tanggal-tanggal penting untuk perencanaan warisan</li>
+        <li><a href="/id/tools/gold-calculator" class="text-blue-600 hover:underline">Kalkulator Emas</a> — Nilai aset emas Anda untuk perhitungan warisan yang akurat</li>
+        <li><a href="/id/tools/currency-converter" class="text-blue-600 hover:underline">Konverter Mata Uang</a> — Konversi aset yang disimpan dalam berbagai mata uang</li>
       </ul>
 
-      <h2>Frequently Asked Questions (FAQ)</h2>
+      <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
 
-      <h3>Q1: Can I leave all my money to one person in my will?</h3>
-      <p>No. In Islamic law, you can only bequeath up to <strong>one-third</strong> of your estate through a will, and it cannot go to someone who is already a legal heir (unless other heirs consent). The remaining two-thirds must be distributed according to the fixed Quranic shares.</p>
+      <h3>Q1: Bisakah saya meninggalkan semua uang saya kepada satu orang dalam wasiat saya?</h3>
+      <p>Tidak. Dalam hukum Islam, Anda hanya dapat mewasiatkan hingga <strong>sepertiga</strong> dari harta warisan Anda melalui wasiat, dan itu tidak dapat diberikan kepada seseorang yang sudah menjadi ahli waris sah (kecuali ahli waris lain menyetujuinya). Dua pertiga sisanya harus dibagikan sesuai bagian tetap dalam Al-Quran.</p>
 
-      <h3>Q2: Do daughters inherit the same as sons?</h3>
-      <p>No. According to Quran 4:11, a son receives <strong>twice the share</strong> of a daughter. This is because men are financially responsible for maintaining their wives, children, and sometimes extended family. The daughter's share is her own — no one can claim it.</p>
+      <h3>Q2: Apakah anak perempuan mewarisi sama dengan anak laki-laki?</h3><p>Tidak. Menurut Quran 4:11, seorang anak laki-laki menerima <strong>dua kali bagian</strong> dari seorang anak perempuan. Hal ini karena laki-laki bertanggung jawab secara finansial untuk menafkahi istri, anak-anak, dan terkadang keluarga besar. Bagian anak perempuan adalah miliknya sendiri — tidak ada yang dapat mengklaimnya.</p>
 
-      <h3>Q3: What happens if there are no heirs at all?</h3>
-      <p>If no fixed-share, residual, or distant kindred heirs exist, the estate goes to <strong>Bait al-Mal</strong> (the public treasury) for the benefit of the Muslim community. In the absence of a functioning Bait al-Mal, it should be distributed to Islamic charities.</p>
+      <h3>T3: Apa yang terjadi jika tidak ada ahli waris sama sekali?</h3>
+      <p>Jika tidak ada ahli waris dengan bagian tetap, ahli waris residu, atau kerabat jauh, harta warisan diserahkan kepada <strong>Bait al-Mal</strong> (kas negara) untuk kepentingan komunitas Muslim. Jika tidak ada Bait al-Mal yang berfungsi, harta tersebut harus disalurkan kepada lembaga amal Islam.</p>
 
-      <h3>Q4: Can I give my house to my daughter while I am alive?</h3>
-      <p>Yes. During your lifetime, you can gift your property to anyone — including your children. However, the majority of scholars recommend <strong>equal treatment</strong> among children in lifetime gifts to avoid injustice. This is separate from inheritance rules, which only apply after death.</p>
+      <h3>T4: Apakah saya dapat memberikan rumah saya kepada anak perempuan saya semasa hidup?</h3>
+      <p>Ya. Selama Anda hidup, Anda dapat menghibahkan properti Anda kepada siapa pun — termasuk anak-anak Anda. Namun, mayoritas ulama menganjurkan <strong>perlakuan yang setara</strong> di antara anak-anak dalam hibah semasa hidup untuk menghindari ketidakadilan. Hal ini terpisah dari aturan warisan, yang hanya berlaku setelah kematian.</p>
 
-      <h3>Q5: What is Al-Awl and Al-Radd?</h3>
-      <p><strong>Al-Awl</strong> (العول) is applied when the total fixed shares exceed 1 (the whole estate). All shares are proportionally reduced. <strong>Al-Radd</strong> (الرد) is applied when fixed shares total less than 1 and there are no residual heirs — the surplus is redistributed among fixed-share heirs proportionally. The application of Al-Radd varies between the four schools of Islamic jurisprudence.</p>
+      <h3>T5: Apa itu Al-Awl dan Al-Radd?</h3>
+      <p><strong>Al-Awl</strong> (العول) diterapkan ketika total bagian tetap melebihi 1 (seluruh harta warisan). Semua bagian dikurangi secara proporsional. <strong>Al-Radd</strong> (الرد) diterapkan ketika total bagian tetap kurang dari 1 dan tidak ada ahli waris residu — kelebihannya didistribusikan kembali di antara ahli waris bagian tetap secara proporsional. Penerapan Al-Radd berbeda-beda di antara empat mazhab fikih Islam.</p>
 
-      <h3>Q6: Does a non-Muslim family member inherit from a Muslim?</h3>
-      <p>According to the majority of scholars, a non-Muslim does not inherit from a Muslim relative, and a Muslim does not inherit from a non-Muslim relative. This is based on the hadith: "A Muslim does not inherit from a disbeliever, and a disbeliever does not inherit from a Muslim." (Sahih al-Bukhari)</p>
+      <h3>T6: Apakah anggota keluarga non-Muslim mewarisi dari seorang Muslim?</h3>
+      <p>Menurut mayoritas ulama, seorang non-Muslim tidak mewarisi dari kerabat Muslim, dan seorang Muslim tidak mewarisi dari kerabat non-Muslim. Hal ini berdasarkan hadis: "Seorang Muslim tidak mewarisi dari orang kafir, dan orang kafir tidak mewarisi dari seorang Muslim." (Sahih al-Bukhari)</p>
 
-      <h3>Q7: How do I calculate inheritance if the deceased had debts?</h3>
-      <p>Debts must be paid <strong>first</strong> from the estate before any distribution. This includes money owed to people, unpaid Zakat, unfulfilled vows (Nadhr), and the cost of unperformed Hajj if the deceased was able to perform it. Only the remaining amount is distributed among heirs.</p>
+      <h3>T7: Bagaimana cara menghitung warisan jika almarhum memiliki utang?</h3>
+      <p>Utang harus dibayar <strong>terlebih dahulu</strong> dari harta warisan sebelum distribusi apa pun. Ini termasuk uang yang terutang kepada orang lain, Zakat yang belum dibayar, nazar yang belum ditunaikan (Nadhr), dan biaya Haji yang belum dilaksanakan jika almarhum mampu melaksanakannya. Hanya jumlah yang tersisa yang didistribusikan di antara ahli waris.</p>
 
-      <h2>Try Our Islamic Inheritance Calculator</h2>
-      <p>Calculating Islamic inheritance manually can be complex — especially when dealing with Al-Awl, multiple heirs, and different scenarios. Use our <a href="/id/tools/inheritance-calculator" class="text-blue-600 hover:underline">free Islamic Inheritance Calculator</a> to get accurate, Shariah-compliant results in seconds. Simply enter the estate value and select the heirs, and the calculator will compute every share automatically.</p>`,
+      <h2>Coba Kalkulator Warisan Islami Kami</h2>
+      <p>Menghitung warisan Islam secara manual bisa rumit — terutama ketika berhadapan dengan Al-Awl, banyak ahli waris, dan berbagai skenario. Gunakan <a href="/id/tools/inheritance-calculator" class="text-blue-600 hover:underline">Kalkulator Warisan Islami gratis</a> kami untuk mendapatkan hasil yang akurat dan sesuai syariah dalam hitungan detik. Cukup masukkan nilai harta warisan dan pilih ahli waris, dan kalkulator akan menghitung setiap bagian secara otomatis.</p>`,
   },
 
   {

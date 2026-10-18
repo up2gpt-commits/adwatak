@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
-  title: "احسب القروض والأقساط والفائدة — حاسبات مالية مجانية",
+  title: "حاسبات القروض والأقساط والفائدة",
   description: "حاسبات مالية مجانية: القرض العقاري، القرض الشخصي، EMI، التقسيط، هامش الربح، ضريبة القيمة المضافة، صافي الراتب، تحويل العملات، الفائدة المركبة، والذهب.",
   alternates: { canonical: "https://adwatak.cloud/category/calculators", languages: categoryAlternates("calculators") },
 };

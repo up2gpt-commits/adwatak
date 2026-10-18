@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/daily"
     },
   },
-  title: "PDF, Image & Calculator Tools — Everyday Utilities for Free",
+  title: "PDF, Image & Everyday Tools",
   description: "BMI calculator, stopwatch, social character counter. Useful everyday tools.",
 };
 

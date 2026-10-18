@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/category/islamic"
     },
   },
-  title: "Horaires de Prière, Qibla, Zakat et Héritage — Outils Islamiques",
+  title: "Outils Islamiques — Prière, Qibla, Zakat",
   description: "Outils islamiques — Zakat, héritage, horaires de prière, Qibla et calendrier Hijri.",
 };
 

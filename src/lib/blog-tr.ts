@@ -1801,232 +1801,211 @@ Translation: <p><strong>Mülkün kendisi için zekât gerekmez</strong> eğer ki
     slug: "zakat-on-stocks-investment-portfolios-2026",
     title: "2026'da Hisse Senetleri ve Yatırımlar Üzerinden Zekat Nasıl Hesaplanır?",
     excerpt: "Hisse senetleri ve yatırım portföyleri için zekât açıklandı: 2026'da hisse senetleri, yatırım fonları, ETF'ler ve emeklilik hesapları için zekâtın tam olarak nasıl hesaplanacağını öğrenin — adım adım yöntemler, âlim görüşleri ve pratik örnekler.",
-    content: `We are asked: "Translate this HTML to Turkish. Keep ALL HTML tags intact. Translate only visible text."
-
-We need to output only the translation, no notes, no quotes, no markdown. So we'll provide the Turkish translation of the visible text inside the HTML tags, preserving all tags.
-
-Let's go through the HTML and translate each visible text segment.
-
-The HTML structure:
-
-- <h2>How Do You Calculate Zakat on Stocks and Investment Portfolios in 2026?</h2>
-- <p>Calculating Zakat on stocks and investment portfolios in 2026 depends on your investment intent and the type of asset you hold. If you own stocks as a <strong>long-term investor</strong> (holding shares for their underlying business value), most scholars say you calculate Zakat on your <strong>proportional share of the company's Zakatable assets</strong> — primarily cash, receivables, and inventory. If you are a <strong>short-term trader</strong> (buying and selling shares for price fluctuations), you treat your entire portfolio as <strong>trade goods</strong> and pay 2.5% Zakat on the <strong>total current market value</strong> on your Zakat due date. For mutual funds and ETFs, the same principles apply: calculate based on the fund's underlying assets or its full market value depending on your holding intent. This guide covers every scenario — individual stocks, index funds, retirement accounts, dividends, and the exact calculation methods endorsed by major Islamic finance scholars.</p>
-- <h2>Why Is Zakat on Stocks Different from Zakat on Cash?</h2>
-- <p>Unlike cash or gold, stocks represent <strong>ownership in a business</strong> — not pure money. A company's balance sheet contains a mix of Zakatable assets (cash, accounts receivable, inventory) and non-Zakatable assets (machinery, buildings, equipment used for production). This distinction matters because Zakat is only due on the Zakatable portion of what you own.</p>
-- <p>However, this complexity does not exempt you from Zakat. The obligation remains — the calculation method simply adjusts to reflect the nature of the asset. The two main scholarly approaches are:</p>
-- <ul>
-    <li><strong>Investment approach (long-term holding):</strong> Calculate Zakat on your proportional share of the company's Zakatable assets only. This is the method preferred by scholars like Dr. Yousef Al-Qaradawi and the Islamic Fiqh Council.</li>
-    <li><strong>Trade approach (short-term trading):</strong> Pay 2.5% on the full current market value of your entire portfolio. This applies if you actively buy and sell stocks for profit.</li>
+    content: `<h2>2026'da Hisse Senetleri ve Yatırım Portföyleri Üzerinden Zekât Nasıl Hesaplanır?</h2>
+<p>2026'da hisse senetleri ve yatırım portföyleri üzerinden zekât hesaplamak, yatırım amacınıza ve elinizde tuttuğunuz varlığın türüne bağlıdır. Hisse senetlerini <strong>uzun vadeli yatırımcı</strong> olarak elinizde tutuyorsanız (hisseleri şirketin temel iş değeri için tutuyorsanız), çoğu âlim zekâtı <strong>şirketin zekâta tabi varlıklarındaki orantılı payınız</strong> üzerinden hesaplamanız gerektiğini söyler — başta nakit, alacaklar ve stoklar. <strong>Kısa vadeli alım satımcı</strong> iseniz (fiyat dalgalanmaları için hisse alıp satıyorsanız), tüm portföyünüzü <strong>ticaret malı</strong> olarak değerlendirir ve zekât vadenizde <strong>toplam güncel piyasa değeri</strong> üzerinden %2,5 zekât ödersiniz. Yatırım fonları ve ETF'ler için de aynı ilkeler geçerlidir: elde tutma amacınıza bağlı olarak fonun dayanak varlıklarına veya tam piyasa değerine göre hesaplayın. Bu rehber her senaryoyu kapsar — bireysel hisse senetleri, endeks fonları, emeklilik hesapları, temettüler ve önde gelen İslami finans âlimlerinin onayladığı kesin hesaplama yöntemleri.</p>
+<h2>Hisse Senetleri Üzerinden Zekât Neden Nakit Üzerinden Zekâttan Farklıdır?</h2>
+<p>Nakit veya altından farklı olarak hisse senetleri <strong>bir işletmedeki sahipliği</strong> temsil eder — saf para değil. Bir şirketin bilançosu, zekâta tabi varlıklar (nakit, ticari alacaklar, stoklar) ile zekâta tabi olmayan varlıkların (üretim için kullanılan makine, bina, ekipman) bir karışımını içerir. Bu ayrım önemlidir çünkü zekât yalnızca sahip olduğunuzun zekâta tabi kısmı üzerinden gereklidir.</p>
+<p>Ancak bu karmaşıklık sizi zekâttan muaf tutmaz. Yükümlülük devam eder — hesaplama yöntemi yalnızca varlığın niteliğini yansıtacak şekilde uyarlanır. İki ana ilmî yaklaşım şunlardır:</p>
+<ul>
+    <li><strong>Yatırım yaklaşımı (uzun vadeli elde tutma):</strong> Zekâtı yalnızca şirketin zekâta tabi varlıklarındaki orantılı payınız üzerinden hesaplayın. Bu, Dr. Yusuf el-Karadavi ve İslam Fıkıh Konseyi gibi âlimlerin tercih ettiği yöntemdir.</li>
+    <li><strong>Ticaret yaklaşımı (kısa vadeli alım satım):</strong> Tüm portföyünüzün tam güncel piyasa değeri üzerinden %2,5 ödeyin. Bu, kâr amacıyla aktif olarak hisse alıp satıyorsanız geçerlidir.</li>
   </ul>
-- <p>Most Muslims today hold stocks through brokerage accounts, retirement plans, or index funds. Understanding which approach applies to you is essential for fulfilling your Zakat obligation correctly.</p>
+<p>Bugün Müslümanların çoğu hisse senetlerini aracı kurum hesapları, emeklilik planları veya endeks fonları aracılığıyla tutar. Zekât yükümlülüğünüzü doğru şekilde yerine getirmek için hangi yaklaşımın size uygulandığını anlamak esastır.</p>
 
-- <h2>How Do You Know If You Are an Investor or a Trader?</h2>
-- <p>The distinction between investor and trader determines your Zakat calculation method. Here is how to tell which category you fall into:</p>
+<h2>Yatırımcı mı Yoksa Alım Satımcı mı Olduğunuzu Nasıl Anlarsınız?</h2>
+<p>Yatırımcı ile alım satımcı arasındaki ayrım, zekât hesaplama yönteminizi belirler. Hangi kategoriye girdiğinizi şu şekilde anlayabilirsiniz:</p>
 
-- <h3>You Are a Trader If:</h3>
-- <ul>
-    <li>You buy and sell stocks frequently (weekly, daily, or multiple times per month)</li>
-    <li>Your primary goal is to profit from short-term price movements</li>
-    <li>You follow market news, charts, and technical analysis to time your trades</li>
-    <li>You hold stocks for days or weeks, not years</li>
+<h3>Şu Durumlarda Alım Satımcısınız:</h3>
+<ul>
+    <li>Hisse senetlerini sık sık alıp satıyorsanız (haftalık, günlük veya ayda birden çok kez)</li>
+    <li>Birincil amacınız kısa vadeli fiyat hareketlerinden kâr elde etmekse</li>
+    <li>İşlemlerinizin zamanlaması için piyasa haberlerini, grafikleri ve teknik analizi takip ediyorsanız</li>
+    <li>Hisse senetlerini yıllarca değil, günlerce veya haftalarca elinizde tutuyorsanız</li>
   </ul>
-- <p><strong>Your Zakat method:</strong> Pay 2.5% on the <strong>total market value</strong> of your entire portfolio on your Zakat due date. Treat your holdings like any other trade goods.</p>
+<p><strong>Zekât yönteminiz:</strong> Zekât vadenizde tüm portföyünüzün <strong>toplam piyasa değeri</strong> üzerinden %2,5 ödeyin. Elinizdeki varlıkları diğer ticaret malları gibi değerlendirin.</p>
 
-- <h3>You Are an Investor If:</h3>
-- <ul>
-    <li>You buy stocks and hold them for months or years</li>
-    <li>Your primary goal is long-term capital appreciation and dividend income</li>
-    <li>You analyze company fundamentals, not daily price charts</li>
-    <li>You may add to your positions periodically but rarely sell</li>
+<h3>Şu Durumlarda Yatırımcısınız:</h3>
+<ul>
+    <li>Hisse senetlerini alıp aylarca veya yıllarca elinizde tutuyorsanız</li>
+    <li>Birincil amacınız uzun vadeli sermaye değer artışı ve temettü geliriyse</li>
+    <li>Günlük fiyat grafiklerini değil, şirket temellerini analiz ediyorsanız</li>
+    <li>Pozisyonlarınıza zaman zaman ekleme yapabilir ancak nadiren satış yaparsanız</li>
   </ul>
-- <p><strong>Your Zakat method:</strong> Calculate Zakat on your <strong>proportional share of the company's Zakatable assets</strong>. This requires looking at the company's financial statements. The practical shortcut: estimate that approximately 20-30% of a typical company's assets are Zakatable (cash, receivables, inventory), and apply 2.5% to that portion of your holdings.</p>
+<p><strong>Zekât yönteminiz:</strong> Zekâtı <strong>şirketin zekâta tabi varlıklarındaki orantılı payınız</strong> üzerinden hesaplayın. Bu, şirketin finansal tablolarına bakmayı gerektirir. Pratik kısa yol: tipik bir şirketin varlıklarının yaklaşık %20-30'unun zekâta tabi olduğunu (nakit, alacaklar, stoklar) tahmin edin ve elinizdeki varlıkların bu kısmına %2,5 uygulayın.</p>
 
-- <h2>Step-by-Step: How to Calculate Zakat on Individual Stocks</h2>
-- <p>Here is the exact process for calculating Zakat on stocks you hold as a long-term investor:</p>
+<h2>Adım Adım: Bireysel Hisse Senetleri Üzerinden Zekât Nasıl Hesaplanır</h2>
+<p>Uzun vadeli yatırımcı olarak elinizde tuttuğunuz hisse senetleri üzerinden zekât hesaplamanın kesin süreci şöyledir:</p>
 
-- <h3>Step 1: Determine Your Zakat Due Date</h3>
-- <p>Your Zakat year (Hawl) begins when your total Zakatable wealth first reached the Nisab. Many Muslims use a fixed annual date like 1st Ramadan. On this date, you will assess all your holdings.</p>
+<h3>Adım 1: Zekât Vadenizi Belirleyin</h3>
+<p>Zekât yılınız (Havl), toplam zekâta tabi servetinizin ilk kez Nisab'a ulaştığı zaman başlar. Birçok Müslüman 1 Ramazan gibi sabit bir yıllık tarih kullanır. Bu tarihte tüm varlıklarınızı değerlendireceksiniz.</p>
 
-- <h3>Step 2: List All Your Stock Holdings</h3>
-- <p>Make a complete list of every stock you own on your Zakat date, including:</p>
-- <ul>
-    <li>Individual company shares (Apple, Amazon, Saudi Aramco, etc.)</li>
-    <li>Shares held in brokerage accounts (Interactive Brokers, E*TRADE, etc.)</li>
-    <li>Shares in retirement accounts (401k, IRA, pension funds)</li>
-    <li>Fractional shares</li>
+<h3>Adım 2: Tüm Hisse Senedi Varlıklarınızı Listeleyin</h3>
+<p>Zekât tarihinizde sahip olduğunuz her hisse senedinin tam bir listesini yapın; buna şunlar dahildir:</p>
+<ul>
+    <li>Bireysel şirket hisseleri (Apple, Amazon, Saudi Aramco vb.)</li>
+    <li>Aracı kurum hesaplarında tutulan hisseler (Interactive Brokers, E*TRADE vb.)</li><li>Emeklilik hesaplarındaki hisseler (401k, IRA, emeklilik fonları)</li>
+    <li>Kesirli hisseler</li>
   </ul>
 
-- <h3>Step 3: Find Each Company's Zakatable Assets</h3>
-- <p>For each company, look at its most recent quarterly or annual financial statement. You need three numbers:</p>
+- <h3>Adım 3: Her Şirketin Zekata Tabi Varlıklarını Bulun</h3>
+- <p>Her şirket için en son çeyrek veya yıllık finansal tablosuna bakın. Üç sayıya ihtiyacınız var:</p>
 - <ul>
-    <li><strong>Cash and cash equivalents</strong></li>
-    <li><strong>Accounts receivable</strong> (money owed to the company)</li>
-    <li><strong>Inventory</strong> (goods ready for sale)</li>
+    <li><strong>Nakit ve nakit benzerleri</strong></li>
+    <li><strong>Alacaklar</strong> (şirkete borçlu olunan para)</li>
+    <li><strong>Stoklar</strong> (satışa hazır mallar)</li>
   </ul>
-- <p>Add these three figures together to get the company's total Zakatable assets. Then calculate your proportional share:</p>
+- <p>Şirketin toplam zekata tabi varlıklarını elde etmek için bu üç rakamı toplayın. Ardından orantılı payınızı hesaplayın:</p>
 - <div class="bg-gray-100 rounded-xl p-4 my-4 text-center font-mono text-lg">
-    Your Zakatable Share = (Total Zakatable Assets ÷ Total Shares Outstanding) × Your Shares
+    Zekata Tabi Payınız = (Toplam Zekata Tabi Varlıklar ÷ Toplam Tedavüldeki Hisseler) × Hisseleriniz
   </div>
 
-- <h3>Step 4: Apply the 2.5% Rate</h3>
-- <p>Sum up your Zakatable share across all stocks, then multiply by 2.5%:</p>
+- <h3>Adım 4: %2,5 Oranını Uygulayın</h3>
+- <p>Tüm hisse senetlerindeki zekata tabi payınızı toplayın, ardından %2,5 ile çarpın:</p>
 - <div class="bg-gray-100 rounded-xl p-4 my-4 text-center font-mono text-lg">
-    Zakat = Total Zakatable Share × 0.025
+    Zekat = Toplam Zekata Tabi Pay × 0,025
   </div>
 
-- <h3>Step 5: Add Dividends Received During the Year</h3>
-- <p>Dividends you received and still hold (did not spend) are treated as cash savings. Add them to your total Zakatable wealth and include them in your Zakat calculation at 2.5%.</p>
+- <h3>Adım 5: Yıl İçinde Alınan Temettüleri Ekleyin</h3>
+- <p>Alıp hâlâ elinizde tuttuğunuz (harcamadığınız) temettüler nakit birikimi olarak değerlendirilir. Bunları toplam zekata tabi servetinize ekleyin ve %2,5 oranında Zekat hesaplamanıza dahil edin.</p>
 
-- <h2>Practical Example: Zakat on a Stock Portfolio</h2>
-- <p>Ahmed holds the following stocks on his Zakat due date (1st Ramadan 1447):</p>
+- <h2>Pratik Örnek: Hisse Senedi Portföyünde Zekat</h2>
+- <p>Ahmed'in Zekat vadesinde (1 Ramazan 1447) elinde şu hisse senetleri var:</p>
 - <ul>
-    <li><strong>100 shares of Company A:</strong> Market value $5,000. Company A has $200 million in Zakatable assets and 50 million shares outstanding. Ahmed's share: ($200M ÷ 50M) × 100 = <strong>$400</strong></li>
-    <li><strong>50 shares of Company B:</strong> Market value $3,000. Company B has $100 million in Zakatable assets and 25 million shares outstanding. Ahmed's share: ($100M ÷ 25M) × 50 = <strong>$200</strong></li>
-    <li><strong>200 shares of Company C:</strong> Market value $8,000. Company C has $500 million in Zakatable assets and 200 million shares outstanding. Ahmed's share: ($500M ÷ 200M) × 200 = <strong>$500</strong></li>
+    <li><strong>A Şirketi'nin 100 hissesi:</strong> Piyasa değeri 5.000 $. A Şirketi'nin 200 milyon $ zekata tabi varlığı ve 50 milyon tedavüldeki hissesi var. Ahmed'in payı: (200M $ ÷ 50M) × 100 = <strong>400 $</strong></li>
+    <li><strong>B Şirketi'nin 50 hissesi:</strong> Piyasa değeri 3.000 $. B Şirketi'nin 100 milyon $ zekata tabi varlığı ve 25 milyon tedavüldeki hissesi var. Ahmed'in payı: (100M $ ÷ 25M) × 50 = <strong>200 $</strong></li>
+    <li><strong>C Şirketi'nin 200 hissesi:</strong> Piyasa değeri 8.000 $. C Şirketi'nin 500 milyon $ zekata tabi varlığı ve 200 milyon tedavüldeki hissesi var. Ahmed'in payı: (500M $ ÷ 200M) × 200 = <strong>500 $</strong></li>
   </ul>
-- <p><strong>Total Zakatable share: $400 + $200 + $500 = $1,100</strong></p>
-- <p><strong>Zakat owed: $1,100 × 2.5% = $27.50</strong></p>
-- <p>If Ahmed also has $10,000 in cash savings, $2,000 in gold, and $500 in unpaid dividends, his total Zakatable wealth is $10,000 + $2,000 + $500 + $1,100 = $13,600, and his total Zakat would be <strong>$13,600 × 2.5% = $340</strong>.</p>
+- <p><strong>Toplam zekata tabi pay: 400 $ + 200 $ + 500 $ = 1.100 $</strong></p>
+- <p><strong>Ödenmesi gereken Zekat: 1.100 $ × %2,5 = 27,50 $</strong></p>
+- <p>Ahmed'in ayrıca 10.000 $ nakit birikimi, 2.000 $ altını ve 500 $ ödenmemiş temettüsü varsa, toplam zekata tabi serveti 10.000 $ + 2.000 $ + 500 $ + 1.100 $ = 13.600 $ olur ve toplam Zekatı <strong>13.600 $ × %2,5 = 340 $</strong> olur.</p>
 
-- <h2>How Do You Calculate Zakat on Mutual Funds and ETFs?</h2>
-- <p>Mutual funds and ETFs pool money from many investors to buy a diversified basket of stocks, bonds, and other securities. Calculating Zakat on these is more complex because you do not directly own the underlying stocks — you own units in the fund.</p>
+- <h2>Yatırım Fonları ve ETF'lerde Zekat Nasıl Hesaplanır?</h2>
+- <p>Yatırım fonları ve ETF'ler, çok sayıda yatırımcının parasını bir araya getirerek çeşitlendirilmiş bir hisse senedi, tahvil ve diğer menkul kıymet sepeti satın alır. Bunlarda Zekat hesaplamak daha karmaşıktır çünkü dayanak hisse senetlerine doğrudan sahip değilsiniz — fon içindeki birimlere sahipsiniz.</p>
 
-- <h3>The Simplified Method (Recommended for Most People)</h3>
-- <p>Most contemporary scholars, including those on the AAOIFI (Accounting and Auditing Organization for Islamic Financial Institutions) board, allow a simplified approach for mutual funds and ETFs:</p>
+- <h3>Basitleştirilmiş Yöntem (Çoğu Kişi İçin Önerilir)</h3>
+- <p>AAOIFI (İslami Finansal Kuruluşlar Muhasebe ve Denetim Organizasyonu) kurulundakiler de dahil olmak üzere çoğu çağdaş alim, yatırım fonları ve ETF'ler için basitleştirilmiş bir yaklaşıma izin verir:</p>
 - <ul>
-    <li>Check the fund's latest fact sheet or annual report for its <strong>asset allocation</strong></li>
-    <li>Estimate the percentage invested in <strong>equities (stocks)</strong> versus bonds, cash, and other assets</li>
-    <li>Apply the 2.5% Zakat rate to the <strong>full current value of your units</strong> if the fund is primarily equity-based (more than 50% stocks)</li>
-    <li>If the fund is primarily bond-based or money-market, Zakat is still due on the full value because the units themselves are tradeable assets</li>
+    <li>Fonun en son bilgi föyünü veya yıllık raporunu <strong>varlık dağılımı</strong> için kontrol edin</li>
+    <li><strong>Hisse senetlerine</strong> yatırılan yüzdeyi tahvil, nakit ve diğer varlıklara göre tahmin edin</li>
+    <li>Fon ağırlıklı olarak hisse senedi bazlıysa (hisselerin %50'sinden fazlası), <strong>birimlerinizin tam cari değerine</strong> %2,5 Zekat oranını uygulayın</li>
+    <li>Fon ağırlıklı olarak tahvil bazlı veya para piyasası fonuysa, birimlerin kendisi alınıp satılabilir varlıklar olduğundan tam değer üzerinden Zekat yine de gereklidir</li>
   </ul>
-- <p>For example, if you hold $20,000 in an S&P 500 index ETF, you would pay <strong>$20,000 × 2.5% = $500</strong> in Zakat. This simplified method is widely accepted and much more practical than trying to calculate the Zakatable assets of every company in the fund.</p>
+- <p>Örneğin, bir S&P 500 endeks ETF'sinde 20.000 $ tutuyorsanız, Zekat olarak <strong>20.000 $ × %2,5 = 500 $</strong> ödersiniz. Bu basitleştirilmiş yöntem yaygın olarak kabul görmektedir ve fondaki her şirketin zekata tabi varlıklarını hesaplamaya çalışmaktan çok daha pratiktir.</p>
 
-- <h3>The Detailed Method (For Those Who Want Precision)</h3>
-- <p>If you want to be more precise, you can use the fund's holdings data (available on the fund's website) to calculate your proportional share of each underlying company's Zakatable assets. This is time-consuming but more accurate. For a fund holding 500+ stocks, the simplified method is generally considered sufficient by scholars.</p>
+- <h3>Detaylı Yöntem (Kesinlik İsteyenler İçin)</h3>
+- <p>Daha kesin olmak istiyorsanız, her bir dayanak şirketin zekata tabi varlıklarındaki orantılı payınızı hesaplamak için fonun portföy verilerini (fonun web sitesinde mevcuttur) kullanabilirsiniz. Bu zaman alıcıdır ancak daha doğrudur. 500'den fazla hisse senedi tutan bir fon için basitleştirilmiş yöntem genellikle alimler tarafından yeterli kabul edilir.</p>
 
-- <h2>Is Zakat Due on Retirement Accounts Like 401k and IRA?</h2>
-- <p>This is one of the most common questions Muslims ask. Retirement accounts — 401(k), IRA, Roth IRA, 403(b), and pension funds — present a unique Zakat question because the funds are often <strong>locked until retirement age</strong>.</p>
+- <h2>401k ve IRA Gibi Emeklilik Hesaplarında Zekat Gerekli mi?</h2>
+- <p>Bu, Müslümanların en sık sorduğu sorulardan biridir. Emeklilik hesapları — 401(k), IRA, Roth IRA, 403(b) ve emeklilik fonları — benzersiz bir Zekat sorusu ortaya çıkarır çünkü fonlar genellikle <strong>emeklilik yaşına kadar kilitlidir</strong>.</p>
 
-- <h3>The Majority Scholarly Position</h3>
-- <p>Most contemporary scholars, including Dr. Yousef Al-Qaradawi and the European Council for Fatwa and Research (ECFR), hold that Zakat is due on retirement accounts <strong>every year</strong>, even before you can access the funds. The reasoning:</p>
+- <h3>Çoğunluk Alim Görüşü</h3>
+- <p>Dr. Yusuf el-Karadavi ve Avrupa Fetva ve Araştırma Konseyi (ECFR) dahil olmak üzere çoğu çağdaş alim, fonlara erişebilseniz de erişemeseniz de emeklilik hesaplarında <strong>her yıl</strong> Zekat gerektiği görüşündedir. Gerekçe:</p>
 - <ul>
-    <li>You are the legal owner of the funds, even if access is restricted</li>
-    <li>Zakat is due on wealth you own, not only wealth you can immediately spend</li>
-    <li>The obligation does not wait until retirement</li>
+    <li>Erişim kısıtlı olsa bile fonların yasal sahibi sizsiniz</li><li>Zekât, yalnızca hemen harcayabileceğiniz servet üzerine değil, sahip olduğunuz servet üzerine farzdır</li>
+    <li>Yükümlülük emekliliğe kadar beklemez</li>
   </ul>
-- <p><strong>Calculation method:</strong> Determine the total value of your retirement account on your Zakat due date. If the account holds primarily stocks or mutual funds, use the simplified method (2.5% of total value). If it holds bonds or money market funds, pay 2.5% of the total value.</p>
+- <p><strong>Hesaplama yöntemi:</strong> Zekât vade tarihinizde emeklilik hesabınızın toplam değerini belirleyin. Hesap ağırlıklı olarak hisse senedi veya yatırım fonu tutuyorsa, basitleştirilmiş yöntemi kullanın (toplam değerin %2,5'i). Tahvil veya para piyasası fonu tutuyorsa, toplam değerin %2,5'ini ödeyin.</p>
 
-- <h3>The Alternative Position</h3>
-- <p>Some scholars argue that Zakat on retirement accounts is only due <strong>when you withdraw the funds</strong>, similar to how Zakat on debt is treated. Under this view, you would pay Zakat for all previous years when you actually receive the money. This position is less common but is held by some scholars who view restricted-access wealth differently.</p>
+- <h3>Alternatif Görüş</h3>
+- <p>Bazı âlimler, emeklilik hesaplarındaki Zekât'ın yalnızca <strong>parayı çektiğinizde</strong> farz olduğunu savunur; bu, borç üzerindeki Zekât'ın ele alınışına benzer. Bu görüşe göre, parayı fiilen aldığınızda geçmiş tüm yıllar için Zekât ödersiniz. Bu görüş daha az yaygındır ancak kısıtlı erişimli serveti farklı değerlendiren bazı âlimler tarafından benimsenmektedir.</p>
 
-- <h3>Practical Recommendation</h3>
-- <p>To be on the safe side, most scholars recommend paying Zakat annually on retirement accounts. If this is financially difficult, you can follow the alternative position and pay accumulated Zakat when you withdraw. Consult a knowledgeable scholar for your specific situation. Use our <a href="/en/tools/zakat-calculator">Zakat Calculator</a> to determine your exact Zakat amount.</p>
+- <h3>Pratik Öneri</h3>
+- <p>Güvenli tarafta kalmak için çoğu âlim emeklilik hesapları üzerine yıllık Zekât ödenmesini önerir. Bu mali açıdan zorsa, alternatif görüşü takip edebilir ve para çektiğinizde birikmiş Zekât'ı ödeyebilirsiniz. Kendi özel durumunuz için bilgili bir âlime danışın. Kesin Zekât miktarınızı belirlemek için <a href="/en/tools/zakat-calculator">Zekât Hesaplayıcımızı</a> kullanın.</p>
 
-- <h2>How Do You Calculate Zakat on Dividends?</h2>
-- <p>Dividends are payments made to shareholders from a company's profits. Here is how Zakat applies to dividends:</p>
+- <h2>Temettüler Üzerine Zekât Nasıl Hesaplanır?</h2>
+- <p>Temettüler, bir şirketin kârından hissedarlara yapılan ödemelerdir. Zekât'ın temettülere nasıl uygulandığı şöyledir:</p>
 - <ul>
-    <li><strong>Dividends received and still unspent:</strong> If you received dividends during the year and still have the money (in your bank account or reinvested), Zakat is due on the full amount at 2.5% as part of your cash savings.</li>
-    <li><strong>Dividends immediately spent:</strong> If you spent the dividends on living expenses right away and do not have a full Hawl's worth accumulated, Zakat is not due on those specific dividends.</li>
-    <li><strong>Dividends reinvested (DRIP):</strong> If dividends are automatically reinvested into more shares, they become part of your stock holdings and are Zakatable under the stock calculation methods described above.</li>
+    <li><strong>Alınan ve henüz harcanmamış temettüler:</strong> Yıl içinde temettü aldıysanız ve para hâlâ elinizdeyse (banka hesabınızda veya yeniden yatırılmışsa), nakit birikiminizin bir parçası olarak tam tutar üzerinden %2,5 oranında Zekât farzdır.</li>
+    <li><strong>Hemen harcanan temettüler:</strong> Temettüleri derhal yaşam giderleri için harcadıysanız ve bir tam Havel süresine ulaşacak birikiminiz yoksa, bu belirli temettüler üzerine Zekât farz değildir.</li>
+    <li><strong>Yeniden yatırılan temettüler (DRIP):</strong> Temettüler otomatik olarak daha fazla hisseye yeniden yatırılıyorsa, hisse senedi varlıklarınızın bir parçası olurlar ve yukarıda açıklanan hisse senedi hesaplama yöntemlerine göre Zekât'a tabidir.</li>
   </ul>
-- <p>The key principle: Zakat is on <strong>accumulated wealth held for one year</strong>, not on income that was immediately spent.</p>
+- <p>Temel ilke: Zekât, <strong>bir yıl boyunca elde tutulan birikmiş servet</strong> üzerinedir; hemen harcanan gelir üzerine değil.</p>
 
-- <h2>What About Zakat on Islamic Funds and Sharia-Compliant Investments?</h2>
-- <p>If you invest in Islamic mutual funds, Sharia-compliant ETFs, or Sukuk (Islamic bonds), the Zakat calculation follows the same principles:</p>
+- <h2>İslami Fonlar ve Şeriat'a Uygun Yatırımlar Üzerine Zekât Ne Olacak?</h2>
+- <p>İslami yatırım fonlarına, Şeriat'a uygun ETF'lere veya Sukuk'a (İslami tahviller) yatırım yapıyorsanız, Zekât hesaplaması aynı ilkeleri izler:</p>
 - <ul>
-    <li><strong>Islamic equity funds:</strong> These invest only in Sharia-compliant companies. Calculate Zakat on your proportional share of the fund's Zakatable assets, or use the simplified method (2.5% of your units' market value).</li>
-    <li><strong>Sukuk (Islamic bonds):</strong> If the Sukuk represents ownership in a tangible asset (like a building or project), Zakat is due on your share of the asset's value. If it is more like a debt instrument, Zakat is due on the full value as cash-equivalent.</li>
-    <li><strong>Sharia-compliant robo-advisors:</strong> Platforms like Wahed Invest or Amana funds — calculate Zakat on the total value of your account using the simplified method.</li>
+    <li><strong>İslami hisse senedi fonları:</strong> Bunlar yalnızca Şeriat'a uygun şirketlere yatırım yapar. Fonun Zekât'a tabi varlıklarındaki orantılı payınız üzerinden Zekât hesaplayın veya basitleştirilmiş yöntemi kullanın (birimlerinizin piyasa değerinin %2,5'i).</li>
+    <li><strong>Sukuk (İslami tahviller):</strong> Sukuk somut bir varlıkta (bina veya proje gibi) mülkiyeti temsil ediyorsa, varlığın değerindeki payınız üzerine Zekât farzdır. Daha çok bir borç aracına benziyorsa, nakit eşdeğeri olarak tam değer üzerine Zekât farzdır.</li>
+    <li><strong>Şeriat'a uygun robo-danışmanlar:</strong> Wahed Invest veya Amana fonları gibi platformlar — basitleştirilmiş yöntemi kullanarak hesabınızın toplam değeri üzerinden Zekât hesaplayın.</li>
   </ul>
-- <p>Being Sharia-compliant does not exempt you from Zakat. In fact, paying Zakat on your Islamic investments is a core part of fulfilling your financial obligations in Islam.</p>
+- <p>Şeriat'a uygun olmak sizi Zekât'tan muaf tutmaz. Aslında, İslami yatırımlarınız üzerine Zekât ödemek, İslam'daki mali yükümlülüklerinizi yerine getirmenin temel bir parçasıdır.</p>
 
-- <h2>Common Mistakes People Make When Paying Zakat on Stocks</h2>
-- <p>Avoid these frequent errors:</p>
+- <h2>İnsanların Hisse Senetleri Üzerine Zekât Öderken Yaptığı Yaygın Hatalar</h2>
+- <p>Bu sık yapılan hatalardan kaçının:</p>
 - <ul>
-    <li><strong>Ignoring stocks entirely:</strong> Some people pay Zakat on cash and gold but forget their stock portfolio. Stocks are Zakatable wealth — do not leave them out.</li>
-    <li><strong>Using the wrong method:</strong> If you are a day trader, use the trade goods method (2.5% of market value). If you are a long-term investor, use the asset-based method. Mixing them up leads to incorrect calculations.</li>
-    <li><strong>Forgetting retirement accounts:</strong> 401(k), IRA, and pension funds are Zakatable. Include them in your calculation.</li>
-    <li><strong>Double-counting dividends:</strong> If you already included reinvested dividends in your stock valuation, do not count them again as cash.</li>
-    <li><strong>Not accounting for margin or borrowed funds:</strong> If you bought stocks on margin (with borrowed money), subtract the loan amount from your portfolio value before calculating Zakat. You do not owe Zakat on wealth you do not fully own.</li>
-    <li><strong>Waiting for the portfolio to recover:</strong> If your portfolio dropped from $50,000 to $20,000, you still calculate Zakat on $20,000 — the current value, not the peak value.</li>
-    <li><strong>Confusing Zakat with capital gains tax:</strong> Zakat is 2.5% of your <em>total wealth</em> held for one year. It is not a tax on profits or gains. Even if your portfolio lost money, Zakat is still due if the remaining value meets the Nisab.</li>
-  </ul>
-
-- <h2>How Does Zakat on Stocks Compare to Other Zakatable Assets?</h2>
-- <p>Here is a quick comparison to help you understand where stocks fit in your overall Zakat calculation:</p>
+    <li><strong>Hisse senetlerini tamamen göz ardı etmek:</strong> Bazı kişiler nakit ve altın üzerine Zekât öder ancak hisse senedi portföylerini unutur. Hisse senetleri Zekât'a tabi servettir — onları dışarıda bırakmayın.</li>
+    <li><strong>Yanlış yöntemi kullanmak:</strong> Günlük alım satım yapıyorsanız, ticaret malı yöntemini kullanın (piyasa değerinin %2,5'i). Uzun vadeli yatırımcıysanız, varlık bazlı yöntemi kullanın. Bunları karıştırmak yanlış hesaplamalara yol açar.</li>
+    <li><strong>Emeklilik hesaplarını unutmak:</strong> 401(k), IRA ve emeklilik fonları Zekât'a tabidir. Bunları hesaplamanıza dahil edin.</li>
+    <li><strong>Temettüleri iki kez saymak:</strong> Yeniden yatırılan temettüleri hisse senedi değerlemenize zaten dahil ettiyseniz, bunları tekrar nakit olarak saymayın.</li>
+    <li><strong>Marj veya borç alınan fonları hesaba katmamak:</strong> Hisse senetlerini marjla (borç parayla) aldıysanız, Zekât hesaplamadan önce kredi tutarını portföy değerinizden düşün. Tam olarak sahip olmadığınız servet üzerine Zekât borçlu değilsiniz.</li>
+    <li><strong>Portföyün toparlanmasını beklemek:</strong> Portföyünüz 50.000 $'dan 20.000 $'a düştüyse, yine de 20.000 $ üzerinden Zekât hesaplarsınız — zirve değeri değil, cari değer üzerinden.</li>
+    <li><strong>Zekât'ı sermaye kazancı vergisiyle karıştırmak:</strong> Zekât, bir yıl boyunca elde tutulan <em>toplam servetinizin</em> %2,5'idir. Kârlar veya kazançlar üzerine bir vergi değildir. Portföyünüz para kaybetmiş olsa bile, kalan değer Nisab'ı karşılıyorsa Zekât yine de farzdır.</li>
+  </ul>- <h2>Hisse Senedi Zekatı Diğer Zekata Tabi Varlıklarla Nasıl Karşılaştırılır?</h2>
+- <p>Hisse senetlerinin genel Zekat hesaplamanızdaki yerini anlamanıza yardımcı olacak hızlı bir karşılaştırma:</p>
 - <ul>
-    <li><strong>Cash and bank accounts:</strong> 2.5% of total balance held for one year</li>
-    <li><strong>Gold and silver:</strong> 2.5% of market value if above 85g gold / 595g silver</li>
-    <li><strong>Stocks (trader):</strong> 2.5% of total portfolio market value</li>
-    <li><strong>Stocks (investor):</strong> 2.5% of proportional share of Zakatable assets</li>
-    <li><strong>Mutual funds and ETFs:</strong> 2.5% of total value (simplified method)</li>
-    <li><strong>Retirement accounts:</strong> 2.5% of total value (majority position)</li>
-    <li><strong>Cryptocurrency:</strong> 2.5% of total market value — see our <a href="/en/blog/zakat-on-cryptocurrency-digital-assets-2026">Complete Crypto Zakat Guide</a></li>
+    <li><strong>Nakit ve banka hesapları:</strong> Bir yıl boyunca tutulan toplam bakiyenin %2,5'i</li>
+    <li><strong>Altın ve gümüş:</strong> 85g altın / 595g gümüş üzerindeyse piyasa değerinin %2,5'i</li>
+    <li><strong>Hisse senetleri (tüccar):</strong> Toplam portföy piyasa değerinin %2,5'i</li>
+    <li><strong>Hisse senetleri (yatırımcı):</strong> Zekata tabi varlıklardaki orantılı payın %2,5'i</li>
+    <li><strong>Yatırım fonları ve ETF'ler:</strong> Toplam değerin %2,5'i (basitleştirilmiş yöntem)</li>
+    <li><strong>Emeklilik hesapları:</strong> Toplam değerin %2,5'i (çoğunluk görüşü)</li>
+    <li><strong>Kripto para:</strong> Toplam piyasa değerinin %2,5'i — <a href="/en/blog/zakat-on-cryptocurrency-digital-assets-2026">Kapsamlı Kripto Zekat Rehberi</a>mize bakın</li>
   </ul>
-- <p>Add all these amounts together to get your total annual Zakat obligation. For a complete overview of Zakat rules, read our <a href="/en/blog/how-to-calculate-zakat">Complete Guide to Calculating Zakat</a>. To calculate Zakat on gold, see <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">How to Calculate Zakat on Gold in 2026</a>.</p>
+- <p>Toplam yıllık Zekat yükümlülüğünüzü bulmak için tüm bu tutarları toplayın. Zekat kurallarına ilişkin kapsamlı bir genel bakış için <a href="/en/blog/how-to-calculate-zakat">Zekat Hesaplamaya İlişkin Kapsamlı Rehber</a>imizi okuyun. Altın üzerinden Zekat hesaplamak için <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">2026'da Altın Üzerinden Zekat Nasıl Hesaplanır</a> sayfasına bakın.</p>
 
-- <h2>Summary: Your Stock Zakat Checklist</h2>
-- <p>Follow this checklist every Zakat year:</p>
+- <h2>Özet: Hisse Senedi Zekat Kontrol Listeniz</h2>
+- <p>Her Zekat yılında bu kontrol listesini takip edin:</p>
 - <ul>
-    <li>✅ Determine if you are an investor or a trader</li>
-    <li>✅ List all stock holdings across all accounts (brokerage, retirement, etc.)</li>
-    <li>✅ Calculate using the appropriate method (asset-based for investors, market value for traders)</li>
-    <li>✅ Include mutual funds, ETFs, and index funds</li>
-    <li>✅ Add retirement account values (401k, IRA, pension)</li>
-    <li>✅ Include unspent dividends and cash from sold shares</li>
-    <li>✅ Subtract any margin loans or debts against your portfolio</li>
-    <li>✅ Add stock Zakat to your total Zakat from all other assets</li>
-    <li>✅ Pay 2.5% of the total to eligible recipients</li>
-    <li>✅ Keep records for next year</li>
+    <li>✅ Yatırımcı mı yoksa tüccar mı olduğunuzu belirleyin</li>
+    <li>✅ Tüm hesaplardaki (aracı kurum, emeklilik vb.) tüm hisse senedi varlıklarını listeleyin</li>
+    <li>✅ Uygun yöntemi kullanarak hesaplayın (yatırımcılar için varlık bazlı, tüccarlar için piyasa değeri)</li>
+    <li>✅ Yatırım fonlarını, ETF'leri ve endeks fonlarını dahil edin</li>
+    <li>✅ Emeklilik hesabı değerlerini (401k, IRA, emeklilik) ekleyin</li>
+    <li>✅ Harcanmamış temettüleri ve satılan hisselerden elde edilen nakdi dahil edin</li>
+    <li>✅ Portföyünüze karşı kullanılan marj kredilerini veya borçları çıkarın</li>
+    <li>✅ Hisse senedi Zekatını diğer tüm varlıklardan gelen toplam Zekatınıza ekleyin</li>
+    <li>✅ Toplamın %2,5'ini uygun alıcılara ödeyin</li>
+    <li>✅ Gelecek yıl için kayıtları saklayın</li>
   </ul>
-- <p>Use our <a href="/en/tools/zakat-calculator">Zakat Calculator</a> to simplify your calculations and ensure accuracy.</p>
+- <p>Hesaplamalarınızı basitleştirmek ve doğruluğu sağlamak için <a href="/en/tools/zakat-calculator">Zekat Hesaplayıcı</a>mızı kullanın.</p>
 
-- <h2>Frequently Asked Questions (FAQ)</h2>
+- <h2>Sıkça Sorulan Sorular (SSS)</h2>
 
-- <h3>Is Zakat obligatory on stocks and shares?</h3>
-- <p>Yes, Zakat is obligatory on stocks and shares according to the majority of Islamic scholars. If you hold stocks as a long-term investor, you pay Zakat on your proportional share of the company's Zakatable assets (cash, receivables, inventory). If you are a short-term trader, you pay 2.5% on the full market value of your portfolio. The key condition is that your total Zakatable wealth — including stocks, cash, gold, and other assets — must meet the Nisab threshold (85 grams of gold or 595 grams of silver equivalent) and be held for one lunar year.</p>
+- <h3>Hisse senetleri ve paylar üzerinden Zekat vermek farz mıdır?</h3>
+- <p>Evet, İslam alimlerinin çoğunluğuna göre hisse senetleri ve paylar üzerinden Zekat vermek farzdır. Hisse senetlerini uzun vadeli yatırımcı olarak elinizde tutuyorsanız, şirketin Zekata tabi varlıklarındaki (nakit, alacaklar, stoklar) orantılı payınız üzerinden Zekat ödersiniz. Kısa vadeli tüccarsanız, portföyünüzün tam piyasa değeri üzerinden %2,5 ödersiniz. Temel koşul, hisse senetleri, nakit, altın ve diğer varlıklar dahil olmak üzere toplam Zekata tabi servetinizin Nisab eşiğini (85 gram altın veya 595 gram gümüş eşdeğeri) karşılaması ve bir kameri yıl boyunca elde tutulmasıdır.</p>
 
-- <h3>How do I calculate Zakat on my stock portfolio if I do not know the company's financial details?</h3>
-- <p>If you cannot access detailed financial statements for every company you invest in, most scholars allow you to use a simplified method: pay 2.5% on the total market value of your equity holdings. This is especially practical for diversified portfolios with many stocks. Alternatively, you can estimate that roughly 20-30% of a typical company's assets are Zakatable and apply 2.5% to that portion. For index funds and ETFs, the simplified method (2.5% of total value) is widely accepted by scholars and is the most practical approach.</p>
+- <h3>Şirketin mali detaylarını bilmiyorsam hisse senedi portföyüm üzerinden Zekatı nasıl hesaplarım?</h3>
+- <p>Yatırım yaptığınız her şirket için ayrıntılı mali tablolara erişemiyorsanız, çoğu alim basitleştirilmiş bir yöntem kullanmanıza izin verir: hisse senedi varlıklarınızın toplam piyasa değeri üzerinden %2,5 ödeyin. Bu özellikle çok sayıda hisse senedi içeren çeşitlendirilmiş portföyler için pratiktir. Alternatif olarak, tipik bir şirketin varlıklarının yaklaşık %20-30'unun Zekata tabi olduğunu tahmin edebilir ve bu kısma %2,5 uygulayabilirsiniz. Endeks fonları ve ETF'ler için basitleştirilmiş yöntem (toplam değerin %2,5'i) alimler tarafından yaygın olarak kabul edilir ve en pratik yaklaşımdır.</p>
 
-- <h3>Do I pay Zakat on stocks that have lost value?</h3>
-- <p>Yes. Zakat is based on the <strong>current market value</strong> of your holdings on your Zakat due date, not what you originally paid. If your portfolio was worth $50,000 when you bought in and is now worth $20,000, you calculate Zakat on $20,000 (or your share of the underlying Zakatable assets at current prices). The only exception is if your total combined wealth — across all assets — falls below the Nisab threshold, in which case Zakat is not due.</p>
+- <h3>Değer kaybetmiş hisse senetleri üzerinden Zekat öder miyim?</h3>
+- <p>Evet. Zekat, Zekat vade tarihinizdeki varlıklarınızın <strong>cari piyasa değerine</strong> dayanır, başlangıçta ödediğiniz tutara değil. Portföyünüz satın aldığınızda 50.000 $ değerindeyse ve şimdi 20.000 $ değerindeyse, Zekatı 20.000 $ üzerinden (veya cari fiyatlarla dayanak Zekata tabi varlıklardaki payınız üzerinden) hesaplarsınız. Tek istisna, tüm varlıklar genelinde toplam birleşik servetinizin Nisab eşiğinin altına düşmesidir; bu durumda Zekat gerekmez.</p>
 
-- <h3>Is Zakat due on my 401(k) or IRA if I cannot access it until retirement?</h3>
-- <p>The majority of contemporary scholars say yes — Zakat is due on retirement accounts every year, even before you can withdraw. You owe 2.5% of the account's current value annually. However, some scholars hold the alternative view that Zakat is only due when you actually withdraw the funds. To be cautious, most scholars recommend paying annually. If this is financially difficult, consult a knowledgeable scholar about your specific situation and consider paying accumulated Zakat when you retire and withdraw the funds.</p>
+- <h3>Emekliliğe kadar erişemediğim 401(k) veya IRA'm üzerinden Zekat gerekir mi?</h3>
+- <p>Çağdaş alimlerin çoğunluğu evet der — para çekemeden önce bile emeklilik hesapları üzerinden her yıl Zekat gerekir. Hesabın cari değerinin yıllık %2,5'ini borçlusunuz. Ancak bazı alimler, Zekatın yalnızca parayı fiilen çektiğinizde gerektiği alternatif görüşünü savunur. Temkinli olmak için çoğu alim yıllık ödeme yapmayı önerir. Bu mali açıdan zorsa, özel durumunuz hakkında bilgili bir alime danışın ve emekli olup parayı çektiğinizde birikmiş Zekatı ödemeyi düşünün.</p>
 
-- <h3>How do I calculate Zakat on index funds like the S&P 500?</h3>
-- <p>For index funds and ETFs, use the simplified method: pay 2.5% on the total current market value of your units. If you hold $30,000 in an S&P 500 index fund, your Zakat on that holding is $30,000 × 2.5% = $750. This method is endorsed by AAOIFI and most contemporary scholars because it is impractical to calculate the Zakatable assets of every company in a 500-stock index. The simplified method ensures you fulfill your obligation without excessive complexity.</p>
+- <h3>S&P 500 gibi endeks fonları üzerinden Zekatı nasıl hesaplarım?</h3>- <p>Endeks fonları ve ETF'ler için basitleştirilmiş yöntemi kullanın: birimlerinizin toplam güncel piyasa değeri üzerinden %2,5 ödeyin. Bir S&P 500 endeks fonunda 30.000 $ tutuyorsanız, bu varlık üzerindeki zekâtınız 30.000 $ × %2,5 = 750 $'dır. Bu yöntem AAOIFI ve çoğu çağdaş âlim tarafından onaylanmıştır çünkü 500 hisseli bir endeksteki her şirketin zekâta tabi varlıklarını hesaplamak pratik değildir. Basitleştirilmiş yöntem, aşırı karmaşıklık olmadan yükümlülüğünüzü yerine getirmenizi sağlar.</p>
 
-- <h3>Should I pay Zakat on dividends separately or as part of my stock holdings?</h3>
-- <p>It depends on what you did with the dividends. If you reinvested them (through a DRIP), they are now part of your stock holdings and are included in your stock Zakat calculation. If you received them as cash and still have the money, add them to your cash savings and pay 2.5% on them as part of your cash Zakat. If you spent them immediately on living expenses, Zakat is not due on those specific dividends. The key is to avoid double-counting: do not include dividends in both your stock value and your cash savings.</p>
+- <h3>Temettüler üzerinden zekâtı ayrı mı ödemeliyim yoksa hisse senedi varlıklarımın bir parçası olarak mı?</h3>
+- <p>Temettülerle ne yaptığınıza bağlıdır. Bunları yeniden yatırdıysanız (bir DRIP aracılığıyla), artık hisse senedi varlıklarınızın bir parçasıdır ve hisse senedi zekâtı hesaplamanıza dahil edilir. Bunları nakit olarak aldıysanız ve para hâlâ elinizdeyse, bunları nakit birikimlerinize ekleyin ve nakit zekâtınızın bir parçası olarak üzerinden %2,5 ödeyin. Bunları hemen yaşam giderleri için harcadıysanız, bu belirli temettüler üzerinden zekât gerekmez. Önemli olan çift sayımdan kaçınmaktır: temettüleri hem hisse senedi değerinize hem de nakit birikimlerinize dahil etmeyin.</p>
 
-- <h3>What if I bought stocks with borrowed money (margin trading)?</h3>
-- <p>If you purchased stocks on margin (using borrowed funds), you must subtract the loan amount from your portfolio value before calculating Zakat. You only owe Zakat on the <strong>net value</strong> — the portion you actually own. For example, if your margin portfolio is worth $40,000 but you owe $15,000 on the margin loan, your Zakatable amount is $25,000. Note that margin trading involves interest (riba), which is prohibited in Islam. Scholars strongly advise avoiding margin trading altogether and using only your own capital for investments.</p>
+- <h3>Hisse senetlerini borç parayla aldıysam (marj ticareti) ne olur?</h3>
+- <p>Hisse senetlerini marjla (borç alınan fonları kullanarak) satın aldıysanız, zekâtı hesaplamadan önce kredi tutarını portföy değerinizden düşmelisiniz. Zekât yalnızca <strong>net değer</strong> üzerinden borçludur — yani gerçekte sahip olduğunuz kısım. Örneğin, marj portföyünüz 40.000 $ değerindeyse ancak marj kredisinde 15.000 $ borcunuz varsa, zekâta tabi tutarınız 25.000 $'dır. Marj ticaretinin İslam'da yasaklanan faiz (riba) içerdiğini unutmayın. Âlimler marj ticaretinden tamamen kaçınmanızı ve yatırımlar için yalnızca kendi sermayenizi kullanmanızı şiddetle tavsiye eder.</p>
 
-- <h3>Do I pay Zakat on stocks in a child's custodial account (UTMA/UGMA)?</h3>
-- <p>Yes. Custodial accounts belong to the child, and Zakat is due on the holdings. In practice, the parent or guardian is responsible for paying Zakat on the child's behalf until the child reaches the age of majority. The calculation method is the same: 2.5% of the proportional Zakatable assets (for long-term holdings) or 2.5% of market value (for trading accounts). If the child's total wealth meets the Nisab, Zakat is obligatory.</p>
+- <h3>Bir çocuğun vesayet hesabındaki (UTMA/UGMA) hisse senetleri üzerinden zekât öder miyim?</h3>
+- <p>Evet. Vesayet hesapları çocuğa aittir ve varlıklar üzerinden zekât borçludur. Uygulamada, ebeveyn veya vasi, çocuk erginlik yaşına gelene kadar çocuk adına zekât ödemekle sorumludur. Hesaplama yöntemi aynıdır: orantılı zekâta tabi varlıkların %2,5'i (uzun vadeli varlıklar için) veya piyasa değerinin %2,5'i (ticaret hesapları için). Çocuğun toplam serveti Nisab'a ulaşırsa, zekât farzdır.</p>
 
-- <h3>Is there a difference between how Hanafi and Shafi'i schools treat Zakat on stocks?</h3>
-- <p>The basic obligation is the same across all four Sunni schools of thought. However, there are minor differences in methodology. The Hanafi school is generally more expansive in what it considers Zakatable, and some Hanafi scholars recommend using the market value method for all stocks (treating them as trade goods), which simplifies calculation. The Shafi'i and Maliki schools tend to favor the asset-based method for long-term holdings. In practice, both methods are accepted, and you should follow the guidance of the scholar or institution you trust most.</p>
+- <h3>Hanefi ve Şafii mezheplerinin hisse senetleri üzerindeki zekâta yaklaşımı arasında bir fark var mı?</h3>
+- <p>Temel yükümlülük dört Sünni mezhep arasında aynıdır. Ancak metodolojide küçük farklılıklar vardır. Hanefi mezhebi genellikle zekâta tabi saydığı şeylerde daha geniştir ve bazı Hanefi âlimleri tüm hisse senetleri için piyasa değeri yönteminin kullanılmasını (bunları ticaret malı olarak değerlendirerek) tavsiye eder; bu da hesaplamayı basitleştirir. Şafii ve Maliki mezhepleri uzun vadeli varlıklar için varlık esaslı yöntemi tercih etme eğilimindedir. Uygulamada her iki yöntem de kabul edilir ve en çok güvendiğiniz âlimin veya kurumun rehberliğini izlemelisiniz.</p>
 
-- <h3>Can I deduct my debts from my stock portfolio value before calculating Zakat?</h3>
-- <p>There is a scholarly debate on this. The majority position is that <strong>short-term debts</strong> (due within one year) can be deducted from your Zakatable wealth before calculating Zakat. Long-term debts (like a 30-year mortgage) are generally not deducted — you pay Zakat on your full wealth and the debt is handled separately. For margin loans or any debt directly tied to your stock portfolio, most scholars allow deduction. If you have personal loans or credit card debt, you can deduct the amount due within the next 12 months from your total Zakatable wealth.</p>
+- <h3>Zekâtı hesaplamadan önce borçlarımı hisse senedi portföy değerimden düşebilir miyim?</h3>
+- <p>Bu konuda âlimler arasında bir tartışma vardır. Çoğunluk görüşü, <strong>kısa vadeli borçların</strong> (bir yıl içinde ödenmesi gereken) zekâtı hesaplamadan önce zekâta tabi servetinizden düşülebileceği yönündedir. Uzun vadeli borçlar (30 yıllık bir ipotek gibi) genellikle düşülmez — tam servetiniz üzerinden zekât ödersiniz ve borç ayrıca ele alınır. Marj kredileri veya doğrudan hisse senedi portföyünüze bağlı herhangi bir borç için çoğu âlim düşüme izin verir. Kişisel kredileriniz veya kredi kartı borcunuz varsa, önümüzdeki 12 ay içinde ödenmesi gereken tutarı toplam zekâta tabi servetinizden düşebilirsiniz.</p>
 
-- <h3>What happens if I cannot afford to pay Zakat on my entire stock portfolio?</h3>
-- <p>Zakat is only obligatory if your total net wealth meets the Nisab threshold. If your stock portfolio is your only asset and it has dropped significantly, you may no longer meet the Nisab — in which case Zakat is not due. However, if you have other assets (cash, gold, etc.) that push you above the Nisab, Zakat is obligatory on your total wealth. If paying the full amount is genuinely difficult, Islam allows you to pay what you can and make up the rest later. Zakat is a debt owed to Allah and should be paid as soon as you are able.</p>
+- <h3>Tüm hisse senedi portföyüm üzerinden zekât ödemeye gücüm yetmezse ne olur?</h3>
+- <p>Zekât yalnızca toplam net servetiniz Nisab eşiğine ulaşırsa farzdır. Hisse senedi portföyünüz tek varlığınızsa ve önemli ölçüde düştüyse, artık Nisab'ı karşılamıyor olabilirsiniz — bu durumda zekât gerekmez. Ancak sizi Nisab'ın üzerine çıkaran başka varlıklarınız (nakit, altın vb.) varsa, toplam servetiniz üzerinden zekât farzdır. Tam tutarı ödemek gerçekten zorsa, İslam gücünüzün yettiğini ödemenize ve geri kalanını daha sonra tamamlamanıza izin verir. Zekât Allah'a olan bir borçtur ve gücünüz yettiğinde en kısa sürede ödenmelidir.</p>
 
-- <h3>How do I handle Zakat on stocks if I live in a non-Muslim country?</h3>
-- <p>The Zakat obligation is the same regardless of where you live. Calculate your Zakatable wealth using the methods described above, and pay Zakat to eligible recipients as defined in the Quran (9:60). You can pay Zakat to eligible individuals in your local community, to Islamic charities that distribute Zakat, or to Muslims in need anywhere in the world. Many Islamic organizations accept Zakat payments online and distribute them to verified recipients. The calculation method does not change based on your country of residence — only the Nisab threshold in local currency may differ slightly based on gold and silver prices.</p>
-
-We need to translate all this into Turkish, keeping HTML tags. We'll produce the Turkish version.
-
-I'll translate each piece, ensuring that the strong tags and links remain. The links' href attributes remain unchanged, but the link text is translated.
-
-Let's start:
-
-<h2>2026'da Hisse Senetleri ve Yatırım Portföyleri Üzerinden Zekat Nasıl Hesaplanır?</h2>
-<p>2026'da hisse senetleri ve yatırım portföyleri üzerinden zekat hesaplamak, yatırım amacınıza ve sahip olduğunuz varlık türüne bağlıdır. Eğer hisse senetlerini <strong>uzun vadeli yatırımcı</strong> olarak (şirketin temel iş değeri için hisseleri elinde tutarak) sahipseniz, çoğu alim, zekatı <strong>şirketin zekata tabi varlıklarındaki orantılı payınız</strong> üzerinden hesaplamanız gerektiğini söyler — başlıca nakit, alacaklar ve stoklar. Eğer <strong>kısa vadeli tüccar</strong> iseniz (fiyat dalgalanmalarından kar etmek için hisse alıp satıyorsanız), tüm portföyünüzü <strong>ticaret malı</strong> olarak değerlendirir ve zekat tarihinde <strong>toplam güncel piyasa değeri</strong> üzerinden %2,5 zekat ödersiniz. Yatırım fonları ve ETF'ler için aynı prensipler geçerlidir: tutma amacınıza bağlı olarak fonun temel varlıklarına veya tam piyasa değerine göre hesaplayın. Bu rehber, bireysel hisse senetleri, endeks fonları, emeklilik hesapları, temettüler ve büyük İslami finans alimleri tarafından onaylanan kesin hesaplama yöntemleri dahil her senaryoyu kapsar.</p>
+- <h3>Müslüman olmayan bir ülkede yaşıyorsam hisse senetleri üzerindeki zekâtı nasıl ele alırım?</h3>
+- <p>Zekât yükümlülüğü nerede yaşadığınızdan bağımsız olarak aynıdır. Zekâta tabi servetinizi yukarıda açıklanan yöntemlerle hesaplayın ve zekâtı Kur'an'da (9:60) tanımlandığı şekilde uygun alıcılara ödeyin. Zekâtı yerel topluluğunuzdaki uygun kişilere, zekât dağıtan İslami hayır kurumlarına veya dünyanın herhangi bir yerindeki ihtiyaç sahibi Müslümanlara ödeyebilirsiniz. Birçok İslami kuruluş zekât ödemelerini çevrimiçi kabul eder ve doğrulanmış alıcılara dağıtır. Hesaplama yöntemi ikamet ettiğiniz ülkeye göre değişmez — yalnızca yerel para birimindeki Nisab eşiği altın ve gümüş fiyatlarına bağlı olarak biraz farklılık gösterebilir.</p><h2>2026'da Hisse Senetleri ve Yatırım Portföyleri Üzerinden Zekat Nasıl Hesaplanır?</h2>
+<p>2026'da hisse senetleri ve yatırım portföyleri üzerinden zekat hesaplamak, yatırım amacınıza ve sahip olduğunuz varlık türüne bağlıdır. Eğer hisse senetlerini <strong>uzun vadeli yatırımcı</strong> olarak (şirketin temel iş değeri için hisseleri elinde tutarak) elinizde tutuyorsanız, çoğu alim, zekatı <strong>şirketin zekata tabi varlıklarındaki orantılı payınız</strong> üzerinden hesaplamanız gerektiğini söyler — başlıca nakit, alacaklar ve stoklar. Eğer <strong>kısa vadeli tüccar</strong> iseniz (fiyat dalgalanmalarından kar etmek için hisse alıp satıyorsanız), tüm portföyünüzü <strong>ticaret malı</strong> olarak değerlendirir ve zekat tarihinde <strong>toplam güncel piyasa değeri</strong> üzerinden %2,5 zekat ödersiniz. Yatırım fonları ve ETF'ler için aynı prensipler geçerlidir: tutma amacınıza bağlı olarak fonun temel varlıklarına veya tam piyasa değerine göre hesaplayın. Bu rehber, bireysel hisse senetleri, endeks fonları, emeklilik hesapları, temettüler ve büyük İslami finans alimleri tarafından onaylanan kesin hesaplama yöntemleri dahil her senaryoyu kapsar.</p>
 
 <h2>Hisse Senetleri Üzerinden Zekat Neden Nakit Üzerinden Zekattan Farklıdır?</h2>
 <p>Nakit veya altının aksine, hisse senetleri <strong>bir işletmede mülkiyeti</strong> temsil eder — saf para değil. Bir şirketin bilançosu, zekata tabi varlıklar (nakit, alacak hesapları, stok) ile zekata tabi olmayan varlıkların (üretim için kullanılan makine, bina, ekipman) bir karışımını içerir. Bu ayrım önemlidir çünkü zekat yalnızca sahip olduğunuz şeyin zekata tabi kısmı üzerinden ödenir.</p>
@@ -2058,7 +2037,7 @@ Let's start:
 </ul>
 <p><strong>Zekat yönteminiz:</strong> <strong>Şirketin zekata tabi varlıklarındaki orantılı payınız</strong> üzerinden zekat hesaplayın. Bu, şirketin mali tablolarına bakmayı gerektirir. Pratik kısayol: tipik bir şirketin varlıklarının yaklaşık %20-30'unun zekata tabi olduğunu (nakit, alacaklar, stok) tahmin edin ve varlıklarınızın bu kısmına %2,5 uygulayın.</p>
 
-<h2>Adım Adım: Bireysel Hisse Senetleri Üzerinden Z`,
+<h2>Adım Adım: Bireysel Hisse Senetleri Üzerinden Z</h2>`,
     keywords: [
 
     ],

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Namaz Vakitleri, Kıble, Zekat ve Miras — İslami Araçlar",
+  title: "İslami Araçlar — Namaz, Kıble, Zekat",
   description: "Ücretsiz İslami araçlar: miras, zekat, kıble yönü, namaz vakitleri, tesbih sayacı, umre, fidye ve kaffarat",
 };
 

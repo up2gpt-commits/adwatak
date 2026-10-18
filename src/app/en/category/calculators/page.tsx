@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Financial Calculators — Loans, Mortgages, VAT, Salary & More",
+  title: "Financial Calculators — Loans, VAT & Salary",
   description: "Free financial calculators: mortgage, loan, EMI, compound interest, profit margin, salary, VAT, gold price",
 };
 

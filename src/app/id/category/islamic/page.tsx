@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       },
     },
 
-  title: "Waktu Shalat, Arah Kiblat, Zakat dan Waris — Alat Islami",
+  title: "Alat Islami — Shalat, Kiblat, Zakat",
   description: "Alat Islami gratis: kalkulator waris, zakat, arah kiblat, waktu sholat, tasbih digital, umrah, fidyah & kaffarah",
 };
 
