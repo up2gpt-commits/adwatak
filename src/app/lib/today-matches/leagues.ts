@@ -285,6 +285,131 @@ export const LEAGUES: LeagueDef[] = [
       fr: "MLS",
     },
   },
+  // ── Added 2026-10-18: top flights + major second divisions that the first
+  //    ship did not poll. Every slug below was re-validated against ESPN's
+  //    scoreboard for 20261018 before being added (all returned real fixtures);
+  //    slugs that 400'd (pol.1, ukr.1, srb.1, cro.1, hun.1, bul.1, kor.1 and all
+  //    Arab domestic leagues) are deliberately absent.
+  {
+    slug: "sco.1",
+    name: {
+      ar: "الدوري الاسكتلندي الممتاز",
+      en: "Scottish Premiership",
+      tr: "İskoçya Premiership",
+      id: "Liga Utama Skotlandia",
+      fr: "Scottish Premiership",
+    },
+  },
+  {
+    slug: "rus.1",
+    name: {
+      ar: "الدوري الروسي الممتاز",
+      en: "Russian Premier League",
+      tr: "Rusya Premier Ligi",
+      id: "Liga Utama Rusia",
+      fr: "Championnat de Russie",
+    },
+  },
+  {
+    slug: "ger.2",
+    name: {
+      ar: "الدوري الألماني الدرجة الثانية",
+      en: "2. Bundesliga",
+      tr: "2. Bundesliga",
+      id: "2. Bundesliga",
+      fr: "2. Bundesliga",
+    },
+  },
+  {
+    slug: "ita.2",
+    name: {
+      ar: "الدوري الإيطالي الدرجة الثانية",
+      en: "Serie B",
+      tr: "Serie B",
+      id: "Serie B",
+      fr: "Serie B",
+    },
+  },
+  {
+    slug: "esp.2",
+    name: {
+      ar: "الدوري الإسباني الدرجة الثانية",
+      en: "LaLiga Hypermotion",
+      tr: "LaLiga Hypermotion",
+      id: "LaLiga Hypermotion",
+      fr: "LaLiga Hypermotion",
+    },
+  },
+  {
+    slug: "jpn.1",
+    name: {
+      ar: "الدوري الياباني",
+      en: "J1 League",
+      tr: "J1 Ligi",
+      id: "Liga J1",
+      fr: "J1 League",
+    },
+  },
+  {
+    slug: "ind.1",
+    name: {
+      ar: "الدوري الهندي الممتاز",
+      en: "Indian Super League",
+      tr: "Hindistan Süper Ligi",
+      id: "Liga Super India",
+      fr: "Indian Super League",
+    },
+  },
+  {
+    slug: "gre.1",
+    name: {
+      ar: "الدوري اليوناني",
+      en: "Greek Super League",
+      tr: "Yunanistan Süper Ligi",
+      id: "Liga Super Yunani",
+      fr: "Super League grecque",
+    },
+  },
+  {
+    slug: "aut.1",
+    name: {
+      ar: "الدوري النمساوي",
+      en: "Austrian Bundesliga",
+      tr: "Avusturya Bundesliga",
+      id: "Bundesliga Austria",
+      fr: "Bundesliga autrichienne",
+    },
+  },
+  {
+    slug: "den.1",
+    name: {
+      ar: "الدوري الدنماركي",
+      en: "Danish Superliga",
+      tr: "Danimarka Süperligi",
+      id: "Superliga Denmark",
+      fr: "Superliga danoise",
+    },
+  },
+  {
+    slug: "swe.1",
+    name: {
+      ar: "الدوري السويدي",
+      en: "Allsvenskan",
+      tr: "Allsvenskan",
+      id: "Allsvenskan",
+      fr: "Allsvenskan",
+    },
+  },
+  {
+    slug: "nor.1",
+    name: {
+      ar: "الدوري النرويجي",
+      en: "Eliteserien",
+      tr: "Eliteserien",
+      id: "Eliteserien",
+      fr: "Eliteserien",
+    },
+  },
 ];
 
 /** Fast lookup: ESPN slug → LeagueDef */
