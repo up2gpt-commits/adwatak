@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Konverter — Tanggal, Mata Uang, Satuan",
-  description: "Konverter gratis: mata uang, satuan, warna, tanggal Hijriah, usia",
+  description: "Konverter: gabung PDF, gambar ke PDF, satuan, warna, Hijriah ke Masehi, mata uang, piksel, suhu, dan zona waktu dalam satu tempat untuk konversi cepat.",
 };
 
 const tools = [

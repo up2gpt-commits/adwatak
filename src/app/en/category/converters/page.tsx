@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Converters — Date, Currency, Units",
-  description: "PDF merge, image to PDF, unit converter, color converter. All converters work in your browser.",
+  description: "Converters for PDF, image to PDF, units, color, Hijri to Gregorian, currency, pixel, temperature, and timezone in one place for quick everyday conversions.",
 };
 
 const tools = [

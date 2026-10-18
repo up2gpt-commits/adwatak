@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Outils Texte — Mots et Caractères",
-  description: "Comptez, convertissez, comparez et analysez du texte avec nos outils gratuits.",
+  description: "Compteur de mots, conversion de casse, nombres en lettres, Lorem Ipsum arabe, nettoyeur de texte, comparaison, détecteur de plagiat, grammaire et reformulation.",
 };
 
 const tools = [

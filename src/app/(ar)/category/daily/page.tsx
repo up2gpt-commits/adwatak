@@ -1,6 +1,6 @@
 import { categoryAlternates } from "@/lib/category-alternates";
 
-export const metadata = { title: "أدوات يومية — PDF والصور والحاسبة", description: "حاسبة BMI، ساعة إيقاف ومؤقت، عداد حروف السوشيال. أدوات مفيدة لكل يوم.", alternates: { canonical: "https://adwatak.cloud/category/daily", languages: categoryAlternates("daily") } };
+export const metadata = { title: "أدوات يومية — PDF والصور والحاسبة", description: "أدوات يومية مفيدة: حاسبة BMI ومؤقت وإيقاف تشغيل صوت البعوض وإزالة الصمت من الفيديو وعد أحرف السوشيال وحساب السعرات وتحليل الطعام وحساب التبويض.", alternates: { canonical: "https://adwatak.cloud/category/daily", languages: categoryAlternates("daily") } };
 const tools = [
   { title: "حاسبة BMI", icon: "⚖️", href: "/tools/bmi-calculator", desc: "مؤشر كتلة الجسم — وزنك المثالي" },
   { title: "ساعة إيقاف + مؤقت", icon: "⏱️", href: "/tools/stopwatch", desc: "ساعة إيقاف مع لفات ومؤقت تنازلي" },

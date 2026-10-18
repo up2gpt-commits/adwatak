@@ -3,7 +3,7 @@ import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
   title: "Alat Pengembang — Web dan Kode",
-  description: "Alat gratis untuk pengembang: JSON Formatter, Base64 Encoder, Hash Generator, CSS Minifier, Markdown Editor, IP Lookup, URL Encoder, SEO Audit, Riset Kata Kunci, dan Generator Konten SEO.",
+  description: "Alat developer: formatter JSON, encoder Base64, pembuat hash, minifier CSS, editor Markdown, lookup IP, encoder URL, audit SEO, riset kata kunci proyek web.",
   alternates: { canonical: "https://adwatak.cloud/id/category/dev", languages: categoryAlternates("dev") },
 };
 

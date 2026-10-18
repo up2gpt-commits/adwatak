@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "PDF, Görsel ve Günlük Araçlar",
-  description: "Ücretsiz araçlar: VKİ, kalori, kronometre, yaş hesaplama",
+  description: "BMI hesaplama, kronometre ve zamanlayıcı, sivrisinek kovucu ses, video sessizlik kaldırma, sosyal karakter sayacı ve kalori hesaplama araçları.",
 };
 
 const tools = [

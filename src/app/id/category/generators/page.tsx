@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Generator — QR, Barcode, Faktur",
-  description: "Generator gratis: QR code, barcode, kata sandi, faktur, nama",
+  description: "Generator: pembuat kode QR, tautan WhatsApp, pembuat kata sandi, pembuat invoice, pembuat angka dan nama acak, pembuat barcode, pembaca QR, dan penulis esai AI.",
 };
 
 const tools = [

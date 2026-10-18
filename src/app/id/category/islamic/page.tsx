@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Alat Islami — Shalat, Kiblat, Zakat",
-  description: "Alat Islami gratis: kalkulator waris, zakat, arah kiblat, waktu sholat, tasbih digital, umrah, fidyah & kaffarah",
+  description: "Kalkulator warisan, kalkulator zakat, konverter Hijriah, kalkulator usia, arah dan kamera kiblat, jadwal salat, penghitung tasbih, kalkulator biaya umrah.",
 };
 
 const tools = [

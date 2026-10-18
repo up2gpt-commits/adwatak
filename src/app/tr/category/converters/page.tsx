@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Dönüştürücüler — Tarih, Döviz, Birim",
-  description: "Ücretsiz dönüştürücüler: döviz, birim, renk, Hicri tarih, yaş hesaplama",
+  description: "Dönüştürücüler: PDF birleştirme, görseli PDF'e çevirme, birim, renk, hicri-miladi, döviz, piksel, sıcaklık ve saat dilimi dönüştürücüleri tek yerde.",
 };
 
 const tools = [

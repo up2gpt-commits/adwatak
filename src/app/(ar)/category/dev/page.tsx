@@ -3,7 +3,7 @@ import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
   title: "أدوات المطورين — JSON و Base64 و Hash",
-  description: "أدوات مجانية للمطورين: JSON Formatter، Base64 Encoder، Hash Generator، CSS Minifier، Markdown Editor، IP Lookup، URL Encoder، SEO Audit، Keyword Research، وSEO Content Generator.",
+  description: "أدوات تطوير الويب: تنسيق JSON وترميز Base64 وتوليد الهاش وتصغير CSS ومحرر Markdown وبحث IP وترميز URL وتدقيق SEO وبحث الكلمات المفتاحية.",
   alternates: { canonical: "https://adwatak.cloud/category/dev", languages: categoryAlternates("dev") },
 };
 

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Alat Teks — Kata dan Huruf",
-  description: "Alat teks gratis: penghitung kata, konversi huruf, pemeriksa plagiarisme",
+  description: "Alat teks untuk hitung kata, ubah huruf besar-kecil, angka ke kata, Arabic Lorem Ipsum, pembersih dan pembanding teks, cek plagiarisme, tata bahasa, parafrase.",
 };
 
 const tools = [

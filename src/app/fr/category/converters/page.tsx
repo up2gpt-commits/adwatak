@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Convertisseurs — Date, Devise, Unités",
-  description: "Convertissez des fichiers et des unités — PDF, images, devises et mesures.",
+  description: "Convertisseurs : fusionner PDF, image en PDF, unités, couleurs, hégirien-grégorien, devises, pixels, température et fuseaux horaires au même endroit.",
 };
 
 const tools = [

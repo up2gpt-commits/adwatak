@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Générateurs — QR, Codes-barres, Factures",
-  description: "Générez codes QR, mots de passe, factures, codes-barres et nombres aléatoires.",
+  description: "Générateurs gratuits et rapides : code QR, lien WhatsApp, mot de passe, facture, nombre et nom aléatoires, code-barres, lecteur QR et rédacteur d'essais par IA.",
 };
 
 const tools = [

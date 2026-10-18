@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Calculatrices — Prêts, TVA, Salaires",
-  description: "Calculez prêts, hypothèques, salaires et intérêts avec nos calculatrices financières gratuites.",
+  description: "Calculateurs financiers : prêt immobilier, prêt, EMI, intérêts composés, marge bénéficiaire, salaire EAU et Arabie saoudite, prix de l'or et devises.",
 };
 
 const tools = [

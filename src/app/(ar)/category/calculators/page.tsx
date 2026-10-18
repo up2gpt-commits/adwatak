@@ -3,7 +3,7 @@ import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
   title: "حاسبات القروض والأقساط والفائدة",
-  description: "حاسبات مالية مجانية: القرض العقاري، القرض الشخصي، EMI، التقسيط، هامش الربح، ضريبة القيمة المضافة، صافي الراتب، تحويل العملات، الفائدة المركبة، والذهب.",
+  description: "الحاسبات المالية: حاسبة الرهن العقاري والقروض والقسط الشهري والفائدة المركبة وهامش الربح والراتب في الإمارات والسعودية وأسعار الذهب والعملات.",
   alternates: { canonical: "https://adwatak.cloud/category/calculators", languages: categoryAlternates("calculators") },
 };
 

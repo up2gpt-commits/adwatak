@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Islamic Tools — Prayer, Qibla & Zakat",
-  description: "Qibla direction, prayer times, zakat calculator, Hijri calendar, inheritance calculator. Islamic tools for Muslims worldwide.",
+  description: "Islamic tools for inheritance, zakat, Hijri conversion, age, Qibla direction and camera, prayer times, tasbeeh counter, and Umrah cost calculator.",
 };
 
 const tools = [

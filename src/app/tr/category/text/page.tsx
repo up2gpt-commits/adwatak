@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Metin Araçları — Kelime ve Harf",
-  description: "Ücretsiz metin araçları: kelime sayacı, metin dönüştürücü, intihal denetimi",
+  description: "Metin araçları ile kelime sayacı, harf durumu dönüştürücü, sayıları yazıya çevirme, Arapça Lorem Ipsum, metin temizleyici, karşılaştırma ve denetim araçları.",
 };
 
 const tools = [

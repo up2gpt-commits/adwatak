@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Text Tools — Word Counter & Case",
-  description: "Word counter, text case converter, number to words, text cleaner, text compare, and more text editing tools.",
+  description: "Text tools for word counting, case conversion, numbers to words, Arabic Lorem Ipsum, text cleaning, comparison, plagiarism and grammar checks, and paraphrasing.",
 };
 
 const tools = [

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Generators — QR, Barcode & Invoices",
-  description: "QR code generator, WhatsApp link, password generator, invoice generator, random number generator.",
+  description: "QR code generator, WhatsApp link, password generator, invoice generator, random number and name generators, barcode generator, QR reader, AI essay writer.",
 };
 
 const tools = [

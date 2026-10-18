@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Kalkulator Keuangan — Pinjaman, PPN, Gaji",
-  description: "Kalkulator keuangan gratis: KPR, pinjaman pribadi, EMI, bunga majemuk, margin keuntungan, gaji, PPN, harga emas",
+  description: "Kalkulator keuangan: KPR, pinjaman, EMI, bunga majemuk, margin laba, gaji UEA dan Arab Saudi, kalkulator gaji, harga emas dan mata uang hari ini.",
 };
 
 const tools = [

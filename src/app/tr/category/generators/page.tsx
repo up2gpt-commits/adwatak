@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Oluşturucular — QR, Barkod, Fatura",
-  description: "Ücretsiz oluşturucular: QR kod, barkod, şifre, fatura, isim",
+  description: "Oluşturucular: QR kod oluşturucu, WhatsApp bağlantısı, şifre, fatura, rastgele sayı ve isim, barkod oluşturucu, QR okuyucu ve yapay zeka makale yazıcı.",
 };
 
 const tools = [

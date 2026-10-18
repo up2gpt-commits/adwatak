@@ -3,7 +3,7 @@ import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
   title: "Geliştirici Araçları — Web ve Kod",
-  description: "Ücretsiz geliştirici araçları: JSON Formatter, Base64 Encoder, Hash Generator, CSS Minifier, Markdown Editor, IP Lookup, URL Encoder, SEO Audit, Anahtar Kelime Arama ve SEO İçerik Üretici.",
+  description: "JSON biçimlendirici, Base64 kodlayıcı, hash oluşturucu, CSS küçültücü, Markdown editörü, IP sorgulama ve URL kodlayıcı ile geliştirici araçları.",
   alternates: { canonical: "https://adwatak.cloud/tr/category/dev", languages: categoryAlternates("dev") },
 };
 

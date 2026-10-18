@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "PDF, Image & Everyday Tools",
-  description: "BMI calculator, stopwatch, social character counter. Useful everyday tools.",
+  description: "BMI calculator, stopwatch and timer, mosquito repellent sound, video silence remover, social character counter, calorie calculator and more daily tools.",
 };
 
 const tools = [

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Outils Islamiques — Prière, Qibla, Zakat",
-  description: "Outils islamiques — Zakat, héritage, horaires de prière, Qibla et calendrier Hijri.",
+  description: "Outils islamiques : calculateur d'héritage, zakat, convertisseur hégirien, calcul d'âge, direction et caméra Qibla, horaires de prière, tasbih et Omra.",
 };
 
 const tools = [

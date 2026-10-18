@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     },
   },
   title: "Outils PDF, Images et Quotidiens",
-  description: "Outils pratiques du quotidien — santé, cuisine, productivité et plus encore.",
+  description: "Outils du quotidien : calculateur IMC, chronomètre et minuteur, son anti-moustiques, suppression des silences vidéo, compteur de caractères, calories, ovulation",
 };
 
 const tools = [

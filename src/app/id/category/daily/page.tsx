@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "PDF, Gambar dan Alat Harian",
-  description: "Alat gratis: BMI, kalori, stopwatch, kalkulator usia",
+  description: "Kalkulator BMI, stopwatch dan timer, suara pengusir nyamuk, penghapus senyap video, penghitung karakter media sosial, dan kalkulator kalori.",
 };
 
 const tools = [

@@ -1,6 +1,6 @@
 import { categoryAlternates } from "@/lib/category-alternates";
 
-export const metadata = { title: "أدوات النصوص — الكلمات والأحرف", description: "عداد الكلمات، تحويل حالة النص، تحويل الأرقام لحروف، مولد النص العربي، تنظيف النص، مقارنة النصوص.", alternates: { canonical: "https://adwatak.cloud/category/text", languages: categoryAlternates("text") } };
+export const metadata = { title: "أدوات النصوص — الكلمات والأحرف", description: "أدوات النصوص والكتابة: عد الكلمات وتحويل حالة الأحرف والأرقام إلى كلمات ونص عربي تجريبي وتنظيف النصوص ومقارنتها وكشف الاستلال والتدقيق النحوي وإعادة الصياغة.", alternates: { canonical: "https://adwatak.cloud/category/text", languages: categoryAlternates("text") } };
 const tools = [
   { title: "عداد الكلمات والحروف", icon: "📝", href: "/tools/word-counter", desc: "عداد الكلمات والحروف والجمل" },
   { title: "تحويل حالة النص", icon: "🔤", href: "/tools/text-case", desc: "أحرف كبيرة أو صغيرة أو عنوان" },

@@ -3,7 +3,7 @@ import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata: Metadata = {
   title: "Outils Développeur — Web et Code",
-  description: "Outils gratuits pour développeurs : formateur JSON, encodeur Base64, générateur de hash, minificateur CSS, éditeur Markdown, recherche IP, encodeur URL, audit SEO, recherche mots-clés, générateur de contenu SEO.",
+  description: "Outils développeur : formateur JSON, encodeur Base64, générateur de hash, minificateur CSS, éditeur Markdown, recherche IP, encodeur URL, audit SEO, mots-clés.",
   alternates: { canonical: "https://adwatak.cloud/fr/category/dev", languages: categoryAlternates("dev") },
 };
 

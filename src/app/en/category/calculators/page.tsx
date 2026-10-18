@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     },
 
   title: "Financial Calculators — Loans, VAT & Salary",
-  description: "Free financial calculators: mortgage, loan, EMI, compound interest, profit margin, salary, VAT, gold price",
+  description: "Financial calculators for mortgage, loan, EMI, compound interest, profit margin, UAE and Saudi salary, salary calculator, plus today's gold and currency prices.",
 };
 
 const tools = [
