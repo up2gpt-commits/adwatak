@@ -19,9 +19,14 @@ const CATEGORY_PATHS: Record<string, string> = {
 };
 
 export default function Breadcrumb({ category, categorySlug, toolName, lang = "en" }: BreadcrumbProps) {
-  const homeText = lang === "ar" ? "الرئيسية" : lang === "tr" ? "Ana Sayfa" : "Home";
-  const homeHref = lang === "ar" ? "/" : lang === "tr" ? "/tr" : "/en";
-  const prefix = lang === "ar" ? "" : lang === "tr" ? "/tr" : "/en";
+  const homeText =
+    lang === "ar" ? "الرئيسية"
+    : lang === "tr" ? "Ana Sayfa"
+    : lang === "id" ? "Beranda"
+    : lang === "fr" ? "Accueil"
+    : "Home";
+  const homeHref = lang === "ar" ? "/" : `/${lang}`;
+  const prefix = lang === "ar" ? "" : `/${lang}`;
 
   // Build category link — only link to valid category pages
   const catPath = CATEGORY_PATHS[categorySlug] || null;

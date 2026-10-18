@@ -21,34 +21,34 @@ export const metadata: Metadata = {
 };
 
 /** Content clusters for topical authority & AI engine recognition */
-const EN_CONTENT_CLUSTERS: { label: string; categories: string[]; description: string }[] = [
+const FR_CONTENT_CLUSTERS: { label: string; categories: string[]; description: string }[] = [
   {
-    label: "🕌 Islamic Finance & Worship",
+    label: "🕌 Finance islamique et culte",
     categories: ["Islamic", "Islamic Finance", "Zakat", "Inheritance", "Hajj & Umrah", "Islamic Calendar", "Worship"],
-    description: "Zakat, inheritance, Islamic finance, Hajj, prayer times, Hijri calendar",
+    description: "Zakat, héritage, finance islamique, Hajj, heures de prière, calendrier hégirien",
   },
   {
-    label: "💰 Financial Calculators",
+    label: "💰 Calculatrices financières",
     categories: ["Finance", "Financial", "Loans", "Investment", "Retirement", "Tax"],
-    description: "Mortgage, loans, salary, retirement planning, tax calculations",
+    description: "Crédit immobilier, prêts, salaire, épargne retraite, calcul de taxes",
   },
   {
-    label: "🔧 Digital Tools & Converters",
+    label: "🔧 Outils numériques et convertisseurs",
     categories: ["Tools", "Converter", "Developer", "Text", "PDF", "Productivity"],
-    description: "Unit converters, text tools, PDF generators, developer utilities",
+    description: "Convertisseurs d'unités, outils de texte, générateurs PDF, utilitaires développeur",
   },
 ];
 
 export default function FrBlogPage() {
   const posts = getAllFRPosts();
 
-  const clustered = EN_CONTENT_CLUSTERS.map((cluster) => ({
+  const clustered = FR_CONTENT_CLUSTERS.map((cluster) => ({
     ...cluster,
     posts: posts.filter((p) => cluster.categories.includes(p.category)),
   })).filter((c) => c.posts.length > 0);
 
   const unclustered = posts.filter(
-    (p) => !EN_CONTENT_CLUSTERS.some((c) => c.categories.includes(p.category))
+    (p) => !FR_CONTENT_CLUSTERS.some((c) => c.categories.includes(p.category))
   );
 
   const breadcrumbJsonLd = buildBreadcrumbSchema([
@@ -77,7 +77,7 @@ export default function FrBlogPage() {
       {posts.length === 0 ? (
         <div className="text-center py-16 text-gray-400">
           <p className="text-4xl mb-3">📝</p>
-          <p className="text-xl">New articles coming soon</p>
+          <p className="text-xl">Nouveaux articles bientôt disponibles</p>
         </div>
       ) : (
         <div className="space-y-10">
@@ -91,7 +91,7 @@ export default function FrBlogPage() {
                 {cluster.posts.map((post) => (
                   <Link
                     key={post.slug}
-                    href={`/en/blog/${post.slug}`}
+                    href={`/fr/blog/${post.slug}`}
                     className="block bg-white rounded-xl p-5 border border-gray-100 card-hover group"
                   >
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
@@ -111,12 +111,12 @@ export default function FrBlogPage() {
 
           {unclustered.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-gray-900 mb-4">📚 More Articles</h2>
+              <h2 className="text-xl font-bold text-gray-900 mb-4">📚 Plus d&apos;articles</h2>
               <div className="space-y-4">
                 {unclustered.map((post) => (
                   <Link
                     key={post.slug}
-                    href={`/en/blog/${post.slug}`}
+                    href={`/fr/blog/${post.slug}`}
                     className="block bg-white rounded-xl p-5 border border-gray-100 card-hover group"
                   >
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
@@ -138,12 +138,13 @@ export default function FrBlogPage() {
 
       {/* SEO Content */}
       <div className="mt-12 bg-gray-50 rounded-2xl p-6 border">
-        <h2 className="font-bold text-lg mb-3">About Adwatak Blog</h2>
+        <h2 className="font-bold text-lg mb-3">À propos du blog Adawatak</h2>
         <p className="text-gray-600 text-sm leading-relaxed">
-          Adwatak Blog provides educational content and simplified guides for financial
-          calculators and digital tools. Our goal is to help you understand and calculate on
-          your own — whether it is a mortgage, Zakat, or a currency conversion. All articles
-          are regularly updated.
+          Le blog Adawatak propose des contenus pédagogiques et des guides simplifiés sur les
+          calculatrices financières et les outils numériques. Notre objectif est de vous aider
+          à comprendre et à calculer par vous-même — qu'il s'agisse d'un crédit immobilier, de
+          la Zakat ou d'une conversion de devises. Tous les articles sont mis à jour
+          régulièrement.
         </p>
       </div>
     </div>

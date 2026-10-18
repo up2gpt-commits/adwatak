@@ -42,6 +42,7 @@ const tools = [
   { title: "تحويل حالة النص", desc: "أحرف كبيرة أو صغيرة أو عنوان", icon: "🔤", href: "/tools/text-case", cat: "text", keywords: ["case", "capital", "حالة", "capitalize"] },
   { title: "تحويل الأرقام لحروف", desc: "الأرقام إلى كلمات عربية", icon: "🔢", href: "/tools/number-to-words", cat: "text", keywords: ["number", "numbers", "ارقام", "num"] },
   { title: "مولد النص العربي", desc: "نص عربي للتصميم والمشاريع", icon: "📃", href: "/tools/arabic-lorem", cat: "text", keywords: ["lorem", "lorem ipsum"] },
+  { title: "مولد Lorem Ipsum (إنجليزي)", desc: "نص لوريم إيبسوم لاتيني للنماذج والتصاميم", icon: "🇬🇧", href: "/tools/lorem-ipsum", cat: "text", keywords: ["lorem", "lorem ipsum", "نص بديل", "placeholder"] },
   { title: "تنظيف النص", desc: "إزالة المسافات والروابط والعلامات", icon: "🧹", href: "/tools/text-cleaner", cat: "text", keywords: ["clean", "تنظيف", "مسافات"] },
   { title: "مقارنة النصوص", desc: "قارن بين نصين واكتشف الفروقات", icon: "⚖️", href: "/tools/text-compare", cat: "text", keywords: ["compare", "مقارنة", "diff"] },
   { title: "كاشف المحتوى AI", desc: "اكتشف إذا كان النص من كتابة بشرية أو AI", icon: "🤖", href: "/tools/ai-content-detector", cat: "text", keywords: ["ai", "ai detector", "chatgpt", "gpt"] },
@@ -87,6 +88,7 @@ const tools = [
   { title: "مولد أرقام عشوائية", desc: "أرقام عشوائية بين نطاق محدد", icon: "🎲", href: "/tools/random-number", cat: "generators", keywords: ["random", "عشوائي", "رقم"] },
   { title: "مولد أسماء", desc: "أسماء عربية وإنجليزية", icon: "👤", href: "/tools/name-generator", cat: "generators", keywords: ["name", "اسم", "names"] },
   { title: "كاتب المقالات AI", desc: "كتابة مقالات متكاملة بالذكاء الاصطناعي", icon: "✍️", href: "/tools/ai-essay-writer", cat: "generators", keywords: ["ai", "مقالات", "essay", "كتابة"] },
+  { title: "صانع التوقيع الإلكتروني", desc: "أنشئ توقيعك بكتابته أو رسمه ونزّله PNG شفاف", icon: "✍️", href: "/tools/signature-maker", cat: "generators", keywords: ["توقيع", "signature", "توقيع الكتروني", "توقيع رقمي"] },
 
   // ===== تطوير ويب =====
   { title: "JSON Formatter", desc: "تنسيق وتجميل والتحقق من JSON", icon: "📋", href: "/tools/json-formatter", cat: "dev", keywords: ["json", "formatter", "format"] },
