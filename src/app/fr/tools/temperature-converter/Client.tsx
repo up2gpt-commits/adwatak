@@ -19,7 +19,7 @@ const relatedTools = [
   {title:"Convertisseur de Couleurs",icon:"🎨",href:"/fr/tools/color-converter"},
   {title:"Convertisseur de Devises",icon:"💱",href:"/fr/tools/currency-converter"},
 ];
-const seo = ["Free Temperature Converter — convert between Celsius, Fahrenheit, and Kelvin instantly. Simple and accurate.", "Perfect for students, scientists, and travelers."];
+const seo = ["Convertisseur de Température Gratuit — convertissez instantanément entre Celsius, Fahrenheit et Kelvin. Simple et précis.", "Parfait pour les étudiants, les scientifiques et les voyageurs."];
 
 function toC(v:number,u:string){if(u==="C")return v;if(u==="F")return(v-32)*5/9;return v-273.15;}
 function fromC(v:number,u:string){if(u==="C")return v;if(u==="F")return v*9/5+32;return v+273.15;}

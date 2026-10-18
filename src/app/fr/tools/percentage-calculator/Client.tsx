@@ -16,7 +16,7 @@ const faqs = [
 ];
 
 const relatedTools = [{title:"Marge Bénéficiaire",icon:"📊",href:"/fr/tools/profit-margin"},{title:"VAT Calculator",icon:"🏛️",href:"/fr/tools/vat-calculator"},{title:"Intérêts Composés",icon:"📈",href:"/fr/tools/compound-interest"},{title:"Calculateur d'IMC",icon:"⚖️",href:"/fr/tools/bmi-calculator"}];
-const seo = ["Free Percentage Calculator — calculate percentage of a number, what percent X is of Y, and percentage increase/decrease. Simple and fast.", "Perfect for students, accountants, and merchants."];
+const seo = ["Calculateur de Pourcentage Gratuit — calculez le pourcentage d'un nombre, le pourcentage que représente X par rapport à Y, ainsi que l'augmentation ou la diminution en pourcentage. Simple et rapide.", "Parfait pour les étudiants, les comptables et les commerçants."];
 
 export default function Client() {
   const [mode,setMode]=useState("percent-of");

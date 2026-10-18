@@ -18,7 +18,7 @@ const relatedTools = [
   {title:"Générateur de Hachage",icon:"#️⃣",href:"/fr/tools/hash-generator"},
   {title:"Encodeur Base64",icon:"🔣",href:"/fr/tools/base64-encoder"},
 ];
-const seo = ["Free Encryption Tool — Caesar Cipher, Base64, Reverse text. Encrypt and decrypt instantly.", "Perfect for basic encryption and educational purposes."];
+const seo = ["Outil de Chiffrement Gratuit — chiffrement César, Base64, inversion de texte. Chiffrez et déchiffrez instantanément.", "Parfait pour le chiffrement de base et à des fins éducatives."];
 
 function caesar(text:string,shift:number,decode:boolean){
   const s=decode?-shift:shift;
