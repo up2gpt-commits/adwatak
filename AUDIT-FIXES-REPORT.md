@@ -269,3 +269,47 @@ Production      https://adawatak-onuw3jslk-up2gpt-8789s-projects.vercel.app
 ## سجل النشر
 - `dpl_DQYvx79LWWfyNU1YA9DnqEva2sF4` → READY (صفحة FR + TR FAQ + أدوات AR)
 - `dpl_8x2L7WmXyxSXDTTSxa2JLPG5bm9k` → READY (إصلاح Breadcrumb الشامل) — `productionUrl: https://adwatak.cloud`
+
+---
+
+## الجولة الرابعة — B3: تعميق المحتوى التركي لأضعف 8 صفحات
+
+النطاق: 8 صفحات أدوات تركية فقط، بلا مساس بالـ widget أو الـ imports أو `metadata`/canonical/hreflang، وبلا `src/proxy.ts` أو AdSense.
+
+### قبل/بعد (قياس حي: تجريد `<script>` ثم قصّ `<body>` ثم عدّ الكلمات)
+| slug | قبل | بعد |
+|---|---:|---:|
+| ai-essay-writer | 401 | 670 |
+| pdf-merger | 409 | 648 |
+| ideal-weight | 440 | 633 |
+| bio-generator | 447 | 613 |
+| temperature-converter | 460 | 651 |
+| css-minifier | 463 | 632 |
+| pixel-converter | 464 | 638 |
+| social-character-counter | 465 | 619 |
+
+**الوسيط التركي لهذه الصفحات الثماني: 638 كلمة** (الحد الأدنى 613 — لا صفحة تحت 600). أُضيف لكل صفحة 150–250 كلمة نثر تركي أصلي إلى مصفوفة النصوص، مع 2–3 أسئلة شائعة جديدة ظاهرة في DOM.
+
+### إصلاحان عرَضيان في نفس الملفات
+- `temperature-converter`: كان المصدر يحتوي كتلة يتيمة `seoContent=[...]` تُطبَع كنص حرفي داخل الصفحة (مؤكَّد من HTML الحيّ) — أُزيلت ووُسّعت المصفوفة الفعلية المستخدمة في `SEOContent`.
+- `css-minifier`: 7 أسئلة FAQ كانت بالإنجليزية على صفحة تركية — تُرجمت إلى التركية مع الإجابات.
+- `ai-essay-writer`: كان يدّعي «لا يُرسَل أي شيء إلى الخادم» وهو غير صحيح (يستدعي `/api/ai-essay-writer`) — صُحّح الادعاء ليكون أمينًا. `pdf-merger` و`bio-generator` و`temperature-converter` و`css-minifier` و`pixel-converter` و`social-character-counter` تُعالَج فعلاً في المتصفح، فبقي ادعاء الخصوصية عليها.
+
+### بوابات التحقق
+```bash
+cd /home/ops123/adwatak
+npx tsc --noEmit          # EXIT=0
+npx next build            # EXIT=0
+python3 scripts/vdeploy.py --skip-build   # "تم النشر ✅"
+```
+
+### أمر القياس الحي (أعاد الأرقام أعلاه)
+```python
+# يجرد <script>/<style> ويقطع <body> ثم يعدّ الكلمات و H1 و FAQPage لكل صفحة من الثماني
+urllib.request.urlopen("https://adwatak.cloud/tr/tools/<slug>?cb=<ts>")
+```
+النتيجة: كل الصفحات الثماني **200**، **H1 واحد**، **FAQPage موجود**، و**600+ كلمة** لكل منها.
+
+### سجل نشر B3
+- `dpl_J3EsbsVa7f1nwty5CTroZjhQdGXB` → READY — `productionUrl: https://adwatak.cloud`
+- دفعة المتابعة (رفع pdf-merger / temperature-converter / css-minifier فوق 600) → READY كذلك، وأعيد القياس الحي فطابقت الأرقام أعلاه.
