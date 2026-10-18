@@ -83,3 +83,117 @@ curl -sL https://adwatak.cloud/category/converters | grep -o '@type":"FAQPage"' 
 - **لم يُلمس منطق كشف اللغة في `src/proxy.ts`** (حِمل حرج للتوجيه/hreflang).
 - صفحات قانونية/اتصال/about رقيقة بحكم طبيعتها — تُركت دون حشو.
 - `blog-extra.ts` قوالب RTL — تُركت بلا حشو.
+
+---
+
+# الجولة الثانية (Round 2)
+
+**التاريخ:** 2026-10-18 · **الالتزام:** `fae05b3` · **النشر:** Vercel production `dpl_3Bgksz52HNZM7p5KK5eGrUV9Epw1` → `https://adwatak.cloud` (READY).
+أُغلقت البنود المتبقية من الجولة الأولى: عنصر AdSense المحقون قبل الموافقة، وإثراء صفحات about/contact في اللغات الخمس.
+
+## البند A — إزالة محمّل AdSense السابق للموافقة
+
+`src/app/layout.tsx` كان يحقن `pagead2.googlesyndication.com/.../adsbygoogle.js?client=ca-pub-…`.
+وفق قواعد `seo-audit-repair` (Step 2: Remove Premature AdSense Code) لا يجوز وجود كود الإعلانات قبل الموافقة.
+
+- استُبدل وسم `<script async src=…adsbygoogle.js…></script>` بتعليق JSX واضح لموضع إعادة الإضافة:
+  `{/* Google AdSense — removed pending approval; re-add after AdSense approves the site */}`
+- **لم يُمَس سكربت Google Analytics** ولا أي شيء آخر في الـlayout.
+- دليل حي (على الصفحات العشر المُثراة + عيّنة أدوات/مدونة/فئة): `adsbygoogle` = **0**، و`pagead2` = **0** في كل الصفحات المفحوصة.
+
+## البند B — إثراء صفحات about/contact (5 لغات = 10 صفحات)
+
+أُعيد كتابة المحتوى بعربية فصحى وأصلية في كل لغة (لا ترجمة آلية، لا حشو، لا تكرار فقرات بين اللغات، ولا حقائق ملفّقة — لا عناوين/هواتف/أعداد فريق/تواريخ/أرقام مستخدمين).
+
+**صفحات About:** تعريف أدواتك، لمن وُجّهت، لماذا بُنيت، الفئات السبع (حاسبات/محوّلات/يومية/إسلامية/نصوص/مولّدات/مطوّرين)، كيف تعمل الأدوات وكيف تُصان الخصوصية (تنفيذ داخل المتصفح، والطلب وحده للأدوات التي تحتاج بيانات لحظية)، الإبلاغ عن الأخطاء واقتراح الأدوات، + FAQ مرئي (4 أسئلة) مع `FAQPage` schema.
+
+**صفحات Contact:** وسائل الوصول، وقت الرد، ما يجب تضمينه في بلاغ الخطأ، إرشادات اقتراح الأدوات، استفسارات الإعلان/الشراكة، + FAQ مرئي (5 أسئلة) مع `FAQPage` schema، مع الإبقاء على نموذج المراسلة.
+
+### أعداد الكلمات قبل/بعد (زحف حي، بعد إزالة `<script>` واقتصاص `<body>`)
+
+| الصفحة | قبل | بعد |
+|---|---:|---:|
+| `/about` | 330 | **747** |
+| `/contact` | 290 | **552** |
+| `/en/about` | 355 | **920** |
+| `/en/contact` | 336 | **714** |
+| `/tr/about` | 325 | **744** |
+| `/tr/contact` | 298 | **538** |
+| `/id/about` | 350 | **834** |
+| `/id/contact` | 308 | **617** |
+| `/fr/about` | 429 | **1034** |
+| `/fr/contact` | 349 | **735** |
+
+(«قبل» من زحف `/tmp/audit_done.json` قبل التغيير، «بعد» من زحف حي على النطاق بعد النشر. كل الصفحات العشر تجاوزت عتبة 500 كلمة.)
+
+## أدلة التحقق الحية (فعليًا)
+
+### 1) غياب `adsbygoogle` في كل أنحاء الموقع
+```bash
+curl -sL https://adwatak.cloud/en | grep -c adsbygoogle          # 0
+for u in /about /contact /en/about /en/contact /tr/about /tr/contact \
+         /id/about /id/contact /fr/about /fr/contact; do
+  echo "$u $(curl -sL https://adwatak.cloud$u | grep -c adsbygoogle)"
+done   # كلها 0
+# عيّنة أدوات/مدونة/فئة:
+#   /en/tools/age-calculator  → adsbygoogle=0  pagead2=0
+#   /tr/tools/zakat-calculator→ adsbygoogle=0  pagead2=0
+#   /tools/qr-generator       → adsbygoogle=0  pagead2=0
+#   /en/blog                  → adsbygoogle=0  pagead2=0
+#   /category/calculators     → adsbygoogle=0  pagead2=0
+```
+
+### 2) عتبة الكلمات + سلامة canonical/TITLE/H1/FAQPage (كود HTTP)
+```text
+page           code words H1 FAQ BC ads canon
+/               200  1212  1   0  0   0 https://adwatak.cloud
+/about          200   747  1   1  1   0 https://adwatak.cloud/about
+/contact        200   552  1   1  1   0 https://adwatak.cloud/contact
+/en/about       200   920  1   1  1   0 https://adwatak.cloud/en/about
+/en/contact     200   714  1   1  1   0 https://adwatak.cloud/en/contact
+/tr/about       200   744  1   1  1   0 https://adwatak.cloud/tr/about
+/tr/contact     200   538  1   1  1   0 https://adwatak.cloud/tr/contact
+/id/about       200   834  1   1  1   0 https://adwatak.cloud/id/about
+/id/contact     200   617  1   1  1   0 https://adwatak.cloud/id/contact
+/fr/about       200  1034  1   1  1   0 https://adwatak.cloud/fr/about
+/fr/contact     200   735  1   1  1   0 https://adwatak.cloud/fr/contact
+ALL LIVE CHECKS PASS: True
+```
+- لا صفحة أعادت غير **200**؛ H1 واحد لكل صفحة؛ `BreadcrumbList` واحد؛ `FAQPage` واحد على كل صفحة من العشر.
+- hreflang (6 بدائل لكل صفحة) والعناوين الحالية باقية كما هي دون مساس (لم تُغيَّر حقول `metadata`).
+
+### 3) سطر إخراج النشر (Vercel)
+```text
+Build Completed in /vercel/output [3m]
+Production      https://adawatak-onuw3jslk-up2gpt-8789s-projects.vercel.app
+▲ Aliased         https://adwatak.cloud
+  "productionUrl": "https://adwatak.cloud",
+  "readyState": "READY",
+  "target": "production"
+تم النشر ✅
+```
+
+### 4) بوابات ما قبل النشر
+`npx tsc --noEmit` (نجاح، بلا مخرجات) · `npx next build` (نجاح) · قياس محلي على `next start` قبل النشر أثبت العشر صفحات ≥ 500 كلمة (538–1034).
+
+## قائمة جاهزية AdSense المُحدَّثة
+
+| # | البند | الحالة |
+|---|---|---|
+| 1 | صفحات الخصوصية + الشروط + الاتصال في كل اللغات (+ ذكر كوكيز AdSense في الخصوصية) | ✅ (الجولة 1) |
+| 2 | **إزالة كود AdSense المحقون قبل الموافقة** | ✅ **تم هذه الجولة** (`adsbygoogle`=0 في كل الصفحات) |
+| 3 | عمق محتوى صفحات الأدوات (500+ كلمة) + إثراء about/contact | ✅ (الجولة 1 + هذه الجولة) |
+| 4 | إزالة صفحات «قريبًا» من خريطة الموقع | ✅ (الجولة 1) |
+| 5 | روابط الاتصال تشير لصفحات حقيقية | ✅ (الجولة 1) |
+| 6 | `aggregateRating` مُلفّق | ✅ مُزال بالكامل (الجولة 1) |
+
+## ما تبقّى يحتاج إجراءً في لوحة AdSense (لا كود)
+1. **الانتظار 24–48 ساعة** حتى يُعيد Googlebot الزحف إلى `adwatak.cloud`.
+2. فتح لوحة AdSense في **Chrome** (لا متصفح يحجب الإعلانات) → Sites → `adwatak.cloud`.
+3. تأكيد «لقد أصلحت المشاكل» ثم **Request Review**. المدة المتوقعة للمراجعة اليدوية: 2–4 أسابيع.
+4. **لا تُعِد إضافة وسم AdSense** إلى `src/app/layout.tsx` إلا بعد الموافقة (موضع التعليق محجوز لذلك).
+
+## ما لم يُغيَّر عن قصد (الجولة 2)
+- منطق `src/proxy.ts` لم يُمَس. سكربت Google Analytics لم يُمَس.
+- صفحات الخصوصية/الشروط (boilerplate) تُركت دون حشو.
+- حقول `metadata` (العنوان/الوصف/canonical/hreflang) للصفحات العشر تُركت كما ضُبطت في الجولة 1.
