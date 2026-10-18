@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Politique de Confidentialité — Protection des Données",
+  title: "Politique de Confidentialité",
   description:
     "Politique de confidentialité d'Adwatak — comment nous traitons vos données, les informations que nous collectons et vos droits en tant qu'utilisateur.",
   alternates: {

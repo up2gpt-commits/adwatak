@@ -168,6 +168,12 @@ export default function IslamicCategory() {
         ))}
       </div>
 
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "12px" }}>Ücretsiz İslami Araçlar</h2>
+        <p style={{ fontSize: "0.95rem", color: "#475569", lineHeight: 1.7, marginBottom: "12px" }}>İbadet ve günlük planlama için pratik araçlar: Islamic Inheritance Calculator miras paylarını hesaplar, Zakat Calculator nisap üzerinden zekât tutarını bulur, Hijri Converter tarihleri çevirir, Age Calculator yaşı gün ve saatle verir, Qibla Direction ve Qibla Camera kıble yönünü gösterir.</p>
+        <p style={{ fontSize: "0.95rem", color: "#475569", lineHeight: 1.7 }}>Namaz ve ibadet takibi kolaylaşır: Prayer Times bulunduğunuz konuma göre vakitleri listeler, Tasbeeh Counter zikir sayısını kaydeder, Umrah Calculator umre masraflarını tahmin eder. Tüm araçlar mobil uyumlu ve ücretsizdir; kurulum veya üyelik gerekmez.</p>
+      </div>
+
     </div>
   );
 }

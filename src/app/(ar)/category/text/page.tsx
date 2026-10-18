@@ -131,6 +131,12 @@ export default function TextCategory() {
         ))}
       </div>
 
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-3">أدوات النصوص والكتابة المجانية</h2>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">حسّن كتابتك العربية والإنجليزية عبر Word Counter لعدّ الكلمات والحروف، وText Case Converter لتغيير حالة الأحرف، وNumbers to Words لتحويل الأرقام إلى كلمات، وArabic Lorem Ipsum لتوليد نص تجريبي عربي مناسب للتصميم. أدوات خفيفة تعمل فوراً على المتصفح.</p>
+        <p className="text-sm text-gray-600 leading-relaxed">نظّف وقارن وراجع نصوصك: Text Cleaner يزيل المسافات والرموز الزائدة، وText Compare يبرز الفروق بين نسختين، وPlagiarism Checker يكشف التشابه، وGrammar Checker يصحح الأخطاء، وParaphrasing Tool يعيد الصياغة. مناسبة للطلاب والكتّاب والمحررين.</p>
+      </div>
+
     </div>
   );
 }

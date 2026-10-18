@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Conditions d'Utilisation — Règles d'Usage des Outils",
+  title: "Conditions d'Utilisation des Outils",
   description:
     "Conditions générales d'utilisation de la plateforme Adwatak — veuillez lire ces conditions avant d'utiliser notre site.",
   alternates: {

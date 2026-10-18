@@ -131,6 +131,12 @@ export default function GeneratorsCategory() {
         ))}
       </div>
 
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-3">مولدات مجانية للروابط والرموز والملفات</h2>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">أنشئ ما تحتاجه فوراً: QR Code Generator لروابط وبيانات، وWhatsApp Link لرابط محادثة مباشر، وPassword Generator لكلمات مرور قوية، وInvoice Generator لفواتير جاهزة للطباعة، وRandom Number Generator للاختيار العشوائي، وName Generator لأسماء مبتكرة، وBarcode Generator لأكواد المنتجات.</p>
+        <p className="text-sm text-gray-600 leading-relaxed">أكمل سير عملك بأدوات قراءة وكتابة: استخدم QR Code Reader لفك رموز الصور المرفوعة، وAI Essay Writer لصياغة مسودات مقالات منظمة حسب العنوان والنقاط. كل المولدات تعمل مباشرة في المتصفح دون تثبيت برامج أو إنشاء حساب.</p>
+      </div>
+
     </div>
   );
 }

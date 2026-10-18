@@ -117,6 +117,12 @@ export default function ConvertersCategory() {
         ))}
       </div>
 
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-3">محولات الملفات والوحدات المجانية عبر الإنترنت</h2>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">استخدم محولات مجانية تعمل داخل المتصفح دون تسجيل: ادمج ملفات PDF متعددة في ملف واحد عبر PDF Merger، وحوّل صور JPG وPNG إلى PDF منظمة عبر Image to PDF، ثم بدّل بين وحدات الطول والوزن والمساحة باستخدام Unit Converter. جميع الأدوات سريعة وتحافظ على جودة ملفاتك.</p>
+        <p className="text-sm text-gray-600 leading-relaxed">لتحويلات يومية دقيقة جرّب Color Converter لتحويل أكواد HEX وRGB وHSL، وHijri ↔ Gregorian Converter للتواريخ الهجرية والميلادية، وCurrency Converter لأسعار العملات، وPixel Converter لأبعاد الشاشات، وTemperature Converter بين مئوية وفهرنهايت، وTimezone Converter لفرق التوقيت بين المدن.</p>
+      </div>
+
     </div>
   );
 }

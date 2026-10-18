@@ -27,6 +27,27 @@ export default function ContactPage() {
       { "@type": "ListItem", "position": 2, "name": "اتصل بنا", "item": "https://adwatak.cloud/contact" },
     ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "ما مدى سرعة ردكم؟",
+        acceptedAnswer: { "@type": "Answer", text: "نرد عادةً خلال 24 إلى 48 ساعة في أيام العمل. قد تستغرق الطلبات المعقدة وقتًا أطول قليلًا، لكننا نقرأ كل رسالة ونرد عليها." },
+      },
+      {
+        "@type": "Question",
+        name: "كيف أبلغ عن خطأ؟",
+        acceptedAnswer: { "@type": "Answer", text: "أرسل نموذج الاتصال مع اسم الأداة ووصف المشكلة ولقطات شاشة إن أمكن. اذكر المتصفح والجهاز، وسنحقق في الأمر في أقرب وقت." },
+      },
+      {
+        "@type": "Question",
+        name: "كيف أقترح أداة جديدة أو أعلن معكم؟",
+        acceptedAnswer: { "@type": "Answer", text: "استخدم نموذج الاتصال واختر موضوع الاقتراح أو الإعلان. اشرح فكرتك أو متطلباتك بإيجاز، وسيتواصل معك فريقنا بالتفاصيل." },
+      },
+    ],
+  };
   return (
     <div className="max-w-4xl mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -37,6 +58,10 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="bg-white rounded-2xl p-8 border border-gray-100 mb-6 shadow-sm">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">اتصل بنا</h1>
@@ -179,6 +204,20 @@ export default function ContactPage() {
             </form>
           </div>
         </div>
+      </div>
+
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6 mb-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">الأسئلة الشائعة</h2>
+        {[
+          { q: "ما مدى سرعة ردكم؟", a: "نرد عادةً خلال 24 إلى 48 ساعة في أيام العمل. قد تستغرق الطلبات المعقدة وقتًا أطول قليلًا، لكننا نقرأ كل رسالة ونرد عليها." },
+          { q: "كيف أبلغ عن خطأ؟", a: "أرسل نموذج الاتصال مع اسم الأداة ووصف المشكلة ولقطات شاشة إن أمكن. اذكر المتصفح والجهاز، وسنحقق في الأمر في أقرب وقت." },
+          { q: "كيف أقترح أداة جديدة أو أعلن معكم؟", a: "استخدم نموذج الاتصال واختر موضوع الاقتراح أو الإعلان. اشرح فكرتك أو متطلباتك بإيجاز، وسيتواصل معك فريقنا بالتفاصيل." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
       </div>
 
       <div className="text-center mt-8">

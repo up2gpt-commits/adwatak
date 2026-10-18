@@ -27,6 +27,27 @@ export default function ContactPage() {
       { "@type": "ListItem", "position": 2, "name": "İletişim", "item": "https://adwatak.cloud/tr/contact" },
     ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Ne kadar hızlı yanıt veriyorsunuz?",
+        acceptedAnswer: { "@type": "Answer", text: "İş günlerinde genellikle 24 ila 48 saat içinde yanıt veriyoruz. Karmaşık talepler biraz daha uzun sürebilir, ancak her mesaj ekibimiz tarafından okunur ve yanıtlanır." },
+      },
+      {
+        "@type": "Question",
+        name: "Bir hatayı nasıl bildirebilirim?",
+        acceptedAnswer: { "@type": "Answer", text: "İletişim formunu kullanın; araç adını, sorunun açıklamasını ve mümkünse ekran görüntülerini ekleyin. Tarayıcınızı ve cihazınızı belirtin, hızlıca inceleyelim." },
+      },
+      {
+        "@type": "Question",
+        name: "Yeni bir araç nasıl önerebilirim veya reklam verebilirim?",
+        acceptedAnswer: { "@type": "Answer", text: "İletişim formundan mesaj gönderin ve konu olarak öneri veya reklamı seçin. Fikrinizi ya da gereksinimlerinizi kısaca açıklayın, ekibimiz sizinle iletişime geçsin." },
+      },
+    ],
+  };
   return (
     <div className="max-w-4xl mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -37,6 +58,10 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="bg-white rounded-2xl p-8 border border-gray-100 mb-6 shadow-sm">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">İletişim</h1>
@@ -111,6 +136,20 @@ export default function ContactPage() {
             </form>
           </div>
         </div>
+      </div>
+
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6 mb-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "Ne kadar hızlı yanıt veriyorsunuz?", a: "İş günlerinde genellikle 24 ila 48 saat içinde yanıt veriyoruz. Karmaşık talepler biraz daha uzun sürebilir, ancak her mesaj ekibimiz tarafından okunur ve yanıtlanır." },
+          { q: "Bir hatayı nasıl bildirebilirim?", a: "İletişim formunu kullanın; araç adını, sorunun açıklamasını ve mümkünse ekran görüntülerini ekleyin. Tarayıcınızı ve cihazınızı belirtin, hızlıca inceleyelim." },
+          { q: "Yeni bir araç nasıl önerebilirim veya reklam verebilirim?", a: "İletişim formundan mesaj gönderin ve konu olarak öneri veya reklamı seçin. Fikrinizi ya da gereksinimlerinizi kısaca açıklayın, ekibimiz sizinle iletişime geçsin." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
       </div>
 
       <div className="text-center mt-8">

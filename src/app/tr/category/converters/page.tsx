@@ -168,6 +168,12 @@ export default function ConvertersCategory() {
         ))}
       </div>
 
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "12px" }}>Ücretsiz Dosya ve Birim Dönüştürücüler</h2>
+        <p style={{ fontSize: "0.95rem", color: "#475569", lineHeight: 1.7, marginBottom: "12px" }}>Tarayıcıda kayıt olmadan çalışan ücretsiz dönüştürücüler: PDF Merger ile birden fazla PDF'yi tek dosyada birleştirin, Image to PDF ile JPG ve PNG görsellerini düzenli PDF'e çevirin, Unit Converter ile uzunluk, ağırlık ve alan birimlerini anında dönüştürün. Hızlı ve kalite kaybı olmadan çalışır.</p>
+        <p style={{ fontSize: "0.95rem", color: "#475569", lineHeight: 1.7 }}>Günlük dönüşümler için Color Converter HEX, RGB ve HSL kodlarını çevirir; Hijri ↔ Gregorian Converter hicri ve miladi tarihleri eşler; Currency Converter döviz kurlarını gösterir; Pixel Converter ekran ölçülerini hesaplar; Temperature Converter sıcaklık birimlerini, Timezone Converter ise şehirler arası saat farkını verir.</p>
+      </div>
+
     </div>
   );
 }

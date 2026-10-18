@@ -27,6 +27,27 @@ export default function ContactPage() {
       { "@type": "ListItem", "position": 2, "name": "Contactez-nous", "item": "https://adwatak.cloud/fr/contact" },
     ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Quel est votre délai de réponse ?",
+        acceptedAnswer: { "@type": "Answer", text: "Nous répondons généralement sous 24 à 48 heures les jours ouvrés. Les demandes complexes peuvent prendre un peu plus de temps, mais chaque message est lu et traité par notre équipe." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment signaler un bug ?",
+        acceptedAnswer: { "@type": "Answer", text: "Utilisez le formulaire de contact en indiquant le nom de l'outil, une description du problème et des captures d'écran si possible. Précisez votre navigateur et votre appareil pour nous aider." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment suggérer un nouvel outil ou faire de la publicité ?",
+        acceptedAnswer: { "@type": "Answer", text: "Envoyez-nous un message via le formulaire de contact en choisissant le sujet suggestion ou publicité. Décrivez brièvement votre idée ou vos besoins, et notre équipe vous répondra." },
+      },
+    ],
+  };
   return (
     <div className="max-w-4xl mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -37,6 +58,10 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="bg-white rounded-2xl p-8 border border-gray-100 mb-6 shadow-sm">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Contactez-nous</h1>
@@ -110,6 +135,20 @@ export default function ContactPage() {
             </form>
           </div>
         </div>
+      </div>
+
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6 mb-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">Questions Fréquentes</h2>
+        {[
+          { q: "Quel est votre délai de réponse ?", a: "Nous répondons généralement sous 24 à 48 heures les jours ouvrés. Les demandes complexes peuvent prendre un peu plus de temps, mais chaque message est lu et traité par notre équipe." },
+          { q: "Comment signaler un bug ?", a: "Utilisez le formulaire de contact en indiquant le nom de l'outil, une description du problème et des captures d'écran si possible. Précisez votre navigateur et votre appareil pour nous aider." },
+          { q: "Comment suggérer un nouvel outil ou faire de la publicité ?", a: "Envoyez-nous un message via le formulaire de contact en choisissant le sujet suggestion ou publicité. Décrivez brièvement votre idée ou vos besoins, et notre équipe vous répondra." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
       </div>
 
       <div className="text-center mt-8">
