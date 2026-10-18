@@ -205,13 +205,7 @@ export default function Client() {
         )}
       </div>
 
-      const seoContent=[
-  "Calculate fidyah for missed Ramadan fasts.",
-  "Determine kaffarah amounts easily.",
-  "Based on Islamic rulings and local prices.",
-  "Fulfill your religious obligations accurately.",
-  "Ücretsiz online fidye ve keffaret hesaplama aracı."
-];
+      
 
       <SEOContent content={[
         "Fidye ve Kaffarat Hesaplama — Yemin, Ramazan ilişkisi, Zıhır kaffaratı ve oruç fidyesini hesaplayın.",

@@ -59,13 +59,7 @@ export default function Client(){
         </div>
       </div>
     </div>
-    const seoContent=[
-  "تحويل من سيلسيوس إلى فهرنهايت وكلفن.",
-  "تحويلات فورية لوحدات درجة الحرارة.",
-  "نتائج دقيقة للعلوم والطهي.",
-  "التبديل بين °C و °F و K بسهولة.",
-  "أداة مجانية لتحويل درجة الحرارة عبر الإنترنت.",
-];
+    
 
       <SEOContent content={seo} lang="ar"/>
     <FAQSection faqs={faqs} lang="ar"/>

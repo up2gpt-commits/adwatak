@@ -89,13 +89,7 @@ export default function Client(){
         </div>
       </div>
     </div>
-    const seoContent=[
-  "Convert Celsius to Fahrenheit and Kelvin.",
-  "Instant temperature unit conversions.",
-  "Accurate results for science and cooking.",
-  "Switch between °C, °F, K with ease.",
-  "Free online temperature converter tool.",
-];
+    
 
       <SEOContent content={seo} lang="en"/>
     <FAQSection faqs={faqs} lang="en"/>

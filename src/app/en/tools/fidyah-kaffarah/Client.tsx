@@ -205,13 +205,7 @@ export default function Client() {
         )}
       </div>
 
-      const seoContent=[
-  "Calculate fidyah for missed Ramadan fasts.",
-  "Determine kaffarah amounts easily.",
-  "Based on Islamic rulings and local prices.",
-  "Fulfill your religious obligations accurately.",
-  "Free online fidyah and kaffarah calculator.",
-];
+      
 
       <SEOContent content={[
         "Fidyah & Kaffarah Calculator — Calculate Kaffarah for oath, Ramadan intercourse, Zhihar, and Fidyah for fasting.",

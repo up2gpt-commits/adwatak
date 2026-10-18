@@ -325,13 +325,7 @@ export default function Client() {
         )}
       </div>
 
-      const seoContent=[
-  "Şehriniz için doğru namaz vakitlerini alın.",
-  "Ezan hatırlatıcılarıyla günlük namaz programı.",
-  "Dünya çapında ayarlanabilir hesaplama yöntemleri.",
-  "Sabah, öğle, ikindi, akşam, yatsıyı asla kaçırmayın.",
-  "Ücretsiz çevrimiçi İslami namaz vakitleri aracı.",
-];
+      
 
       <SEOContent content={[
         "Konumunuzun namaz vakitleri — harici API'siz matematiksel hesaplama.",
