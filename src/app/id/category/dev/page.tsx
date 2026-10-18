@@ -42,6 +42,32 @@ export default function DevCategory() {
       url: `https://adwatak.cloud${t.href}`,
     })),
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Bagaimana cara memakai JSON Formatter di Developer Tools?",
+        acceptedAnswer: { "@type": "Answer", text: "Tempel atau unggah JSON; alat memvalidasi sintaks lalu merapikannya dengan indentasi 2 atau 4 spasi. Batas ukuran biasanya beberapa megabita. Kesalahan menampilkan baris dan kolom persisnya, sehingga koma berlebih atau tanda kutip hilang terdeteksi sebelum data masuk ke aplikasi." },
+      },
+      {
+        "@type": "Question",
+        name: "Apa beda Base64 dan Hash Generator?",
+        acceptedAnswer: { "@type": "Answer", text: "Base64 adalah pengodean bolak-balik yang mengubah teks menjadi ASCII aman untuk transfer dan menambah ukuran sekitar 33%. Hash Generator menghasilkan digest satu arah MD5, SHA-1, atau SHA-256 yang tak bisa dibalik. Gunakan hash untuk memverifikasi integritas, jangan Base64 untuk keamanan." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana CSS Minifier memperkecil ukuran stylesheet?",
+        acceptedAnswer: { "@type": "Answer", text: "Alat menghapus komentar, spasi, dan baris baru serta memendekkan nilai, biasanya memangkas 20–40% ukuran file. Setelah minifikasi, pastikan aturan masih valid karena menghapus spasi penting bisa merusak ekspresi calc() atau selektor turunan. Selalu simpan sumber asli untuk diedit." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana IP Lookup dan SEO Audit membantu situs saya?",
+        acceptedAnswer: { "@type": "Answer", text: "IP Lookup menampilkan negara, ISP, dan perkiraan koordinat untuk alamat IPv4 atau IPv6, berguna mendiagnosis pemblokiran geografis. SEO Audit memeriksa judul, meta description, tag H1, robots.txt, dan tautan, lalu memberi perbaikan konkret untuk meningkatkan perayapan dan peringkat pencarian." },
+      },
+    ],
+  };
   return (
     <div className="max-w-[900px] mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -51,6 +77,10 @@ export default function DevCategory() {
       </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
         <a href="/id" className="text-blue-600 no-underline">Beranda</a>
         <span>›</span>
@@ -92,6 +122,21 @@ export default function DevCategory() {
       <div className="text-center mt-8">
         <a href="/id" className="text-blue-600 no-underline font-semibold">← Kembali ke semua alat</a>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Pertanyaan Umum</h2>
+        {[
+          { q: "Bagaimana cara memakai JSON Formatter di Developer Tools?", a: "Tempel atau unggah JSON; alat memvalidasi sintaks lalu merapikannya dengan indentasi 2 atau 4 spasi. Batas ukuran biasanya beberapa megabita. Kesalahan menampilkan baris dan kolom persisnya, sehingga koma berlebih atau tanda kutip hilang terdeteksi sebelum data masuk ke aplikasi." },
+          { q: "Apa beda Base64 dan Hash Generator?", a: "Base64 adalah pengodean bolak-balik yang mengubah teks menjadi ASCII aman untuk transfer dan menambah ukuran sekitar 33%. Hash Generator menghasilkan digest satu arah MD5, SHA-1, atau SHA-256 yang tak bisa dibalik. Gunakan hash untuk memverifikasi integritas, jangan Base64 untuk keamanan." },
+          { q: "Bagaimana CSS Minifier memperkecil ukuran stylesheet?", a: "Alat menghapus komentar, spasi, dan baris baru serta memendekkan nilai, biasanya memangkas 20–40% ukuran file. Setelah minifikasi, pastikan aturan masih valid karena menghapus spasi penting bisa merusak ekspresi calc() atau selektor turunan. Selalu simpan sumber asli untuk diedit." },
+          { q: "Bagaimana IP Lookup dan SEO Audit membantu situs saya?", a: "IP Lookup menampilkan negara, ISP, dan perkiraan koordinat untuk alamat IPv4 atau IPv6, berguna mendiagnosis pemblokiran geografis. SEO Audit memeriksa judul, meta description, tag H1, robots.txt, dan tautan, lalu memberi perbaikan konkret untuk meningkatkan perayapan dan peringkat pencarian." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -111,6 +111,32 @@ export default function CalculatorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "كيف أحسب القسط الشهري للقرض العقاري؟",
+        acceptedAnswer: { "@type": "Answer", text: "استخدم حاسبة القرض العقاري: أدخل سعر العقار، الدفعة الأولى، نسبة الفائدة، ومدة القرض. ستحصل على القسط الشهري وإجمالي الفائدة وجدول الاستفلال السنوي." },
+      },
+      {
+        "@type": "Question",
+        name: "ما الفرق بين EMI والفائدة البسيطة؟",
+        acceptedAnswer: { "@type": "Answer", text: "EMI (القسط الشهري الثابت) يبقى ثابتاً لكن نسبة الأصل vs الفائدة تتغير كل شهر. الفائدة البسيطة تُحسب على المبلغ الأصلي فقط." },
+      },
+      {
+        "@type": "Question",
+        name: "كيف أحسب هامش الربح؟",
+        acceptedAnswer: { "@type": "Answer", text: "هامش الربح = (سعر البيع - التكلفة) ÷ سعر البيع × 100. مثال: تكلفة 80 ريال، بيع 100 ريال = هامش ربح 20٪." },
+      },
+      {
+        "@type": "Question",
+        name: "ما نسبة الضريبة المضافة في السعودية؟",
+        acceptedAnswer: { "@type": "Answer", text: "15٪ في السعودية، 5٪ في الإمارات. استخدم حاسبة VAT لحسابها تلقائياً." },
+      },
+    ],
+  };
   return (
     <div className="max-w-[900px] mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -125,6 +151,10 @@ export default function CalculatorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
         <a href="/" className="text-blue-600 no-underline">الرئيسية</a>
@@ -171,6 +201,21 @@ export default function CalculatorsCategory() {
       <div className="text-center mt-8">
         <a href="/" className="text-blue-600 no-underline font-semibold">← العودة لكل الأدوات</a>
       </div>
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">أسئلة شائعة</h2>
+        {[
+          { q: "كيف أحسب القسط الشهري للقرض العقاري؟", a: "استخدم حاسبة القرض العقاري: أدخل سعر العقار، الدفعة الأولى، نسبة الفائدة، ومدة القرض. ستحصل على القسط الشهري وإجمالي الفائدة وجدول الاستفلال السنوي." },
+          { q: "ما الفرق بين EMI والفائدة البسيطة؟", a: "EMI (القسط الشهري الثابت) يبقى ثابتاً لكن نسبة الأصل vs الفائدة تتغير كل شهر. الفائدة البسيطة تُحسب على المبلغ الأصلي فقط." },
+          { q: "كيف أحسب هامش الربح؟", a: "هامش الربح = (سعر البيع - التكلفة) ÷ سعر البيع × 100. مثال: تكلفة 80 ريال، بيع 100 ريال = هامش ربح 20٪." },
+          { q: "ما نسبة الضريبة المضافة في السعودية؟", a: "15٪ في السعودية، 5٪ في الإمارات. استخدم حاسبة VAT لحسابها تلقائياً." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

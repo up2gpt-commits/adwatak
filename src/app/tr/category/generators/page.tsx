@@ -107,6 +107,32 @@ export default function GeneratorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Şifre oluşturucu gerçekten güvenli mi ve kaç karakter kullanmalıyım?",
+        acceptedAnswer: { "@type": "Answer", text: "Tamamen tarayıcınızda çalışır, hiçbir veri sunucuya gönderilmez. Harf, rakam ve simge karışımıyla en az 16 karakter kullanın: arama uzayı yaklaşık 94^16 olur ve saniyede milyarlarca denemede bile kaba kuvvet saldırısı pratikte imkânsızlaşır." },
+      },
+      {
+        "@type": "Question",
+        name: "QR Kod Okuyucu en fazla hangi dosya boyutunu kabul eder?",
+        acceptedAnswer: { "@type": "Answer", text: "Ücretsiz okuyucuların çoğu PNG, JPG veya WEBP formatında 5–10 MB'a kadar görselleri kabul eder. Güvenilir okuma için kod görselin en az %60'ını kaplamalı ve ışık eşit olmalı; düşük kontrast ve bulanıklık başarısızlığın ana nedenidir." },
+      },
+      {
+        "@type": "Question",
+        name: "Fatura Oluşturucu PDF'yi nasıl üretiyor, verilerim gizli mi?",
+        acceptedAnswer: { "@type": "Answer", text: "PDF tarayıcıda JavaScript ile oluşturulup doğrudan cihazınıza indirilir; müşteri bilgileri sunucuya gitmez. Benzersiz fatura numarası, vade tarihi ve vergi oranı (ör. %20) ekleyin ve yerel bir kopya saklayın; tarayıcı verisi silinirse taslak kaybolur." },
+      },
+      {
+        "@type": "Question",
+        name: "Rastgele Sayı Üretici belirli bir aralıkta tekrarsız sayı üretebilir mi?",
+        acceptedAnswer: { "@type": "Answer", text: "Evet, tekrarsız modu açın, aralığı (ör. 1–100) ve adedi girin. Üretici adil dağılım için crypto.getRandomValues kullanır ve adet aralık boyutunu aşamaz; yani 1–100 aralığından en fazla 100 sayı isteyebilirsiniz." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -121,6 +147,10 @@ export default function GeneratorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🔳 Oluşturucular</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz oluşturucular: QR kod, barkod, şifre, fatura, isim</p>
@@ -137,6 +167,21 @@ export default function GeneratorsCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tüm hesaplamalar tarayıcınızda yapılır. Hiçbir veri sunucuya gönderilmez. <a href="/tr" style={{ color: "#2563eb" }}>← Ana Sayfa</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "Şifre oluşturucu gerçekten güvenli mi ve kaç karakter kullanmalıyım?", a: "Tamamen tarayıcınızda çalışır, hiçbir veri sunucuya gönderilmez. Harf, rakam ve simge karışımıyla en az 16 karakter kullanın: arama uzayı yaklaşık 94^16 olur ve saniyede milyarlarca denemede bile kaba kuvvet saldırısı pratikte imkânsızlaşır." },
+          { q: "QR Kod Okuyucu en fazla hangi dosya boyutunu kabul eder?", a: "Ücretsiz okuyucuların çoğu PNG, JPG veya WEBP formatında 5–10 MB'a kadar görselleri kabul eder. Güvenilir okuma için kod görselin en az %60'ını kaplamalı ve ışık eşit olmalı; düşük kontrast ve bulanıklık başarısızlığın ana nedenidir." },
+          { q: "Fatura Oluşturucu PDF'yi nasıl üretiyor, verilerim gizli mi?", a: "PDF tarayıcıda JavaScript ile oluşturulup doğrudan cihazınıza indirilir; müşteri bilgileri sunucuya gitmez. Benzersiz fatura numarası, vade tarihi ve vergi oranı (ör. %20) ekleyin ve yerel bir kopya saklayın; tarayıcı verisi silinirse taslak kaybolur." },
+          { q: "Rastgele Sayı Üretici belirli bir aralıkta tekrarsız sayı üretebilir mi?", a: "Evet, tekrarsız modu açın, aralığı (ör. 1–100) ve adedi girin. Üretici adil dağılım için crypto.getRandomValues kullanır ve adet aralık boyutunu aşamaz; yani 1–100 aralığından en fazla 100 sayı isteyebilirsiniz." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -197,6 +197,32 @@ export default function DailyCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Les outils PDF et image sont-ils gratuits, et quelles sont les limites d'utilisation ?",
+        acceptedAnswer: { "@type": "Answer", text: "Oui, tous les outils PDF et image sont gratuits sans inscription. La limite de taille de fichier est généralement de 20 Mo ; les fichiers sont traités sur le serveur et supprimés automatiquement après une heure. Le convertisseur Word en PDF préserve la mise en forme et les polices arabes." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment le BMI est-il calculé, et convient-il aux sportifs ?",
+        acceptedAnswer: { "@type": "Answer", text: "Le BMI se calcule en divisant le poids en kilogrammes par la taille en mètres au carré (BMI = kg/m²). Plages : moins de 18,5 insuffisance, 18,5-24,9 normal, 25-29,9 surpoids, 30+ obésité. Il n'est pas fiable pour les sportifs musclés car il ne distingue pas muscle et graisse." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment fonctionne le suppresseur de silence vidéo, et quels formats sont pris en charge ?",
+        acceptedAnswer: { "@type": "Answer", text: "L'outil détecte les segments silencieux en analysant les niveaux audio et les coupe automatiquement tout en gardant la synchronisation. Il prend en charge MP4, MOV, MP3 et WAV jusqu'à 500 Mo. Vous pouvez régler le seuil de silence et la durée minimale avant la coupe pour un résultat précis." },
+      },
+      {
+        "@type": "Question",
+        name: "Les calculateurs d'ovulation et de grossesse sont-ils précis, et comment fonctionnent-ils ?",
+        acceptedAnswer: { "@type": "Answer", text: "Le calculateur d'ovulation utilise la règle du 14e jour avant les prochaines règles ; avec un cycle de 28 jours, l'ovulation est vers le 14e jour. Le calculateur de grossesse ajoute 280 jours (40 semaines) à vos dernières règles. Les résultats sont estimatifs et varient avec des cycles irréguliers ; confirmez avec votre médecin." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -211,6 +237,10 @@ export default function DailyCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Autres</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Outils pratiques du quotidien — santé, cuisine, productivité et plus encore.</p>
@@ -227,6 +257,21 @@ export default function DailyCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tous les outils fonctionnent dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Questions fréquentes</h2>
+        {[
+          { q: "Les outils PDF et image sont-ils gratuits, et quelles sont les limites d'utilisation ?", a: "Oui, tous les outils PDF et image sont gratuits sans inscription. La limite de taille de fichier est généralement de 20 Mo ; les fichiers sont traités sur le serveur et supprimés automatiquement après une heure. Le convertisseur Word en PDF préserve la mise en forme et les polices arabes." },
+          { q: "Comment le BMI est-il calculé, et convient-il aux sportifs ?", a: "Le BMI se calcule en divisant le poids en kilogrammes par la taille en mètres au carré (BMI = kg/m²). Plages : moins de 18,5 insuffisance, 18,5-24,9 normal, 25-29,9 surpoids, 30+ obésité. Il n'est pas fiable pour les sportifs musclés car il ne distingue pas muscle et graisse." },
+          { q: "Comment fonctionne le suppresseur de silence vidéo, et quels formats sont pris en charge ?", a: "L'outil détecte les segments silencieux en analysant les niveaux audio et les coupe automatiquement tout en gardant la synchronisation. Il prend en charge MP4, MOV, MP3 et WAV jusqu'à 500 Mo. Vous pouvez régler le seuil de silence et la durée minimale avant la coupe pour un résultat précis." },
+          { q: "Les calculateurs d'ovulation et de grossesse sont-ils précis, et comment fonctionnent-ils ?", a: "Le calculateur d'ovulation utilise la règle du 14e jour avant les prochaines règles ; avec un cycle de 28 jours, l'ovulation est vers le 14e jour. Le calculateur de grossesse ajoute 280 jours (40 semaines) à vos dernières règles. Les résultats sont estimatifs et varient avec des cycles irréguliers ; confirmez avec votre médecin." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -142,6 +142,32 @@ export default function TextCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Kelime sayacı Arapça ve İngilizce metni nasıl işler?",
+        acceptedAnswer: { "@type": "Answer", text: "Boşlukla ayrılan kelimeleri, boşluklu ve boşluksuz karakterleri, cümleleri, paragrafları ve 200 kelime/dakika okuma süresini sayar. Giriş sınırı genellikle 100.000 karakterdir. Arapça metin gerçek boşluklara göre sayılır; hareke işaretleri ayrıca karakter sayılır." },
+      },
+      {
+        "@type": "Question",
+        name: "Büyük/küçük harf dönüştürme modları arasındaki fark nedir?",
+        acceptedAnswer: { "@type": "Answer", text: "UPPERCASE tüm harfleri büyütür, lowercase küçültür, Title Case her kelimeyi büyük harfle başlatır, Sentence case yalnızca cümle başlarını büyütür. camelCase, snake_case ve kebab-case gibi geliştirici modları değişken ve dosya adlandırmada kullanılır ve yapıştırılan metne anında uygulanır." },
+      },
+      {
+        "@type": "Question",
+        name: "Sayıları Kelimeye dönüştürücü nasıl çalışır?",
+        acceptedAnswer: { "@type": "Answer", text: "Rakamları yazılı kelimeye çevirir; örneğin 1250 bin iki yüz elli olur. Arapçada eril/dişil biçimleri ve ondalık kesirleri destekler. Genellikle trilyonlara kadar sayıları işler; çeklerde ve resmi belgelerde sayısal tahrifatı önlemek için kullanılır." },
+      },
+      {
+        "@type": "Question",
+        name: "AI İçerik Dedektörü ve İntihal Denetleyici ne kadar doğru?",
+        acceptedAnswer: { "@type": "Answer", text: "AI dedektörleri kesin hüküm değil olasılık puanı verir ve kısa ya da insan eliyle düzenlenmiş metinleri sık yanlış değerlendirir. Ücretsiz intihal denetleyici sınırlı veritabanlarıyla karşılaştırır; sonuçları ilk gösterge sayın ve akademik kullanımdan önce alıntıları elle doğrulayın." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -156,6 +182,10 @@ export default function TextCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📝 Metin Araçları</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz metin araçları: kelime sayacı, metin dönüştürücü, intihal denetimi</p>
@@ -172,6 +202,21 @@ export default function TextCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tüm hesaplamalar tarayıcınızda yapılır. Hiçbir veri sunucuya gönderilmez. <a href="/tr" style={{ color: "#2563eb" }}>← Ana Sayfa</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "Kelime sayacı Arapça ve İngilizce metni nasıl işler?", a: "Boşlukla ayrılan kelimeleri, boşluklu ve boşluksuz karakterleri, cümleleri, paragrafları ve 200 kelime/dakika okuma süresini sayar. Giriş sınırı genellikle 100.000 karakterdir. Arapça metin gerçek boşluklara göre sayılır; hareke işaretleri ayrıca karakter sayılır." },
+          { q: "Büyük/küçük harf dönüştürme modları arasındaki fark nedir?", a: "UPPERCASE tüm harfleri büyütür, lowercase küçültür, Title Case her kelimeyi büyük harfle başlatır, Sentence case yalnızca cümle başlarını büyütür. camelCase, snake_case ve kebab-case gibi geliştirici modları değişken ve dosya adlandırmada kullanılır ve yapıştırılan metne anında uygulanır." },
+          { q: "Sayıları Kelimeye dönüştürücü nasıl çalışır?", a: "Rakamları yazılı kelimeye çevirir; örneğin 1250 bin iki yüz elli olur. Arapçada eril/dişil biçimleri ve ondalık kesirleri destekler. Genellikle trilyonlara kadar sayıları işler; çeklerde ve resmi belgelerde sayısal tahrifatı önlemek için kullanılır." },
+          { q: "AI İçerik Dedektörü ve İntihal Denetleyici ne kadar doğru?", a: "AI dedektörleri kesin hüküm değil olasılık puanı verir ve kısa ya da insan eliyle düzenlenmiş metinleri sık yanlış değerlendirir. Ücretsiz intihal denetleyici sınırlı veritabanlarıyla karşılaştırır; sonuçları ilk gösterge sayın ve akademik kullanımdan önce alıntıları elle doğrulayın." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

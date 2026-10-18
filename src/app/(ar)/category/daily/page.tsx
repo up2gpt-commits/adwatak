@@ -105,6 +105,32 @@ export default function DailyCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "هل أدوات PDF والصور على الموقع مجانية وما حدود الاستخدام؟",
+        acceptedAnswer: { "@type": "Answer", text: "نعم، جميع أدوات PDF والصور مجانية دون تسجيل. الحد الأقصى لحجم الملف عادة 20 ميغابايت، وتُعالج الملفات على الخادم وتُحذف تلقائياً بعد ساعة. تحويل Word إلى PDF يحافظ على التنسيق والخطوط العربية." },
+      },
+      {
+        "@type": "Question",
+        name: "كيف تُحسب حاسبة BMI وهل تصلح للرياضيين؟",
+        acceptedAnswer: { "@type": "Answer", text: "تُحسب بقسمة الوزن بالكيلوغرام على مربع الطول بالمتر (BMI = kg/m²). التصنيف: أقل من 18.5 نقص، 18.5-24.9 طبيعي، 25-29.9 زيادة، 30+ سمنة. لا تصلح للرياضيين ذوي الكتلة العضلية العالية لأنها لا تفرّق بين العضل والدهون." },
+      },
+      {
+        "@type": "Question",
+        name: "كيف تعمل أداة إزالة الصمت من الفيديو وما صيغ الملفات المدعومة؟",
+        acceptedAnswer: { "@type": "Answer", text: "تكشف الأداة المقاطع الصامتة عبر تحليل مستوى الصوت وتقصّها تلقائياً مع الحفاظ على التزامن. تدعم MP4 وMOV وMP3 وWAV حتى 500 ميغابايت. يمكن ضبط عتبة الصمت والمدة الدنيا قبل القص للحصول على نتيجة دقيقة." },
+      },
+      {
+        "@type": "Question",
+        name: "هل حاسبة الإباضة والحمل دقيقة وكيف تُحسب؟",
+        acceptedAnswer: { "@type": "Answer", text: "تعتمد حاسبة الإباضة على قاعدة اليوم 14 قبل الدورة التالية، فإذا كانت دورتك 28 يوماً تكون الإباضة حول اليوم 14. حاسبة الحمل تضيف 280 يوماً (40 أسبوعاً) لآخر دورة. النتائج تقديرية وتتفاوت مع الدورات غير المنتظمة، فاستشر طبيبك للتأكيد." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -120,6 +146,10 @@ export default function DailyCategory() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <nav style={{ fontSize: "0.85rem", color: "#94a3b8", marginBottom: "20px", display: "flex", alignItems: "center", gap: "8px" }}><a href="/" style={{ color: "#2563eb" }}>الرئيسية</a><span>›</span><span style={{ color: "#64748b" }}>يومية</span></nav>
       <div style={{ background: "white", borderRadius: "16px", padding: "32px", border: "1px solid #e2e8f0", marginBottom: "24px" }}>
         <h1 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>🌟 أدوات يومية مفيدة</h1>
@@ -129,6 +159,21 @@ export default function DailyCategory() {
         {tools.map((t) => (<a key={t.href} href={t.href} style={{ background: "white", borderRadius: "16px", padding: "20px", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" }}><div style={{ display: "flex", gap: "14px" }}><span style={{ fontSize: "2rem" }}>{t.icon}</span><div><h3 style={{ fontWeight: 700, fontSize: "1rem", color: "#0f172a", marginBottom: "2px" }}>{t.title}</h3><p style={{ fontSize: "0.875rem", color: "#64748b" }}>{t.desc}</p></div></div></a>))}
       </div>
       <div style={{ textAlign: "center", marginTop: "32px" }}><a href="/" style={{ color: "#2563eb", textDecoration: "none", fontWeight: 600 }}>← العودة لكل الأدوات</a></div>
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">أسئلة شائعة</h2>
+        {[
+          { q: "هل أدوات PDF والصور على الموقع مجانية وما حدود الاستخدام؟", a: "نعم، جميع أدوات PDF والصور مجانية دون تسجيل. الحد الأقصى لحجم الملف عادة 20 ميغابايت، وتُعالج الملفات على الخادم وتُحذف تلقائياً بعد ساعة. تحويل Word إلى PDF يحافظ على التنسيق والخطوط العربية." },
+          { q: "كيف تُحسب حاسبة BMI وهل تصلح للرياضيين؟", a: "تُحسب بقسمة الوزن بالكيلوغرام على مربع الطول بالمتر (BMI = kg/m²). التصنيف: أقل من 18.5 نقص، 18.5-24.9 طبيعي، 25-29.9 زيادة، 30+ سمنة. لا تصلح للرياضيين ذوي الكتلة العضلية العالية لأنها لا تفرّق بين العضل والدهون." },
+          { q: "كيف تعمل أداة إزالة الصمت من الفيديو وما صيغ الملفات المدعومة؟", a: "تكشف الأداة المقاطع الصامتة عبر تحليل مستوى الصوت وتقصّها تلقائياً مع الحفاظ على التزامن. تدعم MP4 وMOV وMP3 وWAV حتى 500 ميغابايت. يمكن ضبط عتبة الصمت والمدة الدنيا قبل القص للحصول على نتيجة دقيقة." },
+          { q: "هل حاسبة الإباضة والحمل دقيقة وكيف تُحسب؟", a: "تعتمد حاسبة الإباضة على قاعدة اليوم 14 قبل الدورة التالية، فإذا كانت دورتك 28 يوماً تكون الإباضة حول اليوم 14. حاسبة الحمل تضيف 280 يوماً (40 أسبوعاً) لآخر دورة. النتائج تقديرية وتتفاوت مع الدورات غير المنتظمة، فاستشر طبيبك للتأكيد." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

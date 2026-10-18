@@ -140,6 +140,32 @@ export default function TextCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How does the word counter handle Arabic and English text?",
+        acceptedAnswer: { "@type": "Answer", text: "It counts words separated by spaces, characters with and without spaces, sentences, paragraphs, and reading time at 200 words/minute. The input limit is typically 100,000 characters. Arabic text is counted by actual spaces, with diacritics included as characters unless you strip them first." },
+      },
+      {
+        "@type": "Question",
+        name: "What is the difference between the case conversion modes?",
+        acceptedAnswer: { "@type": "Answer", text: "UPPERCASE makes all letters capitals, lowercase makes them small, Title Case capitalizes each word, and Sentence case capitalizes sentence starts only. Developer modes like camelCase, snake_case, and kebab-case help with variable and file naming, applied instantly to pasted text." },
+      },
+      {
+        "@type": "Question",
+        name: "How does the Numbers to Words converter work?",
+        acceptedAnswer: { "@type": "Answer", text: "It converts digits into written words, e.g., 1250 becomes one thousand two hundred fifty, supporting masculine/feminine forms in Arabic and decimal fractions. It typically handles numbers up to trillions and is used on checks and official documents to prevent numeric tampering." },
+      },
+      {
+        "@type": "Question",
+        name: "How accurate are the AI Content Detector and Plagiarism Checker?",
+        acceptedAnswer: { "@type": "Answer", text: "AI detectors return a probability score, not a verdict, and often misjudge short or human-edited text. The free plagiarism checker compares against limited databases, so treat results as a first indicator and verify citations manually before relying on them academically." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -154,6 +180,10 @@ export default function TextCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📝 Text Tools</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Edit, format, compare, and analyze text with our free text tools.</p>
@@ -170,6 +200,21 @@ export default function TextCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All text processing is done in your browser. Nothing is uploaded to any server. Privacy guaranteed. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
+        {[
+          { q: "How does the word counter handle Arabic and English text?", a: "It counts words separated by spaces, characters with and without spaces, sentences, paragraphs, and reading time at 200 words/minute. The input limit is typically 100,000 characters. Arabic text is counted by actual spaces, with diacritics included as characters unless you strip them first." },
+          { q: "What is the difference between the case conversion modes?", a: "UPPERCASE makes all letters capitals, lowercase makes them small, Title Case capitalizes each word, and Sentence case capitalizes sentence starts only. Developer modes like camelCase, snake_case, and kebab-case help with variable and file naming, applied instantly to pasted text." },
+          { q: "How does the Numbers to Words converter work?", a: "It converts digits into written words, e.g., 1250 becomes one thousand two hundred fifty, supporting masculine/feminine forms in Arabic and decimal fractions. It typically handles numbers up to trillions and is used on checks and official documents to prevent numeric tampering." },
+          { q: "How accurate are the AI Content Detector and Plagiarism Checker?", a: "AI detectors return a probability score, not a verdict, and often misjudge short or human-edited text. The free plagiarism checker compares against limited databases, so treat results as a first indicator and verify citations manually before relying on them academically." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

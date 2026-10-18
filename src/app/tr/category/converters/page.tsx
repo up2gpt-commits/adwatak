@@ -93,6 +93,32 @@ export default function ConvertersCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Hicri ve Miladi tarihler arasında doğru dönüşümü nasıl yaparım?",
+        acceptedAnswer: { "@type": "Answer", text: "Ümmü'l-Kura takvimini izleyen Hicri ↔ Miladi dönüştürücüyü kullanın. Tam tarihi (gün/ay/yıl) girin, karşılığını anında alın. Dönüşüm tahmini değil aritmetiktir; ancak hilal görme farkları günü ±1 kaydırabilir, resmi tarihlerden önce doğrulayın." },
+      },
+      {
+        "@type": "Question",
+        name: "Sıcaklık dönüşümünde hangi formül kullanılır?",
+        acceptedAnswer: { "@type": "Answer", text: "Formüller: Celsius'tan Fahrenheit'e = (°C × 9/5) + 32; Fahrenheit'ten Celsius'a = (°F − 32) × 5/9; Kelvin = °C + 273.15. Araç bunları ondalık hassasiyetle uygular ve Celsius, Fahrenheit, Kelvin arasında ara yuvarlama yapmadan üçlü dönüşüm sunar." },
+      },
+      {
+        "@type": "Question",
+        name: "Birden fazla görseli tek PDF'te birleştirebilir miyim?",
+        acceptedAnswer: { "@type": "Answer", text: "Evet. Image to PDF aracı JPG, PNG ve WebP kabul eder ve her görseli yüklediğiniz sırayla bir sayfaya dönüştürür. Dönüştürmeden önce dosyaları sıralayın çünkü sıra sayfa düzenini belirler; ardından yazdırmaya hazır tek PDF indirin." },
+      },
+      {
+        "@type": "Question",
+        name: "Yaz saati dahil saat dilimlerini nasıl dönüştürürüm?",
+        acceptedAnswer: { "@type": "Answer", text: "Saati girin, kaynak ve hedef dilimi seçin; araç IANA saat dilimi veritabanını kullanır ve yaz saati dahil UTC farkını otomatik hesaplar. Örnek: 12:00 Riyad (UTC+3) = yazın Londra'da 09:00 (UTC+1). Saat değişimlerine yakın tarihleri kontrol edin." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -107,6 +133,10 @@ export default function ConvertersCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>💱 Dönüştürücüler</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz dönüştürücüler: döviz, birim, renk, Hicri tarih, yaş hesaplama</p>
@@ -123,6 +153,21 @@ export default function ConvertersCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tüm hesaplamalar tarayıcınızda yapılır. Hiçbir veri sunucuya gönderilmez. <a href="/tr" style={{ color: "#2563eb" }}>← Ana Sayfa</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "Hicri ve Miladi tarihler arasında doğru dönüşümü nasıl yaparım?", a: "Ümmü'l-Kura takvimini izleyen Hicri ↔ Miladi dönüştürücüyü kullanın. Tam tarihi (gün/ay/yıl) girin, karşılığını anında alın. Dönüşüm tahmini değil aritmetiktir; ancak hilal görme farkları günü ±1 kaydırabilir, resmi tarihlerden önce doğrulayın." },
+          { q: "Sıcaklık dönüşümünde hangi formül kullanılır?", a: "Formüller: Celsius'tan Fahrenheit'e = (°C × 9/5) + 32; Fahrenheit'ten Celsius'a = (°F − 32) × 5/9; Kelvin = °C + 273.15. Araç bunları ondalık hassasiyetle uygular ve Celsius, Fahrenheit, Kelvin arasında ara yuvarlama yapmadan üçlü dönüşüm sunar." },
+          { q: "Birden fazla görseli tek PDF'te birleştirebilir miyim?", a: "Evet. Image to PDF aracı JPG, PNG ve WebP kabul eder ve her görseli yüklediğiniz sırayla bir sayfaya dönüştürür. Dönüştürmeden önce dosyaları sıralayın çünkü sıra sayfa düzenini belirler; ardından yazdırmaya hazır tek PDF indirin." },
+          { q: "Yaz saati dahil saat dilimlerini nasıl dönüştürürüm?", a: "Saati girin, kaynak ve hedef dilimi seçin; araç IANA saat dilimi veritabanını kullanır ve yaz saati dahil UTC farkını otomatik hesaplar. Örnek: 12:00 Riyad (UTC+3) = yazın Londra'da 09:00 (UTC+1). Saat değişimlerine yakın tarihleri kontrol edin." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

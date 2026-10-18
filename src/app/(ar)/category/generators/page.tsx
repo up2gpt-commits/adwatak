@@ -62,6 +62,22 @@ export default function GeneratorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "ما طول كلمة السر المثالي؟",
+        acceptedAnswer: { "@type": "Answer", text: "12 حرف كحد أدنى. يفضل 16-20 حرف مع مزيج من الأحرف والأرقام والرموز." },
+      },
+      {
+        "@type": "Question",
+        name: "هل رابط واتساب يحتفظ بالرقم؟",
+        acceptedAnswer: { "@type": "Answer", text: "لا، الرابط يفتح المحادثة مباشرة بدون حفظ الرقم." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -76,6 +92,10 @@ export default function GeneratorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <nav style={{ fontSize: "0.85rem", color: "#94a3b8", marginBottom: "20px", display: "flex", alignItems: "center", gap: "8px" }}><a href="/" style={{ color: "#2563eb" }}>الرئيسية</a><span>›</span><span style={{ color: "#64748b" }}>مولدات</span></nav>
       <div style={{ background: "white", borderRadius: "16px", padding: "32px", border: "1px solid #e2e8f0", marginBottom: "24px" }}>
@@ -98,6 +118,19 @@ export default function GeneratorsCategory() {
         ))}
       </div>
       <div style={{ textAlign: "center", marginTop: "32px" }}><a href="/" style={{ color: "#2563eb", textDecoration: "none", fontWeight: 600 }}>← العودة لكل الأدوات</a></div>
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">أسئلة شائعة</h2>
+        {[
+          { q: "ما طول كلمة السر المثالي؟", a: "12 حرف كحد أدنى. يفضل 16-20 حرف مع مزيج من الأحرف والأرقام والرموز." },
+          { q: "هل رابط واتساب يحتفظ بالرقم؟", a: "لا، الرابط يفتح المحادثة مباشرة بدون حفظ الرقم." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

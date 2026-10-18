@@ -93,6 +93,32 @@ export default function IslamicCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Bagaimana Kalkulator Zakat menghitung zakat atas uang dan emas?",
+        acceptedAnswer: { "@type": "Answer", text: "Zakat adalah 2,5% dari harta yang mencapai nisab dan telah berlalu satu tahun hijriah. Nisab setara 85 gram emas atau 595 gram perak. Masukkan aset wajib zakat, kurangi utang jatuh tempo, lalu kalikan total bersih dengan 0,025." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana alat Arah Kiblat menemukan sudut yang benar dari lokasi saya?",
+        acceptedAnswer: { "@type": "Answer", text: "Alat ini menghitung arah lingkaran besar antara koordinat Anda dan Ka'bah (21,4225°LU, 39,8262°BT) memakai rumus Haversine, lalu menampilkan simpangan dari utara sejati. Gunakan Kamera Kiblat untuk menyelaraskan panah, kalibrasi perangkat jauh dari logam." },
+      },
+      {
+        "@type": "Question",
+        name: "Apa perbedaan Fidyah dan Kafarah di Kalkulator Fidyah & Kafarah?",
+        acceptedAnswer: { "@type": "Answer", text: "Fidyah dibayar per hari puasa yang ditinggalkan karena uzur permanen seperti sakit kronis: memberi satu mud makanan kepada satu orang miskin. Kafarah karena membatalkan puasa Ramadan tanpa uzur: puasa dua bulan berturut-turut, memberi makan enam puluh orang miskin, atau membebaskan budak. Kalkulator menghitung sesuai alasan." },
+      },
+      {
+        "@type": "Question",
+        name: "Seberapa akurat Konverter Hijriah mengubah tanggal Masehi ke Hijriah?",
+        acceptedAnswer: { "@type": "Answer", text: "Alat ini memakai kalender Hijriah aritmetik (al-Khawarizmi) dengan rata-rata tahun 354,367 hari, dikonversi lewat Julian Day Number. Hasilnya bisa berbeda satu hari dari kalender kamariah yang diamati, jadi verifikasi rukyatul hilal setempat untuk hari besar." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -107,6 +133,10 @@ export default function IslamicCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🕌 Alat Islami</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Alat Islami gratis: kalkulator waris, zakat, arah kiblat, waktu sholat, tasbih digital, kalkulator umrah, fidyah & kaffarah</p>
@@ -123,6 +153,21 @@ export default function IslamicCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Semua perhitungan dilakukan di browser Anda. Tidak ada data yang dikirim ke server. <a href="/id" style={{ color: "#2563eb" }}>← Beranda</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Pertanyaan Umum</h2>
+        {[
+          { q: "Bagaimana Kalkulator Zakat menghitung zakat atas uang dan emas?", a: "Zakat adalah 2,5% dari harta yang mencapai nisab dan telah berlalu satu tahun hijriah. Nisab setara 85 gram emas atau 595 gram perak. Masukkan aset wajib zakat, kurangi utang jatuh tempo, lalu kalikan total bersih dengan 0,025." },
+          { q: "Bagaimana alat Arah Kiblat menemukan sudut yang benar dari lokasi saya?", a: "Alat ini menghitung arah lingkaran besar antara koordinat Anda dan Ka'bah (21,4225°LU, 39,8262°BT) memakai rumus Haversine, lalu menampilkan simpangan dari utara sejati. Gunakan Kamera Kiblat untuk menyelaraskan panah, kalibrasi perangkat jauh dari logam." },
+          { q: "Apa perbedaan Fidyah dan Kafarah di Kalkulator Fidyah & Kafarah?", a: "Fidyah dibayar per hari puasa yang ditinggalkan karena uzur permanen seperti sakit kronis: memberi satu mud makanan kepada satu orang miskin. Kafarah karena membatalkan puasa Ramadan tanpa uzur: puasa dua bulan berturut-turut, memberi makan enam puluh orang miskin, atau membebaskan budak. Kalkulator menghitung sesuai alasan." },
+          { q: "Seberapa akurat Konverter Hijriah mengubah tanggal Masehi ke Hijriah?", a: "Alat ini memakai kalender Hijriah aritmetik (al-Khawarizmi) dengan rata-rata tahun 354,367 hari, dikonversi lewat Julian Day Number. Hasilnya bisa berbeda satu hari dari kalender kamariah yang diamati, jadi verifikasi rukyatul hilal setempat untuk hari besar." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

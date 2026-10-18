@@ -142,6 +142,32 @@ export default function TextCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Bagaimana penghitung kata menangani teks Arab dan Inggris?",
+        acceptedAnswer: { "@type": "Answer", text: "Alat menghitung kata dipisah spasi, karakter dengan dan tanpa spasi, kalimat, paragraf, serta waktu baca 200 kata/menit. Batas input biasanya 100.000 karakter. Teks Arab dihitung berdasarkan spasi aktual, dan harakat ikut dihitung sebagai karakter kecuali dihapus lebih dulu." },
+      },
+      {
+        "@type": "Question",
+        name: "Apa perbedaan mode konversi huruf besar-kecil?",
+        acceptedAnswer: { "@type": "Answer", text: "UPPERCASE membuat semua huruf kapital, lowercase membuat kecil, Title Case mengapitalkan tiap kata, Sentence case hanya awal kalimat. Mode pengembang seperti camelCase, snake_case, dan kebab-case berguna untuk penamaan variabel dan file, langsung diterapkan pada teks yang ditempel." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana cara kerja konverter Angka ke Kata?",
+        acceptedAnswer: { "@type": "Answer", text: "Alat mengubah angka menjadi kata tertulis, misalnya 1250 menjadi seribu dua ratus lima puluh, mendukung bentuk maskulin/feminin Arab dan pecahan desimal. Biasanya menangani angka hingga triliunan dan dipakai pada cek serta dokumen resmi untuk mencegah pemalsuan angka." },
+      },
+      {
+        "@type": "Question",
+        name: "Seberapa akurat Detektor Konten AI dan Pemeriksa Plagiarisme?",
+        acceptedAnswer: { "@type": "Answer", text: "Detektor AI memberi skor probabilitas, bukan putusan pasti, dan sering salah menilai teks pendek atau hasil editan manusia. Pemeriksa plagiarisme gratis membandingkan dengan basis data terbatas, jadi anggap hasilnya indikator awal dan verifikasi kutipan secara manual sebelum dipakai akademis." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -156,6 +182,10 @@ export default function TextCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📝 Alat Teks</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Alat teks gratis: penghitung kata, konversi huruf, pemeriksa plagiarisme</p>
@@ -172,6 +202,21 @@ export default function TextCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Semua alat berjalan di browser Anda. Tidak ada data yang dikirim ke server. <a href="/id" style={{ color: "#2563eb" }}>← Beranda</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Pertanyaan Umum</h2>
+        {[
+          { q: "Bagaimana penghitung kata menangani teks Arab dan Inggris?", a: "Alat menghitung kata dipisah spasi, karakter dengan dan tanpa spasi, kalimat, paragraf, serta waktu baca 200 kata/menit. Batas input biasanya 100.000 karakter. Teks Arab dihitung berdasarkan spasi aktual, dan harakat ikut dihitung sebagai karakter kecuali dihapus lebih dulu." },
+          { q: "Apa perbedaan mode konversi huruf besar-kecil?", a: "UPPERCASE membuat semua huruf kapital, lowercase membuat kecil, Title Case mengapitalkan tiap kata, Sentence case hanya awal kalimat. Mode pengembang seperti camelCase, snake_case, dan kebab-case berguna untuk penamaan variabel dan file, langsung diterapkan pada teks yang ditempel." },
+          { q: "Bagaimana cara kerja konverter Angka ke Kata?", a: "Alat mengubah angka menjadi kata tertulis, misalnya 1250 menjadi seribu dua ratus lima puluh, mendukung bentuk maskulin/feminin Arab dan pecahan desimal. Biasanya menangani angka hingga triliunan dan dipakai pada cek serta dokumen resmi untuk mencegah pemalsuan angka." },
+          { q: "Seberapa akurat Detektor Konten AI dan Pemeriksa Plagiarisme?", a: "Detektor AI memberi skor probabilitas, bukan putusan pasti, dan sering salah menilai teks pendek atau hasil editan manusia. Pemeriksa plagiarisme gratis membandingkan dengan basis data terbatas, jadi anggap hasilnya indikator awal dan verifikasi kutipan secara manual sebelum dipakai akademis." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -105,6 +105,32 @@ export default function GeneratorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Le générateur de mots de passe est-il vraiment sûr, et combien de caractères choisir ?",
+        acceptedAnswer: { "@type": "Answer", text: "Il s'exécute entièrement dans votre navigateur, aucune donnée n'est envoyée à un serveur. Utilisez au moins 16 caractères mêlant lettres, chiffres et symboles : l'espace de recherche atteint environ 94^16, ce qui rend le force brute impraticable même à des milliards d'essais par seconde." },
+      },
+      {
+        "@type": "Question",
+        name: "Quelle est la taille maximale de fichier acceptée par le Lecteur de QR Code ?",
+        acceptedAnswer: { "@type": "Answer", text: "La plupart des lecteurs gratuits acceptent des images jusqu'à 5–10 Mo en PNG, JPG ou WEBP. Pour un décodage fiable, le code doit occuper au moins 60 % de l'image avec un éclairage uniforme, car le faible contraste et le flou sont les premières causes d'échec." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment le Générateur de Factures crée-t-il le PDF, et mes données restent-elles privées ?",
+        acceptedAnswer: { "@type": "Answer", text: "Le PDF est généré côté client en JavaScript puis téléchargé directement sur votre appareil ; les données client ne passent jamais par un serveur. Ajoutez un numéro de facture unique, une échéance et une TVA (ex. 20 %), et gardez une copie locale car vider le stockage du navigateur efface le brouillon." },
+      },
+      {
+        "@type": "Question",
+        name: "Le Générateur de Nombres Aléatoires peut-il produire des nombres uniques dans un intervalle ?",
+        acceptedAnswer: { "@type": "Answer", text: "Oui, activez le mode sans répétition, définissez l'intervalle (ex. 1 à 100) et la quantité. Il utilise crypto.getRandomValues pour une répartition équitable, et la quantité ne peut dépasser la taille de l'intervalle : de 1 à 100, vous pouvez donc demander au maximum 100 nombres." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -119,6 +145,10 @@ export default function GeneratorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Générateurs</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Générez codes QR, mots de passe, factures, codes-barres et nombres aléatoires.</p>
@@ -135,6 +165,21 @@ export default function GeneratorsCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tout est généré dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Questions fréquentes</h2>
+        {[
+          { q: "Le générateur de mots de passe est-il vraiment sûr, et combien de caractères choisir ?", a: "Il s'exécute entièrement dans votre navigateur, aucune donnée n'est envoyée à un serveur. Utilisez au moins 16 caractères mêlant lettres, chiffres et symboles : l'espace de recherche atteint environ 94^16, ce qui rend le force brute impraticable même à des milliards d'essais par seconde." },
+          { q: "Quelle est la taille maximale de fichier acceptée par le Lecteur de QR Code ?", a: "La plupart des lecteurs gratuits acceptent des images jusqu'à 5–10 Mo en PNG, JPG ou WEBP. Pour un décodage fiable, le code doit occuper au moins 60 % de l'image avec un éclairage uniforme, car le faible contraste et le flou sont les premières causes d'échec." },
+          { q: "Comment le Générateur de Factures crée-t-il le PDF, et mes données restent-elles privées ?", a: "Le PDF est généré côté client en JavaScript puis téléchargé directement sur votre appareil ; les données client ne passent jamais par un serveur. Ajoutez un numéro de facture unique, une échéance et une TVA (ex. 20 %), et gardez une copie locale car vider le stockage du navigateur efface le brouillon." },
+          { q: "Le Générateur de Nombres Aléatoires peut-il produire des nombres uniques dans un intervalle ?", a: "Oui, activez le mode sans répétition, définissez l'intervalle (ex. 1 à 100) et la quantité. Il utilise crypto.getRandomValues pour une répartition équitable, et la quantité ne peut dépasser la taille de l'intervalle : de 1 à 100, vous pouvez donc demander au maximum 100 nombres." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

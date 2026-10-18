@@ -105,6 +105,32 @@ export default function GeneratorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Is the password generator actually secure, and how many characters should I use?",
+        acceptedAnswer: { "@type": "Answer", text: "It runs entirely in your browser, so nothing is sent to a server. Use at least 16 characters mixing letters, digits and symbols: the search space becomes roughly 94^16, which defeats brute-force guessing even at billions of attempts per second. Avoid reused or dictionary-based passwords." },
+      },
+      {
+        "@type": "Question",
+        name: "What is the maximum file size the QR Code Reader accepts?",
+        acceptedAnswer: { "@type": "Answer", text: "Most free readers accept images up to 5–10 MB in PNG, JPG or WEBP. For reliable decoding, make sure the code fills at least 60% of the image and lighting is even, since low contrast and blur are the top causes of failed scans." },
+      },
+      {
+        "@type": "Question",
+        name: "How does the Invoice Generator create the PDF, and is my data private?",
+        acceptedAnswer: { "@type": "Answer", text: "The PDF is built client-side in JavaScript and downloaded straight to your device, so client details never touch a server. Include a unique invoice number, due date and tax rate (e.g. 15% or 20%), and save a local copy because clearing browser storage erases the draft." },
+      },
+      {
+        "@type": "Question",
+        name: "Can the Random Number Generator produce unique numbers within a range?",
+        acceptedAnswer: { "@type": "Answer", text: "Yes, enable the no-repeat mode, set your range (e.g. 1 to 100) and the count. It uses crypto.getRandomValues for unbiased randomness, and the count can never exceed the range size, so you can request at most 100 numbers from 1–100." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -119,6 +145,10 @@ export default function GeneratorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>⚡ Generators</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Create QR codes, invoices, passwords, and more — instantly and free.</p>
@@ -135,6 +165,21 @@ export default function GeneratorsCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All generators are 100% free. No signup, no limits, no watermarks. Create professional outputs instantly. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
+        {[
+          { q: "Is the password generator actually secure, and how many characters should I use?", a: "It runs entirely in your browser, so nothing is sent to a server. Use at least 16 characters mixing letters, digits and symbols: the search space becomes roughly 94^16, which defeats brute-force guessing even at billions of attempts per second. Avoid reused or dictionary-based passwords." },
+          { q: "What is the maximum file size the QR Code Reader accepts?", a: "Most free readers accept images up to 5–10 MB in PNG, JPG or WEBP. For reliable decoding, make sure the code fills at least 60% of the image and lighting is even, since low contrast and blur are the top causes of failed scans." },
+          { q: "How does the Invoice Generator create the PDF, and is my data private?", a: "The PDF is built client-side in JavaScript and downloaded straight to your device, so client details never touch a server. Include a unique invoice number, due date and tax rate (e.g. 15% or 20%), and save a local copy because clearing browser storage erases the draft." },
+          { q: "Can the Random Number Generator produce unique numbers within a range?", a: "Yes, enable the no-repeat mode, set your range (e.g. 1 to 100) and the count. It uses crypto.getRandomValues for unbiased randomness, and the count can never exceed the range size, so you can request at most 100 numbers from 1–100." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

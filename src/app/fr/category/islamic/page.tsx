@@ -105,6 +105,32 @@ export default function IslamicCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Comment le calculateur de Zakat calcule-t-il la zakat sur l'argent et l'or ?",
+        acceptedAnswer: { "@type": "Answer", text: "La zakat est de 2,5 % des biens atteignant le nisab et ayant accompli une année lunaire. Le nisab équivaut à 85 g d'or ou 595 g d'argent. Saisissez vos actifs zakataires, déduisez les dettes exigibles, puis multipliez le net par 0,025." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment l'outil Direction de la Qibla trouve-t-il l'angle correct depuis ma position ?",
+        acceptedAnswer: { "@type": "Answer", text: "Il calcule le cap orthodromique entre vos coordonnées et la Kaaba (21,4225°N, 39,8262°E) via la formule de Haversine, puis affiche l'écart au nord vrai. Utilisez la Caméra Qibla pour aligner la flèche, en calibrant l'appareil loin du métal." },
+      },
+      {
+        "@type": "Question",
+        name: "Quelle est la différence entre Fidya et Kaffara dans le calculateur Fidya & Kaffara ?",
+        acceptedAnswer: { "@type": "Answer", text: "La Fidya s'applique par jeûne manqué avec excuse permanente comme une maladie chronique : nourrir un pauvre d'un mudd de nourriture. La Kaffara pour rupture du Ramadan sans excuse : jeûner deux mois consécutifs, nourrir soixante pauvres ou affranchir un esclave. Le calculateur compte selon la cause." },
+      },
+      {
+        "@type": "Question",
+        name: "Quelle est la précision du convertisseur hégirien pour les dates grégoriennes ?",
+        acceptedAnswer: { "@type": "Answer", text: "Il utilise le calendrier hégirien arithmétique (al-Khwarizmi) de 354,367 jours en moyenne, via le numéro de jour julien. Le résultat peut différer d'un jour du calendrier lunaire observé ; vérifiez l'observation locale du croissant pour les fêtes religieuses." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -119,6 +145,10 @@ export default function IslamicCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Outils Islamiques</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Outils islamiques — Zakat, héritage, horaires de prière, Qibla et calendrier Hijri.</p>
@@ -135,6 +165,21 @@ export default function IslamicCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tous les outils fonctionnent dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Questions fréquentes</h2>
+        {[
+          { q: "Comment le calculateur de Zakat calcule-t-il la zakat sur l'argent et l'or ?", a: "La zakat est de 2,5 % des biens atteignant le nisab et ayant accompli une année lunaire. Le nisab équivaut à 85 g d'or ou 595 g d'argent. Saisissez vos actifs zakataires, déduisez les dettes exigibles, puis multipliez le net par 0,025." },
+          { q: "Comment l'outil Direction de la Qibla trouve-t-il l'angle correct depuis ma position ?", a: "Il calcule le cap orthodromique entre vos coordonnées et la Kaaba (21,4225°N, 39,8262°E) via la formule de Haversine, puis affiche l'écart au nord vrai. Utilisez la Caméra Qibla pour aligner la flèche, en calibrant l'appareil loin du métal." },
+          { q: "Quelle est la différence entre Fidya et Kaffara dans le calculateur Fidya & Kaffara ?", a: "La Fidya s'applique par jeûne manqué avec excuse permanente comme une maladie chronique : nourrir un pauvre d'un mudd de nourriture. La Kaffara pour rupture du Ramadan sans excuse : jeûner deux mois consécutifs, nourrir soixante pauvres ou affranchir un esclave. Le calculateur compte selon la cause." },
+          { q: "Quelle est la précision du convertisseur hégirien pour les dates grégoriennes ?", a: "Il utilise le calendrier hégirien arithmétique (al-Khwarizmi) de 354,367 jours en moyenne, via le numéro de jour julien. Le résultat peut différer d'un jour du calendrier lunaire observé ; vérifiez l'observation locale du croissant pour les fêtes religieuses." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

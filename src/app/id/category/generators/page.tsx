@@ -107,6 +107,32 @@ export default function GeneratorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Apakah pembuat kata sandi benar-benar aman, dan berapa karakter yang sebaiknya dipakai?",
+        acceptedAnswer: { "@type": "Answer", text: "Alat ini berjalan sepenuhnya di browser Anda, jadi tidak ada data yang dikirim ke server. Gunakan minimal 16 karakter campuran huruf, angka, dan simbol: ruang pencariannya sekitar 94^16, sehingga tebakan brute-force tidak praktis bahkan dengan miliaran percobaan per detik." },
+      },
+      {
+        "@type": "Question",
+        name: "Berapa ukuran file maksimum yang diterima Pembaca Kode QR?",
+        acceptedAnswer: { "@type": "Answer", text: "Sebagian besar pembaca gratis menerima gambar hingga 5–10 MB dalam format PNG, JPG, atau WEBP. Agar pembacaan andal, pastikan kode memenuhi minimal 60% gambar dan pencahayaan merata, karena kontras rendah dan blur adalah penyebab utama kegagalan pindai." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana Pembuat Faktur membuat PDF, dan apakah data saya privat?",
+        acceptedAnswer: { "@type": "Answer", text: "PDF dibuat di sisi klien dengan JavaScript lalu diunduh langsung ke perangkat Anda, jadi data klien tidak pernah masuk server. Sertakan nomor faktur unik, tanggal jatuh tempo, dan tarif pajak (mis. 11% atau 20%), lalu simpan salinan lokal karena menghapus data browser menghilangkan draf." },
+      },
+      {
+        "@type": "Question",
+        name: "Bisakah Pembuat Angka Acak menghasilkan angka unik dalam suatu rentang?",
+        acceptedAnswer: { "@type": "Answer", text: "Ya, aktifkan mode tanpa pengulangan, tentukan rentang (mis. 1–100) dan jumlahnya. Alat ini memakai crypto.getRandomValues untuk keacakan yang adil, dan jumlah tidak bisa melebihi ukuran rentang, jadi dari 1–100 Anda maksimal meminta 100 angka." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -121,6 +147,10 @@ export default function GeneratorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>⚡ Generator</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Generator gratis: QR code, barcode, kata sandi, faktur, nama</p>
@@ -137,6 +167,21 @@ export default function GeneratorsCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Semua alat berjalan di browser Anda. Tidak ada data yang dikirim ke server. <a href="/id" style={{ color: "#2563eb" }}>← Beranda</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Pertanyaan Umum</h2>
+        {[
+          { q: "Apakah pembuat kata sandi benar-benar aman, dan berapa karakter yang sebaiknya dipakai?", a: "Alat ini berjalan sepenuhnya di browser Anda, jadi tidak ada data yang dikirim ke server. Gunakan minimal 16 karakter campuran huruf, angka, dan simbol: ruang pencariannya sekitar 94^16, sehingga tebakan brute-force tidak praktis bahkan dengan miliaran percobaan per detik." },
+          { q: "Berapa ukuran file maksimum yang diterima Pembaca Kode QR?", a: "Sebagian besar pembaca gratis menerima gambar hingga 5–10 MB dalam format PNG, JPG, atau WEBP. Agar pembacaan andal, pastikan kode memenuhi minimal 60% gambar dan pencahayaan merata, karena kontras rendah dan blur adalah penyebab utama kegagalan pindai." },
+          { q: "Bagaimana Pembuat Faktur membuat PDF, dan apakah data saya privat?", a: "PDF dibuat di sisi klien dengan JavaScript lalu diunduh langsung ke perangkat Anda, jadi data klien tidak pernah masuk server. Sertakan nomor faktur unik, tanggal jatuh tempo, dan tarif pajak (mis. 11% atau 20%), lalu simpan salinan lokal karena menghapus data browser menghilangkan draf." },
+          { q: "Bisakah Pembuat Angka Acak menghasilkan angka unik dalam suatu rentang?", a: "Ya, aktifkan mode tanpa pengulangan, tentukan rentang (mis. 1–100) dan jumlahnya. Alat ini memakai crypto.getRandomValues untuk keacakan yang adil, dan jumlah tidak bisa melebihi ukuran rentang, jadi dari 1–100 Anda maksimal meminta 100 angka." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -98,6 +98,32 @@ export default function ConvertersCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Comment convertir avec précision entre dates hégirienne et grégorienne ?",
+        acceptedAnswer: { "@type": "Answer", text: "Utilisez le convertisseur Hégire ↔ Grégorien basé sur le calendrier Umm al-Qura. Saisissez la date complète (jour/mois/année) pour obtenir l'équivalent instantanément. La conversion est arithmétique, non estimée, mais les différences d'observation lunaire peuvent décaler d'un jour (±1) ; vérifiez avant les dates officielles." },
+      },
+      {
+        "@type": "Question",
+        name: "Quelle formule est utilisée pour convertir les températures ?",
+        acceptedAnswer: { "@type": "Answer", text: "Formules : Celsius vers Fahrenheit = (°C × 9/5) + 32 ; Fahrenheit vers Celsius = (°F − 32) × 5/9 ; Kelvin = °C + 273,15. L'outil les applique avec une précision décimale et gère la conversion à trois sens entre Celsius, Fahrenheit et Kelvin sans arrondi intermédiaire." },
+      },
+      {
+        "@type": "Question",
+        name: "Puis-je fusionner plusieurs images en un seul PDF ?",
+        acceptedAnswer: { "@type": "Answer", text: "Oui. L'outil Image to PDF accepte JPG, PNG et WebP et transforme chaque image en une page selon l'ordre de téléversement. Ordonnez les fichiers avant la conversion, car l'ordre définit la séquence des pages, puis téléchargez un PDF unique prêt à imprimer." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment convertir les fuseaux horaires avec l'heure d'été ?",
+        acceptedAnswer: { "@type": "Answer", text: "Saisissez l'heure, choisissez les fuseaux source et cible ; l'outil utilise la base IANA et calcule automatiquement le décalage UTC, heure d'été incluse. Exemple : 12:00 à Riyad (UTC+3) = 09:00 à Londres en été (UTC+1). Vérifiez les dates proches des changements d'heure." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -112,6 +138,10 @@ export default function ConvertersCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Convertisseurs</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Convertissez des fichiers et des unités — PDF, images, devises et mesures.</p>
@@ -128,6 +158,21 @@ export default function ConvertersCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Toutes les conversions sont effectuées dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Questions fréquentes</h2>
+        {[
+          { q: "Comment convertir avec précision entre dates hégirienne et grégorienne ?", a: "Utilisez le convertisseur Hégire ↔ Grégorien basé sur le calendrier Umm al-Qura. Saisissez la date complète (jour/mois/année) pour obtenir l'équivalent instantanément. La conversion est arithmétique, non estimée, mais les différences d'observation lunaire peuvent décaler d'un jour (±1) ; vérifiez avant les dates officielles." },
+          { q: "Quelle formule est utilisée pour convertir les températures ?", a: "Formules : Celsius vers Fahrenheit = (°C × 9/5) + 32 ; Fahrenheit vers Celsius = (°F − 32) × 5/9 ; Kelvin = °C + 273,15. L'outil les applique avec une précision décimale et gère la conversion à trois sens entre Celsius, Fahrenheit et Kelvin sans arrondi intermédiaire." },
+          { q: "Puis-je fusionner plusieurs images en un seul PDF ?", a: "Oui. L'outil Image to PDF accepte JPG, PNG et WebP et transforme chaque image en une page selon l'ordre de téléversement. Ordonnez les fichiers avant la conversion, car l'ordre définit la séquence des pages, puis téléchargez un PDF unique prêt à imprimer." },
+          { q: "Comment convertir les fuseaux horaires avec l'heure d'été ?", a: "Saisissez l'heure, choisissez les fuseaux source et cible ; l'outil utilise la base IANA et calcule automatiquement le décalage UTC, heure d'été incluse. Exemple : 12:00 à Riyad (UTC+3) = 09:00 à Londres en été (UTC+1). Vérifiez les dates proches des changements d'heure." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

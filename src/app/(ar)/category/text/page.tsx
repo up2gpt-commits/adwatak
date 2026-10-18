@@ -62,6 +62,32 @@ export default function TextCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "كيف يعمل عداد الكلمات وحروف اللغة العربية في أدوات النصوص؟",
+        acceptedAnswer: { "@type": "Answer", text: "يعدّ الأداة الكلمات مفصولة بمسافات والأحرف مع المسافات وبدونها، ويعرض عدد الجمل والفقرات ووقت القراءة بمعدل 200 كلمة/دقيقة. حدّ الإدخال عادةً 100,000 حرف، ويُحسب النص العربي بمسافاته الفعلية دون معالجة خاصة للتشكيل." },
+      },
+      {
+        "@type": "Question",
+        name: "ما الفرق بين أدوات تحويل حالة الأحرف في النصوص الإنجليزية؟",
+        acceptedAnswer: { "@type": "Answer", text: "UPPERCASE يحوّل كل الحروف كبيرة، lowercase كلها صغيرة، Title Case يبدأ كل كلمة بحرف كبير، Sentence case يبدأ الجمل فقط. أدوات مثل camelCase وsnake_case وkebab-case مفيدة للمبرمجين في تسمية المتغيرات والملفات، وتُطبّق فوراً على النص الملصق." },
+      },
+      {
+        "@type": "Question",
+        name: "كيف يعمل محوّل الأرقام إلى كلمات عربية؟",
+        acceptedAnswer: { "@type": "Answer", text: "يحوّل الأرقام إلى صيغتها المكتوبة بالعربية مثل 1250 إلى ألف ومئتان وخمسون، مع دعم المذكر والمؤنث والفواصل العشرية. الحد الأقصى عادةً أرقام حتى التريليونات، ويُستخدم في الشيكات والمستندات الرسمية لتفادي التلاعب الرقمي." },
+      },
+      {
+        "@type": "Question",
+        name: "ما مدى دقة أدوات كشف المحتوى المولّد بالذكاء الاصطناعي والاستلال؟",
+        acceptedAnswer: { "@type": "Answer", text: "كاشفات AI تعطي نسبة احتمالية وليست حكماً قاطعاً، وقد تخطئ في النصوص القصيرة أو المحرّرة بشرياً. مدقّق الاستلال المجاني يقارن النص بقواعد بيانات محدودة، لذا استخدم النتائج كمؤشر أولي وراجع الاقتباسات يدوياً قبل الاعتماد عليها أكاديمياً." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -77,6 +103,10 @@ export default function TextCategory() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <nav style={{ fontSize: "0.85rem", color: "#94a3b8", marginBottom: "20px", display: "flex", alignItems: "center", gap: "8px" }}><a href="/" style={{ color: "#2563eb" }}>الرئيسية</a><span>›</span><span style={{ color: "#64748b" }}>أدوات نصية</span></nav>
       <div style={{ background: "white", borderRadius: "16px", padding: "32px", border: "1px solid #e2e8f0", marginBottom: "24px" }}>
         <h1 style={{ fontSize: "1.5rem", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>📝 أدوات النصوص والكتابة</h1>
@@ -86,6 +116,21 @@ export default function TextCategory() {
         {tools.map((t) => (<a key={t.href} href={t.href} style={{ background: "white", borderRadius: "16px", padding: "20px", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" }}><div style={{ display: "flex", gap: "14px" }}><span style={{ fontSize: "2rem" }}>{t.icon}</span><div><h3 style={{ fontWeight: 700, fontSize: "1rem", color: "#0f172a", marginBottom: "2px" }}>{t.title}</h3><p style={{ fontSize: "0.875rem", color: "#64748b" }}>{t.desc}</p></div></div></a>))}
       </div>
       <div style={{ textAlign: "center", marginTop: "32px" }}><a href="/" style={{ color: "#2563eb", textDecoration: "none", fontWeight: 600 }}>← العودة لكل الأدوات</a></div>
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">أسئلة شائعة</h2>
+        {[
+          { q: "كيف يعمل عداد الكلمات وحروف اللغة العربية في أدوات النصوص؟", a: "يعدّ الأداة الكلمات مفصولة بمسافات والأحرف مع المسافات وبدونها، ويعرض عدد الجمل والفقرات ووقت القراءة بمعدل 200 كلمة/دقيقة. حدّ الإدخال عادةً 100,000 حرف، ويُحسب النص العربي بمسافاته الفعلية دون معالجة خاصة للتشكيل." },
+          { q: "ما الفرق بين أدوات تحويل حالة الأحرف في النصوص الإنجليزية؟", a: "UPPERCASE يحوّل كل الحروف كبيرة، lowercase كلها صغيرة، Title Case يبدأ كل كلمة بحرف كبير، Sentence case يبدأ الجمل فقط. أدوات مثل camelCase وsnake_case وkebab-case مفيدة للمبرمجين في تسمية المتغيرات والملفات، وتُطبّق فوراً على النص الملصق." },
+          { q: "كيف يعمل محوّل الأرقام إلى كلمات عربية؟", a: "يحوّل الأرقام إلى صيغتها المكتوبة بالعربية مثل 1250 إلى ألف ومئتان وخمسون، مع دعم المذكر والمؤنث والفواصل العشرية. الحد الأقصى عادةً أرقام حتى التريليونات، ويُستخدم في الشيكات والمستندات الرسمية لتفادي التلاعب الرقمي." },
+          { q: "ما مدى دقة أدوات كشف المحتوى المولّد بالذكاء الاصطناعي والاستلال؟", a: "كاشفات AI تعطي نسبة احتمالية وليست حكماً قاطعاً، وقد تخطئ في النصوص القصيرة أو المحرّرة بشرياً. مدقّق الاستلال المجاني يقارن النص بقواعد بيانات محدودة، لذا استخدم النتائج كمؤشر أولي وراجع الاقتباسات يدوياً قبل الاعتماد عليها أكاديمياً." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

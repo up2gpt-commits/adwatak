@@ -192,6 +192,32 @@ export default function DailyCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "PDF ve görsel araçları ücretsiz mi, kullanım sınırları neler?",
+        acceptedAnswer: { "@type": "Answer", text: "Evet, tüm PDF ve görsel araçları kayıt gerektirmeden ücretsizdir. Tipik dosya boyutu sınırı 20 MB'tır; dosyalar sunucuda işlenir ve bir saat sonra otomatik silinir. Word'den PDF'e dönüştürücü biçimlendirmeyi ve Arapça yazı tiplerini korur." },
+      },
+      {
+        "@type": "Question",
+        name: "BMI nasıl hesaplanır ve sporcular için uygun mu?",
+        acceptedAnswer: { "@type": "Answer", text: "BMI, kilogram cinsinden ağırlığın metre cinsinden boyun karesine bölünmesiyle hesaplanır (BMI = kg/m²). Aralıklar: 18.5 altı zayıf, 18.5-24.9 normal, 25-29.9 fazla kilolu, 30+ obez. Kaslı sporcular için güvenilir değildir çünkü kas ile yağı ayırt edemez." },
+      },
+      {
+        "@type": "Question",
+        name: "Video sessizlik kaldırıcı nasıl çalışır ve hangi formatlar desteklenir?",
+        acceptedAnswer: { "@type": "Answer", text: "Araç, ses düzeylerini analiz ederek sessiz bölümleri algılar ve senkronizasyonu koruyarak otomatik keser. 500 MB'a kadar MP4, MOV, MP3 ve WAV destekler. Kesmeden önce sessizlik eşiğini ve minimum süreyi ayarlayarak hassas sonuç alabilirsiniz." },
+      },
+      {
+        "@type": "Question",
+        name: "Yumurtlama ve gebelik hesaplayıcıları doğru mu, nasıl çalışır?",
+        acceptedAnswer: { "@type": "Answer", text: "Yumurtlama hesaplayıcı, bir sonraki adetten 14 gün önce kuralını kullanır; 28 günlük döngüde yumurtlama 14. gün civarındadır. Gebelik hesaplayıcı son adete 280 gün (40 hafta) ekler. Sonuçlar tahminidir ve düzensiz döngülerde değişir; doktorunuzla doğrulayın." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -206,6 +232,10 @@ export default function DailyCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>⚖️ Diğer Araçlar</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz araçlar: VKİ, kalori, kronometre, yaş hesaplama</p>
@@ -222,6 +252,21 @@ export default function DailyCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tüm hesaplamalar tarayıcınızda yapılır. Hiçbir veri sunucuya gönderilmez. <a href="/tr" style={{ color: "#2563eb" }}>← Ana Sayfa</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "PDF ve görsel araçları ücretsiz mi, kullanım sınırları neler?", a: "Evet, tüm PDF ve görsel araçları kayıt gerektirmeden ücretsizdir. Tipik dosya boyutu sınırı 20 MB'tır; dosyalar sunucuda işlenir ve bir saat sonra otomatik silinir. Word'den PDF'e dönüştürücü biçimlendirmeyi ve Arapça yazı tiplerini korur." },
+          { q: "BMI nasıl hesaplanır ve sporcular için uygun mu?", a: "BMI, kilogram cinsinden ağırlığın metre cinsinden boyun karesine bölünmesiyle hesaplanır (BMI = kg/m²). Aralıklar: 18.5 altı zayıf, 18.5-24.9 normal, 25-29.9 fazla kilolu, 30+ obez. Kaslı sporcular için güvenilir değildir çünkü kas ile yağı ayırt edemez." },
+          { q: "Video sessizlik kaldırıcı nasıl çalışır ve hangi formatlar desteklenir?", a: "Araç, ses düzeylerini analiz ederek sessiz bölümleri algılar ve senkronizasyonu koruyarak otomatik keser. 500 MB'a kadar MP4, MOV, MP3 ve WAV destekler. Kesmeden önce sessizlik eşiğini ve minimum süreyi ayarlayarak hassas sonuç alabilirsiniz." },
+          { q: "Yumurtlama ve gebelik hesaplayıcıları doğru mu, nasıl çalışır?", a: "Yumurtlama hesaplayıcı, bir sonraki adetten 14 gün önce kuralını kullanır; 28 günlük döngüde yumurtlama 14. gün civarındadır. Gebelik hesaplayıcı son adete 280 gün (40 hafta) ekler. Sonuçlar tahminidir ve düzensiz döngülerde değişir; doktorunuzla doğrulayın." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -149,6 +149,32 @@ export default function CalculatorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Kredi hesaplayıcı aylık taksitimi nasıl hesaplıyor?",
+        acceptedAnswer: { "@type": "Answer", text: "Eşit taksit formülünü kullanır: taksit = anapara × (aylık faiz ÷ (1 − (1 + aylık faiz)^−ay sayısı)). Kredi tutarını, vadeyi yıl olarak ve yıllık faiz oranını girin; aylık taksiti ve toplam faiz tutarını görün." },
+      },
+      {
+        "@type": "Question",
+        name: "BAE ve Suudi Arabistan maaş hesaplayıcıları arasındaki fark nedir?",
+        acceptedAnswer: { "@type": "Answer", text: "BAE hesaplayıcısı uygun olduğunda GPSSA sosyal sigorta kesintisini düşer; Suudi hesaplayıcısı ise Suudi vatandaşları için %9,75 GOSI uygular ve konut yardımını dahil eder. Temel maaş ve ek ödemeleri girerek net maaşınızı görün." },
+      },
+      {
+        "@type": "Question",
+        name: "Bir tutara %15 KDV nasıl hesaplanır?",
+        acceptedAnswer: { "@type": "Answer", text: "KDV eklemek için tutarı 1,15 ile çarpın; KDV dahil toplamdan ayırmak için 1,15'e bölün. KDV hesaplayıcı vergi öncesi tutarı, vergi değerini ve nihai toplamı anında gösterir; %5 ve %15 oranlarını ve özel oranları destekler." },
+      },
+      {
+        "@type": "Question",
+        name: "Bileşik faiz hesaplayıcı paramı zamanla nasıl büyütüyor?",
+        acceptedAnswer: { "@type": "Answer", text: "A = P × (1 + r/n)^(n×t) formülünü kullanır; P anapara, r yıllık oran, n bileşikleme sıklığı, t yıl sayısıdır. Tutar, oran, vade ve sıklığı girerek basit faizle karşılaştırın ve aylık veya yıllık bileşiklemenin etkisini görün." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -163,6 +189,10 @@ export default function CalculatorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🏠 Finansal Hesaplamalar</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz finansal hesaplamalar: konut kredisi, kişisel kredi, EMI, bileşik faiz, kar marjı, maaş, KDV, altın fiyatı</p>
@@ -179,6 +209,21 @@ export default function CalculatorsCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tüm hesaplamalar tarayıcınızda yapılır. Hiçbir veri sunucuya gönderilmez. <a href="/tr" style={{ color: "#2563eb" }}>← Ana Sayfa</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "Kredi hesaplayıcı aylık taksitimi nasıl hesaplıyor?", a: "Eşit taksit formülünü kullanır: taksit = anapara × (aylık faiz ÷ (1 − (1 + aylık faiz)^−ay sayısı)). Kredi tutarını, vadeyi yıl olarak ve yıllık faiz oranını girin; aylık taksiti ve toplam faiz tutarını görün." },
+          { q: "BAE ve Suudi Arabistan maaş hesaplayıcıları arasındaki fark nedir?", a: "BAE hesaplayıcısı uygun olduğunda GPSSA sosyal sigorta kesintisini düşer; Suudi hesaplayıcısı ise Suudi vatandaşları için %9,75 GOSI uygular ve konut yardımını dahil eder. Temel maaş ve ek ödemeleri girerek net maaşınızı görün." },
+          { q: "Bir tutara %15 KDV nasıl hesaplanır?", a: "KDV eklemek için tutarı 1,15 ile çarpın; KDV dahil toplamdan ayırmak için 1,15'e bölün. KDV hesaplayıcı vergi öncesi tutarı, vergi değerini ve nihai toplamı anında gösterir; %5 ve %15 oranlarını ve özel oranları destekler." },
+          { q: "Bileşik faiz hesaplayıcı paramı zamanla nasıl büyütüyor?", a: "A = P × (1 + r/n)^(n×t) formülünü kullanır; P anapara, r yıllık oran, n bileşikleme sıklığı, t yıl sayısıdır. Tutar, oran, vade ve sıklığı girerek basit faizle karşılaştırın ve aylık veya yıllık bileşiklemenin etkisini görün." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

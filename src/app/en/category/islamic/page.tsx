@@ -105,6 +105,32 @@ export default function IslamicCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How does the Zakat Calculator compute zakat on cash and gold?",
+        acceptedAnswer: { "@type": "Answer", text: "Zakat is 2.5% of wealth that reaches the nisab and completes one lunar year. Nisab equals 85g gold or 595g silver. Enter your zakatable assets, subtract due debts, then multiply the net total by 0.025 to get the amount owed." },
+      },
+      {
+        "@type": "Question",
+        name: "How does the Qibla Direction tool find the correct angle from my location?",
+        acceptedAnswer: { "@type": "Answer", text: "It computes the great-circle bearing between your coordinates and the Kaaba (21.4225°N, 39.8262°E) using the Haversine formula, then shows deviation from true north. Use the Qibla Camera to align the arrow, calibrating your device away from metal objects." },
+      },
+      {
+        "@type": "Question",
+        name: "What is the difference between Fidyah and Kaffarah in the Fidyah & Kaffarah Calculator?",
+        acceptedAnswer: { "@type": "Answer", text: "Fidyah applies per missed fast with a permanent excuse like chronic illness: feeding one poor person a mudd of food. Kaffarah for breaking Ramadan without excuse: fasting two consecutive months, feeding sixty poor people, or freeing a slave. The calculator counts based on your reason." },
+      },
+      {
+        "@type": "Question",
+        name: "How accurately does the Hijri Converter change Gregorian dates to Hijri?",
+        acceptedAnswer: { "@type": "Answer", text: "It uses the arithmetic Hijri calendar (al-Khwarizmi) with a mean year of 354.367 days, converting via Julian Day Number. Results may differ by one day from the observed lunar calendar, so verify local moon sighting for religious occasions." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -119,6 +145,10 @@ export default function IslamicCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🕌 Islamic Tools</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Essential Islamic tools for Muslims: prayer times, Qibla direction, zakat, and more.</p>
@@ -135,6 +165,21 @@ export default function IslamicCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All tools work in your browser. No data uploaded. Accurate calculations based on trusted sources. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
+        {[
+          { q: "How does the Zakat Calculator compute zakat on cash and gold?", a: "Zakat is 2.5% of wealth that reaches the nisab and completes one lunar year. Nisab equals 85g gold or 595g silver. Enter your zakatable assets, subtract due debts, then multiply the net total by 0.025 to get the amount owed." },
+          { q: "How does the Qibla Direction tool find the correct angle from my location?", a: "It computes the great-circle bearing between your coordinates and the Kaaba (21.4225°N, 39.8262°E) using the Haversine formula, then shows deviation from true north. Use the Qibla Camera to align the arrow, calibrating your device away from metal objects." },
+          { q: "What is the difference between Fidyah and Kaffarah in the Fidyah & Kaffarah Calculator?", a: "Fidyah applies per missed fast with a permanent excuse like chronic illness: feeding one poor person a mudd of food. Kaffarah for breaking Ramadan without excuse: fasting two consecutive months, feeding sixty poor people, or freeing a slave. The calculator counts based on your reason." },
+          { q: "How accurately does the Hijri Converter change Gregorian dates to Hijri?", a: "It uses the arithmetic Hijri calendar (al-Khwarizmi) with a mean year of 354.367 days, converting via Julian Day Number. Results may differ by one day from the observed lunar calendar, so verify local moon sighting for religious occasions." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -140,6 +140,32 @@ export default function TextCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Comment le compteur de mots traite-t-il le texte arabe et anglais ?",
+        acceptedAnswer: { "@type": "Answer", text: "Il compte les mots séparés par des espaces, les caractères avec et sans espaces, les phrases, les paragraphes et le temps de lecture à 200 mots/minute. La limite d'entrée est généralement de 100 000 caractères. Le texte arabe est compté selon les espaces réels, diacritiques inclus comme caractères." },
+      },
+      {
+        "@type": "Question",
+        name: "Quelle est la différence entre les modes de conversion de casse ?",
+        acceptedAnswer: { "@type": "Answer", text: "UPPERCASE met tout en majuscules, lowercase en minuscules, Title Case met une majuscule à chaque mot, Sentence case seulement en début de phrase. Les modes développeur camelCase, snake_case et kebab-case servent au nommage des variables et fichiers, appliqués instantanément au texte collé." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment fonctionne le convertisseur Nombres en Lettres ?",
+        acceptedAnswer: { "@type": "Answer", text: "Il convertit les chiffres en mots, par exemple 1250 devient mille deux cent cinquante, avec prise en charge du masculin/féminin en arabe et des décimales. Il traite généralement les nombres jusqu'aux billions et sert sur les chèques et documents officiels pour éviter la falsification numérique." },
+      },
+      {
+        "@type": "Question",
+        name: "Quelle est la fiabilité du Détecteur de Contenu IA et du Vérificateur de Plagiat ?",
+        acceptedAnswer: { "@type": "Answer", text: "Les détecteurs IA donnent un score de probabilité, pas un verdict, et se trompent souvent sur des textes courts ou retouchés. Le vérificateur de plagiat gratuit compare à des bases limitées ; considérez les résultats comme un premier indice et vérifiez les citations manuellement avant un usage académique." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -154,6 +180,10 @@ export default function TextCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📂 Outils Texte</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Comptez, convertissez, comparez et analysez du texte avec nos outils gratuits.</p>
@@ -170,6 +200,21 @@ export default function TextCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tout le traitement du texte se fait dans votre navigateur. Rien n'est envoyé à un serveur. Confidentialité garantie. <a href="/fr" style={{ color: "#2563eb" }}>← Retour à l'accueil</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Questions fréquentes</h2>
+        {[
+          { q: "Comment le compteur de mots traite-t-il le texte arabe et anglais ?", a: "Il compte les mots séparés par des espaces, les caractères avec et sans espaces, les phrases, les paragraphes et le temps de lecture à 200 mots/minute. La limite d'entrée est généralement de 100 000 caractères. Le texte arabe est compté selon les espaces réels, diacritiques inclus comme caractères." },
+          { q: "Quelle est la différence entre les modes de conversion de casse ?", a: "UPPERCASE met tout en majuscules, lowercase en minuscules, Title Case met une majuscule à chaque mot, Sentence case seulement en début de phrase. Les modes développeur camelCase, snake_case et kebab-case servent au nommage des variables et fichiers, appliqués instantanément au texte collé." },
+          { q: "Comment fonctionne le convertisseur Nombres en Lettres ?", a: "Il convertit les chiffres en mots, par exemple 1250 devient mille deux cent cinquante, avec prise en charge du masculin/féminin en arabe et des décimales. Il traite généralement les nombres jusqu'aux billions et sert sur les chèques et documents officiels pour éviter la falsification numérique." },
+          { q: "Quelle est la fiabilité du Détecteur de Contenu IA et du Vérificateur de Plagiat ?", a: "Les détecteurs IA donnent un score de probabilité, pas un verdict, et se trompent souvent sur des textes courts ou retouchés. Le vérificateur de plagiat gratuit compare à des bases limitées ; considérez les résultats comme un premier indice et vérifiez les citations manuellement avant un usage académique." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

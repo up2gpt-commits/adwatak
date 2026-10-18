@@ -149,6 +149,32 @@ export default function CalculatorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How does the loan calculator compute my monthly installment?",
+        acceptedAnswer: { "@type": "Answer", text: "It applies the amortization formula: payment = principal × (monthly rate ÷ (1 − (1 + monthly rate)^−months)). Enter the loan amount, term in years, and annual interest rate to see the monthly payment and total interest paid over the full repayment period." },
+      },
+      {
+        "@type": "Question",
+        name: "What is the difference between the UAE and Saudi salary calculators?",
+        acceptedAnswer: { "@type": "Answer", text: "The UAE calculator deducts GPSSA social insurance where applicable, while the Saudi one applies GOSI at 9.75% for Saudi nationals and includes housing allowance. Enter your basic salary and allowances to see your actual net pay after deductions." },
+      },
+      {
+        "@type": "Question",
+        name: "How do I calculate 15% VAT on an amount?",
+        acceptedAnswer: { "@type": "Answer", text: "To add VAT, multiply the amount by 1.15; to extract it from a VAT-inclusive total, divide by 1.15. The VAT calculator instantly shows the pre-tax amount, the tax value, and the final total, supporting common rates of 5% and 15% plus any custom rate." },
+      },
+      {
+        "@type": "Question",
+        name: "How does the compound interest calculator grow my money over time?",
+        acceptedAnswer: { "@type": "Answer", text: "It uses A = P × (1 + r/n)^(n×t), where P is principal, r the annual rate, n compounding frequency, and t years. Enter amount, rate, term, and frequency to compare against simple interest and see the effect of monthly or annual compounding." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -163,6 +189,10 @@ export default function CalculatorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>💰 Financial Calculators</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Free calculators for loans, mortgages, investments, and personal finance.</p>
@@ -179,6 +209,21 @@ export default function CalculatorsCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All calculations are performed in your browser. No data is sent to any server. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
+        {[
+          { q: "How does the loan calculator compute my monthly installment?", a: "It applies the amortization formula: payment = principal × (monthly rate ÷ (1 − (1 + monthly rate)^−months)). Enter the loan amount, term in years, and annual interest rate to see the monthly payment and total interest paid over the full repayment period." },
+          { q: "What is the difference between the UAE and Saudi salary calculators?", a: "The UAE calculator deducts GPSSA social insurance where applicable, while the Saudi one applies GOSI at 9.75% for Saudi nationals and includes housing allowance. Enter your basic salary and allowances to see your actual net pay after deductions." },
+          { q: "How do I calculate 15% VAT on an amount?", a: "To add VAT, multiply the amount by 1.15; to extract it from a VAT-inclusive total, divide by 1.15. The VAT calculator instantly shows the pre-tax amount, the tax value, and the final total, supporting common rates of 5% and 15% plus any custom rate." },
+          { q: "How does the compound interest calculator grow my money over time?", a: "It uses A = P × (1 + r/n)^(n×t), where P is principal, r the annual rate, n compounding frequency, and t years. Enter amount, rate, term, and frequency to compare against simple interest and see the effect of monthly or annual compounding." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

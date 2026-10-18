@@ -42,6 +42,32 @@ export default function DevCategory() {
       url: `https://adwatak.cloud${t.href}`,
     })),
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "ما الفرق بين JSON Formatter و JSON Validator؟",
+        acceptedAnswer: { "@type": "Answer", text: "منسّق JSON ينظّم التنسيق ويضيف المسافات والتباعد. المُحلّل يتحقق من صحة الصيغة ويظهر الأخطاء إن وجدت. الأداة تجمع الاثنان في واجهة واحدة." },
+      },
+      {
+        "@type": "Question",
+        name: "هل بياناتي آمنة عند استخدام هذه الأدوات؟",
+        acceptedAnswer: { "@type": "Answer", text: "نعم — كل الأدوات تعمل محليًا في متصفحك. لا يتم رفع أي ملف أو نص إلى الخادم. خصوصيتك محفوظة بالكامل." },
+      },
+      {
+        "@type": "Question",
+        name: "كيف أحسب hash لملف كبير؟",
+        acceptedAnswer: { "@type": "Answer", text: "استخدم مولّد الهاش: الصق النص أو ارفع الملف وسيُولَّد MD5 أو SHA-256 فورًا. مفيد للتحقق من سلامة التحميل ومقارنة الملفات." },
+      },
+      {
+        "@type": "Question",
+        name: "ما هو SEO Audit وكيف يساعد موقعي؟",
+        acceptedAnswer: { "@type": "Answer", text: "تدقيق SEO يفحص صفحتك ويكشف أخطاء العناوين، الوصف، الهيكل، والروابط. التقرير يوضح نقاط القوة والضعف مع توصيات عملية للترتيب." },
+      },
+    ],
+  };
   return (
     <div className="max-w-[900px] mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -51,6 +77,10 @@ export default function DevCategory() {
       </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
         <a href="/" className="text-blue-600 no-underline">الرئيسية</a>
         <span>›</span>
@@ -92,6 +122,21 @@ export default function DevCategory() {
       <div className="text-center mt-8">
         <a href="/" className="text-blue-600 no-underline font-semibold">← العودة لكل الأدوات</a>
       </div>
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">أسئلة شائعة</h2>
+        {[
+          { q: "ما الفرق بين JSON Formatter و JSON Validator؟", a: "منسّق JSON ينظّم التنسيق ويضيف المسافات والتباعد. المُحلّل يتحقق من صحة الصيغة ويظهر الأخطاء إن وجدت. الأداة تجمع الاثنان في واجهة واحدة." },
+          { q: "هل بياناتي آمنة عند استخدام هذه الأدوات؟", a: "نعم — كل الأدوات تعمل محليًا في متصفحك. لا يتم رفع أي ملف أو نص إلى الخادم. خصوصيتك محفوظة بالكامل." },
+          { q: "كيف أحسب hash لملف كبير؟", a: "استخدم مولّد الهاش: الصق النص أو ارفع الملف وسيُولَّد MD5 أو SHA-256 فورًا. مفيد للتحقق من سلامة التحميل ومقارنة الملفات." },
+          { q: "ما هو SEO Audit وكيف يساعد موقعي؟", a: "تدقيق SEO يفحص صفحتك ويكشف أخطاء العناوين، الوصف، الهيكل، والروابط. التقرير يوضح نقاط القوة والضعف مع توصيات عملية للترتيب." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

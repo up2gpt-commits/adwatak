@@ -149,6 +149,32 @@ export default function CalculatorsCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Bagaimana kalkulator pinjaman menghitung cicilan bulanan saya?",
+        acceptedAnswer: { "@type": "Answer", text: "Rumus anuitas digunakan: cicilan = pokok × (bunga bulanan ÷ (1 − (1 + bunga bulanan)^−jumlah bulan)). Masukkan jumlah pinjaman, tenor dalam tahun, dan suku bunga tahunan untuk melihat cicilan bulanan dan total bunga selama masa pelunasan." },
+      },
+      {
+        "@type": "Question",
+        name: "Apa perbedaan kalkulator gaji UEA dan Arab Saudi?",
+        acceptedAnswer: { "@type": "Answer", text: "Kalkulator UEA memotong asuransi sosial GPSSA bila berlaku, sedangkan kalkulator Saudi menerapkan GOSI 9,75% untuk warga Saudi dan memasukkan tunjangan perumahan. Masukkan gaji pokok dan tunjangan untuk melihat gaji bersih setelah potongan." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana menghitung PPN 15% pada suatu jumlah?",
+        acceptedAnswer: { "@type": "Answer", text: "Untuk menambah PPN, kalikan jumlah dengan 1,15; untuk memisahkannya dari total termasuk PPN, bagi dengan 1,15. Kalkulator PPN langsung menampilkan nilai sebelum pajak, nilai pajak, dan total akhir, mendukung tarif 5% dan 15% serta tarif khusus." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana kalkulator bunga majemuk menumbuhkan uang saya?",
+        acceptedAnswer: { "@type": "Answer", text: "Rumusnya A = P × (1 + r/n)^(n×t), dengan P pokok, r suku bunga tahunan, n frekuensi penggabungan, dan t tahun. Masukkan jumlah, bunga, tenor, dan frekuensi untuk membandingkan dengan bunga sederhana dan melihat efek penggabungan bulanan atau tahunan." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -163,6 +189,10 @@ export default function CalculatorsCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>💰 Kalkulator Keuangan</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Kalkulator keuangan gratis: KPR, pinjaman pribadi, EMI, bunga majemuk, margin keuntungan, gaji, PPN, harga emas</p>
@@ -179,6 +209,21 @@ export default function CalculatorsCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Semua perhitungan dilakukan di browser Anda. Tidak ada data yang dikirim ke server. <a href="/id" style={{ color: "#2563eb" }}>← Beranda</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Pertanyaan Umum</h2>
+        {[
+          { q: "Bagaimana kalkulator pinjaman menghitung cicilan bulanan saya?", a: "Rumus anuitas digunakan: cicilan = pokok × (bunga bulanan ÷ (1 − (1 + bunga bulanan)^−jumlah bulan)). Masukkan jumlah pinjaman, tenor dalam tahun, dan suku bunga tahunan untuk melihat cicilan bulanan dan total bunga selama masa pelunasan." },
+          { q: "Apa perbedaan kalkulator gaji UEA dan Arab Saudi?", a: "Kalkulator UEA memotong asuransi sosial GPSSA bila berlaku, sedangkan kalkulator Saudi menerapkan GOSI 9,75% untuk warga Saudi dan memasukkan tunjangan perumahan. Masukkan gaji pokok dan tunjangan untuk melihat gaji bersih setelah potongan." },
+          { q: "Bagaimana menghitung PPN 15% pada suatu jumlah?", a: "Untuk menambah PPN, kalikan jumlah dengan 1,15; untuk memisahkannya dari total termasuk PPN, bagi dengan 1,15. Kalkulator PPN langsung menampilkan nilai sebelum pajak, nilai pajak, dan total akhir, mendukung tarif 5% dan 15% serta tarif khusus." },
+          { q: "Bagaimana kalkulator bunga majemuk menumbuhkan uang saya?", a: "Rumusnya A = P × (1 + r/n)^(n×t), dengan P pokok, r suku bunga tahunan, n frekuensi penggabungan, dan t tahun. Masukkan jumlah, bunga, tenor, dan frekuensi untuk membandingkan dengan bunga sederhana dan melihat efek penggabungan bulanan atau tahunan." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

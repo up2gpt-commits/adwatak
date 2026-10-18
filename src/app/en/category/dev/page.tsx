@@ -42,6 +42,32 @@ export default function DevCategory() {
       url: `https://adwatak.cloud${t.href}`,
     })),
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How do I use the JSON Formatter in Developer Tools?",
+        acceptedAnswer: { "@type": "Answer", text: "Paste or upload JSON and the tool validates syntax then pretty-prints it with 2- or 4-space indentation. Size limits are typically a few megabytes. Errors report the exact line and column, catching trailing commas or missing quotes before the data reaches your application." },
+      },
+      {
+        "@type": "Question",
+        name: "What is the difference between Base64 and a Hash Generator?",
+        acceptedAnswer: { "@type": "Answer", text: "Base64 is reversible encoding that converts text to transport-safe ASCII, inflating size by about 33%. A Hash Generator produces a one-way MD5, SHA-1, or SHA-256 digest that cannot be reversed, so use hashing to verify file integrity or store passwords, never Base64 for security." },
+      },
+      {
+        "@type": "Question",
+        name: "How does a CSS Minifier reduce stylesheet size?",
+        acceptedAnswer: { "@type": "Answer", text: "It strips comments, whitespace, and line breaks and shortens values, typically cutting 20–40% of file size. After minifying, verify rules still parse, since removing a required space can break calc() expressions or descendant selectors. Always keep the unminified source for editing." },
+      },
+      {
+        "@type": "Question",
+        name: "How do IP Lookup and SEO Audit help my website?",
+        acceptedAnswer: { "@type": "Answer", text: "IP Lookup returns country, ISP, and approximate coordinates for any IPv4 or IPv6 address, useful for diagnosing geo-blocking. SEO Audit checks title, meta description, H1 tags, robots.txt, and links, then lists concrete fixes to improve crawlability and search rankings." },
+      },
+    ],
+  };
   return (
     <div className="max-w-[900px] mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -51,6 +77,10 @@ export default function DevCategory() {
       </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
         <a href="/en" className="text-blue-600 no-underline">Home</a>
         <span>›</span>
@@ -92,6 +122,21 @@ export default function DevCategory() {
       <div className="text-center mt-8">
         <a href="/en" className="text-blue-600 no-underline font-semibold">← Back to all tools</a>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
+        {[
+          { q: "How do I use the JSON Formatter in Developer Tools?", a: "Paste or upload JSON and the tool validates syntax then pretty-prints it with 2- or 4-space indentation. Size limits are typically a few megabytes. Errors report the exact line and column, catching trailing commas or missing quotes before the data reaches your application." },
+          { q: "What is the difference between Base64 and a Hash Generator?", a: "Base64 is reversible encoding that converts text to transport-safe ASCII, inflating size by about 33%. A Hash Generator produces a one-way MD5, SHA-1, or SHA-256 digest that cannot be reversed, so use hashing to verify file integrity or store passwords, never Base64 for security." },
+          { q: "How does a CSS Minifier reduce stylesheet size?", a: "It strips comments, whitespace, and line breaks and shortens values, typically cutting 20–40% of file size. After minifying, verify rules still parse, since removing a required space can break calc() expressions or descendant selectors. Always keep the unminified source for editing." },
+          { q: "How do IP Lookup and SEO Audit help my website?", a: "IP Lookup returns country, ISP, and approximate coordinates for any IPv4 or IPv6 address, useful for diagnosing geo-blocking. SEO Audit checks title, meta description, H1 tags, robots.txt, and links, then lists concrete fixes to improve crawlability and search rankings." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

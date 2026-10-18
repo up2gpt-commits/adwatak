@@ -48,6 +48,22 @@ export default function ConvertersCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "هل ملفاتي آمنة؟",
+        acceptedAnswer: { "@type": "Answer", text: "نعم، كل المعالجة تتم في المتصفح ولا تُرفع لأي خادم." },
+      },
+      {
+        "@type": "Question",
+        name: "ما وحدات القياس المدعومة؟",
+        acceptedAnswer: { "@type": "Answer", text: "أكثر من 10 أنواع: طول، وزن، حجم، حرارة، سرعة، مساحة، ضغط، طاقة وغيرها." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -62,6 +78,10 @@ export default function ConvertersCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <nav style={{ fontSize: "0.85rem", color: "#94a3b8", marginBottom: "20px", display: "flex", alignItems: "center", gap: "8px" }}><a href="/" style={{ color: "#2563eb" }}>الرئيسية</a><span>›</span><span style={{ color: "#64748b" }}>محولات</span></nav>
       <div style={{ background: "white", borderRadius: "16px", padding: "32px", border: "1px solid #e2e8f0", marginBottom: "24px" }}>
@@ -84,6 +104,19 @@ export default function ConvertersCategory() {
         ))}
       </div>
       <div style={{ textAlign: "center", marginTop: "32px" }}><a href="/" style={{ color: "#2563eb", textDecoration: "none", fontWeight: 600 }}>← العودة لكل الأدوات</a></div>
+      <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-4">أسئلة شائعة</h2>
+        {[
+          { q: "هل ملفاتي آمنة؟", a: "نعم، كل المعالجة تتم في المتصفح ولا تُرفع لأي خادم." },
+          { q: "ما وحدات القياس المدعومة؟", a: "أكثر من 10 أنواع: طول، وزن، حجم، حرارة، سرعة، مساحة، ضغط، طاقة وغيرها." },
+        ].map((f, i) => (
+          <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
+            <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
+            <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

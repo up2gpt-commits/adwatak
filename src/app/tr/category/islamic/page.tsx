@@ -93,6 +93,32 @@ export default function IslamicCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Zekât Hesaplayıcı nakit ve altın üzerinden zekâtı nasıl hesaplar?",
+        acceptedAnswer: { "@type": "Answer", text: "Zekât, nisabı aşıp üzerinden bir kameri yıl geçen malın %2,5'idir. Nisab 85 gram altın veya 595 gram gümüştür. Zekâta tabi varlıklarınızı girin, vadesi gelen borçları çıkarın, net tutarı 0,025 ile çarpın." },
+      },
+      {
+        "@type": "Question",
+        name: "Kıble Yönü aracı bulunduğum konumdan doğru açıyı nasıl bulur?",
+        acceptedAnswer: { "@type": "Answer", text: "Koordinatlarınız ile Kâbe (21,4225°K, 39,8262°D) arasındaki büyük daire yönünü Haversine formülüyle hesaplar ve gerçek kuzeyden sapmayı gösterir. Kıble Kamerası ile oku hizalayın; cihazı metalden uzakta kalibre edin." },
+      },
+      {
+        "@type": "Question",
+        name: "Fidye ve Kefaret Hesaplayıcı'da fidye ile kefaret arasındaki fark nedir?",
+        acceptedAnswer: { "@type": "Answer", text: "Fidye, kronik hastalık gibi kalıcı mazeretle tutulan her oruç için bir yoksula bir müdd yiyecek vermektir. Kefaret, mazeretsiz Ramazan orucu bozmanın karşılığıdır: iki ay ard arda oruç, altmış yoksulu doyurma veya köle azadı. Hesaplayıcı sebebe göre sayar." },
+      },
+      {
+        "@type": "Question",
+        name: "Hicri Dönüştürücü miladi tarihleri hicriye ne kadar doğru çevirir?",
+        acceptedAnswer: { "@type": "Answer", text: "Ortalama yılı 354,367 gün olan aritmetik Hicri takvimi (el-Harezmi) kullanır ve Jülyen Gün Sayısı üzerinden çevirir. Sonuç gözlemlenen kameri takvimden bir gün sapabilir; dini günler için yerel hilal gözlemini doğrulayın." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -107,6 +133,10 @@ export default function IslamicCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>📜 İslami Araçlar</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Ücretsiz İslami araçlar: miras, zekat, kıble yönü, namaz vakitleri, tesbih sayacı, umre hesaplama, fidye ve kaffarat</p>
@@ -123,6 +153,21 @@ export default function IslamicCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Tüm hesaplamalar tarayıcınızda yapılır. Hiçbir veri sunucuya gönderilmez. <a href="/tr" style={{ color: "#2563eb" }}>← Ana Sayfa</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "Zekât Hesaplayıcı nakit ve altın üzerinden zekâtı nasıl hesaplar?", a: "Zekât, nisabı aşıp üzerinden bir kameri yıl geçen malın %2,5'idir. Nisab 85 gram altın veya 595 gram gümüştür. Zekâta tabi varlıklarınızı girin, vadesi gelen borçları çıkarın, net tutarı 0,025 ile çarpın." },
+          { q: "Kıble Yönü aracı bulunduğum konumdan doğru açıyı nasıl bulur?", a: "Koordinatlarınız ile Kâbe (21,4225°K, 39,8262°D) arasındaki büyük daire yönünü Haversine formülüyle hesaplar ve gerçek kuzeyden sapmayı gösterir. Kıble Kamerası ile oku hizalayın; cihazı metalden uzakta kalibre edin." },
+          { q: "Fidye ve Kefaret Hesaplayıcı'da fidye ile kefaret arasındaki fark nedir?", a: "Fidye, kronik hastalık gibi kalıcı mazeretle tutulan her oruç için bir yoksula bir müdd yiyecek vermektir. Kefaret, mazeretsiz Ramazan orucu bozmanın karşılığıdır: iki ay ard arda oruç, altmış yoksulu doyurma veya köle azadı. Hesaplayıcı sebebe göre sayar." },
+          { q: "Hicri Dönüştürücü miladi tarihleri hicriye ne kadar doğru çevirir?", a: "Ortalama yılı 354,367 gün olan aritmetik Hicri takvimi (el-Harezmi) kullanır ve Jülyen Gün Sayısı üzerinden çevirir. Sonuç gözlemlenen kameri takvimden bir gün sapabilir; dini günler için yerel hilal gözlemini doğrulayın." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

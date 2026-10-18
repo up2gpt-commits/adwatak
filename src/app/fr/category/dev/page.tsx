@@ -42,6 +42,32 @@ export default function DevCategory() {
       url: `https://adwatak.cloud${t.href}`,
     })),
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Comment utiliser le JSON Formatter dans Developer Tools ?",
+        acceptedAnswer: { "@type": "Answer", text: "Collez ou importez du JSON ; l'outil valide la syntaxe puis l'indente avec 2 ou 4 espaces. La limite de taille est généralement de quelques mégaoctets. Les erreurs indiquent la ligne et la colonne exactes, détectant virgules superflues ou guillemets manquants avant l'application." },
+      },
+      {
+        "@type": "Question",
+        name: "Quelle différence entre Base64 et Hash Generator ?",
+        acceptedAnswer: { "@type": "Answer", text: "Base64 est un encodage réversible convertissant le texte en ASCII sûr pour le transport, augmentant la taille d'environ 33 %. Hash Generator produit une empreinte irréversible MD5, SHA-1 ou SHA-256. Utilisez le hachage pour vérifier l'intégrité, jamais Base64 pour la sécurité." },
+      },
+      {
+        "@type": "Question",
+        name: "Comment le CSS Minifier réduit-il la taille d'une feuille de style ?",
+        acceptedAnswer: { "@type": "Answer", text: "Il supprime commentaires, espaces et sauts de ligne et raccourcit les valeurs, réduisant souvent le fichier de 20 à 40 %. Après minification, vérifiez que les règles s'analysent encore : retirer un espace requis casse calc() ou les sélecteurs descendants. Conservez toujours la source non minifiée." },
+      },
+      {
+        "@type": "Question",
+        name: "En quoi IP Lookup et SEO Audit aident-ils mon site ?",
+        acceptedAnswer: { "@type": "Answer", text: "IP Lookup renvoie pays, fournisseur et coordonnées approximatives pour une adresse IPv4 ou IPv6, utile pour diagnostiquer un blocage géographique. SEO Audit vérifie titre, méta description, balises H1, robots.txt et liens, puis liste des correctifs concrets pour améliorer l'exploration et le classement." },
+      },
+    ],
+  };
   return (
     <div className="max-w-[900px] mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -51,6 +77,10 @@ export default function DevCategory() {
       </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
         <a href="/fr" className="text-blue-600 no-underline">Accueil</a>
         <span>›</span>
@@ -92,6 +122,21 @@ export default function DevCategory() {
       <div className="text-center mt-8">
         <a href="/fr" className="text-blue-600 no-underline font-semibold">← Retour à tous les outils</a>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Questions fréquentes</h2>
+        {[
+          { q: "Comment utiliser le JSON Formatter dans Developer Tools ?", a: "Collez ou importez du JSON ; l'outil valide la syntaxe puis l'indente avec 2 ou 4 espaces. La limite de taille est généralement de quelques mégaoctets. Les erreurs indiquent la ligne et la colonne exactes, détectant virgules superflues ou guillemets manquants avant l'application." },
+          { q: "Quelle différence entre Base64 et Hash Generator ?", a: "Base64 est un encodage réversible convertissant le texte en ASCII sûr pour le transport, augmentant la taille d'environ 33 %. Hash Generator produit une empreinte irréversible MD5, SHA-1 ou SHA-256. Utilisez le hachage pour vérifier l'intégrité, jamais Base64 pour la sécurité." },
+          { q: "Comment le CSS Minifier réduit-il la taille d'une feuille de style ?", a: "Il supprime commentaires, espaces et sauts de ligne et raccourcit les valeurs, réduisant souvent le fichier de 20 à 40 %. Après minification, vérifiez que les règles s'analysent encore : retirer un espace requis casse calc() ou les sélecteurs descendants. Conservez toujours la source non minifiée." },
+          { q: "En quoi IP Lookup et SEO Audit aident-ils mon site ?", a: "IP Lookup renvoie pays, fournisseur et coordonnées approximatives pour une adresse IPv4 ou IPv6, utile pour diagnostiquer un blocage géographique. SEO Audit vérifie titre, méta description, balises H1, robots.txt et liens, puis liste des correctifs concrets pour améliorer l'exploration et le classement." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

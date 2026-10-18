@@ -42,6 +42,32 @@ export default function DevCategory() {
       url: `https://adwatak.cloud${t.href}`,
     })),
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Developer Tools içindeki JSON Formatter nasıl kullanılır?",
+        acceptedAnswer: { "@type": "Answer", text: "JSON'u yapıştırın veya yükleyin; araç sözdizimini doğrular ve 2 ya da 4 boşluk girintisiyle biçimlendirir. Boyut sınırı genellikle birkaç megabayttır. Hatalar satır ve sütun numarasını gösterir; fazladan virgül veya eksik tırnak uygulamaya ulaşmadan yakalanır." },
+      },
+      {
+        "@type": "Question",
+        name: "Base64 ile Hash Generator arasındaki fark nedir?",
+        acceptedAnswer: { "@type": "Answer", text: "Base64, metni taşımaya uygun ASCII'ye çeviren ve boyutu yaklaşık %33 artıran tersine çevrilebilir bir kodlamadır. Hash Generator ise MD5, SHA-1 veya SHA-256 ile tek yönlü özet üretir; geri döndürülemez. Bu yüzden bütünlük doğrulaması için hash, güvenlik için asla Base64 kullanmayın." },
+      },
+      {
+        "@type": "Question",
+        name: "CSS Minifier stil dosyasını nasıl küçültür?",
+        acceptedAnswer: { "@type": "Answer", text: "Yorumları, boşlukları ve satır sonlarını siler, değerleri kısaltır; genellikle dosya boyutunun %20–40'ını düşürür. Küçültmeden sonra kuralların hâlâ ayrıştırıldığını doğrulayın; gerekli bir boşluk silinirse calc() veya alt seçiciler bozulabilir. Düzenlenebilir kaynağı saklayın." },
+      },
+      {
+        "@type": "Question",
+        name: "IP Lookup ve SEO Audit siteme nasıl yardımcı olur?",
+        acceptedAnswer: { "@type": "Answer", text: "IP Lookup, IPv4 veya IPv6 adresi için ülke, sağlayıcı ve yaklaşık koordinat verir; coğrafi engellemeyi teşhis etmeye yarar. SEO Audit ise başlık, meta açıklama, H1 etiketleri, robots.txt ve bağlantıları denetleyip tarama ve sıralamayı iyileştirecek somut düzeltmeler sunar." },
+      },
+    ],
+  };
   return (
     <div className="max-w-[900px] mx-auto">
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -51,6 +77,10 @@ export default function DevCategory() {
       </nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
         <a href="/tr" className="text-blue-600 no-underline">Ana Sayfa</a>
         <span>›</span>
@@ -92,6 +122,21 @@ export default function DevCategory() {
       <div className="text-center mt-8">
         <a href="/tr" className="text-blue-600 no-underline font-semibold">← Tüm araçlara dön</a>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Sıkça Sorulan Sorular</h2>
+        {[
+          { q: "Developer Tools içindeki JSON Formatter nasıl kullanılır?", a: "JSON'u yapıştırın veya yükleyin; araç sözdizimini doğrular ve 2 ya da 4 boşluk girintisiyle biçimlendirir. Boyut sınırı genellikle birkaç megabayttır. Hatalar satır ve sütun numarasını gösterir; fazladan virgül veya eksik tırnak uygulamaya ulaşmadan yakalanır." },
+          { q: "Base64 ile Hash Generator arasındaki fark nedir?", a: "Base64, metni taşımaya uygun ASCII'ye çeviren ve boyutu yaklaşık %33 artıran tersine çevrilebilir bir kodlamadır. Hash Generator ise MD5, SHA-1 veya SHA-256 ile tek yönlü özet üretir; geri döndürülemez. Bu yüzden bütünlük doğrulaması için hash, güvenlik için asla Base64 kullanmayın." },
+          { q: "CSS Minifier stil dosyasını nasıl küçültür?", a: "Yorumları, boşlukları ve satır sonlarını siler, değerleri kısaltır; genellikle dosya boyutunun %20–40'ını düşürür. Küçültmeden sonra kuralların hâlâ ayrıştırıldığını doğrulayın; gerekli bir boşluk silinirse calc() veya alt seçiciler bozulabilir. Düzenlenebilir kaynağı saklayın." },
+          { q: "IP Lookup ve SEO Audit siteme nasıl yardımcı olur?", a: "IP Lookup, IPv4 veya IPv6 adresi için ülke, sağlayıcı ve yaklaşık koordinat verir; coğrafi engellemeyi teşhis etmeye yarar. SEO Audit ise başlık, meta açıklama, H1 etiketleri, robots.txt ve bağlantıları denetleyip tarama ve sıralamayı iyileştirecek somut düzeltmeler sunar." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -98,6 +98,32 @@ export default function ConvertersCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How do I convert between Hijri and Gregorian dates accurately?",
+        acceptedAnswer: { "@type": "Answer", text: "Use the Hijri ↔ Gregorian converter, which follows the Umm al-Qura calendar. Enter the full date (day/month/year) to get the match instantly. The conversion is arithmetic, not estimated, but moon-sighting differences can shift a day by ±1, so verify before official dates." },
+      },
+      {
+        "@type": "Question",
+        name: "What formula is used for temperature conversion?",
+        acceptedAnswer: { "@type": "Answer", text: "Formulas: Celsius to Fahrenheit = (°C × 9/5) + 32; Fahrenheit to Celsius = (°F − 32) × 5/9; Kelvin = °C + 273.15. The tool applies these with decimal precision and supports three-way conversion among Celsius, Fahrenheit, and Kelvin without intermediate rounding." },
+      },
+      {
+        "@type": "Question",
+        name: "Can I merge several images into one PDF?",
+        acceptedAnswer: { "@type": "Answer", text: "Yes. The Image to PDF tool accepts JPG, PNG, and WebP and turns each image into one page in the order you upload them. Arrange files before converting because order sets page sequence, then download a single PDF ready to print or share." },
+      },
+      {
+        "@type": "Question",
+        name: "How do I convert time zones including daylight saving?",
+        acceptedAnswer: { "@type": "Answer", text: "Enter the time, pick source and target zones; the tool uses the IANA time zone database and computes the UTC offset automatically, including daylight saving. Example: 12:00 Riyadh (UTC+3) = 09:00 London in summer (UTC+1). Double-check dates near clock changes." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -112,6 +138,10 @@ export default function ConvertersCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🔄 Converters</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Convert files, units, and colors — all in your browser.</p>
@@ -128,6 +158,21 @@ export default function ConvertersCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>All conversions happen in your browser. Nothing is uploaded. Designed for privacy and speed. <a href="/en" style={{ color: "#2563eb" }}>← Back to Home</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
+        {[
+          { q: "How do I convert between Hijri and Gregorian dates accurately?", a: "Use the Hijri ↔ Gregorian converter, which follows the Umm al-Qura calendar. Enter the full date (day/month/year) to get the match instantly. The conversion is arithmetic, not estimated, but moon-sighting differences can shift a day by ±1, so verify before official dates." },
+          { q: "What formula is used for temperature conversion?", a: "Formulas: Celsius to Fahrenheit = (°C × 9/5) + 32; Fahrenheit to Celsius = (°F − 32) × 5/9; Kelvin = °C + 273.15. The tool applies these with decimal precision and supports three-way conversion among Celsius, Fahrenheit, and Kelvin without intermediate rounding." },
+          { q: "Can I merge several images into one PDF?", a: "Yes. The Image to PDF tool accepts JPG, PNG, and WebP and turns each image into one page in the order you upload them. Arrange files before converting because order sets page sequence, then download a single PDF ready to print or share." },
+          { q: "How do I convert time zones including daylight saving?", a: "Enter the time, pick source and target zones; the tool uses the IANA time zone database and computes the UTC offset automatically, including daylight saving. Example: 12:00 Riyadh (UTC+3) = 09:00 London in summer (UTC+1). Double-check dates near clock changes." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

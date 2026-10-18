@@ -192,6 +192,32 @@ export default function DailyCategory() {
         }
   ],
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Apakah alat PDF dan gambar gratis, dan apa batas penggunaannya?",
+        acceptedAnswer: { "@type": "Answer", text: "Ya, semua alat PDF dan gambar gratis tanpa pendaftaran. Batas ukuran file biasanya 20 MB, file diproses di server dan dihapus otomatis setelah satu jam. Konverter Word ke PDF mempertahankan format dan font Arab." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana BMI dihitung, dan apakah cocok untuk atlet?",
+        acceptedAnswer: { "@type": "Answer", text: "BMI dihitung dengan membagi berat dalam kilogram dengan kuadrat tinggi dalam meter (BMI = kg/m²). Rentang: di bawah 18.5 kurus, 18.5-24.9 normal, 25-29.9 kelebihan berat, 30+ obesitas. Tidak andal untuk atlet berotot karena tidak membedakan otot dan lemak." },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana penghapus keheningan video bekerja, dan format apa yang didukung?",
+        acceptedAnswer: { "@type": "Answer", text: "Alat ini mendeteksi segmen hening dengan menganalisis level audio dan memotongnya otomatis sambil menjaga sinkronisasi. Mendukung MP4, MOV, MP3, dan WAV hingga 500 MB. Anda dapat mengatur ambang keheningan dan durasi minimum sebelum memotong untuk hasil presisi." },
+      },
+      {
+        "@type": "Question",
+        name: "Apakah kalkulator ovulasi dan kehamilan akurat, dan bagaimana cara kerjanya?",
+        acceptedAnswer: { "@type": "Answer", text: "Kalkulator ovulasi memakai aturan hari ke-14 sebelum haid berikutnya, jadi pada siklus 28 hari ovulasi sekitar hari ke-14. Kalkulator kehamilan menambahkan 280 hari (40 minggu) ke haid terakhir. Hasilnya perkiraan dan bervariasi pada siklus tidak teratur, jadi konfirmasikan ke dokter." },
+      },
+    ],
+  };
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 16px" }}>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-500 mb-4">
@@ -206,6 +232,10 @@ export default function DailyCategory() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h1 style={{ fontSize: "2rem", fontWeight: 900, marginBottom: "8px" }}>🌟 Alat Lainnya</h1>
       <p style={{ color: "#64748b", marginBottom: "32px", fontSize: "1.1rem" }}>Alat gratis: BMI, kalori, stopwatch, kalkulator usia, dan utilitas lainnya</p>
@@ -222,6 +252,21 @@ export default function DailyCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <p style={{ fontSize: "0.9rem", color: "#64748b" }}>Semua alat berjalan di browser Anda. Tidak ada data yang dikirim ke server. <a href="/id" style={{ color: "#2563eb" }}>← Beranda</a></p>
       </div>
+      <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Pertanyaan Umum</h2>
+        {[
+          { q: "Apakah alat PDF dan gambar gratis, dan apa batas penggunaannya?", a: "Ya, semua alat PDF dan gambar gratis tanpa pendaftaran. Batas ukuran file biasanya 20 MB, file diproses di server dan dihapus otomatis setelah satu jam. Konverter Word ke PDF mempertahankan format dan font Arab." },
+          { q: "Bagaimana BMI dihitung, dan apakah cocok untuk atlet?", a: "BMI dihitung dengan membagi berat dalam kilogram dengan kuadrat tinggi dalam meter (BMI = kg/m²). Rentang: di bawah 18.5 kurus, 18.5-24.9 normal, 25-29.9 kelebihan berat, 30+ obesitas. Tidak andal untuk atlet berotot karena tidak membedakan otot dan lemak." },
+          { q: "Bagaimana penghapus keheningan video bekerja, dan format apa yang didukung?", a: "Alat ini mendeteksi segmen hening dengan menganalisis level audio dan memotongnya otomatis sambil menjaga sinkronisasi. Mendukung MP4, MOV, MP3, dan WAV hingga 500 MB. Anda dapat mengatur ambang keheningan dan durasi minimum sebelum memotong untuk hasil presisi." },
+          { q: "Apakah kalkulator ovulasi dan kehamilan akurat, dan bagaimana cara kerjanya?", a: "Kalkulator ovulasi memakai aturan hari ke-14 sebelum haid berikutnya, jadi pada siklus 28 hari ovulasi sekitar hari ke-14. Kalkulator kehamilan menambahkan 280 hari (40 minggu) ke haid terakhir. Hasilnya perkiraan dan bervariasi pada siklus tidak teratur, jadi konfirmasikan ke dokter." },
+        ].map((f, i) => (
+          <div key={i} style={{ border: "1px solid #f1f5f9", borderRadius: "12px", marginBottom: "8px", overflow: "hidden" }}>
+            <div style={{ padding: "12px 14px", background: "#f8fafc", fontWeight: 600, fontSize: "0.95rem" }}>{f.q}</div>
+            <div style={{ padding: "12px 14px", fontSize: "0.9rem", color: "#475569", lineHeight: 1.6 }}>{f.a}</div>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }
