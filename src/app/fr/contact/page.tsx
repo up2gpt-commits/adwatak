@@ -18,6 +18,29 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    q: "Quel est votre délai de réponse ?",
+    a: "Nous répondons généralement sous 24 à 48 heures les jours ouvrés. Les demandes complexes peuvent prendre un peu plus de temps, mais chaque message est lu et traité. Si vous n'avez rien reçu sous trois jours ouvrés, renvoyez votre message en précisant qu'il s'agit d'un rappel.",
+  },
+  {
+    q: "Comment signaler un bug dans un outil ?",
+    a: "Indiquez le nom de l'outil, ce que vous tentiez de faire, le résultat obtenu et le résultat attendu. Ajoutez votre navigateur et votre appareil, et si possible une capture d'écran ou l'adresse exacte de la page. Cela nous évite de longues minutes à reproduire le problème.",
+  },
+  {
+    q: "Comment suggérer un nouvel outil ?",
+    a: "Décrivez la tâche à accomplir et pourquoi vous en avez besoin, avec un exemple des données saisies et du résultat attendu. Nous privilégions les tâches récurrentes utiles à un grand nombre d'utilisateurs ; nous ne pouvons pas réaliser chaque demande individuelle, mais chacune est lue et enregistrée.",
+  },
+  {
+    q: "Acceptez-vous la publicité et les partenariats ?",
+    a: "Vous pouvez nous écrire au sujet de la publicité ou d'un partenariat en choisissant le sujet publicité dans le formulaire. Expliquez la nature de votre activité et le format souhaité, et l'équipe vous répondra avec les possibilités disponibles et les conditions.",
+  },
+  {
+    q: "Puis-je copier vos outils sur mon site ?",
+    a: "Nous n'autorisons pas la copie intégrale du site, mais une citation limitée avec mention claire de la source et un lien vers la page de l'outil est la bienvenue. Contactez-nous d'abord si vous souhaitez réutiliser du contenu rédigé, afin que nous convenions du format approprié.",
+  },
+];
+
 export default function ContactPage() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -30,23 +53,11 @@ export default function ContactPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Quel est votre délai de réponse ?",
-        acceptedAnswer: { "@type": "Answer", text: "Nous répondons généralement sous 24 à 48 heures les jours ouvrés. Les demandes complexes peuvent prendre un peu plus de temps, mais chaque message est lu et traité par notre équipe." },
-      },
-      {
-        "@type": "Question",
-        name: "Comment signaler un bug ?",
-        acceptedAnswer: { "@type": "Answer", text: "Utilisez le formulaire de contact en indiquant le nom de l'outil, une description du problème et des captures d'écran si possible. Précisez votre navigateur et votre appareil pour nous aider." },
-      },
-      {
-        "@type": "Question",
-        name: "Comment suggérer un nouvel outil ou faire de la publicité ?",
-        acceptedAnswer: { "@type": "Answer", text: "Envoyez-nous un message via le formulaire de contact en choisissant le sujet suggestion ou publicité. Décrivez brièvement votre idée ou vos besoins, et notre équipe vous répondra." },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
   return (
     <div className="max-w-4xl mx-auto">
@@ -72,7 +83,16 @@ export default function ContactPage() {
             <h2 className="text-xl font-bold text-gray-900 mb-4">Nous Contacter</h2>
             <div className="text-gray-600 leading-relaxed space-y-4">
               <p>
-                Une question, un bug trouvé, ou une suggestion d&apos;outil ? Nous sommes là pour vous aider. Envoyez-nous un message et nous vous répondrons dans les plus brefs délais.
+                Une question, une suggestion ou une remarque sur l&apos;un des outils ? Nous
+                prenons les messages au sérieux et nous voulons savoir ce qui manque au site ou ce
+                qui doit être corrigé. Envoyez un message clair, avec tous les détails dont nous
+                avons besoin, et l&apos;équipe vous répondra dans les plus brefs délais.
+              </p>
+              <p>
+                Le moyen le plus fiable de nous joindre est l&apos;e-mail ou le formulaire de cette
+                page ; les deux arrivent directement à l&apos;équipe. Le compte X (Twitter) convient
+                aux remarques rapides, mais ce n&apos;est pas le bon endroit pour signaler un
+                problème technique qui demande des détails.
               </p>
 
               <div className="mt-6 space-y-4">
@@ -87,7 +107,7 @@ export default function ContactPage() {
                   <span className="text-lg mt-0.5">🐦</span>
                   <div>
                     <p className="font-semibold text-gray-900">X (Twitter)</p>
-                    <a href="https://twitter.com/adawatak" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 no-underline">@adwatak</a>
+                    <a href="https://twitter.com/adawatak" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 no-underline">@adawatak</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -137,13 +157,40 @@ export default function ContactPage() {
         </div>
       </div>
 
+      <div className="bg-white rounded-2xl p-8 border border-gray-200 mb-6">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">Comment nous aider à vous aider</h2>
+        <div className="text-gray-600 leading-relaxed space-y-4">
+          <h3 className="font-semibold text-gray-900 pt-2">Pour signaler un bug</h3>
+          <p>
+            Plus le message est clair, plus la correction est rapide. Indiquez le nom de
+            l&apos;outil, les étapes suivies dans l&apos;ordre, le résultat obtenu et le résultat
+            attendu. Ajoutez le type d&apos;appareil et le navigateur si le problème concerne
+            l&apos;affichage ou la saisie. Ces précisions transforment un signalement vague en
+            problème réparable directement, sans échange de questions supplémentaires.
+          </p>
+          <h3 className="font-semibold text-gray-900 pt-2">Pour suggérer un nouvel outil</h3>
+          <p>
+            Décrivez la tâche elle-même plutôt que son apparence : quelles données vous saisirez,
+            quel résultat vous attendez et à quelle fréquence vous en aurez besoin. Nous donnons la
+            priorité aux tâches récurrentes qui servent le plus grand nombre d&apos;utilisateurs, et
+            nous enregistrons les demandes individuelles pour un examen ultérieur. Nous ne pouvons
+            pas réaliser chaque demande immédiatement, mais nous n&apos;ignorons aucune suggestion
+            reçue.
+          </p>
+          <h3 className="font-semibold text-gray-900 pt-2">Publicité et partenariats</h3>
+          <p>
+            Nous accueillons les demandes de publicité et de partenariat via le sujet « Publicité /
+            AdSense » du formulaire. Indiquez la nature de votre activité, le format souhaité et la
+            durée envisagée ; nous vous préciserons ce qui est possible et les conditions avant tout
+            accord. Nous n&apos;affichons ni contenu trompeur ni publicités qui empêchent
+            l&apos;utilisation des outils.
+          </p>
+        </div>
+      </div>
+
       <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6 mb-6">
         <h2 className="text-lg font-bold text-gray-900 mb-4">Questions Fréquentes</h2>
-        {[
-          { q: "Quel est votre délai de réponse ?", a: "Nous répondons généralement sous 24 à 48 heures les jours ouvrés. Les demandes complexes peuvent prendre un peu plus de temps, mais chaque message est lu et traité par notre équipe." },
-          { q: "Comment signaler un bug ?", a: "Utilisez le formulaire de contact en indiquant le nom de l'outil, une description du problème et des captures d'écran si possible. Précisez votre navigateur et votre appareil pour nous aider." },
-          { q: "Comment suggérer un nouvel outil ou faire de la publicité ?", a: "Envoyez-nous un message via le formulaire de contact en choisissant le sujet suggestion ou publicité. Décrivez brièvement votre idée ou vos besoins, et notre équipe vous répondra." },
-        ].map((f, i) => (
+        {faqs.map((f, i) => (
           <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
             <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
             <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>

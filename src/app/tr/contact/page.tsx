@@ -18,6 +18,29 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    q: "Ne kadar hızlı yanıt veriyorsunuz?",
+    a: "İş günlerinde genellikle 24 ila 48 saat içinde yanıt veriyoruz. Karmaşık talepler biraz daha uzun sürebilir, ancak her mesaj okunur ve yanıtlanır. Üç iş günü içinde dönüş alamazsanız mesajı bir hatırlatma olduğunu belirterek yeniden gönderin.",
+  },
+  {
+    q: "Bir araçtaki hatayı nasıl bildirebilirim?",
+    a: "Araç adını, ne yapmaya çalıştığınızı, gördüğünüz sonucu ve beklediğiniz doğru sonucu yazın. Tarayıcınızı ve cihazınızı ekleyin; mümkünse ekran görüntüsü ya da sayfanın tam adresini paylaşın. Bu bilgiler sorunu yeniden oluşturmamızı çok hızlandırır.",
+  },
+  {
+    q: "Yeni bir araç nasıl önerebilirim?",
+    a: "Başarmak istediğiniz işi ve neden ihtiyaç duyduğunuzu, gireceğiniz veriler ve beklediğiniz çıktıdan bir örnekle anlatın. Geniş kitlelere fayda sağlayan tekrarlayan işlere öncelik veriyoruz; her bireysel isteği yapamayız ama her öneriyi okuyup kaydediyoruz.",
+  },
+  {
+    q: "Reklam ve iş birliği kabul ediyor musunuz?",
+    a: "Reklam veya iş birliği için formda reklam konusunu seçerek bize yazabilirsiniz. Faaliyetinizin niteliğini ve düşündüğünüz biçimi açıklayın; ekip, mevcut seçenekleri ve koşulları sizinle paylaşır.",
+  },
+  {
+    q: "Araçlarınızı kendi siteme kopyalayabilir miyim?",
+    a: "Sitenin tam kopyasına izin vermiyoruz; ancak kaynağı açıkça belirtmek ve araç sayfasına bağlantı vermek koşuluyla sınırlı alıntı yapabilirsiniz. Sitedeki yazılı içeriği kullanmak isterseniz önce bize yazın, uygun biçimi birlikte netleştirelim.",
+  },
+];
+
 export default function ContactPage() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -30,23 +53,11 @@ export default function ContactPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Ne kadar hızlı yanıt veriyorsunuz?",
-        acceptedAnswer: { "@type": "Answer", text: "İş günlerinde genellikle 24 ila 48 saat içinde yanıt veriyoruz. Karmaşık talepler biraz daha uzun sürebilir, ancak her mesaj ekibimiz tarafından okunur ve yanıtlanır." },
-      },
-      {
-        "@type": "Question",
-        name: "Bir hatayı nasıl bildirebilirim?",
-        acceptedAnswer: { "@type": "Answer", text: "İletişim formunu kullanın; araç adını, sorunun açıklamasını ve mümkünse ekran görüntülerini ekleyin. Tarayıcınızı ve cihazınızı belirtin, hızlıca inceleyelim." },
-      },
-      {
-        "@type": "Question",
-        name: "Yeni bir araç nasıl önerebilirim veya reklam verebilirim?",
-        acceptedAnswer: { "@type": "Answer", text: "İletişim formundan mesaj gönderin ve konu olarak öneri veya reklamı seçin. Fikrinizi ya da gereksinimlerinizi kısaca açıklayın, ekibimiz sizinle iletişime geçsin." },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
   return (
     <div className="max-w-4xl mx-auto">
@@ -72,8 +83,15 @@ export default function ContactPage() {
             <h2 className="text-xl font-bold text-gray-900 mb-4">Bize Ulaşın</h2>
             <div className="text-gray-600 leading-relaxed space-y-4">
               <p>
-                Sorunuz mu var, hata mı buldunuz veya yeni bir araç önermek mi istiyorsunuz?
-                Size yardımcı olmak için buradayız. Mesaj gönderin, en kısa sürede size dönüş yapalım.
+                Bir sorunuz, öneriniz veya bir araçla ilgili notunuz mu var? Mesajları ciddiye
+                alıyoruz ve sitenin neyi eksik bıraktığını ya da neyin düzeltilmesi gerektiğini
+                bilmek istiyoruz. İhtiyacımız olan tüm ayrıntıları içeren net bir mesaj gönderin;
+                ekibimiz en kısa sürede size dönüş yapsın.
+              </p>
+              <p>
+                Bize ulaşmanın en güvenilir yolu e-posta ya da bu sayfadaki mesaj formudur; ikisi
+                de doğrudan ekibe ulaşır. X (Twitter) hesabı hızlı notlar için uygundur, ancak
+                ayrıntı gerektiren teknik bir sorunu bildirmek için doğru yer değildir.
               </p>
 
               <div className="mt-6 space-y-4">
@@ -138,13 +156,38 @@ export default function ContactPage() {
         </div>
       </div>
 
+      <div className="bg-white rounded-2xl p-8 border border-gray-200 mb-6">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">Size nasıl yardımcı olabiliriz?</h2>
+        <div className="text-gray-600 leading-relaxed space-y-4">
+          <h3 className="font-semibold text-gray-900 pt-2">Hata bildirirken</h3>
+          <p>
+            Mesaj ne kadar açık olursa düzeltme o kadar hızlı olur. Araç adını, sırayla yaptığınız
+            adımları, gördüğünüz sonucu ve beklediğiniz sonucu yazın. Sorun görüntüleme veya girişle
+            ilgiliyse cihaz türünüzü ve tarayıcınızı ekleyin. Bu ayrıntılar belirsiz bir bildirimi,
+            ek soru sormadan doğrudan çözülebilecek bir soruna dönüştürür.
+          </p>
+          <h3 className="font-semibold text-gray-900 pt-2">Yeni araç önerirken</h3>
+          <p>
+            Görünümü değil işin kendisini anlatın: hangi verileri gireceksiniz, hangi çıktıya
+            ihtiyacınız var ve bunu ne sıklıkla kullanacaksınız. En çok kullanıcıya hizmet eden
+            tekrarlayan işlere öncelik veriyoruz ve bireysel istekleri sonraki değerlendirme için
+            kaydediyoruz. Her isteği hemen yapamayız ama bize ulaşan hiçbir öneriyi görmezden
+            gelmeyiz.
+          </p>
+          <h3 className="font-semibold text-gray-900 pt-2">Reklam ve iş birlikleri</h3>
+          <p>
+            Formdaki &quot;Reklam / AdSense&quot; konusu üzerinden reklam ve iş birliği
+            sorularınızı bekliyoruz. Faaliyetinizin niteliğini, istediğiniz biçimi ve öngörülen
+            süreyi belirtin; herhangi bir anlaşmadan önce nelerin mümkün olduğunu ve koşulları
+            açıklarız. Yanıltıcı içerik ya da araçların kullanımını engelleyen reklamlar
+            yayınlamıyoruz.
+          </p>
+        </div>
+      </div>
+
       <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6 mb-6">
         <h2 className="text-lg font-bold text-gray-900 mb-4">Sıkça Sorulan Sorular</h2>
-        {[
-          { q: "Ne kadar hızlı yanıt veriyorsunuz?", a: "İş günlerinde genellikle 24 ila 48 saat içinde yanıt veriyoruz. Karmaşık talepler biraz daha uzun sürebilir, ancak her mesaj ekibimiz tarafından okunur ve yanıtlanır." },
-          { q: "Bir hatayı nasıl bildirebilirim?", a: "İletişim formunu kullanın; araç adını, sorunun açıklamasını ve mümkünse ekran görüntülerini ekleyin. Tarayıcınızı ve cihazınızı belirtin, hızlıca inceleyelim." },
-          { q: "Yeni bir araç nasıl önerebilirim veya reklam verebilirim?", a: "İletişim formundan mesaj gönderin ve konu olarak öneri veya reklamı seçin. Fikrinizi ya da gereksinimlerinizi kısaca açıklayın, ekibimiz sizinle iletişime geçsin." },
-        ].map((f, i) => (
+        {faqs.map((f, i) => (
           <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
             <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
             <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>

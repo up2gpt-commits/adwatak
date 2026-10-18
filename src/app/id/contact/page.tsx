@@ -18,6 +18,29 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    q: "Seberapa cepat Anda membalas?",
+    a: "Kami biasanya membalas dalam 24 hingga 48 jam pada hari kerja. Permintaan rumit bisa sedikit lebih lama, tetapi setiap pesan dibaca dan dijawab. Jika belum ada balasan dalam tiga hari kerja, kirim ulang pesan Anda dan sebutkan bahwa itu tindak lanjut.",
+  },
+  {
+    q: "Bagaimana cara melaporkan bug pada sebuah alat?",
+    a: "Cantumkan nama alat, apa yang Anda coba lakukan, hasil yang Anda lihat, dan hasil yang seharusnya. Tambahkan jenis peramban dan perangkat, dan bila mungkin tangkapan layar atau URL halaman yang tepat. Ini menghemat banyak waktu kami untuk mereproduksi masalah.",
+  },
+  {
+    q: "Bagaimana cara mengusulkan alat baru?",
+    a: "Jelaskan tugas yang ingin Anda selesaikan dan mengapa Anda membutuhkannya, beserta contoh masukan dan keluaran yang diharapkan. Kami memprioritaskan tugas berulang yang membantu banyak pengguna, jadi tidak semua permintaan pribadi dapat dibuat, tetapi setiap usulan dibaca dan dicatat.",
+  },
+  {
+    q: "Apakah kalian menerima iklan dan kerja sama?",
+    a: "Anda dapat menghubungi kami soal iklan atau kerja sama dan memilih topik iklan pada formulir. Jelaskan jenis usaha Anda dan format yang Anda inginkan, lalu tim akan menjelaskan pilihan yang tersedia beserta syaratnya.",
+  },
+  {
+    q: "Bolehkah saya menyalin alat kalian ke situs saya?",
+    a: "Kami tidak memberikan salinan utuh situs ini, tetapi kutipan terbatas dengan menyebutkan sumber secara jelas dan tautan ke halaman alat diperbolehkan. Hubungi kami lebih dulu bila ingin memakai konten tertulis dari situs agar kami bisa menyepakati format yang tepat.",
+  },
+];
+
 export default function ContactPage() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -30,23 +53,11 @@ export default function ContactPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Seberapa cepat Anda membalas?",
-        acceptedAnswer: { "@type": "Answer", text: "Kami biasanya membalas dalam 24 hingga 48 jam pada hari kerja. Permintaan rumit mungkin sedikit lebih lama, tetapi setiap pesan dibaca dan dijawab oleh tim kami." },
-      },
-      {
-        "@type": "Question",
-        name: "Bagaimana cara melaporkan bug?",
-        acceptedAnswer: { "@type": "Answer", text: "Gunakan formulir kontak dan sertakan nama alat, deskripsi masalah, serta tangkapan layar jika memungkinkan. Sebutkan browser dan perangkat Anda agar kami dapat segera menyelidiki." },
-      },
-      {
-        "@type": "Question",
-        name: "Bagaimana cara menyarankan alat baru atau beriklan?",
-        acceptedAnswer: { "@type": "Answer", text: "Kirim pesan melalui formulir kontak dan pilih saran atau periklanan sebagai topik. Jelaskan ide atau kebutuhan Anda secara singkat, dan tim kami akan menindaklanjuti." },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
   return (
     <div className="max-w-4xl mx-auto">
@@ -72,7 +83,15 @@ export default function ContactPage() {
             <h2 className="text-xl font-bold text-gray-900 mb-4">Hubungi Kami</h2>
             <div className="text-gray-600 leading-relaxed space-y-4">
               <p>
-                Ada pertanyaan, menemukan bug, atau ingin menyarankan alat baru? Kami di sini untuk membantu. Kirim pesan dan kami akan merespon secepatnya.
+                Ada pertanyaan, saran, atau catatan tentang salah satu alat? Kami menanggapi pesan
+                dengan serius dan ingin tahu apa yang masih kurang atau perlu diperbaiki di situs
+                ini. Kirim pesan yang jelas dan lengkap dengan rincian yang kami butuhkan, lalu tim
+                kami akan menghubungi Anda secepatnya.
+              </p>
+              <p>
+                Cara paling andal menghubungi kami adalah email atau formulir pesan di halaman ini;
+                keduanya langsung sampai ke tim. Akun X (Twitter) cocok untuk catatan singkat,
+                tetapi bukan tempat yang tepat untuk melaporkan masalah teknis yang butuh rincian.
               </p>
 
               <div className="mt-6 space-y-4">
@@ -87,7 +106,7 @@ export default function ContactPage() {
                   <span className="text-lg mt-0.5">🐦</span>
                   <div>
                     <p className="font-semibold text-gray-900">X (Twitter)</p>
-                    <a href="https://twitter.com/adawatak" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 no-underline">@adwatak</a>
+                    <a href="https://twitter.com/adawatak" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 no-underline">@adawatak</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -137,13 +156,39 @@ export default function ContactPage() {
         </div>
       </div>
 
+      <div className="bg-white rounded-2xl p-8 border border-gray-200 mb-6">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">Agar kami bisa lebih cepat membantu</h2>
+        <div className="text-gray-600 leading-relaxed space-y-4">
+          <h3 className="font-semibold text-gray-900 pt-2">Saat melaporkan bug</h3>
+          <p>
+            Semakin jelas pesan Anda, semakin cepat perbaikannya. Cantumkan nama alat, langkah yang
+            Anda lakukan secara berurutan, hasil yang Anda lihat, dan hasil yang Anda harapkan.
+            Tambahkan jenis perangkat dan peramban bila masalahnya terkait tampilan atau masukan.
+            Rincian ini mengubah laporan yang kabur menjadi masalah yang bisa langsung kami
+            perbaiki tanpa tanya jawab berulang.
+          </p>
+          <h3 className="font-semibold text-gray-900 pt-2">Saat mengusulkan alat baru</h3>
+          <p>
+            Jelaskan tugasnya, bukan tampilannya: apa yang akan Anda masukkan, keluaran apa yang
+            Anda butuhkan, dan seberapa sering Anda memakainya. Kami memprioritaskan tugas berulang
+            yang melayani pengguna terbanyak, dan kami mencatat permintaan pribadi untuk ditinjau
+            kemudian. Kami tidak bisa langsung membuat semua permintaan, tetapi kami tidak
+            mengabaikan usulan yang masuk.
+          </p>
+          <h3 className="font-semibold text-gray-900 pt-2">Iklan dan kerja sama</h3>
+          <p>
+            Kami menyambut pertanyaan soal iklan dan kerja sama lewat topik &quot;Iklan /
+            AdSense&quot; pada formulir. Sebutkan jenis usaha Anda, format yang diinginkan, dan
+            perkiraan durasinya; kami akan menjelaskan apa yang tersedia beserta syaratnya sebelum
+            ada kesepakatan. Kami tidak menampilkan konten menyesatkan atau iklan yang menghalangi
+            penggunaan alat.
+          </p>
+        </div>
+      </div>
+
       <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6 mb-6">
         <h2 className="text-lg font-bold text-gray-900 mb-4">Pertanyaan Umum</h2>
-        {[
-          { q: "Seberapa cepat Anda membalas?", a: "Kami biasanya membalas dalam 24 hingga 48 jam pada hari kerja. Permintaan rumit mungkin sedikit lebih lama, tetapi setiap pesan dibaca dan dijawab oleh tim kami." },
-          { q: "Bagaimana cara melaporkan bug?", a: "Gunakan formulir kontak dan sertakan nama alat, deskripsi masalah, serta tangkapan layar jika memungkinkan. Sebutkan browser dan perangkat Anda agar kami dapat segera menyelidiki." },
-          { q: "Bagaimana cara menyarankan alat baru atau beriklan?", a: "Kirim pesan melalui formulir kontak dan pilih saran atau periklanan sebagai topik. Jelaskan ide atau kebutuhan Anda secara singkat, dan tim kami akan menindaklanjuti." },
-        ].map((f, i) => (
+        {faqs.map((f, i) => (
           <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
             <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
             <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>

@@ -18,6 +18,29 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    q: "How fast do you reply?",
+    a: "We usually respond within 24 to 48 hours on business days. Complex requests may take a little longer, but every message is read and answered. If you have not heard back within three business days, resend your message and note that it is a follow-up.",
+  },
+  {
+    q: "How do I report a bug in a tool?",
+    a: "Include the tool name, what you were trying to do, the result you saw, and what you expected instead. Add your browser and device, and if possible a screenshot or the exact page URL. That saves us a lot of time reproducing the issue.",
+  },
+  {
+    q: "How do I suggest a new tool?",
+    a: "Describe the task you want to accomplish and why you need it, with an example of the inputs and the output you expect. We look at recurring tasks that help large groups of users, so we cannot build every individual request, but each one is read and recorded.",
+  },
+  {
+    q: "Do you accept advertising and partnerships?",
+    a: "You can contact us about advertising or partnerships and choose the advertising topic in the form. Explain the nature of your business and the format you have in mind, and the team will follow up with the available details and requirements.",
+  },
+  {
+    q: "Can I copy your tools onto my own site?",
+    a: "We do not grant full copies of the site, but limited quoting with clear attribution and a link back to the tool page is welcome. Contact us first if you want to reuse written content from the site so we can agree on the right format.",
+  },
+];
+
 export default function ContactPage() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -30,23 +53,11 @@ export default function ContactPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "How fast do you reply?",
-        acceptedAnswer: { "@type": "Answer", text: "We usually respond within 24 to 48 hours on business days. Complex requests may take a little longer, but every message is read and answered by our team." },
-      },
-      {
-        "@type": "Question",
-        name: "How do I report a bug?",
-        acceptedAnswer: { "@type": "Answer", text: "Use the contact form and include the tool name, a description of the issue, and screenshots if possible. Mention your browser and device so we can investigate quickly." },
-      },
-      {
-        "@type": "Question",
-        name: "How can I suggest a new tool or advertise?",
-        acceptedAnswer: { "@type": "Answer", text: "Send us a message through the contact form and select suggestion or advertising as the topic. Briefly describe your idea or requirements, and our team will follow up." },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
   return (
     <div className="max-w-4xl mx-auto">
@@ -73,8 +84,15 @@ export default function ContactPage() {
             <h2 className="text-xl font-bold text-gray-900 mb-4">Get in Touch</h2>
             <div className="text-gray-600 leading-relaxed space-y-4">
               <p>
-                Have a question, suggestion, or found a bug? We&apos;re here to help.
-                Send us a message and we&apos;ll get back to you as soon as possible.
+                Have a question, a suggestion, or a note about one of the tools? We take messages
+                seriously and we want to know what the site is missing or what should be fixed.
+                Send a clear message with all the details we need and the team will get back to
+                you as soon as possible.
+              </p>
+              <p>
+                The most reliable way to reach us is email or the message form on this page; both
+                arrive directly with the team. The X (Twitter) account is fine for quick remarks,
+                but it is not the right place to report a technical problem that needs detail.
               </p>
 
               <div className="mt-6 space-y-4">
@@ -207,13 +225,37 @@ export default function ContactPage() {
         </div>
       </div>
 
+      <div className="bg-white rounded-2xl p-8 border border-gray-200 mb-6">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">How to help us help you</h2>
+        <div className="text-gray-600 leading-relaxed space-y-4">
+          <h3 className="font-semibold text-gray-900 pt-2">When reporting a bug</h3>
+          <p>
+            The clearer the message, the faster the fix. Include the tool name, the steps you took
+            in order, the result you saw, and the result you expected. Add your device type and
+            browser if the issue is related to display or input. These details turn a vague report
+            into a problem we can fix directly, without a round of follow-up questions.
+          </p>
+          <h3 className="font-semibold text-gray-900 pt-2">When suggesting a new tool</h3>
+          <p>
+            Describe the task itself rather than the look: what inputs you would enter, what output
+            you need, and how often you need it. We prioritise recurring tasks that serve the
+            largest number of users, and we log individual requests for later review. We cannot
+            build every request immediately, but we do not ignore suggestions that reach us.
+          </p>
+          <h3 className="font-semibold text-gray-900 pt-2">Advertising and partnerships</h3>
+          <p>
+            We welcome enquiries about advertising and partnerships through the
+            &quot;AdSense / Partnership&quot; topic in the form. Tell us about the nature of your
+            business, the format you want, and the expected duration, and we will explain what is
+            available and the requirements before any agreement. We do not display misleading
+            content or ads that block the use of the tools.
+          </p>
+        </div>
+      </div>
+
       <div className="bg-white rounded-2xl p-6 border border-gray-200 mt-6 mb-6">
         <h2 className="text-lg font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
-        {[
-          { q: "How fast do you reply?", a: "We usually respond within 24 to 48 hours on business days. Complex requests may take a little longer, but every message is read and answered by our team." },
-          { q: "How do I report a bug?", a: "Use the contact form and include the tool name, a description of the issue, and screenshots if possible. Mention your browser and device so we can investigate quickly." },
-          { q: "How can I suggest a new tool or advertise?", a: "Send us a message through the contact form and select suggestion or advertising as the topic. Briefly describe your idea or requirements, and our team will follow up." },
-        ].map((f, i) => (
+        {faqs.map((f, i) => (
           <div key={i} className="border border-gray-50 rounded-xl overflow-hidden mb-2">
             <div className="p-3.5 bg-gray-50 font-semibold text-sm text-gray-700">{f.q}</div>
             <div className="p-3.5 text-sm text-gray-600 leading-relaxed bg-white">{f.a}</div>
