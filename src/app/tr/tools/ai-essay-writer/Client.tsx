@@ -17,7 +17,9 @@ const faqs = [
   { question: "Mobilde çalışıyor mu?", answer: "Evet, tüm cihazlarda tam uyumludur." },
   { question: "Nasıl başlanır?", answer: "Konunuzu yazın, makale türünü ve uzunluğu seçin, ardından Oluştur'a tıklayın." },
   { question: "Makaleyi kopyalayabilir miyim?", answer: "Evet, kopyalama butonu ve .txt dosyası olarak indirme seçeneği mevcuttur." },
-  { question: "Verilerim güvende mi?", answer: "Her şey tarayıcınızda çalışır. Hiçbir veri sunucuya gönderilmez." },
+  { question: "Verilerim güvende mi?", answer: "Makaleyi üretmek için konu metniniz sunucuya ve bir yapay zekâ servisine iletilir; bu araç tamamen tarayıcıda çalışan bir hesaplayıcı değildir. Kayıt veya hesap oluşturmanız gerekmez, ancak gizli ya da kişisel bilgileri konu alanına yazmayın." },
+  { question: "Üretilen makale güvenilir kaynaklara dayanıyor mu?", answer: "Hayır. Yapay zekâ modeli, kaynakça veya atıf vermeden özgün görünen bir metin üretir. İçindeki tarih, istatistik ve isimleri doğrulamak ve kendi araştırmanızı eklemek size bağlıdır." },
+  { question: "Aynı konu için her seferinde farklı bir metin alır mıyım?", answer: "Evet. Model her istekte farklı cümleler ve vurgular üretebilir; bu yüzden beğenmediğiniz bir taslağı yeniden oluşturmak işe yarar. Farklı tür veya uzunluk seçmek de sonucu belirgin biçimde değiştirir." },
 ];
 
 const relatedTools = [
@@ -32,7 +34,12 @@ const seoContent = [
   "Ücretsiz AI Makale Yazarı - giriş, gelişme ve sonuç ile yapılandırılmış makaleler oluşturun. Tartışmacı, betimleyici, öyküleyici, açıklayıcı ve ikna edici türler arasından seçim yapın.",
   "Öğrenciler, yazarlar, blog yazarları ve içerik üreticileri için mükemmel.",
   "Profesyonel yapı ve biçimlendirme ile AI destekli makale oluşturma.",
-  "%100 ücretsiz, tarayıcınızda çalışır, kayıt gerektirmez.",
+  "Araç nasıl çalışır: Konunuzu yazıp makale türünü ve uzunluğu seçtikten sonra istek güvenli bir sunucuya iletilir ve burada bir yapay zekâ dil modeli giriş, gelişme ve sonuç bölümlerinden oluşan tutarlı bir metin üretir. Sonuç doğrudan tarayıcınızda görünür; metni kopyalayabilir veya .txt dosyası olarak indirebilirsiniz.",
+  "Ne zaman işe yarar: Bir ödev ya da tez için ilk taslağı hızla oluşturmak, blog yazısına giriş hazırlamak, sunum veya konuşma metni için fikir toplamak ya da tıkandığınız bir konuda farklı bir bakış açısı görmek için idealdir. Üretilen metni başlangıç noktası olarak kullanıp kendi bilginiz, kaynaklarınız ve üslubunuzla geliştirmeniz beklenir.",
+  "Girdiler ve çıktılar: Girdi olarak yalnızca konu başlığı, tür, uzunluk ve dil bilgisi gerekir; üyelik veya kurulum istemez. Çıktı; başlık, giriş, gövde paragrafları ve sonuç bölümünden oluşan yapılandırılmış bir metindir.",
+  "Doğruluk sınırları: Yapay zekâ modelleri ikna edici görünen ama hatalı bilgiler üretebilir. Metin bir kaynakça ya da alıntı içermez; istatistik, tarih veya isim gibi olgusal ayrıntıları mutlaka kendiniz doğrulayın. Akademik çalışmalarda kurumunuzun yapay zekâ kullanım kurallarına uyun ve metni olduğu gibi teslim etmeyin.",
+  "İpucu: Daha iyi bir taslak için konu alanına yalnızca başlığı değil, vurgulamak istediğiniz ana fikri de yazın. Örneğin 'uzaktan çalışmanın verimliliğe etkisi, olumlu ve olumsuz yönleriyle' gibi net bir ifade, modelin konudan sapmasını engeller.",
+  "Gizlilik: Bu araç tarayıcıda çalışan bir hesaplayıcı değildir. Makale üretmek için girdiğiniz konu ve seçenekler işlenmek üzere sunucuya ve bir yapay zekâ servisine gönderilir. Kişisel veya gizli bilgileri konu alanına yazmaktan kaçının; kayıt olmanız ya da giriş yapmanız gerekmez.",
 ];
 
 const INTROS: Record<string, Record<string, ((t: string) => string)[]>> = {

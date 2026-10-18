@@ -33,6 +33,11 @@ const seoContent = [
   "Devine formülü (1974) tıbbi ortamlarda ilaç dozlaması için yaygındır. Robinson (1983) ve Miller (1983) rafine hesaplamalar sunar. Hamwi (1964) vücut yapısını dikkate alarak kişiselleştirilmiş tahmin yapar.",
   "İdeal kilonuzu bilmek, gerçekçi fitness hedefleri belirlemenize, sağlık risklerini izlemenize ve dengeli bir yaşam tarzı sürdürmenize yardımcı olur. Bu bir rehberdir — mutlak bir hedef değil.",
   "Ücretsiz hesaplayıcımızı kullanarak sonuçları karşılaştırın. İdeal kilo kişiden kişiye değişir; kapsamlı bir sağlık değerlendirmesi için bir sağlık uzmanına danışın.",
+  "Araç nasıl çalışır: Cinsiyet, boy (cm), yaş ve vücut yapısı bilgileriniz tarayıcınızda dört ayrı formüle uygulanır ve her formülün önerdiği ideal kilo ayrı ayrı gösterilir. Hiçbir veri sunucuya gönderilmez; sonuç anında hesaplanır.",
+  "Ne zaman kullanılır: Fitness hedefi belirlerken, kilo alma veya verme sürecinde makul bir aralık görmek için ve beslenme ya da spor programına başlamadan önce kendinize bir referans noktası oluşturmak için kullanılır.",
+  "Girdiler ve çıktılar: Girdi olarak cinsiyet, santimetre cinsinden boy, yaş ve kemik yapısı seçilir. Çıktı, kilogram cinsinden dört farklı ideal kilo değeri ve bunların oluşturduğu sağlıklı aralıktır.",
+  "İpucu: Dört formülün verdiği değerlerin tek tek ortalamasını değil, oluşturduğu aralığı dikkate alın. Boyunuz 150 cm'nin altında veya 200 cm'nin üzerindeyse formüller ortalama boy için tasarlandığından sonuçlar daha az güvenilirdir; böyle durumlarda uzman görüşü almak daha doğru olur.",
+  "Doğruluk sınırları: Bu formüller ortalama yetişkin popülasyonlarından türetilmiştir; kas kütlesi yüksek sporcular, hamileler, 18 yaşından küçükler ve çok kısa ya da çok uzun boylular için sonuçlar yanıltıcı olabilir. Sonuç tıbbi bir teşhis değil, genel bir kılavuzdur.",
 ];
 
 const faqs = [
@@ -41,6 +46,8 @@ const faqs = [
   { question: "Vücut yapısı ideal kiloyu nasıl etkiler?", answer: "Vücut yapısı kemik yapısını yansıtır. Küçük yapılılar daha hafif, büyük yapılılar daha ağırdır. Hamwi formülü seçilen yapıya göre ±%10 ayar yapar." },
   { question: "Çocuklar veya sporcular için kullanabilir miyim?", answer: "Bu araç 18+ yetişkinler içindir. Yüksek kas kütlesine sahip sporcular yanıltıcı sonuçlar alabilir. Çocuklar için büyüme persentil tabloları kullanılmalıdır." },
   { question: "Sonuçlar neden formüller arasında farklılık gösteriyor?", answer: "Her formül farklı popülasyon çalışmalarından türetilmiştir. Farklılıklar normaldir — dört formülün aralığı, sağlıklı kilo hakkında daha geniş bir perspektif sağlar." },
+  { question: "İdeal kilo ile vücut kitle indeksi (BMI) arasındaki fark nedir?", answer: "İdeal kilo formülleri boy ve cinsiyete göre tek bir aralık önerir. BMI ise kilonuzu boyunuzun karesine bölerek geniş bir sağlık kategorisi verir. İkisi farklı soruları yanıtlar ve birlikte değerlendirildiklerinde daha anlamlı olur." },
+  { question: "Sonuca göre diyet veya spor programına başlayabilir miyim?", answer: "Hayır, tek başına bu sonuç yeterli değildir. Yaşam tarzı, kas oranı ve sağlık geçmişi de önemlidir. Ciddi bir kilo hedefi için önce bir doktora veya diyetisyene danışmanız önerilir." },
 ];
 
 export default function Client() {
