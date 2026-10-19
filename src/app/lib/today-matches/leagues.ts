@@ -5,7 +5,13 @@
  *   https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates=YYYYMMDD
  *
  * Every slug below was validated against ESPN's league catalogue
- * (https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=400 — 219 leagues).
+ * (https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=400 — 220 leagues).
+ *
+ * 2026-10-19: 46 competitions polled (was 37). Added CONMEBOL's two continental
+ * cups, the Colombian league, the English 3rd/4th tiers, and the four biggest
+ * women's leagues. Re-probe with scripts/probe_espn_leagues.py before extending:
+ * it sweeps the whole catalogue for competitions that carry fixtures but are
+ * not polled yet.
  *
  * ⚠️ COVERAGE NOTE: ESPN carries `ksa.1` (Saudi Pro League) but has NO Egyptian /
  * UAE / Qatari / Moroccan league slug. The Egyptian Premier League in particular is
@@ -408,6 +414,103 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Eliteserien",
       id: "Eliteserien",
       fr: "Eliteserien",
+    },
+  },
+
+  /* ---- 2026-10-19 expansion: CONMEBOL cups + women's top leagues ----
+   * Each slug was re-probed against ESPN's scoreboard for real fixtures
+   * before being added (see scripts/probe_espn_leagues.py). The women's
+   * competitions close a structural gap: the tool previously carried no
+   * women's football at all. conmebol.libertadores is idle between phases
+   * (HTTP 200, 0 events) — a valid slug, kept for the knockout rounds.  */
+  {
+    slug: "conmebol.libertadores",
+    name: {
+      ar: "كأس ليبرتادوريس",
+      en: "Copa Libertadores",
+      tr: "Copa Libertadores",
+      id: "Copa Libertadores",
+      fr: "Copa Libertadores",
+    },
+  },
+  {
+    slug: "conmebol.sudamericana",
+    name: {
+      ar: "كأس السود أمريكانا",
+      en: "Copa Sudamericana",
+      tr: "Copa Sudamericana",
+      id: "Copa Sudamericana",
+      fr: "Copa Sudamericana",
+    },
+  },
+  {
+    slug: "col.1",
+    name: {
+      ar: "الدوري الكولومبي",
+      en: "Colombian Primera A",
+      tr: "Kolombiya Primera A",
+      id: "Primera A Kolombia",
+      fr: "Primera A colombienne",
+    },
+  },
+  {
+    slug: "eng.3",
+    name: {
+      ar: "الدوري الإنجليزي الدرجة الثالثة",
+      en: "EFL League One",
+      tr: "EFL League One",
+      id: "EFL League One",
+      fr: "EFL League One",
+    },
+  },
+  {
+    slug: "eng.4",
+    name: {
+      ar: "الدوري الإنجليزي الدرجة الرابعة",
+      en: "EFL League Two",
+      tr: "EFL League Two",
+      id: "EFL League Two",
+      fr: "EFL League Two",
+    },
+  },
+  {
+    slug: "eng.w.1",
+    name: {
+      ar: "الدوري الإنجليزي النسائي",
+      en: "Women's Super League",
+      tr: "İngiltere Kadınlar Süper Ligi",
+      id: "Women's Super League",
+      fr: "Women's Super League",
+    },
+  },
+  {
+    slug: "esp.w.1",
+    name: {
+      ar: "الدوري الإسباني النسائي",
+      en: "Liga F (Spain Women)",
+      tr: "Liga F (İspanya Kadınlar)",
+      id: "Liga F (Sepak Bola Wanita Spanyol)",
+      fr: "Liga F (Espagne féminine)",
+    },
+  },
+  {
+    slug: "mex.w.1",
+    name: {
+      ar: "الدوري المكسيكي النسائي",
+      en: "Liga MX Femenil",
+      tr: "Liga MX Femenil",
+      id: "Liga MX Femenil",
+      fr: "Liga MX Femenil",
+    },
+  },
+  {
+    slug: "usa.nwsl",
+    name: {
+      ar: "الدوري الأمريكي النسائي",
+      en: "NWSL (USA Women)",
+      tr: "NWSL (ABD Kadınlar)",
+      id: "NWSL (Sepak Bola Wanita AS)",
+      fr: "NWSL (États-Unis féminin)",
     },
   },
 ];

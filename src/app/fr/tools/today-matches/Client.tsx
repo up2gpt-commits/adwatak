@@ -83,7 +83,7 @@ const T: Record<Locale, Dict> = {
   ar: {
     h1: "مباريات اليوم",
     subtitle:
-      "مواعيد مباريات اليوم والقنوات الناقلة والنتائج المباشرة — دوري روشن السعودي ودوري أبطال أوروبا والدوري الأوروبي وأبطال أفريقيا وآسيا والدوريات الأوروبية الكبرى، بتحديث تلقائي بدون تحميل.",
+      "مواعيد مباريات اليوم والقنوات الناقلة والنتائج المباشرة — دوري روشن السعودي ودوري أبطال أوروبا والدوري الأوروبي وأبطال أفريقيا وآسيا والدوريات الأوروبية والأمريكية والنسائية الكبرى، بتحديث تلقائي بدون تحميل.",
     dayOffsetMinus: "أمس",
     dayOffsetZero: "اليوم",
     dayOffsetPlus: "غدًا",
@@ -107,7 +107,7 @@ const T: Record<Locale, Dict> = {
     source: "المصدر",
     coverageHeading: "ما هي البطولات المشمولة؟",
     coverageNote:
-      "التغطية تعتمد على البث العام لجدول ESPN. البطولات المشمولة تتضمّن دوري روشن السعودي وكأس خادم الحرمين الشريفين، ودوري أبطال أوروبا والدوري الأوروبي ودوري المؤتمر، ودوري أبطال أفريقيا وكأس الكونفدرالية الأفريقية، ودوري أبطال آسيا للنخبة ودوري أبطال آسيا 2، وتصفيات كأس العالم، والدوريات الأوروبية والأمريكية الكبرى. الدوري المصري المحلي والدوريات العربية الأخرى بخلاف السعودي ليست متاحة في هذا المصدر، لكن الأندية المصرية والعربية تظهر عند مشاركتها في البطولات القارية.",
+      "التغطية تعتمد على البث العام لجدول ESPN. البطولات المشمولة تتضمّن دوري روشن السعودي وكأس خادم الحرمين الشريفين، ودوري أبطال أوروبا والدوري الأوروبي ودوري المؤتمر، ودوري أبطال أفريقيا وكأس الكونفدرالية الأفريقية، ودوري أبطال آسيا للنخبة ودوري أبطال آسيا 2، وتصفيات كأس العالم، وأربع بطولات نسائية كبرى (الدوري الإنجليزي والإسباني والمكسيكي النسائي والدوري الأمريكي NWSL)، وكأس ليبرتادوريس وكأس السود أمريكانا في أمريكا الجنوبية، والدوريات الأوروبية والأمريكية الكبرى بما فيها الكولومبي ودوريا الدرجة الثالثة والرابعة في إنجلترا. الدوري المصري المحلي والدوريات العربية الأخرى بخلاف السعودي ليست متاحة في هذا المصدر، لكن الأندية المصرية والعربية تظهر عند مشاركتها في البطولات القارية.",
     category: "أدوات يومية مفيدة",
     categorySlug: "daily",
     breadcrumbHome: "الرئيسية",
@@ -116,7 +116,7 @@ const T: Record<Locale, Dict> = {
   en: {
     h1: "Today's Football Matches",
     subtitle:
-      "Today's fixtures, kick-off times, venues and live scores — Saudi Pro League, UEFA Champions League, Europa League, CAF and AFC Champions League, World Cup qualifiers and the major European leagues. Auto-refreshed, no download.",
+      "Today's fixtures, kick-off times, venues and live scores — Saudi Pro League, UEFA Champions League, Europa League, CAF and AFC Champions League, World Cup qualifiers and the major European, American and women's leagues. Auto-refreshed, no download.",
     dayOffsetMinus: "Yesterday",
     dayOffsetZero: "Today",
     dayOffsetPlus: "Tomorrow",
@@ -140,7 +140,7 @@ const T: Record<Locale, Dict> = {
     source: "Source",
     coverageHeading: "Which competitions are covered?",
     coverageNote:
-      "Coverage comes from ESPN's public fixtures feed. Included competitions: Saudi Pro League and the Saudi King's Cup, UEFA Champions League, Europa League and Conference League, CAF Champions League and the CAF Confederation Cup, AFC Champions League Elite and AFC Champions League Two, World Cup qualifiers, and the major European and American leagues. The domestic Egyptian Premier League and other Arab leagues beyond Saudi Arabia are not carried by this source, though Egyptian and Arab clubs do appear when they play in continental competitions.",
+      "Coverage comes from ESPN's public fixtures feed. Included competitions: Saudi Pro League and the Saudi King's Cup, UEFA Champions League, Europa League and Conference League, CAF Champions League and the CAF Confederation Cup, AFC Champions League Elite and AFC Champions League Two, World Cup qualifiers, four major women's leagues (England's WSL, Spain's Liga F, Liga MX Femenil and the NWSL), South America's Copa Libertadores and Copa Sudamericana, and the major European and American leagues including the Colombian top flight and England's third and fourth tiers. The domestic Egyptian Premier League and other Arab leagues beyond Saudi Arabia are not carried by this source, though Egyptian and Arab clubs do appear when they play in continental competitions.",
     category: "Daily Tools",
     categorySlug: "daily",
     breadcrumbHome: "Home",
@@ -149,7 +149,7 @@ const T: Record<Locale, Dict> = {
   tr: {
     h1: "Bugünün Maçları",
     subtitle:
-      "Bugünün fikstürü, başlama saatleri, statlar ve canlı skorlar — Suudi Pro Ligi, UEFA Şampiyonlar Ligi, Avrupa Ligi, CAF ve AFC Şampiyonlar Ligi, dünya kupası elemeleri ve büyük Avrupa ligleri. Otomatik yenilenir, indirme gerekmez.",
+      "Bugünün fikstürü, başlama saatleri, statlar ve canlı skorlar — Suudi Pro Ligi, UEFA Şampiyonlar Ligi, Avrupa Ligi, CAF ve AFC Şampiyonlar Ligi, dünya kupası elemeleri ve büyük Avrupa, Amerika ile kadın ligleri. Otomatik yenilenir, indirme gerekmez.",
     dayOffsetMinus: "Dün",
     dayOffsetZero: "Bugün",
     dayOffsetPlus: "Yarın",
@@ -173,7 +173,7 @@ const T: Record<Locale, Dict> = {
     source: "Kaynak",
     coverageHeading: "Hangi turnuvalar kapsanıyor?",
     coverageNote:
-      "Veriler ESPN'in herkese açık fikstür akışından gelir. Kapsanan turnuvalar: Suudi Pro Ligi ve Suudi Kral Kupası, UEFA Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi, CAF Şampiyonlar Ligi ve CAF Konfederasyon Kupası, AFC Şampiyonlar Ligi Elite ve AFC Şampiyonlar Ligi Two, dünya kupası elemeleri ve büyük Avrupa ile Amerika ligleri. Mısır yerel Premier Ligi ve Suudi Arabistan dışındaki diğer Arap ligleri bu kaynakta yer almıyor; ancak Mısır ve Arap kulüpleri kıta turnuvalarında oynadıklarında listede görünür.",
+      "Veriler ESPN'in herkese açık fikstür akışından gelir. Kapsanan turnuvalar: Suudi Pro Ligi ve Suudi Kral Kupası, UEFA Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi, CAF Şampiyonlar Ligi ve CAF Konfederasyon Kupası, AFC Şampiyonlar Ligi Elite ve AFC Şampiyonlar Ligi Two, dünya kupası elemeleri, dört büyük kadın ligi (İngiltere WSL, İspanya Liga F, Liga MX Femenil ve NWSL), Güney Amerika'nın Copa Libertadores ve Copa Sudamericana turnuvaları ile Kolombiya üst ligi ve İngiltere'nin üçüncü ve dördüncü kademeleri dahil büyük Avrupa ve Amerika ligleri. Mısır yerel Premier Ligi ve Suudi Arabistan dışındaki diğer Arap ligleri bu kaynakta yer almıyor; ancak Mısır ve Arap kulüpleri kıta turnuvalarında oynadıklarında listede görünür.",
     category: "Günlük Araçlar",
     categorySlug: "daily",
     breadcrumbHome: "Ana Sayfa",
@@ -182,7 +182,7 @@ const T: Record<Locale, Dict> = {
   id: {
     h1: "Pertandingan Hari Ini",
     subtitle:
-      "Jadwal pertandingan hari ini, waktu kick-off, stadion, dan skor langsung — Liga Pro Saudi, Liga Champions UEFA, Liga Europa, Liga Champions CAF dan AFC, kualifikasi Piala Dunia, serta liga-liga besar Eropa. Diperbarui otomatis, tanpa download.",
+      "Jadwal pertandingan hari ini, waktu kick-off, stadion, dan skor langsung — Liga Pro Saudi, Liga Champions UEFA, Liga Europa, Liga Champions CAF dan AFC, kualifikasi Piala Dunia, serta liga-liga besar Eropa, Amerika, dan wanita. Diperbarui otomatis, tanpa download.",
     dayOffsetMinus: "Kemarin",
     dayOffsetZero: "Hari ini",
     dayOffsetPlus: "Besok",
@@ -206,7 +206,7 @@ const T: Record<Locale, Dict> = {
     source: "Sumber",
     coverageHeading: "Kompetisi apa saja yang tercakup?",
     coverageNote:
-      "Data berasal dari feed jadwal publik ESPN. Kompetisi yang tercakup: Liga Pro Saudi dan Piala Raja Saudi, Liga Champions UEFA, Liga Europa dan Liga Konferensi, Liga Champions CAF dan Piala Konfederasi CAF, Liga Champions AFC Elite dan Liga Champions AFC Two, kualifikasi Piala Dunia, serta liga besar Eropa dan Amerika. Liga Premier Mesir (domestik) dan liga Arab lain di luar Arab Saudi tidak tersedia di sumber ini, tetapi klub Mesir dan Arab tetap muncul saat berlaga di kompetisi kontinental.",
+      "Data berasal dari feed jadwal publik ESPN. Kompetisi yang tercakup: Liga Pro Saudi dan Piala Raja Saudi, Liga Champions UEFA, Liga Europa dan Liga Konferensi, Liga Champions CAF dan Piala Konfederasi CAF, Liga Champions AFC Elite dan Liga Champions AFC Two, kualifikasi Piala Dunia, empat liga wanita besar (WSL Inggris, Liga F Spanyol, Liga MX Femenil, dan NWSL), Copa Libertadores dan Copa Sudamericana, serta liga besar Eropa dan Amerika termasuk liga utama Kolombia dan kasta ketiga serta keempat Inggris. Liga Premier Mesir (domestik) dan liga Arab lain di luar Arab Saudi tidak tersedia di sumber ini, tetapi klub Mesir dan Arab tetap muncul saat berlaga di kompetisi kontinental.",
     category: "Alat Harian",
     categorySlug: "daily",
     breadcrumbHome: "Beranda",
@@ -215,7 +215,7 @@ const T: Record<Locale, Dict> = {
   fr: {
     h1: "Matchs du Jour",
     subtitle:
-      "Programme du jour, heures de coup d'envoi, stades et scores en direct — Saudi Pro League, Ligue des Champions UEFA, Ligue Europa, Ligues des Champions CAF et AFC, éliminatoires de la Coupe du Monde et grands championnats européens. Actualisation automatique, sans téléchargement.",
+      "Programme du jour, heures de coup d'envoi, stades et scores en direct — Saudi Pro League, Ligue des Champions UEFA, Ligue Europa, Ligues des Champions CAF et AFC, éliminatoires de la Coupe du Monde et grands championnats européens, américains et féminins. Actualisation automatique, sans téléchargement.",
     dayOffsetMinus: "Hier",
     dayOffsetZero: "Aujourd'hui",
     dayOffsetPlus: "Demain",
@@ -239,7 +239,7 @@ const T: Record<Locale, Dict> = {
     source: "Source",
     coverageHeading: "Quelles compétitions sont couvertes ?",
     coverageNote:
-      "Les données proviennent du flux public de calendrier d'ESPN. Compétitions couvertes : Saudi Pro League et Coupe du Roi d'Arabie saoudite, Ligue des Champions UEFA, Ligue Europa et Ligue Conférence, Ligue des Champions CAF et Coupe de la Confédération CAF, Ligue des Champions AFC Elite et Ligue des Champions AFC Two, éliminatoires de la Coupe du Monde, et les grands championnats européens et américains. Le championnat égyptien domestique et les autres ligues arabes hors Arabie saoudite ne sont pas disponibles dans cette source, mais les clubs égyptiens et arabes apparaissent lorsqu'ils jouent en compétition continentale.",
+      "Les données proviennent du flux public de calendrier d'ESPN. Compétitions couvertes : Saudi Pro League et Coupe du Roi d'Arabie saoudite, Ligue des Champions UEFA, Ligue Europa et Ligue Conférence, Ligue des Champions CAF et Coupe de la Confédération CAF, Ligue des Champions AFC Elite et Ligue des Champions AFC Two, éliminatoires de la Coupe du Monde, quatre grands championnats féminins (WSL anglaise, Liga F espagnole, Liga MX Femenil et NWSL), la Copa Libertadores et la Copa Sudamericana, et les grands championnats européens et américains, dont le championnat colombien et les troisième et quatrième divisions anglaises. Le championnat égyptien domestique et les autres ligues arabes hors Arabie saoudite ne sont pas disponibles dans cette source, mais les clubs égyptiens et arabes apparaissent lorsqu'ils jouent en compétition continentale.",
     category: "Outils Quotidiens",
     categorySlug: "daily",
     breadcrumbHome: "Accueil",
@@ -441,35 +441,35 @@ const SEO: Record<Locale, string[]> = {
     "البحث عن «مباريات اليوم» من أكثر عمليات البحث اليومية تكرارًا في العالم العربي — يريد المشاهد أن يعرف في سطر واحد: من يلعب، وفي أي ساعة، وعلى أي ملعب، وما هي النتيجة الآن. هذه الصفحة تجمع ذلك في مكان واحد بجدول منظّم حسب البطولة، مرتّب حسب موعد انطلاق المباراة، ومحدّث تلقائيًا كل دقيقتين.",
     "المواعيد تُعرض بتوقيت جهازك مباشرة، وليس بتوقيت دولة أخرى، لأن الخطأ في فرق التوقيت هو أكثر ما يسبب تفويت المباريات. للمباريات الجارية تظهر شارة «مباشر» مع الدقيقة الحالية والنتيجة المحدّثة، وللمباريات المنتهية تظهر النتيجة النهائية، وللمباريات القادمة يظهر موعد الانطلاق فقط.",
     "استخدم أزرار «أمس / اليوم / غدًا» لتصفح جدول اليوم السابق والقادم بدون إعادة تحميل الصفحة، وهو مفيد لمتابعة نتيجة فاتتك أو للتحضير لمباريات الغد. يظهر أعلى الصفحة عدد المباريات وعدد المباريات الجارية الآن وعدد البطولات في اليوم المختار.",
-    "التغطية تشمل دوري روشن السعودي وكأس خادم الحرمين الشريفين، ودوري أبطال أوروبا والدوري الأوروبي ودوري المؤتمر، ودوري أبطال أفريقيا وكأس الكونفدرالية الأفريقية، ودوري أبطال آسيا للنخبة ودوري أبطال آسيا 2، وتصفيات كأس العالم، والدوريات الأوروبية والأمريكية الكبرى. المصدر لا يشمل الدوري المصري المحلي ولا الدوريات العربية الأخرى بخلاف السعودي، ونوضّح ذلك صراحة بدلًا من ترك فراغ يبدو كخلل في الصفحة؛ لكن الأندية المصرية والعربية تظهر في الجدول عند لعبها في البطولات القارية مثل أبطال أفريقيا والكونفدرالية.",
+    "التغطية تشمل دوري روشن السعودي وكأس خادم الحرمين الشريفين، ودوري أبطال أوروبا والدوري الأوروبي ودوري المؤتمر، ودوري أبطال أفريقيا وكأس الكونفدرالية الأفريقية، ودوري أبطال آسيا للنخبة ودوري أبطال آسيا 2، وتصفيات كأس العالم، وأربع بطولات نسائية كبرى (الدوري الإنجليزي والإسباني والمكسيكي النسائي والدوري الأمريكي NWSL)، وكأس ليبرتادوريس وكأس السود أمريكانا، والدوريات الأوروبية والأمريكية الكبرى. المصدر لا يشمل الدوري المصري المحلي ولا الدوريات العربية الأخرى بخلاف السعودي، ونوضّح ذلك صراحة بدلًا من ترك فراغ يبدو كخلل في الصفحة؛ لكن الأندية المصرية والعربية تظهر في الجدول عند لعبها في البطولات القارية مثل أبطال أفريقيا والكونفدرالية.",
     "الأداة مجانية بالكامل وتعمل داخل المتصفح على الجوال والكمبيوتر بدون تسجيل وبدون تحميل. اضغط «تحديث» في أي وقت للحصول على أحدث النتائج فورًا، أو اترك الصفحة مفتوحة لتعمل التحديثات التلقائية.",
   ],
   en: [
     "Searching for today's football matches is one of the most repeated daily habits for fans worldwide — you want one line that answers: who is playing, at what time, at which stadium, and what the score is right now. This page puts all of that in one place, grouped by competition and sorted by kick-off time, refreshing itself automatically every two minutes.",
     "Kick-off times are shown in your own device's timezone rather than a foreign one, because timezone mistakes are the single most common reason people miss a match. Matches in progress carry a LIVE badge with the current minute and a live-updating score, finished matches show the final result, and upcoming matches simply show the start time.",
     "Use the Yesterday / Today / Tomorrow tabs to browse the previous and next day's schedule without reloading the page — handy for catching a result you missed or planning around tomorrow's fixtures. The header shows how many matches are on the selected day, how many are live right now, and across how many competitions.",
-    "Coverage includes the Saudi Pro League and the Saudi King's Cup, the UEFA Champions League, Europa League and Conference League, the CAF Champions League and the CAF Confederation Cup, the AFC Champions League Elite and AFC Champions League Two, World Cup qualifiers, and the major European and American leagues. The feed does not carry the domestic Egyptian Premier League or other Arab leagues beyond Saudi Arabia, and we say so plainly rather than leaving a silent gap that looks like a bug — but Egyptian and Arab clubs do appear whenever they play in continental competition such as the Champions League and Confederation Cup.",
+    "Coverage includes the Saudi Pro League and the Saudi King's Cup, the UEFA Champions League, Europa League and Conference League, the CAF Champions League and the CAF Confederation Cup, the AFC Champions League Elite and AFC Champions League Two, World Cup qualifiers, four major women's competitions (England's WSL, Spain's Liga F, Liga MX Femenil and the NWSL), the Copa Libertadores and Copa Sudamericana, and the major European and American leagues including the Colombian top flight and England's third and fourth tiers. The feed does not carry the domestic Egyptian Premier League or other Arab leagues beyond Saudi Arabia, and we say so plainly rather than leaving a silent gap that looks like a bug — but Egyptian and Arab clubs do appear whenever they play in continental competition such as the Champions League and Confederation Cup.",
     "The tool is completely free and runs in your browser on mobile and desktop with no sign-up and nothing to download. Press Refresh at any time for the latest scores, or leave the page open and let the automatic updates run.",
   ],
   tr: [
     "Bugünün maçlarını aramak, taraftarlar için en sık tekrarlanan günlük alışkanlıklardan biridir — kim oynuyor, saat kaçta, hangi statta ve skor şu anda ne? Bu sayfa hepsini tek yerde toplar: turnuvaya göre gruplanmış, başlama saatine göre sıralanmış ve her iki dakikada bir otomatik yenilenen bir fikstür.",
     "Başlama saatleri yabancı bir saat dilimi yerine kendi cihazınızın saat diliminde gösterilir; çünkü maç kaçırmanın en yaygın nedeni saat dilimi karışıklığıdır. Devam eden maçlarda güncel dakikayla CANLI etiketi ve canlı güncellenen skor, biten maçlarda final sonucu, başlamamış maçlarda yalnızca başlama saati görünür.",
     "Dün / Bugün / Yarın sekmeleriyle önceki ve sonraki günün programına sayfayı yenilemeden bakabilirsiniz — kaçırdığınız bir sonucu yakalamak veya yarının maçlarını planlamak için pratiktir. Üst kısımda seçili gündeki maç sayısı, şu anda canlı maç sayısı ve turnuva sayısı gösterilir.",
-    "Kapsam; Suudi Pro Ligi ve Suudi Kral Kupası, UEFA Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi, CAF Şampiyonlar Ligi ve CAF Konfederasyon Kupası, AFC Şampiyonlar Ligi Elite ve AFC Şampiyonlar Ligi Two, dünya kupası elemeleri ve büyük Avrupa ile Amerika liglerini içerir. Kaynak, Mısır yerel Premier Ligi'ni ve Suudi Arabistan dışındaki diğer Arap liglerini içermez; bunu hata gibi görünen sessiz bir boşluk bırakmak yerine açıkça belirtiyoruz. Ancak Mısır ve Arap kulüpleri, Şampiyonlar Ligi ve Konfederasyon Kupası gibi kıta turnuvalarında oynadıklarında listede yer alır.",
+    "Kapsam; Suudi Pro Ligi ve Suudi Kral Kupası, UEFA Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi, CAF Şampiyonlar Ligi ve CAF Konfederasyon Kupası, AFC Şampiyonlar Ligi Elite ve AFC Şampiyonlar Ligi Two, dünya kupası elemeleri, dört büyük kadın turnuvası (İngiltere WSL, İspanya Liga F, Liga MX Femenil ve NWSL), Copa Libertadores ile Copa Sudamericana ve büyük Avrupa ile Amerika liglerini içerir. Kaynak, Mısır yerel Premier Ligi'ni ve Suudi Arabistan dışındaki diğer Arap liglerini içermez; bunu hata gibi görünen sessiz bir boşluk bırakmak yerine açıkça belirtiyoruz. Ancak Mısır ve Arap kulüpleri, Şampiyonlar Ligi ve Konfederasyon Kupası gibi kıta turnuvalarında oynadıklarında listede yer alır.",
     "Araç tamamen ücretsizdir ve mobil ile masaüstünde tarayıcıda çalışır; kayıt yok, indirilecek bir şey yok. En güncel skorlar için istediğiniz an Yenile'ye basın veya sayfayı açık bırakıp otomatik güncellemelerin çalışmasına izin verin.",
   ],
   id: [
     "Mencari pertandingan hari ini adalah salah satu kebiasaan harian yang paling sering diulang penggemar — siapa yang bertanding, jam berapa, di stadion mana, dan berapa skornya sekarang. Halaman ini menggabungkan semuanya: jadwal yang dikelompokkan per kompetisi, diurutkan berdasarkan waktu kick-off, dan diperbarui otomatis setiap dua menit.",
     "Waktu kick-off ditampilkan sesuai zona waktu perangkat Anda, bukan zona asing, karena kesalahan zona waktu adalah penyebab paling umum orang melewatkan pertandingan. Pertandingan yang berjalan diberi label LANGSUNG dengan menit berjalan dan skor yang terus diperbarui, pertandingan selesai menampilkan hasil akhir, dan pertandingan mendatang hanya menampilkan waktu mulai.",
     "Gunakan tab Kemarin / Hari ini / Besok untuk menelusuri jadwal hari sebelumnya dan berikutnya tanpa memuat ulang halaman — berguna untuk mengejar hasil yang terlewat atau merencanakan pertandingan besok. Bagian atas menampilkan jumlah pertandingan pada hari terpilih, jumlah yang sedang langsung, dan jumlah kompetisi.",
-    "Cakupan meliputi Liga Pro Saudi dan Piala Raja Saudi, Liga Champions UEFA, Liga Europa dan Liga Konferensi, Liga Champions CAF dan Piala Konfederasi CAF, Liga Champions AFC Elite dan Liga Champions AFC Two, kualifikasi Piala Dunia, serta liga besar Eropa dan Amerika. Sumber ini tidak memuat Liga Premier Mesir (domestik) maupun liga Arab lain di luar Arab Saudi, dan kami menyatakannya secara terbuka daripada meninggalkan celah yang tampak seperti kesalahan. Namun klub Mesir dan Arab tetap muncul setiap kali bermain di kompetisi kontinental seperti Liga Champions dan Piala Konfederasi.",
+    "Cakupan meliputi Liga Pro Saudi dan Piala Raja Saudi, Liga Champions UEFA, Liga Europa dan Liga Konferensi, Liga Champions CAF dan Piala Konfederasi CAF, Liga Champions AFC Elite dan Liga Champions AFC Two, kualifikasi Piala Dunia, empat kompetisi wanita besar (WSL Inggris, Liga F Spanyol, Liga MX Femenil, dan NWSL), Copa Libertadores serta Copa Sudamericana, dan liga besar Eropa serta Amerika. Sumber ini tidak memuat Liga Premier Mesir (domestik) maupun liga Arab lain di luar Arab Saudi, dan kami menyatakannya secara terbuka daripada meninggalkan celah yang tampak seperti kesalahan. Namun klub Mesir dan Arab tetap muncul setiap kali bermain di kompetisi kontinental seperti Liga Champions dan Piala Konfederasi.",
     "Alat ini sepenuhnya gratis dan berjalan di browser pada ponsel maupun desktop, tanpa pendaftaran dan tanpa unduhan. Tekan Perbarui kapan saja untuk skor terbaru, atau biarkan halaman terbuka agar pembaruan otomatis berjalan.",
   ],
   fr: [
     "Rechercher les matchs du jour est l'une des habitudes quotidiennes les plus répétées des supporters : qui joue, à quelle heure, dans quel stade et quel est le score maintenant. Cette page réunit tout cela : un programme groupé par compétition, trié par heure de coup d'envoi et actualisé automatiquement toutes les deux minutes.",
     "Les heures de coup d'envoi sont affichées dans le fuseau horaire de votre appareil et non dans un fuseau étranger, car les erreurs de fuseau horaire sont la première cause de matchs manqués. Les matchs en cours portent un badge EN DIRECT avec la minute actuelle et un score mis à jour en continu, les matchs terminés affichent le résultat final, et les matchs à venir montrent seulement l'heure de début.",
     "Les onglets Hier / Aujourd'hui / Demain permettent de parcourir le programme de la veille et du lendemain sans recharger la page — pratique pour rattraper un résultat manqué ou préparer les matchs du lendemain. L'en-tête indique le nombre de matchs du jour sélectionné, combien sont en direct et sur combien de compétitions.",
-    "La couverture comprend la Saudi Pro League et la Coupe du Roi d'Arabie saoudite, la Ligue des Champions UEFA, la Ligue Europa et la Ligue Conférence, la Ligue des Champions CAF et la Coupe de la Confédération CAF, la Ligue des Champions AFC Elite et la Ligue des Champions AFC Two, les éliminatoires de la Coupe du Monde, ainsi que les grands championnats européens et américains. La source ne couvre pas le championnat égyptien domestique ni les autres ligues arabes hors Arabie saoudite, et nous le précisons clairement plutôt que de laisser un vide qui ressemble à un bug. Les clubs égyptiens et arabes apparaissent toutefois dès qu'ils jouent en compétition continentale, comme la Ligue des Champions et la Coupe de la Confédération.",
+    "La couverture comprend la Saudi Pro League et la Coupe du Roi d'Arabie saoudite, la Ligue des Champions UEFA, la Ligue Europa et la Ligue Conférence, la Ligue des Champions CAF et la Coupe de la Confédération CAF, la Ligue des Champions AFC Elite et la Ligue des Champions AFC Two, les éliminatoires de la Coupe du Monde, quatre grandes compétitions féminines (WSL anglaise, Liga F espagnole, Liga MX Femenil et NWSL), la Copa Libertadores et la Copa Sudamericana, ainsi que les grands championnats européens et américains, dont le championnat colombien et les troisième et quatrième divisions anglaises. La source ne couvre pas le championnat égyptien domestique ni les autres ligues arabes hors Arabie saoudite, et nous le précisons clairement plutôt que de laisser un vide qui ressemble à un bug. Les clubs égyptiens et arabes apparaissent toutefois dès qu'ils jouent en compétition continentale, comme la Ligue des Champions et la Coupe de la Confédération.",
     "L'outil est entièrement gratuit et fonctionne dans votre navigateur, sur mobile comme sur ordinateur, sans inscription et sans rien à télécharger. Appuyez sur Actualiser à tout moment pour les derniers scores, ou laissez la page ouverte pour profiter des mises à jour automatiques.",
   ],
 };
