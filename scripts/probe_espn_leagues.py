@@ -28,7 +28,10 @@ for it in cat.get("items", []):
         slugs.append(m.group(1))
 print(f"catalogue slugs: {len(slugs)}")
 
-today = datetime.date(2026, 10, 19)
+# Probe the same 3-day UTC window the live route uses (yesterday / today / tomorrow).
+# ⚠️ Do NOT hardcode this date — a stale window silently probes the wrong days and
+#    reports competitions as idle when they actually have fixtures.
+today = datetime.datetime.now(datetime.timezone.utc).date()
 dates = [(today + datetime.timedelta(days=d)).strftime("%Y%m%d") for d in (-1, 0, 1)]
 
 candidates = [s for s in slugs if s not in POLLED]

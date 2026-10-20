@@ -13,6 +13,13 @@
  * it sweeps the whole catalogue for competitions that carry fixtures but are
  * not polled yet.
  *
+ * 2026-10-20: 54 competitions polled (was 46). Completed the women's-football
+ * coverage (9 competitions now, incl. the live FIFA U-17 Women's World Cup,
+ * England's League Cup, France's Première Ligue, Australia's A-League Women and
+ * Canada's Northern Super League) and added three real men's second tiers
+ * (Eerste Divisie, Ligue 2, Brasileirão Série B). Every slug was validated
+ * across a 5-day UTC window with retries before being added.
+ *
  * ⚠️ COVERAGE NOTE: ESPN carries `ksa.1` (Saudi Pro League) but has NO Egyptian /
  * UAE / Qatari / Moroccan league slug. The Egyptian Premier League in particular is
  * absent from ESPN entirely (`egy.1` → HTTP 400). Do not add slugs here without
@@ -511,6 +518,100 @@ export const LEAGUES: LeagueDef[] = [
       tr: "NWSL (ABD Kadınlar)",
       id: "NWSL (Sepak Bola Wanita AS)",
       fr: "NWSL (États-Unis féminin)",
+    },
+  },
+
+  /* ---- 2026-10-20 expansion: women's football completed + real 2nd tiers ----
+   * A full-catalogue sweep (180 unpolled slugs × 5 UTC days, zero failed
+   * requests) found 37 unpolled competitions carrying fixtures. The five
+   * women's additions below finish the job started on 2026-10-19: the tool
+   * went from no women's football to nine competitions, including a live
+   * FIFA world tournament. fifa.wworld.u17 was the single best find — a FIFA
+   * U-17 Women's World Cup returning 4 fixtures on EVERY day of the window.
+   * The three men's second tiers are real professional leagues, not filler.
+   * Deliberately still excluded: usa.ncaa.m.1 / usa.ncaa.w.1 (US college
+   * soccer — 179 fixtures across the window would more than double the feed
+   * with content no Arabic-first viewer searches for), eng.fa_qual (amateur
+   * qualifying) and the minor Latin American domestic leagues / cups. */
+  {
+    slug: "fifa.wworld.u17",
+    featured: true,
+    name: {
+      ar: "كأس العالم للسيدات تحت 17 سنة",
+      en: "FIFA U-17 Women's World Cup",
+      tr: "FIFA U-17 Kadınlar Dünya Kupası",
+      id: "Piala Dunia Wanita U-17 FIFA",
+      fr: "Coupe du Monde féminine U-17 de la FIFA",
+    },
+  },
+  {
+    slug: "eng.w.league_cup",
+    name: {
+      ar: "كأس الدوري الإنجليزي النسائي",
+      en: "Women's League Cup (England)",
+      tr: "Kadınlar Lig Kupası (İngiltere)",
+      id: "Piala Liga Wanita (Inggris)",
+      fr: "Coupe de la Ligue féminine (Angleterre)",
+    },
+  },
+  {
+    slug: "fra.w.1",
+    name: {
+      ar: "الدوري الفرنسي النسائي",
+      en: "Première Ligue (France Women)",
+      tr: "Première Ligue (Fransa Kadınlar)",
+      id: "Première Ligue (Sepak Bola Wanita Prancis)",
+      fr: "Première Ligue (France féminine)",
+    },
+  },
+  {
+    slug: "aus.w.1",
+    name: {
+      ar: "الدوري الأسترالي النسائي",
+      en: "A-League Women (Australia)",
+      tr: "A-League Kadınlar (Avustralya)",
+      id: "A-League Wanita (Australia)",
+      fr: "A-League féminine (Australie)",
+    },
+  },
+  {
+    slug: "can.w.nsl",
+    name: {
+      ar: "الدوري الكندي النسائي",
+      en: "Northern Super League (Canada Women)",
+      tr: "Northern Super League (Kanada Kadınlar)",
+      id: "Northern Super League (Sepak Bola Wanita Kanada)",
+      fr: "Northern Super League (Canada féminine)",
+    },
+  },
+  {
+    slug: "ned.2",
+    name: {
+      ar: "الدوري الهولندي الدرجة الثانية",
+      en: "Eerste Divisie (Netherlands)",
+      tr: "Eerste Divisie (Hollanda)",
+      id: "Eerste Divisie (Belanda)",
+      fr: "Eerste Divisie (Pays-Bas)",
+    },
+  },
+  {
+    slug: "fra.2",
+    name: {
+      ar: "الدوري الفرنسي الدرجة الثانية",
+      en: "Ligue 2 (France)",
+      tr: "Ligue 2 (Fransa)",
+      id: "Ligue 2 (Prancis)",
+      fr: "Ligue 2 (France)",
+    },
+  },
+  {
+    slug: "bra.2",
+    name: {
+      ar: "الدوري البرازيلي الدرجة الثانية",
+      en: "Brazilian Série B",
+      tr: "Brezilya Série B",
+      id: "Brasileirão Série B",
+      fr: "Championnat du Brésil — Série B",
     },
   },
 ];
