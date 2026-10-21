@@ -20,6 +20,15 @@
  * (Eerste Divisie, Ligue 2, Brasileirão Série B). Every slug was validated
  * across a 5-day UTC window with retries before being added.
  *
+ * 2026-10-21: 59 competitions polled (was 54). Closed the CONCACAF gap — the tool
+ * covered UEFA, CAF, AFC and CONMEBOL continental football but had NO CONCACAF
+ * competition at all. Added the CONCACAF Central American Cup plus four national
+ * cups whose clubs Arab audiences already meet in continental football (Copa
+ * Bolivia, Copa Chile, Copa Colombia) and the US Open Cup. Probed against the
+ * whole 220-slug catalogue on 2026-10-21; `usa.ncaa.*` (150 fixtures of US college
+ * soccer), `eng.fa_qual` (11 amateur qualifiers) and the minor CONCACAF domestic
+ * leagues remain deliberately excluded so the feed stays relevant.
+ *
  * ⚠️ COVERAGE NOTE: ESPN carries `ksa.1` (Saudi Pro League) but has NO Egyptian /
  * UAE / Qatari / Moroccan league slug. The Egyptian Premier League in particular is
  * absent from ESPN entirely (`egy.1` → HTTP 400). Do not add slugs here without
@@ -612,6 +621,56 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Brezilya Série B",
       id: "Brasileirão Série B",
       fr: "Championnat du Brésil — Série B",
+    },
+  },
+  {
+    slug: "concacaf.central.american.cup",
+    name: {
+      ar: "كأس الكونكاكاف لأمريكا الوسطى",
+      en: "CONCACAF Central American Cup",
+      tr: "CONCACAF Orta Amerika Kupası",
+      id: "Piala Amerika Tengah CONCACAF",
+      fr: "Coupe d'Amérique centrale CONCACAF",
+    },
+  },
+  {
+    slug: "usa.open",
+    name: {
+      ar: "كأس الولايات المتحدة المفتوحة",
+      en: "US Open Cup",
+      tr: "ABD Açık Kupası",
+      id: "Piala Terbuka Amerika Serikat",
+      fr: "US Open Cup (Coupe des États-Unis)",
+    },
+  },
+  {
+    slug: "bol.copa",
+    name: {
+      ar: "كأس بوليفيا",
+      en: "Copa Bolivia",
+      tr: "Bolivya Kupası",
+      id: "Piala Bolivia",
+      fr: "Coupe de Bolivie",
+    },
+  },
+  {
+    slug: "chi.copa_chi",
+    name: {
+      ar: "كأس تشيلي",
+      en: "Copa Chile",
+      tr: "Şili Kupası",
+      id: "Piala Chile",
+      fr: "Coupe du Chili",
+    },
+  },
+  {
+    slug: "col.copa",
+    name: {
+      ar: "كأس كولومبيا",
+      en: "Copa Colombia",
+      tr: "Kolombiya Kupası",
+      id: "Piala Kolombia",
+      fr: "Coupe de Colombie",
     },
   },
 ];
