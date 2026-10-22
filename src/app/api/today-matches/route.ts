@@ -18,11 +18,22 @@ import { LEAGUE_BY_SLUG, LEAGUE_SLUGS } from "@/app/lib/today-matches/leagues";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 300;
+/**
+ * Cold-path wall time grows linearly with the league count: 69 competitions × 3 UTC
+ * dates = 207 upstream ESPN calls, measured 6.0s cold at CONCURRENCY=8 (vs 3.3s when
+ * the list was 59). Pin the budget explicitly rather than inheriting the platform
+ * default so a slow ESPN day cannot turn into a hard timeout.
+ */
+export const maxDuration = 30;
 
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 
-/** Max simultaneous ESPN requests — avoids socket exhaustion on the edge. */
-const CONCURRENCY = 8;
+/**
+ * Max simultaneous ESPN requests — avoids socket exhaustion on the edge.
+ * Raised 8 → 12 on 2026-10-22 alongside the 59 → 69 league expansion: 207 calls at
+ * 8 wide measured 6.0s cold, which is too close to the function budget.
+ */
+const CONCURRENCY = 12;
 /** Per-request timeout. */
 const TIMEOUT_MS = 9000;
 

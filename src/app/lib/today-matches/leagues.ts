@@ -33,6 +33,23 @@
  * UAE / Qatari / Moroccan league slug. The Egyptian Premier League in particular is
  * absent from ESPN entirely (`egy.1` → HTTP 400). Do not add slugs here without
  * validating them first against the catalogue endpoint above.
+ *
+ * 2026-10-22: 69 competitions polled (was 59). Two structural gaps closed:
+ *   1. SOUTH AMERICA IS NOW COMPLETE — all ten CONMEBOL top flights are polled
+ *      (Brazil, Argentina, Colombia were already in; added Chile `chi.1`,
+ *      Peru `per.1`, Paraguay `par.1`, Uruguay `uru.1`, Ecuador `ecu.1`,
+ *      Venezuela `ven.1`, Bolivia `bol.1`). Same class of gap as the women's
+ *      miss (10-19) and the CONCACAF hole (10-21): a whole confederation's
+ *      domestic football was invisible.
+ *   2. Added the Belgian Pro League (`bel.1` — the biggest missing European top
+ *      flight), Australia's A-League Men (`aus.1` — the men's league was absent
+ *      while `aus.w.1` was already polled) and Costa Rica's Primera División
+ *      (`crc.1`, first CONCACAF domestic league).
+ *   Swept the whole 220-slug catalogue on 2026-10-22 with a retry-and-continue
+ *   probe: 22 unpolled competitions carried fixtures, but 20 of them were 1–2
+ *   fixture minors, `club.friendly` ("at TBD Home" is not a fixture) or the
+ *   `usa.ncaa.*` pair (112 + 41 fixtures) that stay excluded by policy.
+ *   `ven.1` / `bol.1` returned 0 fixtures on ship day — valid slugs, simply idle.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -671,6 +688,107 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Kolombiya Kupası",
       id: "Piala Kolombia",
       fr: "Coupe de Colombie",
+    },
+  },
+  {
+    slug: "bel.1",
+    featured: true,
+    name: {
+      ar: "الدوري البلجيكي الممتاز",
+      en: "Belgian Pro League",
+      tr: "Belçika Pro Ligi",
+      id: "Liga Pro Belgia",
+      fr: "Championnat de Belgique",
+    },
+  },
+  {
+    slug: "aus.1",
+    name: {
+      ar: "الدوري الأسترالي A-League",
+      en: "A-League Men",
+      tr: "A-League Erkekler",
+      id: "A-League Putra",
+      fr: "A-League masculine",
+    },
+  },
+  {
+    slug: "chi.1",
+    name: {
+      ar: "الدوري التشيلي",
+      en: "Chilean Primera División",
+      tr: "Şili Birinci Ligi",
+      id: "Primera División Chile",
+      fr: "Championnat du Chili",
+    },
+  },
+  {
+    slug: "per.1",
+    name: {
+      ar: "الدوري البيروفي",
+      en: "Peruvian Liga 1",
+      tr: "Peru Liga 1",
+      id: "Liga 1 Peru",
+      fr: "Liga 1 du Pérou",
+    },
+  },
+  {
+    slug: "par.1",
+    name: {
+      ar: "الدوري الباراجواياني",
+      en: "Paraguayan Primera División",
+      tr: "Paraguay Birinci Ligi",
+      id: "Primera División Paraguay",
+      fr: "Championnat du Paraguay",
+    },
+  },
+  {
+    slug: "uru.1",
+    name: {
+      ar: "الدوري الأوروجواياني",
+      en: "Uruguayan Primera División",
+      tr: "Uruguay Birinci Ligi",
+      id: "Primera División Uruguay",
+      fr: "Championnat d'Uruguay",
+    },
+  },
+  {
+    slug: "ecu.1",
+    name: {
+      ar: "الدوري الإكوادوري",
+      en: "LigaPro Ecuador",
+      tr: "Ekvador LigaPro",
+      id: "LigaPro Ekuador",
+      fr: "LigaPro Équateur",
+    },
+  },
+  {
+    slug: "ven.1",
+    name: {
+      ar: "الدوري الفنزويلي",
+      en: "Venezuelan Primera División",
+      tr: "Venezuela Birinci Ligi",
+      id: "Primera División Venezuela",
+      fr: "Championnat du Venezuela",
+    },
+  },
+  {
+    slug: "bol.1",
+    name: {
+      ar: "الدوري البوليفي",
+      en: "Bolivian Liga Profesional",
+      tr: "Bolivya Profesyonel Ligi",
+      id: "Liga Profesional Bolivia",
+      fr: "Championnat de Bolivie",
+    },
+  },
+  {
+    slug: "crc.1",
+    name: {
+      ar: "الدوري الكوستاريكي",
+      en: "Costa Rican Primera División",
+      tr: "Kosta Rika Birinci Ligi",
+      id: "Primera División Kosta Rika",
+      fr: "Championnat du Costa Rica",
     },
   },
 ];
