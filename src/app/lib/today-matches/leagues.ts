@@ -50,6 +50,44 @@
  *   fixture minors, `club.friendly` ("at TBD Home" is not a fixture) or the
  *   `usa.ncaa.*` pair (112 + 41 fixtures) that stay excluded by policy.
  *   `ven.1` / `bol.1` returned 0 fixtures on ship day — valid slugs, simply idle.
+ *
+ * 2026-10-23: 78 competitions polled (was 69). Whole-catalogue sweep (220 slugs)
+ * found 17 unpolled competitions with fixtures; 9 added, 8 deliberately rejected.
+ *
+ *   ADDED — chosen by asking "which regions / tiers / gender do we never appear in?":
+ *     - `chn.1`  Chinese Super League — a genuine top flight, and the obvious
+ *                inconsistency: `jpn.1` (J1) was already polled but Asia's biggest
+ *                domestic league was not.
+ *     - `sco.2`  Scottish Championship — completes Scotland alongside `sco.1`.
+ *     - `mex.2`  Liga de Expansión MX — 2nd tier of a country whose top flight
+ *                (`mex.1`) and women's league (`mex.w.1`) are already polled.
+ *     - `arg.2`  Argentine Primera Nacional — real historic clubs (Ferro, Quilmes,
+ *                Colón); fits the established 2nd-tier policy (bra.2/fra.2/ned.2/…).
+ *     - `usa.w.usl.1` USL Super League — a US **Division I women's** league.
+ *     - `eng.w.fa`    Women's FA Cup — major English women's cup (evergreen; early
+ *                rounds are amateur but later rounds carry the WSL clubs).
+ *                Women's coverage is the reference's flagged "easiest win", now
+ *                9 -> 11 competitions.
+ *     - `hon.1` / `slv.1` / `gua.1` — Honduran / Salvadoran / Guatemalan top
+ *                flights. These close the "CONCACAF domestic = only Costa Rica"
+ *                hole, the same class of gap as the CONMEBOL completion (10-22).
+ *
+ *   REJECTED (probe found fixtures, value judged insufficient):
+ *     - `sco.tennents` (20 fixtures!) — Scottish Cup early round: Penicuik,
+ *       Bonnyton Thistle, Threave Rovers, Lochee United… all amateur/junior
+ *       clubs. **The fixture count was high but the content is worthless — always
+ *       read the actual fixtures, never the count.** Same class as `eng.fa_qual`.
+ *     - `eng.5` (12) — English 5th tier (National League) is semi-professional.
+ *     - `arg.3` (8) — Argentine 3rd tier, obscure even domestically.
+ *     - `usa.usl.1` (12) / `usa.usl.l1` (8) — US 2nd/3rd tiers; low relevance for
+ *       an Arabic-first audience, consistent with the existing US-lower-tier policy.
+ *     - `usa.ncaa.w.1` (135) / `usa.ncaa.m.1` (82) — unchanged policy exclusion.
+ *     - `club.friendly` (1) — "at TBD Home" is not a real fixture.
+ *
+ *   ⚠️ Re-measure cold wall time after any addition — see the CONCURRENCY note in
+ *   `src/app/api/today-matches/route.ts`. Copy obligation: `coverageNote` AND
+ *   `SEO[locale][3]` in Client.tsx both enumerate competitions (2 strings x 5
+ *   locales); the women's-count phrase is shared between both slots.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -789,6 +827,97 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Kosta Rika Birinci Ligi",
       id: "Primera División Kosta Rika",
       fr: "Championnat du Costa Rica",
+    },
+  },
+  /* ---- Added 2026-10-23 (69 -> 78 competitions) ---- */
+  {
+    slug: "chn.1",
+    name: {
+      ar: "الدوري الصيني الممتاز",
+      en: "Chinese Super League",
+      tr: "Çin Süper Ligi",
+      id: "Liga Super Tiongkok",
+      fr: "Super League chinoise",
+    },
+  },
+  {
+    slug: "sco.2",
+    name: {
+      ar: "دوري الدرجة الأولى الاسكتلندي",
+      en: "Scottish Championship",
+      tr: "İskoçya Championship",
+      id: "Scottish Championship",
+      fr: "Scottish Championship",
+    },
+  },
+  {
+    slug: "mex.2",
+    name: {
+      ar: "دوري الدرجة الثانية المكسيكي",
+      en: "Liga de Expansión MX",
+      tr: "Meksika Liga de Expansión",
+      id: "Liga de Expansión MX",
+      fr: "Liga de Expansión MX",
+    },
+  },
+  {
+    slug: "arg.2",
+    name: {
+      ar: "دوري الدرجة الثانية الأرجنتيني",
+      en: "Argentine Primera Nacional",
+      tr: "Arjantin Primera Nacional",
+      id: "Primera Nacional Argentina",
+      fr: "Primera Nacional argentine",
+    },
+  },
+  {
+    slug: "usa.w.usl.1",
+    name: {
+      ar: "دوري USL سوبرليغ الأمريكي النسائي",
+      en: "USL Super League",
+      tr: "USL Super League",
+      id: "USL Super League",
+      fr: "USL Super League",
+    },
+  },
+  {
+    slug: "eng.w.fa",
+    name: {
+      ar: "كأس الاتحاد الإنجليزي النسائي",
+      en: "Women's FA Cup",
+      tr: "Kadınlar FA Cup",
+      id: "Piala FA Wanita",
+      fr: "Coupe d'Angleterre féminine",
+    },
+  },
+  {
+    slug: "hon.1",
+    name: {
+      ar: "الدوري الهندوراسي",
+      en: "Honduran Liga Nacional",
+      tr: "Honduras Liga Nacional",
+      id: "Liga Nacional Honduras",
+      fr: "Championnat du Honduras",
+    },
+  },
+  {
+    slug: "slv.1",
+    name: {
+      ar: "الدوري السلفادوري",
+      en: "Salvadoran Primera División",
+      tr: "El Salvador Primera División",
+      id: "Primera División El Salvador",
+      fr: "Championnat du Salvador",
+    },
+  },
+  {
+    slug: "gua.1",
+    name: {
+      ar: "الدوري الجواتيمالي",
+      en: "Guatemalan Liga Nacional",
+      tr: "Guatemala Liga Nacional",
+      id: "Liga Nacional Guatemala",
+      fr: "Championnat du Guatemala",
     },
   },
 ];

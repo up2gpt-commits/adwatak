@@ -19,10 +19,11 @@ import { LEAGUE_BY_SLUG, LEAGUE_SLUGS } from "@/app/lib/today-matches/leagues";
 export const dynamic = "force-dynamic";
 export const revalidate = 300;
 /**
- * Cold-path wall time grows linearly with the league count: 69 competitions × 3 UTC
- * dates = 207 upstream ESPN calls, measured 6.0s cold at CONCURRENCY=8 (vs 3.3s when
- * the list was 59). Pin the budget explicitly rather than inheriting the platform
- * default so a slow ESPN day cannot turn into a hard timeout.
+ * Cold-path wall time grows linearly with the league count: 78 competitions × 3 UTC
+ * dates = 234 upstream ESPN calls, measured 7.4s cold at CONCURRENCY=12 — worse
+ * than the 3.84s measured at 207 calls, so the pool had to widen again (see below).
+ * Pin the budget explicitly rather than inheriting the platform default so a slow
+ * ESPN day cannot turn into a hard timeout.
  */
 export const maxDuration = 30;
 
@@ -30,10 +31,15 @@ const ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 
 /**
  * Max simultaneous ESPN requests — avoids socket exhaustion on the edge.
- * Raised 8 → 12 on 2026-10-22 alongside the 59 → 69 league expansion: 207 calls at
- * 8 wide measured 6.0s cold, which is too close to the function budget.
+ *
+ * Raised 8 → 12 on 2026-10-22 (59 → 69 leagues): 207 calls at width 8 measured
+ * 6.0s cold, too close to the function budget.
+ * Raised 12 → 16 on 2026-10-23 (69 → 78 leagues, 234 calls): the route measured
+ * 7.4s cold at width 12. Benchmarked the raw 234-call workload three times —
+ * width 12: 6.27 / 6.42 / 6.28s; width 16: 4.60 / 4.45 / 5.71s. Width 24 was
+ * within noise of 16 while using 50% more sockets, so 16 is the balance point.
  */
-const CONCURRENCY = 12;
+const CONCURRENCY = 16;
 /** Per-request timeout. */
 const TIMEOUT_MS = 9000;
 
