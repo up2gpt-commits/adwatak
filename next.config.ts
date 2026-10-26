@@ -81,7 +81,7 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://ssl.google-analytics.com https://quge5.com https://6opo.com https://b3mny.com https://ekhay.com https://auqot.com https://my.rtmark.net",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://ssl.google-analytics.com https://quge5.com https://6opo.com https://b3mny.com https://ekhay.com https://auqot.com https://my.rtmark.net https://094kk.com https://jmosl.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "img-src 'self' data: blob: https:",
               "font-src 'self' https://fonts.gstatic.com",
