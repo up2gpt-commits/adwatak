@@ -94,6 +94,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         {/* Google Search Console */}
         <meta name="google-site-verification" content="C-FZDgjuzgQ5tk9t5-xzMFWsYz9eAMW4rKRLvVvjkOk" />
+        {/* Monetag — site verification / monetization */}
+        <meta name="monetag" content="866b555371ba04124e2ea0c3d0848712" />
         {/* Favicon */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
