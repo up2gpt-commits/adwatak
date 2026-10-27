@@ -88,6 +88,22 @@
  *   `src/app/api/today-matches/route.ts`. Copy obligation: `coverageNote` AND
  *   `SEO[locale][3]` in Client.tsx both enumerate competitions (2 strings x 5
  *   locales); the women's-count phrase is shared between both slots.
+ *
+ * 2026-10-27: 87 competitions polled (was 78). Closed the **national-cup gap** — the
+ * tool carried domestic leagues, continental cups and World Cup qualifiers but almost
+ * no major *national* cup. Added nine: the EFL Cup (Carabao Cup), the DFB-Pokal, the
+ * Copa del Rey, the KNVB Cup, the Coppa Italia, the Coupe de France, Mexico's Copa MX,
+ * and two UEFA women's cups (Women's Champions League + Women's Europa Cup), raising
+ * women's coverage from eleven to thirteen.
+ *
+ * ⚠️ The reference's "HTTP 400 — do NOT add" list for `esp.copa.del.rey` /
+ * `ger.dfb.pokal` was STALE: ESPN renamed the slugs to `esp.copa_del_rey` /
+ * `ger.dfb_pokal` (underscores, not dots). Always re-probe before trusting a 400 note.
+ *
+ * Rejected from the same sweep: `usa.ncaa.m.1` (32) / `usa.ncaa.w.1` (29) — US college
+ * policy exclusion; `eng.5` (12) — 5th-tier semi-pro; `eng.trophy` (4) — U21 academy
+ * sides; `sco.tennents` (1) — Clyde vs Penicuik, the documented amateur-cup trap;
+ * `arg.3` (2) / `arg.copa` (1) — trivial counts.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -918,6 +934,100 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Guatemala Liga Nacional",
       id: "Liga Nacional Guatemala",
       fr: "Championnat du Guatemala",
+    },
+  },
+  {
+    slug: "eng.league_cup",
+    featured: true,
+    name: {
+      ar: "كأس رابطة المحترفين الإنجليزية",
+      en: "EFL Cup (Carabao Cup)",
+      tr: "EFL Kupası (Carabao Cup)",
+      id: "Piala EFL (Carabao Cup)",
+      fr: "Coupe de la Ligue anglaise (Carabao Cup)",
+    },
+  },
+  {
+    slug: "ger.dfb_pokal",
+    featured: true,
+    name: {
+      ar: "كأس ألمانيا",
+      en: "DFB-Pokal",
+      tr: "DFB-Pokal (Almanya Kupası)",
+      id: "DFB-Pokal (Piala Jerman)",
+      fr: "Coupe d'Allemagne (DFB-Pokal)",
+    },
+  },
+  {
+    slug: "esp.copa_del_rey",
+    featured: true,
+    name: {
+      ar: "كأس ملك إسبانيا",
+      en: "Copa del Rey",
+      tr: "İspanya Kral Kupası",
+      id: "Copa del Rey (Piala Raja Spanyol)",
+      fr: "Coupe du Roi d'Espagne",
+    },
+  },
+  {
+    slug: "ned.cup",
+    name: {
+      ar: "كأس هولندا",
+      en: "KNVB Cup",
+      tr: "KNVB Kupası (Hollanda Kupası)",
+      id: "Piala KNVB (Piala Belanda)",
+      fr: "Coupe des Pays-Bas (KNVB)",
+    },
+  },
+  {
+    slug: "uefa.wchampions",
+    featured: true,
+    name: {
+      ar: "دوري أبطال أوروبا للسيدات",
+      en: "UEFA Women's Champions League",
+      tr: "UEFA Kadınlar Şampiyonlar Ligi",
+      id: "Liga Champions Wanita UEFA",
+      fr: "Ligue des Champions féminine de l'UEFA",
+    },
+  },
+  {
+    slug: "uefa.w.europa",
+    name: {
+      ar: "كأس أوروبا للسيدات",
+      en: "UEFA Women's Europa Cup",
+      tr: "UEFA Kadınlar Avrupa Kupası",
+      id: "Piala Europa Wanita UEFA",
+      fr: "Coupe d'Europe féminine de l'UEFA",
+    },
+  },
+  {
+    slug: "ita.coppa_italia",
+    name: {
+      ar: "كأس إيطاليا",
+      en: "Coppa Italia",
+      tr: "İtalya Kupası (Coppa Italia)",
+      id: "Coppa Italia (Piala Italia)",
+      fr: "Coupe d'Italie (Coppa Italia)",
+    },
+  },
+  {
+    slug: "fra.coupe_de_france",
+    name: {
+      ar: "كأس فرنسا",
+      en: "Coupe de France",
+      tr: "Fransa Kupası",
+      id: "Piala Prancis (Coupe de France)",
+      fr: "Coupe de France",
+    },
+  },
+  {
+    slug: "mex.copa_mx",
+    name: {
+      ar: "كأس المكسيك",
+      en: "Copa MX",
+      tr: "Meksika Kupası",
+      id: "Piala Meksiko (Copa MX)",
+      fr: "Coupe du Mexique (Copa MX)",
     },
   },
 ];
