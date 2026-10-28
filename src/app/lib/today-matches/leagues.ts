@@ -104,6 +104,24 @@
  * policy exclusion; `eng.5` (12) — 5th-tier semi-pro; `eng.trophy` (4) — U21 academy
  * sides; `sco.tennents` (1) — Clyde vs Penicuik, the documented amateur-cup trap;
  * `arg.3` (2) / `arg.copa` (1) — trivial counts.
+ *
+ * 2026-10-28: 88 competitions polled (was 87). Whole-catalogue re-sweep (220 slugs x 3
+ * UTC dates) found only SIX unpolled competitions with fixtures, five of them previously
+ * rejected (usa.ncaa.w.1 60, usa.ncaa.m.1 38, eng.5 12, eng.trophy 4, sco.tennents 1) and
+ * re-confirmed to stay excluded after dumping and reading their fixtures — US college
+ * sides, 5th-tier semi-pro, U21 academy teams and an amateur cup. `eng.5`'s 12 fixtures
+ * are the trap: real club names (Carlisle, Southend, Scunthorpe) but 5th-tier.
+ *
+ * ✅ Added `arg.copa` (Copa Argentina) — REVERSING yesterday's "trivial count" rejection.
+ * The count was the wrong signal: the one fixture is Platense vs Atlético Tucumán, i.e.
+ * two Argentine top-flight clubs in a genuine national cup. The tool already ships three
+ * national cups sitting at 0 fixtures (`ita.coppa_italia`, `fra.coupe_de_france`,
+ * `mex.copa_mx`), so a cup with a real in-window fixture is strictly stronger evidence
+ * than those. It also closes the South-American leg of the national-cup axis opened on
+ * 2026-10-27 (Europe + Mexico + US were covered; South America was not).
+ *
+ * ⚠️ Lesson: "1 fixture" is not the same as "low value" for a CUP — cups are intermittent
+ * by nature. Judge a competition by what the fixture IS, never by how many there are.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -1028,6 +1046,16 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Meksika Kupası",
       id: "Piala Meksiko (Copa MX)",
       fr: "Coupe du Mexique (Copa MX)",
+    },
+  },
+  {
+    slug: "arg.copa",
+    name: {
+      ar: "كأس الأرجنتين",
+      en: "Copa Argentina",
+      tr: "Arjantin Kupası (Copa Argentina)",
+      id: "Piala Argentina (Copa Argentina)",
+      fr: "Coupe d'Argentine (Copa Argentina)",
     },
   },
 ];
