@@ -1058,6 +1058,26 @@ export const LEAGUES: LeagueDef[] = [
       fr: "Coupe d'Argentine (Copa Argentina)",
     },
   },
+  {
+    slug: "rsa.1",
+    name: {
+      ar: "الدوري الجنوب أفريقي الممتاز",
+      en: "South African Premiership",
+      tr: "Güney Afrika Premier Ligi",
+      id: "Liga Premier Afrika Selatan",
+      fr: "Premier League sud-africaine",
+    },
+  },
+  {
+    slug: "ind.2",
+    name: {
+      ar: "دوري الدرجة الأولى الهندي (آي ليج)",
+      en: "I-League (India)",
+      tr: "I-League (Hindistan 2. Lig)",
+      id: "I-League (Liga Kedua India)",
+      fr: "I-League (2e division indienne)",
+    },
+  },
 ];
 
 /** Fast lookup: ESPN slug → LeagueDef */
