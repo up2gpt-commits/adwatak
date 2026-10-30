@@ -1078,6 +1078,36 @@ export const LEAGUES: LeagueDef[] = [
       fr: "I-League (2e division indienne)",
     },
   },
+  {
+    slug: "sco.cis",
+    name: {
+      ar: "كأس رابطة اسكتلندا",
+      en: "Scottish League Cup",
+      tr: "İskoçya Lig Kupası",
+      id: "Piala Liga Skotlandia",
+      fr: "Coupe de la Ligue écossaise",
+    },
+  },
+  {
+    slug: "bra.copa_do_brazil",
+    name: {
+      ar: "كأس البرازيل",
+      en: "Copa do Brasil",
+      tr: "Brezilya Kupası (Copa do Brasil)",
+      id: "Piala Brasil (Copa do Brasil)",
+      fr: "Coupe du Brésil (Copa do Brasil)",
+    },
+  },
+  {
+    slug: "esp.copa_de_la_reina",
+    name: {
+      ar: "كأس ملكة إسبانيا (نسائي)",
+      en: "Copa de la Reina (Spain)",
+      tr: "İspanya Kraliçe Kupası (Copa de la Reina)",
+      id: "Piala Ratu Spanyol (Copa de la Reina)",
+      fr: "Coupe de la Reine (Copa de la Reina)",
+    },
+  },
 ];
 
 /** Fast lookup: ESPN slug → LeagueDef */
