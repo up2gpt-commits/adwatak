@@ -122,6 +122,33 @@
  *
  * ⚠️ Lesson: "1 fixture" is not the same as "low value" for a CUP — cups are intermittent
  * by nature. Judge a competition by what the fixture IS, never by how many there are.
+ *
+ * 2026-10-31: 94 competitions polled (was 93). Whole-catalogue sweep (220 slugs x 3 UTC
+ * dates, 128 unpolled) found only EIGHT unpolled competitions carrying fixtures, and
+ * seven were standing policy rejections re-confirmed by dumping and reading the fixtures:
+ * `usa.ncaa.w.1` (164) / `usa.ncaa.m.1` (102) US college soccer, `eng.5` (12) 5th-tier
+ * semi-pro, `usa.usl.1` (8) / `usa.usl.l1` (4) US lower tiers, `arg.3` (6) Buenos Aires
+ * regional, `sco.tennents` (4) amateur cup early round (Clyde, Penicuik).
+ *
+ * ✅ Added `ned.w.1` — Eredivisie Vrouwen, the Netherlands women's top flight. This is the
+ * men's/women's PAIR gap (same diagnostic that found `aus.1` on 2026-10-22): `ned.1` and
+ * `ned.2` were both already polled while the Dutch women's top flight was invisible. Five
+ * real fixtures in-window on 2026-11-01 — Ajax vs Twente, ADO Den Haag vs Feyenoord,
+ * PSV vs Heerenveen, AZ vs PEC Zwolle, Utrecht vs De Graafschap — i.e. the same clubs the
+ * men's league is polled for. Women's coverage 14 -> 15.
+ *
+ * ⚠️ The women's-tournament axis is fully idle right now: a 15-day probe of
+ * `fifa.w.champions_cup`, `uefa.w.nations`, `caf.w.nations`, `afc.w.asian.cup`,
+ * `concacaf.w.champions_cup`, `global.w.finalissima`, `concacaf.w.gold`, `fifa.w.olympics`,
+ * `fifa.w.concacaf.olympicsq`, `ned.w.knvb_cup` and `eng.w.promotion.relegation` returned
+ * 0 fixtures — out of season, not dead slugs. Re-probe before adding them.
+ * (`fifa.wworld.u20`, `fifa.wworld`, `uefa.europa.w`, `eng.w.championship` → HTTP 400.)
+ *
+ * ⚠️ Also probed across 10 days and confirmed idle as of today: `uefa.champions_qual`,
+ * `uefa.europa_qual`, `concacaf.champions`, `afc.cupq`, `conmebol.america`,
+ * `por.taca.portugal`, `fifa.cwc`, `global.gulf_cup`, `caf.nations`,
+ * `concacaf.nations.league`, `bra.camp.paulista`, `bra.camp.carioca`, `esp.super_cup` —
+ * all 0 fixtures. Near-term candidates for a future pass, not additions for today.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -680,6 +707,16 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Northern Super League (Kanada Kadınlar)",
       id: "Northern Super League (Sepak Bola Wanita Kanada)",
       fr: "Northern Super League (Canada féminine)",
+    },
+  },
+  {
+    slug: "ned.w.1",
+    name: {
+      ar: "الدوري الهولندي النسائي",
+      en: "Eredivisie Vrouwen (Netherlands Women)",
+      tr: "Eredivisie Vrouwen (Hollanda Kadınlar)",
+      id: "Eredivisie Vrouwen (Sepak Bola Wanita Belanda)",
+      fr: "Eredivisie Vrouwen (Pays-Bas féminine)",
     },
   },
   {
