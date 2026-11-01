@@ -149,6 +149,41 @@
  * `por.taca.portugal`, `fifa.cwc`, `global.gulf_cup`, `caf.nations`,
  * `concacaf.nations.league`, `bra.camp.paulista`, `bra.camp.carioca`, `esp.super_cup` —
  * all 0 fixtures. Near-term candidates for a future pass, not additions for today.
+ *
+ * 2026-11-01: 97 competitions polled (was 94). The standard 3-day whole-catalogue sweep was
+ * fully saturated again — 127 unpolled slugs, only SEVEN with fixtures, and all seven were
+ * standing policy rejections re-confirmed by dumping their fixtures (usa.ncaa.w.1 134 /
+ * usa.ncaa.m.1 63 US college, eng.5 11 5th-tier semi-pro, arg.3 11 Buenos Aires regional,
+ * sco.tennents 4 amateur cup, usa.usl.1 3 / usa.usl.l1 2 US lower tiers). A 7-day sweep of
+ * every unpolled cup-type slug found only `eng.trophy` (U21 academy sides). A 7-day probe of
+ * all 34 constructed `X.w.1` women's slugs found NONE that exist (only `usa.w.1`, idle) —
+ * the women's axis is genuinely exhausted, so no women's count change this pass.
+ *
+ * 🔴 THE DIAGNOSTIC: a NATIONAL-TEAM window sits ~11 days out, so a D-1..D+1 probe cannot
+ * see it. Widening the standard probe to 16 days (D-1..D+15) surfaced FOUR competitions,
+ * one of them the biggest single miss since this tool shipped:
+ *
+ *   ✅ `uefa.nations` — UEFA Nations League, 44 fixtures over 16 days: Italy vs France,
+ *      Spain vs England, England vs Croatia, Germany vs Netherlands, Portugal vs Denmark,
+ *      Türkiye vs Belgium. Every one of those national teams was already polled for World
+ *      Cup qualifiers — the tournament itself was invisible.
+ *   ✅ `concacaf.nations.league` — 23 fixtures incl. Jamaica vs Mexico, Haiti vs USA,
+ *      Guatemala vs Canada. Closes the CONCACAF national-team leg (only the Central
+ *      American club cup was covered).
+ *   ✅ `afc.saff.championship` — Pakistan vs India, India vs Maldives, Bhutan vs Bangladesh.
+ *   ❌ `sco.challenge` (16) — Scottish Challenge Cup: licensed clubs' B teams (Aberdeen B,
+ *      Queen's Park at Aberdeen B) alongside 3rd/4th-tier sides, the same class as the
+ *      `eng.trophy` U21-academy exclusion. Rejected.
+ *   ❌ `club.friendly` (3) — Nordic off-season friendlies. Rejected.
+ *
+ * ⚠️ LESSON: the two previous notes (`uefa.nations`, `concacaf.nations.league` = "confirmed
+ * idle") were snapshots of a 3-day and a 10-day window taken between international breaks.
+ * A national-team competition is idle for ~6 weeks at a time and then carries 40+ fixtures
+ * in one week, so it must be judged on a window that spans an international break. The
+ * fixture dump is what settles it — the names alone (Italy vs France) are the value test.
+ *
+ * Measured: 97 competitions = 291 upstream calls; no CONCURRENCY change (16 still the
+ * balance point; +9 calls is inside the noise).
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -1143,6 +1178,37 @@ export const LEAGUES: LeagueDef[] = [
       tr: "İspanya Kraliçe Kupası (Copa de la Reina)",
       id: "Piala Ratu Spanyol (Copa de la Reina)",
       fr: "Coupe de la Reine (Copa de la Reina)",
+    },
+  },
+  {
+    slug: "uefa.nations",
+    featured: true,
+    name: {
+      ar: "دوري الأمم الأوروبية",
+      en: "UEFA Nations League",
+      tr: "UEFA Uluslar Ligi",
+      id: "UEFA Nations League",
+      fr: "Ligue des Nations de l'UEFA",
+    },
+  },
+  {
+    slug: "concacaf.nations.league",
+    name: {
+      ar: "دوري أمم الكونكاكاف",
+      en: "CONCACAF Nations League",
+      tr: "CONCACAF Uluslar Ligi",
+      id: "CONCACAF Nations League",
+      fr: "Ligue des Nations de la CONCACAF",
+    },
+  },
+  {
+    slug: "afc.saff.championship",
+    name: {
+      ar: "بطولة اتحاد جنوب آسيا (ساف)",
+      en: "SAFF Championship (South Asia)",
+      tr: "SAFF Şampiyonası (Güney Asya)",
+      id: "SAFF Championship (Asia Selatan)",
+      fr: "Championnat de la SAFF (Asie du Sud)",
     },
   },
 ];

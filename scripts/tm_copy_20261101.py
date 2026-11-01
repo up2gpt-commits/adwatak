@@ -93,7 +93,9 @@ with open(CLIENT, encoding="utf-8") as f:
 for loc, old, new in ENUM:
     c = rep(c, old, new, 2, f"Client {loc} enumeration")
 for loc, old, new in DIVERGE:
-    c = rep(c, old, new, 2, f"Client {loc} divergence insert")
+    # INSERT the sentence after the shared anchor — never replace it (replacing the
+    # anchor silently deletes the previous pass's sentence from both slots).
+    c = rep(c, old, old + new, 2, f"Client {loc} divergence insert")
 
 # ── 2. FAQ registry count 94 -> 97 (1x per locale) ─────────────────────────────
 COUNTS = [
