@@ -158,6 +158,7 @@ export default async function IdLayout({ children }: { children: React.ReactNode
 
           <div className="copyright scroll-fade-in">
             © {new Date().getFullYear()} Adwatak — Hak cipta dilindungi | adwatak.cloud | Untuk semua orang, di mana saja 🌍
+            <span className="dev-credit">· Dikembangkan oleh <a href="https://madar-pulse.com/" target="_blank" rel="noopener">Madar Pulse</a></span>
           </div>
         </div>
       </footer>

@@ -1781,6 +1781,23 @@ input, textarea, select {
   z-index: 1;
 }
 
+/* Developer credit (Madar Pulse) */
+.dev-credit {
+  display: inline-block;
+  margin-inline-start: 6px;
+}
+.copyright a {
+  color: var(--gold, #E6BE63);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.copyright a:hover {
+  color: var(--gold-light, #F2DCA8);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ===== BLOG CTA ===== */
 .blog-cta {
   background: var(--emerald-gradient-deep);

@@ -158,6 +158,7 @@ export default async function FrLayout({ children }: { children: React.ReactNode
 
           <div className="copyright scroll-fade-in">
             © {new Date().getFullYear()} Adwatak — Tous droits réservés | adwatak.cloud | Pour tout le monde, partout 🌍
+            <span className="dev-credit">· Développé par <a href="https://madar-pulse.com/" target="_blank" rel="noopener">Madar Pulse</a></span>
           </div>
         </div>
       </footer>
