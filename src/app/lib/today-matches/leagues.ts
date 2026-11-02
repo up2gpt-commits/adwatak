@@ -184,6 +184,38 @@
  *
  * Measured: 97 competitions = 291 upstream calls; no CONCURRENCY change (16 still the
  * balance point; +9 calls is inside the noise).
+ *
+ * 2026-11-02: STILL 97 competitions — zero additions, and that is the correct outcome.
+ * All four probe axes came back empty of legitimate additions:
+ *   - probe_espn_leagues.py (3-day, whole 220-slug catalogue): 8 candidates with fixtures,
+ *     ALL 8 standing policy rejection re-confirmations (usa.ncaa.w.1 93 / usa.ncaa.m.1 36
+ *     US college, sco.challenge 16, arg.3 6, eng.trophy 4, usa.usl.1 3, usa.usl.l1 2,
+ *     club.friendly 1). Dumped sco.challenge to be sure: Aberdeen B / Celtic B / St Mirren B
+ *     plus 3rd/4th-tier clubs, 16 fixtures all at 19:45Z on 2026-11-03 — the B-team class,
+ *     not first-team football. Rejection holds.
+ *   - probe_cups.py (10-day, 34 cup slugs): only eng.trophy (U21 academy sides).
+ *   - probe_noncup.py 16: only already-polled slugs; scoopable = sco.challenge / club.friendly.
+ *   - probe_womens.py 10: `usa.w.1` exists and is idle; the other 33 constructed `X.w.1`
+ *     slugs are HTTP 400. The women's axis is exhausted.
+ *
+ *   ✅ NEW — `probe_arab_leagues.py` (committed): 48 CONSTRUCTED Arab-region slugs over 10
+ *      days → **0/48 exist (all HTTP 400)**. No egy./uae./qat./mar./alg./tun./kuw./bah./
+ *      oma./jor./irq./syr./yem./ple./lib./sud. league, no ksa.2, and no
+ *      arab.club_championship / uafa.champions / gcc.champions / fifa.arab_cup. This turns
+ *      the old catalogue INFERENCE ("219 leagues contain only ksa.*") into a direct proof:
+ *      the Arab-league gap in our coverage disclosure is real, accurate, and NOT closable
+ *      through ESPN. Only a paid provider (API-Football) could close it. Do not invent
+ *      fixtures or TV channels to paper over it.
+ *
+ *   ✅ Data-integrity check (run this every pass): all 97 polled slugs returned HTTP 200 for
+ *      today — 0 dead, 0 renamed. Catches the esp.copa.del.rey → esp.copa_del_rey class of
+ *      silent breakage, which otherwise looks like a competition quietly vanishing.
+ *   ✅ Localization check: all 97 LeagueDef entries carry all 5 locale slots and every
+ *      `name.ar` contains Arabic-script characters (0 defects). Re-run after adding leagues.
+ *
+ * ⚠️ A lower event count is NOT a regression: prod was 440 events on 11-01 and 286 on 11-02
+ * (same 97 leagues, same Nov 1-3 window) — Sunday vs Monday. `ksa.1` is simply idle on
+ * Nov 1-3 and carries 9 fixtures Nov 5-7.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
