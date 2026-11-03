@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 import { categoryAlternates } from "@/lib/category-alternates";
 
@@ -7,19 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://adwatak.cloud/en/category/dev", languages: categoryAlternates("dev") },
 };
 
-const tools = [
-  { title: "JSON Formatter", icon: "📋", href: "/en/tools/json-formatter", desc: "Format, beautify, and validate JSON with syntax highlighting" },
-  { title: "Base64 Encoder", icon: "🔄", href: "/en/tools/base64-encoder", desc: "Encode and decode Base64 for text and images" },
-  { title: "Hash Generator", icon: "#️⃣", href: "/en/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512 instant hashes" },
-  { title: "CSS Minifier", icon: "🗜️", href: "/en/tools/css-minifier", desc: "Minify and format CSS code in one click" },
-  { title: "Markdown Editor", icon: "✏️", href: "/en/tools/markdown-editor", desc: "Write Markdown with live preview" },
-  { title: "IP Lookup", icon: "🌐", href: "/en/tools/ip-lookup", desc: "Look up any IP address geographic info" },
-  { title: "URL Encoder", icon: "🔗", href: "/en/tools/encoder", desc: "Instant URL encode, decode, and escape" },
-  { title: "SEO Audit", icon: "🔍", href: "/en/tools/seo-audit", desc: "Complete SEO analysis and error report" },
-  { title: "Keyword Research", icon: "🎯", href: "/en/tools/keyword-research", desc: "Find suggested keywords for SEO growth" },
-  { title: "SEO Content Generator", icon: "✨", href: "/en/tools/seo-content-generator", desc: "Generate SEO-optimized content with AI" },
-  { title: "UUID Generator", icon: "🔑", href: "/en/tools/uuid-generator", desc: "Unique v4/v7 IDs for databases and APIs" },
-];
+const tools = categoryTools("dev", "en");
 
 export default function DevCategory() {
   const breadcrumbJsonLd = {
@@ -34,12 +23,12 @@ export default function DevCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Developer Tools",
-    numberOfItems: 11,
-    itemListElement: tools.map((t, i) => ({
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: t.title,
-      url: `https://adwatak.cloud${t.href}`,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
     })),
   };
   const faqJsonLd = {

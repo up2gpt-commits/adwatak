@@ -70,7 +70,7 @@ const nextConfig: NextConfig = {
       // ── Explicit /ar/* paths → root (Arabic is the default locale, no prefix) ──
       { source: "/ar", destination: "/", permanent: true },
       { source: "/ar/", destination: "/", permanent: true },
-      { source: "/ar/tools", destination: "/", permanent: true },
+      // No /ar/tools override: the general /ar/:path* rule below carries it to /tools.
       {
         source: "/ar/:path*",
         destination: "/:path*",

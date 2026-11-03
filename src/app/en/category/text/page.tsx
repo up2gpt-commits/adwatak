@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,23 +14,7 @@ export const metadata: Metadata = {
   description: "Text tools for word counting, case conversion, numbers to words, Arabic Lorem Ipsum, text cleaning, comparison, plagiarism and grammar checks, and paraphrasing.",
 };
 
-const tools = [
-  { title: "Word Counter", icon: "📝", href: "/en/tools/word-counter", desc: "Count words, characters, and sentences" },
-  { title: "Text Case Converter", icon: "🔤", href: "/en/tools/text-case", desc: "Upper, lower, title, sentence case" },
-  { title: "Numbers to Words", icon: "🔢", href: "/en/tools/number-to-words", desc: "Convert numbers to English words" },
-  { title: "Arabic Lorem Ipsum", icon: "📃", href: "/en/tools/arabic-lorem", desc: "Arabic placeholder text for designs" },
-  { title: "Text Cleaner", icon: "🧹", href: "/en/tools/text-cleaner", desc: "Remove spaces, breaks, HTML tags" },
-  { title: "Text Compare", icon: "⚖️", href: "/en/tools/text-compare", desc: "Compare two texts and find differences" },
-  { title: "Plagiarism Checker", icon: "🚫", href: "/en/tools/plagiarism-checker", desc: "Check text originality" },
-  { title: "Grammar Checker", icon: "✍️", href: "/en/tools/grammar-checker", desc: "Check spelling and punctuation" },
-  { title: "Paraphrasing Tool", icon: "✏️", href: "/en/tools/paraphrasing-tool", desc: "Rewrite text in a new style" },
-  { title: "AI Content Detector", icon: "🤖", href: "/en/tools/ai-content-detector", desc: "Detect AI vs human-written text" },
-  { title: "English Lorem Ipsum Generator", icon: "📝", href: "/en/tools/lorem-ipsum", desc: "Generate English Lorem Ipsum placeholder text — random paragraphs for mockups, designs, and prototypes" },
-  { title: "Typing Speed Test", icon: "📝", href: "/en/tools/typing-test", desc: "Measure your typing speed in Arabic and English — interactive typing test" },
-  { title: "Social Media Character Counter", icon: "📝", href: "/en/tools/social-character-counter", desc: "Count characters for Twitter, Instagram, TikTok posts — stay within limits" },
-  { title: "Bio Generator", icon: "📝", href: "/en/tools/bio-generator", desc: "Create an attractive bio — for social media and professional profiles" },
-  { title: "ATS Resume Checker", icon: "📝", href: "/en/tools/ats-resume-checker", desc: "Analyze your resume against any job description — keyword matching, match score, and optimization suggestions" },
-];
+const tools = categoryTools("text", "en");
 
 export default function TextCategory() {
   const breadcrumbJsonLd = {
@@ -44,99 +29,13 @@ export default function TextCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Text Tools",
-    numberOfItems: 15,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Word Counter",
-              "url": "https://adwatak.cloud/en/tools/word-counter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Text Case Converter",
-              "url": "https://adwatak.cloud/en/tools/text-case"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Numbers to Words",
-              "url": "https://adwatak.cloud/en/tools/number-to-words"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Arabic Lorem Ipsum",
-              "url": "https://adwatak.cloud/en/tools/arabic-lorem"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "Text Cleaner",
-              "url": "https://adwatak.cloud/en/tools/text-cleaner"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "Text Compare",
-              "url": "https://adwatak.cloud/en/tools/text-compare"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "Plagiarism Checker",
-              "url": "https://adwatak.cloud/en/tools/plagiarism-checker"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "Grammar Checker",
-              "url": "https://adwatak.cloud/en/tools/grammar-checker"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "Paraphrasing Tool",
-              "url": "https://adwatak.cloud/en/tools/paraphrasing-tool"
-        },
-        {
-              "@type": "ListItem",
-              "position": 10,
-              "name": "AI Content Detector",
-              "url": "https://adwatak.cloud/en/tools/ai-content-detector"
-        },
-        {
-              "@type": "ListItem",
-              "position": 11,
-              "name": "English Lorem Ipsum Generator",
-              "url": "https://adwatak.cloud/en/tools/lorem-ipsum"
-        },
-        {
-              "@type": "ListItem",
-              "position": 12,
-              "name": "Typing Speed Test",
-              "url": "https://adwatak.cloud/en/tools/typing-test"
-        },
-        {
-              "@type": "ListItem",
-              "position": 13,
-              "name": "Social Media Character Counter",
-              "url": "https://adwatak.cloud/en/tools/social-character-counter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 14,
-              "name": "Bio Generator",
-              "url": "https://adwatak.cloud/en/tools/bio-generator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 15,
-              "name": "ATS Resume Checker",
-              "url": "https://adwatak.cloud/en/tools/ats-resume-checker"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

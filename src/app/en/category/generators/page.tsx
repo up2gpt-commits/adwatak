@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,18 +14,7 @@ export const metadata: Metadata = {
   description: "QR code generator, WhatsApp link, password generator, invoice generator, random number and name generators, barcode generator, QR reader, AI essay writer.",
 };
 
-const tools = [
-  { title: "QR Code Generator", icon: "🔳", href: "/en/tools/qr-generator", desc: "Create QR codes for URLs or text" },
-  { title: "WhatsApp Link", icon: "💬", href: "/en/tools/whatsapp-link", desc: "Direct chat link with pre-filled message" },
-  { title: "Password Generator", icon: "🔐", href: "/en/tools/password-generator", desc: "Secure random passwords" },
-  { title: "Invoice Generator", icon: "🧾", href: "/en/tools/invoice-generator", desc: "Professional invoice creator" },
-  { title: "Random Number Generator", icon: "🎲", href: "/en/tools/random-number", desc: "Random numbers within a range" },
-  { title: "Name Generator", icon: "👤", href: "/en/tools/name-generator", desc: "Arabic and English name generator" },
-  { title: "Barcode Generator", icon: "📊", href: "/en/tools/barcode-generator", desc: "Generate barcodes for products" },
-  { title: "QR Code Reader", icon: "⚙️", href: "/en/tools/qr-reader", desc: "Read QR codes from images or camera — fast and accurate reader" },
-  { title: "AI Essay Writer", icon: "⚙️", href: "/en/tools/ai-essay-writer", desc: "Write complete articles with AI — choose topic, type, and length" },
-  { title: "Signature Maker", icon: "⚙️", href: "/en/tools/signature-maker", desc: "Create a professional digital signature — draw or type your signature and download as transparent PNG free" },
-];
+const tools = categoryTools("generators", "en");
 
 export default function GeneratorsCategory() {
   const breadcrumbJsonLd = {
@@ -39,69 +29,13 @@ export default function GeneratorsCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Generators",
-    numberOfItems: 10,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "QR Code Generator",
-              "url": "https://adwatak.cloud/en/tools/qr-generator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "WhatsApp Link",
-              "url": "https://adwatak.cloud/en/tools/whatsapp-link"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Password Generator",
-              "url": "https://adwatak.cloud/en/tools/password-generator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Invoice Generator",
-              "url": "https://adwatak.cloud/en/tools/invoice-generator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "Random Number Generator",
-              "url": "https://adwatak.cloud/en/tools/random-number"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "Name Generator",
-              "url": "https://adwatak.cloud/en/tools/name-generator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "Barcode Generator",
-              "url": "https://adwatak.cloud/en/tools/barcode-generator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "QR Code Reader",
-              "url": "https://adwatak.cloud/en/tools/qr-reader"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "AI Essay Writer",
-              "url": "https://adwatak.cloud/en/tools/ai-essay-writer"
-        },
-        {
-              "@type": "ListItem",
-              "position": 10,
-              "name": "Signature Maker",
-              "url": "https://adwatak.cloud/en/tools/signature-maker"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

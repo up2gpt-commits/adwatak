@@ -82,7 +82,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Car Installment Calculator",
       "desc": "Calculate car loan installments — with down payment, interest rate, and financing period",
-      "icon": "🚗"
+      "icon": "🧮"
     }
   },
   {
@@ -110,7 +110,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Date Duration Calculator",
       "desc": "Calculate the difference between two dates in days, months, and years",
-      "icon": "📆"
+      "icon": "🧮"
     }
   },
   {
@@ -138,7 +138,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Gold & Currency Prices Today",
       "desc": "Live gold prices in USD, SAR and EGP with a table of Arab and world currency exchange rates, auto-refreshed",
-      "icon": "📈"
+      "icon": "🧮"
     }
   },
   {
@@ -152,7 +152,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Gold Calculator",
       "desc": "Calculate gold value in SAR — gold zakat, nisab, and today's per gram price",
-      "icon": "🥇"
+      "icon": "🧮"
     }
   },
   {
@@ -166,7 +166,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Ideal Weight Calculator",
       "desc": "Calculate your ideal weight based on height, age, and gender",
-      "icon": "⚖️"
+      "icon": "🧮"
     }
   },
   {
@@ -180,7 +180,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Installment Calculator",
       "desc": "Calculate installment payments for any purchase — cars, electronics, shopping",
-      "icon": "📊"
+      "icon": "🧮"
     }
   },
   {
@@ -236,7 +236,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Profit Margin",
       "desc": "Margin and markup calculator",
-      "icon": "📈"
+      "icon": "📐"
     }
   },
   {
@@ -292,7 +292,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "VAT Calculator",
       "desc": "Calculate VAT — Saudi Arabia 15%, UAE 5%, Egypt 14%, Bahrain 10%",
-      "icon": "🏛️"
+      "icon": "🧮"
     }
   },
   {
@@ -320,7 +320,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Currency Converter",
       "desc": "Convert between Arabic and world currencies — SAR, USD, EUR, GBP, AED with live rates",
-      "icon": "💱"
+      "icon": "🔄"
     }
   },
   {
@@ -334,7 +334,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Hijri ↔ Gregorian Converter",
       "desc": "Convert dates between Hijri and Gregorian — accurate date converter with current Hijri year",
-      "icon": "📅"
+      "icon": "🔄"
     }
   },
   {
@@ -348,7 +348,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Pixel Converter",
       "desc": "Convert pixels to centimeters, inches, and points — and reverse",
-      "icon": "📏"
+      "icon": "🔄"
     }
   },
   {
@@ -362,7 +362,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Temperature Converter",
       "desc": "Convert temperatures between Celsius, Fahrenheit, and Kelvin",
-      "icon": "🌡️"
+      "icon": "🔄"
     }
   },
   {
@@ -376,7 +376,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Timezone Converter",
       "desc": "Convert time between different timezones — support for 100+ cities",
-      "icon": "🕐"
+      "icon": "🔄"
     }
   },
   {
@@ -404,7 +404,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Age Calculator",
       "desc": "Calculate your age in Hijri and Gregorian — years, months, days, and your zodiac sign",
-      "icon": "🎂"
+      "icon": "🧰"
     }
   },
   {
@@ -418,7 +418,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Background Remover",
       "desc": "Remove background from any image with AI — free, no signup, no watermark",
-      "icon": "🖼️"
+      "icon": "🧰"
     }
   },
   {
@@ -474,7 +474,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Image Compressor",
       "desc": "Reduce image file size — compress JPG and PNG while maintaining quality",
-      "icon": "📦"
+      "icon": "🧰"
     }
   },
   {
@@ -488,7 +488,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Image Resizer",
       "desc": "Resize images for free — scale up or down without quality loss",
-      "icon": "📐"
+      "icon": "🧰"
     }
   },
   {
@@ -516,7 +516,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Image to Text (OCR)",
       "desc": "Extract text from images using OCR — supports Arabic and English for free",
-      "icon": "👁️"
+      "icon": "🧰"
     }
   },
   {
@@ -558,7 +558,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "PDF Compressor",
       "desc": "Reduce PDF file size — smart compression while maintaining quality",
-      "icon": "📦"
+      "icon": "🧰"
     }
   },
   {
@@ -586,7 +586,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "PDF Splitter",
       "desc": "Split PDF into separate pages — extract specific pages or split every page",
-      "icon": "✂️"
+      "icon": "🧰"
     }
   },
   {
@@ -614,7 +614,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "PDF to Word",
       "desc": "Convert PDF to editable Word text — local processing, no file upload needed",
-      "icon": "📄"
+      "icon": "🧰"
     }
   },
   {
@@ -712,7 +712,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "YouTube Thumbnail Downloader",
       "desc": "Download YouTube thumbnails in HD and 4K — free, no signup",
-      "icon": "▶️"
+      "icon": "🧰"
     }
   },
   {
@@ -740,7 +740,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "CSS Minifier",
       "desc": "Minify and format CSS code in one click",
-      "icon": "🎨"
+      "icon": "🗜️"
     }
   },
   {
@@ -824,7 +824,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Keyword Research",
       "desc": "Find suggested keywords for SEO growth",
-      "icon": "🔎"
+      "icon": "🎯"
     }
   },
   {
@@ -838,7 +838,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Markdown Editor",
       "desc": "Write Markdown with live preview",
-      "icon": "📝"
+      "icon": "✏️"
     }
   },
   {
@@ -866,7 +866,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "SEO Content Generator",
       "desc": "Generate SEO-optimized content with AI",
-      "icon": "📝"
+      "icon": "✨"
     }
   },
   {
@@ -880,7 +880,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "UUID Generator",
       "desc": "Unique v4/v7 IDs for databases and APIs",
-      "icon": "🆔"
+      "icon": "🔑"
     }
   },
   {
@@ -894,7 +894,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "AI Essay Writer",
       "desc": "Write complete articles with AI — choose topic, type, and length",
-      "icon": "✍️"
+      "icon": "⚙️"
     }
   },
   {
@@ -978,7 +978,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "QR Code Reader",
       "desc": "Read QR codes from images or camera — fast and accurate reader",
-      "icon": "📷"
+      "icon": "⚙️"
     }
   },
   {
@@ -1006,7 +1006,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Signature Maker",
       "desc": "Create a professional digital signature — draw or type your signature and download as transparent PNG free",
-      "icon": "✍️"
+      "icon": "⚙️"
     }
   },
   {
@@ -1188,7 +1188,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Bio Generator",
       "desc": "Create an attractive bio — for social media and professional profiles",
-      "icon": "👤"
+      "icon": "📝"
     }
   },
   {
@@ -1202,7 +1202,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Grammar Checker",
       "desc": "Check spelling and punctuation",
-      "icon": "📝"
+      "icon": "✍️"
     }
   },
   {
@@ -1216,7 +1216,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "English Lorem Ipsum Generator",
       "desc": "Generate English Lorem Ipsum placeholder text — random paragraphs for mockups, designs, and prototypes",
-      "icon": "🇬🇧"
+      "icon": "📝"
     }
   },
   {
@@ -1328,7 +1328,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "Typing Speed Test",
       "desc": "Measure your typing speed in Arabic and English — interactive typing test",
-      "icon": "⌨️"
+      "icon": "📝"
     }
   },
   {

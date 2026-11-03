@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 import { categoryAlternates } from "@/lib/category-alternates";
 
@@ -7,19 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://adwatak.cloud/category/dev", languages: categoryAlternates("dev") },
 };
 
-const tools = [
-  { title: "منسّق JSON", icon: "📋", href: "/tools/json-formatter", desc: "تنسيق وتجميل ملفات JSON مع التحقق من الأخطاء" },
-  { title: "مُشفّر Base64", icon: "🔄", href: "/tools/base64-encoder", desc: "تشفير وفك تشفير Base64 للنصوص والصور" },
-  { title: "مولّد الهاش", icon: "#️⃣", href: "/tools/hash-generator", desc: "MD5, SHA-1, SHA-256, SHA-512 فوري" },
-  { title: "مُصغّر CSS", icon: "🗜️", href: "/tools/css-minifier", desc: "ضغط وتنسيق أكواد CSS بنقرة واحدة" },
-  { title: "محرّر Markdown", icon: "✏️", href: "/tools/markdown-editor", desc: "كتابة Markdown مع معاينة مباشرة بالعربي" },
-  { title: "باحث IP", icon: "🌐", href: "/tools/ip-lookup", desc: "الكشف عن موقع أي عنوان IP ومزود الخدمة" },
-  { title: "مُشفّر الروابط", icon: "🔗", href: "/tools/encoder", desc: "URL Encode و Decode وفك الترميز" },
-  { title: "تدقيق SEO", icon: "🔍", href: "/tools/seo-audit", desc: "تحليل شامل للـSEO واكتشاف الأخطاء" },
-  { title: "بحث كلمات مفتاحية", icon: "🎯", href: "/tools/keyword-research", desc: "اقتراح كلمات مفتاحية لتحسين البحث" },
-  { title: "مولّد محتوى SEO", icon: "✨", href: "/tools/seo-content-generator", desc: "توليد محتوى محسّن لمحركات البحث" },
-  { title: "توليد UUID", icon: "🔑", href: "/tools/uuid-generator", desc: "UUID v4/v7 فريد للجداول والـAPI" },
-];
+const tools = categoryTools("dev", "ar");
 
 export default function DevCategory() {
   const breadcrumbJsonLd = {
@@ -34,12 +23,12 @@ export default function DevCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "أدوات تطوير الويب",
-    numberOfItems: 11,
-    itemListElement: tools.map((t, i) => ({
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: t.title,
-      url: `https://adwatak.cloud${t.href}`,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
     })),
   };
   const faqJsonLd = {

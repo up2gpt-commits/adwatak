@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,33 +14,7 @@ export const metadata: Metadata = {
   description: "BMI calculator, stopwatch and timer, mosquito repellent sound, video silence remover, social character counter, calorie calculator and more daily tools.",
 };
 
-const tools = [
-  { title: "BMI Calculator", icon: "⚖️", href: "/en/tools/bmi-calculator", desc: "Body Mass Index — check your ideal weight" },
-  { title: "Stopwatch + Timer", icon: "⏱️", href: "/en/tools/stopwatch", desc: "Stopwatch with laps and countdown timer" },
-  { title: "Mosquito Repellent Sound", icon: "🦟", href: "/en/tools/mosquito-repellent", desc: "15,000 Hz high-frequency mosquito deterrent" },
-  { title: "Silence Remover", icon: "🔇", href: "/en/tools/silence-remover", desc: "Remove or shorten silence from podcasts and recordings" },
-  { title: "Video Silence Remover", icon: "🎬", href: "/en/tools/video-silence-remover", desc: "Remove silent parts from video — high-quality MP4" },
-  { title: "Social Character Counter", icon: "📱", href: "/en/tools/social-character-counter", desc: "Twitter, Instagram, TikTok & more" },
-  { title: "Calorie Calculator", icon: "🔥", href: "/en/tools/calorie-calculator", desc: "Daily calorie needs calculator" },
-  { title: "Food Calorie Analyzer", icon: "📸", href: "/en/tools/food-calorie-analyzer", desc: "Calorie analysis from food photo" },
-  { title: "Ovulation Calculator", icon: "💡", href: "/en/tools/ovulation-calculator", desc: "Track your fertile window and ovulation days" },
-  { title: "Pregnancy Calculator", icon: "🤰", href: "/en/tools/pregnancy-calculator", desc: "Calculate due date, week, and trimester" },
-  { title: "Word to PDF Converter", icon: "📄", href: "/en/tools/word-to-pdf", desc: "Convert .docx to PDF — free and private" },
-  { title: "PDF to JPG / PNG", icon: "🖼️", href: "/en/tools/pdf-to-jpg", desc: "Convert PDF pages to images — free and private" },
-  { title: "ATS Resume Checker", icon: "📄", href: "/en/tools/ats-resume-checker", desc: "Analyze your resume against any job description — keyword matching and score" },
-  { title: "Background Remover", icon: "🧰", href: "/en/tools/background-remover", desc: "Remove background from any image with AI — free, no signup, no watermark" },
-  { title: "Image to Text (OCR)", icon: "🧰", href: "/en/tools/image-to-text", desc: "Extract text from images using OCR — supports Arabic and English for free" },
-  { title: "Image Resizer", icon: "🧰", href: "/en/tools/image-resizer", desc: "Resize images for free — scale up or down without quality loss" },
-  { title: "Image Compressor", icon: "🧰", href: "/en/tools/image-compressor", desc: "Reduce image file size — compress JPG and PNG while maintaining quality" },
-  { title: "Image to PDF", icon: "🧰", href: "/en/tools/image-to-pdf", desc: "Convert images to PDF — fast conversion with support for multiple images" },
-  { title: "YouTube Thumbnail Downloader", icon: "🧰", href: "/en/tools/youtube-thumbnail-downloader", desc: "Download YouTube thumbnails in HD and 4K — free, no signup" },
-  { title: "PDF Merger", icon: "🧰", href: "/en/tools/pdf-merger", desc: "Merge multiple PDF files into one — free and fast with no watermark" },
-  { title: "PDF Splitter", icon: "🧰", href: "/en/tools/pdf-splitter", desc: "Split PDF into separate pages — extract specific pages or split every page" },
-  { title: "PDF Compressor", icon: "🧰", href: "/en/tools/pdf-compressor", desc: "Reduce PDF file size — smart compression while maintaining quality" },
-  { title: "PDF to Word", icon: "🧰", href: "/en/tools/pdf-to-word", desc: "Convert PDF to editable Word text — local processing, no file upload needed" },
-  { title: "Age Calculator", icon: "🧰", href: "/en/tools/age-calculator", desc: "Calculate your age in Hijri and Gregorian — years, months, days, and your zodiac sign" },
-  { title: "Today's Football Matches", icon: "⚽", href: "/en/tools/today-matches", desc: "Today's fixtures, kick-off times and live scores" },
-];
+const tools = categoryTools("daily", "en");
 
 export default function DailyCategory() {
   const breadcrumbJsonLd = {
@@ -54,153 +29,13 @@ export default function DailyCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Daily Tools",
-    numberOfItems: 24,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "BMI Calculator",
-              "url": "https://adwatak.cloud/en/tools/bmi-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Stopwatch + Timer",
-              "url": "https://adwatak.cloud/en/tools/stopwatch"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Mosquito Repellent Sound",
-              "url": "https://adwatak.cloud/en/tools/mosquito-repellent"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Silence Remover",
-              "url": "https://adwatak.cloud/en/tools/silence-remover"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "Video Silence Remover",
-              "url": "https://adwatak.cloud/en/tools/video-silence-remover"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "Social Character Counter",
-              "url": "https://adwatak.cloud/en/tools/social-character-counter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "Calorie Calculator",
-              "url": "https://adwatak.cloud/en/tools/calorie-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "Food Calorie Analyzer",
-              "url": "https://adwatak.cloud/en/tools/food-calorie-analyzer"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "Ovulation Calculator",
-              "url": "https://adwatak.cloud/en/tools/ovulation-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 10,
-              "name": "Pregnancy Calculator",
-              "url": "https://adwatak.cloud/en/tools/pregnancy-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 11,
-              "name": "Word to PDF Converter",
-              "url": "https://adwatak.cloud/en/tools/word-to-pdf"
-        },
-        {
-              "@type": "ListItem",
-              "position": 12,
-              "name": "PDF to JPG / PNG",
-              "url": "https://adwatak.cloud/en/tools/pdf-to-jpg"
-        },
-        {
-              "@type": "ListItem",
-              "position": 13,
-              "name": "ATS Resume Checker",
-              "url": "https://adwatak.cloud/en/tools/ats-resume-checker"
-        },
-        {
-              "@type": "ListItem",
-              "position": 14,
-              "name": "Background Remover",
-              "url": "https://adwatak.cloud/en/tools/background-remover"
-        },
-        {
-              "@type": "ListItem",
-              "position": 15,
-              "name": "Image to Text (OCR)",
-              "url": "https://adwatak.cloud/en/tools/image-to-text"
-        },
-        {
-              "@type": "ListItem",
-              "position": 16,
-              "name": "Image Resizer",
-              "url": "https://adwatak.cloud/en/tools/image-resizer"
-        },
-        {
-              "@type": "ListItem",
-              "position": 17,
-              "name": "Image Compressor",
-              "url": "https://adwatak.cloud/en/tools/image-compressor"
-        },
-        {
-              "@type": "ListItem",
-              "position": 18,
-              "name": "Image to PDF",
-              "url": "https://adwatak.cloud/en/tools/image-to-pdf"
-        },
-        {
-              "@type": "ListItem",
-              "position": 19,
-              "name": "YouTube Thumbnail Downloader",
-              "url": "https://adwatak.cloud/en/tools/youtube-thumbnail-downloader"
-        },
-        {
-              "@type": "ListItem",
-              "position": 20,
-              "name": "PDF Merger",
-              "url": "https://adwatak.cloud/en/tools/pdf-merger"
-        },
-        {
-              "@type": "ListItem",
-              "position": 21,
-              "name": "PDF Splitter",
-              "url": "https://adwatak.cloud/en/tools/pdf-splitter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 22,
-              "name": "PDF Compressor",
-              "url": "https://adwatak.cloud/en/tools/pdf-compressor"
-        },
-        {
-              "@type": "ListItem",
-              "position": 23,
-              "name": "PDF to Word",
-              "url": "https://adwatak.cloud/en/tools/pdf-to-word"
-        },
-        {
-              "@type": "ListItem",
-              "position": 24,
-              "name": "Age Calculator",
-              "url": "https://adwatak.cloud/en/tools/age-calculator"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

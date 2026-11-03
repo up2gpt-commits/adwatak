@@ -1,21 +1,8 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata = { title: "أدوات يومية — PDF والصور والحاسبة", description: "أدوات يومية مفيدة: حاسبة BMI ومؤقت وإيقاف تشغيل صوت البعوض وإزالة الصمت من الفيديو وعد أحرف السوشيال وحساب السعرات وتحليل الطعام وحساب التبويض.", alternates: { canonical: "https://adwatak.cloud/category/daily", languages: categoryAlternates("daily") } };
-const tools = [
-  { title: "حاسبة BMI", icon: "⚖️", href: "/tools/bmi-calculator", desc: "مؤشر كتلة الجسم — وزنك المثالي" },
-  { title: "ساعة إيقاف + مؤقت", icon: "⏱️", href: "/tools/stopwatch", desc: "ساعة إيقاف مع لفات ومؤقت تنازلي" },
-  { title: "طارد الناموس بالترددات", icon: "🦟", href: "/tools/mosquito-repellent", desc: "تردد 15,000 هرتز لطرد البعوض" },
-  { title: "مزيل الصمت من الصوت", icon: "🔇", href: "/tools/silence-remover", desc: "احذف الصمت من البودكاست والمقابلات" },
-  { title: "مزيل الصمت من الفيديو", icon: "🎬", href: "/tools/video-silence-remover", desc: "احذف فترات الصمت من الفيديو — MP4 بجودة عالية" },
-  { title: "عداد حروف السوشيال", icon: "📱", href: "/tools/social-character-counter", desc: "Twitter, Instagram, TikTok والمزيد" },
-  { title: "حاسبة السعرات", icon: "🔥", href: "/tools/calorie-calculator", desc: "السعرات الحرارية اليومية" },
-  { title: "محلل السعرات بالصور", icon: "📸", href: "/tools/food-calorie-analyzer", desc: "تحليل السعرات من صورة الطعام" },
-  { title: "حاسبة الإباضة", icon: "💡", href: "/tools/ovulation-calculator", desc: "احسب أيام الإباضة ونافذة الخصوبة" },
-  { title: "حاسبة الحمل", icon: "🤰", href: "/tools/pregnancy-calculator", desc: "احسب موعد الولادة وأسبوع الحمل" },
-  { title: "تحويل Word إلى PDF", icon: "📄", href: "/tools/word-to-pdf", desc: "تحويل ملفات Word إلى PDF" },
-  { title: "تحويل PDF إلى صور", icon: "🖼️", href: "/tools/pdf-to-jpg", desc: "تحويل صفحات PDF إلى صور JPG/PNG" },
-  { title: "مباريات اليوم", icon: "⚽", href: "/tools/today-matches", desc: "مواعيد مباريات اليوم ونتائجها المباشرة" },
-];
+const tools = categoryTools("daily", "ar");
 export default function DailyCategory() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -29,81 +16,13 @@ export default function DailyCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "أدوات يومية مفيدة",
-    numberOfItems: 12,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "حاسبة BMI",
-              "url": "https://adwatak.cloud/tools/bmi-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "ساعة إيقاف + مؤقت",
-              "url": "https://adwatak.cloud/tools/stopwatch"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "طارد الناموس بالترددات",
-              "url": "https://adwatak.cloud/tools/mosquito-repellent"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "مزيل الصمت من الصوت",
-              "url": "https://adwatak.cloud/tools/silence-remover"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "مزيل الصمت من الفيديو",
-              "url": "https://adwatak.cloud/tools/video-silence-remover"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "عداد حروف السوشيال",
-              "url": "https://adwatak.cloud/tools/social-character-counter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "حاسبة السعرات",
-              "url": "https://adwatak.cloud/tools/calorie-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "محلل السعرات بالصور",
-              "url": "https://adwatak.cloud/tools/food-calorie-analyzer"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "حاسبة الإباضة",
-              "url": "https://adwatak.cloud/tools/ovulation-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 10,
-              "name": "حاسبة الحمل",
-              "url": "https://adwatak.cloud/tools/pregnancy-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 11,
-              "name": "تحويل Word إلى PDF",
-              "url": "https://adwatak.cloud/tools/word-to-pdf"
-        },
-        {
-              "@type": "ListItem",
-              "position": 12,
-              "name": "تحويل PDF إلى صور",
-              "url": "https://adwatak.cloud/tools/pdf-to-jpg"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

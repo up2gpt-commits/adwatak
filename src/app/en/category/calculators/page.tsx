@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,24 +15,7 @@ export const metadata: Metadata = {
   description: "Financial calculators for mortgage, loan, EMI, compound interest, profit margin, UAE and Saudi salary, salary calculator, plus today's gold and currency prices.",
 };
 
-const tools = [
-  { title: "Mortgage Calculator", icon: "🏠", href: "/en/tools/mortgage-calculator", desc: "Calculate monthly payments and amortization" },
-  { title: "Loan Calculator", icon: "💰", href: "/en/tools/loan-calculator", desc: "Personal loan payment calculator" },
-  { title: "EMI Calculator", icon: "🧮", href: "/en/tools/emi-calculator", desc: "Equated Monthly Installment" },
-  { title: "Compound Interest", icon: "📈", href: "/en/tools/compound-interest", desc: "Investment growth calculator" },
-  { title: "Profit Margin", icon: "📐", href: "/en/tools/profit-margin", desc: "Margin and markup calculator" },
-  { title: "UAE Salary Calculator", icon: "🇦🇪", href: "/en/tools/uae-salary-calculator", desc: "Net salary after pension and UI deductions" },
-  { title: "Saudi Salary Calculator", icon: "🇸🇦", href: "/en/tools/saudi-salary-calculator", desc: "Net salary after GOSI and Saned deductions" },
-  { title: "Salary Calculator", icon: "💵", href: "/en/tools/salary-calculator", desc: "Gross to net salary" },
-  { title: "Gold & Currency Prices Today", icon: "🧮", href: "/en/tools/gold-and-currency-prices", desc: "Live gold prices in USD, SAR and EGP with a table of Arab and world currency exchange rates, auto-refreshed" },
-  { title: "Installment Calculator", icon: "🧮", href: "/en/tools/installment-calculator", desc: "Calculate installment payments for any purchase — cars, electronics, shopping" },
-  { title: "VAT Calculator", icon: "🧮", href: "/en/tools/vat-calculator", desc: "Calculate VAT — Saudi Arabia 15%, UAE 5%, Egypt 14%, Bahrain 10%" },
-  { title: "Gold Calculator", icon: "🧮", href: "/en/tools/gold-calculator", desc: "Calculate gold value in SAR — gold zakat, nisab, and today's per gram price" },
-  { title: "Car Installment Calculator", icon: "🧮", href: "/en/tools/car-installment", desc: "Calculate car loan installments — with down payment, interest rate, and financing period" },
-  { title: "Date Duration Calculator", icon: "🧮", href: "/en/tools/date-duration", desc: "Calculate the difference between two dates in days, months, and years" },
-  { title: "Ideal Weight Calculator", icon: "🧮", href: "/en/tools/ideal-weight", desc: "Calculate your ideal weight based on height, age, and gender" },
-  { title: "Percentage Calculator", icon: "🧮", href: "/en/tools/percentage-calculator", desc: "Calculate percentages three ways — fast and accurate" },
-];
+const tools = categoryTools("calculators", "en");
 
 export default function CalculatorsCategory() {
   const breadcrumbJsonLd = {
@@ -46,105 +30,13 @@ export default function CalculatorsCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Financial Calculators",
-    numberOfItems: 16,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Mortgage Calculator",
-              "url": "https://adwatak.cloud/en/tools/mortgage-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Loan Calculator",
-              "url": "https://adwatak.cloud/en/tools/loan-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "EMI Calculator",
-              "url": "https://adwatak.cloud/en/tools/emi-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Compound Interest",
-              "url": "https://adwatak.cloud/en/tools/compound-interest"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "Profit Margin",
-              "url": "https://adwatak.cloud/en/tools/profit-margin"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "UAE Salary Calculator",
-              "url": "https://adwatak.cloud/en/tools/uae-salary-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "Saudi Salary Calculator",
-              "url": "https://adwatak.cloud/en/tools/saudi-salary-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "Salary Calculator",
-              "url": "https://adwatak.cloud/en/tools/salary-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "Gold & Currency Prices Today",
-              "url": "https://adwatak.cloud/en/tools/gold-and-currency-prices"
-        },
-        {
-              "@type": "ListItem",
-              "position": 10,
-              "name": "Installment Calculator",
-              "url": "https://adwatak.cloud/en/tools/installment-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 11,
-              "name": "VAT Calculator",
-              "url": "https://adwatak.cloud/en/tools/vat-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 12,
-              "name": "Gold Calculator",
-              "url": "https://adwatak.cloud/en/tools/gold-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 13,
-              "name": "Car Installment Calculator",
-              "url": "https://adwatak.cloud/en/tools/car-installment"
-        },
-        {
-              "@type": "ListItem",
-              "position": 14,
-              "name": "Date Duration Calculator",
-              "url": "https://adwatak.cloud/en/tools/date-duration"
-        },
-        {
-              "@type": "ListItem",
-              "position": 15,
-              "name": "Ideal Weight Calculator",
-              "url": "https://adwatak.cloud/en/tools/ideal-weight"
-        },
-        {
-              "@type": "ListItem",
-              "position": 16,
-              "name": "Percentage Calculator",
-              "url": "https://adwatak.cloud/en/tools/percentage-calculator"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

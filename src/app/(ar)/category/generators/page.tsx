@@ -1,19 +1,9 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata = { title: "مولدات QR وباركود وفواتير وكلمات سر", description: "المولدات: توليد رمز QR وروابط واتساب وكلمات المرور والفواتير والأرقام العشوائية والأسماء والباركود وقراءة QR وكتابة المقالات بالذكاء الاصطناعي.", alternates: { canonical: "https://adwatak.cloud/category/generators", languages: categoryAlternates("generators") } };
 
-const tools = [
-  { title: "مولد QR Code", icon: "🔳", href: "/tools/qr-generator", desc: "إنشاء QR Code لرابط أو نص" },
-  { title: "قارئ QR Code", icon: "📷", href: "/tools/qr-reader", desc: "فك رموز QR من صورة مرفوعة" },
-  { title: "مولد باركود", icon: "📊", href: "/tools/barcode-generator", desc: "باركود المنتجات للمتاجر والمخازن" },
-  { title: "رابط واتساب مباشر", icon: "💬", href: "/tools/whatsapp-link", desc: "رابط يفتح واتساب مباشرة" },
-  { title: "مولد كلمات السر", icon: "🔐", href: "/tools/password-generator", desc: "كلمات سر قوية وآمنة" },
-  { title: "مولد الفواتير", icon: "🧾", href: "/tools/invoice-generator", desc: "فاتورة عربية احترافية" },
-  { title: "مولد أرقام عشوائية", icon: "🎲", href: "/tools/random-number", desc: "أرقام عشوائية بين نطاق محدد" },
-  { title: "مولد أسماء", icon: "👤", href: "/tools/name-generator", desc: "أسماء عربية وإنجليزية" },
-  { title: "مولد التوقيع", icon: "✍️", href: "/tools/signature-maker", desc: "توقيع إلكتروني للعقود والمستندات" },
-  { title: "كاتب المقالات بالذكاء الاصطناعي", icon: "🤖", href: "/tools/ai-essay-writer", desc: "مسودات منظمة حسب العنوان والنقاط" },
-];
+const tools = categoryTools("generators", "ar");
 
 const faqs = [
   { q: "ما طول كلمة السر المثالي؟", a: "12 حرف كحد أدنى، والأفضل 16 إلى 20 حرفًا مع مزيج من الأحرف الكبيرة والصغيرة والأرقام والرموز. الطول أهم من التعقيد: كل حرف إضافي يزيد عدد الاحتمالات الذي يحتاج المهاجم لتجربته، لذلك عبارة طويلة سهلة التذكر أقوى من كلمة قصيرة معقدة." },
@@ -37,11 +27,11 @@ export default function GeneratorsCategory() {
     "@type": "ItemList",
     name: "المولدات",
     numberOfItems: tools.length,
-    itemListElement: tools.map((t, i) => ({
+    itemListElement: tools.map((tool, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: t.title,
-      url: "https://adwatak.cloud" + t.href,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
     })),
   };
   const faqJsonLd = {

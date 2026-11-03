@@ -1,14 +1,8 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata = { title: "أدوات النصوص — الكلمات والأحرف", description: "أدوات النصوص والكتابة: عد الكلمات وتحويل حالة الأحرف والأرقام إلى كلمات ونص عربي تجريبي وتنظيف النصوص ومقارنتها وكشف الاستلال والتدقيق النحوي وإعادة الصياغة.", alternates: { canonical: "https://adwatak.cloud/category/text", languages: categoryAlternates("text") } };
-const tools = [
-  { title: "عداد الكلمات والحروف", icon: "📝", href: "/tools/word-counter", desc: "عداد الكلمات والحروف والجمل" },
-  { title: "تحويل حالة النص", icon: "🔤", href: "/tools/text-case", desc: "أحرف كبيرة أو صغيرة أو عنوان" },
-  { title: "تحويل الأرقام لحروف", icon: "🔢", href: "/tools/number-to-words", desc: "الأرقام إلى كلمات عربية" },
-  { title: "مولد النص العربي", icon: "📃", href: "/tools/arabic-lorem", desc: "نص عربي للتصميم والمشاريع" },
-  { title: "تنظيف النص", icon: "🧹", href: "/tools/text-cleaner", desc: "إزالة المسافات والروابط والعلامات" },
-  { title: "مقارنة النصوص", icon: "⚖️", href: "/tools/text-compare", desc: "قارن بين نصين واكتشف الفروقات" },
-];
+const tools = categoryTools("text", "ar");
 export default function TextCategory() {
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -22,45 +16,13 @@ export default function TextCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "أدوات النصوص والكتابة",
-    numberOfItems: 6,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "عداد الكلمات والحروف",
-              "url": "https://adwatak.cloud/tools/word-counter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "تحويل حالة النص",
-              "url": "https://adwatak.cloud/tools/text-case"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "تحويل الأرقام لحروف",
-              "url": "https://adwatak.cloud/tools/number-to-words"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "مولد النص العربي",
-              "url": "https://adwatak.cloud/tools/arabic-lorem"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "تنظيف النص",
-              "url": "https://adwatak.cloud/tools/text-cleaner"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "مقارنة النصوص",
-              "url": "https://adwatak.cloud/tools/text-compare"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

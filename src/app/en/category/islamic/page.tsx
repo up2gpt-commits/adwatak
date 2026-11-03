@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,18 +14,7 @@ export const metadata: Metadata = {
   description: "Islamic tools for inheritance, zakat, Hijri conversion, age, Qibla direction and camera, prayer times, tasbeeh counter, and Umrah cost calculator.",
 };
 
-const tools = [
-  { title: "Islamic Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator", desc: "Calculate inheritance shares per Islamic law" },
-  { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator", desc: "Zakat on money, gold, and stocks" },
-  { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter", desc: "Convert between Hijri and Gregorian dates" },
-  { title: "Age Calculator", icon: "🎂", href: "/en/tools/age-calculator", desc: "Your age in Hijri and Gregorian" },
-  { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction", desc: "Find Qibla from your location" },
-  { title: "Qibla Camera", icon: "📸", href: "/en/tools/qibla-camera", desc: "AR camera — see the Kaaba direction live" },
-  { title: "Prayer Times", icon: "🕐", href: "/en/tools/prayer-times", desc: "Prayer times based on your location" },
-  { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter", desc: "Digital tasbeeh for dhikr" },
-  { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator", desc: "Umrah costs with rituals schedule" },
-  { title: "Fidyah & Kaffarah Calculator", icon: "⚖️", href: "/en/tools/fidyah-kaffarah", desc: "Calculate expiation for oaths and more" },
-];
+const tools = categoryTools("islamic", "en");
 
 export default function IslamicCategory() {
   const breadcrumbJsonLd = {
@@ -39,69 +29,13 @@ export default function IslamicCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Islamic Tools",
-    numberOfItems: 10,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Islamic Inheritance Calculator",
-              "url": "https://adwatak.cloud/en/tools/inheritance-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Zakat Calculator",
-              "url": "https://adwatak.cloud/en/tools/zakat-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Hijri Converter",
-              "url": "https://adwatak.cloud/en/tools/hijri-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Age Calculator",
-              "url": "https://adwatak.cloud/en/tools/age-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "Qibla Direction",
-              "url": "https://adwatak.cloud/en/tools/qibla-direction"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "Qibla Camera",
-              "url": "https://adwatak.cloud/en/tools/qibla-camera"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "Prayer Times",
-              "url": "https://adwatak.cloud/en/tools/prayer-times"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "Tasbeeh Counter",
-              "url": "https://adwatak.cloud/en/tools/tasbeeh-counter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "Umrah Calculator",
-              "url": "https://adwatak.cloud/en/tools/umrah-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 10,
-              "name": "Fidyah & Kaffarah Calculator",
-              "url": "https://adwatak.cloud/en/tools/fidyah-kaffarah"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

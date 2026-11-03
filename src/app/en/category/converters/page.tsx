@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,17 +14,7 @@ export const metadata: Metadata = {
   description: "Converters for PDF, image to PDF, units, color, Hijri to Gregorian, currency, pixel, temperature, and timezone in one place for quick everyday conversions.",
 };
 
-const tools = [
-  { title: "PDF Merger", icon: "📎", href: "/en/tools/pdf-merger", desc: "Combine multiple PDFs into one" },
-  { title: "Image to PDF", icon: "🖼️", href: "/en/tools/image-to-pdf", desc: "Convert images to PDF" },
-  { title: "Unit Converter", icon: "📐", href: "/en/tools/unit-converter", desc: "Length, weight, volume, temperature" },
-  { title: "Color Converter", icon: "🎨", href: "/en/tools/color-converter", desc: "HEX ↔ RGB ↔ HSL with preview" },
-  { title: "Hijri ↔ Gregorian Converter", icon: "🔄", href: "/en/tools/hijri-converter", desc: "Convert dates between Hijri and Gregorian — accurate date converter with current Hijri year" },
-  { title: "Currency Converter", icon: "🔄", href: "/en/tools/currency-converter", desc: "Convert between Arabic and world currencies — SAR, USD, EUR, GBP, AED with live rates" },
-  { title: "Pixel Converter", icon: "🔄", href: "/en/tools/pixel-converter", desc: "Convert pixels to centimeters, inches, and points — and reverse" },
-  { title: "Temperature Converter", icon: "🔄", href: "/en/tools/temperature-converter", desc: "Convert temperatures between Celsius, Fahrenheit, and Kelvin" },
-  { title: "Timezone Converter", icon: "🔄", href: "/en/tools/timezone-converter", desc: "Convert time between different timezones — support for 100+ cities" },
-];
+const tools = categoryTools("converters", "en");
 
 export default function ConvertersCategory() {
   const breadcrumbJsonLd = {
@@ -38,63 +29,13 @@ export default function ConvertersCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Converters",
-    numberOfItems: 9,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "PDF Merger",
-              "url": "https://adwatak.cloud/en/tools/pdf-merger"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Image to PDF",
-              "url": "https://adwatak.cloud/en/tools/image-to-pdf"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Unit Converter",
-              "url": "https://adwatak.cloud/en/tools/unit-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Color Converter",
-              "url": "https://adwatak.cloud/en/tools/color-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "Hijri ↔ Gregorian Converter",
-              "url": "https://adwatak.cloud/en/tools/hijri-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "Currency Converter",
-              "url": "https://adwatak.cloud/en/tools/currency-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "Pixel Converter",
-              "url": "https://adwatak.cloud/en/tools/pixel-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "Temperature Converter",
-              "url": "https://adwatak.cloud/en/tools/temperature-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "Timezone Converter",
-              "url": "https://adwatak.cloud/en/tools/timezone-converter"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

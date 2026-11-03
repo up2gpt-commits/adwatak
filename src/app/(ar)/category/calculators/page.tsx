@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import type { Metadata } from "next";
 import { categoryAlternates } from "@/lib/category-alternates";
 
@@ -7,20 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://adwatak.cloud/category/calculators", languages: categoryAlternates("calculators") },
 };
 
-const tools = [
-  { title: "حاسبة القرض العقاري", icon: "🏠", href: "/tools/mortgage-calculator", desc: "احسب القسط الشهري مع جدول الاستفلال" },
-  { title: "حاسبة القرض الشخصي", icon: "💰", href: "/tools/loan-calculator", desc: "احسب أقساط القرض الشخصي" },
-  { title: "حاسبة التقسيط", icon: "📊", href: "/tools/installment-calculator", desc: "احسب قيمة القسط لأي عملية تقسيط" },
-  { title: "حاسبة EMI", icon: "🧮", href: "/tools/emi-calculator", desc: "القسط الشهري الثابت" },
-  { title: "حاسبة هامش الربح", icon: "📈", href: "/tools/profit-margin", desc: "احسب هامش الربح والمارك أب" },
-  { title: "حاسبة الضريبة المضافة", icon: "🏛️", href: "/tools/vat-calculator", desc: "احسب VAT — السعودية 15٪ أو الإمارات 5٪" },
-  { title: "حاسبة الراتب الإماراتي", icon: "🇦🇪", href: "/tools/uae-salary-calculator", desc: "احسب راتبك الصافي مع خصم التقاعد وتأمين البطالة" },
-  { title: "حاسبة الراتب السعودي", icon: "🇸🇦", href: "/tools/saudi-salary-calculator", desc: "احسب راتبك الصافي مع خصومات GOSI وساند" },
-  { title: "حاسبة الراتب الصافي", icon: "💵", href: "/tools/salary-calculator", desc: "راتبك بعد التأمينات والاستقطاعات" },
-  { title: "محوّل العملات", icon: "💱", href: "/tools/currency-converter", desc: "تحويل بين العملات العربية والعالمية" },
-  { title: "حاسبة الفائدة المركبة", icon: "📈", href: "/tools/compound-interest", desc: "احسب عائد استثمارك مع الفائدة المركبة" },
-  { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator", desc: "احسب قيمة الذهب والزكاة والنصاب" },
-];
+const tools = categoryTools("calculators", "ar");
 
 export default function CalculatorsCategory() {
   const breadcrumbJsonLd = {
@@ -35,81 +23,13 @@ export default function CalculatorsCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "الحاسبات المالية",
-    numberOfItems: 12,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "حاسبة القرض العقاري",
-              "url": "https://adwatak.cloud/tools/mortgage-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "حاسبة القرض الشخصي",
-              "url": "https://adwatak.cloud/tools/loan-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "حاسبة التقسيط",
-              "url": "https://adwatak.cloud/tools/installment-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "حاسبة EMI",
-              "url": "https://adwatak.cloud/tools/emi-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "حاسبة هامش الربح",
-              "url": "https://adwatak.cloud/tools/profit-margin"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "حاسبة الضريبة المضافة",
-              "url": "https://adwatak.cloud/tools/vat-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "حاسبة الراتب الإماراتي",
-              "url": "https://adwatak.cloud/tools/uae-salary-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "حاسبة الراتب السعودي",
-              "url": "https://adwatak.cloud/tools/saudi-salary-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "حاسبة الراتب الصافي",
-              "url": "https://adwatak.cloud/tools/salary-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 10,
-              "name": "محوّل العملات",
-              "url": "https://adwatak.cloud/tools/currency-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 11,
-              "name": "حاسبة الفائدة المركبة",
-              "url": "https://adwatak.cloud/tools/compound-interest"
-        },
-        {
-              "@type": "ListItem",
-              "position": 12,
-              "name": "حاسبة الذهب",
-              "url": "https://adwatak.cloud/tools/gold-calculator"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",

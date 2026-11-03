@@ -1,18 +1,9 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata = { title: "محوّلات التاريخ والعملات والوحدات", description: "محولات الملفات والوحدات: دمج PDF وتحويل الصور إلى PDF وتحويل الوحدات والألوان والتاريخ الهجري والميلادي والعملات والبكسل والحرارة والمناطق الزمنية.", alternates: { canonical: "https://adwatak.cloud/category/converters", languages: categoryAlternates("converters") } };
 
-const tools = [
-  { title: "دمج ملفات PDF", icon: "📎", href: "/tools/pdf-merger", desc: "ادمج عدة ملفات PDF في ملف واحد مرتب" },
-  { title: "صورة إلى PDF", icon: "🖼️", href: "/tools/image-to-pdf", desc: "حوّل صور JPG وPNG إلى ملف PDF واحد" },
-  { title: "تحويل الوحدات", icon: "📐", href: "/tools/unit-converter", desc: "الطول والوزن والحجم والمساحة والسرعة" },
-  { title: "تحويل الألوان", icon: "🎨", href: "/tools/color-converter", desc: "HEX ↔ RGB ↔ HSL مع معاينة فورية" },
-  { title: "محول التاريخ الهجري", icon: "🌙", href: "/tools/hijri-converter", desc: "تحويل بين التاريخ الهجري والميلادي" },
-  { title: "محول العملات", icon: "💱", href: "/tools/currency-converter", desc: "أسعار صرف العملات العربية والأجنبية" },
-  { title: "محول درجة الحرارة", icon: "🌡️", href: "/tools/temperature-converter", desc: "مئوية وفهرنهايت وكلفن" },
-  { title: "محول البكسل", icon: "🖥️", href: "/tools/pixel-converter", desc: "تحويل أبعاد الشاشات بين px وrem وcm" },
-  { title: "محول المناطق الزمنية", icon: "🕐", href: "/tools/timezone-converter", desc: "فرق التوقيت بين المدن والعواصم" },
-];
+const tools = categoryTools("converters", "ar");
 
 const faqs = [
   { q: "هل ملفاتي آمنة عند استخدام المحولات؟", a: "نعم، جميع المعالجة تتم داخل متصفحك ولا تُرفع الملفات إلى أي خادم. حتى دمج ملفات PDF وتحويل الصور يتم محليًا، فتبقى بياناتك على جهازك دون نسخ خارجي." },
@@ -36,11 +27,11 @@ export default function ConvertersCategory() {
     "@type": "ItemList",
     name: "محولات الملفات والوحدات",
     numberOfItems: tools.length,
-    itemListElement: tools.map((t, i) => ({
+    itemListElement: tools.map((tool, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: t.title,
-      url: "https://adwatak.cloud" + t.href,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
     })),
   };
   const faqJsonLd = {

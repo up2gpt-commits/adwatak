@@ -1,3 +1,4 @@
+import { categoryTools } from "@/lib/tool-catalog-view";
 import { categoryAlternates } from "@/lib/category-alternates";
 
 export const metadata = {
@@ -6,18 +7,7 @@ export const metadata = {
   alternates: { canonical: "https://adwatak.cloud/category/islamic", languages: categoryAlternates("islamic") },
 };
 
-const tools = [
-  { title: "حاسبة الميراث الإسلامي", icon: "📜", href: "/tools/inheritance-calculator", desc: "احسب أنصبة الميراث حسب الشريعة" },
-  { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator", desc: "زكاة المال والذهب والأسهم" },
-  { title: "تحويل هجري ميلادي", icon: "📅", href: "/tools/hijri-converter", desc: "حوّل التاريخ بين الهجري والميلادي" },
-  { title: "حاسبة العمر", icon: "🎂", href: "/tools/age-calculator", desc: "عمرك بالهجري والميلادي وأبراجك" },
-  { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction", desc: "اعرف اتجاه القبلة من موقعك" },
-  { title: "اتجاه القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera", desc: "شوف اتجاه القبلة بالكاميرا — AR مباشر" },
-  { title: "مواقيت الصلاة", icon: "🕐", href: "/tools/prayer-times", desc: "مواقيت الصلاة حسب موقعك الجغرافي" },
-  { title: "المسبحة الإلكترونية", icon: "📿", href: "/tools/tasbeeh-counter", desc: "مسبحة إلكترونية للتسبيح والذكر" },
-  { title: "حاسبة العمرة", icon: "🕋", href: "/tools/umrah-calculator", desc: "احسب تكاليف العمرة مع جدول المناسك" },
-  { title: "حاسبة الفدية والكفارة", icon: "⚖️", href: "/tools/fidyah-kaffarah", desc: "احسب كفارة اليمين والجماع والظهار والفدية" },
-];
+const tools = categoryTools("islamic", "ar");
 
 export default function IslamicCategory() {
   const breadcrumbJsonLd = {
@@ -32,69 +22,13 @@ export default function IslamicCategory() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "الأدوات الإسلامية",
-    numberOfItems: 10,
-    itemListElement: [
-        {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "حاسبة الميراث الإسلامي",
-              "url": "https://adwatak.cloud/tools/inheritance-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "حاسبة الزكاة",
-              "url": "https://adwatak.cloud/tools/zakat-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "تحويل هجري ميلادي",
-              "url": "https://adwatak.cloud/tools/hijri-converter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "حاسبة العمر",
-              "url": "https://adwatak.cloud/tools/age-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "اتجاه القبلة",
-              "url": "https://adwatak.cloud/tools/qibla-direction"
-        },
-        {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "اتجاه القبلة بالكاميرا",
-              "url": "https://adwatak.cloud/tools/qibla-camera"
-        },
-        {
-              "@type": "ListItem",
-              "position": 7,
-              "name": "مواقيت الصلاة",
-              "url": "https://adwatak.cloud/tools/prayer-times"
-        },
-        {
-              "@type": "ListItem",
-              "position": 8,
-              "name": "المسبحة الإلكترونية",
-              "url": "https://adwatak.cloud/tools/tasbeeh-counter"
-        },
-        {
-              "@type": "ListItem",
-              "position": 9,
-              "name": "حاسبة العمرة",
-              "url": "https://adwatak.cloud/tools/umrah-calculator"
-        },
-        {
-              "@type": "ListItem",
-              "position": 10,
-              "name": "حاسبة الفدية والكفارة",
-              "url": "https://adwatak.cloud/tools/fidyah-kaffarah"
-        }
-  ],
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `https://adwatak.cloud${tool.href}`,
+    })),
   };
   const faqJsonLd = {
     "@context": "https://schema.org",
