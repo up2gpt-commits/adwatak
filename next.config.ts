@@ -115,7 +115,54 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    // Public HTML pages only — an explicit allowlist, so /admin*, /dashboard*,
+    // /auth*, /api*, /og*, /_next/* and every public asset can never match.
+    // Mechanism: router-server applies these resHeaders to `res` BEFORE the
+    // app renders, and send-response.js only sets a header when it is absent,
+    // so this survives Next's dynamic `revalidate: 0` no-store branch.
+    const publicHtmlSources = [
+      "/",
+      "/en",
+      "/about",
+      "/contact",
+      "/privacy",
+      "/terms",
+      "/blog",
+      "/blog/:path*",
+      "/tools/:path*",
+      "/category/:path*",
+      "/embed/:path*",
+      "/en/about",
+      "/en/contact",
+      "/en/privacy",
+      "/en/terms",
+      "/en/blog",
+      "/en/blog/:path*",
+      "/en/tools/:path*",
+      "/en/category/:path*",
+      "/en/embed/:path*",
+    ];
+
     return [
+      ...publicHtmlSources.map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      })),
+      {
+        // OG images must never enter Google's index; social scrapers ignore
+        // this header, so previews keep working.
+        source: "/og/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/en/og/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       {
         source: "/(.*)",
         headers: [

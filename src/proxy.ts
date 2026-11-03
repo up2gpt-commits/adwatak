@@ -298,12 +298,12 @@ export async function proxy(request: NextRequest) {
   // ── No cookie — only auto-detect on root "/" ─────────────────
   const currentLang = getPathLocale(pathname);
 
-  // If user explicitly navigated to /en, /tr, /id — RESPECT their choice.
+  // If user explicitly navigated to /en — RESPECT their choice.
   // Never redirect away from an explicit language prefix.
+  // No cookie on 200 HTML: only the "/" redirect below writes it, so cached
+  // page responses never carry Set-Cookie.
   if (currentLang) {
-    const response = NextResponse.next({ request: { headers: requestHeaders } });
-    setLangCookie(response, currentLang);
-    return response;
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   // Only the bare "/" root triggers auto-redirect
@@ -329,11 +329,9 @@ export async function proxy(request: NextRequest) {
     if (fromGeo) detected = fromGeo;
   }
 
-  // Already on the right path — just set cookie
+  // Already on the right path — serve it (no cookie on a 200)
   if (currentLang === detected || (detected === "ar" && !currentLang)) {
-    const response = NextResponse.next({ request: { headers: requestHeaders } });
-    setLangCookie(response, detected);
-    return response;
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   // Redirect to detected locale

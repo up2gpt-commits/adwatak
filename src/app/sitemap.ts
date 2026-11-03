@@ -4,7 +4,6 @@ import { getAllEnPosts } from "@/lib/blog-en";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://adwatak.cloud";
-  const lastmod = new Date().toISOString().split("T")[0];
 
   // /id, /tr and /fr are retired — they 301 to /en, so only ar + en belong here.
   const locales = ["", "en"] as const;
@@ -66,9 +65,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
 
-  // ── Dynamic blog slugs from actual data ──
-  const arBlogSlugs = getAllPosts().map((p) => p.slug);
-  const enBlogSlugs = getAllEnPosts().map((p) => p.slug);
+  // ── Dynamic blog data (slug drives hreflang; date drives lastmod) ──
+  const arPosts = getAllPosts();
+  const enPosts = getAllEnPosts();
+  const arBlogSlugs = arPosts.map((p) => p.slug);
+  const enBlogSlugs = enPosts.map((p) => p.slug);
+
+  // locale:slug → the post's own date (never the build date)
+  const postDate = new Map<string, string>();
+  for (const { locale, posts } of [
+    { locale: "", posts: arPosts },
+    { locale: "en", posts: enPosts },
+  ]) {
+    for (const p of posts) postDate.set(`${locale}:${p.slug}`, p.date);
+  }
 
   // slug → locales that actually have a post with that slug (drives hreflang truth)
   const slugLocaleMap = new Map<string, string[]>();
@@ -104,7 +114,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates["x-default"] = `${baseUrl}/en${path}`;
       entries.push({
         url,
-        lastModified: lastmod,
         changeFrequency: path === "" ? "daily" as const : "weekly" as const,
         priority: path === "" ? 1.0 : path === "/en" ? 0.9 : 0.8,
         alternates: { languages: alternates },
@@ -122,7 +131,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       catAlternates["x-default"] = `${baseUrl}/en${catPath}`;
       entries.push({
         url: `${baseUrl}${prefix}${catPath}`,
-        lastModified: lastmod,
         changeFrequency: "weekly" as const,
         priority: locale === "" ? 0.8 : 0.7,
         alternates: { languages: catAlternates },
@@ -149,7 +157,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates["x-default"] = `${baseUrl}/en/tools/${slug}`;
       entries.push({
         url,
-        lastModified: lastmod,
         changeFrequency: "weekly" as const,
         priority: toolLocale === "" ? 0.9 : 0.8,
         alternates: { languages: alternates },
@@ -173,6 +180,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           : `${baseUrl}/${l}/blog`;
     for (const slug of slugs) {
       const url = `${baseUrl}${prefix}/blog/${slug}`;
+      const lastModified = postDate.get(`${blogLocale}:${slug}`);
       // Only declare hreflang for locales that ACTUALLY have this slug.
       // Declaring a locale that 404s invalidates the whole cluster for Google.
       const alternates: Record<string, string> = {};
@@ -187,7 +195,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       else if (hasAr) alternates["x-default"] = `${baseUrl}/blog/${slug}`;
       entries.push({
         url,
-        lastModified: lastmod,
+        // Real publish date from the post data — never the build date.
+        ...(lastModified ? { lastModified } : {}),
         changeFrequency: "monthly" as const,
         priority: blogLocale === "" ? 0.7 : 0.6,
         ...(Object.keys(alternates).length > 0 ? { alternates: { languages: alternates } } : {}),
