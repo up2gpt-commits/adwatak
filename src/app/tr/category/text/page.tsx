@@ -6,8 +6,6 @@ export const metadata: Metadata = {
       languages: {
         "ar": "https://adwatak.cloud/category/text",
         "en": "https://adwatak.cloud/en/category/text",
-        "tr": "https://adwatak.cloud/tr/category/text",
-        "fr": "https://adwatak.cloud/fr/category/text",
         "x-default": "https://adwatak.cloud/category/text"
       },
     },

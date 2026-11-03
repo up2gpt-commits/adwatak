@@ -5,8 +5,6 @@ export const metadata: Metadata = {
     canonical: "https://adwatak.cloud/fr/category/converters",
     languages: {
       "ar": "https://adwatak.cloud/category/converters",
-      "fr": "https://adwatak.cloud/fr/category/converters",
-      "tr": "https://adwatak.cloud/tr/category/converters",
       "x-default": "https://adwatak.cloud/category/converters"
     },
   },

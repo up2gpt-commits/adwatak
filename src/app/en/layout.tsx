@@ -25,8 +25,6 @@ export const metadata: Metadata = {
     languages: {
       "ar": baseUrl,
       "en": `${baseUrl}/en`,
-      "tr": `${baseUrl}/tr`,
-      "fr": `${baseUrl}/fr`,
       "x-default": baseUrl,
     },
   },

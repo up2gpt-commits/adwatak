@@ -5,8 +5,6 @@ export const metadata: Metadata = {
     canonical: "https://adwatak.cloud/fr/category/daily",
     languages: {
       "ar": "https://adwatak.cloud/category/daily",
-      "fr": "https://adwatak.cloud/fr/category/daily",
-      "tr": "https://adwatak.cloud/tr/category/daily",
       "x-default": "https://adwatak.cloud/category/daily"
     },
   },

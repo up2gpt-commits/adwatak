@@ -6,8 +6,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # adwatak.cloud — project rules (READ FIRST)
 
-Live production site: **https://adwatak.cloud** — a multilingual Next.js tool platform (Arabic = default locale at `/`,
-then `/en` `/tr` `/id` `/fr`), ~90 tools, ~750 sitemap URLs. Brand name in copy is **«أدواتك»** (Arabic) / **Adawatak**.
+Live production site: **https://adwatak.cloud** — a bilingual Next.js tool platform (Arabic = default locale at `/`,
+then `/en`), ~90 tools, ~330 sitemap URLs. Brand name in copy is **«أدواتك»** (Arabic) / **Adawatak**.
+
+> **Retired locales (2026-11): `/tr`, `/fr`, `/id`.** They are no longer active locales. Every URL under those
+> prefixes returns a permanent **301 to the matching `/en/...` URL** (see `next.config.ts`). The sitemap and all
+> hreflang sets list **only `ar` + `en`**. The `src/app/{tr,fr,id}` trees are kept only as a rollback window — do not
+> add content, routes or metadata there, and do not remove the redirects. The locale-detection arrays in
+> `src/proxy.ts` are frozen (see non-negotiable #1) and still mention the old codes; that is intentional.
 
 ## Non-negotiables
 
@@ -36,7 +42,7 @@ Runnable probes already in the repo:
 
 Rules learned the hard way:
 - **Strip `<script>` and slice `<body>` before counting H1/H2/words** — raw curl returns the RSC flight payload too.
-- A defect repeating across *N tool slugs × 5 locales* is a **template bug** in `Client.tsx`, not a translation bug.
+- A defect repeating across *N tool slugs × every active locale* is a **template bug** in `Client.tsx`, not a translation bug.
 - A number confined to a single page type is suspect — re-measure before building work on it.
 - `grep "hreflang"` finds nothing: Next.js emits `hrefLang` (capital L). Use `grep -i`.
 - A stale `next-server` serves the old build and looks exactly like a failed fix: `pkill -f next-server; rm -rf .next`.

@@ -26,7 +26,6 @@ export function createToolMetadata(
       languages: {
         "ar": `https://adwatak.cloud/tools/${slug}`,
         "en": `https://adwatak.cloud/en/tools/${slug}`,
-        "tr": `https://adwatak.cloud/tr/tools/${slug}`,
       },
     },
     openGraph: {

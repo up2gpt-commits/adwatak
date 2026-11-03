@@ -29,11 +29,43 @@ const nextConfig: NextConfig = {
       // Everything else under /id maps 1:1 onto its English twin.
       { source: "/id/:path*", destination: "/en/:path*", statusCode: 301 },
 
+      // ── Retired locales (phase 2): Turkish + French → English ────────
+      // Same contract as /id: permanent 301, one hop, no 404. The tr/fr
+      // source trees stay in place for the rollback window.
+      { source: "/tr", destination: "/en", statusCode: 301 },
+      { source: "/fr", destination: "/en", statusCode: 301 },
+      { source: "/tr/tool/:slug*", destination: "/en/tools/:slug*", statusCode: 301 },
+      { source: "/fr/tool/:slug*", destination: "/en/tools/:slug*", statusCode: 301 },
+      { source: "/tr/tools/hijri-date", destination: "/en/tools/hijri-converter", statusCode: 301 },
+      { source: "/fr/tools/hijri-date", destination: "/en/tools/hijri-converter", statusCode: 301 },
+      { source: "/tr/tools/islamic-finance", destination: "/en/category/islamic", statusCode: 301 },
+      { source: "/fr/tools/islamic-finance", destination: "/en/category/islamic", statusCode: 301 },
+      { source: "/tr/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
+      { source: "/fr/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
+      { source: "/tr/tools/timer", destination: "/en", statusCode: 301 },
+      { source: "/fr/tools/timer", destination: "/en", statusCode: 301 },
+      { source: "/tr/tools", destination: "/en", statusCode: 301 },
+      { source: "/fr/tools", destination: "/en", statusCode: 301 },
+      // Turkish-only blog posts (no /en/blog/<same-slug> page exists).
+      { source: "/tr/blog/adwatak-nedir-2026", destination: "/en/about", statusCode: 301 },
+      { source: "/tr/blog/dijital-tesbih-rehberi-2026", destination: "/en/blog/digital-tasbeeh-guide-2026", statusCode: 301 },
+      { source: "/tr/blog/islami-miras-hesaplama-rehberi-feraiz", destination: "/en/blog/islamic-inheritance-distribution-guide", statusCode: 301 },
+      { source: "/tr/blog/kdv-hesaplama-2026-turkiye-guncel-oranlar", destination: "/en/blog/vat-calculator-guide-2026", statusCode: 301 },
+      { source: "/tr/blog/konut-kredisi-hesaplama-rehberi-2026", destination: "/en/blog/how-to-calculate-mortgage", statusCode: 301 },
+      { source: "/tr/blog/namaz-vakitleri-hesaplama-2026-diyanet", destination: "/en/blog/how-prayer-times-are-calculated-math-explained", statusCode: 301 },
+      { source: "/tr/blog/qr-kod-olusturucu-nasil-kullanilir-2026", destination: "/en/blog/qr-code-business-use-cases-2026", statusCode: 301 },
+      { source: "/tr/blog/tesbih-rehberi-2026", destination: "/en/blog/tasbeeh-guide-2026", statusCode: 301 },
+      { source: "/tr/blog/umre-maliyet-rehberi-2026", destination: "/en/blog/umrah-cost-guide-2026", statusCode: 301 },
+      { source: "/tr/blog/zekat-hesaplama-rehberi-2026-altin-para-hisseler", destination: "/en/blog/how-to-calculate-zakat", statusCode: 301 },
+      // French-only blog post (no /en/blog/<same-slug> page exists).
+      { source: "/fr/blog/guide-tasbih-2026", destination: "/en/blog/tasbeeh-guide-2026", statusCode: 301 },
+      // Everything else under /tr and /fr maps 1:1 onto its English twin.
+      { source: "/tr/:path*", destination: "/en/:path*", statusCode: 301 },
+      { source: "/fr/:path*", destination: "/en/:path*", statusCode: 301 },
+
       // ── Singular /tool/* → plural /tools/* (catch SEO 404s from external links) ──
       { source: "/tool/:slug*", destination: "/tools/:slug*", permanent: true },
       { source: "/en/tool/:slug*", destination: "/en/tools/:slug*", permanent: true },
-      { source: "/tr/tool/:slug*", destination: "/tr/tools/:slug*", permanent: true },
-      { source: "/fr/tool/:slug*", destination: "/fr/tools/:slug*", permanent: true },
 
       // ── Explicit /ar/* paths → root (Arabic is the default locale, no prefix) ──
       { source: "/ar", destination: "/", permanent: true },
@@ -48,29 +80,19 @@ const nextConfig: NextConfig = {
       // ── Old renamed tools → new URLs (SEO 404 fixes) ──
       { source: "/tools/hijri-date", destination: "/tools/hijri-converter", permanent: true },
       { source: "/en/tools/hijri-date", destination: "/en/tools/hijri-converter", permanent: true },
-      { source: "/tr/tools/hijri-date", destination: "/tr/tools/hijri-converter", permanent: true },
-      { source: "/fr/tools/hijri-date", destination: "/fr/tools/hijri-converter", permanent: true },
 
       { source: "/tools/islamic-finance", destination: "/category/islamic", permanent: true },
       { source: "/en/tools/islamic-finance", destination: "/en/category/islamic", permanent: true },
-      { source: "/tr/tools/islamic-finance", destination: "/tr/category/islamic", permanent: true },
-      { source: "/fr/tools/islamic-finance", destination: "/fr/category/islamic", permanent: true },
 
       { source: "/tools/investment-calcul", destination: "/tools/compound-interest", permanent: true },
       { source: "/en/tools/investment-calcul", destination: "/en/tools/compound-interest", permanent: true },
-      { source: "/tr/tools/investment-calcul", destination: "/tr/tools/compound-interest", permanent: true },
-      { source: "/fr/tools/investment-calcul", destination: "/fr/tools/compound-interest", permanent: true },
 
       { source: "/tools/timer", destination: "/", permanent: true },
       { source: "/en/tools/timer", destination: "/en", permanent: true },
-      { source: "/tr/tools/timer", destination: "/tr", permanent: true },
-      { source: "/fr/tools/timer", destination: "/fr", permanent: true },
 
       // ── Missing /tools index pages → locale home (homepage lists all tools) ──
       { source: "/tools", destination: "/", permanent: true },
       { source: "/en/tools", destination: "/en", permanent: true },
-      { source: "/tr/tools", destination: "/tr", permanent: true },
-      { source: "/fr/tools", destination: "/fr", permanent: true },
 
       // ── Blog slug redirects: AR slugs that differ from EN slugs ──
       // REMOVED 2026-08-04: these slugs exist as REAL Arabic posts in blog.ts,

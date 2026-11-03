@@ -1,15 +1,13 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { getAllEnPosts } from "@/lib/blog-en";
-import { getAllTrPosts } from "@/lib/blog-tr";
-import { getAllFRPosts } from "@/lib/blog-fr";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://adwatak.cloud";
   const lastmod = new Date().toISOString().split("T")[0];
 
-  // Indonesian (/id) is retired — it 301s to /en, so it must not appear here.
-  const locales = ["", "en", "tr", "fr"] as const;
+  // /id, /tr and /fr are retired — they 301 to /en, so only ar + en belong here.
+  const locales = ["", "en"] as const;
 
   const staticPaths = [
     "", "/about", "/privacy", "/terms", "/contact", "/blog",
@@ -67,22 +65,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
-  const trTools = [...enTools];
-  const frTools = [...enTools];
 
   // ── Dynamic blog slugs from actual data ──
   const arBlogSlugs = getAllPosts().map((p) => p.slug);
   const enBlogSlugs = getAllEnPosts().map((p) => p.slug);
-  const trBlogSlugs = getAllTrPosts().map((p) => p.slug);
-  const frBlogSlugs = getAllFRPosts().map((p) => p.slug);
 
   // slug → locales that actually have a post with that slug (drives hreflang truth)
   const slugLocaleMap = new Map<string, string[]>();
   for (const { locale, slugs } of [
     { locale: "", slugs: arBlogSlugs },
     { locale: "en", slugs: enBlogSlugs },
-    { locale: "tr", slugs: trBlogSlugs },
-    { locale: "fr", slugs: frBlogSlugs },
   ]) {
     for (const s of slugs) {
       const arr = slugLocaleMap.get(s) ?? [];
@@ -111,7 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url,
         lastModified: lastmod,
         changeFrequency: path === "" ? "daily" as const : "weekly" as const,
-        priority: path === "" ? 1.0 : path === "/en" || path === "/tr" || path === "/fr" ? 0.9 : 0.8,
+        priority: path === "" ? 1.0 : path === "/en" ? 0.9 : 0.8,
         alternates: { languages: alternates },
       });
     }
@@ -136,8 +128,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const toolLocales = [
     { tools: arTools, locale: "" },
     { tools: enTools, locale: "en" },
-    { tools: trTools, locale: "tr" },
-    { tools: frTools, locale: "fr" },
   ] as const;
 
   for (const { tools, locale: toolLocale } of toolLocales) {
@@ -162,8 +152,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogEntries = [
     { slugs: arBlogSlugs, locale: "" },
     { slugs: enBlogSlugs, locale: "en" },
-    { slugs: trBlogSlugs, locale: "tr" },
-    { slugs: frBlogSlugs, locale: "fr" },
   ] as const;
 
   for (const { slugs, locale: blogLocale } of blogEntries) {

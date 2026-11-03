@@ -9,8 +9,6 @@ interface HeaderProps {
 const LANGUAGES = [
   { code: "ar", label: "عربي", labelEn: "Arabic", flag: "🇸🇦", home: "/", homeLabel: "الرئيسية" },
   { code: "en", label: "English", labelEn: "English", flag: "🇬🇧", home: "/en", homeLabel: "Home" },
-  { code: "tr", label: "Türkçe", labelEn: "Turkish", flag: "🇹🇷", home: "/tr", homeLabel: "Ana Sayfa" },
-  { code: "fr", label: "Français", labelEn: "French", flag: "🇫🇷", home: "/fr", homeLabel: "Accueil" },
 ];
 
 // Category labels per language (same category keys for all)

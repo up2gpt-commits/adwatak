@@ -5,8 +5,6 @@ export const metadata: Metadata = {
     canonical: "https://adwatak.cloud/fr/category/islamic",
     languages: {
       "ar": "https://adwatak.cloud/category/islamic",
-      "fr": "https://adwatak.cloud/fr/category/islamic",
-      "tr": "https://adwatak.cloud/tr/category/islamic",
       "x-default": "https://adwatak.cloud/category/islamic"
     },
   },

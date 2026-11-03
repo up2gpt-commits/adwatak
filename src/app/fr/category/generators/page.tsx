@@ -5,8 +5,6 @@ export const metadata: Metadata = {
     canonical: "https://adwatak.cloud/fr/category/generators",
     languages: {
       "ar": "https://adwatak.cloud/category/generators",
-      "fr": "https://adwatak.cloud/fr/category/generators",
-      "tr": "https://adwatak.cloud/tr/category/generators",
       "x-default": "https://adwatak.cloud/category/generators"
     },
   },

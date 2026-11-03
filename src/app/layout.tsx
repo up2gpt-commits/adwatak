@@ -12,8 +12,8 @@ const arabic = Cairo({
 
 const baseUrl = "https://adwatak.cloud";
 
-// Indonesian (/id) is retired and 301s to /en — it is no longer a valid locale.
-const VALID_LOCALES = new Set(["ar", "en", "tr", "fr"]);
+// /id, /tr and /fr are retired and 301 to /en — only ar + en remain valid locales.
+const VALID_LOCALES = new Set(["ar", "en"]);
 
 /**
  * Resolve the current locale from proxy.ts's x-locale header.
@@ -46,8 +46,6 @@ export const metadata: Metadata = {
     languages: {
       "ar": baseUrl,
       "en": `${baseUrl}/en`,
-      "tr": `${baseUrl}/tr`,
-      "fr": `${baseUrl}/fr`,
       "x-default": baseUrl,
     },
   },
