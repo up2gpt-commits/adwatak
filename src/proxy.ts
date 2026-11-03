@@ -130,57 +130,6 @@ function setLangCookie(response: NextResponse, value: string): void {
   });
 }
 
-// ── Edge cache for public HTML ───────────────────────────────────
-// The layout reads headers()/cookies(), so Next renders these pages
-// dynamically and emits no-store. Setting the header here (middleware
-// response) is the only layer left that can override it.
-const PUBLIC_HTML_CACHE =
-  "public, s-maxage=3600, stale-while-revalidate=86400";
-
-// Exact roots only — "/en" as a prefix would swallow /en/og and /en/admin.
-const PUBLIC_HTML_EXACT = new Set(["/", "/en"]);
-const PUBLIC_HTML_PREFIXES = [
-  "/about",
-  "/contact",
-  "/privacy",
-  "/terms",
-  "/blog",
-  "/tools",
-  "/category",
-  "/embed",
-  "/en/about",
-  "/en/contact",
-  "/en/privacy",
-  "/en/terms",
-  "/en/blog",
-  "/en/tools",
-  "/en/category",
-  "/en/embed",
-];
-
-function isPublicHtml(pathname: string): boolean {
-  const p =
-    pathname.length > 1 && pathname.endsWith("/")
-      ? pathname.slice(0, -1)
-      : pathname;
-  if (PUBLIC_HTML_EXACT.has(p)) return true;
-  return PUBLIC_HTML_PREFIXES.some(
-    (prefix) => p === prefix || p.startsWith(`${prefix}/`),
-  );
-}
-
-/** NextResponse.next() with the edge-cache header on public HTML only. */
-function pageResponse(
-  requestHeaders: Headers,
-  pathname: string,
-): NextResponse {
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
-  if (isPublicHtml(pathname)) {
-    response.headers.set("Cache-Control", PUBLIC_HTML_CACHE);
-  }
-  return response;
-}
-
 // ── API security: CORS + body size ────────────────────────────────
 
 import { mintToken, routeCookieName } from "./app/lib/api-token";
@@ -334,14 +283,16 @@ export async function proxy(request: NextRequest) {
   // ── Cookie exists → respect it (no redirect) ──────────────────
   const langCookie = request.cookies.get(COOKIE_NAME)?.value;
   if (langCookie && LOCALES.includes(langCookie as Locale)) {
-    return pageResponse(requestHeaders, pathname);
+    const response = NextResponse.next({ request: { headers: requestHeaders } });
+    return response;
   }
 
   // ── Skip auto-redirect for search engine crawlers (SEO) ───────
   // Googlebot, Bingbot etc. should always see the canonical (Arabic /)
   // so they index the right version in search results
   if (isCrawler(request.headers.get("user-agent"))) {
-    return pageResponse(requestHeaders, pathname);
+    const response = NextResponse.next({ request: { headers: requestHeaders } });
+    return response;
   }
 
   // ── No cookie — only auto-detect on root "/" ─────────────────
@@ -352,12 +303,14 @@ export async function proxy(request: NextRequest) {
   // No cookie on 200 HTML: only the "/" redirect below writes it, so cached
   // page responses never carry Set-Cookie.
   if (currentLang) {
-    return pageResponse(requestHeaders, pathname);
+    const response = NextResponse.next({ request: { headers: requestHeaders } });
+    return response;
   }
 
   // Only the bare "/" root triggers auto-redirect
   if (pathname !== "/") {
-    return pageResponse(requestHeaders, pathname);
+    const response = NextResponse.next({ request: { headers: requestHeaders } });
+    return response;
   }
 
   // ── Detect language ───────────────────────────────────────────
@@ -379,7 +332,8 @@ export async function proxy(request: NextRequest) {
 
   // Already on the right path — serve it (no cookie on a 200)
   if (currentLang === detected || (detected === "ar" && !currentLang)) {
-    return pageResponse(requestHeaders, pathname);
+    const response = NextResponse.next({ request: { headers: requestHeaders } });
+    return response;
   }
 
   // Redirect to detected locale
