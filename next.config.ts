@@ -15,6 +15,18 @@ const nextConfig: NextConfig = {
       { source: "/id/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
       { source: "/id/tools/timer", destination: "/en", statusCode: 301 },
       { source: "/id/tools", destination: "/en", statusCode: 301 },
+      // Indonesian-only blog posts: the /en/blog/<same-slug> page does not exist,
+      // so send each to its closest English article instead of landing on a 404.
+      { source: "/id/blog/apa-itu-adwatak", destination: "/en/about", statusCode: 301 },
+      { source: "/id/blog/cara-menghitung-bmi-dan-berat-badan-ideal-2026", destination: "/en/blog/bmi-calculator-guide-2026", statusCode: 301 },
+      { source: "/id/blog/cara-menghitung-kpr-panduan-lengkap-2026", destination: "/en/blog/how-to-calculate-mortgage", statusCode: 301 },
+      { source: "/id/blog/cara-menghitung-zakat-fitrah-dan-zakat-mal-dengan-benar", destination: "/en/blog/how-to-calculate-zakat", statusCode: 301 },
+      { source: "/id/blog/cara-mengompres-pdf-tanpa-kehilangan-kualitas", destination: "/en/blog/compress-pdf-online-free-guide-2026", statusCode: 301 },
+      { source: "/id/blog/panduan-fidyah-kaffarah-2026", destination: "/en/blog/fidyah-kaffarah-complete-guide-2026", statusCode: 301 },
+      { source: "/id/blog/panduan-lengkap-pembagian-waris-menurut-islam-faraid", destination: "/en/blog/islamic-inheritance-distribution-guide", statusCode: 301 },
+      { source: "/id/blog/panduan-tasbih-2026", destination: "/en/blog/tasbeeh-guide-2026", statusCode: 301 },
+      { source: "/id/blog/tasbih-digital-panduan-2026", destination: "/en/blog/digital-tasbeeh-guide-2026", statusCode: 301 },
+      // Everything else under /id maps 1:1 onto its English twin.
       { source: "/id/:path*", destination: "/en/:path*", statusCode: 301 },
 
       // ── Singular /tool/* → plural /tools/* (catch SEO 404s from external links) ──
