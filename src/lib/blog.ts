@@ -22,17 +22,6 @@ export function getPostsByCategory(category: string): BlogPost[] {
   return blogPosts.filter((p) => p.category === category);
 }
 
-/**
- * أداة توليد تاريخ اليوم بصيغة YYYY-MM-DD
- */
-function todayStr(): string {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-
 const blogPosts: BlogPost[] = [
   {
     slug: "password-security-guide-2026",
@@ -894,7 +883,9 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
     slug: "best-free-arabic-tools-2026",
     title: "80+ أداة مجانية على الإنترنت يحتاجها كل عربي في 2026",
     excerpt: "دليلك الشامل لأفضل 40+ أداة مجانية بالعربي: حاسبات مالية، أدوات إسلامية، محولات، مولدات، وأدوات نصوص. كلها مجانية وبدون تسجيل.",
-    date: todayStr(),
+    // Pinned to the launch date; do not bump for freshness. A content refresh
+    // (title says 80+, body says 40+, site ships 91) is a separate task.
+    date: "2026-06-01",
     category: "تقنية",
     readTime: "12 دقيقة",
     keywords: ["أدوات مجانية", "أدوات عربية", "حاسبات مالية", "أدوات إسلامية", "أدوات أونلاين", "free online tools"],

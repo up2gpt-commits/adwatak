@@ -18,17 +18,6 @@ export function getEnPostBySlug(slug: string): BlogPost | undefined {
   return enBlogPosts.find((p) => p.slug === slug);
 }
 
-/**
- * Generate today date in YYYY-MM-DD format
- */
-function todayEnStr(): string {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-
 const enBlogPosts: BlogPost[] = [
   {
     slug: "verify-file-integrity-sha-md5-hashes-guide",
@@ -1511,7 +1500,8 @@ md5sum /path/to/file       # Linux</code></pre>
     slug: "best-free-arabic-tools-2026",
     title: "40+ Free Online Tools Every Professional Needs in 2026",
     excerpt: "Your complete guide to 40+ free online tools: financial calculators, Islamic tools, converters, generators, and text tools. All free, no signup required.",
-    date: todayEnStr(),
+    // Pinned to the launch date; do not bump for freshness (see AR twin).
+    date: "2026-06-01",
     category: "Tech",
     readTime: "12 min read",
     keywords: ["free online tools", "free tools", "online calculators", "arabic tools", "web tools"],
