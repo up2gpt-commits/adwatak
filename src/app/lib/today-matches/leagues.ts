@@ -216,6 +216,33 @@
  * ⚠️ A lower event count is NOT a regression: prod was 440 events on 11-01 and 286 on 11-02
  * (same 97 leagues, same Nov 1-3 window) — Sunday vs Monday. `ksa.1` is simply idle on
  * Nov 1-3 and carries 9 fixtures Nov 5-7.
+ *
+ * 2026-11-03: 98 competitions polled (was 97). Fourth saturated sweep in a row — the 3-day
+ * whole-catalogue probe returned 7 candidates, 6 standing rejects re-confirmed by dumping
+ * their fixtures (usa.ncaa.w.1 20 / usa.ncaa.m.1 44 US college, sco.challenge 16, arg.3 5,
+ * eng.trophy 4, club.friendly 1). `sco.challenge` was re-read fixture-by-fixture once more:
+ * 13/16 are senior clubs but the competition also fields Aberdeen B, Celtic B and St Mirren B,
+ * and its lower half is 5th-tier/non-league (Clydebank, Bonnyrigg Rose, Spartans, Berwick
+ * Rangers, Formartine United) — the exact `eng.trophy` (U21) + `eng.5` (5th tier) classes the
+ * feed already excludes. Rejection holds for the third pass running.
+ *
+ *   ✅ Added `arg.supercopa` (Argentine Supercopa) — found by probe_cups.py, not by the league
+ *      sweep, because it is a single-match competition: one real fixture in the 10-day window,
+ *      Estudiantes de La Plata vs Independiente Rivadavia on 2026-11-12, i.e. two Argentine
+ *      top-flight clubs. Same precedent as `arg.copa` (2026-10-28): for a cup, judge the fixture,
+ *      never the count.
+ *   ⚠️ `fifa.friendly.w` returned 2 "fixtures" but both read "TBD Away at TBD Home" — a
+ *      placeholder, not a real match. Rejected until ESPN publishes actual teams.
+ *   ⚠️ The five major super cups (`esp.super_cup`, `ita.super_cup`, `ger.super_cup`,
+ *      `fra.super_cup`, `uefa.super_cup`) are all HTTP 200 with 0 fixtures across 10 days and
+ *      still 0 when sampled at their usual January/August slots — ESPN's scoreboard only
+ *      carries a short horizon, so a super cup cannot be validated until its own round is
+ *      near. Leave them for a pass that runs close to their dates; do not add them blind.
+ *
+ *   ✅ Data-integrity (`scripts/check_polled_health.py`, committed this pass): 97 slugs x 3 days
+ *      = 291 calls, 0 dead, 0 partial. Fixtures in window 172 — identical to prod's `count`.
+ *   ✅ probe_arab_leagues.py re-run: still 0/48. probe_womens.py 10: `usa.w.1` only, idle.
+ *      probe_noncup.py 16: 0 fixtures anywhere, `uran.2` → HTTP 400.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -1241,6 +1268,16 @@ export const LEAGUES: LeagueDef[] = [
       tr: "SAFF Şampiyonası (Güney Asya)",
       id: "SAFF Championship (Asia Selatan)",
       fr: "Championnat de la SAFF (Asie du Sud)",
+    },
+  },
+  {
+    slug: "arg.supercopa",
+    name: {
+      ar: "كأس السوبر الأرجنتيني",
+      en: "Argentine Supercopa",
+      tr: "Arjantin Süper Kupası",
+      id: "Piala Super Argentina",
+      fr: "Supercoupe d'Argentine",
     },
   },
 ];
