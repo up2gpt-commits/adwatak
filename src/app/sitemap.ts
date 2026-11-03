@@ -95,9 +95,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Static pages
     for (const path of staticPaths) {
       const url = `${baseUrl}${prefix}${path}`;
-      const alternates: Record<string, string> = {};
+      // Self-referencing ar + en + x-default — must match the page's HTML exactly.
+      const alternates: Record<string, string> = { ar: `${baseUrl}${path}` };
       for (const l of locales) {
-        // Arabic stays undeclared on non-blog entries (known quirk, tracked separately).
         if (l === "") continue;
         alternates[l] = `${baseUrl}/${l}${path}`;
       }
@@ -113,9 +113,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Category pages — every locale serves a real 200 page (verified), so list them all
     for (const catPath of categoryPaths) {
-      const catAlternates: Record<string, string> = {};
+      // Self-referencing ar + en + x-default — must match the page's HTML exactly.
+      const catAlternates: Record<string, string> = { ar: `${baseUrl}${catPath}` };
       for (const l of locales) {
-        // Arabic stays undeclared on non-blog entries (known quirk, tracked separately).
         if (l === "") continue;
         catAlternates[l] = `${baseUrl}/${l}${catPath}`;
       }
@@ -140,9 +140,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const prefix = toolLocale === "" ? "" : `/${toolLocale}`;
     for (const slug of tools) {
       const url = `${baseUrl}${prefix}/tools/${slug}`;
-      const alternates: Record<string, string> = {};
+      // Self-referencing ar + en + x-default — must match the page's HTML exactly.
+      const alternates: Record<string, string> = { ar: `${baseUrl}/tools/${slug}` };
       for (const l of locales) {
-        // Arabic stays undeclared on non-blog entries (known quirk, tracked separately).
         if (l === "") continue;
         alternates[l] = `${baseUrl}/${l}/tools/${slug}`;
       }
