@@ -312,6 +312,58 @@ export const finance: ToolSeoCluster = {
         },
 ],
     },
+    en: {
+      headings: [
+        {
+          h: "How to calculate net salary from basic salary",
+          p: [
+            "Net salary is gross income minus social insurance, income tax, and any other contributions or deductions. The rules and rates differ by country, but the order is the same: establish gross pay (basic salary plus subject allowances), deduct social insurance, apply the income-tax brackets, then subtract the remaining deductions.",
+            "The most common mistake is applying one tax rate to the entire salary. Income tax is progressive: each bracket has its own rate, and the effective rate is lower than the top bracket. A salary of 30,000 is therefore taxed well below 20%, not at 20% on the whole amount.",
+            "Pay is also affected by non-monthly items such as VAT on personal purchases, which appear in the annual payroll and tax return. Do not compare a monthly salary only against annual obligations.",
+          ],
+        },
+        {
+          h: "Salary calculation in Egypt, Saudi Arabia, and the UAE",
+          p: [
+            "Egypt: the employee's social-insurance share is about 11% of the insured wage, and income tax is progressive from 0% to 27.5% with an annual exemption for the first bracket. Health-insurance fees and labor tax on the pension are also deducted. Compare actual net pay, not the advertised figure, because part of the pension contribution is returned and part is not.",
+            "Saudi Arabia: the contract salary usually includes basic pay, a housing allowance of about 25% of basic pay, and other items. Social insurance (GOSI) is 9.75% for Saudi employees, with the employer paying 11.75%. Personal salaries are not subject to income tax inside Saudi Arabia, so net pay stays close to gross. An expatriate may still pay a financial fee for sponsorship transfer and residency renewal.",
+            "UAE: net pay is close to gross. The labor authority may charge fees for leaving work before the end of the contract, and end-of-service pay is added at the end. Housing and health insurance are handled according to the company's obligations and the employment contract. Because end-of-service pay is calculated on basic salary and housing allowance, the split between them matters.",
+          ],
+        },
+        {
+          h: "Salary components that are excluded from the calculation — and those included",
+          p: [
+            "Housing, transport, and meal allowances are often tax-exempt in Saudi Arabia and the UAE. In Egypt, treatment depends on the nature of the allowance and the text of the law. Travel, mission, secondment, and office allowances are often exempt when they are actual and within set limits.",
+            "End-of-service rewards, grants, and direct profit bonuses are added to annual income and handled under special rules. If the employer does not register your salary in social insurance, your employee contribution is smaller, but future benefits such as pension, unemployment insurance, and health insurance are also smaller. That trade-off is easy to miss.",
+            "The deduction of unpaid periods from wages also differs by employer. However good an offer looks, do not accept it before knowing the monthly deductions, what continues after the contract ends, and what is reduced on early resignation.",
+          ],
+        },
+        {
+          h: "Salary with allowances — what the contract shows and what reaches the bank",
+          p: [
+            "Salary with allowances separates basic pay and allowances (housing, transport, nature of work, mobile, and similar items) from the amount that reaches the bank. The correct calculation starts from gross pay, deducts social insurance and tax, and then produces net pay. Starting from net pay and adding allowances reverses the order and creates cumulative errors.",
+            "The difference between basic and gross pay is not cosmetic. Insurance and pensions are calculated on basic pay alone in many countries, while allowances complete the pension in other systems. The figure that matters for retirement is therefore the basic wage subject to contribution, not total income.",
+            "Watch the annual installments and tax treatment as well. Some allowances are exempt and some are subject. The tax authority looks at substance rather than labels: an amount paid for the same purpose may be taxable even if its name changes. An accurate calculation needs the contract's line items, not one total number.",
+          ],
+        },
+        {
+          h: "Salary after social insurance and other deductions",
+          p: [
+            "Salary after social-insurance deduction rests on three points: the subject base, the contribution rates shared between employee and employer, and the minimum and maximum pension limits in each country. Only your share is deducted from your salary; the employer's share is paid above your salary. Contributions may stop once the ceiling is reached.",
+            "Above the ceiling, net pay no longer falls as salary rises, which is noticeable at high salaries. The future pension is based on the average subject wage, not your last salary. That difference matters more than the monthly deduction.",
+            "Tax adds another effect. Progressive tax lowers the monthly base over the year, so the tax deduction rises as cumulative income rises and is likely highest before year-end. The last months of the year do not match the first.",
+          ],
+        },
+        {
+          h: "Retirement salary and social insurance",
+          p: [
+            "The retirement salary under social insurance is based on the contribution period and the subject wage, not on the last salary in the usual sense. The contribution period affects eligibility and the pension percentage, and the subject wage is an average over the contribution years, not one year. The biggest loss falls on someone who worked many years on a low subject wage.",
+            "Many systems add two rates: a basic rate for each year of service and an increase for wages above the average. A general calculator estimates from your years and average wage; the final figure is fixed in the official decision issued by the pension institution.",
+            "For early retirement, the early start affects the percentage under a separate formula in many systems. Calculate the effect on the monthly amount, not the total, and compare the monthly figure over a long life; the difference shrinks as service lengthens.",
+          ],
+        },
+      ],
+    },
   },
   "vat-calculator": {
     ar: {

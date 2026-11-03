@@ -317,7 +317,7 @@ export const islamic: ToolSeoCluster = {
           h: "Saudi Zakat platforms — what they do and what they don't",
           p: [
             "People search for a Saudi Zakat calculator because Saudi Arabia's national charity platform lets them calculate and donate in one place, with an official source for the transfer. The convenience is real: you can check your obligation and send the payment without arranging a middleman. The calculator on this page is separate from those platforms — it only does the arithmetic.",
-            "Local Zakat authorities in Kuwait, Saudi Arabia's Al-Ahsa region, and other Gulf markets serve the same role: they publish a method and collect payments. The differences between them are rarely in the 2.5% rate. They are in the details: whether the home you live in is included, whether all current debts are deducted, and which assets count as zakatable. Those details change the final amount, so follow the authority you trust.",
+            "Local Zakat authorities in Kuwait and other Gulf markets serve the same role: they publish a method and collect payments. The differences between them are rarely in the 2.5% rate. They are in the details: whether the home you live in is included, whether all current debts are deducted, and which assets count as zakatable. Those details change the final amount, so follow the authority you trust.",
             "A practical rule: if you use a Saudi calculator or any local body, do not copy its result literally when you live in another country. Copy the method instead. The arithmetic is the same; the real question is whether every asset you included is actually zakatable. Keep your own list, use one Nisab standard, and apply it consistently.",
           ],
         },
@@ -426,6 +426,56 @@ export const islamic: ToolSeoCluster = {
         },
 ],
     },
+    en: {
+      headings: [
+        {
+          h: "Today's Hijri date and its Gregorian equivalent",
+          p: [
+            "The Hijri year is a lunar year of 12 months and 354 or 355 days, about 11 days shorter than the Gregorian year. Lunar seasons such as Ramadan and Hajj therefore move back about 11 days each Gregorian year. This difference is the source of most confusion in converting dates between the two calendars.",
+            "The official Hijri calendar in Saudi Arabia is Umm al-Qura, a computational and observational calendar announced in advance and following the cycles of month starts. It may differ by a few days from astronomical calculations or from actual sighting in your country. Month starts usually differ by one or two days between countries, and rarely by three in consecutive months.",
+            "If the matter relates to worship — Arafah fasting, the end of iddah, or the term of a contract — follow the announcement of the religious authority in your country. Use the calculator for general conversion, planning, and drafting contracts.",
+          ],
+        },
+        {
+          h: "Converting Gregorian to Hijri and back by calculation",
+          p: [
+            "Calculation method: lunar year = Gregorian year − 622, then divide by 0.970229 to convert from Gregorian to Hijri. The common formula is H = (G − 622) ÷ 0.970229. Example: 2026 → (2026 − 622) ÷ 0.970229 ≈ 1447, the correct corresponding Hijri year.",
+            "The equation gives the year only, not the day. Our app therefore uses a daily conversion based on a reliable iterative basis, so you need no manual calculation or tables: enter the day, month, and year and press convert to get the Hijri day and month with the Arabic month name.",
+            "Manual calculation goes wrong when it relies on the year alone, because the Hijri year begins after the middle of the Gregorian year (Muharram usually falls in June or July). Writing only one Hijri year can therefore produce a date a full year away.",
+          ],
+        },
+        {
+          h: "Hijri and Gregorian month names in Arabic",
+          p: [
+            "The Hijri months in order are: Muharram, Safar, Rabi' al-Awwal, Rabi' al-Thani, Jumada al-Awwal, Jumada al-Akhirah, Rajab, Sha'ban, Ramadan, Shawwal, Dhu al-Qi'dah, and Dhu al-Hijjah. Gregorian months in Arabic are sometimes written with Levantine names (Kānūn al-Thānī, Shubāṭ, Ādhār, Nīsān, Ayyār, Ḥazīrān, Tammūz, Āb, Aylūl, Tishrīn al-Awwal, Tishrīn al-Thānī, Kānūn al-Awwal) and sometimes with Latinized names (Janāyir, Fibrāyir, Mārs, Abrīl, Māyū, Yūnyū, Yūlyū, Aghusṭus, Sibtambir, Uktūbir, Nūfambir, Dīsambir).",
+            "Knowing both names matters in transactions. Official contracts in Egypt use the Latinized Gregorian month, the Levant and Maghreb use Levantine and French names, and Saudi documents use both Hijri and Gregorian dates. Confirm the corresponding name when drafting any official paper.",
+          ],
+        },
+        {
+          h: "Hijri-to-Gregorian conversion with Umm al-Qura and the official calendar",
+          p: [
+            "Hijri-to-Gregorian conversion with Umm al-Qura means using the calculation rule followed by the Umm al-Qura commission in Mecca. It is based on sighting within the calendar's limits and an astronomical equation criterion, not on field visual sighting alone. The Hijri calendar is not one universal calendar: there is a conventional and customary calendar as well as a sighting-based one.",
+            "You may therefore find a one- or two-day difference between two Hijri calendars for the same Gregorian date. This is not a methodological error: the final authority is the country's adoption. Saudi Arabia adopts Umm al-Qura, which is based on the sun, the moon, and Mecca; Egypt has its own council; and each authority issues its official calendar.",
+            "For an official conversion — a contract date, birth date, leave duration, or worship date — use three elements: the calendar of the institution that will receive the document, the time of the event rather than the time of inquiry, and the gap between two days in border cases. An accurate calculator needs the calendar used to be identified, not hidden behind one number.",
+          ],
+        },
+        {
+          h: "Hijri-to-Gregorian conversion with the zodiac sign",
+          p: [
+            "A request to convert a Hijri date to Gregorian with the zodiac sign combines two different calculations: a precise calendar conversion and a zodiac calculation based on the Gregorian calendar alone. The zodiac is determined by fixed Gregorian boundaries (March onward), and there is no Hijri zodiac, so the Hijri date must first be converted and the sign extracted from the result.",
+            "Note also that the common solar zodiac boundaries have shifted from their original astronomical positions because of the precession of the equinoxes, and the difference reaches about three weeks in some signs. Someone using the moving astronomical definition may find a different sign. This is a practical point, and the error is not in the calculation but in the definition used.",
+            "The request may also be a way to learn age quickly: convert the date, then subtract it from today's date. For lunar age, do not use ordinary subtraction; convert each date to Gregorian and then calculate, so you get the real age difference rather than a calendar difference.",
+          ],
+        },
+        {
+          h: "Umm al-Qura Hijri-to-Gregorian conversion — the difference from astronomical calculation",
+          p: [
+            "Umm al-Qura Hijri-to-Gregorian conversion relies on crescent sighting in Saudi Arabia, not on abstract astronomical calculation. It can therefore differ by a full day from other calendars such as the Ja'fari calendar or the computational calendar.",
+            "This one-day difference matters to anyone converting contract dates, inheritance dates, and official bookings inside Saudi Arabia, because Umm al-Qura is the legally adopted calendar there.",
+          ],
+        },
+      ],
+    },
   },
 
   "inheritance-calculator": {
@@ -530,6 +580,58 @@ export const islamic: ToolSeoCluster = {
             "نعم، الترتيب شرعًا: نفقات التجهيز ثم الديون ثم الوصية (في حدود الثلث) ثم القسمة على الورثة. الحساب بعد الديون والوصية يغيّر الأنصبة فعليًا لأنه يقلل التركة القابلة للتقسيم.",
         },
 ],
+    },
+    en: {
+      headings: [
+        {
+          h: "Basics of inheritance distribution in Islamic law",
+          p: [
+            "Inheritance shares fall into two groups: holders of fixed Quranic shares (husband, wife, father, mother, grandmother, daughter, son's daughter, sister, maternal brother) and residuaries who take the remainder after fixed shares (son, son's son, full brother, uncle). The estate is not divided before funeral expenses, debts, and a will within one-third are settled.",
+            "This order must not be ignored. Many disputes begin when heirs divide property or money directly without paying a debt or executing a will. The division is then religiously invalid even if the arithmetic is correct.",
+            "The calculator handles common cases: husband or wife, father and mother, sons and daughters, full and maternal siblings. It shows each heir's percentage and amount in pounds or riyals according to the value entered.",
+          ],
+        },
+        {
+          h: "Steps for calculating the estate division among heirs",
+          p: [
+            "First, determine the net estate: all money, property, crops, and cars after deducting debts, funeral costs, and the executed will. Second, enter the number of sons and daughters, the spouse's status, the parents' status, and the siblings. Third, read each heir's result with an explanation of whether the share is fixed or residuary.",
+            "Worked example: a wife, a son, and a daughter, with a net estate of 300,000 pounds. The wife takes the eighth, 37,500. The remaining 262,500 goes to the children, with the male receiving twice the female: the daughter gets 87,500 and the son 175,000. If the heirs are a father and a son, the father takes the sixth and the son the remainder; the presence of children blocks siblings.",
+            "If there is no descendant, the calculation changes: the mother takes the third instead of the sixth, and the husband takes the half instead of the quarter. These differences are among the most common manual errors, so the calculator shows the percentage and share for each case.",
+          ],
+        },
+        {
+          h: "Cases of Awl, Radd, and Hajb",
+          p: [
+            "Awl occurs when the total fixed shares exceed the base of the estate, so every heir's share is reduced proportionally. For example, a husband, a full sister, and a maternal sister can exceed a base of 6, which is raised to 9 or more and all shares are reduced. Radd returns a remainder after fixed shares to the fixed-share holders in proportion to their shares when there is no residuary, except for the husband and wife.",
+            "Hajb has four types: deprivation, such as a son blocking a son's son and siblings; reduction, such as the mother moving from the third to the sixth when there is a descendant or several siblings; blocking by person; and blocking by attribute, such as intentional killing, difference of religion, or slavery. The calculator handles the most common cases; complex cases need a mufti or a judge.",
+            "The guiding rules are: the nearer heir blocks the farther one; a descendant (son or daughter) blocks siblings; and a son blocks distant residuaries.",
+          ],
+        },
+        {
+          h: "Practical tips before distributing the estate",
+          p: [
+            "Do not distribute property or money before the entire estate is inventoried, and do not sell anything before a reliable valuation. When heirs share an interest in property or shares, agreeing on a financial adviser or an official property division is much cheaper than litigation.",
+            "Some debts may be unknown, such as a bank installment, rent, a business partnership, or a trust paper. Announce them so the heirs can inventory them. Funeral costs and debts are paid before division. A will is not valid for an heir and cannot exceed one-third of the estate.",
+            "The calculator is a preliminary estimate, not a substitute for a religious or judicial ruling. Complex cases — a grandfather with siblings, distant kindred, a missing person, pregnancy, or ambiguous sex — should go to a specialized mufti or the Sharia court.",
+          ],
+        },
+        {
+          h: "Ministry of Justice inheritance calculators and official sources",
+          p: [
+            "A Ministry of Justice inheritance calculator in any Arab country uses an automated application of the Fara'id rules. It is useful for the general base, but it does not issue a final Sharia division. The actual case depends on facts the calculator does not receive: proof of lineage and birth, an ongoing pregnancy, a missing person, wills proven in official records, and debts that do not appear in the initial calculation.",
+            "Use the calculator for guidance, not for a final judgment. Account for the missing person and the will shares, then review the matter with the Sharia authority or the waqf supervisor in disputed cases. The need for an official source is not about the arithmetic; it is about the number that comes from the judge's chamber.",
+            "Accuracy depends on the order of execution: debts before distribution, then the will, then inheritance. The first error is to divide the gross estate and subtract debts and the will at the end. That changes every share, because blocking and estimation are built on what actually remains.",
+          ],
+        },
+        {
+          h: "Saudi, Sharia, and Egyptian inheritance calculators",
+          p: [
+            "The difference between the Saudi inheritance calculator and others is that Saudi division follows the Sharia system in general, and the fixed shares themselves do not differ — the original rules are the same in the references. What differs is the procedure for proving death, inventorying the estate, and guardianship over minors. That is the field of official bodies, not the calculator.",
+            "The Egyptian inheritance calculator works within a legal system that combines Egyptian law with the Fara'id rules, such as the customary rule of the obligatory will for a child who died before his father within certain limits. These details appear in complex family cases, and the calculator may not give them a final output.",
+            "The summary is always the same: a Sharia inheritance calculator gives the general picture of the shares, and the file then needs review. Do not send the calculator result as it is to a judicial body. Use it to estimate shares and negotiate a settlement, then make official documentation the reference for delivery.",
+          ],
+        },
+      ],
     },
   },
   "umrah-calculator": {

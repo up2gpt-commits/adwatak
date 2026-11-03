@@ -227,6 +227,61 @@ export const health: ToolSeoCluster = {
         },
 ],
     },
+    en: {
+      headings: [
+        {
+          h: "How to calculate BMI and what the result means",
+          p: [
+            "BMI = weight in kilograms ÷ (height in meters)². Example: 70 kg and 1.70 m → 70 ÷ 2.89 = 24.2. The result is one number that describes an adult's weight status, because it compares weight with height and allows different people to be compared on one scale.",
+            "The index measures the statistical risk associated with weight. Above the healthy range, the likelihood of type 2 diabetes, high blood pressure, and heart disease rises. Below it, the risks of malnutrition and osteoporosis rise. It is not a diagnosis, and it does not measure where fat is stored or the percentage of muscle, as the following sections explain.",
+          ],
+        },
+        {
+          h: "BMI classification table according to the World Health Organization",
+          p: [
+            "The accepted classification is: below 18.5 = underweight; 18.5 to 24.9 = normal weight; 25 to 29.9 = overweight; 30 to 34.9 = class I obesity; 35 to 39.9 = class II obesity; 40 and above = class III severe obesity.",
+            "For Asian populations, the World Health Organization uses different limits: overweight is 23 to 24.9, and obesity is 25 and above. Asian bodies show diabetes and lipid complications at a lower BMI than European bodies, so some Arab references use 23 as the upper normal limit.",
+          ],
+        },
+        {
+          h: "Ministry of Health BMI calculation and special cases",
+          p: [
+            "Health ministries in the region use the same equation on their platforms and in primary clinics because it is a quick screening tool that needs no cost or equipment. It is used for screening only. Any index outside the range is followed by additional measurements: waist circumference, body-fat percentage, and tests such as fasting blood sugar and a full lipid profile.",
+            "The equation does not fit everyone as it stands: athletes and people with high muscle mass (the index overestimates fat because muscle is heavier than fat), people with edema or ascites, pregnant women, and children and adolescents, who are assessed with growth curves and age-and-sex comparisons rather than the adult equation.",
+          ],
+        },
+        {
+          h: "BMI for men, women, and older adults",
+          p: [
+            "The equation is the same for both sexes, but the interpretation differs. Women have a slightly higher normal fat percentage than men at the same BMI. Older adults lose muscle mass with age, so the index can hide increasing abdominal fat at the same number. From age 65, a range of 23 to 28 is preferred, with waist circumference and physical strength also tracked.",
+            "For children aged 2 to 19, adult limits are never used. The same result is calculated and then compared with age percentiles: normal is between the 5th and 85th percentile, overweight is above the 85th, and obesity is above the 95th.",
+          ],
+        },
+        {
+          h: "What BMI does not measure",
+          p: [
+            "BMI does not tell you where fat is stored. Visceral fat around the organs is more dangerous than fat on the hips and thighs even at the same index, so waist circumference is added: high risk is above 102 cm for men and 88 cm for women, while the Arab population uses stricter limits of 94 cm for men and 80 cm for women.",
+            "Add the waist-to-height ratio: the ideal is below 0.5, meaning your waist should be less than half your height. Add body-fat percentage if a reliable measuring device is available. BMI, waist circumference, and body-fat percentage together give a correct picture; one of them alone is not enough.",
+          ],
+        },
+        {
+          h: "BMI calculator software — and what the number does not tell you",
+          p: [
+            "A BMI calculator gives one quick result, but its meaning is limited. The equation divides weight by height squared only; it knows nothing about fat percentage, fat distribution, or muscle mass. A bodybuilder can be classified as overweight while in excellent health, and a thin person can have high visceral fat.",
+            "Because the number alone is not enough, add one simple measurement: waist circumference. The figure that actually raises risk is 94 cm for men and 80 cm for women and above, because it points to internal fat around the organs, which is more dangerous than subcutaneous fat that does not show in body shape.",
+            "If you use the software to track a child or adolescent, the reference values are completely different. Under 18, the result is read on growth curves by age and sex (percentiles), not on adult classifications. A BMI of 22 for a 10-year-old does not mean the same as it does for a 40-year-old man.",
+          ],
+        },
+        {
+          h: "BMI for men — why it differs from women",
+          p: [
+            "BMI for men gives a higher number than for women at the same fat percentage because body composition differs. Men usually have more muscle mass and denser bones; women have more essential fat because of hormonal structure and reproductive function. The expected healthy reference for men is therefore slightly higher, near the middle of the normal range.",
+            "Do not compare your number with your partner's or a friend's. Compare it abstractly with the range: below 18.5 is underweight, 18.5 to 24.9 is normal, 25 to 29.9 is overweight, and 30 and above is obesity with its levels. The limits are the same for both sexes, but the ideal healthy limits differ slightly.",
+            "For men in training, BMI moves more slowly than fat. A gain of pure muscle can raise the number and look like regression, while fat loss can lower muscle more than fat. Track waist circumference and upper-body measurements together; they are more truthful than one number.",
+          ],
+        },
+      ],
+    },
   },
 
   "ideal-weight": {
