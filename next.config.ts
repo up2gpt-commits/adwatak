@@ -42,8 +42,8 @@ const nextConfig: NextConfig = {
       { source: "/fr/tools/islamic-finance", destination: "/en/category/islamic", statusCode: 301 },
       { source: "/tr/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
       { source: "/fr/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
-      { source: "/tr/tools/timer", destination: "/en", statusCode: 301 },
-      { source: "/fr/tools/timer", destination: "/en", statusCode: 301 },
+      { source: "/tr/tools/timer", destination: "/en/tools/stopwatch", statusCode: 301 },
+      { source: "/fr/tools/timer", destination: "/en/tools/stopwatch", statusCode: 301 },
       { source: "/tr/tools", destination: "/en", statusCode: 301 },
       { source: "/fr/tools", destination: "/en", statusCode: 301 },
       // Turkish-only blog posts (no /en/blog/<same-slug> page exists).
