@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
       { source: "/id/tools/hijri-date", destination: "/en/tools/hijri-converter", statusCode: 301 },
       { source: "/id/tools/islamic-finance", destination: "/en/category/islamic", statusCode: 301 },
       { source: "/id/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
-      { source: "/id/tools/timer", destination: "/en", statusCode: 301 },
+      { source: "/id/tools/timer", destination: "/en/tools/stopwatch", statusCode: 301 },
       { source: "/id/tools", destination: "/en/tools", statusCode: 301 },
       // Indonesian-only blog posts: the /en/blog/<same-slug> page does not exist,
       // so send each to its closest English article instead of landing on a 404.
