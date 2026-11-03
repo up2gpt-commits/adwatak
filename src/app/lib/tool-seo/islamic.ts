@@ -303,6 +303,26 @@ export const islamic: ToolSeoCluster = {
         },
 ],
     },
+    en: {
+      headings: [
+        {
+          h: "Why gold and silver Zakat differs from cash Zakat",
+          p: [
+            "Gold and silver are calculated by weight, not by the price tag on a piece of jewelry. Zakat is due on the gold itself, so the 24K pure weight is the reference: one gram of 21K gold equals 0.875 grams of 24K gold. Convert each item to its pure equivalent before comparing it with the Nisab. The craftsmanship premium is not part of the Zakat base, and jewelry kept for daily wear is treated differently from jewelry kept as savings by many jurists.",
+            "Cash works differently. Count it at face value in the currency you hold, then add savings, gold, silver, stocks held for sale, and debts you expect to be repaid. Subtract immediate debts, compare the total with the Nisab, and pay 2.5% if it reaches the threshold. The Nisab in currency is the value of 85g of gold or 595g of silver. Many scholars today use the gold standard because it is higher and therefore safer for the poor; others use silver because its lower threshold brings more people into Zakat. Pick one standard and apply it consistently.",
+            "Use one price date consistently: the gram price on the day Zakat is due, not the day you happen to calculate. If you are paying a past year's Zakat, use the price on the original due date. If you are calculating this year's obligation early, use the price on your chosen Zakat date. Mixing dates is the most common reason two calculators give different numbers.",
+          ],
+        },
+        {
+          h: "Saudi Zakat platforms — what they do and what they don't",
+          p: [
+            "People search for a Saudi Zakat calculator because Saudi Arabia's national charity platform lets them calculate and donate in one place, with an official source for the transfer. The convenience is real: you can check your obligation and send the payment without arranging a middleman. The calculator on this page is separate from those platforms — it only does the arithmetic.",
+            "Local Zakat authorities in Kuwait, Saudi Arabia's Al-Ahsa region, and other Gulf markets serve the same role: they publish a method and collect payments. The differences between them are rarely in the 2.5% rate. They are in the details: whether the home you live in is included, whether all current debts are deducted, and which assets count as zakatable. Those details change the final amount, so follow the authority you trust.",
+            "A practical rule: if you use a Saudi calculator or any local body, do not copy its result literally when you live in another country. Copy the method instead. The arithmetic is the same; the real question is whether every asset you included is actually zakatable. Keep your own list, use one Nisab standard, and apply it consistently.",
+          ],
+        },
+      ],
+    },
   },
 
   "hijri-converter": {

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: "Adwatak — Free Online Tools",
     template: "%s — Adwatak",
   },
-  description: "Free online tools for everyone — calculators, converters, generators, and more. No signup required. 80+ tools available.",
+  description: "Free online tools for everyone — calculators, converters, generators, and more. No signup required. 91 tools available.",
   keywords: ["tools", "calculators", "converters", "generators", "free tools", "online tools"],
   metadataBase: new URL(baseUrl),
   alternates: {
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Adwatak",
-    title: "Adwatak — 80+ Free Online Tools",
-    description: "Adwatak is the #1 free online tools platform. 80+ tools: calculators, converters, QR generators, PDF tools, text tools, image tools, Islamic tools, and AI tools. 100% free, no signup.",
+    title: "Adwatak — 91 Free Online Tools",
+    description: "Adwatak is the #1 free online tools platform. 91 tools: calculators, converters, QR generators, PDF tools, text tools, image tools, Islamic tools, and AI tools. 100% free, no signup.",
     url: `${baseUrl}/en`,
     images: [
       {
         url: `${baseUrl}/og-en.png`,
         width: 1200,
         height: 630,
-        alt: "Adwatak — 80+ Free Online Tools",
+        alt: "Adwatak — 91 Free Online Tools",
       },
     ],
   },
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@adawatak",
     creator: "@adawatak",
-    title: "Adwatak — 80+ Free Online Tools",
-    description: "Adwatak: 80+ free online tools. Calculators, converters, generators, PDF, text, image & Islamic tools. No signup. Free forever.",
+    title: "Adwatak — 91 Free Online Tools",
+    description: "Adwatak: 91 free online tools. Calculators, converters, generators, PDF, text, image & Islamic tools. No signup. Free forever.",
     images: [`${baseUrl}/og-en.png`],
   },
 };
@@ -80,7 +80,7 @@ export default async function EnLayout({ children }: { children: React.ReactNode
                 <span>Adwatak</span>
               </div>
               <p className="footer-desc">
-                Free online tools platform with 80+ calculators, converters, generators, and utilities — all running in your browser. No signup, no uploads, no tracking.
+                Free online tools platform with 91 free tools — calculators, converters, generators, and utilities — all running in your browser. No signup, no uploads, no tracking.
               </p>
               <div className="footer-social">
                 <a href="https://twitter.com/adawatak" target="_blank" rel="noopener noreferrer" title="X Twitter">

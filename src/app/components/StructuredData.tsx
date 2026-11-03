@@ -191,11 +191,14 @@ export function aggregateRatingSchema(
 // CRITICAL for GEO: AI engines pull FAQ answers directly
 // ══════════════════════════════════════════
 
-export function faqSchema(questions: { question: string; answer: string }[]) {
+export function faqSchema(
+  questions: { question: string; answer: string }[],
+  limit: number = 15
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: questions.slice(0, 15).map((q) => ({
+    mainEntity: questions.slice(0, limit).map((q) => ({
       "@type": "Question",
       name: q.question,
       acceptedAnswer: {

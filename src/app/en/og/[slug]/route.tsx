@@ -11,7 +11,7 @@ export async function GET(
   const tool = TOOLS_META[slug];
 
   const nameEn = tool?.nameEn || "Adwatak";
-  const descEn = tool?.descEn || "80+ free online tools";
+  const descEn = tool?.descEn || "91 free online tools";
   const icon = getToolIcon(slug);
 
   return new ImageResponse(
