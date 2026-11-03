@@ -3,11 +3,24 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // ── Retired locale (phase 1): Indonesian → English ──────────────
+      // /id/** keeps its indexed signal via a permanent 301 instead of a 404.
+      // The src/app/id tree stays in place as a rollback safety net; these
+      // rules must come FIRST so no /id chain (e.g. /id/tool/x → /id/tools/x)
+      // fires ahead of them.
+      { source: "/id", destination: "/en", statusCode: 301 },
+      { source: "/id/tool/:slug*", destination: "/en/tools/:slug*", statusCode: 301 },
+      { source: "/id/tools/hijri-date", destination: "/en/tools/hijri-converter", statusCode: 301 },
+      { source: "/id/tools/islamic-finance", destination: "/en/category/islamic", statusCode: 301 },
+      { source: "/id/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
+      { source: "/id/tools/timer", destination: "/en", statusCode: 301 },
+      { source: "/id/tools", destination: "/en", statusCode: 301 },
+      { source: "/id/:path*", destination: "/en/:path*", statusCode: 301 },
+
       // ── Singular /tool/* → plural /tools/* (catch SEO 404s from external links) ──
       { source: "/tool/:slug*", destination: "/tools/:slug*", permanent: true },
       { source: "/en/tool/:slug*", destination: "/en/tools/:slug*", permanent: true },
       { source: "/tr/tool/:slug*", destination: "/tr/tools/:slug*", permanent: true },
-      { source: "/id/tool/:slug*", destination: "/id/tools/:slug*", permanent: true },
       { source: "/fr/tool/:slug*", destination: "/fr/tools/:slug*", permanent: true },
 
       // ── Explicit /ar/* paths → root (Arabic is the default locale, no prefix) ──
@@ -24,32 +37,27 @@ const nextConfig: NextConfig = {
       { source: "/tools/hijri-date", destination: "/tools/hijri-converter", permanent: true },
       { source: "/en/tools/hijri-date", destination: "/en/tools/hijri-converter", permanent: true },
       { source: "/tr/tools/hijri-date", destination: "/tr/tools/hijri-converter", permanent: true },
-      { source: "/id/tools/hijri-date", destination: "/id/tools/hijri-converter", permanent: true },
       { source: "/fr/tools/hijri-date", destination: "/fr/tools/hijri-converter", permanent: true },
 
       { source: "/tools/islamic-finance", destination: "/category/islamic", permanent: true },
       { source: "/en/tools/islamic-finance", destination: "/en/category/islamic", permanent: true },
       { source: "/tr/tools/islamic-finance", destination: "/tr/category/islamic", permanent: true },
-      { source: "/id/tools/islamic-finance", destination: "/id/category/islamic", permanent: true },
       { source: "/fr/tools/islamic-finance", destination: "/fr/category/islamic", permanent: true },
 
       { source: "/tools/investment-calcul", destination: "/tools/compound-interest", permanent: true },
       { source: "/en/tools/investment-calcul", destination: "/en/tools/compound-interest", permanent: true },
       { source: "/tr/tools/investment-calcul", destination: "/tr/tools/compound-interest", permanent: true },
-      { source: "/id/tools/investment-calcul", destination: "/id/tools/compound-interest", permanent: true },
       { source: "/fr/tools/investment-calcul", destination: "/fr/tools/compound-interest", permanent: true },
 
       { source: "/tools/timer", destination: "/", permanent: true },
       { source: "/en/tools/timer", destination: "/en", permanent: true },
       { source: "/tr/tools/timer", destination: "/tr", permanent: true },
-      { source: "/id/tools/timer", destination: "/id", permanent: true },
       { source: "/fr/tools/timer", destination: "/fr", permanent: true },
 
       // ── Missing /tools index pages → locale home (homepage lists all tools) ──
       { source: "/tools", destination: "/", permanent: true },
       { source: "/en/tools", destination: "/en", permanent: true },
       { source: "/tr/tools", destination: "/tr", permanent: true },
-      { source: "/id/tools", destination: "/id", permanent: true },
       { source: "/fr/tools", destination: "/fr", permanent: true },
 
       // ── Blog slug redirects: AR slugs that differ from EN slugs ──

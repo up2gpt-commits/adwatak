@@ -7,7 +7,6 @@ export const metadata: Metadata = {
       "ar": "https://adwatak.cloud/category/text",
       "fr": "https://adwatak.cloud/fr/category/text",
       "tr": "https://adwatak.cloud/tr/category/text",
-      "id": "https://adwatak.cloud/id/category/text",
       "x-default": "https://adwatak.cloud/category/text"
     },
   },

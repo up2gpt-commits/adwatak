@@ -10,7 +10,6 @@ const LANGUAGES = [
   { code: "ar", label: "عربي", labelEn: "Arabic", flag: "🇸🇦", home: "/", homeLabel: "الرئيسية" },
   { code: "en", label: "English", labelEn: "English", flag: "🇬🇧", home: "/en", homeLabel: "Home" },
   { code: "tr", label: "Türkçe", labelEn: "Turkish", flag: "🇹🇷", home: "/tr", homeLabel: "Ana Sayfa" },
-  { code: "id", label: "Bahasa Indonesia", labelEn: "Indonesian", flag: "🇮🇩", home: "/id", homeLabel: "Beranda" },
   { code: "fr", label: "Français", labelEn: "French", flag: "🇫🇷", home: "/fr", homeLabel: "Accueil" },
 ];
 

@@ -14,7 +14,6 @@ export const metadata: Metadata = {
       "ar": "https://adwatak.cloud",
       "en": "https://adwatak.cloud/en",
       "tr": "https://adwatak.cloud/tr",
-      "id": "https://adwatak.cloud/id",
       "fr": "https://adwatak.cloud/fr",
       "x-default": "https://adwatak.cloud",
     },

@@ -7,7 +7,6 @@ export const metadata: Metadata = {
         "ar": "https://adwatak.cloud/category/calculators",
         "en": "https://adwatak.cloud/en/category/calculators",
         "tr": "https://adwatak.cloud/tr/category/calculators",
-        "id": "https://adwatak.cloud/id/category/calculators",
         "fr": "https://adwatak.cloud/fr/category/calculators",
         "x-default": "https://adwatak.cloud/category/calculators"
       },

@@ -7,7 +7,6 @@ export const metadata = {
       "ar": "https://adwatak.cloud/privacy",
       "en": "https://adwatak.cloud/en/privacy",
       "tr": "https://adwatak.cloud/tr/privacy",
-      "id": "https://adwatak.cloud/id/privacy",
       "fr": "https://adwatak.cloud/fr/privacy",
       "x-default": "https://adwatak.cloud/privacy"
     },

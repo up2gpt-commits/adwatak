@@ -55,8 +55,11 @@ for (const [slug, langMap] of [
   }
 }
 
+// Indonesian (/id) is retired — unknown or retired codes fall back to Arabic.
+const ACTIVE_LANGS = ["ar", "en", "tr", "fr"] as const;
+
 function normalizeLang(lang?: string): SeoLang {
-  return (["ar", "en", "tr", "id", "fr"] as const).includes(lang as SeoLang)
+  return (ACTIVE_LANGS as readonly string[]).includes(lang ?? "")
     ? (lang as SeoLang)
     : "ar";
 }

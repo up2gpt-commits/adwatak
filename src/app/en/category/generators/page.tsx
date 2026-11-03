@@ -7,7 +7,6 @@ export const metadata: Metadata = {
       "ar": "https://adwatak.cloud/category/generators",
       "en": "https://adwatak.cloud/en/category/generators",
       "tr": "https://adwatak.cloud/tr/category/generators",
-      "id": "https://adwatak.cloud/id/category/generators",
       "x-default": "https://adwatak.cloud/category/generators"
     },
   },

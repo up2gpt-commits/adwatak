@@ -95,7 +95,6 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
         ar: `https://adwatak.cloud/tools/${slug}`,
         en: `https://adwatak.cloud/en/tools/${slug}`,
         tr: `https://adwatak.cloud/tr/tools/${slug}`,
-        id: `https://adwatak.cloud/id/tools/${slug}`,
         fr: `https://adwatak.cloud/fr/tools/${slug}`,
         "x-default": `https://adwatak.cloud/tools/${slug}`,
       },
