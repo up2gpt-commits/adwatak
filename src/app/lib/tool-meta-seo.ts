@@ -94,7 +94,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
       languages: {
         ar: `https://adwatak.cloud/tools/${slug}`,
         en: `https://adwatak.cloud/en/tools/${slug}`,
-        "x-default": `https://adwatak.cloud/tools/${slug}`,
+        "x-default": `https://adwatak.cloud/en/tools/${slug}`,
       },
     },
     openGraph: {

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     languages: {
       "ar": baseUrl,
       "en": `${baseUrl}/en`,
-      "x-default": baseUrl,
+      "x-default": `${baseUrl}/en`,
     },
   },
   openGraph: {

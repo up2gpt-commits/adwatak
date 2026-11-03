@@ -12,12 +12,18 @@ then `/en`), ~90 tools, ~330 sitemap URLs. Brand name in copy is **«أدوات�
 > **Retired locales (2026-11): `/tr`, `/fr`, `/id`.** They are no longer active locales. Every URL under those
 > prefixes returns a permanent **301 to the matching `/en/...` URL** (see `next.config.ts`). The sitemap and all
 > hreflang sets list **only `ar` + `en`**. The `src/app/{tr,fr,id}` trees are kept only as a rollback window — do not
-> add content, routes or metadata there, and do not remove the redirects. The locale-detection arrays in
-> `src/proxy.ts` are frozen (see non-negotiable #1) and still mention the old codes; that is intentional.
+> add content, routes or metadata there, and do not remove the redirects. In `src/proxy.ts` the retired codes are
+> gone from `LOCALES`, and every `COUNTRY_LOCALE` entry that used to point at one of them now maps to `"en"`
+> (see non-negotiable #1).
 
 ## Non-negotiables
 
-1. **Never touch the locale-detection logic in `src/proxy.ts`.** It is load-bearing for routing/hreflang. Everything else is fair game.
+1. **Never change the locale-detection LOGIC in `src/proxy.ts`** — `detectFromAcceptLanguage`, `detectFromGeo`, the
+   entry-page condition, and cookie handling. It is load-bearing for routing/hreflang. Everything else is fair game.
+   **`LOCALES` membership and `COUNTRY_LOCALE` values are DATA, not logic**, and may be updated when a locale is
+   retired. **Change the two together:** `detectFromAcceptLanguage` matches against `LOCALES`, and `detectFromGeo`
+   reads `COUNTRY_LOCALE` — leaving either stale can still emit a retired code. That exact mismatch is why a
+   Turkish visitor kept landing on `/tr` after retirement.
 2. **Deploy only with `python3 scripts/vdeploy.py`** (build + prod deploy from the working tree). `git push` is broken (401).
    Use `python3 scripts/vdeploy.py --skip-build` only if `npx next build` already succeeded in this same session.
 

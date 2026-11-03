@@ -18,7 +18,7 @@ import { auth } from "@/auth";
 
 // ── Constants ────────────────────────────────────────────────────
 
-const LOCALES = ["ar", "en", "tr", "id", "fr"] as const;
+const LOCALES = ["ar", "en"] as const;
 type Locale = (typeof LOCALES)[number];
 const DEFAULT_LOCALE: Locale = "ar";
 
@@ -30,19 +30,19 @@ const ARABIC_COUNTRIES = new Set([
 
 /** Country → locale mapping (non-Arabic overrides) */
 const COUNTRY_LOCALE: Record<string, Locale> = {
-  TR: "tr",
-  ID: "id",
-  FR: "fr",
-  SN: "fr",
-  ML: "fr",
-  NE: "fr",
-  CI: "fr",
-  GN: "fr",
-  BF: "fr",
-  BJ: "fr",
-  TG: "fr",
-  CD: "fr",
-  CM: "fr",
+  TR: "en",
+  ID: "en",
+  FR: "en",
+  SN: "en",
+  ML: "en",
+  NE: "en",
+  CI: "en",
+  GN: "en",
+  BF: "en",
+  BJ: "en",
+  TG: "en",
+  CD: "en",
+  CM: "en",
 };
 
 const COOKIE_NAME = "lang";
