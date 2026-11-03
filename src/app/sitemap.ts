@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const locales = ["", "en"] as const;
 
   const staticPaths = [
-    "", "/about", "/privacy", "/terms", "/contact", "/blog",
+    "", "/about", "/privacy", "/terms", "/contact", "/blog", "/tools",
   ];
 
   const categoryPaths = [

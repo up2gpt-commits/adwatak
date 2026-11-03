@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
       { source: "/id/tools/islamic-finance", destination: "/en/category/islamic", statusCode: 301 },
       { source: "/id/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
       { source: "/id/tools/timer", destination: "/en", statusCode: 301 },
-      { source: "/id/tools", destination: "/en", statusCode: 301 },
+      { source: "/id/tools", destination: "/en/tools", statusCode: 301 },
       // Indonesian-only blog posts: the /en/blog/<same-slug> page does not exist,
       // so send each to its closest English article instead of landing on a 404.
       { source: "/id/blog/apa-itu-adwatak", destination: "/en/about", statusCode: 301 },
@@ -44,8 +44,8 @@ const nextConfig: NextConfig = {
       { source: "/fr/tools/investment-calcul", destination: "/en/tools/compound-interest", statusCode: 301 },
       { source: "/tr/tools/timer", destination: "/en/tools/stopwatch", statusCode: 301 },
       { source: "/fr/tools/timer", destination: "/en/tools/stopwatch", statusCode: 301 },
-      { source: "/tr/tools", destination: "/en", statusCode: 301 },
-      { source: "/fr/tools", destination: "/en", statusCode: 301 },
+      { source: "/tr/tools", destination: "/en/tools", statusCode: 301 },
+      { source: "/fr/tools", destination: "/en/tools", statusCode: 301 },
       // Turkish-only blog posts (no /en/blog/<same-slug> page exists).
       { source: "/tr/blog/adwatak-nedir-2026", destination: "/en/about", statusCode: 301 },
       { source: "/tr/blog/dijital-tesbih-rehberi-2026", destination: "/en/blog/digital-tasbeeh-guide-2026", statusCode: 301 },
@@ -90,9 +90,7 @@ const nextConfig: NextConfig = {
       { source: "/tools/timer", destination: "/", permanent: true },
       { source: "/en/tools/timer", destination: "/en", permanent: true },
 
-      // ── Missing /tools index pages → locale home (homepage lists all tools) ──
-      { source: "/tools", destination: "/", permanent: true },
-      { source: "/en/tools", destination: "/en", permanent: true },
+      // /tools and /en/tools are real hub pages now — no redirects here.
 
       // ── Blog slug redirects: AR slugs that differ from EN slugs ──
       // REMOVED 2026-08-04: these slugs exist as REAL Arabic posts in blog.ts,

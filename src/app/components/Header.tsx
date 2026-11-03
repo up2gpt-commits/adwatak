@@ -14,26 +14,22 @@ const LANGUAGES = [
 // Category labels per language (same category keys for all)
 const CATEGORY_LABELS: Record<string, { key: string; label: string }[]> = {
   ar: [
-    { key: "financial", label: "حاسبات مالية" },
-    { key: "text", label: "أدوات نصية" },
-    { key: "image", label: "أدوات الصور" },
-    { key: "pdf", label: "أدوات PDF" },
+    { key: "calculators", label: "حاسبات مالية" },
     { key: "converters", label: "محولات" },
-    { key: "generators", label: "مولدات" },
+    { key: "daily", label: "أدوات يومية" },
     { key: "dev", label: "تطوير ويب" },
+    { key: "generators", label: "مولدات" },
     { key: "islamic", label: "أدوات إسلامية" },
-    { key: "daily", label: "أخرى" },
+    { key: "text", label: "أدوات نصية" },
   ],
   en: [
-    { key: "financial", label: "Financial" },
-    { key: "text", label: "Text Tools" },
-    { key: "image", label: "Image Tools" },
-    { key: "pdf", label: "PDF Tools" },
+    { key: "calculators", label: "Calculators" },
     { key: "converters", label: "Converters" },
-    { key: "generators", label: "Generators" },
+    { key: "daily", label: "Daily Tools" },
     { key: "dev", label: "Dev Tools" },
+    { key: "generators", label: "Generators" },
     { key: "islamic", label: "Islamic Tools" },
-    { key: "daily", label: "Other" },
+    { key: "text", label: "Text Tools" },
   ],
   tr: [
     { key: "financial", label: "Finansal" },
@@ -129,15 +125,13 @@ const BRAND_NAMES: Record<string, string> = {
 
 // Clean category icons (outline style)
 const CATEGORY_ICONS: Record<string, string> = {
-  financial: "💰",
-  text: "📝",
-  image: "🖼️",
-  pdf: "📄",
+  calculators: "🧮",
   converters: "🔄",
-  generators: "⚡",
-  dev: "💻",
-  islamic: "🕌",
   daily: "🌟",
+  dev: "💻",
+  generators: "⚡",
+  islamic: "🕌",
+  text: "📝",
 };
 
 export default function Header({ lang = "ar" }: HeaderProps) {
@@ -170,7 +164,7 @@ export default function Header({ lang = "ar" }: HeaderProps) {
   const isRtl = activeLang.code === "ar";
 
   const categories = CATEGORY_LABELS[activeLang.code] || CATEGORY_LABELS.en;
-  const catLink = activeLang.home;
+  const toolsIndex = activeLang.code === "ar" ? "/tools" : "/en/tools";
   const navLinks = NAV_LINKS[activeLang.code] || NAV_LINKS.en;
   const ddLabel = DD_LABELS[activeLang.code] || DD_LABELS.en;
   const brandName = BRAND_NAMES[activeLang.code] || BRAND_NAMES.en;
@@ -250,7 +244,7 @@ export default function Header({ lang = "ar" }: HeaderProps) {
               {ddOpen && (
                 <div className="dd-menu">
                   {categories.map((cat) => (
-                    <a key={cat.key} href={`${catLink}#${cat.key}`}
+                    <a key={cat.key} href={`${toolsIndex}#${cat.key}`}
                       className="dd-item" onClick={() => setDdOpen(false)}>
                       <span style={{ fontSize: "1rem", flexShrink: 0 }}>{CATEGORY_ICONS[cat.key] || "•"}</span>
                       {cat.label}
@@ -333,7 +327,7 @@ export default function Header({ lang = "ar" }: HeaderProps) {
               {ddOpen && (
                 <div className="dd-menu-mobile">
                   {categories.map((cat) => (
-                    <a key={cat.key} href={`${catLink}#${cat.key}`} onClick={() => setDdOpen(false)}
+                    <a key={cat.key} href={`${toolsIndex}#${cat.key}`} onClick={() => setDdOpen(false)}
                       className="dd-mobile-item">
                       <span style={{ fontSize: "1rem", flexShrink: 0 }}>{CATEGORY_ICONS[cat.key] || "•"}</span>
                       {cat.label}
