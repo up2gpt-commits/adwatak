@@ -317,9 +317,9 @@ export const finance: ToolSeoCluster = {
         {
           h: "How to calculate net salary from basic salary",
           p: [
-            "Net salary is gross income minus social insurance, income tax, and any other contributions or deductions. The rules and rates differ by country, but the order is the same: establish gross pay (basic salary plus subject allowances), deduct social insurance, apply the income-tax brackets, then subtract the remaining deductions.",
-            "The most common mistake is applying one tax rate to the entire salary. Income tax is progressive: each bracket has its own rate, and the effective rate is lower than the top bracket. A salary of 30,000 is therefore taxed well below 20%, not at 20% on the whole amount.",
-            "Pay is also affected by non-monthly items such as VAT on personal purchases, which appear in the annual payroll and tax return. Do not compare a monthly salary only against annual obligations.",
+            "Net salary is gross income minus social insurance and any other lawful deductions. The rules and rates differ by country: Saudi Arabia has no personal income tax on salaries, while Egypt applies progressive income tax and the UAE has its own labor and end-of-service rules. The order is the same: establish gross pay (basic salary plus subject allowances), deduct social insurance, apply any income tax that actually applies, then subtract the remaining deductions.",
+            "The most common mistake is applying one country's deductions to another. Saudi salaries are not subject to personal income tax, so the GOSI share is the main payroll deduction; Egypt uses progressive income-tax brackets; the UAE relies on labor and end-of-service rules. Use the rules of the country where you work, not a generic rate.",
+            "Compare net pay across offers using the same country's rules and the same allowance structure. A higher gross offer can produce a lower net if the insurance base or the housing split is different.",
           ],
         },
         {
@@ -327,23 +327,23 @@ export const finance: ToolSeoCluster = {
           p: [
             "Egypt: the employee's social-insurance share is about 11% of the insured wage, and income tax is progressive from 0% to 27.5% with an annual exemption for the first bracket. Health-insurance fees and labor tax on the pension are also deducted. Compare actual net pay, not the advertised figure, because part of the pension contribution is returned and part is not.",
             "Saudi Arabia: the contract salary usually includes basic pay, a housing allowance of about 25% of basic pay, and other items. Social insurance (GOSI) is 9.75% for Saudi employees, with the employer paying 11.75%. Personal salaries are not subject to income tax inside Saudi Arabia, so net pay stays close to gross. An expatriate may still pay a financial fee for sponsorship transfer and residency renewal.",
-            "UAE: net pay is close to gross. The labor authority may charge fees for leaving work before the end of the contract, and end-of-service pay is added at the end. Housing and health insurance are handled according to the company's obligations and the employment contract. Because end-of-service pay is calculated on basic salary and housing allowance, the split between them matters.",
+            "UAE: net pay is close to gross. The labor authority may charge fees for leaving work before the end of the contract, and end-of-service pay is added at the end. Housing and health insurance are handled according to the company's obligations and the employment contract. Because end-of-service pay in the UAE is calculated on basic salary, the split between basic and housing matters.",
           ],
         },
         {
           h: "Salary components that are excluded from the calculation — and those included",
           p: [
-            "Housing, transport, and meal allowances are often tax-exempt in Saudi Arabia and the UAE. In Egypt, treatment depends on the nature of the allowance and the text of the law. Travel, mission, secondment, and office allowances are often exempt when they are actual and within set limits.",
-            "End-of-service rewards, grants, and direct profit bonuses are added to annual income and handled under special rules. If the employer does not register your salary in social insurance, your employee contribution is smaller, but future benefits such as pension, unemployment insurance, and health insurance are also smaller. That trade-off is easy to miss.",
+            "In Saudi Arabia and the UAE, personal salaries are not subject to income tax, so housing, transport, and meal allowances are normally paid without income-tax deduction. In Egypt, treatment depends on the nature of the allowance and the text of the law. In Egypt, travel, mission, secondment, and office allowances are often exempt when they are actual and within set limits.",
+            "End-of-service rewards, grants, and direct profit bonuses have their own treatment under labor and tax rules, which varies by country. If the employer does not register your salary in social insurance, your employee contribution is smaller, but future benefits such as pension and unemployment insurance are also smaller. That trade-off is easy to miss.",
             "The deduction of unpaid periods from wages also differs by employer. However good an offer looks, do not accept it before knowing the monthly deductions, what continues after the contract ends, and what is reduced on early resignation.",
           ],
         },
         {
           h: "Salary with allowances — what the contract shows and what reaches the bank",
           p: [
-            "Salary with allowances separates basic pay and allowances (housing, transport, nature of work, mobile, and similar items) from the amount that reaches the bank. The correct calculation starts from gross pay, deducts social insurance and tax, and then produces net pay. Starting from net pay and adding allowances reverses the order and creates cumulative errors.",
-            "The difference between basic and gross pay is not cosmetic. Insurance and pensions are calculated on basic pay alone in many countries, while allowances complete the pension in other systems. The figure that matters for retirement is therefore the basic wage subject to contribution, not total income.",
-            "Watch the annual installments and tax treatment as well. Some allowances are exempt and some are subject. The tax authority looks at substance rather than labels: an amount paid for the same purpose may be taxable even if its name changes. An accurate calculation needs the contract's line items, not one total number.",
+            "Salary with allowances separates basic pay and allowances (housing, transport, nature of work, mobile, and similar items) from the amount that reaches the bank. The correct calculation starts from gross pay, deducts social insurance and any applicable tax, and then produces net pay. Starting from net pay and adding allowances reverses the order and creates cumulative errors.",
+            "The difference between basic and gross pay is not cosmetic. Insurance and pensions are calculated on basic pay alone in many countries, while allowances complete the pension in other systems. The figure that matters for retirement is the wage subject to contribution, not total income; depending on the system, that wage may be basic pay alone or basic pay plus specific allowances.",
+            "Where income tax applies — for example in Egypt — some allowances are exempt and some are subject, and the tax authority looks at substance rather than labels. In Saudi Arabia, personal salaries are not subject to income tax, but allowances still affect the GOSI base and end-of-service pay. An accurate calculation needs the contract's line items, not one total number.",
           ],
         },
         {
@@ -351,7 +351,7 @@ export const finance: ToolSeoCluster = {
           p: [
             "Salary after social-insurance deduction rests on three points: the subject base, the contribution rates shared between employee and employer, and the minimum and maximum pension limits in each country. Only your share is deducted from your salary; the employer's share is paid above your salary. Contributions may stop once the ceiling is reached.",
             "Above the ceiling, net pay no longer falls as salary rises, which is noticeable at high salaries. The future pension is based on the average subject wage, not your last salary. That difference matters more than the monthly deduction.",
-            "Tax adds another effect. Progressive tax lowers the monthly base over the year, so the tax deduction rises as cumulative income rises and is likely highest before year-end. The last months of the year do not match the first.",
+            "Where income tax applies — for example in Egypt — progressive tax lowers the monthly base over the year, so the tax deduction rises as cumulative income rises and is likely highest before year-end. In Saudi Arabia, salaries are not subject to personal income tax, so this effect does not apply to Saudi employees.",
           ],
         },
         {

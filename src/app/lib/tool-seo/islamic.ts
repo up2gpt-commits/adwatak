@@ -440,7 +440,7 @@ export const islamic: ToolSeoCluster = {
           h: "Converting Gregorian to Hijri and back by calculation",
           p: [
             "Calculation method: lunar year = Gregorian year − 622, then divide by 0.970229 to convert from Gregorian to Hijri. The common formula is H = (G − 622) ÷ 0.970229. Example: 2026 → (2026 − 622) ÷ 0.970229 ≈ 1447, the correct corresponding Hijri year.",
-            "The equation gives the year only, not the day. Our app therefore uses a daily conversion based on a reliable iterative basis, so you need no manual calculation or tables: enter the day, month, and year and press convert to get the Hijri day and month with the Arabic month name.",
+            "The equation gives the year only, not the day. The converter therefore uses a daily arithmetic conversion, so you need no manual calculation or tables: enter the day, month, and year and press convert to get the Hijri day and month with the Arabic month name.",
             "Manual calculation goes wrong when it relies on the year alone, because the Hijri year begins after the middle of the Gregorian year (Muharram usually falls in June or July). Writing only one Hijri year can therefore produce a date a full year away.",
           ],
         },
