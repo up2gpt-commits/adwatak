@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     languages: {
       "ar": "https://adwatak.cloud/contact",
       "en": "https://adwatak.cloud/en/contact",
-      "x-default": "https://adwatak.cloud/contact"
+      "x-default": "https://adwatak.cloud/en/contact"
     },
   },
 };

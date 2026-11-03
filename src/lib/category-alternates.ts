@@ -8,9 +8,12 @@ const BASE = "https://adwatak.cloud";
 
 export function categoryAlternates(slug: string): Record<string, string> {
   const ar = `${BASE}/category/${slug}`;
+  const en = `${BASE}/en/category/${slug}`;
   return {
     ar,
-    en: `${BASE}/en/category/${slug}`,
-    "x-default": ar,
+    en,
+    // x-default is the unmatched-language fallback → English, matching the HTML
+    // on every other page type.
+    "x-default": en,
   };
 }

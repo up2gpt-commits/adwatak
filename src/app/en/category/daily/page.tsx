@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     languages: {
       "ar": "https://adwatak.cloud/category/daily",
       "en": "https://adwatak.cloud/en/category/daily",
-      "x-default": "https://adwatak.cloud/category/daily"
+      "x-default": "https://adwatak.cloud/en/category/daily"
     },
   },
   title: "PDF, Image & Everyday Tools",

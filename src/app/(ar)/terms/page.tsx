@@ -7,7 +7,7 @@ export const metadata = {
     languages: {
       "ar": "https://adwatak.cloud/terms",
       "en": "https://adwatak.cloud/en/terms",
-      "x-default": "https://adwatak.cloud/terms"
+      "x-default": "https://adwatak.cloud/en/terms"
     },
   },
 };

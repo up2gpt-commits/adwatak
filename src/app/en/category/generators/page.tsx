@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     languages: {
       "ar": "https://adwatak.cloud/category/generators",
       "en": "https://adwatak.cloud/en/category/generators",
-      "x-default": "https://adwatak.cloud/category/generators"
+      "x-default": "https://adwatak.cloud/en/category/generators"
     },
   },
   title: "Generators — QR, Barcode & Invoices",

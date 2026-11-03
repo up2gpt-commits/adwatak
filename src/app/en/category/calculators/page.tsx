@@ -6,7 +6,7 @@ export const metadata: Metadata = {
       languages: {
         "ar": "https://adwatak.cloud/category/calculators",
         "en": "https://adwatak.cloud/en/category/calculators",
-        "x-default": "https://adwatak.cloud/category/calculators"
+        "x-default": "https://adwatak.cloud/en/category/calculators"
       },
     },
 

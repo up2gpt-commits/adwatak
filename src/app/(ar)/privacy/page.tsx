@@ -6,7 +6,7 @@ export const metadata = {
     languages: {
       "ar": "https://adwatak.cloud/privacy",
       "en": "https://adwatak.cloud/en/privacy",
-      "x-default": "https://adwatak.cloud/privacy"
+      "x-default": "https://adwatak.cloud/en/privacy"
     },
   },
 };

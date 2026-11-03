@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     languages: {
       "ar": "https://adwatak.cloud/category/text",
       "en": "https://adwatak.cloud/en/category/text",
-      "x-default": "https://adwatak.cloud/category/text"
+      "x-default": "https://adwatak.cloud/en/category/text"
     },
   },
   title: "Text Tools — Word Counter & Case",

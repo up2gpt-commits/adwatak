@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     languages: {
       "ar": "https://adwatak.cloud/category/islamic",
       "en": "https://adwatak.cloud/en/category/islamic",
-      "x-default": "https://adwatak.cloud/category/islamic"
+      "x-default": "https://adwatak.cloud/en/category/islamic"
     },
   },
   title: "Islamic Tools — Prayer, Qibla & Zakat",

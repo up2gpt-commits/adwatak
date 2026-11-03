@@ -21,10 +21,11 @@ export function blogAlternates(slug: string): Record<string, string> {
   if (hasAr) langs.ar = `${BASE}/blog/${slug}`;
   if (hasEn) langs.en = `${BASE}/en/blog/${slug}`;
 
-  // x-default: السوق الأساسي (العربية) وإلا الإنجليزية، وإلا نسخة اللغة الوحيدة نفسها.
-  // بدونه يفقد العنقود لغة fallback ويُرفض إعلان hreflang للصفحة.
-  if (hasAr) langs["x-default"] = `${BASE}/blog/${slug}`;
-  else if (hasEn) langs["x-default"] = `${BASE}/en/blog/${slug}`;
+  // x-default = English when the English twin exists (site-wide fallback policy).
+  // 7 Arabic-only posts have no English page — pointing x-default at /en there
+  // would reference a 404/301, so those keep the only real URL (Arabic).
+  if (hasEn) langs["x-default"] = `${BASE}/en/blog/${slug}`;
+  else if (hasAr) langs["x-default"] = `${BASE}/blog/${slug}`;
 
   return langs;
 }

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     languages: {
       "ar": "https://adwatak.cloud/category/converters",
       "en": "https://adwatak.cloud/en/category/converters",
-      "x-default": "https://adwatak.cloud/category/converters"
+      "x-default": "https://adwatak.cloud/en/category/converters"
     },
   },
   title: "Converters — Date, Currency, Units",

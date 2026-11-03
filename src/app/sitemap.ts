@@ -97,8 +97,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const url = `${baseUrl}${prefix}${path}`;
       const alternates: Record<string, string> = {};
       for (const l of locales) {
-        alternates[l === "" ? "x-default" : l] = `${baseUrl}${l === "" ? "" : `/${l}`}${path}`;
+        // Arabic stays undeclared on non-blog entries (known quirk, tracked separately).
+        if (l === "") continue;
+        alternates[l] = `${baseUrl}/${l}${path}`;
       }
+      alternates["x-default"] = `${baseUrl}/en${path}`;
       entries.push({
         url,
         lastModified: lastmod,
@@ -112,8 +115,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const catPath of categoryPaths) {
       const catAlternates: Record<string, string> = {};
       for (const l of locales) {
-        catAlternates[l === "" ? "x-default" : l] = `${baseUrl}${l === "" ? "" : `/${l}`}${catPath}`;
+        // Arabic stays undeclared on non-blog entries (known quirk, tracked separately).
+        if (l === "") continue;
+        catAlternates[l] = `${baseUrl}/${l}${catPath}`;
       }
+      catAlternates["x-default"] = `${baseUrl}/en${catPath}`;
       entries.push({
         url: `${baseUrl}${prefix}${catPath}`,
         lastModified: lastmod,
@@ -136,8 +142,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const url = `${baseUrl}${prefix}/tools/${slug}`;
       const alternates: Record<string, string> = {};
       for (const l of locales) {
-        alternates[l === "" ? "x-default" : l] = `${baseUrl}${l === "" ? "" : `/${l}`}/tools/${slug}`;
+        // Arabic stays undeclared on non-blog entries (known quirk, tracked separately).
+        if (l === "") continue;
+        alternates[l] = `${baseUrl}/${l}/tools/${slug}`;
       }
+      alternates["x-default"] = `${baseUrl}/en/tools/${slug}`;
       entries.push({
         url,
         lastModified: lastmod,
@@ -172,11 +181,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
       const hasAr = slugsWithLocale("", slug);
       const hasEn = slugsWithLocale("en", slug);
-      if (hasAr || hasEn) {
-        alternates["x-default"] = hasAr
-          ? `${baseUrl}/blog/${slug}`
-          : `${baseUrl}/en/blog/${slug}`;
-      }
+      // English is the x-default fallback, except for the 7 Arabic-only posts
+      // whose /en URL does not exist (it must point at a real 200 page).
+      if (hasEn) alternates["x-default"] = `${baseUrl}/en/blog/${slug}`;
+      else if (hasAr) alternates["x-default"] = `${baseUrl}/blog/${slug}`;
       entries.push({
         url,
         lastModified: lastmod,
