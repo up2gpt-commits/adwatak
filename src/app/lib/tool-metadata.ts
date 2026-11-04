@@ -349,11 +349,11 @@ export const TOOLS_META: Record<string, ToolMeta> = {
   "hijri-converter": {
     slug: "hijri-converter",
     nameAr: "تحويل هجري ↔ ميلادي",
-    nameEn: "Hijri Converter",
+    nameEn: "Hijri ↔ Gregorian Converter",
     nameTr: "Hicri ↔ Miladi Çevirici",
     nameId: "Konversi Hijriah ↔ Masehi",
     descAr: "حوّل التاريخ بين الهجري والميلادي — محوّل تاريخ دقيق مع السنة الهجرية الحالية، أداة مجانية وسريعة لتحويل التواريخ بين التقويمين بسهولة تامة.",
-    descEn: "Convert Gregorian dates to the Islamic Hijri calendar with a simplified Umm al-Qura-based calculation. Free and fast.",
+    descEn: "Hijri ↔ Gregorian converter — convert dates in both directions with a simplified Umm al-Qura-based calculation. Free and fast.",
     descTr: "Hicri ↔ Miladi Çevirici ile tarihleri Hicri ve Miladi arasında doğru biçimde dönüştürün; güncel Hicri yıl dahil, hızlı ve ücretsiz çeviri aracı.",
     descId: "Konversi Hijriah ↔ Masehi: ubah tanggal antara Hijriah dan Masehi dengan konverter akurat plus tahun Hijriah saat ini, cepat, praktis, dan gratis.",
     categoryAr: "محولات",
