@@ -75,7 +75,7 @@ const faqs = [
   {
     question: "How is today's gold price calculated?",
     answer:
-      "The global ounce price comes live from the London bullion market (LBMA) through a direct API, then converts to a per-gram price by dividing by 31.1035 and multiplying by karat ÷ 24. Conversion to Saudi Riyal uses the fixed 3.75 peg, while Egyptian Pound uses the live exchange rate.",
+      "The global ounce price comes from the London bullion market (LBMA) through a direct API, then converts to a per-gram price by dividing by 31.1035 and multiplying by karat ÷ 24. The local currency conversion uses the current exchange rate; the table is a reference, not a dealer quote.",
   },
   {
     question: "Where do the currency rates in the table come from?",
@@ -178,8 +178,8 @@ export default function Client() {
           "How to track gold and currency prices",
           "A free tool that runs directly in your browser with no registration.",
           [
-            { name: "Check the live gold price", text: "See the per-gram price for 24, 22, 21 and 18 karat in USD, SAR and EGP" },
-            { name: "Review the currency table", text: "Switch to the currency tab to compare the Egyptian Pound, Saudi Riyal, Dirham and others against the US Dollar" },
+            { name: "Check the live gold price", text: "See the per-gram price for 24, 22, 21 and 18 karat in the supported currencies" },
+            { name: "Review the currency table", text: "Switch to the currency tab to compare world currencies against the US Dollar" },
             { name: "Follow the trend", text: "Open the price history tab to see how the per-gram price moved over the last month" },
           ],
           "under a minute",
@@ -391,7 +391,7 @@ export default function Client() {
         content={[
           "Tracking gold and currency prices is one of the most repeated daily tasks across the Arab world — whether you trade in the gold souk, invest in bullion, travel and need the exchange rate before converting, or receive a remittance in dollars and want to know what it is worth locally. This page combines both in one place with automatic refreshing, instead of switching between several sites and reading stale numbers.",
           "The gold section shows the per-gram price for every traded karat — 24, 22, 21 and 18 — in three currencies in the same table: US Dollar (the global price), Saudi Riyal (pegged at 3.75) and Egyptian Pound (at the live exchange rate). You also get the ounce price and the price of the 21-karat gold coin, which is how the local market actually trades.",
-          "The currency section shows exchange rates against the US Dollar for regional currencies: the Egyptian Pound, Saudi Riyal, UAE Dirham, Kuwaiti Dinar, Qatari Riyal, Jordanian Dinar, Moroccan Dirham, Algerian, Tunisian and Iraqi Dinars, plus the Turkish Lira, Euro, British Pound and Indonesian Rupiah.",
+          "The currency section shows exchange rates against the US Dollar for the currencies the tool supports, including major global currencies. The table is a reference and updates automatically.",
           "The history section shows how the per-gram price moved over the past thirty days with its high and low, so you can judge whether it is a good time to buy or better to wait. Note that the gap between dealer buy and sell prices — the making charge — runs about 2 to 3 percent on second-hand gold, and more on new jewellery.",
           "The page refreshes its figures automatically every two minutes. The numbers are for estimating and daily comparison and are not financial advice; your final price is set by the dealer. To value a specific piece by weight and making charge, and to work out the zakat due on it, use the gold calculator.",
         ]}

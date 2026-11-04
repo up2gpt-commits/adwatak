@@ -8,19 +8,19 @@ import SEOContent from "../../../components/SEOContent";
 import QrGenerator from "../../../components/QrGenerator";
 
 const faqs = [
-  { question: "What is a QR code?", answer: "Quick Response code — a 2D barcode readable by smartphones and scanners. Stores URLs, text, contact info, Wi-Fi credentials, and more. QR codes hold up to 4,296 alphanumeric characters or 2,953 bytes of binary data." },
-  { question: "How to scan a QR code?", answer: "Most smartphones: open camera app, point at QR code. iPhone: Camera app detects automatically. Android: Google Lens or Camera app. No separate app needed on modern phones. Third-party scanners offer more features (history, export)." },
-  { question: "Can QR codes have colors?", answer: "Yes — but ensure contrast. Dark-on-light is standard (black on white). Inverted (white on black) works. Colored QR codes need sufficient contrast — light blue on dark blue works, pastel on white doesn't. High contrast = fast scanning." },
-  { question: "How much data can a QR code hold?", answer: "Version 40 (largest): 4,296 alphanumeric chars, 7,089 numeric digits, 2,953 bytes, or 1,817 Chinese characters (Kanji mode). For URLs, keep under 500 chars for smaller, faster-scanning codes." },
-  { question: "What's the difference between QR versions?", answer: "Version 1 (21×21 modules, 25 chars) to Version 40 (177×177 modules, 4,296 chars). Each version adds 4 modules per side. Higher version = more data = larger more complex code. Error correction also affects size." },
-  { question: "What is error correction?", answer: "QR codes have Reed-Solomon error correction. Levels: L (7% damage recovery), M (15%), Q (25%), H (30%). For advertising, use L or M. For industrial/medical, use H. Higher correction = larger QR code but survives more damage." },
-  { question: "Why use a QR code generator?", answer: "So your customers don't type long URLs manually. One scan opens your site, dials your number, or joins your Wi-Fi. QR codes boost engagement — restaurants saw 40%+ menu views after switching to QR. They're also touch-free (hygienic)." },
-  { question: "QR vs barcode?", answer: "Barcode: vertical lines, numeric only (12-25 digits), scans in one direction. QR: square with 3 finder patterns, alphanumeric + binary + Kanji, scans in 2 directions. QR is faster, holds 100x more data, and works with any camera." },
-  { question: "Are QR codes secure?", answer: "QR codes themselves are just data containers. The risk is in what you scan — 'QRishing' attacks replace legitimate QR stickers with malicious ones. Always preview the URL before opening. Our tool generates clean, standard QR codes for your safe use." },
-  { question: "Can QR codes expire?", answer: "The QR image never expires — it's a static encoding of your data. But if the URL it points to changes or the link breaks, the QR becomes useless. For dynamic QR codes that can be updated, use a URL shortener as intermediary." },
-  { question: "What is the minimum QR size for print?", answer: "At least 2×2 cm (0.8 inches) for print. Larger = easier scanning. For screens, 1×1 cm is sufficient. Always test-scan from the expected viewing distance before mass printing. Low contrast or glossy surfaces may need larger sizes." },
-  { question: "How to track QR scans?", answer: "Use a short URL (bit.ly, or a tracking link) instead of the direct URL. The QR encodes the short URL, which redirects with analytics. This way you know scan count, location, device type, and time. Without tracking, you won't know how many people scanned." },
-];
+  { question: "What QR content types are supported?", answer: "Plain text, a URL, a phone number for direct dialling, an SMS message, Wi-Fi credentials (network name and password), a vCard contact, and a WhatsApp chat link." },
+  { question: "Does it work offline?", answer: "Yes. The QR code is generated entirely in your browser and does not need a server connection. Everything is local and private." },
+  { question: "What is the maximum text length?", answer: "A QR code can hold up to 4,296 numeric characters, 2,953 alphanumeric characters, or 1,817 Japanese characters. That is more than enough for links and short messages." },
+  { question: "How do I use a QR code in marketing?", answer: "Put it on business cards, catalogues, printed ads, product packaging, or display screens. A phone scan takes the customer directly to your site or product page." },
+  { question: "Is a QR code safe?", answer: "The code itself is only a storage format; the risk is in what it opens. Treat codes in public places with care because stickers can be replaced, a practice called QRishing. Preview the link before opening it." },
+  { question: "What is the difference between a QR code and a barcode?", answer: "A barcode uses vertical lines, stores numbers only, and is read in one direction. A QR code is square, stores text and other data, and is read in two directions; it is faster and has much greater capacity." },
+  { question: "How many times can a QR code be scanned?", answer: "Unlimited. It is a static image, so everyone who scans it reads the same data. It does not expire unless the destination link stops working." },
+  { question: "Can I customise the QR code design?", answer: "This tool lets you choose the content type, size and error-correction level only. It does not change colours, add a logo, or alter the module shape." },
+  { question: "What is the minimum QR size for print?", answer: "At least 2 × 2 cm for print; larger codes scan more easily. For screens, 1 × 1 cm is enough. Test the scan from the distance people will actually use." },
+  { question: "How do I track QR scans?", answer: "Use a short link such as bit.ly or a tracked redirect instead of the direct URL. The QR carries the short link, and the redirect records scans and visits behind it." },
+  { question: "Do QR codes work in low light?", answer: "Most phones read them in low light using the camera flash. Avoid glossy surfaces that reflect light and curved surfaces that distort the code; white background with black modules is best." },
+  { question: "What is the future of QR codes?", answer: "QR use expanded through restaurant menus, electronic tickets and payments, and it continues to grow in digital marketing. NFC competes with it, but QR needs no special chip because every phone camera can read it." },
+];;
 
 const relatedTools = [
   { title: "WhatsApp Link", icon: "💬", href: "/en/tools/whatsapp-link" },

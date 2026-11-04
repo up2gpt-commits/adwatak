@@ -362,10 +362,13 @@ export default function Client() {
         "Works entirely in your browser — no internet needed after loading.",
       ]} lang="en" />
       <FAQSection faqs={[
-        { question: "What calculation methods are available?", answer: "Umm al-Qura (Saudi), Egyptian Authority, Muslim World League, Karachi University, ISNA (North America), Kuwait, Qatar, Singapore." },
-        { question: "Is the calculation accurate?", answer: "Yes, we use the same mathematical formulas used in major prayer apps." },
-        { question: "Does it work offline?", answer: "Yes! All calculations happen locally in your browser." },
-        { question: "How many cities are available?", answer: "Over 60 cities across 35+ countries." },
+        { question: "How do I get today's prayer times by the minute?", answer: "Choose your city in the calculator to see the five prayers with sunrise and the end of suhoor. The times update daily because they shift by minutes through the year. If your city is not listed, enter your coordinates or use the nearest large city on the same longitude." },
+        { question: "Which calculation method is used?", answer: "Dhuhr is calculated at solar noon; Asr when an object's shadow equals its length (or twice its length in the Hanafi convention); Maghrib at sunset; Fajr and Isha at common twilight angles of 18°, 17° or 19°. Differences between methods are usually a few minutes." },
+        { question: "Is imsak the same as Fajr?", answer: "Yes, suhoor ends at true dawn, which is the same time as the Fajr call. The earlier imsak shown in some calendars is a precaution, not the actual end of the time." },
+        { question: "How do I get times for a different city?", answer: "Prayer times depend on latitude and longitude. Choose the nearest large city on the same longitude, which may differ by only a minute or two, or enter your own coordinates for the closest result. Do not use one region's times for another." },
+        { question: "Does it work offline and require registration?", answer: "The table is calculated in your browser after the page loads. No registration or email is required, and your location data is not stored. You can bookmark the page or add it to your home screen." },
+        { question: "Why does Fajr differ between apps with the same coordinates?", answer: "The twilight angle is not universally agreed: 18° is the most common, while some authorities use 17° or 19.5°. That moves Fajr by a few minutes, which is not material within that range; follow your country's method or your mosque." },
+        { question: "Is one city's time enough for a whole country?", answer: "No. The difference between the far south and the far north can reach about 30 minutes at Maghrib in summer. Choose your governorate or use your location, especially for Fajr and Maghrib where the difference is clearest." },
       ]} lang="en" />
       <RelatedTools tools={[
         { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
@@ -373,17 +376,7 @@ export default function Client() {
         { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator" },
         { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
       ]} lang="en" />
-      <RelatedTools tools={[
-
-        { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
-        { title: "Qibla Direction", icon: "🧭", href: "/en/tools/qibla-direction" },
-        { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter" },
-        { title: "Zakat Calculator", icon: "💰", href: "/en/tools/zakat-calculator" },
-        { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
-    { title: "Umrah Calculator", icon: "🕋", href: "/en/tools/umrah-calculator" },
-    { title: "Tasbeeh Counter", icon: "📿", href: "/en/tools/tasbeeh-counter" },
-    { title: "Fidyah & Kaffarah", icon: "🌲", href: "/en/tools/fidyah-kaffarah" },
-      ]} lang="en" />
+      
       <ShareButtons lang="en" />
     </div>
   );

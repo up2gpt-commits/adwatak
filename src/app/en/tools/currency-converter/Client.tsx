@@ -25,17 +25,13 @@ const currencies = [
 ];
 
 const faqs = [
-  { question: "What currencies are supported?", answer: "14+ currencies: Saudi Riyal (SAR), UAE Dirham (AED), Egyptian Pound (EGP), Kuwaiti Dinar (KWD), Qatari Riyal (QAR), Omani Rial (OMR), Bahraini Dinar (BHD), US Dollar (USD), Euro (EUR), British Pound (GBP), Turkish Lira (TRY), Jordanian Dinar (JOD), Chinese Yuan (CNY), Indian Rupee (INR)." },
-  { question: "Where do exchange rates come from?", answer: "Rates shown are mid-market rates from an open-source currency API updated daily. Banks and exchange offices add 1-5% margin. Use our tool as an estimate, then check with your bank for exact rates." },
-  { question: "Are GCC currencies pegged to USD?", answer: "Yes, most GCC currencies are pegged: SAR = 3.75, AED = 3.67, QAR = 3.64, BHD = 0.376, OMR = 0.384 per USD. KWD is the most valuable currency globally and not fully pegged. EGP and TRY float freely." },
-  { question: "How to get the best exchange rate?", answer: "Avoid airport exchange offices (worst rates). Use Wise, Revolut, or STC Pay. Transfer larger amounts for better rates. Monitor rates for a few days before converting large sums." },
-  { question: "Can I convert SAR to USD?", answer: "1 SAR = 0.267 USD (fixed peg). 1,000 SAR = 267 USD. The SAR-USD rate is stable due to the currency peg. Bank margin is typically 0.5-1% on this pair." },
-  { question: "What's the buy/sell spread?", answer: "Buy price = what the bank sells you currency at. Sell price = what the bank pays when you sell currency. The difference is the bank's profit margin (spread). Our tool shows mid-rate." },
-  { question: "Do you support crypto?", answer: "No, we only support traditional fiat currencies. For crypto conversions, use specialized platforms like Binance or Coinbase." },
-  { question: "How to use this for travel?", answer: "Enter your home currency amount, select your destination currency. Add 2-3% for bank margins to get a realistic budget. Check rates a week before traveling." },
-  { question: "Why is KWD the most valuable currency?", answer: "Kuwait has a strong economy, large oil reserves, and a sovereign wealth fund. KWD is pegged to a basket of currencies (not just USD). 1 KWD ≈ 3.25 USD." },
-  { question: "Best time to convert currency?", answer: "Weekdays during London market hours (Sunday-Thursday 8am-10pm). Avoid weekends (markets closed, wider spreads). Avoid major economic news days." },
-];
+  { question: "Where do the exchange rates come from?", answer: "Live rates come from the Frankfurter API, updated daily from the European Central Bank. The figures are mid-market rates. Banks and exchange offices add a profit margin of 1–5%." },
+  { question: "Why does the rate differ from my banking app?", answer: "Banks and exchange offices add a margin to the market rate. Our figure is the base market rate; a bank may show a rate 2–3% lower." },
+  { question: "Are some currencies pegged to the dollar?", answer: "Some currencies are pegged to the dollar or to a basket, while others float. A peg keeps the cross-rate stable; check whether the pair is pegged before comparing quotes." },
+  { question: "How often are the rates updated?", answer: "Once a day on weekdays. Foreign-exchange markets close at the weekend." },
+  { question: "Is the tool free?", answer: "Yes, 100% free. The live rates come from an open API at no cost." },
+  { question: "How do I get the best exchange rate?", answer: "Avoid airport exchange counters, which add 2–5%. Use online banks or transfer apps, and contact your bank for large amounts." },
+];;
 
 const relatedTools = [
   { title: "VAT Calculator", icon: "🏛️", href: "/en/tools/vat-calculator" },
@@ -52,7 +48,7 @@ const seoContent = [
   "Several GCC currencies, including the Saudi Riyal (SAR), UAE Dirham (AED), and Kuwaiti Dinar (KWD), are pegged to the US Dollar. This means their values remain stable against the USD, offering predictability for businesses and travelers. Our tool reflects these pegged rates accurately, helping you plan with confidence.",
   "Travelers heading to the Middle East, Europe, or the US can rely on our converter to budget effectively. Quickly check how many Dirhams you'll get for your Euros, or see the Riyal equivalent of your Pounds. With support for EGP, you can also manage expenses for trips to Egypt, all in one place.",
   "Unlike many currency tools that show inflated rates, we prioritize transparency by displaying the mid-market rate. This is the same rate you'll find on Google or Reuters. While banks and exchange kiosks add a margin, our converter shows the true benchmark, empowering you to spot unfair fees instantly.",
-  "From the floating Egyptian Pound to the pegged Gulf currencies and major global pairs like EUR/USD and GBP/USD, our converter covers the essentials. Bookmark adwatak.cloud for quick, reliable conversions whenever you need to check live rates without any guesswork or hidden costs.",
+  "From floating currencies to pegged pairs and major global crosses such as EUR/USD and GBP/USD, our converter covers the essentials. Bookmark adwatak.cloud for quick, reliable conversions whenever you need to check live rates without guesswork or hidden costs.",
 ];
 
 export default function Client() {

@@ -34,7 +34,7 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     nameId: "Harga Emas & Mata Uang Hari Ini",
     nameFr: "Prix de l'Or et des Devises",
     descAr: "سعر الذهب والعملات اليوم: أسعار الذهب الحية بالدولار والريال والجنيه مع جدول أسعار العملات العربية والأجنبية وتحديث تلقائي مستمر وأداة مجانية",
-    descEn: "Gold & Currency Prices Today: live gold prices in USD, SAR and EGP with a table of Arab and world currency exchange rates, auto-refreshed — free tool",
+    descEn: "Gold & currency prices: live gold per gram and a table of world currency rates, auto-refreshed — free tool",
     descTr: "Altın ve döviz fiyatlarını anında takip edin. Güncel kur ve altın fiyatlarını ücretsiz olarak tarayıcınızda görüntüleyin, hızlı ve kolay kullanın.",
     descId: "Harga Emas & Kurs Hari Ini: harga emas live dalam USD, SAR, dan EGP plus tabel kurs mata uang Arab dan dunia yang diperbarui otomatis — alat gratis",
     descFr: "Prix de l'or et des devises aujourd'hui : cours de l'or en direct en USD, SAR et EGP, tableau des taux de change arabes et mondiaux actualisé, outil gratuit",
