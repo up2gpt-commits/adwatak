@@ -14,6 +14,7 @@ import { batchA } from "./batchA";
 import { batchB } from "./batchB";
 import { batchC } from "./batchC";
 import { batchF } from "./batchF";
+import { batchG } from "./batchG";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -107,6 +108,21 @@ for (const [slug, langMap] of Object.entries(batchC)) {
 // Batch F replaces the qibla-camera heading set with six camera-specific
 // sections; the bearing maths stays on qibla-direction.
 for (const [slug, langMap] of Object.entries(batchF)) {
+  REGISTRY[slug] = REGISTRY[slug] ?? {};
+  for (const [lang, e] of Object.entries(langMap)) {
+    const key = lang as SeoLang;
+    const prev = REGISTRY[slug][key];
+    REGISTRY[slug][key] = {
+      ...(prev ?? {}),
+      headings: e.headings ?? prev?.headings ?? [],
+      faqs: e.faqs ?? prev?.faqs ?? [],
+    };
+  }
+}
+
+// Batch G mirrors the six qibla-direction body H2s in English and clears the
+// old tool-seo FAQ set; the page-level FAQ array is the single source.
+for (const [slug, langMap] of Object.entries(batchG)) {
   REGISTRY[slug] = REGISTRY[slug] ?? {};
   for (const [lang, e] of Object.entries(langMap)) {
     const key = lang as SeoLang;

@@ -642,21 +642,24 @@ export default function Client() {
         "The tool is completely free and works in the browser — no data is uploaded to any server.",
       ]} lang="en" />
       <FAQSection faqs={[
-        { question: "What is the Qibla?", answer: "The Qibla is the direction of the Kaaba in Mecca, Saudi Arabia (21.4225°N, 39.8262°E). Muslims face this direction in their prayers from anywhere in the world." },
-        { question: "Is the Qibla always towards Mecca?", answer: "The exact direction varies depending on your location. In Egypt the Qibla is roughly east, in the US it's northeast, in Europe it's southeast." },
+        { question: "What is the Qibla?", answer: "The Qibla is the direction of the Kaaba in Mecca (21.4225°N, 39.8262°E). Muslims face it in prayer from anywhere in the world." },
+        { question: "Is the Qibla always towards Mecca?", answer: "The exact direction varies by location. In Egypt the Qibla is roughly east, in the US northeast, and in Europe southeast." },
         { question: "How is the Qibla direction calculated?", answer: "Using the Haversine formula to calculate the angle between your location and the Kaaba on the Earth's surface." },
-        { question: "Do I need to be perfectly accurate?", answer: "The Islamic requirement is the general direction, not the exact degree. The Prophet ﷺ said: 'Between the east and west is a Qibla.'" },
-        { question: "Can I use the tool without GPS?", answer: "Yes! You can select your city from the list or enter coordinates manually." },
-        { question: "What cities are available?", answer: "Over 60 cities in 35+ Arab and international countries including Saudi Arabia, Egypt, UAE, Turkey, Pakistan, USA, UK, and more." },
-        { question: "Is the tool free?", answer: "Yes, completely free and works in the browser without any server." },
-        { question: "How do I find the Qibla in a hotel or new place?", answer: "Open the tool and click 'Detect My Location' or select your city from the list." },
+        { question: "Do I need to be perfectly accurate?", answer: "The requirement is to face the general direction, not the exact degree. The Prophet ﷺ said: 'Between the east and west is a Qibla.'" },
+        { question: "Can I use the tool without GPS?", answer: "Yes. You can choose your city from the list or enter coordinates manually." },
+        { question: "What cities are available?", answer: "More than 60 cities in 35+ Arab and international countries, including Saudi Arabia, Egypt, the UAE, Turkey, Pakistan, the USA, the UK and more." },
+        { question: "Is the tool free?", answer: "Yes, it is completely free and works in the browser without any server." },
+        { question: "How do I find the Qibla in a hotel or a new place?", answer: "Ask reception or look for the Qibla arrow printed in the room, or use the compass app on your phone after calibrating the sensor. Keep the phone level and away from steel and electrical appliances; the best confidence comes from combining two apps and matching them." },
+        { question: "How do I find the Qibla from my current location?", answer: "Enter your city or location in the calculator above to get the angle in degrees, the deviation from north, and the distance to the Kaaba. Then use the phone compass: hold it level, read true north, and rotate until the required angle. In a mosque, follow the mihrab line, which is usually set." },
+        { question: "Is there a difference between magnetic and true north?", answer: "Yes. The compass points to magnetic north, not geographic north, and the difference (magnetic declination) reaches about 4° in Egypt and more in some European countries. The calculator gives the angle from true north, so adjust the device by that difference or use an app that handles declination automatically." },
+        { question: "What accuracy is required for prayer?", answer: "The requirement is to face the Kaaba's direction according to your best effort; a slight deviation does not invalidate prayer for many jurists, especially far from Mecca. Large distances mean one degree does not leave the Kaaba's direction; what matters is checking as much as possible and not being negligent." },
+        { question: "Does the calculator work without internet?", answer: "Yes. The calculation runs in your browser after the page opens, with no permanent connection or registration. You can save the page or add it to the home screen and return to the saved angle." },
+        { question: "Is the phone compass more accurate than astronomical calculation?", answer: "Astronomical calculation from your coordinates is more accurate because it does not depend on a sensor that can drift. The compass gives an immediate direction suitable for walking and moving, and works if corrected. The best approach is to combine them: calculate the angle first, then use the compass to orient to it." },
+        { question: "Why does the Cairo direction reading change when I move the phone?", answer: "Because the sensor is affected by metal and surrounding conditions, and some devices need calibration. Move the phone away from metal and measure again. If the difference persists, rely on the calculated angle instead of the compass." },
+        { question: "Can I determine the Qibla for prayer in a small room without a compass?", answer: "Yes. The angle calculated from your coordinates does not need a compass: draw it on a map or trace a line from your location toward the Kaaba, then transfer the line to the room by knowing the direction of a balcony or open door, and use the building plan on maps to know directions." },
+        { question: "Is the Qibla from Cairo the same as southeast?", answer: "Yes, approximately. The Qibla from Cairo leans southeast at about 136° from north, while from Muscat it is almost due west." },
       ]} lang="en" />
-      <RelatedTools tools={[
-        { title: "Prayer Times", icon: "🕐", href: "/en/tools/prayer-times" },
-        { title: "Hijri Converter", icon: "📅", href: "/en/tools/hijri-converter" },
-        { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator" },
-        { title: "Inheritance Calculator", icon: "📜", href: "/en/tools/inheritance-calculator" },
-      ]} lang="en" />
+
       <RelatedTools tools={[
 
         { title: "Qibla Camera (AR)", icon: "📸", href: "/en/tools/qibla-camera" },
