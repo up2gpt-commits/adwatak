@@ -6,15 +6,9 @@ import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
+import { calculateUaeSalary } from "@/lib/salary";
 
-function fmt(n: number) { return n.toLocaleString("en-US", { maximumFractionDigits: 2 }); }
 function fmtCurrency(n: number) { return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-
-// UAE salary deduction rules
-const PENSION_RATE = 0.05;     // 5% of basic salary for Emiratis
-const UI_LOW_CAP = 16000;      // AED 16,000 threshold for UI tier
-const UI_LOW_FEE = 5;          // AED 5/month for salaries < 16,000
-const UI_HIGH_FEE = 10;        // AED 10/month for salaries >= 16,000
 
 const faqs = [
   { question: "What deductions apply to UAE salaries?", answer: "For UAE nationals (Emiratis): 5% of basic salary as pension contribution. For non-Emiratis: no mandatory pension deductions from salary. Unemployment Insurance (since 2023): AED 5/month for salaries under AED 16,000, or AED 10/month for salaries of AED 16,000+. There is no personal income tax in the UAE — salaries are completely tax-free for both nationals and expats." },
@@ -22,7 +16,7 @@ const faqs = [
   { question: "What is the UAE pension system for Emiratis?", answer: "The UAE pension system (GPSSA) requires Emirati employees to contribute 5% of their basic salary, with employers contributing 12.5% (plus 2.5% for the end-of-service benefit). GCC nationals working in the UAE may also contribute to their respective schemes. The pension provides retirement income after age 49 (with 20+ years of service), disability benefits, and death benefits for dependents." },
   { question: "Is Unemployment Insurance mandatory in the UAE?", answer: "Yes, the UAE Unemployment Insurance scheme (ILOE) has been mandatory since January 2023 for all employees — both Emiratis and expats. The monthly contribution is AED 5 for those earning under AED 16,000/month, and AED 10 for those earning AED 16,000 and above. It provides financial compensation of up to 60% of your average monthly salary for up to 3 months per claim." },
   { question: "Are housing and transportation allowances taxable in the UAE?", answer: "There are zero taxes on all salary components in the UAE — basic salary, housing allowance, transportation allowance, and any other benefits are all completely tax-free. The UAE operates a zero-income-tax system. Housing allowances in the UAE typically range from 20-40% of basic salary depending on the company and role, and they are fully tax-exempt." },
-  { question: "How do UAE salaries compare to other Gulf countries?", answer: "UAE salaries are generally competitive with other GCC countries. While Saudi Arabia has GOSI (9.75%) and Saned (1%) deductions for nationals, the UAE has a lower pension contribution rate (5%) for Emiratis and a minimal fixed UI fee. Both countries have zero income tax. The UAE's cost of living is typically higher in Dubai and Abu Dhabi, but salaries often include accommodation allowances to compensate." },
+  { question: "How do UAE salaries compare to other Gulf countries?", answer: "UAE salaries are generally competitive with other GCC countries. Saudi Arabia’s GOSI is 9.75% total for nationals, and that 9.75% already includes SANED at 0.75%; it is not an extra 1%. The UAE has a 5% pension contribution for Emiratis and a minimal fixed UI fee. Both countries have zero income tax. The UAE's cost of living is typically higher in Dubai and Abu Dhabi, but salaries often include accommodation allowances to compensate." },
   { question: "What is the minimum wage in the UAE?", answer: "The UAE does not have a federal minimum wage covering all sectors. The Ministry of Human Resources and Emiratisation (MOHRE) sets minimum wage thresholds for certain categories. In the private sector, salaries are determined by the labor contract. However, for employment visa purposes, the minimum salary threshold is typically AED 4,000-8,000 depending on the role. The UAE labor law requires that salaries be paid in AED through the Wages Protection System (WPS)." },
 ];
 
@@ -55,11 +49,20 @@ export default function Client() {
     const h = parseFloat(housing) || 0;
     const t = parseFloat(transport) || 0;
     if (b <= 0) return;
-    const gross = b + h + t;
-    const pension = isEmirati ? b * PENSION_RATE : 0;
-    const uiFee = gross >= UI_LOW_CAP ? UI_HIGH_FEE : UI_LOW_FEE;
-    const net = gross - pension - uiFee;
-    setResult({ gross, pension, uiFee, net, isEmirati });
+
+    const r = calculateUaeSalary({
+      basic: b,
+      housing: h,
+      transport: t,
+      nationality: isEmirati ? "emirati" : "non-emirati",
+    });
+    setResult({
+      gross: r.gross,
+      pension: r.employeePension,
+      uiFee: r.employeeUnemployment,
+      net: r.net,
+      isEmirati: r.national,
+    });
   };
 
   const schemaName = "UAE Salary Calculator";

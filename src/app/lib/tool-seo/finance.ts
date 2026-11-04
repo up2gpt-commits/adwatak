@@ -216,9 +216,9 @@ export const finance: ToolSeoCluster = {
 
   "salary-calculator": {
     ar: {
-      title: "حاسبة الراتب — حساب صافي الراتب والخصومات",
+      title: "حاسبة الراتب — السعودية والإمارات",
       description:
-        "احسب صافي راتبك بعد الضريبة والتأمينات الاجتماعية: الضريبة التصاعدية، حصة الموظف، التأمين الصحي، والعلاوات، مع شرح الخطوات بالأرقام ومواعيد الاستحقاق.",
+        "احسب صافي الراتب للسعودية والإمارات: GOSI وساند أو تقاعد وتأمين بطالة، مع بدلات السكن والنقل. مصر للسياق فقط ولا تُحسب. مجانًا وبدون تسجيل.",
       headings: [
         {
           h: "طريقة حساب صافي الراتب من الراتب الأساسي",
@@ -229,11 +229,12 @@ export const finance: ToolSeoCluster = {
           ],
         },
         {
-          h: "حساب الراتب في مصر والسعودية والإمارات",
+          h: "ما تحسبه الحاسبة: السعودية والإمارات — ومصر للسياق فقط",
           p: [
-            "مصر: حصة الموظف في التأمينات (نحو 11% من الأجر التأميني) وضريبة الدخل بشرائح تصاعدية من 0% حتى 27.5% مع إعفاء سنوي للشريحة الأولى، ويُخصم أيضًا رسم التأمين الصحي وضريبة كسب العمل على المعاش. الرقم الأهم عند المقارنة: صافي الراتب الفعلي لا الرقم المعلن، فمعاش التأمينات يُعاد منه جزء وجزء آخر لا.",
-            "السعودية: لا تُفرض ضريبة دخل على الرواتب الشخصية. التأمينات الاجتماعية (GOSI) هي الخصم الرئيسي: 9.75% على الموظف السعودي و11.75% على صاحب العمل. التفاصيل الكاملة — أساس الاشتراك، حد 1,500/45,000، ساند، ومكافأة نهاية الخدمة — في حاسبة الراتب السعودي.",
-            "الإمارات: صافي الراتب قريب من الإجمالي، وقد يخصم جهاز العمل رسومًا على الخلع (ترك العمل قبل نهاية العقد) والدفعة تُزاد في نهاية الخدمة. اما أنظمة السكن والتأمين الصحي فتلتزمها الشركة إن كانت عاملة في الشركة وما يتبقى منها يلزم بالموضوع إن لم يتفقا. ولذلك يظهر التفاوت في عرض الشركات: تفاوت الأجر الأساسي وبدل السكن هو ما يُحسب عليه نهاية الخدمة تمامًا.",
+            "الحاسبة تحسب قواعد بلدين فقط: السعودية والإمارات. اختر البلد والجنسية، وأدخل الأساسي وبدل السكن وبدل النقل، وسترى صافي الراتب حسب قواعد البلد المختار. مصر معروضة أدناه للسياق فقط، ولا تُطبق الحاسبة أي خصم مصري.",
+            "مصر (للسياق فقط — غير محسوبة): حصة الموظف في التأمينات نحو 11% من الأجر التأميني، وضريبة الدخل تصاعدية من 0% إلى 27.5% مع إعفاء سنوي للشريحة الأولى، ويُخصم أيضًا رسم التأمين الصحي وضريبة كسب العمل على المعاش. هذه نظرة عامة فقط، ولا توجد أداة مصرية على الموقع.",
+            "السعودية (محسوبة): لا تُفرض ضريبة دخل على الرواتب الشخصية. التأمينات الاجتماعية (GOSI) هي الخصم الرئيسي: 9.75% على الموظف السعودي و11.75% على صاحب العمل. التفاصيل الكاملة — أساس الاشتراك، حد 1,500/45,000، ساند، ومكافأة نهاية الخدمة — في حاسبة الراتب السعودي.",
+            "الإمارات (محسوبة): المواطن يدفع 5% من الراتب الأساسي تقاعدًا، وصاحب العمل 12.5%. جميع الموظفين يدفعون تأمين بطالة 5 دراهم شهريًا إذا كان الإجمالي أقل من 16,000، و10 دراهم إذا كان 16,000 فأكثر. لا ضريبة دخل. التفاصيل في حاسبة الراتب الإماراتي.",
           ],
         },
         {
@@ -269,50 +270,12 @@ export const finance: ToolSeoCluster = {
           ],
         },
 ],
-      faqs: [
-        {
-          question: "كيف أحسب صافي الراتب من الراتب الإجمالي؟",
-          answer:
-            "أدخل راتبك الإجمالي وعدد المعالين في الحاسبة بالأعلى، فتحسب لك التأمينات والضريبة التصاعدية ثم تطرح الناتج لتظهر الصافي. الطريقة اليدوية: اطرح حصة التأمينات أولًا ثم طبّق شرائح الضريبة على المتبقي، فتحصل على الضريبة المستحقة ثم على الصافي.",
-        },
-        {
-          question: "هل الضريبة على الراتب نسبة واحدة؟",
-          answer:
-            "لا، الضريبة تصاعدية بشرائح: جزء من دخلك معفى أو بضريبة صفرية، والجزء الأعلى بضريبة أعلى. المعدل الفعلي (الضريبة ÷ الدخل) أقل دائمًا من معدل الشريحة الأعلى، لذلك لا يصح أن تقول إن ضريبتي 27.5% وتضرب الراتب كله في النسبة، بل تُطبَّق الشريحة على الجزء الداخل فيها فقط.",
-        },
-        {
-          question: "ما الفرق بين الراتب الأساسي وإجمالي الراتب؟",
-          answer:
-            "الأساسي هو الرقم الذي تُحسب عليه التأمينات ومكافأة نهاية الخدمة ومعظم البدلات وزيادات العمل، والإجمالي هو الأساسي + البدلات الثابتة (السكن، المواصلات، الطبيعة) + الحوافز. لا تتفاوض على الإجمالي فقط، فالأساسي هو الذي يحكم مكافأة نهاية الخدمة والتأمينات، وكان نصيبك منه يجب أن يكون أكبر وهي القاعدة الأولى في تقييم أي عرض عمل.",
-        },
-        {
-          question: "هل بدل السكن والمواصلات يخضع للضريبة؟",
-          answer:
-            "في السعودية والإمارات غالبًا لا يخضع بدل السكن والمواصلات للضريبة لأنها غير مفروضة على الأجور الشخصية أصلًا، ويُحتسب بدل السكن ضمن الأجر الذي يُحسب عليه نهاية الخدمة في السعودية. أما في مصر فالضريبة مفروضة على الدخل من العمل بشرائح، وبعض البدلات معفاة بشروط (بدل سفر أو انتداب) والبعض الآخر خاضع.",
-        },
-        {
-          question: "هل الحاسبة تحسب الراتب لسنة كاملة أم لشهر واحد؟",
-          answer:
-            "الحاسبة تحسب شهريًا وسنويًا معًا وتُظهر الشريحة الحدية ومعدل الضريبة الفعلي، فتستطيع أن تعرف هل من الأنسب لك الحصول على علاوة شهرية أم مكافأة سنوية. وللمقارنة بين بلدين أدخل نفس الراتب في الحاسبة العربية والمصرية وبحسب الحالة في القوانين المختلفة لترى الصافي والفارق الحقيقي، لا اسم الراتب.",
-        },
-              {
-          question: "كيف أحسب الراتب مع البدلات بدقة؟",
-          answer:
-            "اجمع الأساسي والبدلات الخاضعة للاشتراك ثم اطرح حصتك من التأمينات والضريبة المستحقة على الشهري. لا تبدأ من البدلات، لأن الأساس الخاضع هو محور الحساب، والزيادة فيه ترفع المعاش وترفع الخصم معًا.",
-        },
-        {
-          question: "هل يُحسب الراتب التقاعدي التأمينات الاجتماعية على كل البدلات؟",
-          answer:
-            "ليس بالضرورة؛ يعتمد على تعريف الأجر الخاضع في نظام كل بلد. بعض البدلات تدخل وبعضها لا، والأثر يتراكم على مدى سنوات الاشتراك. قدّم تفصيل بنود راتبك لمؤسسة التقاعد للتقدير الدقيق.",
-        },
-        {
-          question: "لماذا يزيد خصم التأمينات في بعض الأشهر ثم يتوقف؟",
-          answer:
-            "لوجود حد أعلى للاشتراك (أو محدلات موسمية في نظام بعض البلدان). عند بلوغ السقف يتوقف الخصم أو يثبت، ولذلك لا تزداد الخصومات مع الزيادة في الرواتب المرتفعة.",
-        },
-],
+      faqs: [],
     },
     en: {
+      title: "Net Salary Calculator — Saudi Arabia & UAE",
+      description:
+        "Calculate net salary for Saudi Arabia and the UAE: GOSI/SANED or pension/unemployment insurance, with housing and transport allowances. Egypt is background only and is not calculated. Free, no signup.",
       headings: [
         {
           h: "How to calculate net salary from basic salary",
@@ -323,11 +286,12 @@ export const finance: ToolSeoCluster = {
           ],
         },
         {
-          h: "Salary calculation in Egypt, Saudi Arabia, and the UAE",
+          h: "What the calculator covers: Saudi Arabia and the UAE — Egypt is background only",
           p: [
-            "Egypt: the employee's social-insurance share is about 11% of the insured wage, and income tax is progressive from 0% to 27.5% with an annual exemption for the first bracket. Health-insurance fees and labor tax on the pension are also deducted. Compare actual net pay, not the advertised figure, because part of the pension contribution is returned and part is not.",
-            "Saudi Arabia: personal salaries are not subject to income tax. GOSI is the main payroll deduction: 9.75% for the Saudi employee and 11.75% for the employer. Full details — the contributory wage, the 1,500/45,000 limits, SANED, and end-of-service — are on the Saudi Salary Calculator.",
-            "UAE: net pay is close to gross. The labor authority may charge fees for leaving work before the end of the contract, and end-of-service pay is added at the end. Housing and health insurance are handled according to the company's obligations and the employment contract. Because end-of-service pay in the UAE is calculated on basic salary, the split between basic and housing matters.",
+            "This calculator applies the rules of two countries only: Saudi Arabia and the United Arab Emirates. Choose the country and nationality, enter basic salary, housing and transport, and the result follows that country's rules. Egypt is shown below for background only; no Egyptian deduction is calculated.",
+            "Egypt (background only — not calculated): the employee's social-insurance share is about 11% of the insured wage, and income tax is progressive from 0% to 27.5% with an annual exemption for the first bracket. Health-insurance fees and labor tax on the pension are also deducted. This is context only, and there is no Egypt salary tool on the site.",
+            "Saudi Arabia (calculated): personal salaries are not subject to income tax. GOSI is the main payroll deduction: 9.75% for the Saudi employee and 11.75% for the employer. Full details — the contributory wage, the 1,500/45,000 limits, SANED, and end-of-service — are on the Saudi Salary Calculator.",
+            "UAE (calculated): an Emirati pays 5% of basic salary as pension, and the employer pays 12.5%. All employees pay unemployment insurance of AED 5/month when gross is below AED 16,000, and AED 10/month at AED 16,000 or above. There is no income tax. Full details are on the UAE Salary Calculator.",
           ],
         },
         {

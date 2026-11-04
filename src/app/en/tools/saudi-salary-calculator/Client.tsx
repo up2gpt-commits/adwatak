@@ -6,18 +6,11 @@ import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
+import { calculateSaudiSalary } from "@/lib/salary";
 
 function fmtCurrency(n: number) {
   return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
-
-const PENSION_RATE = 0.09;
-const SANED_RATE = 0.0075;
-const HAZARDS_RATE = 0.02;
-const GOSI_FLOOR = 1500;
-const HAZARDS_FLOOR = 400;
-const GOSI_CAP = 45000;
-const HOUSING_CAP = 3000;
 
 const faqs = [
   { question: "What is the GOSI employee deduction in Saudi Arabia?", answer: "9.75% of the contributory wage: 9% for the pension branch and 0.75% for SANED. The employer pays 11.75% (9% pension + 2% occupational hazards + 0.75% SANED). SANED is already inside the 9.75%, so it is not added again." },
@@ -79,31 +72,24 @@ export default function Client() {
     const t = parseFloat(transport) || 0;
     if (b <= 0) return;
 
-    const gross = b + h + t;
-    const housingInBase = Math.min(h, HOUSING_CAP);
-    const saudiBase = Math.min(Math.max(b + housingInBase, GOSI_FLOOR), GOSI_CAP);
-    const hazardsBase = Math.min(Math.max(b + housingInBase, HAZARDS_FLOOR), GOSI_CAP);
-    const pension = isSaudi ? saudiBase * PENSION_RATE : 0;
-    const saned = isSaudi ? saudiBase * SANED_RATE : 0;
-    const employeeTotal = pension + saned;
-    const employerPension = isSaudi ? saudiBase * PENSION_RATE : 0;
-    const employerHazards = (isSaudi ? saudiBase : hazardsBase) * HAZARDS_RATE;
-    const employerSaned = isSaudi ? saudiBase * SANED_RATE : 0;
-    const employerTotal = employerPension + employerHazards + employerSaned;
-    const net = gross - employeeTotal;
-
+    const r = calculateSaudiSalary({
+      basic: b,
+      housing: h,
+      transport: t,
+      nationality: isSaudi ? "saudi" : "non-saudi",
+    });
     setResult({
-      gross,
-      gosiBase: isSaudi ? saudiBase : hazardsBase,
-      pension,
-      saned,
-      employeeTotal,
-      employerPension,
-      employerHazards,
-      employerSaned,
-      employerTotal,
-      net,
-      isSaudi,
+      gross: r.gross,
+      gosiBase: r.base,
+      pension: r.employeePension,
+      saned: r.employeeUnemployment,
+      employeeTotal: r.employeeTotal,
+      employerPension: r.employerPension,
+      employerHazards: r.employerOther,
+      employerSaned: r.employerUnemployment,
+      employerTotal: r.employerTotal,
+      net: r.net,
+      isSaudi: r.national,
     });
   };
 

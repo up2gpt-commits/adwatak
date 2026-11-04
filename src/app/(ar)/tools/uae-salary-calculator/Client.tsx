@@ -6,14 +6,9 @@ import ShareButtons from "../../../components/ShareButtons";
 import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
+import { calculateUaeSalary } from "@/lib/salary";
 
-function fmt(n: number) { return n.toLocaleString("en-US", { maximumFractionDigits: 2 }); }
 function fmtCurrency(n: number) { return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-
-const PENSION_RATE = 0.05;
-const UI_LOW_CAP = 16000;
-const UI_LOW_FEE = 5;
-const UI_HIGH_FEE = 10;
 
 const faqs = [
   { question: "ما هي الخصومات المطبقة على الرواتب في الإمارات؟", answer: "للمواطنين الإماراتيين: 5% من الراتب الأساسي كمساهمة في التقاعد (GPSSA). لغير المواطنين: لا توجد خصومات تقاعد إلزامية من الراتب. تأمين البطالة (ILOE) منذ 2023: 5 دراهم شهرياً للرواتب تحت 16,000 درهم، أو 10 دراهم للرواتب 16,000 درهم فأكثر. لا توجد ضريبة دخل شخصي في الإمارات — الرواتب معفاة تماماً من الضرائب." },
@@ -22,7 +17,7 @@ const faqs = [
   { question: "هل تأمين البطالة إلزامي في الإمارات؟", answer: "نعم، نظام التأمين ضد البطالة (ILOE) إلزامي منذ يناير 2023 لجميع الموظفين — مواطنين ومقيمين. الاشتراك الشهري: 5 دراهم للرواتب تحت 16,000 درهم، و10 دراهم للرواتب 16,000 درهم فأكثر. يوفر تعويضاً يصل إلى 60% من متوسط الراتب الشهري لمدة تصل إلى 3 أشهر لكل مطالبة. الغرامة على عدم الاشتراك تصل إلى 400 درهم." },
   { question: "هل بدل السكن والمواصلات خاضع للضريبة في الإمارات؟", answer: "لا توجد ضرائب على أي مكون من مكونات الراتب في الإمارات — الراتب الأساسي، بدل السكن، بدل المواصلات، وجميع المزايا الأخرى معفاة تماماً من الضرائب. الإمارات تعمل بنظام صفر ضريبة دخل. يتراوح بدل السكن عادة بين 20-40% من الراتب الأساسي حسب الشركة والوظيفة." },
   { question: "ما هو الحد الأدنى للأجور في الإمارات؟", answer: "لا يوجد حد أدنى فيدرالي للأجور في الإمارات يغطي جميع القطاعات. وزارة الموارد البشرية والتوطين (MOHRE) تحدد حدوداً دنيا لفئات معينة. في القطاع الخاص، تُحدد الرواتب حسب عقد العمل. لأغراض تأشيرة العمل، الحد الأدنى يتراوح عادة بين 4,000-8,000 درهم حسب الوظيفة." },
-  { question: "كيف تقارن الرواتب في الإمارات مع دول الخليج الأخرى؟", answer: "الرواتب في الإمارات تنافسية مع دول الخليج الأخرى. بينما في السعودية خصومات GOSI (9.75%) وساند (1%) للمواطنين، الإمارات لديها نسبة تقاعد أقل (5%) للمواطنين ورسوم تأمين بطالة ثابتة بسيطة. كلتا الدولتين ليس لديهما ضريبة دخل. تكلفة المعيشة في دبي وأبوظبي أعلى، لكن الرواتب غالباً ما تشمل بدلات سكن." },
+  { question: "كيف تقارن الرواتب في الإمارات مع دول الخليج الأخرى؟", answer: "الرواتب في الإمارات تنافسية مع دول الخليج الأخرى. في السعودية نسبة GOSI الإجمالية 9.75% للمواطنين، وهي تشمل ساند بنسبة 0.75% داخل النسبة وليست 1% إضافية. الإمارات لديها نسبة تقاعد 5% للمواطنين ورسوم تأمين بطالة ثابتة بسيطة. كلتا الدولتين ليس لديهما ضريبة دخل. تكلفة المعيشة في دبي وأبوظبي أعلى، لكن الرواتب غالباً ما تشمل بدلات سكن." },
 ];
 
 const relatedTools = [
@@ -54,11 +49,20 @@ export default function Client() {
     const h = parseFloat(housing) || 0;
     const t = parseFloat(transport) || 0;
     if (b <= 0) return;
-    const gross = b + h + t;
-    const pension = isEmirati ? b * PENSION_RATE : 0;
-    const uiFee = gross >= UI_LOW_CAP ? UI_HIGH_FEE : UI_LOW_FEE;
-    const net = gross - pension - uiFee;
-    setResult({ gross, pension, uiFee, net, isEmirati });
+
+    const r = calculateUaeSalary({
+      basic: b,
+      housing: h,
+      transport: t,
+      nationality: isEmirati ? "emirati" : "non-emirati",
+    });
+    setResult({
+      gross: r.gross,
+      pension: r.employeePension,
+      uiFee: r.employeeUnemployment,
+      net: r.net,
+      isEmirati: r.national,
+    });
   };
 
   const schemaName = "حاسبة الراتب الإماراتي";
