@@ -6,6 +6,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import { toGregorian, toHijri } from "@/lib/hijri";
 
 const faqs = [
   { question: "ما هو التقويم الهجري؟", answer: "التقويم الهجري هو التقويم الإسلامي القمري الذي يبدأ من هجرة النبي محمد ﷺ من مكة إلى المدينة عام 622 ميلادي. يتكون من 12 شهراً قمرياً و354 أو 355 يوماً. يُستخدم رسمياً في السعودية للمعاملات الحكومية والمناسبات الدينية." },
@@ -54,38 +55,6 @@ export default function Client() {
   const [month, setMonth] = useState("1");
   const [day, setDay] = useState("");
   const [result, setResult] = useState<any>(null);
-
-  const toGregorian = (y: number, m: number, d: number) => {
-    const jd = Math.floor((11 * y + 3) / 30) + Math.floor((m - 1) * 29.5) + d + 1948440 - 385;
-    const l = jd + 68569; const n = Math.floor(4 * l / 146097);
-    const l2 = l - Math.floor((146097 * n + 3) / 4);
-    const i = Math.floor(4000 * (l2 + 1) / 1461001);
-    const l3 = l2 - Math.floor(1461 * i / 4) + 31;
-    const j = Math.floor(80 * l3 / 2447);
-    const dd = l3 - Math.floor(2447 * j / 80);
-    const mm = Math.floor(j / 11);
-    return { y: 100 * (n - 49) + i + mm, m: mm + 2 - 12 * mm, d: dd };
-  };
-
-  const toHijri = (y: number, m: number, d: number) => {
-    const a1 = Math.floor((m - 14) / 12);
-    const jd1 = (1461 * (y + 4800 + a1)) / 4;
-    const jd2 = (367 * (m - 2 - 12 * a1)) / 12;
-    const jd3 = (3 * Math.floor((y + 4900 + a1) / 100)) / 4;
-    const jd = Math.floor(jd1) + Math.floor(jd2) - Math.floor(jd3) + d - 32075;
-    const l = jd - 1948440 + 10632;
-    const n = Math.floor((l - 1) / 10631);
-    const l2 = l - 10631 * n + 354;
-    const j1 = Math.floor((10985 - l2) / 5316);
-    const j2 = Math.floor((50 * l2) / 17719);
-    const j3 = Math.floor(l2 / 5670);
-    const j4 = Math.floor((43 * l2) / 15238);
-    const j = j1 * j2 + j3 * j4;
-    const l3 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
-    const mh = Math.floor((24 * l3) / 709);
-    const dd = l3 - Math.floor((709 * mh) / 24);
-    return { y: 30 * n + j - 30, m: mh, d: dd };
-  };
 
   const convert = () => {
     const y = parseFloat(year), m = parseFloat(month), d = parseFloat(day);

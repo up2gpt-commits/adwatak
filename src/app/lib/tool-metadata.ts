@@ -169,11 +169,11 @@ export const TOOLS_META: Record<string, ToolMeta> = {
   "salary-calculator": {
     slug: "salary-calculator",
     nameAr: "حاسبة الراتب الصافي",
-    nameEn: "Salary Calculator",
+    nameEn: "Net Salary Calculator",
     nameTr: "Net Maaş Hesaplama",
     nameId: "Kalkulator Gaji Bersih",
     descAr: "أداة مجانية تعمل مباشرة في المتصفح لتحويل ومعالجة الملفات بسهولة وسرعة دون الحاجة إلى تثبيت أي برامج أو تسجيل، مع نتائج دقيقة وآمنة تمامًا.",
-    descEn: "Annual, monthly, biweekly, weekly, and hourly pay conversion with Saudi GOSI, Egyptian tax, and UAE labor rules explained.",
+    descEn: "Net salary calculator for Saudi Arabia and the Gulf — estimate GOSI and take-home pay from gross salary and housing allowance.",
     descTr: "Suudi Arabistan ve Körfez için net maaş hesaplayıcı — sigorta ve kesintilerden sonra elinize geçen maaşı bu ücretsiz ve hızlı araçla net görün.",
     descId: "Kalkulator gaji bersih untuk Arab Saudi dan Teluk — lihat gaji bersih setelah asuransi dan potongan dengan jelas lewat alat gratis dan cepat ini.",
     categoryAr: "الحاسبات المالية",
