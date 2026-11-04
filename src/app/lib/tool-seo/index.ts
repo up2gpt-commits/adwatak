@@ -10,6 +10,7 @@ import { daily } from "./daily";
 import { extra } from "./extra";
 import { extra2 } from "./extra2";
 import { extra3 } from "./extra3";
+import { batchA } from "./batchA";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -51,6 +52,21 @@ for (const [slug, langMap] of [
     REGISTRY[slug][key] = {
       ...(prev ?? {}),
       headings: [...(prev?.headings ?? []), ...(e.headings ?? [])],
+    };
+  }
+}
+
+// Batch A replaces the thin English heading set rather than appending to it,
+// so each English page has exactly one H2 per Arabic body H2, in order.
+for (const [slug, langMap] of Object.entries(batchA)) {
+  REGISTRY[slug] = REGISTRY[slug] ?? {};
+  for (const [lang, e] of Object.entries(langMap)) {
+    const key = lang as SeoLang;
+    const prev = REGISTRY[slug][key];
+    REGISTRY[slug][key] = {
+      ...(prev ?? {}),
+      headings: e.headings ?? prev?.headings ?? [],
+      faqs: e.faqs ?? prev?.faqs ?? [],
     };
   }
 }

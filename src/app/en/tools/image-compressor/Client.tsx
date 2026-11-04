@@ -1,4 +1,57 @@
-"use client";import{useState,useRef}from"react";import StructuredData,{toolSchema,faqSchema,breadcrumbSchema,speakableSchema,howToSchema }from"../../../components/StructuredData";import Breadcrumb from"../../../components/Breadcrumb";import ShareButtons from"../../../components/ShareButtons";import FAQSection from"../../../components/FAQSection";import RelatedTools from"../../../components/RelatedTools";import SEOContent from"../../../components/SEOContent";const faqs=[{question:"What is Image Compressor?",answer:"A free tool that reduces image file size without changing dimensions. Uses advanced compression while maintaining acceptable quality. All in your browser."},{question:"Does compression reduce quality?",answer:"Yes, depending on quality level. High quality = larger file. Low quality = smaller file. Adjust the slider to find your sweet spot."},{question:"What formats are supported?",answer:"JPG, PNG, WebP. Adjust quality from 0% to 100%."},{question:"Do I need to upload to your server?",answer:"No! All processing is in your browser using Canvas API. Your image never leaves your device."},{question:"How much can I compress?",answer:"Large images can be compressed 50-80%. Small images compress less. Try different quality levels to see what works."},{question:"Best quality for web?",answer:"70-80% gives excellent balance. For print: 90-100%. For email: 50-60%."},{question:"Which is better for web, JPG or WebP?",answer:"WebP: 25-35% smaller with same quality. All modern browsers support it. JPG is universally supported."},{question:"Is it completely free?",answer:"Yes, 100% free. No registration, no limits, no watermarks."},{question:"Does it work on mobile?",answer:"Yes, fully responsive on all devices."},{question:"How to use it?",answer:"Upload an image, adjust quality slider, choose format, and compress. Preview comparison before downloading."},{question:"What's the difference between compress and resize?",answer:"Compress reduces file size keeping dimensions. Resize changes dimensions. Use both for best results."},{question:"Can I compress large images?",answer:"Yes, up to 20 megapixels. Larger images may slow the browser."}];const relatedTools=[{title:"Image Resizer",icon:"🖼️",href:"/en/tools/image-resizer"},{title:"YouTube Thumbnail Downloader",icon:"▶️",href:"/en/tools/youtube-thumbnail-downloader"},{title:"Image to PDF",icon:"📄",href:"/en/tools/image-to-pdf"},{title:"QR Generator",icon:"🔳",href:"/en/tools/qr-generator"},];const seoContent=["Free Image Compressor — reduce image file size while maintaining quality. Upload, adjust quality, and download. All in your browser, no server upload.","Ideal for website owners and bloggers. Compressed images speed up page loading and improve Google ranking. Site speed is a critical SEO factor.","Supports JPG, PNG, WebP. Interactive quality slider shows results in real-time. Compare file size before and after compression.","All processing locally in your browser using Canvas. No server upload — complete privacy guaranteed.","Tip: Use WebP at 80% quality for web. For photos use JPG at 75%. For flat-color graphics use PNG."];export default function Client(){const[imageFile,setImageFile]=useState<File|null>(null);const[imageUrl,setImageUrl]=useState("");const[quality,setQuality]=useState(80);const[originalSize,setOriginalSize]=useState(0);const[compressedUrl,setCompressedUrl]=useState<string|null>(null);const[compressedSize,setCompressedSize]=useState(0);const[format,setFormat]=useState("webp");const canvasRef=useRef<HTMLCanvasElement>(null);const handleImage=(e:React.ChangeEvent<HTMLInputElement>)=>{const file=e.target.files?.[0];if(!file)return;setImageFile(file);setOriginalSize(file.size);setImageUrl(URL.createObjectURL(file));setCompressedUrl(null);};const compress=()=>{if(!imageFile)return;const img=new Image();img.onload=()=>{const canvas=canvasRef.current!;canvas.width=img.width;canvas.height=img.height;const ctx=canvas.getContext("2d")!;ctx.drawImage(img,0,0);const mime=format==="jpg"?"image/jpeg":`image/${format}`;const dataUrl=canvas.toDataURL(mime,quality/100);setCompressedUrl(dataUrl);setCompressedSize(Math.round(dataUrl.split(",")[1].length*0.75));};img.src=imageUrl;};return(<div className="max-w-[760px] mx-auto"><StructuredData data={toolSchema("Image Compressor","Reduce image file size while maintaining quality","https://adwatak.cloud/en/tools/image-compressor","en","Image Tools")}/><StructuredData data={faqSchema(faqs)}/><StructuredData data={breadcrumbSchema([{name:"Home",url:"https://adwatak.cloud/en"},{name:"Image Tools",url:"https://adwatak.cloud/en/tools/image"},{name:"Image Compressor",url:"https://adwatak.cloud/en/tools/image-compressor"}])}/>{/* GEO: HowTo — step by step for AI engines */}
+"use client";import{useState,useRef}from"react";import StructuredData,{toolSchema,faqSchema,breadcrumbSchema,speakableSchema,howToSchema }from"../../../components/StructuredData";import Breadcrumb from"../../../components/Breadcrumb";import ShareButtons from"../../../components/ShareButtons";import FAQSection from"../../../components/FAQSection";import RelatedTools from"../../../components/RelatedTools";import SEOContent from"../../../components/SEOContent";const faqs=[
+  {
+    "question": "What is the image compressor?",
+    "answer": "A free tool that reduces image file size while keeping acceptable quality. Upload an image, adjust the quality level, and download the compressed result. Everything runs in your browser without uploading the image to a server."
+  },
+  {
+    "question": "Is the tool free?",
+    "answer": "Yes, it is completely free, with no registration, no limits, and no watermarks."
+  },
+  {
+    "question": "How much can I reduce the image size?",
+    "answer": "It depends on the original image. Large images can often be compressed by 50–80%; very small images compress less. Try different quality levels to find the right balance."
+  },
+  {
+    "question": "What is the best quality level for the web?",
+    "answer": "For the web, 70–80% gives a good balance between quality and file size. For print, use 90–100%. For email, 50–60% is usually enough."
+  },
+  {
+    "question": "Which is better for the web, JPG or WebP?",
+    "answer": "WebP is better: it is about 25–35% smaller at the same quality, and all modern browsers support it. JPG remains supported everywhere."
+  },
+  {
+    "question": "Does the tool work on mobile?",
+    "answer": "Yes, it works on phones and tablets, and the responsive interface fits all screen sizes."
+  },
+  {
+    "question": "How do I use the tool?",
+    "answer": "Upload the image, choose the format (JPG, PNG, or WebP), use the quality slider from 0% to 100%, check the instant preview and size comparison, then download the result."
+  },
+  {
+    "question": "Can I compress a very large image?",
+    "answer": "Yes, up to 20 megapixels. Larger images may slow the browser down."
+  },
+  {
+    "question": "Does compression noticeably reduce image quality?",
+    "answer": "At medium settings of 70–80%, the eye usually sees no difference at the image's real size. The difference appears at strong zoom or large-format printing. If halos appear around edges, reduce the compression or use a lossless format."
+  },
+  {
+    "question": "What is the difference between compressing and resizing an image?",
+    "answer": "Compression reduces the bytes that describe the same dimensions. Resizing changes the pixel dimensions themselves. Resizing saves much more and helps on-screen display, while compression alone preserves the ability to print at large dimensions."
+  },
+  {
+    "question": "Are my images uploaded to a server during online compression?",
+    "answer": "No. Compression runs entirely in your browser using Canvas. The image is not sent to any server and no external copy remains, which matters for images with location data or personal documents."
+  },
+  {
+    "question": "What is the best format to save images in after compression?",
+    "answer": "JPEG for photographs, PNG for icons, interfaces, and sharp text, and WebP when you want the best balance of size and quality with modern browser support. For websites, WebP is preferred with JPEG as a fallback."
+  },
+  {
+    "question": "How do I compress a document image without making it unreadable?",
+    "answer": "Use a quality of 70–80% with a width of at least 1,600 pixels, and prefer JPEG over PNG for photographed documents."
+  }
+];const relatedTools=[{title:"Image Resizer",icon:"🖼️",href:"/en/tools/image-resizer"},{title:"YouTube Thumbnail Downloader",icon:"▶️",href:"/en/tools/youtube-thumbnail-downloader"},{title:"Image to PDF",icon:"📄",href:"/en/tools/image-to-pdf"},{title:"QR Generator",icon:"🔳",href:"/en/tools/qr-generator"},];const seoContent=["Free Image Compressor — reduce image file size while maintaining quality. Upload, adjust quality, and download. All in your browser, no server upload.","Ideal for website owners and bloggers. Compressed images speed up page loading and improve Google ranking. Site speed is a critical SEO factor.","Supports JPG, PNG, WebP. Interactive quality slider shows results in real-time. Compare file size before and after compression.","All processing locally in your browser using Canvas. No server upload — complete privacy guaranteed.","Tip: Use WebP at 80% quality for web. For photos use JPG at 75%. For flat-color graphics use PNG."];export default function Client(){const[imageFile,setImageFile]=useState<File|null>(null);const[imageUrl,setImageUrl]=useState("");const[quality,setQuality]=useState(80);const[originalSize,setOriginalSize]=useState(0);const[compressedUrl,setCompressedUrl]=useState<string|null>(null);const[compressedSize,setCompressedSize]=useState(0);const[format,setFormat]=useState("webp");const canvasRef=useRef<HTMLCanvasElement>(null);const handleImage=(e:React.ChangeEvent<HTMLInputElement>)=>{const file=e.target.files?.[0];if(!file)return;setImageFile(file);setOriginalSize(file.size);setImageUrl(URL.createObjectURL(file));setCompressedUrl(null);};const compress=()=>{if(!imageFile)return;const img=new Image();img.onload=()=>{const canvas=canvasRef.current!;canvas.width=img.width;canvas.height=img.height;const ctx=canvas.getContext("2d")!;ctx.drawImage(img,0,0);const mime=format==="jpg"?"image/jpeg":`image/${format}`;const dataUrl=canvas.toDataURL(mime,quality/100);setCompressedUrl(dataUrl);setCompressedSize(Math.round(dataUrl.split(",")[1].length*0.75));};img.src=imageUrl;};return(<div className="max-w-[760px] mx-auto"><StructuredData data={toolSchema("Image Compressor","Reduce image file size while maintaining quality","https://adwatak.cloud/en/tools/image-compressor","en","Image Tools")}/><StructuredData data={faqSchema(faqs)}/><StructuredData data={breadcrumbSchema([{name:"Home",url:"https://adwatak.cloud/en"},{name:"Image Tools",url:"https://adwatak.cloud/en/tools/image"},{name:"Image Compressor",url:"https://adwatak.cloud/en/tools/image-compressor"}])}/>{/* GEO: HowTo — step by step for AI engines */}
       <StructuredData data={howToSchema("How to use this tool", "Free online tool. Works directly in your browser. No registration required.", [{name:"Open the tool",text:"Navigate to this tool page on Adwatak"},{name:"Enter your data",text:"Fill in the required fields"},{name:"Get results",text:"Click the calculate or generate button"},{name:"Use or share",text:"Copy, download, or share the results"}],"less than a minute","en")} />
       {/* GEO: Speakable — AI/voice engines */}
       <StructuredData data={speakableSchema(["h1","h2","main"])} />

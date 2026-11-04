@@ -8,16 +8,62 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 
 const faqs = [
-  { question: "What is Image to Text OCR?", answer: "Image to Text OCR extracts text from any image — books, documents, signs, screenshots. Uses advanced AI (Gemma 4 Vision) for highly accurate text extraction supporting Arabic and English." },
-  { question: "Is it free?", answer: "Yes, 100% free. No registration and no usage limits." },
-  { question: "Do you upload my images to a server?", answer: "Yes, images are sent to our server for AI processing and deleted immediately. We do not store any images." },
-  { question: "How accurate is the AI OCR?", answer: "Very high! We use Google DeepMind's Gemma 4 Vision AI — much more accurate than traditional Tesseract OCR engines. Supports Arabic, English, and mixed languages." },
-  { question: "What image formats are supported?", answer: "All common formats: JPG, PNG, WEBP, BMP, GIF." },
-  { question: "Does it work on mobile?", answer: "Yes, fully responsive on all devices." },
-  { question: "Does it support Arabic and English together?", answer: "Yes, it handles Arabic, English, and mixed text in the same image perfectly." },
-  { question: "What if results aren't accurate?", answer: "Use a higher quality image with clearer text. The AI performs best with well-lit, high-resolution images." },
-  { question: "Can I use it commercially?", answer: "Yes, results are free for personal and commercial use." },
-  { question: "Is it updated?", answer: "Yes, powered by Google DeepMind's latest Gemma 4 Vision model." },
+  {
+    "question": "What is the image-to-text tool?",
+    "answer": "An OCR tool that extracts text from any image — books, documents, signs, and screenshots. It uses advanced AI (Gemma 4 Vision) for high accuracy in Arabic and English."
+  },
+  {
+    "question": "Do I need to upload files to your server?",
+    "answer": "Yes. The image is uploaded for processing by the AI OCR service and is deleted immediately afterwards. We do not store any images."
+  },
+  {
+    "question": "How accurate is the text recognition?",
+    "answer": "Very high. We use the Gemma 4 Vision AI model, which is more accurate than traditional OCR engines and recognises Arabic, English, and mixed text."
+  },
+  {
+    "question": "What image types are supported?",
+    "answer": "All common formats: JPG, PNG, WEBP, BMP, and GIF."
+  },
+  {
+    "question": "Does it work on mobile?",
+    "answer": "Yes, it works on phones, tablets, and laptops."
+  },
+  {
+    "question": "Does it support Arabic and English together?",
+    "answer": "Yes. It supports Arabic, English, and mixed text in the same image."
+  },
+  {
+    "question": "Can I use it commercially?",
+    "answer": "Yes, the results can be used for personal and commercial purposes."
+  },
+  {
+    "question": "Is the tool updated?",
+    "answer": "Yes, it uses the latest AI technology from Google DeepMind."
+  },
+  {
+    "question": "Is image-to-text completely free?",
+    "answer": "Yes, it is free with no registration, no credit, and no cut-off. The image is processed by the OCR service; after extraction you can copy or download the text. The service deletes the image after processing and does not store it."
+  },
+  {
+    "question": "What is the best way to improve Arabic OCR accuracy?",
+    "answer": "Photograph the page flat in indirect daylight, crop the margins and background, keep the page 2,000–3,000 pixels on the long edge, and convert it to grayscale for black-on-white print. If the page has two columns, crop each column separately. These steps improve accuracy more than any setting."
+  },
+  {
+    "question": "Does the tool work on handwriting?",
+    "answer": "Best results come from printed text, not handwriting. Clear handwriting may be partially read, while fast connected writing usually gives poor results because the engine needs stable letter shapes. For a reasonable result from handwriting, photograph one large letter per line if possible."
+  },
+  {
+    "question": "Can I extract text from an image inside a PDF?",
+    "answer": "Yes. First convert the PDF page to an image, by taking a screenshot or exporting the page as PNG, then extract the text. If the PDF is already text-based, no conversion is needed; copy the text directly. Image extraction is necessary only for a scanned PDF, because a scan is an image, not text."
+  },
+  {
+    "question": "Why does extraction from a small or low-resolution image start with errors?",
+    "answer": "The engine needs enough pixels per character to distinguish dots and joins. Below about 30 pixels per text line, letters become similar and errors increase. The fix is a new photo or scan at higher resolution, not a settings change."
+  },
+  {
+    "question": "What is the best scan resolution for long Arabic text?",
+    "answer": "300 DPI in grayscale, saved as PNG or TIFF without loss. Raising it to 600 DPI helps only with very small letters and joined dots, and doubles the file size for limited benefit."
+  }
 ];
 
 const relatedTools = [
