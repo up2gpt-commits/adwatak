@@ -232,7 +232,7 @@ export const finance: ToolSeoCluster = {
           h: "حساب الراتب في مصر والسعودية والإمارات",
           p: [
             "مصر: حصة الموظف في التأمينات (نحو 11% من الأجر التأميني) وضريبة الدخل بشرائح تصاعدية من 0% حتى 27.5% مع إعفاء سنوي للشريحة الأولى، ويُخصم أيضًا رسم التأمين الصحي وضريبة كسب العمل على المعاش. الرقم الأهم عند المقارنة: صافي الراتب الفعلي لا الرقم المعلن، فمعاش التأمينات يُعاد منه جزء وجزء آخر لا.",
-            "السعودية: راتبك في العقد يشمل بشكل معتاد الأجر الأساسي وبدل السكن (نحو 25% من الأساسي) وغيرها، والتأمينات الاجتماعية 9.75% على السعوديين (حصة صاحب العمل 11.75%)، والضريبة لا تُخصم على الرواتب الشخصية داخل السعودية، وهذا آخر سبب يجعل صافي الراتب قريبًا من الإجمالي، لكن الوافد يُطلب منه إخراج مقابل مالي لنقل الكفالة/الإقامة وتجديدها.",
+            "السعودية: لا تُفرض ضريبة دخل على الرواتب الشخصية. التأمينات الاجتماعية (GOSI) هي الخصم الرئيسي: 9.75% على الموظف السعودي و11.75% على صاحب العمل. التفاصيل الكاملة — أساس الاشتراك، حد 1,500/45,000، ساند، ومكافأة نهاية الخدمة — في حاسبة الراتب السعودي.",
             "الإمارات: صافي الراتب قريب من الإجمالي، وقد يخصم جهاز العمل رسومًا على الخلع (ترك العمل قبل نهاية العقد) والدفعة تُزاد في نهاية الخدمة. اما أنظمة السكن والتأمين الصحي فتلتزمها الشركة إن كانت عاملة في الشركة وما يتبقى منها يلزم بالموضوع إن لم يتفقا. ولذلك يظهر التفاوت في عرض الشركات: تفاوت الأجر الأساسي وبدل السكن هو ما يُحسب عليه نهاية الخدمة تمامًا.",
           ],
         },
@@ -326,7 +326,7 @@ export const finance: ToolSeoCluster = {
           h: "Salary calculation in Egypt, Saudi Arabia, and the UAE",
           p: [
             "Egypt: the employee's social-insurance share is about 11% of the insured wage, and income tax is progressive from 0% to 27.5% with an annual exemption for the first bracket. Health-insurance fees and labor tax on the pension are also deducted. Compare actual net pay, not the advertised figure, because part of the pension contribution is returned and part is not.",
-            "Saudi Arabia: the contract salary usually includes basic pay, a housing allowance of about 25% of basic pay, and other items. Social insurance (GOSI) is 9.75% for Saudi employees, with the employer paying 11.75%. Personal salaries are not subject to income tax inside Saudi Arabia, so net pay stays close to gross. An expatriate may still pay a financial fee for sponsorship transfer and residency renewal.",
+            "Saudi Arabia: personal salaries are not subject to income tax. GOSI is the main payroll deduction: 9.75% for the Saudi employee and 11.75% for the employer. Full details — the contributory wage, the 1,500/45,000 limits, SANED, and end-of-service — are on the Saudi Salary Calculator.",
             "UAE: net pay is close to gross. The labor authority may charge fees for leaving work before the end of the contract, and end-of-service pay is added at the end. Housing and health insurance are handled according to the company's obligations and the employment contract. Because end-of-service pay in the UAE is calculated on basic salary, the split between basic and housing matters.",
           ],
         },
@@ -743,41 +743,133 @@ export const finance: ToolSeoCluster = {
   },
   "saudi-salary-calculator": {
     ar: {
-      title: "حاسبة الراتب في السعودية — الصافي والتأمينات",
+      title: "حاسبة الراتب السعودي — الصافي وGOSI وساند",
       description:
-        "حاسبة الراتب السعودية تحسب صافي الراتب بعد استقطاع التأمينات الاجتماعية، مع توضيح حصة الموظف وصاحب العمل.",
+        "احسب صافي الراتب السعودي بعد حصة الموظف 9.75% في التأمينات الاجتماعية وساند، مع أساس الاشتراك وحد 1,500/45,000 ومثال محسوب.",
       headings: [
         {
-          h: "من الراتب الإجمالي إلى الصافي",
+          h: "من الراتب الإجمالي إلى الصافي: أين تذهب 9.75%؟",
           p: [
-            "الراتب الإجمالي هو الراتب الأساسي مضافًا إليه بدلات السكن والنقل، وأشهرها بدل سكن بنسبة شهرين إلى ثلاثة سنويًا، ثم يُخصم منه تأمين اجتماعي وحسميات أخرى إن وُجدت.",
-            "ونسبة اشتراك الموظف السعودي في التأمينات الاجتماعية 9.75% من الراتب الخاضع، منها جزء للتقاعد وتأمين التعطل عن العمل، ويسدد صاحب العمل نسبة أعلى منها.",
-            "وغير السعودي لا يشترك إلزاميًا في التأمينات على الأجر الشامل، ويلزمه التأمين الصحي وأحكام الإقامة، والفرق بين الحالتين هو أهم ما يُخطئ فيه الناس عند حساب الصافي.",
+            "الراتب الإجمالي في العقد = الراتب الأساسي + بدل السكن + بدل النقل + أي بدلات أخرى. التأمينات الاجتماعية لا تُحسب على الإجمالي، بل على الأجر الخاضع للاشتراك: الأساسي + بدل السكن. لذلك لا يزيد خصم التأمينات مع زيادة بدل النقل أو الهاتف.",
+            "الموظف السعودي يتحمل 9.75% من الأجر الخاضع: 9% لفرع المعاشات و0.75% لساند. صاحب العمل يتحمل 11.75%: 9% معاشات + 2% أخطار مهنية + 0.75% ساند. الصافي = الإجمالي − حصة الموظف فقط، ولا تُخصم ضريبة دخل على الرواتب الشخصية في السعودية.",
           ],
         },
         {
-          h: "بدلات ومستحقات تُغفل عند حساب الراتب",
+          h: "الأجر الخاضع للاشتراك: الأساسي + السكن حتى 3,000 ريال",
           p: [
-            "بدل السكن والنقل والهاتف، ومكافأة نهاية الخدمة: نصف شهر عن كل سنة من الخمس الأولى وشهر كامل عن كل سنة تالية، محسوبة على الأجر الأخير.",
-            "وأضف بدل الإجازة: الرصيد غير المستهلك يُصرف عند انتهاء العلاقة العملية، ويُحسب على أجر الإجازة وقت الاستحقاق.",
+            "الأجر الخاضع = الراتب الأساسي + بدل السكن. بدل النقل والهاتف والحوافز والعمولات غير الشهرية لا تدخل في هذا الأساس. الحاسبة تعتمد سقف 3,000 ريال لبدل السكن، كما هو معمول به في صفحة الراتب العربية؛ وسجل GOSI هو المرجع النهائي للأجر المسجل. إذا كان عقدك يتضمن عمولة شهرية، فأضفها إلى الأساس يدويًا لأن الحاسبة لا تحتوي حقلًا لها.",
+            "الحد الأدنى لأجر اشتراك المعاشات 1,500 ريال، والحد الأقصى 45,000 ريال. إذا كان الأساس أقل من 1,500 ترفعه الحاسبة إلى 1,500، وإذا تجاوز 45,000 تُحسب الاشتراكات على 45,000 فقط. مثال: أساسي 10,000 + سكن 2,500 = 12,500 ريال، وهو داخل الحدين.",
+          ],
+        },
+        {
+          h: "تفصيل النسب: المعاشات 18%، ساند 1.5%، الأخطار المهنية 2%",
+          p: [
+            "فرع المعاشات 18% من الأجر الخاضع: 9% على الموظف و9% على صاحب العمل. ساند 1.5%: 0.75% على الموظف و0.75% على صاحب العمل، ويطبق على السعوديين فقط. الأخطار المهنية 2% يدفعها صاحب العمل وحده عن جميع العاملين.",
+            "مجموع حصة الموظف = 9% + 0.75% = 9.75%، ومجموع حصة صاحب العمل = 9% + 2% + 0.75% = 11.75%. ساند داخلة في الـ9.75%، فلا تُضاف مرة ثانية فوقها. هذه النسب هي المطبقة في الحاسبة؛ راجع شهادة الأجر الخاضع في GOSI إن كنت مشتركًا بنظام آخر.",
+          ],
+        },
+        {
+          h: "غير السعوديين: لا خصم من الراتب، وعلى صاحب العمل 2%",
+          p: [
+            "غير السعودي لا يخضع لفرع المعاشات ولا لساند، لذلك لا يُخصم من راتبه أي تأمينات اجتماعية. صاحب العمل يدفع 2% أخطار مهنية عن العامل غير السعودي، ولا تُخصم هذه النسبة من الراتب.",
+            "التأمين الصحي ورسوم الإقامة وتجديدها تُعالج حسب عقد العمل وليست جزءًا من GOSI. في الحاسبة اختر «غير سعودي» لترى صافي الراتب دون خصم تأمينات، مع بقاء بدل النقل ضمن الإجمالي.",
+          ],
+        },
+        {
+          h: "ساند: 1.5% لحماية التعطل عن العمل",
+          p: [
+            "ساند هو فرع التأمين ضد التعطل عن العمل، ويطبق على السعوديين فقط. نسبته 1.5% من الأجر الخاضع، يدفع الموظف 0.75% وصاحب العمل 0.75%.",
+            "يهدف النظام إلى توفير دخل شهري لمن فقد عمله وفق شروط الأهلية والتعويض المحددة في النظام. لا يشمله غير السعوديين، ولا يُخصم من راتبهم. التفاصيل الكاملة عن مدة التعويض وشروطه في صفحة ساند الرسمية.",
+          ],
+        },
+        {
+          h: "مكافأة نهاية الخدمة: نصف شهر ثم شهر",
+          p: [
+            "مكافأة نهاية الخدمة ليست خصمًا من التأمينات وليست من GOSI؛ تُحسب وفق نظام العمل السعودي. القاعدة الشائعة: نصف شهر عن كل سنة من الخمس سنوات الأولى، وشهر كامل عن كل سنة تالية، على أساس الأجر الأخير.",
+            "الاستقالة قد تخفض الاستحقاق بحسب مدة الخدمة، وتوجد أحكام خاصة للعقود محددة المدة. مثال توضيحي: أجر أخير 10,000 ريال و7 سنوات خدمة = (5 × 0.5 × 10,000) + (2 × 1 × 10,000) = 45,000 ريال، قبل تطبيق أحكام الاستقالة إن وجدت.",
+          ],
+        },
+        {
+          h: "أمثلة محسوبة: 12,500 و45,000 و8,000",
+          p: [
+            "مثال 1 (سعودي): أساسي 10,000 + سكن 2,500 + نقل 800 = إجمالي 13,300. الأجر الخاضع 12,500. المعاشات 9% = 1,125، ساند 0.75% = 93.75، إجمالي خصم الموظف 1,218.75، والصافي 12,081.25. حصة صاحب العمل 11.75% = 1,468.75.",
+            "مثال 2 (سعودي فوق السقف): أساسي 45,000 + سكن 10,000 = إجمالي 55,000. الأجر الخاضع 45,000 بعد السقف. خصم الموظف 9.75% = 4,387.50، والصافي 50,612.50. حصة صاحب العمل 11.75% = 5,287.50.",
+            "مثال 3 (غير سعودي): أساسي 6,000 + سكن 2,000 + نقل 500 = إجمالي 8,500. لا خصم تأمينات من الموظف، والصافي 8,500. صاحب العمل يدفع 2% أخطار مهنية على 8,000 = 160 ريالًا.",
+          ],
+        },
+        {
+          h: "المصادر والتحقق",
+          p: [
+            "أرقام هذا الدليل من صفحتي الأسئلة الشائعة الرسميتين للمؤسسة العامة للتأمينات الاجتماعية: FAQ10 وFAQ11. منهما: فروع الاشتراك ونسبها (18% معاشات، 2% أخطار مهنية، 1.5% ساند)، والحد الأدنى 1,500 ريال والأقصى 45,000 ريال، والأجر الخاضع = الأساسي + السكن + العمولات الشهرية.",
+            "سقف السكن 3,000 ريال هو الاصطلاح المستخدم في صفحة الراتب العربية، وليس نصًا من GOSI؛ المرجع النهائي هو الأجر المسجل في شهادتك التأمينية. مكافأة نهاية الخدمة من نظام العمل السعودي وليست من GOSI. راجع الصفحتين الرسميتين قبل الاعتماد على أي رقم في عرض عمل.",
+            "GOSI FAQ10: https://www.gosi.gov.sa/ContactUs/Faq/ByUser/FAQ10 — GOSI FAQ11: https://www.gosi.gov.sa/ContactUs/Faq/ByUser/FAQ11",
           ],
         },
       ],
-      faqs: [
+      faqs: [],
+    },
+    en: {
+      title: "Saudi Salary Calculator — GOSI & SANED Net Pay",
+      description:
+        "Calculate Saudi net pay after GOSI and SANED: 9.75% employee share, the contributory wage, 1,500/45,000 limits, and worked examples.",
+      headings: [
         {
-          question: "كم خصم التأمينات من الراتب في السعودية؟",
-          answer:
-            "نحو 9.75% من الراتب الخاضع للاشتراك للموظف السعودي، ويتحمل صاحب العمل نسبة أعلى منها.",
+          h: "From gross salary to net: where the 9.75% goes",
+          p: [
+            "Contract gross salary = basic salary + housing allowance + transport allowance + any other allowances. GOSI is not calculated on gross pay; it is calculated on the contributory wage: basic salary + housing allowance. That is why a higher transport or phone allowance does not increase the GOSI deduction.",
+            "A Saudi employee pays 9.75% of the contributory wage: 9% for the pension branch and 0.75% for SANED. The employer pays 11.75%: 9% pension + 2% occupational hazards + 0.75% SANED. Net salary = gross salary − the employee share only; personal salaries are not subject to income tax in Saudi Arabia.",
+          ],
         },
         {
-          question: "هل يُحسب الراتب كل بنوده في التأمينات؟",
-          answer:
-            "الاشتراك يُحسب على الأجر الخاضع للاشتراك وليس بالضرورة كل البدلات، فتحقق من تفاصيل بند الراتب في العقد.",
+          h: "The contributory wage: basic salary + housing up to SAR 3,000",
+          p: [
+            "The contributory wage = basic salary + housing allowance. Transport, phone, bonuses and non-monthly commissions are outside this base. The calculator applies a SAR 3,000 monthly housing cap, following the Arabic salary page; your GOSI registered wage is the final reference. If your contract includes a monthly commission, add it to the base manually because the calculator has no field for it.",
+            "The pension-branch minimum is SAR 1,500 and the maximum is SAR 45,000. If the base is below 1,500, the calculator raises it to 1,500; if it exceeds 45,000, contributions are calculated on 45,000 only. Example: basic 10,000 + housing 2,500 = SAR 12,500, inside both limits.",
+          ],
         },
         {
-          question: "كيف تُحسب مكافأة نهاية الخدمة؟",
-          answer:
-            "نصف شهر عن كل سنة من الخمس الأولى وشهر عن كل سنة تالية، على الأجر الأخير، مع أحكام خاصة عند الاستقالة حسب مدة الخدمة.",
+          h: "Rate breakdown: pensions 18%, SANED 1.5%, occupational hazards 2%",
+          p: [
+            "The pension branch is 18% of the contributory wage: 9% employee and 9% employer. SANED is 1.5%: 0.75% employee and 0.75% employer, for Saudis only. Occupational hazards is 2%, paid by the employer alone for all workers.",
+            "Employee total = 9% + 0.75% = 9.75%; employer total = 9% + 2% + 0.75% = 11.75%. SANED is already inside the 9.75%, so it is not added again. These are the rates in the calculator; check your GOSI contributory-wage certificate if you are on a different registration schedule.",
+          ],
+        },
+        {
+          h: "Non-Saudis: no deduction from salary, and 2% on the employer",
+          p: [
+            "A non-Saudi is not covered by the pension branch or SANED, so no social-insurance amount is deducted from their salary. The employer pays 2% occupational hazards for the non-Saudi worker, and that percentage is not deducted from the salary.",
+            "Health insurance, residency fees and renewal are handled under the employment contract and are not part of GOSI. In the calculator, choose “Non-Saudi” to see net pay without social-insurance deductions, with transport still included in gross pay.",
+          ],
+        },
+        {
+          h: "SANED: 1.5% for unemployment protection",
+          p: [
+            "SANED is the unemployment-insurance branch and applies to Saudis only. Its rate is 1.5% of the contributory wage: 0.75% from the employee and 0.75% from the employer.",
+            "The scheme provides a monthly income to a person who loses work under the eligibility and compensation conditions set by the scheme. Non-Saudis are not covered and pay nothing. The official SANED page sets out the duration and conditions.",
+          ],
+        },
+        {
+          h: "End-of-service pay: half a month, then a full month",
+          p: [
+            "End-of-service pay is not a GOSI deduction and is not administered by GOSI; it is calculated under the Saudi Labor Law. The common rule is half a month’s wage for each of the first five years and a full month’s wage for each later year, based on the last wage.",
+            "Resignation may reduce the entitlement according to the length of service, and fixed-term contracts have special rules. Illustrative example: last wage SAR 10,000 and seven years of service = (5 × 0.5 × 10,000) + (2 × 1 × 10,000) = SAR 45,000, before any resignation adjustment.",
+          ],
+        },
+        {
+          h: "Worked examples: 12,500, 45,000 and 8,000",
+          p: [
+            "Example 1 (Saudi): basic 10,000 + housing 2,500 + transport 800 = gross 13,300. Contributory wage 12,500. Pension 9% = 1,125; SANED 0.75% = 93.75; total employee deduction 1,218.75; net 12,081.25. Employer share 11.75% = 1,468.75.",
+            "Example 2 (Saudi above the cap): basic 45,000 + housing 10,000 = gross 55,000. Contributory wage 45,000 after the cap. Employee deduction 9.75% = 4,387.50; net 50,612.50. Employer share 11.75% = 5,287.50.",
+            "Example 3 (non-Saudi): basic 6,000 + housing 2,000 + transport 500 = gross 8,500. No employee social-insurance deduction; net 8,500. The employer pays 2% occupational hazards on 8,000 = SAR 160.",
+          ],
+        },
+        {
+          h: "Sources and verification",
+          p: [
+            "The figures in this guide come from GOSI’s two official FAQ pages: FAQ10 and FAQ11. They state the branches and rates (18% pensions, 2% occupational hazards, 1.5% SANED), the SAR 1,500 minimum and SAR 45,000 maximum, and the contributory wage (basic + housing + monthly commissions).",
+            "The SAR 3,000 housing cap is the convention used on the Arabic salary page, not a GOSI text; your GOSI contributory-wage certificate is the final reference. End-of-service pay comes from the Saudi Labor Law, not GOSI. Check both official pages before relying on any figure in a job offer.",
+            "GOSI FAQ10: https://www.gosi.gov.sa/ContactUs/Faq/ByUser/FAQ10 — GOSI FAQ11: https://www.gosi.gov.sa/ContactUs/Faq/ByUser/FAQ11",
+          ],
         },
       ],
     },
