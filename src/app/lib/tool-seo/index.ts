@@ -12,6 +12,7 @@ import { extra2 } from "./extra2";
 import { extra3 } from "./extra3";
 import { batchA } from "./batchA";
 import { batchB } from "./batchB";
+import { batchC } from "./batchC";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -75,6 +76,21 @@ for (const [slug, langMap] of Object.entries(batchA)) {
 // Batch B replaces the English heading set for the six parity pages, so each
 // English page has exactly one H2 per Arabic body H2, in order.
 for (const [slug, langMap] of Object.entries(batchB)) {
+  REGISTRY[slug] = REGISTRY[slug] ?? {};
+  for (const [lang, e] of Object.entries(langMap)) {
+    const key = lang as SeoLang;
+    const prev = REGISTRY[slug][key];
+    REGISTRY[slug][key] = {
+      ...(prev ?? {}),
+      headings: e.headings ?? prev?.headings ?? [],
+      faqs: e.faqs ?? prev?.faqs ?? [],
+    };
+  }
+}
+
+// Batch C completes English parity for the remaining tool pages and narrows
+// the page-level FAQ sets to the Arabic source.
+for (const [slug, langMap] of Object.entries(batchC)) {
   REGISTRY[slug] = REGISTRY[slug] ?? {};
   for (const [lang, e] of Object.entries(langMap)) {
     const key = lang as SeoLang;

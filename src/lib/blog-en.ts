@@ -4326,7 +4326,178 @@ table, th, td { border: 1px solid #ddd; }
     category: "Islamic & Religion",
     readTime: "8 min read",
     keywords: ["Zakat al-Fitr","Fitrana","Zakat al-Fitr 2026","Ramadan charity","Fitrana amount","Zakat al-Fitr rules","Eid al-Fitr charity","Islamic charity","Zakat calculator","Fitrana calculation"],
-    content: `<h2>What is Zakat al-Fitr?</h2><p>Zakat al-Fitr, also known as Fitrana, is a mandatory charity for every Muslim who has the means. It is paid before the Eid al-Fitr prayer and purifies the fast from any shortcomings. The obligation applies to every Muslim, including children, on behalf of themselves and their dependents.</p><h2>When Should Zakat al-Fitr Be Paid?</h2><p>The time for paying Zakat al-Fitr begins at sunset on the last day of Ramadan and ends before the Eid prayer. It is recommended to pay it a few days before Eid to ensure it reaches those in need. Delaying it after the Eid prayer is considered makruh (disliked) and may reduce its reward.</p><h2>Who Must Give Zakat al-Fitr?</h2><p>Every Muslim who possesses food in excess of their needs (and the needs of their dependents) for the day and night of Eid must give Fitrana. This includes the head of the household who gives on behalf of all family members, including infants and the elderly.</p><h2>How Much is Zakat al-Fitr?</h2><p>The amount is one sa' (approximately 2.5 to 3 kg) of staple food such as wheat, barley, dates, raisins, or rice. In many countries, scholars allow paying its value in cash equivalent to the cost of the staple food. For 2026, the recommended amount is typically around $10-15 per person, but local values vary. Use our <a href="/en/tools/zakat-calculator">Zakat Calculator</a> for accurate Fitrana amounts based on your location.</p><h2>Who Can Receive Zakat al-Fitr?</h2><p>Zakat al-Fitr is primarily for the poor and needy (masakin and fuqara). It is not distributed to other zakat categories such as travelers or debt collectors. The recipient should be able to use the charity to celebrate Eid with dignity.</p><h2>Common Mistakes</h2><ul><li>Paying after Eid prayer without a valid excuse.</li><li>Giving Fitrana to non-poor relatives or friends.</li><li>Neglecting to pay on behalf of dependents (e.g., newborn babies).</li><li>Using low-quality food or expired items.</li><li>Confusing it with Zakat al-Mal (annual wealth zakat).</li></ul><h2>Benefits of Paying Zakat al-Fitr</h2><p>It purifies the fast from indecent speech and acts, provides the poor with needs on Eid, and fosters community solidarity. The Prophet (peace be upon him) said: “The fast remains suspended between heaven and earth until the Zakat al-Fitr is given.”</p><p>For a precise calculation and local ruling, visit our <a href="/en/tools/zakat-calculator">Zakat Calculator tool</a>.</p>`,
+    content: `<h2>Direct answer: what is Zakat al-Fitr and how much is it?</h2>
+<p><strong>Zakat al-Fitr</strong> is a charity obligatory on every Muslim before the Eid al-Fitr prayer. Its amount is <strong>one sa' of the local staple food</strong> — approximately <strong>2.5 to 3 kilograms</strong> of rice, wheat or dates, depending on the food. It may be paid <strong>in cash</strong> at its market value; in 2026 the approximate value is <strong>25 to 50 riyals/dirhams</strong>, depending on the country and the food.</p>
+<p>Quick summary: Zakat al-Fitr is obligatory on every Muslim — old or young, male or female, free or enslaved. Its amount is one sa' (about 2.5–3 kg) of the local staple or its cash value. Its time is from sunset on the last day of Ramadan until before the Eid prayer. The best time is on the day of Eid before the prayer.</p>
+<p>Use the <a href="/en/tools/zakat-calculator">Zakat Calculator</a> to calculate Zakat al-Fitr and Zakat al-Mal accurately.</p>
+
+<h2>What is Zakat al-Fitr and why is it called that?</h2>
+<p>Zakat al-Fitr is a charity given <strong>after completing the fast of Ramadan</strong> and before the Eid al-Fitr prayer. It is called “al-Fitr” because it is given on the day of Fitr (Eid al-Fitr), or because it purifies the fasting person from idle talk and obscene speech that may have occurred during the fast.</p>
+<p>The Prophet ﷺ said: “Zakat al-Fitr is purification for the fasting person from idle talk and obscene speech, and food for the poor” (Abu Dawud and Ibn Majah). It therefore has two aspects: <strong>purification of the fasting person</strong> and <strong>feeding the poor</strong>.</p>
+<p>The difference between it and Zakat al-Mal: Zakat al-Mal is on saved wealth after a complete hawl, while Zakat al-Fitr is on <strong>every person</strong> — even someone who has not yet had wealth for a full year. A newborn before Eid owes Zakat al-Fitr.</p>
+
+<h2>The ruling on Zakat al-Fitr — obligatory or recommended?</h2>
+<p>Zakat al-Fitr is <strong>obligatory</strong> according to the majority of scholars (the Malikis, Shafi'is and Hanbalis). The evidence is:</p>
+<ul>
+<li>Ibn Umar, may Allah be pleased with him, reported: “The Messenger of Allah ﷺ made Zakat al-Fitr one sa' of dates or one sa' of barley obligatory on the slave and the free, the male and the female, the young and the old of the Muslims” (Bukhari and Muslim).</li>
+<li>Abu Sa'id al-Khudri, may Allah be pleased with him, reported: “We used to give Zakat al-Fitr as one sa' of food, or one sa' of dates, or one sa' of barley, or one sa' of raisins” (Bukhari and Muslim).</li>
+</ul>
+<p>The Hanafis also said it is <strong>wajib</strong> (obligatory, though they distinguish it from fard). There is consensus that it is obligatory; whoever leaves it sins and must make it up.</p>
+
+<h2>Who must pay Zakat al-Fitr?</h2>
+<p>Zakat al-Fitr is obligatory on <strong>every Muslim</strong>, without exception. The conditions are:</p>
+<ul>
+<li><strong>Islam</strong> — it is not due from a non-Muslim.</li>
+<li><strong>Ability</strong> — having enough for oneself and one's family for the day and night of Eid, with one sa' left over.</li>
+<li><strong>Being alive</strong> at sunset on the last day of Ramadan.</li>
+</ul>
+<p><strong>Important:</strong> Zakat al-Fitr is due on the person, not on wealth. Therefore:</p>
+<ul>
+<li>A <strong>newborn</strong> who is born before sunset on the last day of Ramadan owes Zakat al-Fitr.</li>
+<li>An <strong>elderly person</strong>, even at 100 years old, owes Zakat al-Fitr.</li>
+<li>A <strong>child</strong> owes Zakat al-Fitr, paid by the guardian.</li>
+<li>A <strong>deceased person</strong> who dies after sunset on the last day of Ramadan has Zakat al-Fitr paid from the estate.</li>
+</ul>
+
+<h2>How much is Zakat al-Fitr — kilograms and money?</h2>
+<p>The Sharia amount is <strong>one sa'</strong> of the local staple food. A sa' is an old measure, approximately:</p>
+<table>
+<thead><tr><th>Food</th><th>Approximate amount</th><th>Approximate value (2026)</th></tr></thead>
+<tbody>
+<tr><td>Rice (Egyptian or basmati)</td><td>≈ 2.5–2.7 kg</td><td>≈ 30–60 riyals/dirhams</td></tr>
+<tr><td>Dates</td><td>≈ 2.5–3 kg</td><td>≈ 40–80 riyals/dirhams</td></tr>
+<tr><td>Wheat/flour</td><td>≈ 2.5–2.7 kg</td><td>≈ 15–30 riyals/dirhams</td></tr>
+<tr><td>Raisins</td><td>≈ 2.5–3 kg</td><td>≈ 50–100 riyals/dirhams</td></tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> the value varies by country and food. In Saudi Arabia, one sa' of rice is about 30–40 riyals. In Egypt it is about 40–60 Egyptian pounds. In the UAE it is about 25–35 dirhams.</p>
+
+<h2>Is it permissible to pay Zakat al-Fitr in cash?</h2>
+<p>This is one of the most common questions, and scholars differ:</p>
+<h3>The first position: it is not permissible to pay cash (the Hanafis, Malikis and Hanbalis)</h3>
+<p>These scholars hold that Zakat al-Fitr must be paid <strong>in food only</strong>, as the Prophet ﷺ said: “one sa' of dates or one sa' of barley.” Their evidence is that the hadith specifies food, not money.</p>
+<h3>The second position: it is permissible to pay cash (some Hanafis and the choice of Ibn Taymiyyah)</h3>
+<p>Ibn Taymiyyah, may Allah have mercy on him, said: “There is no harm in paying the value in Zakat al-Fitr if it is more beneficial to the poor.” That is, if the poor need money more than food, paying cash is permissible.</p>
+<p><strong>Practical summary:</strong> if you follow a particular school, follow your school. If you do not follow a particular school, the more precautionary course is to give food. Many charities accept Zakat al-Fitr in cash, buy food with it and distribute it — and this is permissible according to many contemporary scholars.</p>
+
+<h2>When is Zakat al-Fitr paid?</h2>
+<p>Timing matters because Zakat al-Fitr is tied to Eid:</p>
+<h3>The time it becomes due</h3>
+<p>Zakat al-Fitr becomes due at <strong>sunset on the last day of Ramadan</strong> — the moment the night of Eid begins.</p>
+<h3>The time of payment — when is it best?</h3>
+<ul>
+<li><strong>Best:</strong> on the day of Eid before the prayer, as the Companions did. The Prophet ﷺ said: “Make them independent of asking this day” (Daruqutni).</li>
+<li><strong>Permissible:</strong> one or two days before Eid; this is permitted according to the Hanafis and Malikis. Many people pay in the middle of Ramadan so that it reaches the poor before Eid.</li>
+<li><strong>Disliked:</strong> delaying it until after the Eid prayer without an excuse, because it then becomes a make-up payment rather than an on-time payment.</li>
+</ul>
+<p><strong>Practical advice:</strong> if you send it through a charity, send it a few days before Eid so that it arrives and is distributed on time.</p>
+
+<h2>Who receives Zakat al-Fitr?</h2>
+<p>Zakat al-Fitr is paid to the same eight categories of Zakat al-Mal mentioned in Surat al-Tawbah:</p>
+<p>“Zakat is only for the poor, the needy, those employed to collect it, those whose hearts are to be reconciled, to free slaves, for those in debt, in the cause of Allah, and the wayfarer” [Tawbah: 60].</p>
+<p>But the best and most common practice is to give it to <strong>the poor and the needy</strong>, because the hadith says: “food for the poor.”</p>
+<h3>May it be given to non-Muslims?</h3>
+<p>No. Zakat al-Fitr is given to Muslims only. The Prophet ﷺ said: “It is taken from their rich and returned to their poor” — that is, the poor Muslims.</p>
+<h3>May it be given to a poor relative?</h3>
+<p><strong>Yes, and it is better</strong>, because it carries two rewards: the reward of charity and the reward of maintaining family ties. But the relative must be poor and must not be someone you are already obligated to support (your wife, children or parents).</p>
+
+<h2>Does a poor person owe Zakat al-Fitr?</h2>
+<p>An important question: if I am poor, do I pay Zakat al-Fitr?</p>
+<p>The answer: it is due from you if you have <strong>enough for the day and night of Eid, with one sa' left over</strong>. If you have more than your daily need, you must pay Zakat al-Fitr. If you have nothing extra, no zakat is due from you; indeed, you may receive Zakat al-Fitr if you are poor.</p>
+
+<h2>Zakat al-Fitr in different countries — local currency values</h2>
+<p>The value differs from one country to another according to food prices. Here are approximate values for 2026:</p>
+<table>
+<thead><tr><th>Country</th><th>Currency</th><th>Approximate value (2026)</th></tr></thead>
+<tbody>
+<tr><td>Saudi Arabia</td><td>Saudi riyal</td><td>25–40 riyals</td></tr>
+<tr><td>UAE</td><td>UAE dirham</td><td>25–35 dirhams</td></tr>
+<tr><td>Egypt</td><td>Egyptian pound</td><td>40–70 pounds</td></tr>
+<tr><td>Kuwait</td><td>Kuwaiti dinar</td><td>2.5–4 dinars</td></tr>
+<tr><td>Qatar</td><td>Qatari riyal</td><td>25–40 riyals</td></tr>
+<tr><td>Bahrain</td><td>Bahraini dinar</td><td>2.5–4 dinars</td></tr>
+<tr><td>Jordan</td><td>Jordanian dinar</td><td>3–5 dinars</td></tr>
+<tr><td>Morocco</td><td>Moroccan dirham</td><td>30–50 dirhams</td></tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> these values are approximate and differ according to the food chosen and its price in the local market. It is better to ask the charity in your country for the specific value.</p>
+
+<h2>How do you calculate Zakat al-Fitr for your family?</h2>
+<p>The calculation is simple:</p>
+<ol>
+<li><strong>Count your family members</strong> — your wife, children, parents (if they live with you), and anyone you are obligated to support.</li>
+<li><strong>Multiply the number by the value of one sa'</strong> — for example, 5 people × 30 riyals = 150 riyals.</li>
+<li><strong>Pay the amount</strong> before the Eid prayer.</li>
+</ol>
+<h3>Worked example</h3>
+<p>A family of four (father, mother and two children) in Saudi Arabia:</p>
+<ul>
+<li>Number of people: <strong>4</strong></li>
+<li>Value of one sa' per person: <strong>30 riyals</strong></li>
+<li>Total Zakat al-Fitr: <strong>4 × 30 = 120 riyals</strong></li>
+</ul>
+<p>Use the <a href="/en/tools/zakat-calculator">Zakat Calculator</a> to calculate everything automatically.</p>
+
+<h2>Common mistakes in Zakat al-Fitr</h2>
+<h3>Mistake 1: forgetting it and paying after the Eid prayer</h3>
+<p>Many people forget and pay Zakat al-Fitr after the prayer; that is considered a make-up payment, not an on-time payment. Pay it before the prayer. If you forget, pay it immediately with regret.</p>
+<h3>Mistake 2: paying less than one sa'</h3>
+<p>Some people pay a very small amount (for example, 5 riyals), which is not enough. The Sharia amount is a full sa' (2.5–3 kg or its value).</p>
+<h3>Mistake 3: not paying for children</h3>
+<p>Zakat al-Fitr is obligatory on every individual, including children and a newborn. You must pay for every member of the family.</p>
+<h3>Mistake 4: giving it to those who are not eligible</h3>
+<p>Zakat al-Fitr is for the poor and needy, not for anyone. If you give it to a rich person, it is not accepted. Make sure the person you give it to is genuinely eligible.</p>
+<h3>Mistake 5: mixing it with Zakat al-Mal</h3>
+<p>Zakat al-Fitr and Zakat al-Mal are two different things. Zakat al-Fitr is on every person and is paid before Eid. Zakat al-Mal is on savings after a complete hawl. Each has its own calculation.</p>
+
+<h2>Important internal links — useful articles and tools</h2>
+<ul>
+<li><a href="/en/blog/how-to-calculate-zakat">Complete guide to calculating Zakat al-Mal step by step 2026</a> — the foundation you need.</li>
+<li><a href="/en/blog/zakat-gold-jewelry-guide-2026">Zakat on gold and jewellery — complete guide 2026</a> — for different types of zakat.</li>
+<li><a href="/en/blog/zakat-monthly-salary-guide-2026">Zakat on monthly salary — practical guide 2026</a> — if you want to know how to give zakat on your income.</li>
+<li><a href="/en/blog/hijri-calendar-converter-guide-2026">Hijri calendar 2026 — complete guide</a> — to know the exact date of Eid.</li>
+<li><a href="/en/tools/zakat-calculator">Free zakat calculator</a> — calculate Zakat al-Fitr and Zakat al-Mal.</li>
+<li><a href="/en/tools/hijri-converter">Hijri date converter</a> — know the date of Eid in Hijri and Gregorian.</li>
+<li><a href="/en/tools/prayer-times">Prayer times</a> — to know the time of the Eid prayer.</li>
+</ul>
+
+<h2>Frequently asked questions about Zakat al-Fitr (FAQ)</h2>
+<h3>1. How much is Zakat al-Fitr in kilograms and money in 2026?</h3>
+<p>The Sharia amount is <strong>one sa'</strong> of the local staple food — approximately <strong>2.5 to 3 kilograms</strong> of rice, dates or wheat. The cash value differs by country: in Saudi Arabia about 25–40 riyals, in Egypt about 40–70 pounds, in the UAE about 25–35 dirhams. It is better to ask the charity in your country for the specific value for the current year.</p>
+<h3>2. Is Zakat al-Fitr obligatory on every Muslim?</h3>
+<p>Yes — Zakat al-Fitr is obligatory on <strong>every able Muslim</strong>: old or young, male or female, free or enslaved. Even a newborn before sunset on the last day of Ramadan owes Zakat al-Fitr. The only condition is that you have enough for the day of Eid and one sa' left over.</p>
+<h3>3. Is it permissible to pay Zakat al-Fitr in cash instead of food?</h3>
+<p>Scholars differ. The Hanafis, Malikis and Hanbalis hold that it must be food only. Some contemporary scholars allow cash if it is more beneficial to the poor. The more precautionary course is food, but many charities accept cash and buy food with it — and this is permissible according to many scholars.</p>
+<h3>4. What is the last time for Zakat al-Fitr?</h3>
+<p>The last time is <strong>before the Eid al-Fitr prayer</strong>. The best time is on the day of Eid before the prayer, as the Companions did. It may be paid one or two days before. If you delay it after the prayer without an excuse, it becomes a make-up payment and you must pay it immediately.</p>
+<h3>5. Do I pay Zakat al-Fitr for an unborn child?</h3>
+<p>It is not obligatory for the unborn child, but some scholars recommend paying it if the soul has been breathed into the child (after four months). The stronger view is that it is not obligatory but is recommended as a precaution. A child born before sunset on the last day of Ramadan owes it by consensus.</p>
+<h3>6. May Zakat al-Fitr be transferred from one country to another?</h3>
+<p>The original principle is to pay it in your own country, because the hadith says: “Make them independent of asking this day” — meaning the poor of your country. But it may be transferred to another country if the need there is greater (war or famine), or if you have poor relatives there. Many charities provide a service to deliver Zakat al-Fitr to countries in need.</p>
+<h3>7. Can I give Zakat al-Fitr to a charity?</h3>
+<p>Yes — it is the easiest and safest. Charities accept Zakat al-Fitr in food or cash, buy food and distribute it to those eligible before Eid. Make sure the charity is trustworthy and distributes the zakat at the correct time (before the Eid prayer).</p>
+<h3>8. What if I forget Zakat al-Fitr?</h3>
+<p>Pay it immediately with regret. Zakat al-Fitr is not waived by forgetfulness; it is the right of the poor. If you delayed it, pay it as a make-up and do not delay further. Some scholars say that one who delays it until after the Eid prayer sins and must still pay it.</p>
+<h3>9. Is the wife's Zakat al-Fitr due from the husband or from her?</h3>
+<p>The stronger view is that each person pays Zakat al-Fitr for himself. But a husband may pay on behalf of his wife and young children, which is common in families. A wife who is able may pay for herself if she wishes. The important point is that every family member must have Zakat al-Fitr paid for them.</p>
+<h3>10. Is Zakat al-Fitr the same as Zakat al-Mal?</h3>
+<p>No — they are completely different. <strong>Zakat al-Fitr:</strong> on every person, one sa', before the Eid prayer. <strong>Zakat al-Mal:</strong> on saved wealth after a complete hawl, 2.5% of the value. Each has its own ruling, amount and time.</p>
+<h3>11. Do I pay Zakat al-Fitr for my deceased parents?</h3>
+<p>No — Zakat al-Fitr is not paid for the dead. It is connected to life and is due from one who was alive at sunset on the last day of Ramadan. The deceased does not owe Zakat al-Fitr. But if someone dies after sunset and before dawn, it is paid from the estate.</p>
+<h3>12. What is the best food for Zakat al-Fitr?</h3>
+<p>The best is the <strong>staple food of the country</strong> — rice or wheat in Egypt, rice or dates in Saudi Arabia, wheat or barley in Morocco. The Prophet ﷺ said: “one sa' of dates or one sa' of barley,” which was the food of Madinah. The rule is to give from the food of your country that people eat; that is most beneficial to the poor.</p>
+
+<h2>Summary</h2>
+<p>Zakat al-Fitr is a great act of worship connected to the end of Ramadan — it purifies the fasting person and feeds the poor. The basic rules are:</p>
+<ul>
+<li><strong>Amount:</strong> one sa' (≈ 2.5–3 kg) of the local staple or its cash value.</li>
+<li><strong>Time:</strong> from sunset on the last day of Ramadan until before the Eid prayer.</li>
+<li><strong>Who pays:</strong> every able Muslim — old or young.</li>
+<li><strong>Who receives:</strong> the poor and needy among the Muslims.</li>
+<li><strong>Calculation:</strong> number of family members × the value of one sa'.</li>
+</ul>
+<p>Use the <a href="/en/tools/zakat-calculator">Zakat Calculator</a> to calculate Zakat al-Fitr for your family — free, fast and accurate.</p>
+<p><strong>Related articles:</strong> <a href="/en/blog/how-to-calculate-zakat">Guide to calculating Zakat al-Mal</a> | <a href="/en/blog/zakat-gold-jewelry-guide-2026">Zakat on gold and jewellery</a> | <a href="/en/blog/prayer-times-guide-2026">Prayer times — complete guide</a></p>`,
   },
   {
     slug: "zakat-money-calculator-2026",
@@ -4346,7 +4517,169 @@ table, th, td { border: 1px solid #ddd; }
     category: "Islamic & Religion",
     readTime: "8 min read",
     keywords: ["zakat on salary","income zakat","monthly zakat","zakat calculator","zakat on income","salary zakat 2026","nisab for zakat","hawl condition","zakatable income","zakat deductions"],
-    content: `<h2>Understanding Zakat on Monthly Salary</h2><p>Many Muslims wonder whether they must pay zakat on their monthly salary. In Islamic finance, zakat is obligatory on wealth that meets the nisab (minimum threshold) and has been held for one lunar year (hawl). Your salary itself is not directly zakatable unless it is saved and remains above nisab for a full year. However, any savings accumulated from your income — such as cash in bank accounts, investments, or other liquid assets — are subject to zakat if they meet the conditions.</p><h2>Key Conditions for Zakat on Income</h2><ul><li><strong>Nisab:</strong> The minimum amount of wealth (equivalent to 85g of gold or 595g of silver) before zakat becomes due.</li><li><strong>Hawl:</strong> Ownership of the wealth for one complete lunar year.</li><li><strong>Ownership:</strong> Full and legal ownership of the funds.</li><li><strong>Excess over necessities:</strong> Zakat is due only on surplus wealth beyond essential needs.</li></ul><h2>How to Calculate Zakat on Your Salary Savings</h2><p>To calculate zakat on salary savings, follow these steps:</p><ol><li>Determine your total savings at the end of the lunar year (all cash, bank balances, gold, silver, etc.).</li><li>Subtract any outstanding debts and immediate expenses.</li><li>If the remaining amount equals or exceeds the nisab, pay 2.5% of that total as zakat.</li></ol><p>For a detailed calculation, use our <a href="/en/tools/zakat-calculator">Zakat Calculator</a>. It automatically adjusts for nisab and the lunar calendar.</p><h2>Common Misconceptions About Monthly Zakat</h2><h3>Do I pay zakat on my salary every month?</h3><p>No, zakat is due once per lunar year on the total accumulated wealth, not on each month's income separately. However, some scholars permit paying zakat in monthly installments for convenience, provided the annual obligation is met.</p><h3>Is the full salary zakatable on payday?</h3><p>No, because zakat applies to savings, not to income that is spent on living expenses. Only what remains after covering your family's needs is considered.</p><h2>2026 Updates and Practical Advice</h2><p>The nisab value fluctuates with gold prices. In 2026, check current market rates on reliable Islamic finance sites. Many Muslims choose to calculate zakat at the end of the lunar year using one consistent method (gold or silver). Remember that zakat purifies your wealth and benefits the community. For an accurate assessment, always use the <a href="/en/tools/zakat-calculator">Zakat Calculator</a> provided on our site.</p><h2>Frequently Asked Questions</h2><h3>What if my salary is my only income?</h3><p>If you save a portion of your salary and it reaches nisab and the hawl, then zakat is due on those savings. If you spend everything, no zakat is required.</p><h3>Can I deduct living expenses before calculating zakat?</h3><p>Yes, you may deduct essential living costs for yourself and your dependents incurred during the year. However, do not deduct future expenses or non-essential luxury purchases.</p><h3>How does zakat on salary apply to business owners or freelancers?</h3><p>For income from business or freelance work, the same principles apply: zakat is due on net profits saved for a full year. Use the calculator for precise determination.</p><p>Remember, zakat is a spiritual duty and a pillar of Islam. This guide helps clarify the rules for modern income. Always consult a knowledgeable scholar if you have doubts.</p>`,
+    content: `<h2>Direct answer: how is zakat on a monthly salary calculated?</h2>
+<p>Zakat on a monthly salary is due on the money you <strong>saved</strong> — not on the whole salary — when it reaches the <strong>nisab</strong> (the equivalent of 85 grams of gold) and one complete lunar year has passed (about 354 days). The rate is <strong>2.5%</strong> of the saved amount after the year.</p>
+<p>Quick summary: you receive a salary every month, but not all of it stays with you. Zakat is not on what you spend; it is on what actually remains for a full year. If after a year you still have an amount equal to the nisab, pay 2.5% of it.</p>
+<p>Use the <a href="/en/tools/zakat-calculator">Zakat Calculator</a> to work it out quickly and accurately.</p>
+
+<h2>Why salary zakat differs from savings zakat</h2>
+<p>Many people think zakat is due on the entire salary. That is not correct. The difference is straightforward:</p>
+<ul>
+<li><strong>Salary you spend</strong> on food, drink, housing and transport: <strong>no zakat</strong>, because it is not wealth that has been kept and grown.</li>
+<li><strong>Money that remains and is saved</strong> in a bank account or at home: <strong>zakat is due</strong> if it reaches the nisab and one lunar year passes.</li>
+<li><strong>Money placed in an investment or deposit</strong>: zakat is due as part of your total wealth.</li>
+</ul>
+<p>If your salary is 10,000 riyals and your expenses are 9,500, you do not pay zakat on 10,000. You pay on the 500 that actually remained with you after a year.</p>
+
+<h2>Method one: the aggregation method (easiest and most common)</h2>
+<p>This is the easiest and most widely used method:</p>
+<ol>
+<li><strong>Set a fixed annual date</strong> — for example, the first of Ramadan or the first of Muharram. This is your zakat day.</li>
+<li><strong>On that day, add up your savings</strong> — bank balances, cash at home, gold held for saving, and shares.</li>
+<li><strong>Subtract what you owe</strong> — debts due within the next month, or the annual instalment of a long-term loan.</li>
+<li><strong>Pay 2.5% of the remainder</strong> — that is your zakat.</li>
+</ol>
+<h3>Worked example</h3>
+<ul>
+<li>Total savings on the zakat day: <strong>50,000 riyals</strong></li>
+<li>Debt due within one month: <strong>5,000 riyals</strong></li>
+<li>Amount subject to zakat: <strong>45,000 riyals</strong></li>
+<li><strong>Zakat = 45,000 × 2.5% = 1,125 riyals</strong></li>
+</ul>
+
+<h2>Method two: a separate hawl for each salary (more precautionary)</h2>
+<p>Some scholars hold that each amount you save starts its own lunar year from the day it reached the nisab:</p>
+<ul>
+<li>Money saved in January counts its year from the following January.</li>
+<li>Money saved in June counts its year from the following June.</li>
+<li>And so on.</li>
+</ul>
+<p>This method is more precautionary but harder to calculate. If you cannot do it, the aggregation method is accepted by many scholars, especially when the salary arrives regularly rather than as one stored lump sum.</p>
+
+<h2>Method three: give 2.5% of the monthly increase (for those seeking extra precaution)</h2>
+<p>Some people prefer to take the surplus from each salary and place it in a zakat fund:</p>
+<ul>
+<li>Each month, see how much is left from your salary.</li>
+<li>Calculate 2.5% of that amount and put it in a separate account.</li>
+<li>At the end of the year, or on your fixed date, distribute what you have collected.</li>
+</ul>
+<p>This avoids the feeling of a sudden zakat bill at the end of the year and keeps you prepared.</p>
+
+<h2>What exactly is the nisab — and what is it in currency?</h2>
+<p>The Prophet ﷺ set the nisab at <strong>85 grams of 24-karat gold</strong> or <strong>595 grams of pure silver</strong>.</p>
+<table>
+<thead><tr><th>Basis</th><th>Amount</th><th>Approximate price (2026)</th><th>Nisab in riyals</th></tr></thead>
+<tbody>
+<tr><td>24-karat gold</td><td>85 grams</td><td>~450 riyals/gram</td><td>~38,250 riyals</td></tr>
+<tr><td>Pure silver</td><td>595 grams</td><td>~5 riyals/gram</td><td>~2,975 riyals</td></tr>
+</tbody>
+</table>
+<p><strong>Important note:</strong> the silver nisab is much lower. If your savings are 3,000 riyals, some scholars hold that you pay on the silver basis and therefore owe zakat, while on the gold basis you may not have reached the nisab. The more precautionary course is to use both bases and pay what is due.</p>
+
+<h2>Do I need a full hawl if I have only just started saving?</h2>
+<p>Scholars differ here:</p>
+<ul>
+<li><strong>The preponderant view among the Shafi'is and Hanafis:</strong> the full year must pass on the amount from the day it reached the nisab.</li>
+<li><strong>The choice of Ibn Taymiyyah and Ibn Uthaymeen:</strong> whoever owns the nisab, zakat becomes due when the year completes, even if the amount fell during the year and then rose and completed the nisab — the year begins anew.</li>
+<li><strong>The Permanent Committee fatwa:</strong> the year starts when the nisab is reached, and zakat is not dropped by the wealth falling below the nisab during the year if it returned to the nisab before and after the year.</li>
+</ul>
+<p><strong>Practical rule:</strong> if you save a fixed amount each month and reach the nisab, mark the first day you reached it and count a full lunar year from that date.</p>
+
+<h2>Types of salary money — each case has a ruling</h2>
+<h3>1. Salary that arrives in the account and is fully spent</h3>
+<p>If every month the salary comes and goes, there is no zakat on it: it did not complete a hawl and did not reach the nisab as one amount.</p>
+<h3>2. Salary that arrives and leaves a fixed surplus</h3>
+<p>If 2,000 riyals remain saved each month, that surplus accumulates. When it reaches 38,000 riyals or more and a year passes, pay 2.5%.</p>
+<h3>3. The part you invest</h3>
+<p>If you put part of your salary into an investment fund or shares, that is invested wealth and zakat is due on its market value (the majority view). Check the value of your shares every year and pay zakat on it.</p>
+<h3>4. The part you keep in a savings account (profit-earning or not)</h3>
+<p>The amount in the account is subject to <strong>2.5% zakat</strong>. Bank profits are <strong>not zakatable separately</strong>; add them to the principal and calculate the total hawl. If the bank is Islamic, the profit is halal and is part of growing wealth. If the bank is conventional, the profit is not halal — but that is a separate issue.</p>
+
+<h2>Practical timeline for salary zakat</h2>
+<table>
+<thead><tr><th>Step</th><th>Action</th><th>Timing</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Set your zakat day (for example, 1 Ramadan each year)</td><td>First time</td></tr>
+<tr><td>2</td><td>Open a separate bank account for savings</td><td>Ongoing</td></tr>
+<tr><td>3</td><td>Transfer a fixed amount to savings each month</td><td>When the salary arrives</td></tr>
+<tr><td>4</td><td>Total your savings balance + cash + gold + shares</td><td>Zakat day</td></tr>
+<tr><td>5</td><td>Subtract debts that are due</td><td>Zakat day</td></tr>
+<tr><td>6</td><td>Calculate 2.5% of the remainder</td><td>Zakat day</td></tr>
+<tr><td>7</td><td>Distribute the zakat to the eight eligible categories</td><td>Zakat day or after</td></tr>
+</tbody>
+</table>
+
+<h2>What if my salary is not fixed — it rises and falls?</h2>
+<p>The same principle applies: zakat is not on the salary but on the accumulated savings that completed a hawl. Whether the salary is 10,000, 15,000 or 5,000, what matters is what <strong>remains with you</strong>.</p>
+<h3>Example: variable salaries</h3>
+<ul>
+<li>January 2025: 3,000 remained</li>
+<li>February: 1,000 remained</li>
+<li>March: 0 remained (everything was spent)</li>
+<li>April: 5,000 remained</li>
+<li>... and so on until December 2025</li>
+<li>Total saved: 40,000 riyals</li>
+</ul>
+<p>When January 2026 arrives: if the total saved plus the new surplus is at least the nisab, pay 2.5%.</p>
+
+<h2>Common mistakes in salary zakat</h2>
+<h3>Mistake 1: paying zakat on the salary every month</h3>
+<p>This is not correct, because the hawl has not been completed on the salary. The salary arrives every month. Zakat is not on income; it is on <strong>saved wealth</strong> after a full year.</p>
+<h3>Mistake 2: not paying because the money is not in a savings account</h3>
+<p>Even if the money is in a current account and not a savings account, zakat is due once it reaches the nisab and a year passes. It does not have to be in a particular account.</p>
+<h3>Mistake 3: paying on the salary before deducting expenses</h3>
+<p>Zakat is not on the gross salary; the gross salary is your income. Zakat is on what <strong>remains after expenses</strong> once a lunar year has passed.</p>
+<h3>Mistake 4: forgetting debts</h3>
+<p>You have a right to deduct debts that are due. If you have a car instalment of 3,000 riyals per month, that is 36,000 a year; you need to know whether to deduct only the annual instalment or all the instalments. The majority view is to deduct the debts due within the coming year.</p>
+
+<h2>Important internal links — useful articles and tools</h2>
+<p>To get more from this guide, browse these articles and tools:</p>
+<ul>
+<li><a href="/en/blog/how-to-calculate-zakat">Complete guide to calculating zakat on wealth, step by step (2026)</a> — the foundation you need before calculating salary zakat.</li>
+<li><a href="/en/blog/zakat-money-calculator-2026">Zakat on money, gold and shares — complete guide 2026</a> — for different types of savings.</li>
+<li><a href="/en/blog/inheritance-guide-2026">Islamic inheritance calculation — complete guide</a> — for the legal shares.</li>
+<li><a href="/en/tools/zakat-calculator">Free zakat calculator</a> — calculate your salary zakat now.</li>
+<li><a href="/en/tools/hijri-converter">Hijri date converter</a> — use it to find your zakat anniversary.</li>
+<li><a href="/en/tools/prayer-times">Prayer times</a> — because acts of worship belong together.</li>
+<li><a href="/en/tools/age-calculator">Age calculator</a> — know your age and calculate the hawl.</li>
+</ul>
+
+<h2>Frequently asked questions about salary zakat (FAQ)</h2>
+<h3>1. Is zakat due on the salary and on savings together?</h3>
+<p>Yes. Zakat is on your <strong>total savings</strong>, not on the salary alone. If you saved 30,000 from your salary during the year and already had 20,000 saved, the total is 50,000. Zakat = 50,000 × 2.5% = 1,250 riyals. The nisab is checked against the total, not against one source.</p>
+<h3>2. If I have a house loan, do I deduct the whole loan from the nisab?</h3>
+<p>No. The majority view is that you deduct <strong>only the annual instalment</strong> — the amounts due during the coming year — not the whole loan. A long mortgage runs for 15–25 years, and deducting all of it could take you below the nisab even though you are wealthy. Example: a 500,000 mortgage with a 50,000 annual instalment means you deduct 50,000 only.</p>
+<h3>3. If my salary is not enough, may I pay zakat from a loan?</h3>
+<p>No. Zakat is an obligation <strong>on the one who has wealth</strong>. If your whole salary is spent and you have no savings, no zakat is due from you. Indeed, if you are poor, you may be entitled to receive zakat. The Prophet ﷺ said: “Zakat is not lawful for a rich person or one who has sufficient wealth” (Abu Dawud).</p>
+<h3>4. Can I pay zakat in instalments during the year instead of one amount?</h3>
+<p>Yes, it is permissible and recommended because it makes payment easier. <strong>But</strong> the hawl must still be completed. Some people put a small amount into a dedicated zakat account each month; this is better than paying everything at the last moment.</p>
+<h3>5. Is there zakat on rental income from my rented flat?</h3>
+<p>No zakat is due on the <strong>property itself</strong>, because it is not zakatable wealth. But <strong>rental income</strong>, once you save it, it reaches the nisab and a year passes, is subject to 2.5% zakat. See the <a href="/en/blog/how-to-calculate-zakat">savings zakat guide</a> for more.</p>
+<h3>6. What is the difference between income zakat and wealth zakat?</h3>
+<p><strong>Wealth zakat (the Sharia obligation)</strong> is on savings that completed a hawl — this is the obligatory duty. <strong>Income zakat</strong> is a modern term meaning that you give one-fortieth of your income annually on what remains — a practical application of the obligation.</p>
+<h3>7. If I delayed paying zakat, what should I do?</h3>
+<p>Do not postpone it. Zakat is the right of the poor in your wealth. If you delayed for a year or two, pay for every year. Example: if you are two years late and your savings were 40,000, pay (40,000 × 2.5%) × 2 = 2,000 riyals.</p>
+<h3>8. Is salary zakat negative for the economy?</h3>
+<p>Zakat is not a tax; it is <strong>purification and blessing for wealth</strong>. The Prophet ﷺ said: “Charity does not decrease wealth” (Muslim). Zakat circulates money through the economy — from the rich to the poor to the consumer — and increases growth rather than reducing it.</p>
+<h3>9. May I pay zakat to my wife or children?</h3>
+<p>No, because you are legally obligated to support them, so paying zakat to them is like paying it to yourself. You may pay zakat to your mother, father, brothers, sisters, cousins or any poor relative whom you are not obligated to support.</p>
+<h3>10. How much do I pay — half the salary or a percentage?</h3>
+<p>Zakat is <strong>2.5% of savings</strong>, not of the salary. If your savings after a year are 50,000 riyals, zakat = 50,000 × 0.025 = <strong>1,250 riyals</strong>. That is about 4% of your annual salary. It is a small proportion.</p>
+<h3>11. Is zakat calculated on the basic salary or the gross salary including allowances?</h3>
+<p>On what remains from any source. Whether basic salary, housing allowance or bonuses, zakat is not on the source of income; it is on the <strong>wealth that is saved</strong>, regardless of where it came from.</p>
+<h3>12. How do I know quickly whether I owe zakat?</h3>
+<p>Ask yourself three questions: Do I have savings equal to the price of 85 grams of gold (about 35,000–38,000 riyals, depending on the price)? Has one lunar year passed on the amount? Do I not need this money for essential expenses? If all three answers are yes, zakat is due.</p>
+
+<h2>Summary</h2>
+<p>Salary zakat is not complicated. The rule is simple:</p>
+<ul>
+<li>Zakat is on <strong>accumulated savings</strong>, not on the whole salary.</li>
+<li>The amount must reach the <strong>nisab</strong> and complete a <strong>lunar year</strong>.</li>
+<li>The rate is <strong>2.5%</strong> of the total after deducting due debts.</li>
+<li>Set a <strong>fixed annual date</strong> for your zakat.</li>
+</ul>
+<p>Use the <a href="/en/tools/zakat-calculator">Zakat Calculator</a> to calculate your salary zakat now — free, accurate and without registration. Zakat purifies your wealth and brings blessing to your provision. Allah says: “And whatever you spend — He will replace it, and He is the best of providers” [Saba: 39].</p>
+`,
   },
 
   {

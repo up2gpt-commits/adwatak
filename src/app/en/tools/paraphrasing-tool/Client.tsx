@@ -26,7 +26,7 @@ const relatedTools=[
 ];
 const seoContent=[
 "Free Paraphrasing Tool — rewrite text in a new style while preserving meaning. Paste text and click paraphrase for an instant alternative version with statistics.",
-"Ideal for content writers, bloggers, students, and marketers. Produce original multi-version content. Improve SEO by avoiding duplicate content.",
+"Ideal for content writers, bloggers, students, and marketers. Produce an original rewritten version. Improve SEO by avoiding duplicate content.",
 "Each paraphrase shows: original and new word count, number of changes, and a brief explanation. The result is ready to copy and use immediately.",
 "The tool supports Arabic, English, and mixed-language texts. Handles academic, marketing, literary, and technical content with high accuracy.",
 "Tip: Use the tool for a first draft, then add your personal touch. The best results come from blending AI with human creativity.",
