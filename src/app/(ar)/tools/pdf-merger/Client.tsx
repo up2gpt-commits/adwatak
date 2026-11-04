@@ -61,6 +61,17 @@ export default function Client() {
     setFiles((prev) => prev.filter((f) => f.id !== id));
   };
 
+  const moveFile = (id: number, direction: -1 | 1) => {
+    setFiles((prev) => {
+      const index = prev.findIndex((f) => f.id === id);
+      const target = index + direction;
+      if (index < 0 || target < 0 || target >= prev.length) return prev;
+      const next = [...prev];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  };
+
   const merge = async () => {
     if (files.length < 2) return;
     setProcessing(true);
@@ -143,9 +154,13 @@ export default function Client() {
                   <span className="text-sm text-gray-700">
                     {i + 1}. {f.file.name} ({(f.file.size / 1024).toFixed(0)} KB)
                   </span>
-                  <button onClick={() => removeFile(f.id)} className="text-red-500 text-sm cursor-pointer border-none bg-transparent">
-                    ✕
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button onClick={() => moveFile(f.id, -1)} disabled={i === 0} className="text-gray-500 text-sm cursor-pointer border-none bg-transparent disabled:opacity-20" aria-label="تحريك لأعلى">↑</button>
+                    <button onClick={() => moveFile(f.id, 1)} disabled={i === files.length - 1} className="text-gray-500 text-sm cursor-pointer border-none bg-transparent disabled:opacity-20" aria-label="تحريك لأسفل">↓</button>
+                    <button onClick={() => removeFile(f.id)} className="text-red-500 text-sm cursor-pointer border-none bg-transparent">
+                      ✕
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

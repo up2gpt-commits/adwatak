@@ -6,6 +6,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import { healthyWeightRange, KG_TO_LB } from "../../../lib/healthy-weight";
 
 const faqs = [
   { question: "ما هو BMI المثالي؟", answer: "بين 18.5 و24.9 = وزن طبيعي. أقل من 18.5 = نقص وزن. 25-29.9 = زيادة وزن. 30+ = سمنة. BMI المثالي يعتمد على العمر والجنس وكتلة العضلات. المدى 18.5-24.9 هو الأكثر صحة للبالغين." },
@@ -57,7 +58,12 @@ export default function Client() {
       bmi = (w / (h * h)) * 703;
     }
     let category = bmi < 18.5 ? "نقص وزن" : bmi < 25 ? "طبيعي" : bmi < 30 ? "زيادة وزن" : "سمنة";
-    setResult({ bmi: bmi.toFixed(1), category });
+    const heightCm = unit === "metric" ? h : h * 2.54;
+    const range = healthyWeightRange(heightCm);
+    const healthyMin = range ? (unit === "metric" ? range.min : range.min * KG_TO_LB).toFixed(1) : "";
+    const healthyMax = range ? (unit === "metric" ? range.max : range.max * KG_TO_LB).toFixed(1) : "";
+    const weightUnit = unit === "metric" ? "كجم" : "رطل";
+    setResult({ bmi: bmi.toFixed(1), category, healthyMin, healthyMax, weightUnit });
   };
 
   const schemaName = "حاسبة BMI";
@@ -99,6 +105,11 @@ return (
           <p className="text-xs text-green-600">مؤشر كتلة الجسم</p>
           <p className="text-4xl font-black text-green-900">{result.bmi}</p>
           <p className="text-lg text-green-600 font-semibold">{result.category}</p>
+          {result.healthyMin && result.healthyMax && (
+            <p className="text-sm text-green-800 mt-3">
+              النطاق الصحي لطولك: <strong>{result.healthyMin} – {result.healthyMax} {result.weightUnit}</strong>
+            </p>
+          )}
         </div>
       )}
       <SEOContent content={seoContent} lang="ar" />

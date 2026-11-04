@@ -43,9 +43,21 @@ const seoContent = [
 export default function Client() {
   const [length, setLength] = useState("16");
   const [password, setPassword] = useState("");
+  const [uppercase, setUppercase] = useState(true);
+  const [lowercase, setLowercase] = useState(true);
+  const [numbers, setNumbers] = useState(true);
+  const [symbols, setSymbols] = useState(true);
 
   const generate = () => {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=";
+    let chars = "";
+    if (uppercase) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if (lowercase) chars += "abcdefghijklmnopqrstuvwxyz";
+    if (numbers) chars += "0123456789";
+    if (symbols) chars += "!@#$%^&*()_+-=";
+    if (!chars) {
+      setPassword("");
+      return;
+    }
     let p = "";
     for (let i = 0; i < parseInt(length); i++) p += chars.charAt(Math.floor(Math.random() * chars.length));
     setPassword(p);
@@ -76,6 +88,19 @@ return (
           <label className="block text-sm font-semibold text-gray-700 mb-1.5">الطول</label>
           <input type="number" value={length} onChange={(e) => setLength(e.target.value)} min="8" max="64"
             className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" />
+        </div>
+        <div className="grid grid-cols-2 gap-3 mb-4">
+          {[
+            { l: "أحرف كبيرة (A-Z)", v: uppercase, s: setUppercase },
+            { l: "أحرف صغيرة (a-z)", v: lowercase, s: setLowercase },
+            { l: "أرقام (0-9)", v: numbers, s: setNumbers },
+            { l: "رموز (!@#$)", v: symbols, s: setSymbols },
+          ].map((opt) => (
+            <label key={opt.l} className="flex items-center gap-2 text-sm p-3 border-2 border-gray-200 rounded-xl cursor-pointer">
+              <input type="checkbox" checked={opt.v} onChange={() => opt.s(!opt.v)} className="w-4 h-4" />
+              {opt.l}
+            </label>
+          ))}
         </div>
         <button onClick={generate}
           className="bg-blue-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer">

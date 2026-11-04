@@ -1,21 +1,17 @@
 "use client";
 import { useState, useRef } from "react";
 import FAQSection from "../../../components/FAQSection";
-import StructuredData, { howToSchema, speakableSchema, toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
+import StructuredData, { speakableSchema, toolSchema, faqSchema, breadcrumbSchema } from "../../../components/StructuredData";
 import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
 const faqs = [
-  { question: "هل جودة PDF تتأثر بالضغط؟", answer: "نعم، الضغط يقلل حجم الملف على حساب الجودة. اختر مستوى مناسب: منخفض (جودة عالية) أو عالي (ضغط أكبر)." },
-  { question: "ما هو الحد الأقصى لحجم الملف؟", answer: "حتى 100 ميجابايت في المتصفح. الملفات تحت 50 ميجابايت تعمل بسلاسة." },
-  { question: "هل الملفات آمنة عند الضغط؟", answer: "نعم، كل المعالجة تتم في المتصفح. لا يُرفع ملف PDF لأي خادم. بياناتك لا تغادر جهازك." },
-  { question: "ما الفرق بين ضغط PDF وضغط الصور؟", answer: "ضغط PDF يقلل حجم الخطوط والصور داخل الملف. ضغط الصور يقلل حجم الصورة نفسها." },
-  { question: "كم يمكن تقليل حجم PDF بالضغط؟", answer: "معدل 20-50% حسب محتوى الملف. PDF نصي = 10-20%. PDF بصور عالية = 40-60%." },
-  { question: "متى أحتاج ضغط PDF؟", answer: "لإرسال ملف بالبريد (حد 25MB)، رفع على موقع، توفير مساحة تخزين." },
-  { question: "هل ضغط PDF يزيل البيانات الوصفية؟", answer: "قد يزيل بعض البيانات حسب مستوى الضغط." },
-  { question: "هل يمكن ضغط PDF محمي بكلمة سر؟", answer: "لا، تحتاج فك الحماية أولاً." },
+  { question: "هل الأداة تضغط الصور داخل PDF؟", answer: "لا. الأداة تعيد حفظ ملف PDF باستخدام Object Streams في pdf-lib، ولا تعيد ترميز الصور ولا تغيّر جودتها. لضغط الصور استخدم أداة ضغط الصور قبل إنشاء PDF." },
+  { question: "هل يمكن الوصول إلى حجم 1 ميجابايت أو 2 ميجابايت؟", answer: "لا يوجد خيار لحجم مستهدف، ولا تضمن الأداة نسبة تقليل معينة. قد ينخفض الحجم قليلًا إذا كانت بنية الملف غير محسّنة، وقد يبقى كما هو أو يزيد قليلًا." },
+  { question: "هل يبقى النص قابلًا للبحث والنسخ؟", answer: "نعم. إعادة الحفظ لا تحوّل الصفحات إلى صور، ويبقى النص كما هو. الأداة لا تحذف صفحات ولا تغيّر ترتيبها." },
+  { question: "هل تعمل على ملف PDF محمي بكلمة سر؟", answer: "قد تفشل الأداة إذا كان الملف مشفرًا. افتحه بكلمة المرور في قارئ PDF ثم احفظ نسخة جديدة بدون حماية قبل المحاولة." },
 ];
 
 const relatedTools = [
@@ -28,14 +24,14 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "أداة ضغط ملفات PDF لتقليل حجم الملف مع الحفاظ على جودة مقبولة. اسحب ملف PDF، اختر مستوى الضغط — الملف المضغوط جاهز للتحميل. كل شيء في المتصفح.",
-  "تطبيقات: إرسال ملف كبير عبر الإيميل (من 50MB لـ 15MB)، رفع ملف على موقع، توفير مساحة تخزين.",
-  "الأداة مجانية، تعمل في المتصفح بدون رفع ملفات، وتدعم جميع أنواع PDF.",
+  "أداة إعادة حفظ PDF بضغط بنية الملف. تفتح الملف وتعيد حفظه باستخدام Object Streams في pdf-lib، ما قد يقلل بعض البايتات البنيوية. الأداة لا تعيد ترميز الصور ولا تضغطها، ولا تستهدف حجمًا محددًا مثل 1 ميجابايت أو 2 ميجابايت.",
+  "متى ينخفض الحجم؟ قد يفيد ذلك الملفات ذات البنية غير المحسّنة، بينما لا يتغير الحجم أو يزيد قليلًا في الملفات المحسّنة مسبقًا. لا توجد نسبة تقليل مضمونة، والنتيجة تعتمد على بنية الملف الأصلي.",
+  "كل المعالجة تتم في المتصفح بدون رفع الملف إلى خادم. الأداة لا تحوّل الصفحات إلى صور، ولا تحذف النص، ولا تغيّر ترتيب الصفحات. لضغط الصور نفسها استخدم أداة ضغط الصور قبل بناء PDF.",
 ];
 
 export default function Client() {
   const [file, setFile] = useState<File | null>(null);
-  const [quality, setQuality] = useState(70);
+  const [useObjectStreams, setUseObjectStreams] = useState(true);
   const [processing, setProcessing] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -46,30 +42,27 @@ export default function Client() {
       const { PDFDocument } = await import("pdf-lib");
       const bytes = await file.arrayBuffer();
       const pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
-
-      // Remove unused objects and re-save with optimization
       const compressedBytes = await pdf.save({
-        useObjectStreams: quality < 80,
+        useObjectStreams,
         addDefaultPage: false,
         objectsPerTick: 50,
       });
-
       const blob = new Blob([compressedBytes.buffer as ArrayBuffer], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `compressed-${file.name}`;
+      a.download = `resaved-${file.name}`;
       a.click();
       URL.revokeObjectURL(url);
     } catch {
-      alert("حدث خطأ في ضغط الملف. تأكد من أن الملف PDF صحيح.");
+      alert("حدث خطأ في إعادة حفظ الملف. تأكد من أن الملف PDF صحيح وغير محمي.");
     } finally {
       setProcessing(false);
     }
   };
 
-  const schemaName = "ضغط ملفات PDF";
-  const schemaDesc = "قلّل حجم ملفات PDF — مجاني، في المتصفح";
+  const schemaName = "إعادة حفظ PDF بضغط بنية الملف";
+  const schemaDesc = "أعد حفظ ملف PDF باستخدام Object Streams دون إعادة ترميز الصور أو استهداف حجم محدد";
   const schemaCategory = "Utility";
   const schemaUrl = "https://adwatak.cloud/tools/pdf-compressor";
   const breadcrumbItems = [
@@ -83,13 +76,11 @@ export default function Client() {
       <StructuredData data={toolSchema(schemaName, schemaDesc, schemaUrl, "ar", schemaCategory)} />
       <StructuredData data={faqSchema(faqs)} />
       <StructuredData data={breadcrumbSchema(breadcrumbItems)} />
-      {/* GEO: Speakable — marks key content for AI/voice engines */}
-      <StructuredData data={speakableSchema(["h1", "h2", "main"])}
-      />
+      <StructuredData data={speakableSchema(["h1", "h2", "main"])} />
       <Breadcrumb category="محولات" categorySlug="converters" toolName="ضغط ملفات PDF" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">📦 ضغط ملفات PDF</h1>
-        <p className="text-sm text-gray-500 mb-6">قلّل حجم ملفات PDF — مجاني وآمن</p>
+        <h1 className="text-2xl font-extrabold mb-1">📦 ضغط بنية PDF</h1>
+        <p className="text-sm text-gray-500 mb-6">إعادة حفظ الملف باستخدام Object Streams — دون إعادة ترميز الصور</p>
 
         <div
           onClick={() => inputRef.current?.click()}
@@ -111,24 +102,19 @@ export default function Client() {
 
         {file && (
           <>
-            <div className="mb-4">
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">مستوى الضغط: {quality}%</label>
-              <input
-                type="range" min={30} max={100} value={quality}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="w-full accent-blue-600"
-              />
-              <div className="flex justify-between text-xs text-gray-400 mt-1">
-                <span>ضغط عالي (حجم صغير)</span>
-                <span>جودة أصلية (حجم كبير)</span>
-              </div>
-            </div>
+            <label className="flex items-start gap-2 text-sm p-3 border-2 border-gray-200 rounded-xl cursor-pointer mb-4">
+              <input type="checkbox" checked={useObjectStreams} onChange={() => setUseObjectStreams(!useObjectStreams)} className="w-4 h-4 mt-0.5" />
+              <span>
+                <strong>استخدام Object Streams</strong>
+                <span className="block text-xs text-gray-500 mt-0.5">قد يقلل حجم بنية الملف قليلًا. لا يعيد ترميز الصور ولا يستهدف حجمًا محددًا.</span>
+              </span>
+            </label>
             <button
               onClick={compress}
               disabled={processing}
               className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-wait text-white font-bold py-3 px-6 rounded-xl transition-all cursor-pointer border-none text-base"
             >
-              {processing ? "⏳ جارٍ الضغط..." : "📦 ضغط الملف"}
+              {processing ? "⏳ جارٍ إعادة الحفظ..." : "📦 إعادة حفظ الملف"}
             </button>
           </>
         )}

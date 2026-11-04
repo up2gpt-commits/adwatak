@@ -14,7 +14,7 @@ const faqs = [
   { question: "ما هو الحد الأقصى لحجم ملف JSON؟", answer: "لا يوجد حد في مواصفات JSON لكن المتصفح قد يواجه مشاكل مع ملفات أكبر من 50-100 ميجابايت. للتطبيقات، حد معقول 10-50 ميجابايت. الملفات الأكبر تحتاج تنسيقات أخرى مثل BSON أو MessagePack." },
   { question: "كيف أتأكد من صحة JSON؟", answer: "الصق JSON في الحقل واضغط 'تنسيق'. إذا كان هناك خطأ، الأداة تظهر رقم السطر والعمود ومشكلة محددة. الأخطاء الشائعة: فاصلة زائدة بعد آخر عنصر، قوس غير مغلق، مفتاح بدون علامات اقتباس." },
   { question: "ما الفرق بين JSON و JSON5؟", answer: "JSON5 هو إصدار أكثر مرونة من JSON — يسمح بتعليقات، مفاتيح بدون علامات اقتباس، وفواصل زائدة. JSON العادي (أداة JSON Formatter) أكثر صرامة. JSON5 غير مدعوم في JavaScript原生." },
-  { question: "لماذا أحتاج Minify JSON؟", answer: "تصغير (Minify) JSON يزيل المسافات والأسطر الفارغة — يقلل حجم الملف 30-50%. هذا يسرع تحميل الصفحات والردود من الـ APIs. أداتنا لا تدعم Minify حالياً لكن التنسيق الجيد يسهل القراءة." },
+  { question: "لماذا أحتاج Minify JSON؟", answer: "تصغير (Minify) JSON يزيل المسافات والأسطر الفارغة — يقلل حجم الملف 30-50%. هذا يسرع تحميل الصفحات والردود من الـ APIs. الأداة تدعم Minify وFormat، وكلتاهما تتحقق من صحة JSON أولاً." },
   { question: "ما هي أنواع البيانات في JSON؟", answer: "ستة أنواع: String (نص بين علامتي اقتباس)، Number (رقم)، Boolean (true/false)، Array (مصفوفة بين قوسين مربعين)، Object (كائن بين قوسين مجعدين)، Null (قيمة فارغة). أي قيمة أخرى غير مدعومة." },
   { question: "كيف أكتب تاريخ (Date) في JSON؟", answer: "JSON ليس له نوع Date رسمي. الاتفاقية الشائعة: استخدم نص ISO 8601: {'date': '2026-05-31T15:30:00Z'}. أو استخدم Timestamp (عدد المللي ثانية منذ 1970)." },
   { question: "هل JSON قضية أمنية؟", answer: "نعم، إذا قبلت JSON من مستخدم دون تحقق، قد تتعرض لهجمات (JSON Injection, Prototype Pollution). استخدم مكتبات تحقق (Validation) مثل Joi أو Zod. لا تستخدم eval() لتحليل JSON — استخدم JSON.parse() الآمن." },
@@ -53,6 +53,15 @@ export default function Client() {
     }
   };
 
+  const minify = () => {
+    try {
+      const parsed = JSON.parse(input);
+      setResult({ success: true, output: JSON.stringify(parsed) });
+    } catch (e: any) {
+      setResult({ success: false, error: e.message });
+    }
+  };
+
   const schemaName = "JSON Formatter";
 const schemaDesc = `Online JSON Formatter - free tool`;
 const schemaCategory = "Utility";
@@ -73,14 +82,20 @@ return (
       <Breadcrumb lang="ar" category="تطوير ويب" categorySlug="dev" toolName="JSON Formatter" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">📋 JSON Formatter</h1>
-        <p className="text-sm text-gray-500 mb-6">تنسيق وتجميل ملفات JSON</p>
+        <p className="text-sm text-gray-500 mb-6">تنسيق أو تصغير JSON مع التحقق من الأخطاء</p>
         <textarea value={input} onChange={(e) => setInput(e.target.value)}
           className="w-full h-[200px] p-4 border-2 border-gray-200 rounded-xl text-sm outline-none font-mono resize-y"
           placeholder='{"key": "value"}' />
-        <button onClick={format}
-          className="bg-blue-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer mt-3">
-          تنسيق
-        </button>
+        <div className="flex gap-2 mt-3">
+          <button onClick={format}
+            className="bg-blue-600 text-white font-bold p-3 rounded-xl border-none text-lg flex-1 cursor-pointer">
+            تنسيق
+          </button>
+          <button onClick={minify}
+            className="bg-gray-600 text-white font-bold p-3 rounded-xl border-none text-lg flex-1 cursor-pointer">
+            تصغير
+          </button>
+        </div>
       </div>
       {result && (
         <div className={`rounded-xl p-5 mb-6 border ${result.success ? "bg-green-50 border-green-200" : "bg-red-50 border-red-200"}`}>

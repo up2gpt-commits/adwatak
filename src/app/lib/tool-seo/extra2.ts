@@ -286,8 +286,8 @@ export const extra2: Record<string, ToolSeoMap> = {
       {
         h: "Getting the file order right before you merge",
         p: [
-          "The tool assembles pages in the exact order the files appear in the list, so the first file becomes the opening pages of the result and the last file becomes the closing pages. After selecting your PDFs, drag any file up or down until the sequence matches the document you want to produce. Read each filename before clicking Merge, because renaming files on your computer first often makes the correct order easier to see at a glance.",
-          "When the merge finishes, the output holds every original page at full quality, and any text, images and fonts are carried over unchanged. Interactive elements such as form fields and bookmarks may not survive the join, so treat the result as a flat combined document. Open the merged file and scroll through once to confirm the join points landed where you expected before you share or archive it.",
+          "The tool assembles pages in the exact order the files appear in the list, so the first file becomes the opening pages of the result and the last file becomes the closing pages. After selecting your PDFs, use the up and down arrows next to each file until the sequence matches the document you want to produce. Read each filename before clicking Merge, because renaming files on your computer first often makes the correct order easier to see at a glance.",
+          "When the merge finishes, the output holds every original page at full quality, and text, images and fonts are carried over unchanged. copyPages does not carry bookmarks or internal link annotations, so treat the result as a flat combined document. Open the merged file and scroll through once to confirm the join points landed where you expected before you share or archive it.",
         ],
       },
       {
