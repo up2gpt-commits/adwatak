@@ -6,10 +6,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
-
-// ─── Kaaba coordinates ───
-const KAABA_LAT = 21.4225;
-const KAABA_LNG = 39.8262;
+import { calcQiblaBearing, calcDistance, magneticDeclination } from "@/lib/qibla";
 
 // ─── Major cities database (lat, lng) ───
 const CITIES: Record<string, { lat: number; lng: number; ar: string; en: string }> = {
@@ -158,33 +155,6 @@ const COUNTRIES: Record<string, { ar: string; en: string; cities: string[] }> = 
   ng: { ar: "نيجيريا", en: "Nigeria", cities: ["lagos-ng"] },
   ke: { ar: "كينيا", en: "Kenya", cities: ["nairobi-ke"] },
 };
-
-// ─── Haversine formula to calculate Qibla bearing ───
-function calcQiblaBearing(lat: number, lng: number): number {
-  const latRad = (lat * Math.PI) / 180;
-  const lngRad = (lng * Math.PI) / 180;
-  const kaabaLatRad = (KAABA_LAT * Math.PI) / 180;
-  const kaabaLngRad = (KAABA_LNG * Math.PI) / 180;
-
-  const dLng = kaabaLngRad - lngRad;
-  const y = Math.sin(dLng) * Math.cos(kaabaLatRad);
-  const x = Math.cos(latRad) * Math.sin(kaabaLatRad) - Math.sin(latRad) * Math.cos(kaabaLatRad) * Math.cos(dLng);
-
-  let bearing = Math.atan2(y, x) * (180 / Math.PI);
-  bearing = (bearing + 360) % 360;
-  return bearing;
-}
-
-function calcDistance(lat: number, lng: number): number {
-  const R = 6371;
-  const dLat = ((KAABA_LAT - lat) * Math.PI) / 180;
-  const dLng = ((KAABA_LNG - lng) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat * Math.PI) / 180) * Math.cos((KAABA_LAT * Math.PI) / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return Math.round(R * c);
-}
 
 function bearingToDirection(bearing: number): { ar: string; en: string } {
   if (bearing >= 337.5 || bearing < 22.5) return { ar: "شمال", en: "North" };
@@ -360,7 +330,10 @@ export default function Client() {
   useEffect(() => {
     const handleOrientation = (e: DeviceOrientationEvent) => {
       if (e.alpha !== null) {
-        setDeviceHeading(360 - e.alpha);
+        const magHeading = 360 - e.alpha;
+        const decl = magneticDeclination(userLat, userLng);
+        const trueHeading = ((magHeading + decl) % 360 + 360) % 360;
+        setDeviceHeading(trueHeading);
         setHasCompass(true);
       }
     };
@@ -377,7 +350,7 @@ export default function Client() {
     }
 
     return () => window.removeEventListener("deviceorientation", handleOrientation);
-  }, []);
+  }, [userLat, userLng]);
 
   const showResult = useCallback((lat: number, lng: number) => {
     const b = calcQiblaBearing(lat, lng);

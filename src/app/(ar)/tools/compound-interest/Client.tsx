@@ -6,6 +6,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import { calculateCompoundInterest } from "@/lib/compound-interest";
 
 const faqs = [
   { question: "ما هي الفائدة المركبة؟", answer: "الفائدة المركبة هي الفائدة التي تُحسب على المبلغ الأصلي مضافاً إليها الفوائد المتراكمة من الفترات السابقة — يعني 'فائدة على فائدة'. مع الوقت، ينمو المال بشكل أسي (exponential) بدلاً من خطي (linear). ألبرت أينشتاين وصفها بأنها 'الأعجوبة الثامنة في العالم'." },
@@ -48,19 +49,14 @@ export default function Client() {
   const [result, setResult] = useState<any>(null);
 
   const calculate = () => {
-    const p = parseFloat(principal) || 0;
-    const m = parseFloat(monthly) || 0;
-    const r = parseFloat(rate) / 100;
-    const y = parseFloat(years);
-    if (y <= 0 || r <= 0) return;
-    const totalMonths = y * 12;
-    const monthlyRate = r / 12;
-    let total = p * Math.pow(1 + r, y);
-    if (m > 0) {
-      total += m * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate);
-    }
-    const invested = p + m * totalMonths;
-    setResult({ total, interest: total - invested });
+    const r = calculateCompoundInterest({
+      principal: parseFloat(principal) || 0,
+      monthlyContribution: parseFloat(monthly) || 0,
+      annualRatePercent: parseFloat(rate),
+      years: parseFloat(years),
+      compoundsPerYear: 1,
+    });
+    if (r) setResult(r);
   };
 
   const schemaName = "حاسبة الفائدة المركبة";

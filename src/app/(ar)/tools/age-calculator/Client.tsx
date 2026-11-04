@@ -6,6 +6,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import { calculateAge, getZodiacSign } from "@/lib/age";
 
 const faqs = [
   { question: "كيف أحسب عمري بالهجري والميلادي؟", answer: "أدخل تاريخ ميلادك الميلادي في الحاسبة (اليوم، الشهر، السنة) واضغط احسب. ستحصل على عمرك بالسنوات والأشهر والأيام بالتقويم الميلادي. لتحويله للهجري، استخدم محول التاريخ في أدواتك (تحويل هجري ↔ ميلادي)." },
@@ -46,24 +47,12 @@ export default function Client() {
   const [day, setDay] = useState("");
   const [result, setResult] = useState<any>(null);
 
-  const getSign = (m: number, d: number) => {
-    const signs = ["الجدي", "الدلو", "الحوت", "الحمل", "الثور", "الجوزاء", "السرطان", "الأسد", "العذراء", "الميزان", "العقرب", "القوس"];
-    const limits = [19, 18, 20, 19, 20, 20, 22, 22, 22, 22, 21, 21];
-    return d <= limits[m - 1] ? signs[m - 1] : signs[m % 12];
-  };
-
   const calculate = () => {
     const y = parseFloat(year), m = parseFloat(month), d = parseFloat(day);
     if (!y || !m || !d) return;
-    const birth = new Date(y, m - 1, d);
-    const now = new Date();
-    let years = now.getFullYear() - birth.getFullYear();
-    let months = now.getMonth() - birth.getMonth();
-    let days = now.getDate() - birth.getDate();
-    if (days < 0) { months--; days += 30; }
-    if (months < 0) { years--; months += 12; }
-    const totalDays = Math.floor((now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24));
-    setResult({ years, months, days, totalDays, sign: getSign(m, d) });
+    const age = calculateAge({ y, m, d }, new Date());
+    if (!age) return;
+    setResult({ ...age, sign: getZodiacSign(m, d).ar });
   };
 
   const schemaName = "حاسبة العمر";
