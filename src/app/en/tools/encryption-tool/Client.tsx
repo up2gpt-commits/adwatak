@@ -9,36 +9,36 @@ import ShareButtons from "../../../components/ShareButtons";
 
 const faqs = [
   {
-    "question": "What is AES encryption and why is it used?",
-    "answer": "AES (Advanced Encryption Standard) is a symmetric encryption algorithm adopted by the U.S. government. It's widely used because of its high security, speed, and efficiency, making it the global standard for protecting sensitive data like financial records and communications."
+    "question": "What does this tool actually do?",
+    "answer": "It applies three reversible text transformations: a Caesar shift, Base64 encoding/decoding, and text reversal. Base64 is an encoding, not encryption; the Caesar and reverse modes are classical transformations, not secure encryption."
   },
   {
-    "question": "How does the password protection feature work?",
-    "answer": "When you encrypt text, you provide a password. This password is used to generate the encryption key. To decrypt, you must enter the exact same password. Without it, the text remains unreadable, ensuring only authorized users can access your information."
+    "question": "How does Caesar mode work?",
+    "answer": "Choose a shift from 1 to 25. Encryption shifts Latin letters forward; decryption shifts them back. Non-Latin characters and punctuation are left unchanged."
   },
   {
-    "question": "Is my encrypted data stored on your servers?",
-    "answer": "No, our Encryption Tool operates entirely client-side in your browser. Your plain text, encrypted text, and passwords are never transmitted to or stored on our servers. This ensures maximum privacy and control over your sensitive information, keeping it solely on your device."
+    "question": "Is my text stored on your servers?",
+    "answer": "No, the transformations run entirely in your browser. Text and keys are not sent to our servers."
   },
   {
-    "question": "What types of text or information can I encrypt?",
-    "answer": "You can encrypt any plain text, including messages, passwords, credit card numbers, personal notes, code snippets, or any other sensitive textual data. The tool is designed for versatility, allowing you to secure virtually any string of characters you need to protect."
+    "question": "What types of text can I transform?",
+    "answer": "Any plain text: messages, notes, code snippets, or other textual data. The tool does not process binary files such as images or PDFs."
   },
   {
-    "question": "How strong is \"military-grade\" encryption?",
-    "answer": "\"Military-grade\" refers to AES-256 encryption, which means it uses a 256-bit key. This level of encryption is virtually unbreakable with current technology, trusted by governments and security experts worldwide to protect top-secret information against even the most powerful supercomputers."
+    "question": "Is this suitable for sensitive data?",
+    "answer": "No. Caesar, Base64, and reversal can be undone without a secret or with very little effort. Do not use them for passwords, financial data, or confidential documents. Use a dedicated password manager or a modern authenticated-encryption tool."
   },
   {
-    "question": "Can I use this tool to encrypt entire files, like documents or images?",
-    "answer": "This specific tool is designed for text-based encryption only. While you can paste the content of a text file, it does not support encrypting binary files (like images, PDFs, or executables) directly. For file encryption, dedicated software is typically required."
+    "question": "Can I use this tool on files?",
+    "answer": "No. This tool is designed for text only. You can paste the content of a text file, but it does not encrypt binary files such as images, PDFs, or executables."
   },
   {
-    "question": "What happens if I forget the password for my encrypted text?",
-    "answer": "Unfortunately, if you forget your password, there is no recovery mechanism. Due to the strength of AES encryption and the fact that we don't store your data, your encrypted text will become permanently inaccessible. Always keep your passwords secure and memorable."
+    "question": "What happens if I lose the Caesar key?",
+    "answer": "There are only 25 shifts, so the text can be tried exhaustively. Base64 and reverse need no key. This is another reason the tool is not intended for secrets."
   },
   {
-    "question": "Is this Encryption Tool free to use, or is there a cost involved?",
-    "answer": "This Encryption Tool is completely free to use. We believe in providing robust security accessible to everyone. There are no hidden fees, subscriptions, or limitations on the amount of text you can encrypt or decrypt. Enjoy secure communication without any cost."
+    "question": "Is this tool free?",
+    "answer": "Yes. There is no registration, no subscription, and no usage limit."
   }
 ];const relatedTools = [
   {title:"Password Generator",icon:"🔑",href:"/en/tools/password-generator"},
@@ -46,11 +46,11 @@ const faqs = [
   {title:"Base64 Encoder",icon:"🔣",href:"/en/tools/base64-encoder"},
 ];
 const seo = [
-  "Safeguard your most confidential information with our Encryption Tool, utilizing military-grade AES-256 encryption. Protect sensitive data like a 16-digit credit card number or a 25-character password with impenetrable security. This advanced algorithm ensures over 99.9% protection against unauthorized access, giving you complete peace of mind for every piece of critical text.",
-  "Our tool allows you to securely encrypt and decrypt text, perfect for sensitive messages or private notes. Imagine securing a 200-word confidential email or a list of 10 crucial login credentials with just a few clicks. This process guarantees 100% data integrity, ensuring your over 50 characters of text remain exactly as you intended, solely for your eyes.",
-  "Experience unparalleled ease of use combined with robust security. Encrypt a 500-character document containing financial figures in mere seconds, ensuring quick and efficient protection. Trusted by over 10,000 users for its reliability, our platform ensures a seamless experience with 99.9% uptime, making secure communication accessible to everyone without technical hurdles.",
-  "With integral password protection, your encrypted data remains impervious to prying eyes. Secure a document containing 5 sensitive paragraphs of proprietary business data, ensuring only those with the correct password can decrypt it. This feature provides 100% control over access, effectively shielding your information from at least three common types of cyber threats like phishing or brute-force attacks.",
-  "Leveraging the Advanced Encryption Standard (AES), our tool offers the same cryptographic strength trusted by governments worldwide for two decades. Secure critical assets like a 30-character cryptocurrency seed phrase or a 12-word recovery phrase with this globally recognized AES-256 standard. It’s the gold standard, providing robust protection for sensitive information, ensuring confidentiality against sophisticated attacks."
+  "Free browser-based tool for three reversible transformations: a Caesar shift, Base64 encoding/decoding, and text reversal. All processing happens locally.",
+  "Caesar shifts Latin letters by 1-25; Base64 converts text to and from a transport encoding; reverse flips the character order. These are not modern encryption methods.",
+  "Use Caesar for puzzles and teaching, Base64 for data transport, and reverse for simple text manipulation. None is suitable for passwords or confidential documents.",
+  "The tool runs entirely in your browser; text and keys are not sent to a server.",
+  "For real security, use a reputable password manager or a dedicated authenticated-encryption tool."
 ];
 
 function caesar(text:string,shift:number,decode:boolean){
@@ -77,12 +77,12 @@ export default function ClientEn(){
   };
 
   return (<div className="max-w-[760px] mx-auto">
-    <StructuredData data={toolSchema("Encryption Tool","Encrypt and decrypt text","https://adwatak.cloud/en/tools/encryption-tool","en","Developer Tools")}/>
+    <StructuredData data={toolSchema("Encryption Tool","Caesar, Base64, and reverse-text transformations in your browser","https://adwatak.cloud/en/tools/encryption-tool","en","Developer Tools")}/>
     <StructuredData data={faqSchema(faqs)}/>
     <StructuredData data={breadcrumbSchema([{"name":"Home","url":"https://adwatak.cloud/en"},{"name":"Developer Tools","url":"https://adwatak.cloud/en/category/dev"},{"name":"Encryption Tool","url":"https://adwatak.cloud/en/tools/encryption-tool"}])} /><Breadcrumb lang="en" category="Developer Tools" categorySlug="dev" toolName="Encryption Tool"/>
     <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
       <h1 className="text-2xl font-extrabold mb-1">🔐 Encryption Tool</h1>
-      <p className="text-sm text-gray-500 mb-6">Encrypt and decrypt text using multiple methods</p>
+      <p className="text-sm text-gray-500 mb-6">Caesar shift, Base64, and reverse text — browser-based</p>
       <div className="space-y-4">
         <div className="grid grid-cols-3 gap-3">
           <select value={mode} onChange={e=>setMode(e.target.value)} className="px-3 py-3 border border-gray-300 rounded-lg text-sm bg-white">

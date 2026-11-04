@@ -6,6 +6,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import { calculateAmortization, type AmortizationResult } from "@/lib/amortization";
 
 function fmt(n: number) {
   return n.toLocaleString("ar-SA", { maximumFractionDigits: 2 });
@@ -48,15 +49,11 @@ export default function Client() {
   const [amount, setAmount] = useState("");
   const [rate, setRate] = useState("");
   const [years, setYears] = useState("");
-  const [result, setResult] = useState<{ monthly: number; total: number; interest: number } | null>(null);
+  const [result, setResult] = useState<AmortizationResult | null>(null);
 
   const calculate = () => {
-    const p = parseFloat(amount);
-    const r = parseFloat(rate) / 100 / 12;
-    const n = parseFloat(years) * 12;
-    if (p <= 0 || r <= 0 || n <= 0) return;
-    const monthly = p * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    setResult({ monthly, total: monthly * n, interest: monthly * n - p });
+    const r = calculateAmortization(parseFloat(amount), parseFloat(rate), parseFloat(years));
+    if (r) setResult(r);
   };
 
   const schemaName = "حاسبة EMI";
@@ -97,6 +94,7 @@ return (
         </button>
       </div>
       {result && (
+        <>
         <div className="grid grid-cols-3 gap-3 mb-6">
           <div className="bg-blue-50 rounded-xl p-5 text-center border border-blue-200">
             <p className="text-xs text-blue-600 mb-1">القسط الشهري (EMI)</p>
@@ -108,9 +106,39 @@ return (
           </div>
           <div className="bg-red-50 rounded-xl p-5 text-center border border-red-200">
             <p className="text-xs text-red-600 mb-1">إجمالي الفائدة</p>
-            <p className="text-xl font-extrabold text-red-900">{fmt(result.interest)} <span className="text-xs">ر.س</span></p>
+            <p className="text-xl font-extrabold text-red-900">{fmt(result.totalInterest)} <span className="text-xs">ر.س</span></p>
           </div>
         </div>
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden mt-4">
+          <div className="p-4 bg-gray-50 border-b border-gray-200">
+            <h2 className="font-bold">📋 جدول الأقساط السنوي</h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-gray-50">
+                  <th className="p-3 text-right font-semibold">السنة</th>
+                  <th className="p-3 text-right font-semibold">إجمالي الدفعات</th>
+                  <th className="p-3 text-right font-semibold">أصل الدين</th>
+                  <th className="p-3 text-right font-semibold">الفائدة</th>
+                  <th className="p-3 text-right font-semibold">الرصيد</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.schedule.map((row) => (
+                  <tr key={row.year} className="border-t border-gray-50">
+                    <td className="p-2.5 text-center">{row.year}</td>
+                    <td className="p-2.5">{fmt(row.payment)}</td>
+                    <td className="p-2.5">{fmt(row.principal)}</td>
+                    <td className="p-2.5">{fmt(row.interest)}</td>
+                    <td className="p-2.5 font-semibold">{fmt(row.balance)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        </>
       )}
       <SEOContent content={seoContent} lang="ar" />
       <FAQSection faqs={faqs} lang="ar" />

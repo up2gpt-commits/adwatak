@@ -329,7 +329,7 @@ export const islamic: ToolSeoCluster = {
     ar: {
       title: "التاريخ الهجري اليوم — تحويل ميلادي وهجري",
       description:
-        "اعرف التاريخ الهجري اليوم وحوّل أي تاريخ بين الميلادي والهجري (تقويم أم القرى) بضغطة واحدة، مع أسماء الأشهر الهجرية والميلادية والفروق بين التقويمين. مجانًا وبدون تسجيل.",
+        "اعرف التاريخ الهجري اليوم وحوّل أي تاريخ بين الميلادي والهجري بتحويل حسابي جدولي، مع أسماء الأشهر الهجرية والميلادية والفروق بين التقويمين. التحويل ليس تقويم أم القرى الرسمي وقد يختلف يومًا. مجانًا وبدون تسجيل.",
       headings: [
         {
           h: "التاريخ الهجري اليوم وما يقابله بالميلادي",
@@ -355,9 +355,9 @@ export const islamic: ToolSeoCluster = {
           ],
         },
               {
-          h: "التحويل من هجري الى ميلادي ام القرى والتقويم الرسمي",
+          h: "التحويل من هجري إلى ميلادي — التقويم الجدولي والتقويم الرسمي",
           p: [
-            "التحويل من هجري الى ميلادي ام القرى يعني استخدام قاعدة الحساب التي يتبعها تقويم مصلحة أم القرى في مكة المكرمة، وهي قاعدة تُستند إلى الرؤية في حدود التقويم مع معيار المعادلة الفلكية لا إلى الرؤية البصرية الميدانية فقط. فالتقويم الهجري ليس واحدًا تقويمًا كونيًا: هناك التقويم الاصطلاحي والعرفي بتقويم الرؤية.",
+            "التحويل في هذه الأداة يستخدم تقويمًا هجريًا حسابيًا جدوليًا (خوارزمية كويتية)، وليس تقويم أم القرى الرسمي. التقويم الجدولي يعتمد على دورة حسابية ثابتة، بينما يعتمد أم القرى على معايير رؤية وإمكانية رؤية الهلال، لذلك قد يختلف التاريخ بيوم واحد. فالتقويم الهجري ليس واحدًا كونيًا: هناك التقويم الحسابي وتقويم الرؤية المعتمد في كل بلد.",
             "ولهذا قد تجد فرقًا يومًا واحدًا أو يومين بين تقويمين هجريين لنفس التاريخ الميلادي، وهذا ليس خطأ منهجي: القابض الأخير هو اعتماد البلد ومصلحته. فالسعودية تعتمد تقويم أم القرى الذي يعتمد قاعدة رؤية الشمس والقمر ومكة، ومصر لها مجلسها، وكل جهة تصدر تقويمها الرسمي المعتمد.",
             "لذلك عند التحويل لغرض رسمي — تاريخ عقد، تاريخ ميلاد، مدة إجازة، موعد فريضة — اعتمد ثلاثة عناصر: تقويم المؤسسة التي ستستقبل الأمور، ووقت الحدث لا وقت الاستعلام، والفجوة بين يومين في الحالات الحدودية. الحاسبة الدقيقة تريد تحديد التقويم المستخدم لا إخفاؤه خلف رقم واحد.",
           ],
@@ -371,9 +371,9 @@ export const islamic: ToolSeoCluster = {
           ],
         },
         {
-          h: "التحويل من هجري الى ميلادي تقويم ام القرى — الفرق عن الحساب الفلكي",
+          h: "التحويل من هجري إلى ميلادي — الفرق بين التقويم الجدولي وأم القرى",
           p: [
-            "التحويل من هجري الى ميلادي تقويم ام القرى يعتمد على رؤية الهلال في السعودية لا على الحساب الفلكي المجرد، لذلك قد يفرق يومًا كاملًا عن تقاويم أخرى مثل التقويم الجعفري أو التقويم الحسابي.",
+            "الفرق بين التقويم الجدولي وأم القرى أن الأول دورة حسابية ثابتة، والثاني يعتمد على رؤية الهلال ومعايير رسمية في السعودية. لذلك قد يفرق التاريخ يومًا كاملًا بين التقويمين، وأحيانًا عن تقاويم أخرى مثل التقويم الجعفري.",
             "وهذا الفارق اليوم يهم من يحوّل تواريخ العقود والمواريث والحجوزات الرسمية داخل السعودية، فالمعتمد قانونيًا هناك تقويم أم القرى.",
           ],
         },
@@ -382,7 +382,7 @@ export const islamic: ToolSeoCluster = {
         {
           question: "كم التاريخ الهجري اليوم؟",
           answer:
-            "التاريخ الهجري اليوم يظهر في الحاسبة بالأعلى متزامنًا مع التاريخ الميلادي، ويُحدَّث تلقائيًا على أساس تقويم أم القرى. لاحظ أن بداية الشهور الهجرية في بلدك قد تتأخر أو تتقدم يومًا عن التاريخ الحسابي حسب الإعلان الرسمي، فاتبع الإعلان في العبادات.",
+            "التاريخ الهجري اليوم يظهر في الحاسبة بالأعلى متزامنًا مع التاريخ الميلادي، ويُحدَّث تلقائيًا بتحويل حسابي جدولي. هذا التحويل ليس تقويم أم القرى الرسمي وقد يختلف عنه يومًا. لاحظ أن بداية الشهور الهجرية في بلدك قد تتأخر أو تتقدم يومًا عن التاريخ الحسابي حسب الإعلان الرسمي، فاتبع الإعلان في العبادات.",
         },
         {
           question: "كيف أحوّل تاريخ ميلادي إلى هجري بدقة؟",
@@ -420,9 +420,9 @@ export const islamic: ToolSeoCluster = {
             "استخدم أقرب الشهور وتحقّق من اليوم والمناسبة المحيطة بالتاريخ مثل يوم الجمعة أو موسم معروف. التحويل من تاريخ هجري الى ميلادي لسنة بعيدة تبقى تقديرية في الحدود يوم إلى اثنين، ولا تُبنى عليها مواعيد رسمية.",
         },
         {
-          question: "لماذا يختلف التحويل من هجري الى ميلادي تقويم ام القرى عن غيره؟",
+          question: "لماذا يختلف التحويل الجدولي عن تقويم أم القرى؟",
           answer:
-            "لأن أم القرى يبنى على رؤية الهلال وإمكان الرؤية وفق ضوابط رسمية، فينتج فرق يوم واحد أحيانًا مقارنة بالتقويم الحسابي.",
+            "لأن الأداة تستخدم تقويمًا جدوليًا حسابيًا، بينما يبنى أم القرى على رؤية الهلال وإمكان الرؤية وفق ضوابط رسمية، فينتج فرق يوم واحد أحيانًا.",
         },
 ],
     },
@@ -452,9 +452,9 @@ export const islamic: ToolSeoCluster = {
           ],
         },
         {
-          h: "Hijri-to-Gregorian conversion with Umm al-Qura and the official calendar",
+          h: "Hijri-to-Gregorian conversion — tabular calendar and the official calendar",
           p: [
-            "Hijri-to-Gregorian conversion with Umm al-Qura means using the calculation rule followed by the Umm al-Qura commission in Mecca. It is based on sighting within the calendar's limits and an astronomical equation criterion, not on field visual sighting alone. The Hijri calendar is not one universal calendar: there is a conventional and customary calendar as well as a sighting-based one.",
+            "This tool uses a tabular arithmetic Hijri calendar (Kuwaiti algorithm), not the official Umm al-Qura calendar. The tabular calendar follows a fixed arithmetic cycle, while Umm al-Qura uses crescent-visibility criteria, so the date may differ by one day. The Hijri calendar is not one universal calendar: there is a computational calendar and the sighting-based calendar adopted in each country.",
             "You may therefore find a one- or two-day difference between two Hijri calendars for the same Gregorian date. This is not a methodological error: the final authority is the country's adoption. Saudi Arabia adopts Umm al-Qura, which is based on the sun, the moon, and Mecca; Egypt has its own council; and each authority issues its official calendar.",
             "For an official conversion — a contract date, birth date, leave duration, or worship date — use three elements: the calendar of the institution that will receive the document, the time of the event rather than the time of inquiry, and the gap between two days in border cases. An accurate calculator needs the calendar used to be identified, not hidden behind one number.",
           ],
@@ -468,9 +468,9 @@ export const islamic: ToolSeoCluster = {
           ],
         },
         {
-          h: "Umm al-Qura Hijri-to-Gregorian conversion — the difference from astronomical calculation",
+          h: "Tabular Hijri-to-Gregorian conversion — the difference from Umm al-Qura",
           p: [
-            "Umm al-Qura Hijri-to-Gregorian conversion relies on crescent sighting in Saudi Arabia, not on abstract astronomical calculation. It can therefore differ by a full day from other calendars such as the Ja'fari calendar or the computational calendar.",
+            "The tabular calendar is a fixed arithmetic cycle; Umm al-Qura relies on crescent sighting and official criteria in Saudi Arabia. The two can therefore differ by a full day, and sometimes from other calendars such as the Ja'fari calendar.",
             "This one-day difference matters to anyone converting contract dates, inheritance dates, and official bookings inside Saudi Arabia, because Umm al-Qura is the legally adopted calendar there.",
           ],
         },

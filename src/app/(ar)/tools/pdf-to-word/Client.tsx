@@ -30,7 +30,7 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "أداة PDF إلى Word مجانية تستخرج النصوص من ملفات PDF. ارفع ملف PDF واحصل على النص جاهزاً للنسخ. تعمل في متصفحك مباشرة بدون رفع ملفات.",
+  "أداة PDF إلى Word مجانية تستخرج النصوص من ملفات PDF. ارفع ملف PDF واحصل على النص جاهزاً للنسخ. تعمل في متصفحك مباشرة بدون رفع ملفات، والناتج نصي — لا يُنشئ ملف DOCX.",
   "مثالية للمستخدمين العرب الذين يحتاجون استخراج نصوص من PDF للترجمة أو التحرير أو إعادة الصياغة.",
   "الأداة مجانية، سريعة، وتحترم خصوصيتك — كل المعالجة محلياً في متصفحك.",
   "بعد استخراج النص، انسخه وألصقه في Word (Office أو Google Docs) للتنسيق والتحرير.",
@@ -95,8 +95,8 @@ export default function Client() {
       />
       <Breadcrumb category="محولات" categorySlug="converters" toolName="PDF إلى Word" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">📄 PDF إلى Word</h1>
-        <p className="text-sm text-gray-500 mb-6">استخرج النصوص من PDF وانسخها إلى Word — مجاني وآمن</p>
+        <h1 className="text-2xl font-extrabold mb-1">📄 PDF إلى Word — استخراج النص</h1>
+        <p className="text-sm text-gray-500 mb-6">استخرج النص من PDF وانسخه إلى Word — لا يُنشئ DOCX</p>
 
         <div
           onClick={() => inputRef.current?.click()}

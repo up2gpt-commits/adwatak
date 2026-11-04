@@ -7,6 +7,7 @@ import RelatedTools from "@/app/components/RelatedTools";
 import SEOContent from "@/app/components/SEOContent";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import ShareButtons from "@/app/components/ShareButtons";
+import { calculateAmortization, type AmortizationResult } from "@/lib/amortization";
 
 function fmt(n: number) {
   return n.toLocaleString("ar-SA", { maximumFractionDigits: 2 });
@@ -41,37 +42,13 @@ export default function MortgageCalculatorClient(props: Props) {
   const [down, setDown] = useState("");
   const [rate, setRate] = useState("");
   const [years, setYears] = useState("");
-  const [result, setResult] = useState<null | {
-    monthly: number; total: number; totalInterest: number;
-    schedule: { year: number; payment: number; principal: number; interest: number; balance: number }[];
-  }>(null);
+  const [result, setResult] = useState<AmortizationResult | null>(null);
 
   const calculate = () => {
     const p = parseFloat(price);
     const d = parseFloat(down) || 0;
-    const r = parseFloat(rate) / 100 / 12;
-    const n = parseFloat(years) * 12;
-    const principal = p - d;
-    if (principal <= 0 || r <= 0 || n <= 0) return;
-    const monthly = principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    const total = monthly * n;
-    const totalInterest = total - principal;
-    const schedule = [];
-    let balance = principal;
-    let yearlyPrincipal = 0, yearlyInterest = 0, yearlyPayment = 0;
-    for (let i = 1; i <= n; i++) {
-      const interestPayment = balance * r;
-      const principalPayment = monthly - interestPayment;
-      balance -= principalPayment;
-      yearlyPrincipal += principalPayment;
-      yearlyInterest += interestPayment;
-      yearlyPayment += monthly;
-      if (i % 12 === 0 || i === n) {
-        schedule.push({ year: Math.ceil(i / 12), payment: yearlyPayment, principal: yearlyPrincipal, interest: yearlyInterest, balance: Math.max(0, balance) });
-        yearlyPrincipal = 0; yearlyInterest = 0; yearlyPayment = 0;
-      }
-    }
-    setResult({ monthly, total, totalInterest, schedule });
+    const r = calculateAmortization(p - d, parseFloat(rate), parseFloat(years));
+    if (r) setResult(r);
   };
 
   // GEO: HowTo steps for this tool

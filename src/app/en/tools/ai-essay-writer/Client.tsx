@@ -17,7 +17,7 @@ const faqs = [
   { question: "Does it work on mobile?", answer: "Yes, fully responsive on all devices." },
   { question: "How to start?", answer: "Type your topic, choose essay type and length, then click Generate." },
   { question: "Can I copy the essay?", answer: "Yes, copy button and download as .txt file are available." },
-  { question: "Is my data safe?", answer: "Everything runs in your browser. No data is sent to any server." },
+  { question: "Is my data safe?", answer: "The topic and settings are sent to our generation service to produce the essay; the result is returned to your browser. Do not enter confidential information." },
 ];
 
 const relatedTools = [

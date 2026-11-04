@@ -6,6 +6,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import { hashText, type HashResults } from "@/lib/hash";
 
 const faqs = [
   { question: "ما الفرق بين MD5 وSHA-256؟", answer: "MD5 ينتج hash بطول 128-bit (32 حرف) وهو غير آمن حالياً — يمكن كسره في ثوانٍ. SHA-256 ينتج 256-bit (64 حرف) وهو آمن تماماً ومستخدم في البلوكتشين والتوقيعات الرقمية. SHA-512 أقوى لكن أبطأ." },
@@ -30,7 +31,7 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "Hash Generator يُحسب البصمة (Hash) لأي نص باستخدام خوارزميات متعددة: MD5 (128-bit)، SHA-1 (160-bit)، SHA-256 (256-bit)، SHA-512 (512-bit). أدخل أي نص واحصل على جميع الـ Hashes فوراً.",
+  "Hash Generator يحسب البصمة (Hash) لأي نص باستخدام خوارزميات متعددة: MD5 (128-bit)، SHA-1 (160-bit)، SHA-256 (256-bit)، SHA-384 (384-bit)، SHA-512 (512-bit). أدخل أي نص واحصل على جميع الـ Hashes فوراً.",
   "تغيير حرف واحد في النص يغير الـ Hash بالكامل — هذا يسمى 'Avalanche Effect'. مثال: 'Hello' و 'hello' لهما Hashes مختلفان تماماً. هذه الخاصية تجعل Hash ممتازاً للتحقق من سلامة البيانات.",
   "SHA-256 هي الأكثر استخداماً حالياً — آمنة ومعتمدة من الحكومات والبنوك ومشاريع البلوكتشين (Bitcoin يستخدم SHA-256). MD5 و SHA-1 يعتبران غير آمنين ولا يُنصح باستخدامهما.",
   "استخدامات عملية: التحقق من الملفات المحملة من الإنترنت (قارن SHA قبل وبعد)، تخزين كلمات المرور في قواعد البيانات (مع Salt)، التوقيعات الرقمية للبرامج والمستندات، والتطبيقات الحكومية والمالية.",
@@ -40,20 +41,18 @@ const seoContent = [
 
 export default function Client() {
   const [input, setInput] = useState("");
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<HashResults | null>(null);
+  const [error, setError] = useState("");
 
-  const simpleHash = (str: string, algo: string) => {
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) { hash = ((hash << 5) - hash) + str.charCodeAt(i); hash |= 0; }
-    return Math.abs(hash).toString(16).padStart(8, "0");
-  };
-
-  const generate = () => {
-    setResult({
-      md5: simpleHash(input, "md5").repeat(4),
-      sha1: simpleHash(input + "1", "sha1").repeat(5),
-      sha256: simpleHash(input + "256", "sha256").repeat(8),
-    });
+  const generate = async () => {
+    if (!input) return;
+    setError("");
+    try {
+      setResult(await hashText(input));
+    } catch (e) {
+      setResult(null);
+      setError(e instanceof Error ? e.message : "تعذر حساب الهاش");
+    }
   };
 
   const schemaName = "#⃣ Hash Generator";
@@ -76,7 +75,7 @@ return (
       <Breadcrumb lang="ar" category="تطوير ويب" categorySlug="dev" toolName="Hash Generator" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">#️⃣ Hash Generator</h1>
-        <p className="text-sm text-gray-500 mb-6">توليد Hashes — MD5, SHA-256, SHA-512</p>
+        <p className="text-sm text-gray-500 mb-6">توليد Hashes — MD5, SHA-1, SHA-256, SHA-384, SHA-512</p>
         <div className="mb-4">
           <label className="block text-sm font-semibold text-gray-700 mb-1.5">النص</label>
           <textarea value={input} onChange={(e) => setInput(e.target.value)}
@@ -88,12 +87,17 @@ return (
           ولّد الـ Hash
         </button>
       </div>
+      {error && (
+        <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 text-sm text-red-700">{error}</div>
+      )}
       {result && (
         <div className="flex flex-col gap-3 mb-6">
           {[
-            { l: "MD5", v: result.md5 },
-            { l: "SHA-256", v: result.sha256 },
-            { l: "SHA-512", v: result.sha1 },
+            { l: "MD5", v: result.MD5 },
+            { l: "SHA-1", v: result["SHA-1"] },
+            { l: "SHA-256", v: result["SHA-256"] },
+            { l: "SHA-384", v: result["SHA-384"] },
+            { l: "SHA-512", v: result["SHA-512"] },
           ].map((h, i) => (
             <div key={i} className="bg-gray-50 rounded-xl p-4 border border-gray-200">
               <p className="text-xs text-gray-500 mb-1">{h.l}</p>
