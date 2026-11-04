@@ -243,6 +243,34 @@
  *      = 291 calls, 0 dead, 0 partial. Fixtures in window 172 — identical to prod's `count`.
  *   ✅ probe_arab_leagues.py re-run: still 0/48. probe_womens.py 10: `usa.w.1` only, idle.
  *      probe_noncup.py 16: 0 fixtures anywhere, `uran.2` → HTTP 400.
+ *
+ * 2026-11-04: STILL 98 competitions — fifth saturated sweep, zero additions. The pass's real
+ * work was fixing verification, not coverage:
+ *
+ *   ❌ `fifa.friendly.w` — CRACKED OPEN, then rejected again on evidence. It now publishes two
+ *      REAL fixtures (São Tomé e Príncipe vs DR Congo, CAR vs Chad, 2026-11-04) instead of the
+ *      "TBD Away at TBD Home" placeholders that blocked it on 11-03. But a 14-day dump shows
+ *      only 2 of 6 rows are real: 11-07 and 11-10 are still `TBD Home vs TBD Away`. Adding the
+ *      slug today would inject placeholder rows straight into the UI, because `normalise()` in
+ *      `api/today-matches/route.ts` only checks that a team name EXISTS, not that it is a team.
+ *      Two minnow women's friendlies are also the weakest possible payload for an Arab-first
+ *      feed. Rejected; revisit only if the feed stops emitting TBD rows.
+ *   ❌ `sco.challenge` (16, B teams + 5th tier) / `eng.trophy` (4, U21 academies) /
+ *      `usa.ncaa.*` (121) / `club.friendly` (1) — the same standing policy rejects, fourth pass.
+ *
+ *   🔧 FIXED `scripts/verify_live_tool.py` — it had been reporting FAIL on every pass since the
+ *      locale retirement, for a reason that had nothing to do with the tool: it still probed
+ *      /tr, /id, /fr as pages (they now 301 to EN, so their HTML is English and the locale
+ *      needles miss) and required `hrefLang >= 5` (only ar + en + x-default remain = 3). A
+ *      verifier that always screams FAIL cannot detect a real regression. It now checks the two
+ *      ACTIVE locales, asserts the three RETIRED ones still 301 to `/en/...` (the regression
+ *      that actually matters), and uses MIN_HREFLANG = 3. Result: PASS — ar/en 200 h1=1 h2=6
+ *      hrefLang=3, tr/id/fr 301 → /en, api 191 fixtures / 35 competitions / ksa.1 + uefa.champions
+ *      present.
+ *
+ *   ⚠️ Prod `count` 191 in the 3-day window (25 finished / 2 live / 164 upcoming) against a
+ *      `check_polled_health.py` 1-day reading of 49. Not a discrepancy: the health script probes
+ *      one UTC date, the route probes three. Compare like with like before calling a regression.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";

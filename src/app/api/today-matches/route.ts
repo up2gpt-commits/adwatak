@@ -113,6 +113,14 @@ interface EspnEvent {
   }>;
 }
 
+/**
+ * ESPN marks undrawn ties with literal placeholder competitors ("TBD Home", "TBD Away").
+ * A row carrying one is not a fixture — drop it rather than render "TBD Home vs TBD Away".
+ */
+function isPlaceholderTeam(name: string): boolean {
+  return /^TBD\b/i.test(name.trim());
+}
+
 function normalise(raw: EspnEvent, leagueSlug: string): MatchRow | null {
   const comp = raw.competitions?.[0];
   if (!comp || !raw.id || !raw.date) return null;
@@ -121,6 +129,14 @@ function normalise(raw: EspnEvent, leagueSlug: string): MatchRow | null {
   const home = competitors.find((c) => c.homeAway === "home");
   const away = competitors.find((c) => c.homeAway === "away");
   if (!home?.team?.displayName || !away?.team?.displayName) return null;
+
+  // Some competitions publish undrawn ties as literal "TBD Home" / "TBD Away" competitors
+  // (seen on fifa.friendly.w: 4 of 6 rows over a 14-day window). They pass the existence
+  // check above and would render as "TBD Home vs TBD Away" in the UI — a placeholder row,
+  // not a fixture. Drop them.
+  if (isPlaceholderTeam(home.team.displayName) || isPlaceholderTeam(away.team.displayName)) {
+    return null;
+  }
 
   const stateRaw = raw.status?.type?.state;
   const state: MatchRow["state"] =

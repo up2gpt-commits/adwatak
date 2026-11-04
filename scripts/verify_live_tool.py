@@ -20,6 +20,7 @@ Notes / gotchas baked in:
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 
 UA = {
@@ -29,15 +30,37 @@ UA = {
     "Accept-Encoding": "identity",
 }
 
-LOCALES = [("ar", "/tools/{slug}"), ("en", "/en/tools/{slug}"),
-           ("tr", "/tr/tools/{slug}"), ("id", "/id/tools/{slug}"),
-           ("fr", "/fr/tools/{slug}")]
+# Active locales only (AGENTS.md 2026-11: /tr, /fr, /id are RETIRED and 301 to /en).
+# Keeping the retired three here made every pass report a false FAIL: their pages
+# now serve EN content (so locale needles miss) and the hrefLang set shrank 5 -> 3.
+# They are still checked — as redirects, which is what they are supposed to do.
+LOCALES = [("ar", "/tools/{slug}"), ("en", "/en/tools/{slug}")]
+RETIRED = ["tr", "id", "fr"]
+# ar + en + x-default. Was 5+ before the locale retirement.
+MIN_HREFLANG = 3
 
 
 def get(url, timeout=30):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.status, r.read().decode("utf-8", "replace")
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Surface the 301 itself instead of following it to the EN page."""
+
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def head_status(url, timeout=20):
+    """Return (status, location) without following redirects."""
+    opener = urllib.request.build_opener(NoRedirect)
+    try:
+        with opener.open(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+            return r.status, r.headers.get("Location")
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location")
 
 
 def body_only(html):
@@ -70,7 +93,7 @@ def main():
         h1 = len(re.findall(r"<h1\b", body, flags=re.I))
         h2 = len(re.findall(r"<h2\b", body, flags=re.I))
         hl = len(re.findall(r"hrefLang=", html))
-        ok = status == 200 and h1 == 1 and h2 >= 3 and hl >= 5
+        ok = status == 200 and h1 == 1 and h2 >= 3 and hl >= MIN_HREFLANG
         for n in needles:
             if n not in html:
                 ok = False
@@ -78,6 +101,21 @@ def main():
         print(f"{loc:3} {'PASS' if ok else 'FAIL'} {status} h1={h1} h2={h2} hrefLang={hl}")
         if not ok:
             failures.append(f"{loc}: status={status} h1={h1} h2={h2} hrefLang={hl}")
+
+    # Retired locales must permanently 301 to their /en counterpart.
+    for loc in RETIRED:
+        url = base + f"/{loc}/tools/{slug}"
+        try:
+            status, location = head_status(url)
+        except Exception as e:
+            failures.append(f"{loc}: redirect check failed {type(e).__name__}")
+            print(f"{loc:3} FAIL {type(e).__name__} (retired)")
+            continue
+        want = f"/en/tools/{slug}"
+        good = status in (301, 308) and (location or "").rstrip("/").endswith(want)
+        print(f"{loc:3} {'PASS' if good else 'FAIL'} {status} -> {location} (retired)")
+        if not good:
+            failures.append(f"{loc}: expected 301 -> {want}, got {status} -> {location}")
 
     if do_api:
         try:
