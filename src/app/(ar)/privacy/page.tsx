@@ -46,8 +46,18 @@ export default function PrivacyPage() {
           </p>
           <h2 style={{ fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", margin: "24px 0 12px" }}>ملفات تعريف الارتباط (Cookies)</h2>
           <p style={{ marginBottom: "16px" }}>
-            نستخدم ملفات تعريف الارتباط لتحسين تجربتك. قد نستخدم أيضاً خدمات طرف ثالث مثل Google AdSense
-            التي تستخدم ملفات تعريف ارتباط خاصة بها لعرض إعلانات مخصصة.
+            نستخدم ملفات تعريف الارتباط لتحسين تجربتك، ويشمل ذلك ملف تعريف ارتباط لتفضيل اللغة
+            يتذكّر اللغة التي اخترتها. قد نستخدم أيضاً خدمات طرف ثالث مثل Google AdSense.
+            يستخدم مقدّمو الخدمات من طرف ثالث، بما فيهم Google، ملفات تعريف الارتباط لعرض إعلانات
+            بناءً على زياراتك السابقة لهذا الموقع ومواقع أخرى. يمكنك إيقاف الإعلانات المخصصة من{" "}
+            <a
+              href="https://www.google.com/settings/ads"
+              style={{ color: "#2563eb", textDecoration: "underline" }}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              إعدادات إعلانات Google
+            </a>.
           </p>
           <h2 style={{ fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", margin: "24px 0 12px" }}>خدمات الطرف الثالث</h2>
           <p style={{ marginBottom: "16px" }}>

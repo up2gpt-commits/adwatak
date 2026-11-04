@@ -56,8 +56,19 @@ export default function PrivacyPage() {
 
           <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">Cookies</h2>
           <p>
-            We use cookies to enhance your experience. We may also use third-party services such
-            as Google AdSense, which use their own cookies to serve personalized advertisements.
+            We use cookies to enhance your experience. This includes a language-preference cookie
+            that remembers your chosen language. We may also use third-party services such as
+            Google AdSense. Third-party vendors, including Google, use cookies to serve ads based
+            on your prior visits to this and other websites. You can opt out of personalized
+            advertising at{" "}
+            <a
+              href="https://www.google.com/settings/ads"
+              className="text-blue-600 hover:text-blue-700 underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Ads Settings
+            </a>.
           </p>
 
           <h2 className="text-xl font-bold text-gray-900 mt-6 mb-3">Third-Party Services</h2>

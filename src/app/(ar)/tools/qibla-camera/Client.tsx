@@ -1263,15 +1263,6 @@ function ARCamera({
             <span className="font-bold text-base">{bearing.toFixed(1)}°</span>
             {L(" من الشمال الجغرافي.", " from true north.", " gerçek kuzeyden.", " dari utara sebenar.", " du Nord vrai.")}
           </p>
-          <p className="mt-2 text-xs opacity-80">
-            {L(
-              "الشمال الجغرافي = الشمال المغناطيسي + انحراف موقعك.",
-              "True north = magnetic north + local declination.",
-              "",
-              "",
-              ""
-            )}
-          </p>
         </div>
       )}
 
@@ -1409,18 +1400,18 @@ type Mode = "idle" | "city" | "manual" | "locating" | "error" | "preflight";
 
 const seoContentByLocale: Record<Locale, string[]> = {
   ar: [
-    "كاميرا القبلة أداة مجانية تعرض سهماً فوق الكاميرا المباشرة لتحديد اتجاه الكعبة المشرفة. تعتمد التقنية على الواقع المعزز (AR) لعرض القبلة بشكل مرئي مباشر فوق ما تراه كاميرا هاتفك، وهي أسهل من قراءة البوصلة التقليدية.",
-    "تستخدم الأداة تحديد المواقع GPS ومستشعر البوصلة والجيروسكوب لحساب المسار الدائري الأقصر نحو مكة المكرمة. تُصحّح الأداة الانحراف المغناطيسي حسب موقعك للحصول على القبلة من الشمال الجغرافي وليس المغناطيسي — لكن الدقة النهائية تعتمد على حساس جهازك وبيئتك.",
-    "للحصول على أفضل نتيجة، عاير البوصلة بحركة رقم ٨ في الهواء لعدة ثوانٍ، وابتعد عن الأجسام المعدنية والأجهزة الإلكترونية القوية التي تسبب تشويشاً مغناطيسياً. تظهر الأداة شارة \"تقريبي\" حين لا يوفر المتصفح مصدراً موثوقاً للاتجاه.",
-    "تدعم كاميرا القبلة الأجهزة الحديثة (iOS 13+ وAndroid المزوّد بحساس جيروسكوب/بوصلة) على متصفحات Chrome وSafari وFirefox وEdge وSamsung Internet. الواجهة متاحة بالعربية والإنجليزية والتركية والإندونيسية والفرنسية.",
-    "الأداة تحفظ إعداداتك محلياً في متصفحك فقط ولا تُرسل موقعك لأي خادم. يمكنك اختيار عدم حفظ الموقع، أو حذف الموقع المحفوظ في أي وقت من داخل الأداة.",
+    "كاميرا القبلة تعرض سهماً ذهبياً فوق صورة الكاميرا الخلفية. اختر موقعك أولاً (GPS أو مدينة أو إحداثيات يدوية)، ثم اضغط بدء الكاميرا واسمح بالوصول. وجّه الهاتف ببطء نحو المكان الذي تظنه القبلة؛ عندما يظهر السهم في منتصف الشاشة تكون في الاتجاه العام. صورة الكاميرا تُعالج محلياً ولا تُرفع إلى خادم.",
+    "إذا لم تظهر الكاميرا، تحقق من إذن الكاميرا في المتصفح ومن أن الصفحة تعمل على HTTPS. على iPhone قد يطلب المتصفح إذن مستشعر الحركة؛ اضغط السماح. الأداة تحتاج حساس اتجاه لتدوير السهم؛ إن لم يوجد فستظهر الزاوية الرقمية فقط.",
+    "المعايرة: ابتعد عن المعادن والمكيفات والسماعات والحواسيب، ثم حرّك الهاتف على شكل 8 لعدة ثوانٍ. تظهر رسالة المعايرة عندما يرصد النظام اهتزازاً حقيقياً. شارة الجودة تعطيك ملخصاً: Excellent/Good للاتجاه العام، Approximate/Low quality لإعادة المحاولة.",
+    "الخصوصية: الموقع يُحفظ محلياً فقط، ونسخة GPS تُقرّب إلى 0.1 درجة (نحو 11 كم)، وتُحذف بعد 30 يوماً. يمكنك إيقاف الحفظ أو مسح الموقع من داخل الأداة. لا تُرسل صورة الكاميرا أو الموقع إلى أي خادم.",
+    "على الأجهزة بدون حساس اتجاه، استخدم الزاوية الرقمية مع بوصلة عادية. الكاميرا تعرض الاتجاه بصرياً لكنها لا تستطيع تعويض حساس غير موجود. للمسافات الصغيرة أو الغرف الصغيرة، العرض البصري أسهل من تحويل رقم إلى اتجاه.",
   ],
   en: [
-    "Qibla Camera is a free web tool that overlays an arrow on your live camera feed to point toward the Kaaba. It uses augmented reality (AR) so you see the direction directly on the view your rear camera captures.",
-    "The tool uses GPS, the compass, and gyroscope on your device to compute the great-circle bearing toward Mecca. Local magnetic declination is applied so the result is relative to true north — but final accuracy depends on your device sensors and environment.",
-    "For best results, calibrate the compass with a figure-8 motion for a few seconds and stay away from metal objects and electronics. A visible badge switches to \"Approximate\" when the browser cannot supply an absolute heading.",
-    "Qibla Camera works on modern iOS 13+ and Android devices with a gyroscope/compass, on Chrome, Safari, Firefox, Edge, and Samsung Internet. The interface is available in Arabic, English, Turkish, Indonesian, and French.",
-    "Your settings are stored only locally in your browser and never sent to a server. You can opt out of saving your location or clear a saved location at any time from inside the tool.",
+    "Qibla Camera draws a gold arrow over the rear camera feed. Choose your location first (GPS, a city, or manual coordinates), then tap Start Camera and grant access. Turn the phone slowly toward what you think is the Qibla; when the arrow sits in the middle of the screen you are in the general direction. The camera frame is processed locally and is never uploaded.",
+    "If the camera does not appear, check the browser camera permission and make sure the page is on HTTPS. On iPhone the browser may ask for motion-sensor permission; tap Allow. The tool needs an orientation sensor to rotate the arrow; without one it shows the numeric bearing only.",
+    "Calibration: move away from metal, air conditioners, speakers and laptops, then move the phone in a figure-eight for a few seconds. The calibration prompt appears when the system detects real jitter. The quality badge gives you a summary: Excellent/Good for general direction, Approximate/Low quality to retry.",
+    "Privacy: the location is stored locally only, a GPS copy is rounded to 0.1° (about 11 km), and it is deleted after 30 days. You can turn saving off or clear the location from inside the tool. The camera frame and location are not sent to any server.",
+    "On devices without an orientation sensor, use the numeric bearing with a physical compass. The camera visualises the direction but cannot replace a missing sensor. For small spaces or small rooms, the visual overlay is easier than translating a number into a direction.",
   ],
   tr: [
     "Kıble Kamerası, canlı kamera görüntüsünün üzerine bir ok yerleştirerek Kâbe'nin yönünü gösteren ücretsiz bir web aracıdır. Artırılmış gerçeklik (AR) sayesinde yönü doğrudan arka kameranın görüntüsünde görürsünüz.",
@@ -1447,32 +1438,32 @@ const seoContentByLocale: Record<Locale, string[]> = {
 
 const faqsByLocale: Record<Locale, { question: string; answer: string }[]> = {
   ar: [
-    { question: "ما مدى دقة كاميرا تحديد القبلة؟", answer: "الدقة النهائية تعتمد على جودة حساس البوصلة والجيروسكوب في جهازك وعلى بيئتك. في الظروف الجيدة يظهر مؤشر \"ممتاز\" أو \"جيد\"، وعند تداخل مغناطيسي تظهر شارة \"تقريبي\" أو \"جودة منخفضة\". ابتعد عن المعادن والمكيفات وعاير البوصلة بحركة ٨ لأفضل نتيجة." },
-    { question: "هل يعمل التطبيق بدون إنترنت؟", answer: "بعد تحميل الصفحة، حساب زاوية القبلة وقراءة الحساسات يتمّان محلياً بدون إنترنت. لكن الصفحة نفسها تحتاج تحميلاً أولياً عبر الشبكة. لا يعمل حالياً بشكل كامل offline ما لم يُثبَّت Service Worker." },
-    { question: "كيف أعاير البوصلة؟", answer: "حرّك جهازك في الهواء بحركة على شكل رقم ٨ لعدة ثوانٍ. تظهر رسالة تلقائية للمعايرة عندما تكشف الأداة تشويشاً حقيقياً (وليس فقط عند ثبات القراءة)." },
-    { question: "هل يعمل على iPhone و Android؟", answer: "نعم على iPhone بنظام iOS 13 فأحدث (سيطلب زر \"السماح\" لمستشعر الحركة)، وأجهزة Android المزوّدة بحساس بوصلة/جيروسكوب. أجهزة بدون هذه الحساسات ستعمل في وضع بديل بعرض زاوية القبلة رقمياً فقط." },
-    { question: "هل يجب تشغيل GPS؟", answer: "GPS يوفر أدق موقع، لكن يمكنك اختيار مدينتك من قائمة تحوي +150 مدينة، أو إدخال إحداثيات يدوياً. زاوية القبلة تُحسب صحيحة من أي موقع." },
-    { question: "لماذا يستمر السهم في الدوران؟", answer: "غالباً بسبب تشويش مغناطيسي قريب (معدن، مكيف، حاسوب، سماعات كبيرة). ابتعد عن المصدر بمسافة متر وعاير البوصلة. إن استمرت المشكلة قد يكون حساس جهازك غير معايَر أو ضعيف الجودة." },
-    { question: "ما الفرق بين الكاميرا والبوصلة الرقمية العادية؟", answer: "كاميرا القبلة تعرض الاتجاه فوق صورة العالم الحقيقي مباشرة، مما يسهّل التوجّه دون قراءة زوايا. البوصلة الرقمية تعرض رقماً فقط ويحتاج المستخدم لتصوّر الاتجاه." },
-    { question: "هل يتم تصحيح الانحراف المغناطيسي؟", answer: "نعم، الأداة تُقدّر الانحراف المغناطيسي محلياً لموقعك وتاريخك وتطبقه على قراءة الحساس. على أجهزة iOS، يقدّم النظام قراءة \"الشمال الحقيقي\" مباشرة ولا نحتاج لتصحيح إضافي." },
-    { question: "ما استهلاك البطارية؟", answer: "الاستهلاك يعتمد على جهازك وسطوع الشاشة والمدة. الأداة تخفّض معدل الإطارات تلقائياً عند سكون الجهاز، وتوقف الرسم عند إخفاء الصفحة، لتقليل الاستهلاك." },
-    { question: "هل بياناتي محفوظة؟", answer: "لا نُرسل موقعك لأي خادم. الإعدادات تُحفظ فقط في متصفحك (localStorage). يمكنك إيقاف الحفظ أو حذف الموقع المحفوظ من داخل الأداة." },
-    { question: "هل يمكنني حفظ لقطة الشاشة؟", answer: "نعم، انقر زر المشاركة 📤. تستخدم الأداة Web Share API لمشاركة مباشرة عند الدعم، وإلا تنزّل صورة PNG." },
-    { question: "ماذا لو لم يدعم جهازي حساس اتجاه؟", answer: "ستظهر زاوية القبلة رقمياً بحيث يمكنك استعمال بوصلة عادية لتحديد الاتجاه يدوياً." },
+    { question: "كيف يرسم الواقع المعزز السهم فوق الكاميرا؟", answer: "تعرض الأداة صورة الكاميرا الخلفية، وترسم فوقها سهماً ذهبياً وعلامة الكعبة في طبقة canvas منفصلة. السهم يدور حسب قراءة اتجاه الجهاز، ولا يغيّر صورة الكاميرا. الصورة تُقرأ محلياً ولا تُرفع إلى خادم." },
+    { question: "لماذا يتحرك السهم عندما أدير الهاتف؟", answer: "لأنه يتابع قراءة اتجاه الجهاز لحظياً. الحركة الطبيعية بطيئة ومتسقة؛ إذا كان السهم يقفز بعنف فابعد الهاتف عن المعادن والأجهزة الكهربائية وأعد المعايرة." },
+    { question: "كيف أعاير بوصلة الهاتف؟", answer: "أمسك الهاتف أفقياً وحرّكه في الهواء على شكل رقم 8 لعدة ثوانٍ. تظهر رسالة المعايرة عندما يرصد النظام اهتزازاً حقيقياً في القراءات، وليس عند ثباتها. انتظر حتى تتحسن شارة الجودة." },
+    { question: "لماذا تنحرف القراءة أو يقفز السهم فجأة؟", answer: "السبب الأشهر هو التداخل المغناطيسي من هيكل معدني أو مكيف أو سماعة أو حاسوب أو غلاف مغناطيسي. قد يكون السبب أيضاً حساساً ضعيفاً أو قراءة نسبية. ابتعد متراً عن المصدر، أزل الغلاف المغناطيسي، ثم أعد المعايرة." },
+    { question: "ماذا تعني شارات تقريبي وجيد وممتاز؟", answer: "«تقريبي»: المتصفح لا يوفّر اتجاهاً مطلقاً. «جودة منخفضة»: الثقة أقل من 0.5. «جيد»: من 0.5 إلى أقل من 0.8. «ممتاز»: 0.8 فأكثر. «لا يوجد مستشعر» تعني أن الهاتف لا يوفّر قراءة اتجاه. الثقة تُحسب من اختلاف القراءات خلال نافذة من 30 قراءة، وتُدمج معها دقة بوصلة iOS إن توفرت." },
+    { question: "ماذا أفعل عندما تظهر جودة منخفضة؟", answer: "ابتعد عن المعادن والأجهزة، أزل الغلاف المغناطيسي، حرّك الهاتف على شكل 8، ثم انتظر ثبات القراءة. إذا استمرت الجودة المنخفضة فقد يكون حساس الجهاز ضعيفاً؛ استخدم بوصلة عادية أو جهازاً آخر للمقارنة." },
+    { question: "متى تكون الكاميرا أفضل من الزاوية الرقمية؟", answer: "في الغرف الصغيرة أو الأماكن الداخلية حيث يصعب تحويل رقم إلى اتجاه، ترى السهم فوق ما أمامك وتحاذي الهاتف مع الجدار أو الباب. تفيد أيضاً إن لم يكن معك بوصلة منفصلة. لكنها لا تحسّن الحساس؛ إن كانت الشارة منخفضة فاجمعها مع بوصلة عادية." },
+    { question: "ماذا لو لم يكن في هاتفي حساس اتجاه؟", answer: "تظهر شارة «لا يوجد مستشعر» وتعرض الأداة الزاوية الرقمية فقط. استخدم بوصلة عادية لمحاذاة الاتجاه؛ صورة الكاميرا وحدها لا تستطيع تحديد الشمال." },
+    { question: "هل تعمل الأداة على iPhone وAndroid؟", answer: "نعم على iPhone بنظام iOS 13 فأحدث، وقد يطلب المتصفح إذن مستشعر الحركة. على Android تحتاج حساس بوصلة/جيروسكوب. تعمل على Chrome وSafari وFirefox وEdge وSamsung Internet الحديثة، مع وضع رقمي بديل عند غياب الحساس." },
+    { question: "لماذا تظهر الكاميرا سوداء؟", answer: "غالباً لأن إذن الكاميرا مرفوض، أو أن تطبيقاً آخر يستخدم الكاميرا، أو الصفحة لا تعمل على HTTPS. اسمح بالكاميرا من إعدادات المتصفح، أغلق التطبيقات الأخرى، وأعد تحميل الصفحة." },
+    { question: "ما البيانات التي تُحفظ عني؟", answer: "الموقع يُحفظ في localStorage داخل متصفحك فقط، ونسخة GPS تُقرّب إلى 0.1 درجة (نحو 11 كم)، وتُحذف بعد 30 يوماً. يمكنك إيقاف الحفظ أو مسح الموقع من داخل الأداة. لا تُرسل صورة الكاميرا أو الموقع إلى أي خادم." },
+    { question: "هل يمكنني مشاركة لقطة من الشاشة؟", answer: "نعم، زر المشاركة يستخدم Web Share API عند دعمه، وإلا ينزّل صورة PNG. اللقطة تتضمن صورة الكاميرا والسهم والشارة، وتُشارك من جهازك مباشرة." },
   ],
   en: [
-    { question: "How accurate is the Qibla camera?", answer: "Final accuracy depends on your device's compass/gyroscope quality and your surroundings. In good conditions the badge reads \"Excellent\" or \"Good\"; with magnetic interference it turns to \"Approximate\" or \"Low quality\". Stay away from metal and AC units, and calibrate with a figure-8 motion for best results." },
-    { question: "Does it work offline?", answer: "Once loaded, Qibla calculation and sensor reading happen locally. The initial page load still needs the network. Full offline support requires a Service Worker (not enabled here yet)." },
-    { question: "How do I calibrate the compass?", answer: "Move your device through a figure-8 motion for a few seconds. The tool prompts calibration only when it detects real jitter, not when the reading is merely stable." },
-    { question: "Does it work on iPhone and Android?", answer: "Yes on iPhone iOS 13+ (an Allow button will appear for motion sensor) and Android devices with a compass/gyroscope. On devices without such sensors, a fallback shows the numeric bearing only." },
-    { question: "Do I have to enable GPS?", answer: "GPS gives the best location; alternatively, pick your city from a 150+ list or enter coordinates manually. Qibla bearing is computed correctly from any point on Earth." },
-    { question: "Why does the arrow keep spinning?", answer: "Usually magnetic interference (metal, AC, computer, large speakers). Move a meter away and calibrate. If it persists, your device sensor may be poorly calibrated or low quality." },
-    { question: "How is this different from a digital compass?", answer: "Qibla Camera draws the direction over the real-world camera feed, so you can orient yourself without reading angles. A digital compass just shows a number." },
-    { question: "Is magnetic declination corrected?", answer: "Yes — declination is estimated locally for your location and date and applied to the heading. On iOS, the system already returns \"true north\", so no extra correction is applied." },
-    { question: "What about battery use?", answer: "Battery use depends on device, screen brightness, and duration. The tool reduces frame rate when the device is idle, and stops drawing when the page is hidden." },
-    { question: "Is my data saved?", answer: "Your location is never sent to a server. Settings are stored locally in your browser (localStorage). You can opt out of saving, or clear a saved location from the tool." },
-    { question: "Can I save a snapshot?", answer: "Yes — tap the 📤 share button. It uses the Web Share API when available, otherwise downloads a PNG." },
-    { question: "What if my device has no orientation sensor?", answer: "A fallback view shows the Qibla bearing numerically so you can use a physical compass to align manually." },
+    { question: "How does the AR overlay draw the arrow over the camera?", answer: "The tool shows the rear camera feed and draws a gold arrow and Kaaba marker in a separate canvas layer. The arrow rotates with the device heading and does not alter the camera image. The frame is read locally and is not uploaded to a server." },
+    { question: "Why does the arrow move when I turn the phone?", answer: "It follows the device heading in real time. A slow, steady movement is normal; if the arrow jumps violently, move away from metal and electrical equipment and recalibrate." },
+    { question: "How do I calibrate the phone compass?", answer: "Hold the phone flat and move it in a figure-eight for a few seconds. The calibration prompt appears when the system detects real jitter in the readings, not when the reading is merely stable. Wait for the quality badge to improve." },
+    { question: "Why does the reading drift or the arrow jump suddenly?", answer: "The usual cause is magnetic interference from a metal frame, air conditioner, speaker, laptop or magnetic case. A weak sensor or a relative rather than absolute heading can also be responsible. Move a metre away, remove a magnetic case, and recalibrate." },
+    { question: "What do Approximate, Good and Excellent mean?", answer: "Approximate means the browser provides no absolute heading. Low quality means confidence below 0.5; Good is 0.5 to below 0.8; Excellent is 0.8 or higher. No sensor means the phone provides no heading. Confidence is calculated from differences between readings over a 30-reading window, blended with iOS compass accuracy when available." },
+    { question: "What should I do when the badge says Low quality?", answer: "Move away from metal and electronics, remove a magnetic case, move the phone in a figure-eight, and wait for the reading to settle. If low quality persists, the device sensor may be weak; compare with a physical compass or another phone." },
+    { question: "When is the camera better than a numeric bearing?", answer: "In small rooms or indoors, where turning a number into a direction is awkward, you see the arrow over what is in front of you and align the phone with a wall or door. It also helps when you do not have a separate compass. It does not improve the sensor, so combine it with a physical compass if the badge is low." },
+    { question: "What if my phone has no orientation sensor?", answer: "The page shows the No sensor badge and falls back to the numeric bearing only. Use a physical compass to align; the camera feed alone cannot establish north." },
+    { question: "Does it work on iPhone and Android?", answer: "Yes on iPhone iOS 13 or later, where the browser may ask for motion-sensor permission. On Android it needs a compass/gyroscope. It works in modern Chrome, Safari, Firefox, Edge and Samsung Internet, with a numeric fallback when no sensor is available." },
+    { question: "Why is the camera view black?", answer: "Usually the camera permission is blocked, another app is using the camera, or the page is not on HTTPS. Allow camera access in the browser settings, close other camera apps, and reload the page." },
+    { question: "What data is saved about me?", answer: "The location is stored in localStorage in your browser only; a GPS copy is rounded to 0.1° (about 11 km) and deleted after 30 days. You can turn saving off or clear the location from inside the tool. The camera frame and location are not sent to any server." },
+    { question: "Can I share a screenshot?", answer: "Yes. The share button uses the Web Share API when available; otherwise it downloads a PNG. The snapshot includes the camera view, arrow and badge, and is shared directly from your device." },
   ],
   tr: [
     { question: "Kıble kamerası ne kadar doğru?", answer: "Doğruluk cihazın pusula/jiroskop kalitesine ve ortama bağlıdır. Manyetik parazitte \"Yaklaşık\" rozeti görünür. Metalden uzak durun ve 8 hareketiyle kalibre edin." },
@@ -1824,8 +1815,8 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
       "@type": "WebApplication",
       "name": L("كاميرا اتجاه القبلة", "Qibla Camera Finder", "Kıble Kamerası", "Kamera Arah Kiblat", "Caméra de Direction Qibla"),
       "description": L(
-        "أداة مجانية لتحديد اتجاه القبلة عبر الواقع المعزز والكاميرا مع تصحيح الانحراف المغناطيسي.",
-        "Free tool that overlays Qibla direction on your live camera view, with local magnetic declination correction.",
+        "أداة مجانية تعرض اتجاه القبلة فوق صورة الكاميرا مع معايرة البوصلة وشارة جودة الحساس.",
+        "Free tool that overlays Qibla direction on your live camera view, with compass calibration and a sensor-quality badge.",
         "Canlı kamera üzerinde Kıble yönünü gösteren ücretsiz araç.",
         "Alat gratis untuk menampilkan arah kiblat pada kamera langsung.",
         "Outil gratuit affichant la direction de la Qibla sur la caméra."
@@ -1839,7 +1830,7 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
         L("عرض القبلة بالواقع المعزز", "AR Qibla overlay", "AR ile Kıble", "AR Kiblat", "Qibla en AR"),
         L("+150 مدينة", "150+ cities", "150+ şehir", "150+ kota", "150+ villes"),
         L("GPS وإدخال يدوي", "GPS and manual input", "GPS ve manuel", "GPS dan manual", "GPS et manuel"),
-        L("تصحيح الانحراف المغناطيسي", "Magnetic declination correction", "Manyetik sapma düzeltmesi", "Koreksi deklinasi", "Correction de déclinaison"),
+        L("شارة جودة الحساس", "Sensor-quality badge", "Sensör kalitesi rozeti", "Lencana kualitas sensor", "Badge de qualité du capteur"),
         L("مشاركة لقطة", "Snapshot sharing", "Ekran görüntüsü paylaşımı", "Berbagi tangkapan layar", "Partage capture"),
       ]
     };
@@ -1896,8 +1887,8 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
         />
       ))}
 
-      <div className="max-w-[760px] mx-auto" dir={dir} lang={locale}>
-        <main className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 mb-6">
+      <main className="max-w-[760px] mx-auto" dir={dir} lang={locale}>
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 mb-6">
           <header className="mb-6">
             <h1 className="text-2xl md:text-3xl font-extrabold mb-2 bg-gradient-to-r from-purple-700 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
               📸 {L("اتجاه القبلة بالكاميرا بدون تحميل", "Qibla Camera — No Download", "Kameralı Kıble Yönü — İndirmeden", "Arah Kiblat Kamera — Tanpa Download", "Direction Qibla par Caméra — Sans Téléchargement")}
@@ -2247,32 +2238,14 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
               </div>
             </div>
           )}
-        </main>
-
-        {/* دليل الاستخدام */}
-        <section
-          className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-5 mb-6"
-          aria-labelledby="how-it-works"
-        >
-          <h2 id="how-it-works" className="font-bold text-amber-900 text-lg mb-3 flex items-center gap-2">
-            <span aria-hidden="true">📖</span>
-            {L("كيف تعمل الأداة؟", "How does it work?", "Nasıl çalışır?", "Bagaimana cara kerjanya?", "Comment ça marche ?")}
-          </h2>
-          <ol className="text-sm text-amber-900 space-y-2 list-decimal list-inside marker:text-amber-600 marker:font-bold">
-            <li>{L("اختر موقعك (GPS، مدينة، أو إحداثيات يدوية)", "Select your location (GPS, city, or manual coordinates)", "Konumunuzu seçin", "Pilih lokasi Anda", "Choisissez votre position")}</li>
-            <li>{L("ستظهر شاشة تأكيد ثم انقر \"بدء الكاميرا\"", "A confirm screen appears — tap \"Start Camera\"", "Onay ekranından \"Kamerayı Başlat\"", "Layar konfirmasi lalu \"Mulai Kamera\"", "Écran de confirmation puis \"Démarrer la caméra\"")}</li>
-            <li>{L("اسمح بالوصول للكاميرا ومستشعر الاتجاه", "Grant camera & orientation sensor access", "Kamera ve sensör izni", "Berikan izin kamera dan sensor", "Autorisez la caméra")}</li>
-            <li>{L("راقب شارة الجودة (تقريبي/جيد/ممتاز) واتبع السهم الذهبي", "Watch the quality badge and follow the gold arrow", "Kalite rozetini takip edin", "Perhatikan lencana kualitas", "Suivez le badge de qualité")}</li>
-            <li>{L("عند ظهور الكعبة أنت متجه للقبلة (تقريباً)", "When the Kaaba appears you are (approximately) facing Qibla", "Kabe göründüğünde yaklaşık olarak Kıble'desiniz", "Saat Ka'bah muncul, Anda menghadap kiblat (kira-kira)", "Quand la Kaaba apparaît, vous êtes (approximativement) orienté vers la Qibla")}</li>
-          </ol>
-        </section>
+        </div>
 
         {/* SEO content, FAQ, related tools */}
         <SEOContent content={seoContent} lang={locale} />
         <StructuredData data={breadcrumbSchema([{"name":"الرئيسية","url":"https://adwatak.cloud/"},{"name":"الأدوات الإسلامية","url":"https://adwatak.cloud/category/islamic"},{"name":"اتجاه القبلة بالكاميرا بدون تحميل","url":"https://adwatak.cloud/tools/qibla-camera"}])} /><StructuredData data={faqSchema(faqs)} /><FAQSection faqs={faqs} lang={locale} />
         <RelatedTools tools={relatedTools} lang={locale} />
         <ShareButtons lang={locale} />
-      </div>
+      </main>
     </>
   );
 }
