@@ -106,21 +106,6 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="text-lg mt-0.5">🐦</span>
-                  <div>
-                    <p className="font-semibold text-gray-900">X (تويتر)</p>
-                    <a
-                      href="https://twitter.com/adawatak"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 hover:text-blue-700 no-underline"
-                    >
-                      @adawatak
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
                   <span className="text-lg mt-0.5">💡</span>
                   <div>
                     <p className="font-semibold text-gray-900">اقترح أداة</p>

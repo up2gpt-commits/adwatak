@@ -34,7 +34,8 @@ export function orgSchema(pageUrl?: string, lang: "ar" | "en" | "tr" | "id" | "f
     },
     description: ORG_DESCS[lang] ?? ORG_DESCS.ar,
     sameAs: [
-      "https://twitter.com/adawatak",
+      // X/Twitter: the old @adawatak URL returns 404 and no active account is
+      // linked from the site, so it is omitted rather than advertised.
       // Facebook: the vanity /adawatak slug resolves to an unrelated account
       // ("Adaw Atak"). Use the real page URL (same one linked in the site footer).
       "https://www.facebook.com/people/Adwatak-Cloud-%D8%A7%D8%AF%D9%88%D8%A7%D8%AA%D9%83/61590469507527/",

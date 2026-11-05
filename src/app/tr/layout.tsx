@@ -46,8 +46,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@adawatak",
-    creator: "@adawatak",
     title: "Adwatak — 80+ Ücretsiz Çevrimiçi Araç",
     description: "Ücretsiz çevrimiçi araçlar — hesaplayıcılar, dönüştürücüler, oluşturucular ve daha fazlası. Kayıt gerekmez.",
     images: [`${baseUrl}/og-tr.png`],
@@ -83,11 +81,6 @@ export default async function TrLayout({ children }: { children: React.ReactNode
                 80+ hesaplayıcı, dönüştürücü, oluşturucu ve yardımcı araç sunan ücretsiz çevrimiçi araç platformu — tümü tarayıcınızda çalışır. Kayıt gerekmez, dosya yükleme yok, takip yok.
               </p>
               <div className="footer-social">
-                <a href="https://twitter.com/adawatak" target="_blank" rel="noopener noreferrer" title="X Twitter">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>
-                  </svg>
-                </a>
                 <a href="https://www.facebook.com/people/Adwatak-Cloud-%D8%A7%D8%AF%D9%88%D8%A7%D8%AA%D9%83/61590469507527/" target="_blank" rel="noopener noreferrer" title="Facebook">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>

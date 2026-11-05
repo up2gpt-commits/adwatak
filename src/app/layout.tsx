@@ -67,8 +67,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@adawatak",
-    creator: "@adawatak",
     title: "أدواتك — 91 أداة مجانية بالعربي",
     description: "أدواتك منصة الأدوات المجانية الأولى بالعربية. أكثر من ٨٠ أداة: حاسبات مالية، أدوات إسلامية، محولات، مولدات QR، أدوات PDF ونصوص وصور. كلها مجانية بدون تسجيل.",
     images: [`${baseUrl}/og-ar.png`],
