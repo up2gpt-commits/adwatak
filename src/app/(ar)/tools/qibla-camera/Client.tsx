@@ -1807,43 +1807,9 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
     return results.slice(0, 20).map(r => ({ key: r.key, ...r.info }));
   }, [citySearch, selectedCountry]);
 
-  /* JSON-LD Schema — نُبقيه هنا كنسخة احتياطية لكن الأفضل نقله إلى page.tsx على الخادم.
-     نتجنب aggregateRating غير الحقيقي. */
+  /* HowTo JSON-LD only. The page-level WebPage schema is server-rendered in
+     page.tsx; FAQ and breadcrumbs are emitted by StructuredData below. */
   const jsonLd = useMemo(() => {
-    const softwareApp = {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": L("كاميرا اتجاه القبلة", "Qibla Camera Finder", "Kıble Kamerası", "Kamera Arah Kiblat", "Caméra de Direction Qibla"),
-      "description": L(
-        "أداة مجانية تعرض اتجاه القبلة فوق صورة الكاميرا مع معايرة البوصلة وشارة جودة الحساس.",
-        "Free tool that overlays Qibla direction on your live camera view, with compass calibration and a sensor-quality badge.",
-        "Canlı kamera üzerinde Kıble yönünü gösteren ücretsiz araç.",
-        "Alat gratis untuk menampilkan arah kiblat pada kamera langsung.",
-        "Outil gratuit affichant la direction de la Qibla sur la caméra."
-      ),
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "iOS 13+, Android 8+",
-      "browserRequirements": "Requires JavaScript, Camera, DeviceOrientation API",
-      "inLanguage": locale,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": [
-        L("عرض القبلة بالواقع المعزز", "AR Qibla overlay", "AR ile Kıble", "AR Kiblat", "Qibla en AR"),
-        L("+150 مدينة", "150+ cities", "150+ şehir", "150+ kota", "150+ villes"),
-        L("GPS وإدخال يدوي", "GPS and manual input", "GPS ve manuel", "GPS dan manual", "GPS et manuel"),
-        L("شارة جودة الحساس", "Sensor-quality badge", "Sensör kalitesi rozeti", "Lencana kualitas sensor", "Badge de qualité du capteur"),
-        L("مشاركة لقطة", "Snapshot sharing", "Ekran görüntüsü paylaşımı", "Berbagi tangkapan layar", "Partage capture"),
-      ]
-    };
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "inLanguage": locale,
-      "mainEntity": faqs.map(f => ({
-        "@type": "Question",
-        "name": f.question,
-        "acceptedAnswer": { "@type": "Answer", "text": f.answer }
-      }))
-    };
     const howTo = {
       "@context": "https://schema.org",
       "@type": "HowTo",
@@ -1857,8 +1823,8 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
         { "@type": "HowToStep", "name": L("توجيه الجهاز", "Point device", "Cihazı yönlendirin", "Arahkan perangkat", "Orientez l'appareil"), "text": L("اتبع السهم لتدوير الهاتف حتى تظهر الكعبة", "Follow the arrow to rotate until the Kaaba appears", "Kabe görünene kadar oku takip edin", "Ikuti panah hingga Ka'bah muncul", "Suivez la flèche jusqu'à voir la Kaaba") },
       ]
     };
-    return [softwareApp, faqSchema, howTo];
-  }, [L, locale, faqs]);
+    return [howTo];
+  }, [L, locale]);
 
   /* ══════════════════════════ Render ══════════════════════════ */
   if (showAR) {

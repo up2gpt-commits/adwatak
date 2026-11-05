@@ -1879,13 +1879,13 @@ export function generateBreadcrumbSchema(slug: string, lang: "ar" | "en" | "tr" 
 
 /**
  * Generate structured data schemas for a tool page.
- * Returns ONLY the WebApplication schema (server-rendered) so Google
- * gets it even when Client.tsx omits the toolSchema() call.
- * NOTE: no aggregateRating — we have no real review system, and
- * fabricated ratings are structured-data spam.
+ * Returns ONE server-rendered WebPage schema. We deliberately do not emit
+ * WebApplication/SoftwareApplication: Google's Software App rich result
+ * requires aggregateRating or review, and this site has no real review
+ * system. Emitting the type anyway only creates Search Console errors.
  *
- * FAQ, Breadcrumb, HowTo, and Speakable schemas are still
- * generated client-side by Client.tsx to avoid duplication.
+ * FAQ, Breadcrumb, HowTo, and Speakable schemas are still generated
+ * client-side by Client.tsx to avoid duplication.
  */
 export function generateToolSchemas(
   slug: string,
@@ -1914,25 +1914,17 @@ export function generateToolSchemas(
   return [
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
       name,
       description: description.substring(0, 200),
-      url,
-      applicationCategory: tool.schemaCategory,
-      operatingSystem: "All",
-      browserRequirements: "Modern browser (Chrome, Firefox, Safari, Edge)",
-      featureList: [
-        "Free to use",
-        "No registration required",
-        "Works offline in browser",
-        "Privacy-first — no data sent to server",
-      ],
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
       inLanguage: inLang,
+      isPartOf: {
+        "@type": "WebSite",
+        name: "أدواتك — Adwatak",
+        url: "https://adwatak.cloud/",
+      },
       author: {
         "@type": "Organization",
         name: "Adwatak",

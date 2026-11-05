@@ -1,5 +1,5 @@
 // StructuredData — JSON-LD for SEO + GEO/AEO optimization
-// Includes: Organization, WebApplication, FAQ, Article, Breadcrumb, HowTo, Speakable, Review, AggregateRating
+// Includes: Organization, WebPage, FAQ, Article, Breadcrumb, HowTo, Speakable
 export default function StructuredData({ data }: { data: Record<string, unknown> }) {
   return (
     <script
@@ -80,39 +80,21 @@ export function websiteSchema(lang: "ar" | "en" | "tr" | "id" | "fr" = "ar") {
 // Tool schemas (per-tool pages)
 // ══════════════════════════════════════════
 
+// Kept for the existing Client.tsx call sites, but intentionally emits only a
+// reference to the server-rendered WebPage entity. The full page data lives in
+// generateToolSchemas(); two competing WebApplication blocks per page are what
+// produced the duplicate Software App rows in Search Console.
 export function toolSchema(
-  name: string,
-  description: string,
+  _name: string,
+  _description: string,
   url: string,
-  lang: "ar" | "en" | "tr" | "id" | "fr" = "ar",
-  category: string = "Finance"
+  _lang: "ar" | "en" | "tr" | "id" | "fr" = "ar",
+  _category: string = "Finance"
 ) {
   return {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name,
-    description: description.substring(0, 200),
-    url,
-    applicationCategory: category,
-    operatingSystem: "All",
-    browserRequirements: "Modern browser (Chrome, Firefox, Safari, Edge)",
-    featureList: [
-      "Free to use",
-      "No registration required",
-      "Works offline in browser",
-      "Privacy-first — no data sent to server",
-    ],
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    inLanguage: lang === "ar" ? "ar" : lang === "tr" ? "tr" : "en",
-    author: {
-      "@type": "Organization",
-      name: "Adwatak",
-      url: "https://adwatak.cloud",
-    },
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
   };
 }
 

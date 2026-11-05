@@ -1,4 +1,6 @@
 import Client from "@/app/(ar)/tools/qibla-camera/Client";
+import { generateToolSchemas } from "@/app/lib/tool-metadata";
+import StructuredData from "@/app/components/StructuredData";
 
 export const metadata = {
   title: "Kamera ile Kıble Yönü",
@@ -20,5 +22,13 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <Client locale="tr" />;
+  const schemas = generateToolSchemas("qibla-camera", "tr");
+  return (
+    <>
+      {schemas.map((schema, i) => (
+        <StructuredData key={i} data={schema} />
+      ))}
+      <Client locale="tr" />
+    </>
+  );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { generateBreadcrumbSchema } from "@/app/lib/tool-metadata";
+import { generateBreadcrumbSchema, generateToolSchemas } from "@/app/lib/tool-metadata";
 import { generateToolMetadata } from "@/app/lib/tool-meta-seo";
+import StructuredData from "@/app/components/StructuredData";
 import MortgageCalculatorClient from "./MortgageCalculatorClient";
 
 // ── SEO Metadata ──
@@ -95,22 +96,28 @@ const seoContent = [
 
 // ── Server Component ──
 export default function MortgageCalculator() {
+  const schemas = generateToolSchemas("mortgage-calculator", "ar");
   return (
-    <MortgageCalculatorClient
-      title={title}
-      icon={icon}
-      desc={desc}
-      faqs={faqs}
-      relatedTools={relatedTools}
-      seoContent={seoContent}
-      schemaName={title}
-      schemaDesc={desc}
-      schemaCategory={schemaCategory}
-      schemaUrl={schemaUrl}
-      breadcrumbItems={breadcrumbItems}
-      lang="ar"
-      category="الحاسبات المالية"
-      categorySlug="calculators"
-    />
+    <>
+      {schemas.map((schema, i) => (
+        <StructuredData key={i} data={schema} />
+      ))}
+      <MortgageCalculatorClient
+        title={title}
+        icon={icon}
+        desc={desc}
+        faqs={faqs}
+        relatedTools={relatedTools}
+        seoContent={seoContent}
+        schemaName={title}
+        schemaDesc={desc}
+        schemaCategory={schemaCategory}
+        schemaUrl={schemaUrl}
+        breadcrumbItems={breadcrumbItems}
+        lang="ar"
+        category="الحاسبات المالية"
+        categorySlug="calculators"
+      />
+    </>
   );
 }
