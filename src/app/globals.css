@@ -2395,3 +2395,308 @@ input, textarea, select {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* ===== HAJJ SEASON ===== */
+.hajj-page { padding-bottom: 12px; }
+.hajj-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.hajj-crumb a { color: var(--emerald); }
+.hajj-crumb a:hover { text-decoration: underline; }
+.hajj-crumb span[aria-current="page"] { color: var(--text-main); font-weight: 700; }
+
+.hajj-hub-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 36px;
+  align-items: center;
+  padding: 48px;
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse 50% 60% at 85% 15%, rgba(230, 190, 99, 0.16), transparent 65%),
+    linear-gradient(135deg, #083B2E 0%, #0C5A46 55%, #062B22 100%);
+  color: #FFF;
+  box-shadow: 0 18px 50px rgba(8, 59, 46, 0.18);
+}
+.hajj-hub-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+.hajj-hub-copy, .hajj-hub-count { position: relative; z-index: 1; }
+.hajj-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(242, 220, 168, 0.12);
+  border: 1px solid rgba(242, 220, 168, 0.25);
+  color: #F2DCA8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.hajj-hub-copy h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #FFF;
+}
+.hajj-gold {
+  background-image: linear-gradient(135deg, #F2DCA8, #E6BE63, #D4A94C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hajj-hub-copy p { color: rgba(255,255,255,0.78); font-size: 1.02rem; line-height: 1.8; max-width: 560px; margin: 0 0 22px; }
+.hajj-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hajj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.hajj-btn-gold { background: linear-gradient(135deg,#F2DCA8,#E6BE63,#D4A94C); color: #083B2E; box-shadow: 0 6px 18px rgba(230,190,99,0.22); }
+.hajj-btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(230,190,99,0.3); }
+.hajj-btn-outline { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.28); color: #FFF; }
+.hajj-btn-outline:hover { background: rgba(255,255,255,0.12); }
+.hajj-btn-primary { background: var(--emerald); color: #FFF; }
+.hajj-btn-primary:hover { background: var(--emerald-dark); }
+.hajj-btn-ghost { background: transparent; border-color: var(--border); color: var(--text-main); }
+.hajj-btn-ghost:hover { background: var(--bg-sub); }
+.hajj-hero-note { color: rgba(255,255,255,0.62) !important; font-size: 0.8rem !important; margin: 16px 0 0 !important; }
+
+.hajj-hub-count { justify-self: end; width: 100%; max-width: 420px; }
+.hajj-countdown-wrap { width: 100%; }
+.hajj-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.hajj-count-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 18px;
+  padding: 18px 8px 14px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+.hajj-count-num {
+  display: block;
+  color: #F2DCA8;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hajj-count-label { display: block; margin-top: 8px; color: rgba(255,255,255,0.7); font-size: 0.72rem; font-weight: 700; }
+.hajj-count-note { color: rgba(255,255,255,0.62); font-size: 0.76rem; line-height: 1.7; margin: 14px 0 0; }
+.hajj-calendar-btn {
+  margin-top: 14px;
+  width: 100%;
+  border: 1px solid rgba(242,220,168,0.35);
+  background: rgba(242,220,168,0.10);
+  color: #F2DCA8;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.hajj-calendar-btn:hover { background: rgba(242,220,168,0.18); }
+
+.hajj-section { margin-top: 54px; }
+.hajj-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.hajj-section h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 900; color: var(--text-main); margin: 0 0 16px; letter-spacing: -0.01em; }
+.hajj-section-head h2 { margin-bottom: 0; }
+.hajj-text-link { color: var(--emerald); font-weight: 700; font-size: 0.88rem; white-space: nowrap; }
+.hajj-text-link:hover { text-decoration: underline; }
+
+.hajj-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 20px; background: var(--card-bg); box-shadow: var(--shadow-sm); }
+.hajj-date-table { width: 100%; border-collapse: collapse; min-width: 720px; text-align: right; }
+[dir="ltr"] .hajj-date-table { text-align: left; }
+.hajj-date-table th, .hajj-date-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 0.88rem; line-height: 1.6; }
+.hajj-date-table th { font-weight: 800; color: var(--text-main); background: var(--bg-sub); }
+.hajj-date-table td { color: var(--text-muted); }
+.hajj-date-table tr:last-child th, .hajj-date-table tr:last-child td { border-bottom: none; }
+.hajj-date-table tr.is-highlight th, .hajj-date-table tr.is-highlight td { background: rgba(230,190,99,0.12); }
+.hajj-date-table tr.is-highlight th { color: var(--emerald-dark); }
+.hajj-note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.8; margin: 12px 2px 0; }
+
+.hajj-tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hajj-tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.hajj-tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(12,90,70,0.2); }
+.hajj-tool-icon { font-size: 1.65rem; line-height: 1; }
+.hajj-tool-title { font-weight: 900; font-size: 1rem; color: var(--text-main); }
+.hajj-tool-desc { font-size: 0.84rem; line-height: 1.7; color: var(--text-muted); }
+.hajj-tool-arrow { margin-top: 4px; color: var(--emerald); font-weight: 800; }
+[data-theme="dark"] .hajj-tool-card:hover { border-color: rgba(230,190,99,0.3); }
+
+.hajj-plan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.hajj-plan-card { padding: 22px; border-radius: 18px; border: 1px solid var(--border); background: var(--card-bg); }
+.hajj-plan-num { display: inline-block; color: var(--emerald); font-weight: 900; font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 10px; }
+.hajj-plan-card h3 { font-size: 1rem; font-weight: 900; color: var(--text-main); margin: 0 0 6px; }
+.hajj-plan-card p { font-size: 0.84rem; line-height: 1.75; color: var(--text-muted); margin: 0; }
+
+.hajj-banner-wrap { margin: 30px 0 0; }
+.hajj-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 30px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #083B2E, #0C5A46 65%, #062B22);
+  color: #FFF;
+  box-shadow: 0 12px 30px rgba(8,59,46,0.14);
+}
+.hajj-banner-badge { display: inline-block; color: #F2DCA8; font-weight: 800; font-size: 0.78rem; margin-bottom: 8px; }
+.hajj-banner h2 { color: #FFF; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 900; margin: 0 0 6px; }
+.hajj-banner p { color: rgba(255,255,255,0.72); font-size: 0.88rem; line-height: 1.7; margin: 0; }
+.hajj-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+.hajj-banner-primary, .hajj-banner-secondary { padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 0.86rem; white-space: nowrap; }
+.hajj-banner-primary { background: linear-gradient(135deg,#F2DCA8,#E6BE63,#D4A94C); color: #083B2E; }
+.hajj-banner-secondary { border: 1px solid rgba(255,255,255,0.28); color: #FFF; background: rgba(255,255,255,0.06); }
+.hajj-banner-primary:hover, .hajj-banner-secondary:hover { transform: translateY(-1px); }
+
+.hajj-page-head { max-width: 860px; margin: 0 auto 26px; text-align: center; }
+.hajj-page-head .hajj-eyebrow { margin-bottom: 14px; background: var(--emerald-soft); border-color: rgba(12,90,70,0.12); color: var(--emerald); }
+.hajj-page-head h1 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.2; font-weight: 900; color: var(--text-main); margin: 0 0 12px; letter-spacing: -0.02em; }
+.hajj-page-head p { color: var(--text-muted); font-size: 1rem; line-height: 1.85; margin: 0; }
+
+.hajj-countdown-panel {
+  padding: 28px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #083B2E, #0C5A46 65%, #062B22);
+  box-shadow: 0 14px 36px rgba(8,59,46,0.16);
+  max-width: 860px;
+  margin: 0 auto;
+}
+.hajj-countdown-panel .hajj-countdown { max-width: 680px; margin: 0 auto; }
+
+.hajj-calc-card { padding: 30px; border-radius: 24px; border: 1px solid var(--border); background: var(--card-bg); box-shadow: var(--shadow-md); }
+.hajj-calc-top { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hajj-field-label { display: block; margin-bottom: 7px; color: var(--text-main); font-size: 0.86rem; font-weight: 800; }
+.hajj-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-sub);
+  color: var(--text-main);
+  border-radius: 13px;
+  padding: 11px 13px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.hajj-input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(12,90,70,0.12); }
+.hajj-calc-hint { margin: 14px 0 20px; color: var(--text-muted); font-size: 0.82rem; line-height: 1.7; }
+.hajj-cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.hajj-field-hint { margin: 5px 0 0; color: var(--text-muted); font-size: 0.74rem; line-height: 1.5; }
+.hajj-calc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.hajj-result { margin-top: 24px; padding: 26px; border-radius: 20px; background: linear-gradient(135deg, #083B2E, #0C5A46 70%, #062B22); color: #FFF; }
+.hajj-result-head { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+.hajj-result-kicker { color: rgba(255,255,255,0.65); font-size: 0.8rem; margin: 0 0 4px; }
+.hajj-result-total { color: #F2DCA8; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 900; line-height: 1.1; margin: 0; font-variant-numeric: tabular-nums; }
+.hajj-result-side { text-align: left; color: rgba(255,255,255,0.75); font-size: 0.84rem; line-height: 1.8; }
+[dir="rtl"] .hajj-result-side { text-align: right; }
+.hajj-result-side strong { color: #FFF; }
+.hajj-breakdown { margin-top: 20px; display: grid; gap: 11px; }
+.hajj-breakdown-head { display: flex; justify-content: space-between; gap: 12px; font-size: 0.8rem; color: rgba(255,255,255,0.75); margin-bottom: 5px; }
+.hajj-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.hajj-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#D4A94C,#F2DCA8); }
+.hajj-result-empty { margin: 18px 0 0; color: rgba(255,255,255,0.65); font-size: 0.86rem; }
+.hajj-disclaimer { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.55); font-size: 0.74rem; line-height: 1.7; }
+
+.hajj-prose { max-width: 920px; }
+.hajj-prose p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.95; margin: 0 0 14px; }
+.hajj-prose ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.hajj-prose li { color: var(--text-muted); font-size: 0.94rem; line-height: 1.85; }
+.hajj-day-list li { padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
+.hajj-day-list strong { display: block; color: var(--text-main); margin-bottom: 4px; }
+.hajj-day-list span { display: block; color: var(--text-muted); }
+.hajj-tips li { position: relative; padding-right: 20px; }
+[dir="ltr"] .hajj-tips li { padding-right: 0; padding-left: 20px; }
+.hajj-tips li::before { content: '✓'; position: absolute; right: 0; color: var(--emerald); font-weight: 900; }
+[dir="ltr"] .hajj-tips li::before { right: auto; left: 0; }
+
+.hajj-include-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hajj-include-item { display: flex; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
+.hajj-include-item > span { color: var(--emerald); font-weight: 900; }
+.hajj-include-item strong { display: block; color: var(--text-main); font-size: 0.86rem; margin-bottom: 3px; }
+.hajj-include-item p { margin: 0; font-size: 0.76rem; line-height: 1.6; color: var(--text-muted); }
+
+.hajj-inline-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px; border-radius: 22px; background: linear-gradient(135deg,#083B2E,#0C5A46 70%,#062B22); color: #FFF; }
+.hajj-inline-cta h2 { color: #FFF; margin: 0 0 6px; font-size: 1.3rem; }
+.hajj-inline-cta p { color: rgba(255,255,255,0.7); margin: 0; font-size: 0.88rem; line-height: 1.7; }
+
+.hajj-share { max-width: 760px; margin: 44px auto 0; }
+.hajj-share h2 { font-size: 1.2rem; }
+
+@media (max-width: 980px) {
+  .hajj-hub-hero { grid-template-columns: 1fr; padding: 34px; }
+  .hajj-hub-count { justify-self: stretch; max-width: none; }
+  .hajj-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hajj-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hajj-banner { flex-direction: column; align-items: flex-start; }
+  .hajj-banner-actions { width: 100%; }
+  .hajj-banner-primary, .hajj-banner-secondary { flex: 1; text-align: center; }
+}
+@media (max-width: 680px) {
+  .hajj-crumb { font-size: 0.78rem; }
+  .hajj-hub-hero { padding: 26px 20px; border-radius: 24px; }
+  .hajj-hub-copy h1 { font-size: 1.85rem; }
+  .hajj-hub-copy p { font-size: 0.94rem; }
+  .hajj-countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hajj-count-card { padding: 14px 8px 12px; }
+  .hajj-count-num { font-size: 1.6rem; }
+  .hajj-tool-grid, .hajj-plan-grid { grid-template-columns: 1fr; }
+  .hajj-section { margin-top: 40px; }
+  .hajj-section-head { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .hajj-calc-card { padding: 20px; }
+  .hajj-calc-top, .hajj-cost-grid { grid-template-columns: 1fr; }
+  .hajj-result { padding: 20px; }
+  .hajj-result-head { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .hajj-result-side { text-align: right; }
+  .hajj-include-grid { grid-template-columns: 1fr; }
+  .hajj-inline-cta { flex-direction: column; align-items: flex-start; }
+  .hajj-page-head h1 { font-size: 1.75rem; }
+  .hajj-countdown-panel { padding: 20px; }
+  .hajj-banner { padding: 22px 20px; border-radius: 20px; }
+}

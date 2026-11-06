@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useSearch } from "../components/SearchProvider";
 import { SearchProvider } from "../components/SearchProvider";
 import SearchBar from "../components/SearchBar";
+import HajjSeasonBanner from "../components/hajj/HajjSeasonBanner";
 
 const categories = [
   { name: "Financial Calculators", slug: "calculators", icon: "💰", count: "10", desc: "Mortgage, loans, EMI, profit margin, VAT, salary and more" },
@@ -268,6 +269,8 @@ function EnHomeInner() {
           <SearchBar lang="en" />
         </div>
       </section>
+
+      <HajjSeasonBanner lang="en" />
 
       {/* Featured / Popular Tools — hides when searching or category selected */}
       {!isSearching && !activeCat && (

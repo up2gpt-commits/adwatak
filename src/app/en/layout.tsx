@@ -128,6 +128,7 @@ export default async function EnLayout({ children }: { children: React.ReactNode
             <div className="footer">
               <h3>Important Pages</h3>
               <a href="/en">🏠 Home</a>
+              <a href="/en/hajj">🕋 Hajj 2027</a>
               <a href="/en/blog">📝 Blog</a>
               <a href="/en/about">ℹ️ About</a>
               <a href="/en/privacy">🔒 Privacy Policy</a>

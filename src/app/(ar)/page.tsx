@@ -3,6 +3,7 @@ import { SearchProvider } from "../components/SearchProvider";
 import SearchBar from "../components/SearchBar";
 import FeaturedTools from "../components/FeaturedTools";
 import AllToolsHeader from "../components/AllToolsHeader";
+import HajjSeasonBanner from "../components/hajj/HajjSeasonBanner";
 
 const visualIcons = [
   { icon: "🏠", label: "قرض عقاري", href: "/tools/mortgage-calculator" },
@@ -85,6 +86,8 @@ export default function Home() {
           <SearchBar />
         </div>
       </section>
+
+      <HajjSeasonBanner lang="ar" />
 
       {/* Featured / Popular Tools — hides automatically when search is active */}
       <FeaturedTools />
