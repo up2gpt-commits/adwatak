@@ -1,21 +1,29 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { TOOL_CATEGORY } from "@/app/lib/tool-category-map";
+
+type Lang = "ar" | "en" | "tr" | "id" | "fr";
 
 interface BreadcrumbProps {
   category: string;
   categorySlug: string;
   toolName: string;
-  lang?: "ar" | "en" | "tr" | "id" | "fr";
+  lang?: Lang;
 }
 
-function langFromPath(pathname: string): "ar" | "en" | "tr" | "id" | "fr" {
+function langFromPath(pathname: string): Lang {
   const m = pathname.match(/^\/(en|tr|id|fr)(\/|$)/);
-  return (m ? m[1] : "ar") as "ar" | "en" | "tr" | "id" | "fr";
+  return (m ? m[1] : "ar") as Lang;
 }
 
-// Valid category paths — only links to real pages.
-// Keys include the localized slugs some Clients pass, so every tool page links to a live hub.
+function slugFromPath(pathname: string): string {
+  const m = pathname.match(/\/tools\/([^/?#]+)/);
+  return m ? decodeURIComponent(m[1]) : "";
+}
+
+// Valid category paths — legacy slugs are kept as a fallback for pages that
+// are not in TOOL_CATEGORY (custom clients), and always point at a live hub.
 const CATEGORY_PATHS: Record<string, string> = {
   calculators: "calculators",
   calculatrices: "calculators",
@@ -34,8 +42,18 @@ const CATEGORY_PATHS: Record<string, string> = {
   "outils-utilitaires": "daily",
   "social-tools": "daily",
   "outils-sociaux": "daily",
-  image: "daily",      // image tools live under "daily" section
-  pdf: "daily",        // pdf tools live under "daily" section
+  image: "daily",
+  pdf: "daily",
+};
+
+const CATEGORY_LABELS: Record<string, Record<Lang, string>> = {
+  calculators: { ar: "حاسبات مالية", en: "Calculators", tr: "Finansal", id: "Keuangan", fr: "Finance" },
+  converters: { ar: "محولات", en: "Converters", tr: "Dönüştürücüler", id: "Konverter", fr: "Convertisseurs" },
+  text: { ar: "أدوات نصية", en: "Text Tools", tr: "Metin", id: "Teks", fr: "Texte" },
+  generators: { ar: "مولدات", en: "Generators", tr: "Oluşturucular", id: "Generator", fr: "Générateurs" },
+  dev: { ar: "تطوير ويب", en: "Dev Tools", tr: "Geliştirici", id: "Pengembang", fr: "Développement" },
+  islamic: { ar: "أدوات إسلامية", en: "Islamic Tools", tr: "İslami", id: "Islami", fr: "Islamique" },
+  daily: { ar: "أدوات يومية", en: "Daily Tools", tr: "Diğer", id: "Lainnya", fr: "Autres" },
 };
 
 export default function Breadcrumb({ category, categorySlug, toolName, lang }: BreadcrumbProps) {
@@ -50,21 +68,23 @@ export default function Breadcrumb({ category, categorySlug, toolName, lang }: B
   const homeHref = active === "ar" ? "/" : `/${active}`;
   const prefix = active === "ar" ? "" : `/${active}`;
 
-  // Build category link — only link to valid category pages
-  const catPath = CATEGORY_PATHS[categorySlug] || null;
-  const categoryHref = catPath ? `${prefix}/category/${catPath}` : null;
+  // The catalog is the source of truth. This fixes stale/mislabelled breadcrumbs
+  // such as the age calculator being filed under "Islamic tools".
+  const categoryKey = TOOL_CATEGORY[slugFromPath(pathname)] ?? CATEGORY_PATHS[categorySlug] ?? null;
+  const categoryLabel = categoryKey ? (CATEGORY_LABELS[categoryKey]?.[active] ?? category) : category;
+  const categoryHref = categoryKey ? `${prefix}/category/${categoryKey}` : null;
 
   return (
-    <nav className="text-xs text-gray-400 mb-5 flex items-center gap-2">
-      <a href={homeHref} className="text-blue-600 no-underline">{homeText}</a>
-      <span>›</span>
+    <nav aria-label="Breadcrumb" className="text-sm text-gray-500 mb-5 flex items-center gap-2">
+      <a href={homeHref} className="text-blue-600 no-underline hover:underline">{homeText}</a>
+      <span aria-hidden="true" className="text-gray-400">›</span>
       {categoryHref ? (
-        <a href={categoryHref} className="text-blue-600 no-underline">{category}</a>
+        <a href={categoryHref} className="text-blue-600 no-underline hover:underline">{categoryLabel}</a>
       ) : (
-        <span className="text-gray-400">{category}</span>
+        <span className="text-gray-500">{categoryLabel}</span>
       )}
-      <span>›</span>
-      <span className="text-gray-500">{toolName}</span>
+      <span aria-hidden="true" className="text-gray-400">›</span>
+      <span className="text-gray-700 font-medium" aria-current="page">{toolName}</span>
     </nav>
   );
 }

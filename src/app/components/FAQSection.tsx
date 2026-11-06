@@ -63,8 +63,8 @@ export default function FAQSection({ faqs, lang, slug }: FAQSectionProps) {
 
   return (
     <div className="mt-6 p-6 bg-white rounded-2xl border border-gray-200">
-      <h2 className="text-lg font-bold text-gray-900 mb-1">{title}</h2>
-      <p className="text-xs text-gray-400 mb-5">{subtitle}</p>
+      <h2 className="text-xl font-bold text-gray-900 mb-1">{title}</h2>
+      <p className="text-sm text-gray-500 mb-5">{subtitle}</p>
       <div className="flex flex-col gap-2">
         {allFaqs.map((faq, i) => (
           <div key={i} className="border border-gray-50 rounded-xl overflow-hidden">
@@ -73,7 +73,7 @@ export default function FAQSection({ faqs, lang, slug }: FAQSectionProps) {
                 type="button"
                 aria-expanded={open === i}
                 onClick={() => setOpen(open === i ? null : i)}
-                className={`w-full text-right p-3.5 border-none font-semibold text-sm text-gray-700 cursor-pointer flex justify-between items-center font-inherit ${
+                className={`w-full text-right p-3.5 border-none font-semibold text-base text-gray-700 cursor-pointer flex justify-between items-center font-inherit ${
                   open === i ? "bg-blue-50" : "bg-gray-50"
                 }`}
               >
@@ -85,7 +85,7 @@ export default function FAQSection({ faqs, lang, slug }: FAQSectionProps) {
             </h3>
             {/* الإجابة موجودة دائمًا في HTML (مخفية بصريًا عند الإغلاق) حتى يقرأها محرك البحث */}
             <div
-              className={`p-3.5 text-sm text-gray-600 leading-relaxed bg-white ${
+              className={`p-3.5 text-base text-gray-600 leading-relaxed bg-white ${
                 open === i ? "block" : "hidden"
               }`}
             >

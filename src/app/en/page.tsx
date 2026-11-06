@@ -193,12 +193,12 @@ function EnHomeInner() {
   const isSearching = search.trim().length > 0;
 
   const visualIcons = [
-    { icon: "🏠", label: "Mortgage" },
-    { icon: "💰", label: "Finance" },
-    { icon: "🧮", label: "EMI" },
-    { icon: "🔄", label: "Convert" },
-    { icon: "🔳", label: "QR Code" },
-    { icon: "🕌", label: "Islamic" },
+    { icon: "🏠", label: "Mortgage", href: "/en/tools/mortgage-calculator" },
+    { icon: "💰", label: "Finance", href: "/en/category/calculators" },
+    { icon: "🧮", label: "EMI", href: "/en/tools/emi-calculator" },
+    { icon: "🔄", label: "Convert", href: "/en/category/converters" },
+    { icon: "🔳", label: "QR Code", href: "/en/tools/qr-generator" },
+    { icon: "🕌", label: "Islamic", href: "/en/category/islamic" },
   ];
 
   return (
@@ -254,10 +254,10 @@ function EnHomeInner() {
           <div className="hero-visual">
             <div className="hero-icon-grid">
               {visualIcons.map((item, i) => (
-                <div key={i} className="hero-icon-item" style={{ "--i": i } as React.CSSProperties}>
-                  <span className="hi-icon">{item.icon}</span>
+                <a key={i} href={item.href} className="hero-icon-item" aria-label={item.label} style={{ "--i": i } as React.CSSProperties}>
+                  <span className="hi-icon" aria-hidden="true">{item.icon}</span>
                   <span className="hi-label">{item.label}</span>
-                </div>
+                </a>
               ))}
             </div>
           </div>
@@ -266,22 +266,6 @@ function EnHomeInner() {
         {/* Smart Search — inside hero, full width */}
         <div className="mt-10 mb-2" data-scroll-target>
           <SearchBar lang="en" />
-        </div>
-      </section>
-
-      {/* Why Adwatak — content for AdSense / value signal */}
-      <section className="max-w-3xl mx-auto px-4 mb-8 scroll-fade-in">
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
-          <h2 className="text-lg font-bold text-gray-900 mb-3">Why Adwatak?</h2>
-          <p className="text-sm text-gray-600 leading-7 mb-3">
-            Adwatak (أدواتك) is a free online tools platform built for everyday use — from financial planning and Islamic calculations to text processing, PDF manipulation, and developer utilities. Every tool runs entirely in your browser, so your data stays private. No signup, no uploads, no tracking.
-          </p>
-          <p className="text-sm text-gray-600 leading-7 mb-3">
-            We serve a global audience across five languages: English, Arabic, Turkish, Indonesian, and French. Whether you need a mortgage calculator for a home purchase, a QR code for your business card, or a keyword research tool for SEO, Adwatak has you covered with 91 free utilities.
-          </p>
-          <p className="text-sm text-gray-600 leading-7">
-            All tools are developed with privacy-first architecture — client-side processing means your sensitive financial data, personal documents, and private text never reach a server. We believe useful tools should be accessible to everyone, everywhere, without barriers.
-          </p>
         </div>
       </section>
 
@@ -376,12 +360,28 @@ function EnHomeInner() {
         ))}
       </div>
 
+      {/* Why Adwatak — value signal, kept below the tools so the directory comes first */}
+      <section className="max-w-3xl mx-auto px-4 mt-14 mb-8 scroll-fade-in">
+        <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
+          <h2 className="text-xl font-bold text-gray-900 mb-3">Why Adwatak?</h2>
+          <p className="text-base text-gray-600 leading-8 mb-3">
+            Adwatak (أدواتك) is a free online tools platform built for everyday use — from financial planning and Islamic calculations to text processing, PDF manipulation, and developer utilities. Every tool runs entirely in your browser, so your data stays private. No signup, no uploads, no tracking.
+          </p>
+          <p className="text-base text-gray-600 leading-8 mb-3">
+            We serve a global audience across five languages: English, Arabic, Turkish, Indonesian, and French. Whether you need a mortgage calculator for a home purchase, a QR code for your business card, or a keyword research tool for SEO, Adwatak has you covered with 91 free utilities.
+          </p>
+          <p className="text-base text-gray-600 leading-8">
+            All tools are developed with privacy-first architecture — client-side processing means your sensitive financial data, personal documents, and private text never reach a server. We believe useful tools should be accessible to everyone, everywhere, without barriers.
+          </p>
+        </div>
+      </section>
+
       {/* SEO Content */}
       <div className="mt-16 p-8 scroll-fade-in bg-white rounded-2xl border border-gray-200" style={{ marginTop: "56px" }}>
         <h2 className="text-xl font-extrabold text-gray-900 mb-4">
           🔧 Adwatak — The Free Online Tools Hub
         </h2>
-        <div className="text-sm text-gray-600 leading-8">
+        <div className="text-base text-gray-600 leading-8">
           <p className="mb-3">
             Adwatak is a completely free online tools platform with 91 utilities for everyday use. We offer financial calculators (mortgage, loan, EMI, VAT, profit margin), Islamic tools (inheritance, zakat, prayer times, qibla), text tools (word counter, grammar checker, plagiarism detector), PDF tools (merge, compress, convert), generators (QR codes, barcodes, passwords, invoices), and developer tools (JSON, Base64, hash, SEO audit).
           </p>

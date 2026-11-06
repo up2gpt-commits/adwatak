@@ -1962,6 +1962,7 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
                     checked={savePrivacy}
                     onChange={togglePrivacy}
                     className="sr-only peer"
+                    aria-label={L("حفظ الموقع محلياً لمدة 30 يوم", "Save location locally for 30 days", "Konumu 30 gün boyunca yerel olarak sakla", "Simpan lokasi secara lokal selama 30 hari", "Enregistrer la position localement pendant 30 jours")}
                   />
                   <div className="w-11 h-6 bg-gray-300 peer-checked:bg-emerald-500 rounded-full relative transition-colors">
                     <span className={`absolute top-0.5 ${savePrivacy ? (dir === "rtl" ? "right-0.5" : "left-[calc(100%-1.375rem)]") : (dir === "rtl" ? "right-[calc(100%-1.375rem)]" : "left-0.5")} w-5 h-5 bg-white rounded-full shadow transition-all`} />

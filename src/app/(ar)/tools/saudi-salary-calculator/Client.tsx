@@ -133,7 +133,7 @@ export default function Client() {
           </div>
         </div>
 
-        <button onClick={calculate} className="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold p-3.5 rounded-xl border-none text-lg cursor-pointer transition-colors">💰 احسب الراتب الصافي</button>
+        <button onClick={calculate} className="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold p-3.5 rounded-xl border-none text-lg cursor-pointer transition-colors">💰 احسب الراتب الصافي</button>
 
         {result && (
           <div className="mt-6 bg-white rounded-xl border border-[#D4C5A9] p-4 sm:p-6">

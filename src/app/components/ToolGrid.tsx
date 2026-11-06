@@ -15,7 +15,7 @@ const categories = [
   { key: "generators", label: "مولدات", icon: "⚡" },
   { key: "dev", label: "تطوير ويب", icon: "💻" },
   { key: "islamic", label: "أدوات إسلامية", icon: "🕌" },
-  { key: "daily", label: "أخرى", icon: "🌟" },
+  { key: "daily", label: "أدوات يومية", icon: "🌟" },
 ];
 
 type GridTool = {
@@ -87,7 +87,7 @@ const categoryDescriptions: Record<string, { title: string; content: string }> =
     content: "أدوات إسلامية متكاملة: حاسبة الميراث حسب الشريعة، حاسبة الزكاة للمال والذهب والأسهم، اتجاه القبلة، مواقيت الصلاة حسب موقعك، المسبحة الإلكترونية للتسبيح والذكر، حاسبة العمرة مع جدول المناسك، وحاسبة الفدية والكفارة بأنواعها الأربعة."
   },
   daily: {
-    title: "أدوات أخرى مفيدة",
+    title: "أدوات يومية",
     content: "أدوات يومية متنوعة: حاسبة العمر بالهجري والميلادي، حاسبة BMI (مؤشر كتلة الجسم)، وساعة إيقاف مع مؤقت."
   },
 };
@@ -142,8 +142,8 @@ export default function ToolGrid() {
       {/* Category descriptions for SEO */}
       {currentCat && (
         <div className="max-w-[800px] mx-auto mb-6 p-6 bg-white rounded-2xl border border-gray-200">
-          <h2 className="text-lg font-bold text-gray-900 mb-2">{currentCat.title}</h2>
-          <p className="text-sm text-gray-600 leading-relaxed">{currentCat.content}</p>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">{currentCat.title}</h2>
+          <p className="text-base text-gray-600 leading-relaxed">{currentCat.content}</p>
         </div>
       )}
 

@@ -267,15 +267,15 @@ export default function Client() {
             <p className="text-sm font-semibold text-gray-700 mb-2">Konumunuzu belirleyin:</p>
             <button onClick={handleGPS} className="w-full flex items-center gap-4 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">📍</span>
-              <div className="text-left"><p className="font-bold">Konumumu otomatik belirle (GPS)</p><p className="text-xs opacity-80">En doğru — gerçek GPS konumunuzu kullanır</p></div>
+              <div className="text-left"><p className="font-bold">Konumumu otomatik belirle (GPS)</p><p className="text-xs text-white">En doğru — gerçek GPS konumunuzu kullanır</p></div>
             </button>
-            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
+            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">🏙️</span>
-              <div className="text-left"><p className="font-bold">Şehir listesinden seç</p><p className="text-xs opacity-80">Türkiye'den 14+, dünyadan 10+ şehir</p></div>
+              <div className="text-left"><p className="font-bold">Şehir listesinden seç</p><p className="text-xs text-white">Türkiye'den 14+, dünyadan 10+ şehir</p></div>
             </button>
-            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
+            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-700 hover:bg-amber-800 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">📐</span>
-              <div className="text-left"><p className="font-bold">Koordinatları elle gir</p><p className="text-xs opacity-80">Enlem, boylam ve saat dilimi</p></div>
+              <div className="text-left"><p className="font-bold">Koordinatları elle gir</p><p className="text-xs text-white">Enlem, boylam ve saat dilimi</p></div>
             </button>
           </div>
         )}
@@ -292,7 +292,7 @@ export default function Client() {
               ))}
             </select>
             <div className="flex gap-3">
-              <button onClick={handleCity} disabled={!selectedCity} className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Vakitleri Göster</button>
+              <button onClick={handleCity} disabled={!selectedCity} className="flex-1 bg-green-700 hover:bg-green-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Vakitleri Göster</button>
               <button onClick={reset} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors">Geri</button>
             </div>
           </div>
@@ -304,7 +304,7 @@ export default function Client() {
             <div><label className="block text-sm font-semibold text-gray-700 mb-2">Boylam:</label><input type="number" step="any" value={manualLng} onChange={(e) => setManualLng(e.target.value)} placeholder="Örn: 28.9784" className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none" /></div>
             <div><label className="block text-sm font-semibold text-gray-700 mb-2">Saat Dilimi (UTC):</label><input type="number" step="any" value={manualTz} onChange={(e) => setManualTz(e.target.value)} placeholder="Örn: 3 (Türkiye)" className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none" /></div>
             <div className="flex gap-3">
-              <button onClick={handleManual} disabled={!manualLat || !manualLng || !manualTz} className="flex-1 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Hesapla</button>
+              <button onClick={handleManual} disabled={!manualLat || !manualLng || !manualTz} className="flex-1 bg-amber-700 hover:bg-amber-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Hesapla</button>
               <button onClick={reset} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors">Geri</button>
             </div>
           </div>

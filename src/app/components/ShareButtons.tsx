@@ -29,10 +29,10 @@ export default function ShareButtons({ title, url, lang = "ar" }: ShareButtonsPr
     return (
       <div className="mt-8 mb-6">
         <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-          <h3 className="font-bold text-gray-900 mb-4 text-lg">
+          <h2 className="font-bold text-gray-900 mb-4 text-xl">
             {lang === "ar" ? "🔗 شارك الأداة" : lang === "id" ? "🔗 Bagikan alat ini" : "🔗 Share this tool"}
-          </h3>
-          <p className="text-sm text-gray-400">
+          </h2>
+          <p className="text-sm text-gray-500">
             {lang === "ar"
               ? "شارك الأداة مع أصحابك — كل الأداة مجانية ومتاحة بدون تسجيل"
               : lang === "id"
@@ -49,31 +49,31 @@ export default function ShareButtons({ title, url, lang = "ar" }: ShareButtonsPr
       name: lang === "ar" ? "واتساب" : lang === "id" ? "WhatsApp" : "WhatsApp",
       icon: "💬",
       href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
-      color: "bg-green-500 hover:bg-green-600",
+      bg: "#0F7A6C",
     },
     {
       name: "X",
       icon: "🐦",
       href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
-      color: "bg-black hover:bg-gray-800",
+      bg: "#000000",
     },
     {
       name: lang === "ar" ? "فيسبوك" : lang === "id" ? "Facebook" : "Facebook",
       icon: "📘",
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-      color: "bg-blue-600 hover:bg-blue-700",
+      bg: "#0F5FC0",
     },
     {
       name: "Telegram",
       icon: "✈️",
       href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
-      color: "bg-blue-500 hover:bg-blue-600",
+      bg: "#1878A8",
     },
     {
       name: lang === "ar" ? "لينكد إن" : lang === "id" ? "LinkedIn" : "LinkedIn",
       icon: "💼",
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-      color: "bg-blue-700 hover:bg-blue-800",
+      bg: "#0A66C2",
     },
   ];
 
@@ -86,9 +86,9 @@ export default function ShareButtons({ title, url, lang = "ar" }: ShareButtonsPr
   return (
     <div className="mt-8 mb-6">
       <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-        <h3 className="font-bold text-gray-900 mb-4 text-lg">
+        <h2 className="font-bold text-gray-900 mb-4 text-xl">
           {lang === "ar" ? "🔗 شارك الأداة" : lang === "id" ? "🔗 Bagikan alat ini" : "🔗 Share this tool"}
-        </h3>
+        </h2>
         <div className="flex flex-wrap gap-3">
           {shareLinks.map((link) => (
             <a
@@ -96,7 +96,8 @@ export default function ShareButtons({ title, url, lang = "ar" }: ShareButtonsPr
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 ${link.color} text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all`}
+              style={{ backgroundColor: link.bg, color: "#fff" }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all hover:opacity-90"
             >
               <span>{link.icon}</span>
               <span>{link.name}</span>
@@ -112,11 +113,12 @@ export default function ShareButtons({ title, url, lang = "ar" }: ShareButtonsPr
         </div>
         {/* Direct link field */}
         <div className="mt-4">
-          <label className="text-xs text-gray-400 font-medium block mb-1">
+          <label htmlFor="share-direct-link" className="text-xs text-gray-500 font-medium block mb-1">
             {lang === "ar" ? "الرابط المباشر:" : lang === "id" ? "Tautan langsung:" : "Direct link:"}
           </label>
           <div className="flex gap-2">
             <input
+              id="share-direct-link"
               type="text"
               readOnly
               value={fullUrl}
@@ -131,7 +133,7 @@ export default function ShareButtons({ title, url, lang = "ar" }: ShareButtonsPr
             </button>
           </div>
         </div>
-        <p className="text-xs text-gray-400 mt-3">
+        <p className="text-sm text-gray-500 mt-3">
           {lang === "ar"
             ? "شارك الأداة مع أصحابك — كل الأداة مجانية ومتاحة بدون تسجيل"
             : lang === "id"

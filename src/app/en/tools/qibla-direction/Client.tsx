@@ -496,29 +496,29 @@ export default function Client() {
               <span className="text-2xl">📍</span>
               <div>
                 <p className="font-bold">Auto-detect my location (GPS)</p>
-                <p className="text-xs opacity-80">Most accurate — uses your real GPS position</p>
+                <p className="text-xs text-white">Most accurate — uses your real GPS position</p>
               </div>
             </button>
 
             <button
               onClick={() => setMode("city")}
-              className="w-full flex items-center gap-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-left"
+              className="w-full flex items-center gap-4 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl transition-colors text-left"
             >
               <span className="text-2xl">🏙️</span>
               <div>
                 <p className="font-bold">Select city from list</p>
-                <p className="text-xs opacity-80">Over 60 cities in 35+ countries</p>
+                <p className="text-xs text-white">Over 60 cities in 35+ countries</p>
               </div>
             </button>
 
             <button
               onClick={() => setMode("manual")}
-              className="w-full flex items-center gap-4 bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-left"
+              className="w-full flex items-center gap-4 bg-amber-700 hover:bg-amber-800 text-white font-bold px-6 py-4 rounded-xl transition-colors text-left"
             >
               <span className="text-2xl">📐</span>
               <div>
                 <p className="font-bold">Enter coordinates manually</p>
-                <p className="text-xs opacity-80">Type latitude and longitude yourself</p>
+                <p className="text-xs text-white">Type latitude and longitude yourself</p>
               </div>
             </button>
           </div>
@@ -561,7 +561,7 @@ export default function Client() {
               <button
                 onClick={handleCitySelect}
                 disabled={!selectedCity}
-                className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors"
+                className="flex-1 bg-green-700 hover:bg-green-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors"
               >
                 Find Qibla Direction
               </button>
@@ -602,7 +602,7 @@ export default function Client() {
               <button
                 onClick={handleManual}
                 disabled={!manualLat || !manualLng}
-                className="flex-1 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors"
+                className="flex-1 bg-amber-700 hover:bg-amber-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors"
               >
                 Calculate Qibla
               </button>

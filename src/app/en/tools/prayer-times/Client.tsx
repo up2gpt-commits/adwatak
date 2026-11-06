@@ -242,8 +242,8 @@ export default function Client() {
         <p className="text-sm text-gray-500 mb-6">Accurate prayer times for your location — local calculation with countdown to next prayer</p>
 
         <div className="mb-4">
-          <label className="block text-sm font-semibold text-gray-700 mb-2">Calculation Method:</label>
-          <select value={method} onChange={(e) => setMethod(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+          <label htmlFor="prayer-method" className="block text-sm font-semibold text-gray-700 mb-2">Calculation Method:</label>
+          <select id="prayer-method" value={method} onChange={(e) => setMethod(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
             {Object.entries(METHODS).map(([k, v]) => <option key={k} value={k}>{v.en}</option>)}
           </select>
         </div>
@@ -294,23 +294,23 @@ export default function Client() {
             <p className="text-sm font-semibold text-gray-700 mb-2">Set your location:</p>
             <button onClick={handleGPS} className="w-full flex items-center gap-4 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">📍</span>
-              <div className="text-left"><p className="font-bold">Auto-detect my location (GPS)</p><p className="text-xs opacity-80">Most accurate — uses your real GPS position</p></div>
+              <div className="text-left"><p className="font-bold">Auto-detect my location (GPS)</p><p className="text-xs text-white">Most accurate — uses your real GPS position</p></div>
             </button>
-            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
+            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">🏙️</span>
-              <div className="text-left"><p className="font-bold">Select city from list</p><p className="text-xs opacity-80">60+ cities in 35+ countries</p></div>
+              <div className="text-left"><p className="font-bold">Select city from list</p><p className="text-xs text-white">60+ cities in 35+ countries</p></div>
             </button>
-            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
+            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-700 hover:bg-amber-800 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">📐</span>
-              <div className="text-left"><p className="font-bold">Enter coordinates manually</p><p className="text-xs opacity-80">Type latitude, longitude, and timezone</p></div>
+              <div className="text-left"><p className="font-bold">Enter coordinates manually</p><p className="text-xs text-white">Type latitude, longitude, and timezone</p></div>
             </button>
           </div>
         )}
 
         {mode === "city" && (
           <div className="space-y-4">
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Select a city:</label>
-            <select value={selectedCity} onChange={(e) => setSelectedCity(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-green-500 outline-none">
+            <label htmlFor="prayer-city" className="block text-sm font-semibold text-gray-700 mb-2">Select a city:</label>
+            <select id="prayer-city" value={selectedCity} onChange={(e) => setSelectedCity(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-green-500 outline-none">
               <option value="">Choose a city...</option>
               {Object.entries(CITY_GROUPS).map(([group, cities]) => (
                 <optgroup key={group} label={group}>
@@ -319,7 +319,7 @@ export default function Client() {
               ))}
             </select>
             <div className="flex gap-3">
-              <button onClick={handleCity} disabled={!selectedCity} className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Show Prayer Times</button>
+              <button onClick={handleCity} disabled={!selectedCity} className="flex-1 bg-green-700 hover:bg-green-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Show Prayer Times</button>
               <button onClick={reset} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors">Back</button>
             </div>
           </div>
@@ -331,7 +331,7 @@ export default function Client() {
             <div><label className="block text-sm font-semibold text-gray-700 mb-2">Longitude:</label><input type="number" step="any" value={manualLng} onChange={(e) => setManualLng(e.target.value)} placeholder="e.g. 31.2357" className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none" /></div>
             <div><label className="block text-sm font-semibold text-gray-700 mb-2">Timezone (UTC):</label><input type="number" step="any" value={manualTz} onChange={(e) => setManualTz(e.target.value)} placeholder="e.g. 3 (Saudi), 2 (Egypt)" className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none" /></div>
             <div className="flex gap-3">
-              <button onClick={handleManual} disabled={!manualLat || !manualLng || !manualTz} className="flex-1 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Calculate</button>
+              <button onClick={handleManual} disabled={!manualLat || !manualLng || !manualTz} className="flex-1 bg-amber-700 hover:bg-amber-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Calculate</button>
               <button onClick={reset} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors">Back</button>
             </div>
           </div>

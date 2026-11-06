@@ -169,7 +169,7 @@ export default function Client() {
               <div className="mt-4 text-center">
                 <img src={compressedUrl} alt="Compressed" className="max-h-64 mx-auto rounded-xl border border-green-200 mb-2" />
                 <a href={compressedUrl} download={`compressed.${format}`}
-                  className="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-xl transition-all">
+                  className="inline-block bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-6 rounded-xl transition-all">
                   📥 تحميل
                 </a>
               </div>

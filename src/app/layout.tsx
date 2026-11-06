@@ -4,6 +4,7 @@ import "./globals.css";
 import { Cairo } from "next/font/google";
 import StructuredData, { orgSchema, websiteSchema } from "./components/StructuredData";
 import DynamicHtmlLang from "./components/DynamicHtmlLang";
+import FormA11y from "./components/FormA11y";
 
 const arabic = Cairo({
   subsets: ["arabic"],
@@ -86,7 +87,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const dir = lang === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={lang} dir={dir}>
+    <html lang={lang} dir={dir} className={arabic.variable}>
       <head>
         {/* Google Search Console */}
         <meta name="google-site-verification" content="C-FZDgjuzgQ5tk9t5-xzMFWsYz9eAMW4rKRLvVvjkOk" />
@@ -121,6 +122,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <DynamicHtmlLang />
+        <FormA11y />
         <StructuredData data={orgSchema("https://adwatak.cloud", lang as "ar" | "en" | "tr" | "id" | "fr")} />
         <StructuredData data={websiteSchema(lang as "ar" | "en" | "tr" | "id" | "fr")} />
         {children}

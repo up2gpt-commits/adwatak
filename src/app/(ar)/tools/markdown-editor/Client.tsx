@@ -121,10 +121,10 @@ export default function Client() {
           <button onClick={copyHTML} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl text-sm transition-all">
             {copied ? "✅ نُسخ!" : "📋 نسخ HTML"}
           </button>
-          <button onClick={() => download("md", input)} className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-xl text-sm transition-all">
+          <button onClick={() => download("md", input)} className="bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-xl text-sm transition-all">
             📥 تحميل .md
           </button>
-          <button onClick={() => download("html", renderMarkdown(input))} className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-xl text-sm transition-all">
+          <button onClick={() => download("html", renderMarkdown(input))} className="bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-xl text-sm transition-all">
             📥 تحميل .html
           </button>
         </div>

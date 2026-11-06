@@ -219,7 +219,7 @@ export default function Client() {
 
       <header className="mb-6">
         <h1 className="text-2xl font-extrabold mb-1">📈 سعر الذهب والعملات اليوم</h1>
-        <p className="text-sm text-[#8B7355]">
+        <p className="text-sm text-[#6B5A45]">
           أسعار حية للذهب بالدولار والريال والجنيه، وجدول أسعار العملات العربية والأجنبية — تحديث تلقائي.
         </p>
       </header>
@@ -236,8 +236,8 @@ export default function Client() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2 rounded-full text-sm font-semibold cursor-pointer border-none whitespace-nowrap ${
               activeTab === tab.id
-                ? "bg-[#C8954A] text-white"
-                : "bg-gray-100 text-[#8B7355] hover:bg-[#E8DCC7]"
+                ? "bg-[#C8954A] text-[#083B2E]"
+                : "bg-gray-100 text-[#6B5A45] hover:bg-[#E8DCC7]"
             }`}
           >
             {tab.label}
@@ -254,13 +254,13 @@ export default function Client() {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-4 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">عيار 21 / جرام (جنيه)</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">عيار 21 / جرام (جنيه)</div>
                   <div className="text-xl font-extrabold text-[#3D2B1F]" dir="ltr">
                     {fmt(gram21, 0)} ج.م
                   </div>
                 </div>
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-4 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">الأونصة (دولار)</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">الأونصة (دولار)</div>
                   <div className="text-xl font-extrabold text-[#3D2B1F]" dir="ltr">
                     ${fmt(gold.priceUsdPerOz, 2)}
                   </div>
@@ -289,7 +289,7 @@ export default function Client() {
                     {gold.karatPrices.map((k) => (
                       <tr key={k.karat} className="border-b border-[#E8DCC7]">
                         <td className="py-2 font-bold text-right">{k.karat}K</td>
-                        <td className="py-2 text-[#8B7355] text-right">
+                        <td className="py-2 text-[#6B5A45] text-right">
                           {k.karat === 24 ? "99.9%" : k.karat === 22 ? "91.7%" : k.karat === 21 ? "87.5%" : "75%"}
                         </td>
                         <td className="py-2 text-left font-mono" dir="ltr">${fmt(k.usd)}</td>
@@ -322,7 +322,7 @@ export default function Client() {
             <div className="text-center py-10 text-[#A09080] text-sm">جاري تحميل أسعار العملات...</div>
           ) : fx ? (
             <>
-              <p className="text-xs text-[#8B7355] mb-3">
+              <p className="text-xs text-[#6B5A45] mb-3">
                 الأرقام تعني: كم وحدة من العملة تساوي <strong>1 دولار أمريكي</strong> · تاريخ البيانات{" "}
                 <span dir="ltr">{fx.date}</span>
               </p>
@@ -341,7 +341,7 @@ export default function Client() {
                         <td className="py-2 font-bold text-right">
                           {CURRENCY_META[r.code]?.nameAr || r.code.toUpperCase()}
                         </td>
-                        <td className="py-2 text-[#8B7355] text-right">
+                        <td className="py-2 text-[#6B5A45] text-right">
                           {CURRENCY_META[r.code]?.symbol || "—"}
                         </td>
                         <td className="py-2 text-left font-mono" dir="ltr">
@@ -354,7 +354,7 @@ export default function Client() {
               </div>
               <p className="text-xs text-[#A09080] mt-4">
                 يُحدَّث تلقائياً كل دقيقتين · لديك مبلغ بعملة أخرى؟ استخدم{" "}
-                <a href="/tools/currency-converter" className="text-[#C8954A] font-semibold">
+                <a href="/tools/currency-converter" className="text-[#8B5E1F] font-semibold">
                   محوّل العملات
                 </a>{" "}
                 للتحويل بين أي عملتين.
@@ -377,15 +377,15 @@ export default function Client() {
             <>
               <div className="grid grid-cols-3 gap-3 mb-5">
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-3 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">أعلى سعر</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">أعلى سعر</div>
                   <div className="text-base font-extrabold text-[#3D2B1F]" dir="ltr">{fmt(bestRate, 0)}</div>
                 </div>
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-3 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">أدنى سعر</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">أدنى سعر</div>
                   <div className="text-base font-extrabold text-[#3D2B1F]" dir="ltr">{fmt(worstRate, 0)}</div>
                 </div>
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-3 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">عدد الأيام</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">عدد الأيام</div>
                   <div className="text-base font-extrabold text-[#3D2B1F]" dir="ltr">{history.length}</div>
                 </div>
               </div>

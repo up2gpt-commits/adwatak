@@ -199,7 +199,7 @@ export default function Client() {
 
       <header className="mb-6">
         <h1 className="text-2xl font-extrabold mb-1">📈 Gold &amp; Currency Prices Today</h1>
-        <p className="text-sm text-[#8B7355]">
+        <p className="text-sm text-[#6B5A45]">
           Live gold prices in USD, SAR and EGP, plus a table of Arab and world currency rates — refreshed automatically.
         </p>
       </header>
@@ -215,8 +215,8 @@ export default function Client() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2 rounded-full text-sm font-semibold cursor-pointer border-none whitespace-nowrap ${
               activeTab === tab.id
-                ? "bg-[#C8954A] text-white"
-                : "bg-gray-100 text-[#8B7355] hover:bg-[#E8DCC7]"
+                ? "bg-[#C8954A] text-[#083B2E]"
+                : "bg-gray-100 text-[#6B5A45] hover:bg-[#E8DCC7]"
             }`}
           >
             {tab.label}
@@ -232,11 +232,11 @@ export default function Client() {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-4 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">21K per gram (EGP)</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">21K per gram (EGP)</div>
                   <div className="text-xl font-extrabold text-[#3D2B1F]" dir="ltr">{fmt(gram21, 0)}</div>
                 </div>
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-4 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">Ounce (USD)</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">Ounce (USD)</div>
                   <div className="text-xl font-extrabold text-[#3D2B1F]" dir="ltr">${fmt(gold.priceUsdPerOz, 2)}</div>
                 </div>
                 <div className="rounded-xl border border-[#A5D6A7] bg-[#E8F5E9] p-4 text-center">
@@ -261,7 +261,7 @@ export default function Client() {
                     {gold.karatPrices.map((k) => (
                       <tr key={k.karat} className="border-b border-[#E8DCC7]">
                         <td className="py-2 font-bold">{k.karat}K</td>
-                        <td className="py-2 text-[#8B7355]">
+                        <td className="py-2 text-[#6B5A45]">
                           {k.karat === 24 ? "99.9%" : k.karat === 22 ? "91.7%" : k.karat === 21 ? "87.5%" : "75%"}
                         </td>
                         <td className="py-2 text-right font-mono" dir="ltr">${fmt(k.usd)}</td>
@@ -292,7 +292,7 @@ export default function Client() {
             <div className="text-center py-10 text-[#A09080] text-sm">Loading exchange rates...</div>
           ) : fx ? (
             <>
-              <p className="text-xs text-[#8B7355] mb-3">
+              <p className="text-xs text-[#6B5A45] mb-3">
                 Each figure is how many units of that currency equal <strong>1 US Dollar</strong> · data date{" "}
                 <span dir="ltr">{fx.date}</span>
               </p>
@@ -309,7 +309,7 @@ export default function Client() {
                     {fx.rates.map((r) => (
                       <tr key={r.code} className="border-b border-[#E8DCC7]">
                         <td className="py-2 font-bold">{CURRENCY_META[r.code]?.name || r.code.toUpperCase()}</td>
-                        <td className="py-2 text-[#8B7355]">{CURRENCY_META[r.code]?.symbol || "—"}</td>
+                        <td className="py-2 text-[#6B5A45]">{CURRENCY_META[r.code]?.symbol || "—"}</td>
                         <td className="py-2 text-right font-mono" dir="ltr">{fmt(r.rate, r.rate > 100 ? 2 : 4)}</td>
                       </tr>
                     ))}
@@ -318,7 +318,7 @@ export default function Client() {
               </div>
               <p className="text-xs text-[#A09080] mt-4">
                 Auto-refreshed every two minutes · Need a specific amount? Use the{" "}
-                <a href="/en/tools/currency-converter" className="text-[#C8954A] font-semibold">
+                <a href="/en/tools/currency-converter" className="text-[#8B5E1F] font-semibold">
                   currency converter
                 </a>{" "}
                 to convert between any two currencies.
@@ -340,15 +340,15 @@ export default function Client() {
             <>
               <div className="grid grid-cols-3 gap-3 mb-5">
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-3 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">Highest</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">Highest</div>
                   <div className="text-base font-extrabold text-[#3D2B1F]" dir="ltr">{fmt(bestRate, 0)}</div>
                 </div>
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-3 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">Lowest</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">Lowest</div>
                   <div className="text-base font-extrabold text-[#3D2B1F]" dir="ltr">{fmt(worstRate, 0)}</div>
                 </div>
                 <div className="rounded-xl border border-[#D4C5A9] bg-[#F5EDE0] p-3 text-center">
-                  <div className="text-xs text-[#8B7355] mb-1">Days</div>
+                  <div className="text-xs text-[#6B5A45] mb-1">Days</div>
                   <div className="text-base font-extrabold text-[#3D2B1F]" dir="ltr">{history.length}</div>
                 </div>
               </div>

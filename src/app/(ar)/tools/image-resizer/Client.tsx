@@ -143,7 +143,7 @@ export default function Client() {
                   <p className="text-xs text-gray-500 mb-2">النتيجة: {width}×{height}</p>
                   <img src={resultUrl} alt="Resized" className="w-full rounded-xl border border-green-200" />
                   <a href={resultUrl} download={`resized.${format}`}
-                    className="mt-2 inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-xl text-sm transition-all">
+                    className="mt-2 inline-block bg-green-700 hover:bg-green-800 text-white font-bold py-2 px-4 rounded-xl text-sm transition-all">
                     📥 تحميل
                   </a>
                 </div>

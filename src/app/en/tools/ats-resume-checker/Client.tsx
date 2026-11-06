@@ -218,7 +218,7 @@ export default function Client() {
       <button
         onClick={analyze}
         disabled={analyzing || !resumeText.trim() || !jdText.trim()}
-        className="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold p-3.5 rounded-xl border-none text-lg cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold p-3.5 rounded-xl border-none text-lg cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {analyzing ? "⏳ Analyzing..." : "🔍 Analyze Match"}
       </button>

@@ -115,14 +115,13 @@ export default async function EnLayout({ children }: { children: React.ReactNode
             {/* Categories */}
             <div className="footer">
               <h3>Categories</h3>
-              <a href="/#financial">💰 Financial Calculators</a>
-              <a href="/#islamic">🕌 Islamic Tools</a>
-              <a href="/#text">📝 Text Tools</a>
-              <a href="/#image">🖼️ Image Tools</a>
-              <a href="/#pdf">📄 PDF Tools</a>
-              <a href="/#converters">🔄 Converters</a>
-              <a href="/#generators">⚡ Generators</a>
-              <a href="/#dev">💻 Dev Tools</a>
+              <a href="/en/category/calculators">💰 Financial Calculators</a>
+              <a href="/en/category/islamic">🕌 Islamic Tools</a>
+              <a href="/en/category/text">📝 Text Tools</a>
+              <a href="/en/category/converters">🔄 Converters</a>
+              <a href="/en/category/generators">⚡ Generators</a>
+              <a href="/en/category/dev">💻 Dev Tools</a>
+              <a href="/en/category/daily">🌟 Daily Tools</a>
             </div>
 
             {/* Pages */}

@@ -74,14 +74,13 @@ export default function ArabicLayout({ children }: { children: React.ReactNode }
             {/* Categories */}
             <div className="footer">
               <h3>الأقسام</h3>
-              <a href="/#financial">💰 حاسبات مالية</a>
-              <a href="/#islamic">🕌 الأدوات الإسلامية</a>
-              <a href="/#text">📝 أدوات نصية</a>
-              <a href="/#image">🖼️ أدوات الصور</a>
-              <a href="/#pdf">📄 أدوات PDF</a>
-              <a href="/#converters">🔄 محولات</a>
-              <a href="/#generators">⚡ مولدات</a>
-              <a href="/#dev">💻 تطوير ويب</a>
+              <a href="/category/calculators">💰 حاسبات مالية</a>
+              <a href="/category/islamic">🕌 الأدوات الإسلامية</a>
+              <a href="/category/text">📝 أدوات نصية</a>
+              <a href="/category/converters">🔄 محولات</a>
+              <a href="/category/generators">⚡ مولدات</a>
+              <a href="/category/dev">💻 تطوير ويب</a>
+              <a href="/category/daily">🌟 أدوات يومية</a>
             </div>
 
             {/* Pages */}

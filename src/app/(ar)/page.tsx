@@ -5,12 +5,12 @@ import FeaturedTools from "../components/FeaturedTools";
 import AllToolsHeader from "../components/AllToolsHeader";
 
 const visualIcons = [
-  { icon: "🏠", label: "قرض عقاري" },
-  { icon: "💰", label: "تمويل" },
-  { icon: "🧮", label: "تقسيط" },
-  { icon: "🔄", label: "تحويل" },
-  { icon: "🔳", label: "QR كود" },
-  { icon: "🕌", label: "إسلامي" },
+  { icon: "🏠", label: "قرض عقاري", href: "/tools/mortgage-calculator" },
+  { icon: "💰", label: "تمويل", href: "/category/calculators" },
+  { icon: "🧮", label: "تقسيط", href: "/tools/installment-calculator" },
+  { icon: "🔄", label: "تحويل", href: "/category/converters" },
+  { icon: "🔳", label: "QR كود", href: "/tools/qr-generator" },
+  { icon: "🕌", label: "إسلامي", href: "/category/islamic" },
 ];
 
 export default function Home() {
@@ -71,10 +71,10 @@ export default function Home() {
           <div className="hero-visual">
             <div className="hero-icon-grid">
               {visualIcons.map((item, i) => (
-                <div key={i} className="hero-icon-item" style={{ "--i": i } as React.CSSProperties}>
-                  <span className="hi-icon">{item.icon}</span>
+                <a key={i} href={item.href} className="hero-icon-item" aria-label={item.label} style={{ "--i": i } as React.CSSProperties}>
+                  <span className="hi-icon" aria-hidden="true">{item.icon}</span>
                   <span className="hi-label">{item.label}</span>
-                </div>
+                </a>
               ))}
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function Home() {
         <h2 className="text-xl font-extrabold text-gray-900 mb-4">
           🔧 أدواتك — منصة الأدوات العربية الشاملة
         </h2>
-        <div className="text-sm text-gray-600 leading-8">
+        <div className="text-base text-gray-600 leading-8">
           <p className="mb-3">
             أدواتك هي منصة عربية مجانية تجمع 91 أداة في مكان واحد. نوفر حاسبات مالية متقدمة
             (قرض عقاري، قرض شخصي، تقسيط، EMI، هامش ربح، ضريبة مضافة)، أدوات إسلامية فريدة

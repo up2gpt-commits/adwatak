@@ -392,8 +392,8 @@ export default function Client() {
 
         {/* Method selector */}
         <div className="mb-4">
-          <label className="block text-sm font-semibold text-gray-700 mb-2">طريقة الحساب:</label>
-          <select value={method} onChange={(e) => setMethod(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+          <label htmlFor="prayer-method" className="block text-sm font-semibold text-gray-700 mb-2">طريقة الحساب:</label>
+          <select id="prayer-method" value={method} onChange={(e) => setMethod(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
             {Object.entries(METHODS).map(([k, v]) => <option key={k} value={k}>{v.ar}</option>)}
           </select>
         </div>
@@ -454,15 +454,15 @@ export default function Client() {
             <p className="text-sm font-semibold text-gray-700 mb-2">حدد موقعك:</p>
             <button onClick={handleGPS} className="w-full flex items-center gap-4 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">📍</span>
-              <div className="text-right"><p className="font-bold">تحديد موقعي تلقائياً (GPS)</p><p className="text-xs opacity-80">الأدق — يستخدم موقعك الحقيقي</p></div>
+              <div className="text-right"><p className="font-bold">تحديد موقعي تلقائياً (GPS)</p><p className="text-xs text-white">الأدق — يستخدم موقعك الحقيقي</p></div>
             </button>
-            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
+            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">🏙️</span>
-              <div className="text-right"><p className="font-bold">اختيار المدينة</p><p className="text-xs opacity-80">أكثر من 60 مدينة</p></div>
+              <div className="text-right"><p className="font-bold">اختيار المدينة</p><p className="text-xs text-white">أكثر من 60 مدينة</p></div>
             </button>
-            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
+            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-700 hover:bg-amber-800 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">📐</span>
-              <div className="text-right"><p className="font-bold">إدخال الإحداثيات يدوياً</p><p className="text-xs opacity-80">خط العرض والطول والمنطقة الزمنية</p></div>
+              <div className="text-right"><p className="font-bold">إدخال الإحداثيات يدوياً</p><p className="text-xs text-white">خط العرض والطول والمنطقة الزمنية</p></div>
             </button>
           </div>
         )}
@@ -470,8 +470,8 @@ export default function Client() {
         {/* City selector */}
         {mode === "city" && (
           <div className="space-y-4">
-            <label className="block text-sm font-semibold text-gray-700 mb-2">اختر المدينة:</label>
-            <select value={selectedCity} onChange={(e) => setSelectedCity(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-green-500 outline-none">
+            <label htmlFor="prayer-city" className="block text-sm font-semibold text-gray-700 mb-2">اختر المدينة:</label>
+            <select id="prayer-city" value={selectedCity} onChange={(e) => setSelectedCity(e.target.value)} className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-green-500 outline-none">
               <option value="">اختر المدينة...</option>
               {Object.entries(CITY_GROUPS).map(([group, cities]) => (
                 <optgroup key={group} label={group}>
@@ -480,7 +480,7 @@ export default function Client() {
               ))}
             </select>
             <div className="flex gap-3">
-              <button onClick={handleCity} disabled={!selectedCity} className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">عرض المواقيت</button>
+              <button onClick={handleCity} disabled={!selectedCity} className="flex-1 bg-green-700 hover:bg-green-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">عرض المواقيت</button>
               <button onClick={reset} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors">رجوع</button>
             </div>
           </div>
@@ -502,7 +502,7 @@ export default function Client() {
               <input type="number" step="any" value={manualTz} onChange={(e) => setManualTz(e.target.value)} placeholder="مثال: 3 (السعودية)، 2 (مصر)" className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
             </div>
             <div className="flex gap-3">
-              <button onClick={handleManual} disabled={!manualLat || !manualLng || !manualTz} className="flex-1 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">حساب المواقيت</button>
+              <button onClick={handleManual} disabled={!manualLat || !manualLng || !manualTz} className="flex-1 bg-amber-700 hover:bg-amber-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">حساب المواقيت</button>
               <button onClick={reset} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors">رجوع</button>
             </div>
           </div>

@@ -105,7 +105,7 @@ export default function Client() {
                   <p className="text-xs font-bold text-gray-700">{res.label}</p>
                   <p className="text-xs text-gray-500 mb-2">{res.quality}</p>
                   <a href={imgSrc} download={`thumbnail-${res.key}.jpg`}
-                    className="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-1.5 px-4 rounded-xl text-xs transition-all">
+                    className="inline-block bg-green-700 hover:bg-green-800 text-white font-bold py-1.5 px-4 rounded-xl text-xs transition-all">
                     📥 تحميل
                   </a>
                 </div>

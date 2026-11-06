@@ -136,7 +136,7 @@ export default function Client() {
         </div>
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6">
-          <h3 className="font-bold text-amber-800 mb-2">{info.title}</h3>
+          <h2 className="font-bold text-amber-800 mb-2">{info.title}</h2>
           <p className="text-sm text-amber-700 leading-relaxed mb-4">{info.description}</p>
           <div className="space-y-2">
             {info.options.map((opt, i) => (
@@ -169,7 +169,7 @@ export default function Client() {
           </div>
         </div>
 
-        <button onClick={handleCalculate} className="w-full bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-lg">
+        <button onClick={handleCalculate} className="w-full bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl transition-colors text-lg">
           ⚖️ احسب الفدية / الكفارة
         </button>
 

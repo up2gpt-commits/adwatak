@@ -491,29 +491,29 @@ export default function Client() {
               <span className="text-2xl">📍</span>
               <div>
                 <p className="font-bold">تحديد موقعي تلقائياً (GPS)</p>
-                <p className="text-xs opacity-80">الأدق — يستخدم موقعك الحقيقي عبر GPS</p>
+                <p className="text-xs text-white">الأدق — يستخدم موقعك الحقيقي عبر GPS</p>
               </div>
             </button>
 
             <button
               onClick={() => setMode("city")}
-              className="w-full flex items-center gap-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-right"
+              className="w-full flex items-center gap-4 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl transition-colors text-right"
             >
               <span className="text-2xl">🏙️</span>
               <div>
                 <p className="font-bold">اختيار المدينة من القائمة</p>
-                <p className="text-xs opacity-80">أكثر من 60 مدينة في 35+ دولة</p>
+                <p className="text-xs text-white">أكثر من 60 مدينة في 35+ دولة</p>
               </div>
             </button>
 
             <button
               onClick={() => setMode("manual")}
-              className="w-full flex items-center gap-4 bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-right"
+              className="w-full flex items-center gap-4 bg-amber-700 hover:bg-amber-800 text-white font-bold px-6 py-4 rounded-xl transition-colors text-right"
             >
               <span className="text-2xl">📐</span>
               <div>
                 <p className="font-bold">إدخال الإحداثيات يدوياً</p>
-                <p className="text-xs opacity-80">أدخل خط العرض وخط الطول بنفسك</p>
+                <p className="text-xs text-white">أدخل خط العرض وخط الطول بنفسك</p>
               </div>
             </button>
           </div>
@@ -556,7 +556,7 @@ export default function Client() {
               <button
                 onClick={handleCitySelect}
                 disabled={!selectedCity}
-                className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors"
+                className="flex-1 bg-green-700 hover:bg-green-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors"
               >
                 تحديد اتجاه القبلة
               </button>
@@ -597,7 +597,7 @@ export default function Client() {
               <button
                 onClick={handleManual}
                 disabled={!manualLat || !manualLng}
-                className="flex-1 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors"
+                className="flex-1 bg-amber-700 hover:bg-amber-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors"
               >
                 حساب اتجاه القبلة
               </button>

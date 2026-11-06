@@ -7,8 +7,8 @@ interface HeaderProps {
 
 // 🌍 Language config — just add a new entry for any future language
 const LANGUAGES = [
-  { code: "ar", label: "عربي", labelEn: "Arabic", flag: "🇸🇦", home: "/", homeLabel: "الرئيسية" },
-  { code: "en", label: "English", labelEn: "English", flag: "🇬🇧", home: "/en", homeLabel: "Home" },
+  { code: "ar", label: "عربي", labelEn: "Arabic", home: "/", homeLabel: "الرئيسية" },
+  { code: "en", label: "English", labelEn: "English", home: "/en", homeLabel: "Home" },
 ];
 
 // Category labels per language (same category keys for all)
@@ -260,9 +260,9 @@ export default function Header({ lang = "ar" }: HeaderProps) {
               onMouseLeave={() => setLangOpen(false)}>
               <button className="lang-btn"
                 onClick={() => setLangOpen(!langOpen)}
-                aria-label="Switch language">
-                {activeLang.flag} <span className="lang-label-desktop">{activeLang.label}</span>
-                <span className="dd-arrow">▾</span>
+                title="Switch language">
+                <span className="lang-globe" aria-hidden="true">🌐</span> <span className="lang-label-desktop">{activeLang.label}</span>
+                <span className="dd-arrow" aria-hidden="true">▾</span>
               </button>
               {langOpen && (
                 <div className="lang-menu">
@@ -270,7 +270,6 @@ export default function Header({ lang = "ar" }: HeaderProps) {
                     <button key={l.code}
                       className={`lang-item ${l.code === activeLang.code ? "active" : ""}`}
                       onClick={() => { setLangOpen(false); switchLang(l.code); }}>
-                      <span className="lang-item-flag">{l.flag}</span>
                       <span className="lang-item-label">{l.label}</span>
                       <span className="lang-item-sublabel">{l.labelEn}</span>
                     </button>
@@ -293,9 +292,9 @@ export default function Header({ lang = "ar" }: HeaderProps) {
             <div className="lang-mobile-wrap">
               <button className="lang-btn-mobile"
                 onClick={() => setLangOpen(!langOpen)}
-                aria-label="Switch language">
-                {activeLang.flag}
-                <span className="dd-arrow">{langOpen ? "▴" : "▾"}</span>
+                title="Switch language">
+                {activeLang.code.toUpperCase()}
+                <span className="dd-arrow" aria-hidden="true">{langOpen ? "▴" : "▾"}</span>
               </button>
               {langOpen && (
                 <div className="lang-menu-mobile">
@@ -303,7 +302,6 @@ export default function Header({ lang = "ar" }: HeaderProps) {
                     <button key={l.code}
                       className={`lang-item ${l.code === activeLang.code ? "active" : ""}`}
                       onClick={() => { setLangOpen(false); switchLang(l.code); }}>
-                      <span className="lang-item-flag">{l.flag}</span>
                       <span className="lang-item-label">{l.label}</span>
                       <span className="lang-item-sublabel">{l.labelEn}</span>
                     </button>

@@ -82,8 +82,8 @@ return (
           { label: "يوم الميلاد", val: day, set: setDay, ph: "1" },
         ].map((f, i) => (
           <div key={i} className="mb-4">
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">{f.label}</label>
-            <input type="number" value={f.val} onChange={(e) => f.set(e.target.value)}
+            <label htmlFor={`age-field-${i}`} className="block text-sm font-semibold text-gray-700 mb-1.5">{f.label}</label>
+            <input id={`age-field-${i}`} type="number" inputMode="numeric" value={f.val} onChange={(e) => f.set(e.target.value)}
               className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder={f.ph} />
           </div>
         ))}
@@ -93,7 +93,7 @@ return (
         </button>
       </div>
       {result && (
-        <div className="grid grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
           <div className="bg-gray-50 rounded-xl p-4 text-center border border-gray-200">
             <p className="text-xs text-gray-500">سنوات</p>
             <p className="text-xl font-extrabold text-gray-900">{result.years} <span className="text-xs">سنة</span></p>

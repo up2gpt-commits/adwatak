@@ -156,11 +156,11 @@ export default function Client() {
 
         {(Object.keys(costs) as (keyof UmrahCosts)[]).map(cat => (
           <div key={cat} className="mb-6">
-            <h3 className="text-base font-bold text-gray-800 mb-3">{categoryLabels[cat]}</h3>
+            <h2 className="text-base font-bold text-gray-800 mb-3">{categoryLabels[cat]}</h2>
             <div className="space-y-2">
               {costs[cat].map((item, idx) => (
                 <div key={idx} className="flex gap-2 items-center">
-                  <input type="text" value={item.label} onChange={e => updateCost(cat, idx, "label", e.target.value)} className="flex-1 border border-gray-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none" />
+                  <input type="text" aria-label={`اسم البند: ${item.label}`} value={item.label} onChange={e => updateCost(cat, idx, "label", e.target.value)} className="flex-1 border border-gray-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none" />
                   <input type="number" min={0} value={item.amount || ""} onChange={e => updateCost(cat, idx, "amount", parseFloat(e.target.value) || 0)} placeholder="0" className="w-32 border border-gray-300 rounded-xl px-3 py-2 text-sm text-right focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none" />
                   {costs[cat].length > 1 && (
                     <button onClick={() => removeCostItem(cat, idx)} className="text-red-500 hover:text-red-700 text-lg px-2">✕</button>
@@ -175,7 +175,7 @@ export default function Client() {
           </div>
         ))}
 
-        <button onClick={handleCalculate} className="w-full bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors text-lg">
+        <button onClick={handleCalculate} className="w-full bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl transition-colors text-lg">
           🕋 احسب تكلفة العمرة
         </button>
 

@@ -330,11 +330,11 @@ export default function Client() {
               <span className="text-2xl">📍</span>
               <div className="text-left"><p className="font-bold">Deteksi lokasi otomatis (GPS)</p><p className="text-xs opacity-80">Paling akurat — menggunakan posisi GPS asli Anda</p></div>
             </button>
-            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
+            <button onClick={() => setMode("city")} className="w-full flex items-center gap-4 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">🏙️</span>
               <div className="text-left"><p className="font-bold">Pilih kota dari daftar</p><p className="text-xs opacity-80">50+ kota di 35+ negara</p></div>
             </button>
-            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-600 hover:bg-amber-700 text-white font-bold px-6 py-4 rounded-xl transition-colors">
+            <button onClick={() => setMode("manual")} className="w-full flex items-center gap-4 bg-amber-700 hover:bg-amber-800 text-white font-bold px-6 py-4 rounded-xl transition-colors">
               <span className="text-2xl">📐</span>
               <div className="text-left"><p className="font-bold">Masukkan koordinat manual</p><p className="text-xs opacity-80">Ketik lintang dan bujur sendiri</p></div>
             </button>
@@ -353,7 +353,7 @@ export default function Client() {
               ))}
             </select>
             <div className="flex gap-3">
-              <button onClick={handleCity} disabled={!selectedCity} className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Temukan Kiblat</button>
+              <button onClick={handleCity} disabled={!selectedCity} className="flex-1 bg-green-700 hover:bg-green-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Temukan Kiblat</button>
               <button onClick={reset} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors">Kembali</button>
             </div>
           </div>
@@ -371,7 +371,7 @@ export default function Client() {
             </div>
             <p className="text-xs text-gray-400">💡 Anda bisa mendapatkan koordinat dari Google Maps dengan klik kanan di lokasi Anda</p>
             <div className="flex gap-3">
-              <button onClick={handleManual} disabled={!manualLat || !manualLng} className="flex-1 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Hitung Kiblat</button>
+              <button onClick={handleManual} disabled={!manualLat || !manualLng} className="flex-1 bg-amber-700 hover:bg-amber-800 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl transition-colors">Hitung Kiblat</button>
               <button onClick={reset} className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-3 rounded-xl transition-colors">Kembali</button>
             </div>
           </div>

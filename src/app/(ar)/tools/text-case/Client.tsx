@@ -62,7 +62,7 @@ return (
         <textarea value={text} onChange={(e) => setText(e.target.value)}
           className="w-full h-[150px] p-4 border-2 border-gray-200 rounded-xl text-base outline-none font-inherit resize-y"
           placeholder="أدخل النص..." />
-        <div className="grid grid-cols-4 gap-2 mt-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
           <button onClick={() => setResult(text.toLowerCase())} className="bg-blue-600 text-white font-semibold p-2.5 rounded-lg border-none cursor-pointer text-sm">صغيرة</button>
           <button onClick={() => setResult(text.toUpperCase())} className="bg-blue-600 text-white font-semibold p-2.5 rounded-lg border-none cursor-pointer text-sm">كبيرة</button>
           <button onClick={() => setResult(text.replace(/\b\w/g, c => c.toUpperCase()))} className="bg-blue-600 text-white font-semibold p-2.5 rounded-lg border-none cursor-pointer text-sm">عنوان</button>

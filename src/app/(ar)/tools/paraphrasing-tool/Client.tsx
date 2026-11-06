@@ -103,7 +103,7 @@ export default function Client() {
             <div className="mt-6 p-6 bg-green-50 border border-green-200 rounded-xl">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-bold text-green-800">النص المعاد صياغته</h3>
-                <button onClick={copyResult} className="text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-lg transition-all">
+                <button onClick={copyResult} className="text-xs bg-green-700 hover:bg-green-800 text-white px-3 py-1 rounded-lg transition-all">
                   {copied ? "✅ نُسخ!" : "📋 نسخ"}
                 </button>
               </div>

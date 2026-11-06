@@ -106,7 +106,7 @@ export default function Client() {
             <div className="flex justify-between items-center mb-2">
               <label className="text-sm font-semibold text-gray-700">البنود</label>
               <button onClick={addItem}
-                className="bg-green-600 hover:bg-green-700 text-white font-bold py-1.5 px-3 rounded-xl text-xs transition-all cursor-pointer border-none">
+                className="bg-green-700 hover:bg-green-800 text-white font-bold py-1.5 px-3 rounded-xl text-xs transition-all cursor-pointer border-none">
                 + إضافة بند
               </button>
             </div>

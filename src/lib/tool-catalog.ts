@@ -259,12 +259,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "ar": {
       "title": "حاسبة الراتب السعودي",
       "desc": "احسب راتبك الصافي مع خصومات GOSI وساند — للسعوديين والمقيمين",
-      "icon": "🇸🇦"
+      "icon": "💵"
     },
     "en": {
       "title": "Saudi Salary Calculator",
       "desc": "Net salary after GOSI and Saned deductions",
-      "icon": "🇸🇦"
+      "icon": "💵"
     }
   },
   {
@@ -273,12 +273,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "ar": {
       "title": "حاسبة الراتب الإماراتي",
       "desc": "احسب راتبك الصافي مع خصم التقاعد وتأمين البطالة — الإمارات",
-      "icon": "🇦🇪"
+      "icon": "💳"
     },
     "en": {
       "title": "UAE Salary Calculator",
       "desc": "Net salary after pension and UI deductions",
-      "icon": "🇦🇪"
+      "icon": "💳"
     }
   },
   {
@@ -1211,7 +1211,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "ar": {
       "title": "مولد Lorem Ipsum (إنجليزي)",
       "desc": "نص لوريم إيبسوم لاتيني للنماذج والتصاميم",
-      "icon": "🇬🇧"
+      "icon": "🔤"
     },
     "en": {
       "title": "English Lorem Ipsum Generator",

@@ -40,8 +40,8 @@ export default function SEOContent({ content, lang, slug }: SEOContentProps) {
     <>
       {deepSections.map((section) => (
         <section key={section.h} className="mt-6 p-7 bg-white rounded-2xl border border-gray-200">
-          <h2 className="text-lg font-bold text-gray-900 mb-4">{section.h}</h2>
-          <div className="text-sm text-gray-600 leading-8">
+          <h2 className="text-xl font-bold text-gray-900 mb-4">{section.h}</h2>
+          <div className="text-base text-gray-600 leading-8">
             {section.p.map((paragraph, i) => (
               <p key={i} className="mb-3.5 last:mb-0">
                 {paragraph}
@@ -52,8 +52,8 @@ export default function SEOContent({ content, lang, slug }: SEOContentProps) {
       ))}
 
       <div className="mt-6 p-7 bg-white rounded-2xl border border-gray-200">
-        <h2 className="text-lg font-bold text-gray-900 mb-4">{title}</h2>
-        <div className="text-sm text-gray-600 leading-8">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">{title}</h2>
+        <div className="text-base text-gray-600 leading-8">
           {content.map((paragraph, i) => (
             <p key={i} className="mb-3.5 last:mb-0">
               {paragraph}
