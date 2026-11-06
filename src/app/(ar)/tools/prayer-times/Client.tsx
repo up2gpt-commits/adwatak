@@ -23,6 +23,9 @@ const METHODS: Record<string, { ar: string; en: string; tr: string; fajrAngle: n
 const CITIES: Record<string, { lat: number; lng: number; ar: string; en: string; tr: string; tz: number }> = {
   "mecca": { lat: 21.4225, lng: 39.8262, ar: "مكة المكرمة", en: "Mecca", tr: "Mekke", tz: 3 },
   "medina": { lat: 24.5247, lng: 39.5692, ar: "المدينة المنورة", en: "Medina", tr: "Medine", tz: 3 },
+  "mina": { lat: 21.4133, lng: 39.8933, ar: "منى", en: "Mina", tr: "Mina", tz: 3 },
+  "arafat": { lat: 21.3549, lng: 39.9841, ar: "عرفات", en: "Arafat", tr: "Arafat", tz: 3 },
+  "muzdalifah": { lat: 21.3833, lng: 39.9333, ar: "مزدلفة", en: "Muzdalifah", tr: "Müzdelife", tz: 3 },
   "riyadh": { lat: 24.7136, lng: 46.6753, ar: "الرياض", en: "Riyadh", tr: "Riyad", tz: 3 },
   "jeddah": { lat: 21.5433, lng: 39.1728, ar: "جدة", en: "Jeddah", tr: "Cidde", tz: 3 },
   "dammam": { lat: 26.4207, lng: 50.0888, ar: "الدمام", en: "Dammam", tr: "Dammam", tz: 3 },
@@ -94,6 +97,7 @@ const CITIES: Record<string, { lat: number; lng: number; ar: string; en: string;
 
 const CITY_GROUPS: Record<string, string[]> = {
   "السعودية": ["mecca", "medina", "riyadh", "jeddah", "dammam", "abha", "tabuk"],
+  "المشاعر المقدسة": ["mina", "arafat", "muzdalifah"],
   "مصر": ["cairo", "alexandria", "giza", "luxor", "aswan"],
   "الإمارات": ["dubai", "abudhabi", "sharjah"],
   "الخليج": ["doha", "kuwait", "manama", "muscat"],
@@ -332,6 +336,12 @@ export default function Client() {
     setMode("result");
     setCountdown(getNextPrayer(t, new Date()));
   }, [method]);
+
+  useEffect(() => {
+    const cityKey = new URLSearchParams(window.location.search).get("city");
+    const city = cityKey ? CITIES[cityKey] : undefined;
+    if (city) calcAndShow(city.lat, city.lng, city.tz, city.ar);
+  }, [calcAndShow]);
 
   const handleGPS = () => {
     if (!navigator.geolocation) { setErrorMsg("متصفحك لا يدعم تحديد الموقع"); setMode("error"); return; }

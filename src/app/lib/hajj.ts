@@ -419,6 +419,100 @@ export const HADI_ANIMALS: HadiAnimal[] = [
   },
 ];
 
+export type HajjPackingCategory = {
+  key: string;
+  ar: string;
+  en: string;
+  icon: string;
+  items: { ar: string; en: string }[];
+};
+
+export const HAJJ_PACKING: HajjPackingCategory[] = [
+  {
+    key: "documents",
+    ar: "المستندات",
+    en: "Documents",
+    icon: "🪪",
+    items: [
+      { ar: "جواز سفر ساري المدة", en: "Valid passport" },
+      { ar: "التأشيرة أو تصريح الحج", en: "Hajj visa or permit" },
+      { ar: "صور شخصية احتياطية", en: "Spare personal photos" },
+      { ar: "تأمين السفر", en: "Travel insurance" },
+      { ar: "تذاكر الطيران وحجز الفندق", en: "Flight tickets and hotel booking" },
+      { ar: "نسخ رقمية من المستندات", en: "Digital copies of documents" },
+      { ar: "بطاقة هوية وأرقام الطوارئ", en: "ID card and emergency numbers" },
+    ],
+  },
+  {
+    key: "ihram",
+    ar: "الإحرام والملابس",
+    en: "Ihram and clothing",
+    icon: "🧵",
+    items: [
+      { ar: "إزار ورداء للإحرام (للرجال)", en: "Ihram garments (men)" },
+      { ar: "ملابس محتشمة ومريحة", en: "Modest, comfortable clothes" },
+      { ar: "حذاء مريح للمشي", en: "Comfortable walking shoes" },
+      { ar: "جوارب إضافية", en: "Extra socks" },
+      { ar: "ملابس نوم خفيفة", en: "Light sleepwear" },
+      { ar: "حقيبة صغيرة للأغراض الشخصية", en: "Small personal bag" },
+    ],
+  },
+  {
+    key: "health",
+    ar: "الصحة والنظافة",
+    en: "Health and hygiene",
+    icon: "🩺",
+    items: [
+      { ar: "الأدوية الشخصية بوصفة", en: "Personal medicines with prescription" },
+      { ar: "مسكن للصداع وآلام العضلات", en: "Pain relief for headaches and muscles" },
+      { ar: "ضمادات ومطهر", en: "Bandages and antiseptic" },
+      { ar: "واقي شمس ومرطب", en: "Sunscreen and moisturiser" },
+      { ar: "كمامات ومناديل ومعقم", en: "Masks, tissues, and sanitiser" },
+      { ar: "فرشاة ومعجون وملحقات النظافة", en: "Toothbrush, toothpaste, and toiletries" },
+      { ar: "زجاجة ماء قابلة لإعادة الاستخدام", en: "Reusable water bottle" },
+    ],
+  },
+  {
+    key: "money",
+    ar: "المال والاتصالات",
+    en: "Money and communication",
+    icon: "💳",
+    items: [
+      { ar: "نقد احتياطي وبطاقة بنكية", en: "Cash reserve and bank card" },
+      { ar: "هاتف وشاحن", en: "Phone and charger" },
+      { ar: "باور بانك", en: "Power bank" },
+      { ar: "شريحة أو باقة بيانات محلية", en: "Local SIM or data plan" },
+      { ar: "أرقام المجموعة والفندق محفوظة", en: "Group and hotel numbers saved" },
+    ],
+  },
+  {
+    key: "worship",
+    ar: "للعبادة",
+    en: "For worship",
+    icon: "📖",
+    items: [
+      { ar: "مصحف صغير أو تطبيق قرآن", en: "Pocket Quran or Quran app" },
+      { ar: "كتيب أدعية وأذكار", en: "Supplication booklet" },
+      { ar: "مسبحة أو عداد تسبيح", en: "Tasbeeh beads or counter" },
+      { ar: "سجادة صلاة خفيفة (اختياري)", en: "Light prayer mat (optional)" },
+    ],
+  },
+  {
+    key: "misc",
+    ar: "متفرقات",
+    en: "Miscellaneous",
+    icon: "🎒",
+    items: [
+      { ar: "حقيبة ظهر صغيرة", en: "Small backpack" },
+      { ar: "أكياس بلاستيكية للتنظيم", en: "Plastic bags for organisation" },
+      { ar: "مظلة شمسية خفيفة", en: "Light sun umbrella" },
+      { ar: "وجبات خفيفة", en: "Light snacks" },
+      { ar: "أقفال صغيرة للحقيبة", en: "Small luggage locks" },
+      { ar: "ملاحظات طبية أو حساسية", en: "Medical notes or allergies" },
+    ],
+  },
+];
+
 export function formatHajjMoney(
   amount: number,
   currency: string,

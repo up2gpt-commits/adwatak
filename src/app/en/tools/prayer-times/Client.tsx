@@ -19,6 +19,9 @@ const METHODS: Record<string, { en: string; fajrAngle: number; ishaAngle: number
 };
 
 const CITIES: Record<string, { lat: number; lng: number; en: string; tz: number }> = {
+  "mina": { lat: 21.4133, lng: 39.8933, en: "Mina", tz: 3 },
+  "arafat": { lat: 21.3549, lng: 39.9841, en: "Arafat", tz: 3 },
+  "muzdalifah": { lat: 21.3833, lng: 39.9333, en: "Muzdalifah", tz: 3 },
   "mecca": { lat: 21.4225, lng: 39.8262, en: "Mecca", tz: 3 },
   "medina": { lat: 24.5247, lng: 39.5692, en: "Medina", tz: 3 },
   "riyadh": { lat: 24.7136, lng: 46.6753, en: "Riyadh", tz: 3 },
@@ -70,6 +73,7 @@ const CITIES: Record<string, { lat: number; lng: number; en: string; tz: number 
 
 const CITY_GROUPS: Record<string, string[]> = {
   "Saudi Arabia": ["mecca", "medina", "riyadh", "jeddah", "dammam"],
+  "Holy Sites": ["mina", "arafat", "muzdalifah"],
   "Egypt": ["cairo", "alexandria"],
   "Gulf": ["dubai", "abudhabi", "doha", "kuwait", "manama", "muscat"],
   "Levant & Iraq": ["baghdad", "amman", "beirut", "damascus", "jerusalem"],
@@ -191,6 +195,12 @@ export default function Client() {
     setMode("result");
     setCountdown(getNextPrayer(calcPrayerTimes(lat, lng, tz, method, today), new Date()));
   }, [method]);
+
+  useEffect(() => {
+    const cityKey = new URLSearchParams(window.location.search).get("city");
+    const city = cityKey ? CITIES[cityKey] : undefined;
+    if (city) calcAndShow(city.lat, city.lng, city.tz, city.en);
+  }, [calcAndShow]);
 
   const handleGPS = () => {
     if (!navigator.geolocation) { setErrorMsg("Your browser doesn't support geolocation"); setMode("error"); return; }
