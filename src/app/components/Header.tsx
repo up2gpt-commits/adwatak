@@ -152,6 +152,31 @@ export default function Header({ lang = "ar" }: HeaderProps) {
     }
   }, []);
 
+  // Close open menus when clicking outside. We intentionally do not open the
+  // language/category menus on hover: hover + click toggling made a single
+  // click close the menu the user was trying to use.
+  useEffect(() => {
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+      if (!target.closest(".lang-wrap") && !target.closest(".lang-mobile-wrap")) {
+        setLangOpen(false);
+      }
+      if (!target.closest(".dd-desktop") && !target.closest(".dd-mobile-wrap")) {
+        setDdOpen(false);
+      }
+      if (!target.closest(".hamburger") && !target.closest(".mobile-menu")) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+    };
+  }, []);
+
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
@@ -227,11 +252,9 @@ export default function Header({ lang = "ar" }: HeaderProps) {
             ))}
 
             {/* Categories dropdown */}
-            <div className="dd-desktop"
-              onMouseEnter={() => setDdOpen(true)}
-              onMouseLeave={() => setDdOpen(false)}>
-              <button className="dd-btn" onClick={() => setDdOpen(!ddOpen)}
-                aria-label={ddLabel}>
+            <div className="dd-desktop">
+              <button className="dd-btn" onClick={() => { setDdOpen(!ddOpen); setLangOpen(false); }}
+                aria-label={ddLabel} aria-expanded={ddOpen} aria-haspopup="menu">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="7" height="7" x="3" y="3" rx="1.5" />
                   <rect width="7" height="7" x="14" y="3" rx="1.5" />
@@ -255,12 +278,10 @@ export default function Header({ lang = "ar" }: HeaderProps) {
             </div>
 
             {/* ===== LANGUAGE SELECTOR (DESKTOP) ===== */}
-            <div className="lang-wrap"
-              onMouseEnter={() => setLangOpen(true)}
-              onMouseLeave={() => setLangOpen(false)}>
+            <div className="lang-wrap">
               <button className="lang-btn"
-                onClick={() => setLangOpen(!langOpen)}
-                title="Switch language">
+                onClick={() => { setLangOpen(!langOpen); setDdOpen(false); }}
+                title="Switch language" aria-expanded={langOpen} aria-haspopup="menu">
                 <span className="lang-globe" aria-hidden="true">🌐</span> <span className="lang-label-desktop">{activeLang.label}</span>
                 <span className="dd-arrow" aria-hidden="true">▾</span>
               </button>
@@ -291,8 +312,8 @@ export default function Header({ lang = "ar" }: HeaderProps) {
             {/* Language Dropdown (Mobile) */}
             <div className="lang-mobile-wrap">
               <button className="lang-btn-mobile"
-                onClick={() => setLangOpen(!langOpen)}
-                title="Switch language">
+                onClick={() => { setLangOpen(!langOpen); setDdOpen(false); }}
+                title="Switch language" aria-expanded={langOpen} aria-haspopup="menu">
                 {activeLang.code.toUpperCase()}
                 <span className="dd-arrow" aria-hidden="true">{langOpen ? "▴" : "▾"}</span>
               </button>
@@ -312,8 +333,8 @@ export default function Header({ lang = "ar" }: HeaderProps) {
 
             {/* Categories dropdown (Mobile) */}
             <div className="dd-mobile-wrap">
-              <button className="dd-btn-mobile" onClick={() => setDdOpen(!ddOpen)}
-                aria-label={ddLabel}
+              <button className="dd-btn-mobile" onClick={() => { setDdOpen(!ddOpen); setLangOpen(false); }}
+                aria-label={ddLabel} aria-expanded={ddOpen} aria-haspopup="menu"
                 title={ddLabel}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="7" height="7" x="3" y="3" rx="1.5" />
