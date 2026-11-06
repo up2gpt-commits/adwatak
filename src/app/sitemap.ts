@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPaths = [
     "", "/about", "/privacy", "/terms", "/contact", "/blog", "/tools",
-    "/hajj", "/hajj/2027-dates", "/hajj/cost-calculator",
+    "/hajj", "/hajj/2027-dates", "/hajj/cost-calculator", "/hajj/rituals", "/hajj/sacrifice-calculator",
   ];
 
   const categoryPaths = [

@@ -176,6 +176,249 @@ export const HAJJ_COST_FIELDS: HajjCostField[] = [
   },
 ];
 
+export type HajjRitualStep = {
+  id: string;
+  ar: string;
+  en: string;
+  detailAr: string;
+  detailEn: string;
+};
+
+export type HajjRitualDay = {
+  day: number;
+  hijri: string;
+  gregorian: string;
+  ar: string;
+  en: string;
+  steps: HajjRitualStep[];
+};
+
+export const HAJJ_RITUALS: HajjRitualDay[] = [
+  {
+    day: 8,
+    hijri: "8 ذو الحجة",
+    gregorian: "الجمعة 14 مايو 2027",
+    ar: "يوم التروية",
+    en: "Day of Tarwiyah",
+    steps: [
+      {
+        id: "day8-ihram",
+        ar: "الإحرام والتلبية",
+        en: "Ihram and Talbiyah",
+        detailAr: "إن لم تكن أحرمت من الميقات، فأحرم ولبِّ بالحج.",
+        detailEn: "If you have not entered Ihram at the Miqat, enter it and recite the Talbiyah for Hajj.",
+      },
+      {
+        id: "day8-mina",
+        ar: "التوجه إلى منى",
+        en: "Travel to Mina",
+        detailAr: "توجه إلى منى وصلِّ بها الظهر والعصر والمغرب والعشاء والفجر.",
+        detailEn: "Travel to Mina and pray Dhuhr, Asr, Maghrib, Isha, and Fajr there.",
+      },
+      {
+        id: "day8-overnight",
+        ar: "المبيت في منى",
+        en: "Stay overnight in Mina",
+        detailAr: "بت في منى ليلة اليوم التاسع استعدادًا ليوم عرفة.",
+        detailEn: "Spend the night in Mina before the Day of Arafah.",
+      },
+    ],
+  },
+  {
+    day: 9,
+    hijri: "9 ذو الحجة",
+    gregorian: "السبت 15 مايو 2027",
+    ar: "يوم عرفة",
+    en: "Day of Arafah",
+    steps: [
+      {
+        id: "day9-fajr",
+        ar: "فجر يوم عرفة في منى",
+        en: "Fajr in Mina",
+        detailAr: "صلِّ الفجر في منى ثم توجه إلى عرفة بعد شروق الشمس.",
+        detailEn: "Pray Fajr in Mina, then head to Arafah after sunrise.",
+      },
+      {
+        id: "day9-arafah",
+        ar: "الوقوف بعرفة",
+        en: "Stand at Arafah",
+        detailAr: "قف بعرفة إلى غروب الشمس بالدعاء والذكر، وهذا أهم أركان الحج.",
+        detailEn: "Stand at Arafah until sunset in supplication and remembrance; this is the central rite of Hajj.",
+      },
+      {
+        id: "day9-muzdalifah",
+        ar: "التوجه إلى مزدلفة بعد الغروب",
+        en: "Move to Muzdalifah after sunset",
+        detailAr: "بعد غروب الشمس توجه إلى مزدلفة، وصلِّ المغرب والعشاء، وبت فيها.",
+        detailEn: "After sunset, move to Muzdalifah, pray Maghrib and Isha, and spend the night there.",
+      },
+    ],
+  },
+  {
+    day: 10,
+    hijri: "10 ذو الحجة",
+    gregorian: "الأحد 16 مايو 2027",
+    ar: "يوم النحر",
+    en: "Day of Sacrifice",
+    steps: [
+      {
+        id: "day10-fajr",
+        ar: "فجر يوم النحر في مزدلفة",
+        en: "Fajr in Muzdalifah",
+        detailAr: "صلِّ الفجر في مزدلفة ثم توجه إلى منى قبل شروق الشمس.",
+        detailEn: "Pray Fajr in Muzdalifah, then head to Mina before sunrise.",
+      },
+      {
+        id: "day10-jamarat",
+        ar: "رمي جمرة العقبة الكبرى",
+        en: "Throw Jamarat al-Aqabah",
+        detailAr: "ارمِ جمرة العقبة الكبرى بسبع حصيات بعد طلوع الشمس.",
+        detailEn: "Throw the large Jamarah with seven pebbles after sunrise.",
+      },
+      {
+        id: "day10-hadi",
+        ar: "الهدي",
+        en: "Hadi (sacrifice)",
+        detailAr: "للمتمتع والقارن حسب التفصيل الشرعي؛ راجع جهة علمية أو منظم الحملة.",
+        detailEn: "For Tamattu and Qiran pilgrims according to the detailed rulings; check with a scholar or your operator.",
+      },
+      {
+        id: "day10-shave",
+        ar: "الحلق أو التقصير",
+        en: "Shave or trim",
+        detailAr: "احلق أو قصّر، وبذلك تتحلل من إحرامك غالبًا.",
+        detailEn: "Shave or trim your hair, which generally ends the restrictions of Ihram.",
+      },
+      {
+        id: "day10-tawaf",
+        ar: "طواف الإفاضة والسعي",
+        en: "Tawaf al-Ifadah and Sa'i",
+        detailAr: "طواف الإفاضة، والسعي إن كان مطلوبًا لحالتك.",
+        detailEn: "Perform Tawaf al-Ifadah, and Sa'i if required for your case.",
+      },
+      {
+        id: "day10-mina",
+        ar: "المبيت في منى",
+        en: "Stay overnight in Mina",
+        detailAr: "عد إلى منى وبت فيها ليلة الحادي عشر.",
+        detailEn: "Return to Mina and spend the night there.",
+      },
+    ],
+  },
+  {
+    day: 11,
+    hijri: "11 ذو الحجة",
+    gregorian: "الاثنين 17 مايو 2027",
+    ar: "أول أيام التشريق",
+    en: "First day of Tashreeq",
+    steps: [
+      {
+        id: "day11-jamarat",
+        ar: "رمي الجمرات الثلاث بعد الزوال",
+        en: "Throw the three Jamarat after midday",
+        detailAr: "ارمِ الصغرى ثم الوسطى ثم الكبرى، كل واحدة بسبع حصيات.",
+        detailEn: "Throw the small, middle, then large Jamarah, seven pebbles each.",
+      },
+      {
+        id: "day11-mina",
+        ar: "المبيت في منى",
+        en: "Stay overnight in Mina",
+        detailAr: "بت في منى ليلة الثاني عشر.",
+        detailEn: "Spend the night in Mina.",
+      },
+    ],
+  },
+  {
+    day: 12,
+    hijri: "12 ذو الحجة",
+    gregorian: "الثلاثاء 18 مايو 2027",
+    ar: "ثاني أيام التشريق",
+    en: "Second day of Tashreeq",
+    steps: [
+      {
+        id: "day12-jamarat",
+        ar: "رمي الجمرات الثلاث بعد الزوال",
+        en: "Throw the three Jamarat after midday",
+        detailAr: "ارمِ الجمرات الثلاث بعد الزوال.",
+        detailEn: "Throw the three Jamarat after midday.",
+      },
+      {
+        id: "day12-leave",
+        ar: "التعجل قبل الغروب",
+        en: "Leave early before sunset",
+        detailAr: "إن أردت التعجل فاخرج من منى قبل غروب الشمس.",
+        detailEn: "If you choose to leave early, depart Mina before sunset.",
+      },
+      {
+        id: "day12-mina",
+        ar: "المبيت في منى إن لم تتعجل",
+        en: "Stay in Mina if you did not leave early",
+        detailAr: "من لم يتعجل يبيت في منى ليلة الثالث عشر.",
+        detailEn: "Those who do not leave early spend the night in Mina.",
+      },
+    ],
+  },
+  {
+    day: 13,
+    hijri: "13 ذو الحجة",
+    gregorian: "الأربعاء 19 مايو 2027",
+    ar: "ثالث أيام التشريق",
+    en: "Third day of Tashreeq",
+    steps: [
+      {
+        id: "day13-jamarat",
+        ar: "رمي الجمرات الثلاث بعد الزوال",
+        en: "Throw the three Jamarat after midday",
+        detailAr: "لمن بقي في منى، يرمي الجمرات الثلاث بعد الزوال.",
+        detailEn: "For those who stayed in Mina, throw the three Jamarat after midday.",
+      },
+      {
+        id: "day13-farewell",
+        ar: "طواف الوداع",
+        en: "Farewell Tawaf",
+        detailAr: "عند مغادرة مكة، حسب ترتيب برنامجك؛ راجع التفصيل الشرعي.",
+        detailEn: "When leaving Makkah, according to your itinerary; check the detailed rulings.",
+      },
+    ],
+  },
+];
+
+export type HadiAnimal = {
+  key: "sheep" | "cow" | "camel";
+  shares: number;
+  ar: string;
+  en: string;
+  noteAr: string;
+  noteEn: string;
+};
+
+export const HADI_ANIMALS: HadiAnimal[] = [
+  {
+    key: "sheep",
+    shares: 1,
+    ar: "شاة أو ماعز",
+    en: "Sheep or goat",
+    noteAr: "حصة واحدة لكل حاج.",
+    noteEn: "One share per pilgrim.",
+  },
+  {
+    key: "cow",
+    shares: 7,
+    ar: "بقرة",
+    en: "Cow",
+    noteAr: "تُجزئ عن سبعة على المشهور؛ راجع التفصيل الشرعي.",
+    noteEn: "Commonly shared by seven; check the detailed rulings.",
+  },
+  {
+    key: "camel",
+    shares: 7,
+    ar: "بدنة / جمل",
+    en: "Camel",
+    noteAr: "تُجزئ عن سبعة على المشهور؛ راجع التفصيل الشرعي.",
+    noteEn: "Commonly shared by seven; check the detailed rulings.",
+  },
+];
+
 export function formatHajjMoney(
   amount: number,
   currency: string,

@@ -2700,3 +2700,107 @@ input, textarea, select {
   .hajj-countdown-panel { padding: 20px; }
   .hajj-banner { padding: 22px 20px; border-radius: 20px; }
 }
+
+
+/* ===== HAJJ RITUALS CHECKLIST ===== */
+.hajj-head-note {
+  margin: 10px auto 0 !important;
+  max-width: 760px;
+  color: var(--text-muted);
+  font-size: 0.84rem !important;
+  line-height: 1.8 !important;
+}
+.hajj-checklist-card {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-md);
+}
+.hajj-checklist-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
+.hajj-checklist-top h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 900; color: var(--text-main); margin: 0 0 6px; }
+.hajj-checklist-top p { margin: 0; color: var(--text-muted); font-size: 0.84rem; line-height: 1.7; max-width: 560px; }
+.hajj-progress-wrap { width: 260px; flex-shrink: 0; }
+.hajj-progress-label { display: flex; justify-content: space-between; gap: 10px; color: var(--text-muted); font-size: 0.78rem; margin-bottom: 7px; }
+.hajj-progress-label strong { color: var(--emerald); }
+.hajj-progress { height: 10px; border-radius: 999px; background: var(--bg-sub); overflow: hidden; }
+.hajj-progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--gold)); transition: width 0.25s ease; }
+.hajj-ritual-days { display: grid; gap: 18px; margin-top: 26px; }
+.hajj-ritual-day { padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-sub); }
+.hajj-ritual-day-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.hajj-ritual-day-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--emerald); color: #FFF; font-weight: 900; font-size: 0.95rem; flex-shrink: 0;
+}
+.hajj-ritual-day-head h3 { margin: 0 0 2px; font-size: 1.05rem; font-weight: 900; color: var(--text-main); }
+.hajj-ritual-day-head p { margin: 0; font-size: 0.75rem; color: #4B5B53; }
+.hajj-ritual-steps { display: grid; gap: 8px; }
+.hajj-ritual-step {
+  position: relative;
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.hajj-ritual-step:hover { border-color: rgba(12,90,70,0.25); }
+.hajj-ritual-step input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hajj-ritual-check {
+  width: 22px; height: 22px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  color: transparent;
+  font-size: 0.8rem; font-weight: 900;
+  background: var(--bg-sub);
+  transition: all 0.2s ease;
+}
+.hajj-ritual-step input:focus-visible + .hajj-ritual-check { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.hajj-ritual-step.is-done .hajj-ritual-check { background: var(--emerald); border-color: var(--emerald); color: #FFF; }
+.hajj-ritual-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hajj-ritual-copy strong { color: var(--text-main); font-size: 0.88rem; line-height: 1.5; }
+.hajj-ritual-copy span { color: var(--text-muted); font-size: 0.78rem; line-height: 1.65; }
+.hajj-ritual-step.is-done .hajj-ritual-copy strong { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.hajj-checklist-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hajj-disclaimer-light { color: var(--text-muted) !important; border-top: 1px solid var(--border) !important; }
+.hajj-inline-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 680px) {
+  .hajj-checklist-card { padding: 18px; }
+  .hajj-checklist-top { flex-direction: column; gap: 14px; }
+  .hajj-progress-wrap { width: 100%; }
+  .hajj-ritual-day { padding: 14px; }
+  .hajj-ritual-day-head { align-items: flex-start; }
+  .hajj-ritual-step { padding: 11px 12px; }
+  .hajj-inline-actions { width: 100%; }
+  .hajj-inline-actions .hajj-btn { flex: 1; }
+}
+
+@media print {
+  .hajj-no-print, .hajj-share, .hajj-crumb, .hajj-inline-cta { display: none !important; }
+  .hajj-ritual-step { break-inside: avoid; }
+  .hajj-ritual-day { break-inside: avoid; }
+}
+
+
+.hajj-static-value {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  background: var(--bg-sub);
+  border-radius: 13px;
+  font-weight: 900;
+  color: var(--emerald);
+  font-size: 1.05rem;
+}
+.hajj-shortfall {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(230, 190, 99, 0.14);
+  color: #F2DCA8;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}

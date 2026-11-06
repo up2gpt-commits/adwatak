@@ -23,6 +23,22 @@ const TOOLS = [
     descEn: "Estimate visa, flights, stays, and camps per pilgrim.",
   },
   {
+    href: "/hajj/rituals",
+    icon: "📿",
+    ar: "مناسك الحج خطوة بخطوة",
+    en: "Hajj rites checklist",
+    descAr: "قائمة تفاعلية لأيام الحج من 8 إلى 13 ذي الحجة.",
+    descEn: "An interactive checklist for the days of Hajj.",
+  },
+  {
+    href: "/hajj/sacrifice-calculator",
+    icon: "🐑",
+    ar: "حاسبة تكلفة الهدي",
+    en: "Hadi cost calculator",
+    descAr: "احسب سعر الحصة وتكلفة المشارك للشاة والبقرة والبدنة.",
+    descEn: "Estimate cost per share for sheep, cows, and camels.",
+  },
+  {
     href: "/tools/prayer-times",
     icon: "🕐",
     ar: "مواقيت الصلاة",
