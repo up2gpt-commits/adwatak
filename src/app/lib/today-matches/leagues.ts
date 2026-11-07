@@ -1308,6 +1308,19 @@ export const LEAGUES: LeagueDef[] = [
       fr: "Supercoupe d'Argentine",
     },
   },
+  {
+    // 2026-11-07: 99 competitions. The FA Cup was listed as "idle, safe to add"
+    // for weeks; its first round proper landed in-window with 39 real fixtures
+    // (Leicester City at Oxford City, Sheffield Wednesday at Oldham Athletic).
+    slug: "eng.fa",
+    name: {
+      ar: "كأس الاتحاد الإنجليزي",
+      en: "FA Cup",
+      tr: "FA Cup (İngiltere)",
+      id: "Piala FA Inggris",
+      fr: "Coupe d'Angleterre (FA Cup)",
+    },
+  },
 ];
 
 /** Fast lookup: ESPN slug → LeagueDef */
