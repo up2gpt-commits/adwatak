@@ -35,7 +35,7 @@ CLIENT_EDITS = {
         "والجزائر. ",
     ),
     "tr": (
-        "Sheffield Wednesday-Oldham Athletic. ",
+        "gibi eşleşmeler var. ",
         "Bu güncelleme, Katar'ın ev sahipliği yaptığı FIFA U-17 Dünya Kupası'nı ekliyor: "
         "Doha'daki Aspire Zone'da günde sekiz maç ve Suudi Arabistan, Katar, Mısır, Fas ile "
         "Cezayir'in de aralarında bulunduğu 48 takım. ",
@@ -76,11 +76,19 @@ def rep(text, old, new, expect, label):
 t = open(CLIENT, encoding="utf-8").read()
 for loc, (old, new) in CLIENT_EDITS.items():
     t = rep(t, old, old + new, 2, f"Client.tsx[{loc}] insert")
-open(CLIENT, "w", encoding="utf-8").write(t)
 
 d = open(DAILY, encoding="utf-8").read()
 for loc, (old, new) in DAILY_EDITS.items():
     d = rep(d, old, new, 1, f"daily.ts[{loc}] count")
+
+# NEVER write a partial edit batch (a failing locale must abort before touching disk)
+if failures:
+    print("FAILURES (nothing written):")
+    for f in failures:
+        print("  -", f)
+    sys.exit(1)
+
+open(CLIENT, "w", encoding="utf-8").write(t)
 open(DAILY, "w", encoding="utf-8").write(d)
 
 # post-check: read the strings back out of the files we just wrote

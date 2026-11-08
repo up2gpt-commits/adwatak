@@ -34,6 +34,7 @@ def probe(job):
         "https://site.api.espn.com/apis/site/v2/sports/soccer/"
         f"{slug}/scoreboard?dates={day}"
     )
+    last = "unknown"
     for attempt in range(3):
         try:
             req = urllib.request.Request(
@@ -55,9 +56,10 @@ def probe(job):
                 return (slug, day, code, len(data.get("events", [])))
         except urllib.error.HTTPError as e:
             return (slug, day, e.code, -1)
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
+            last = type(exc).__name__
             time.sleep(1 + attempt)
-            last = type(e).__name__
+    print(f"  UNREACHABLE {slug} {day} -> {last}")
     return (slug, day, 0, -1)
 
 
