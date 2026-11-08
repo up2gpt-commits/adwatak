@@ -792,6 +792,22 @@ export const LEAGUES: LeagueDef[] = [
     },
   },
   {
+    // 2026-11-08: 100 competitions. The MEN'S U-17 World Cup was missing while the
+    // women's (`fifa.wworld.u17`) was polled — the men's/women's PAIR gap again, and
+    // the biggest find available: the 2026 edition is hosted in Qatar (Aspire Zone,
+    // Doha), group stage 19-27 Nov, 48 teams incl. Saudi Arabia, Qatar, Egypt,
+    // Morocco and Algeria. 72 fixtures across a 21-day window, 8 per day.
+    slug: "fifa.world.u17",
+    featured: true,
+    name: {
+      ar: "كأس العالم لكرة القدم تحت 17 سنة",
+      en: "FIFA U-17 World Cup",
+      tr: "FIFA U-17 Dünya Kupası",
+      id: "Piala Dunia U-17 FIFA",
+      fr: "Coupe du Monde U-17 de la FIFA",
+    },
+  },
+  {
     slug: "eng.w.league_cup",
     name: {
       ar: "كأس الدوري الإنجليزي النسائي",
