@@ -393,6 +393,17 @@ export const LEAGUES: LeagueDef[] = [
     },
   },
   {
+    slug: "por.taca.portugal",
+    featured: true,
+    name: {
+      ar: "كأس البرتغال",
+      en: "Taça de Portugal",
+      tr: "Portekiz Kupası (Taça de Portugal)",
+      id: "Taça de Portugal (Piala Portugal)",
+      fr: "Coupe du Portugal (Taça de Portugal)",
+    },
+  },
+  {
     slug: "por.1",
     name: {
       ar: "الدوري البرتغالي",
