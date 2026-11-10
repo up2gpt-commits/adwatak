@@ -271,6 +271,24 @@
  *   ⚠️ Prod `count` 191 in the 3-day window (25 finished / 2 live / 164 upcoming) against a
  *      `check_polled_health.py` 1-day reading of 49. Not a discrepancy: the health script probes
  *      one UTC date, the route probes three. Compare like with like before calling a regression.
+ *
+ * 2026-11-10: 102 competitions polled (was 101). Added `caf.nations_qual` — the Africa Cup of
+ * Nations qualifiers, 48 fixtures in the November window including Egypt, Morocco, Tunisia,
+ * Algeria, Libya, Sudan and Mauritania. The find came from `scripts/probe_idle.py` (NEW,
+ * committed with this pass): a 31-day probe of the near-term/idle candidate list, the same
+ * probe that found `por.taca.portugal` on 11-09. The standard 3-day sweep was saturated for the
+ * eighth run in a row (6 candidates, all standing rejects); the 10-day cup probe found only
+ * `eng.trophy`; `probe_noncup 21` found only `sco.challenge` + `club.friendly`; `probe_womens 10`
+ * found nothing new (33 of 34 constructed `X.w.1` slugs → HTTP 400).
+ *
+ *   🔴 THE DIAGNOSTIC: a NATIONAL-TEAM qualifier window is the one axis the 3-day sweep can
+ *      never see, and it is *Arab-heavy*. `caf.nations` was re-probed idle yet again, but
+ *      `caf.nations_qual` (the qualifiers, a different slug) carries 48 fixtures at D+2..D+7
+ *      with six Arab national teams in it. The 11-01 note had probed `caf.nations_qual` over
+ *      only 10 days and recorded it idle. **Probe the qualifier slug separately from the
+ *      finals slug, and probe it over 30+ days.** Same class as every previous axis gap.
+ *      `scripts/probe_idle.py` (49 near-term slugs x 32 UTC dates = 1568 calls) found exactly
+ *      one competition with fixtures, and it was the highest-value one available.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -463,6 +481,21 @@ export const LEAGUES: LeagueDef[] = [
       tr: "CAF Konfederasyon Kupası",
       id: "Piala Konfederasi CAF",
       fr: "Coupe de la Confédération CAF",
+    },
+  },
+  {
+    // Added 2026-11-10. A national-team window sits D+2..D+7 here, i.e. outside the tool's
+    // 3-day tab strip on ship day, but it carries 48 fixtures including Egypt, Morocco,
+    // Tunisia, Algeria, Libya, Sudan and Mauritania — the highest-value addition available to
+    // an Arabic-first fixture feed (see references/football-data-sources.md).
+    slug: "caf.nations_qual",
+    featured: true,
+    name: {
+      ar: "تصفيات كأس أمم أفريقيا",
+      en: "Africa Cup of Nations Qualifiers",
+      tr: "Afrika Uluslar Kupası Elemeleri",
+      id: "Kualifikasi Piala Afrika",
+      fr: "Éliminatoires de la Coupe d'Afrique des Nations",
     },
   },
   {
