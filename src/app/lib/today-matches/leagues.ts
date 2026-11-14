@@ -499,6 +499,42 @@ export const LEAGUES: LeagueDef[] = [
     },
   },
   {
+    // 2026-11-14: 104 competitions. THE ARAB-NATIONAL-TEAM GAP — the tool carried
+    // continental and qualifier football but ZERO senior men's international
+    // friendlies, i.e. the one competition where eight Arab national teams appear
+    // in a single round: UAE, Saudi Arabia, Qatar, Iraq, Kuwait, Jordan, Bahrain,
+    // Palestine. `fifa.friendly` returned 19 fixtures in the 3-day window
+    // (Saudi Arabia vs South Korea, Qatar vs Australia, Iraq vs Lebanon,
+    // Kuwait vs Syria, Jordan vs Indonesia, Palestine vs Iran, UAE vs Honduras,
+    // Bahrain vs Yemen) alongside Argentina vs Uruguay and Japan vs Brazil.
+    // Found by the standard 3-day catalogue sweep — the first time that sweep has
+    // produced a real addition in nine runs.
+    slug: "fifa.friendly",
+    featured: true,
+    name: {
+      ar: "المباريات الدولية الودية",
+      en: "International Friendlies",
+      tr: "Uluslararası Hazırlık Maçları",
+      id: "Pertandingan Persahabatan Internasional",
+      fr: "Matchs amicaux internationaux",
+    },
+  },
+  {
+    // 2026-11-14: UEFA European Under-21 Championship qualifiers — the tool had no
+    // men's youth national-team competition at all. 3 real fixtures in-window
+    // (Türkiye U21 vs Czechia U21, Finland U21 vs Republic of Ireland U21,
+    // Denmark U21 vs Netherlands U21). National-team youth is accepted where club
+    // academy sides (`eng.trophy`, `sco.challenge`) remain rejected.
+    slug: "uefa.euro_u21_qual",
+    name: {
+      ar: "تصفيات بطولة أوروبا تحت 21 سنة",
+      en: "UEFA U21 Euro Qualifiers",
+      tr: "UEFA U21 Avrupa Şampiyonası Elemeleri",
+      id: "Kualifikasi Euro U21 UEFA",
+      fr: "Éliminatoires de l'Euro U21 de l'UEFA",
+    },
+  },
+  {
     slug: "afc.champions",
     featured: true,
     name: {

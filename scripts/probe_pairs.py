@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Diff every polled slug against its gender pair (X.1 <-> X.w.1) and probe the missing side.
+
+This is the cheapest high-yield check in the tool: it found ned.w.1 (10-31), aus.1 (10-22)
+and fifa.world.u17 (11-08). Run it BEFORE the whole-catalogue sweep.
+
+Usage: python3 scripts/probe_pairs.py [days]
+"""
+import json, sys, time, datetime, urllib.request, urllib.error, concurrent.futures
+
+UA = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+}
+
+polled = set(open("/tmp/polled.txt").read().split())
+
+cands = set()
+for s in polled:
+    if ".w." in s:
+        cands.add(s.replace(".w.", "."))
+    else:
+        parts = s.split(".")
+        # insert .w before the last segment: eng.1 -> eng.w.1 ; fifa.world.u17 -> fifa.world.w.u17
+        if len(parts) >= 2:
+            cands.add(".".join(parts[:-1] + ["w", parts[-1]]))
+cands -= polled
+cands = sorted(c for c in cands if c)
+
+days = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+start = datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=1)
+dates = [(start + datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(days + 1)]
+
+
+def get(url, timeout=20, attempts=3):
+    last = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8", "replace")), None
+        except urllib.error.HTTPError as e:
+            return None, e.code
+        except Exception as e:
+            last = type(e).__name__
+            time.sleep(1.0 * (i + 1))
+    return None, last
+
+
+def probe(job):
+    slug, d = job
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={d}"
+    data, err = get(url)
+    if data is None:
+        return slug, 0, err
+    return slug, len(data.get("events") or []), None
+
+
+jobs = [(s, d) for s in cands for d in dates]
+print(f"pair candidates={len(cands)} dates={len(dates)} calls={len(jobs)}", flush=True)
+res, errs = {}, {}
+with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+    for slug, n, err in ex.map(probe, jobs):
+        if err:
+            errs.setdefault(slug, set()).add(err)
+        res[slug] = res.get(slug, 0) + n
+
+bad = sorted(s for s, e in errs.items() if e == {400})
+ok = sorted(((s, res[s]) for s in res if s not in bad), key=lambda x: -x[1])
+print("\n=== EXISTS, FIXTURES IN WINDOW ===")
+for s, n in ok:
+    print(f"{n:5d}  {s}")
+print("\nHTTP400 (does not exist):", bad)
+json.dump(dict(ok), open("/tmp/pairs_result.json", "w"))
