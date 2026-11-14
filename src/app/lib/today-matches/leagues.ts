@@ -289,6 +289,27 @@
  *      finals slug, and probe it over 30+ days.** Same class as every previous axis gap.
  *      `scripts/probe_idle.py` (49 near-term slugs x 32 UTC dates = 1568 calls) found exactly
  *      one competition with fixtures, and it was the highest-value one available.
+ *
+ * 2026-11-14: 104 competitions polled (was 102). Added `fifa.friendly` (senior men's
+ * international friendlies) and `uefa.euro_u21_qual` (UEFA U21 Euro qualifiers).
+ *
+ *   🔴 THE DIAGNOSTIC: the ARAB-NATIONAL-TEAM axis. The tool carried continental cups,
+ *      World Cup qualifiers, the Nations Leagues and the AFCON qualifiers — but ZERO senior
+ *      men's international friendlies, which is the one competition where EIGHT Arab national
+ *      teams appear in a single round (Saudi Arabia, Qatar, UAE, Iraq, Kuwait, Jordan, Bahrain,
+ *      Palestine). `fifa.friendly` carried 19 fixtures in the 3-day window. This is the first
+ *      time the standard 3-day catalogue sweep has produced a real addition in nine runs —
+ *      the previous eight finds all came from the wide-window probes.
+ *      `fifa.friendly_u21` (8 fixtures, France U21 vs Italy U21 etc.) was dumped and read but
+ *      left out: a second youth-friendly competition on top of the U21 qualifiers is dilution.
+ *      `nonfifa` (Basque Country vs Venezuela) rejected — non-FIFA selection, same class as
+ *      `club.friendly`.
+ *
+ *   ⚠️ ESPN intermittently returns HTTP 403 in bursts when several probes run concurrently.
+ *      A 403 is NOT a dead slug and NOT an idle competition — retry with backoff before
+ *      concluding anything. `scripts/dump_candidates.py` does this (5 attempts, curl-based).
+ *      A probe that mixes 400 and 403 for one slug also corrupts `probe_pairs.py`'s
+ *      "exists" list, because only a pure-400 set is treated as non-existent.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
