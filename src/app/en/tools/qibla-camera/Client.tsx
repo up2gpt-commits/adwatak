@@ -9,14 +9,14 @@ import RelatedTools from "../../../components/RelatedTools";
 import ShareButtons from "../../../components/ShareButtons";
 
 // === Shared modules (audit refactor) ===
-import { KAABA_LAT, KAABA_LNG, C } from "@/app/lib/qibla-camera/constants";
+import { KAABA_LAT, KAABA_LNG, C, ALIGNED_ON, ALIGNED_OFF } from "@/app/lib/qibla-camera/constants";
 import {
   lerp, clamp, lerpAngle, angleDiff,
   calcQiblaBearing, calcDistanceKm as calcDistance,
   estimateMagneticDeclination, computeConfidence
 } from "@/app/lib/qibla-camera/math";
 import { ParticleSystem } from "@/app/lib/qibla-camera/particles";
-import { KAABA_SVG_DATA } from "@/app/lib/qibla-camera/kaaba";
+import { drawCompassRose, drawQiblaPointer } from "@/app/lib/qibla-camera/draw";
 import { useCompass } from "@/app/hooks/use-compass";
 import { useCamera } from "@/app/hooks/use-camera";
 
@@ -295,6 +295,147 @@ function normalize(s: string): string {
 }
 
 /* ══════════════════════════════════════════════════════════════
+   Compass calibration guide — shown before the first camera start
+   (figure-8 path, three practical checks, then continue)
+   ══════════════════════════════════════════════════════════════ */
+const CALIBRATION_GUIDE_KEY = "qibla_calibration_guide_v1";
+
+const FIGURE8_PATH = (() => {
+  const cx = 150;
+  const cy = 62;
+  const a = 108;
+  const b = 40;
+  const steps = 180;
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const theta = (i / steps) * Math.PI * 2;
+    const x = cx + a * Math.cos(theta);
+    const y = cy + b * Math.sin(theta) * Math.cos(theta);
+    d += `${i === 0 ? "M" : "L"}${x.toFixed(2)},${y.toFixed(2)}`;
+  }
+  return d;
+})();
+
+function CompassCalibrationGuide({
+  L,
+  onStart,
+  onSkip,
+}: {
+  L: (ar: string, en: string, tr?: string, id?: string, fr?: string) => string;
+  onStart: () => void;
+  onSkip: () => void;
+}) {
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    setReduceMotion(Boolean(query?.matches));
+    const onChange = (event: MediaQueryListEvent) => setReduceMotion(event.matches);
+    query?.addEventListener?.("change", onChange);
+    return () => query?.removeEventListener?.("change", onChange);
+  }, []);
+
+  const steps = [
+    L("امسك الموبايل بشكل مستقيم", "Hold the phone upright", "Telefonu dik tutun", "Pegang ponsel tegak", "Tenez le téléphone droit"),
+    L("ارسم رقم ٨ في الهوا ٣ مرات", "Draw a figure 8 three times", "Havada 3 kez 8 çizin", "Gambar angka 8 tiga kali", "Décrivez un 8 trois fois"),
+    L("ابعد عن المعادن والسماعات", "Keep away from metal and speakers", "Metal ve hoparlörlerden uzak durun", "Jauhkan dari logam dan speaker", "Éloignez-vous du métal et des haut-parleurs"),
+  ];
+
+  return (
+    <div
+      className="absolute inset-0 z-40 overflow-y-auto bg-[#FBF7EE] text-[#083B2E]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="calibration-guide-title"
+    >
+      <div className="mx-auto flex min-h-full w-full max-w-md flex-col justify-center px-5 py-8">
+        <div className="mb-3 flex items-center justify-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#C89B3C]" aria-hidden="true" />
+          <span className="text-[10px] font-black uppercase tracking-[0.18em] text-[#083B2E]">
+            {L("تهيئة البوصلة", "Compass setup", "Pusula kurulumu", "Pengaturan kompas", "Réglage de la boussole")}
+          </span>
+        </div>
+
+        <h2 id="calibration-guide-title" className="text-center text-2xl font-black leading-9 text-[#083B2E]">
+          {L("خلّي الاتجاه أدق", "Make the direction accurate", "Yönü daha doğru yapın", "Buat arah lebih akurat", "Rendez la direction plus précise")}
+        </h2>
+        <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-6 text-[#5E6B66]">
+          {L(
+            "البوصلة محتاجة معايرة قبل ما نحدد القبلة. حرّك الموبايل على شكل ٨ في الهوا ٣ مرات.",
+            "The compass needs calibration before we find the Qibla. Move your phone in a figure 8 three times.",
+            "Kıbleyi bulmadan önce pusulanın kalibrasyonu gerekir. Telefonu havada 3 kez 8 şeklinde hareket ettirin.",
+            "Kompas perlu dikalibrasi sebelum menentukan kiblat. Gerakkan ponsel membentuk angka 8 tiga kali.",
+            "La boussole doit être calibrée avant de trouver la Qibla. Déplacez le téléphone en 8 trois fois."
+          )}
+        </p>
+
+        <div className="mt-6 rounded-[26px] border border-[#0C5A46]/10 bg-[#07251D] px-4 pb-3 pt-4 shadow-[0_18px_40px_rgba(8,59,46,0.16)]">
+          <svg viewBox="0 0 300 124" className="h-32 w-full" aria-hidden="true">
+            <path d={FIGURE8_PATH} fill="none" stroke="#E6BE63" strokeOpacity="0.34" strokeWidth="1.6" strokeLinecap="round" />
+            {reduceMotion ? (
+              <>
+                <circle cx="258" cy="62" r="14" fill="#E6BE63" opacity="0.16" />
+                <circle cx="258" cy="62" r="5" fill="#F2DCA8" />
+              </>
+            ) : (
+              <>
+                <circle r="14" fill="#E6BE63" opacity="0.16">
+                  <animateMotion dur="2.4s" repeatCount="indefinite" path={FIGURE8_PATH} />
+                </circle>
+                <circle r="5" fill="#F2DCA8">
+                  <animateMotion dur="2.4s" repeatCount="indefinite" path={FIGURE8_PATH} />
+                </circle>
+              </>
+            )}
+          </svg>
+          <p className="text-center text-[11px] font-semibold text-[#F2DCA8]">
+            {L("حرّك الموبايل على شكل ٨", "Move the phone in a figure 8", "Telefonu 8 şeklinde hareket ettirin", "Gerakkan ponsel membentuk 8", "Déplacez le téléphone en 8")}
+          </p>
+        </div>
+
+        <ol className="mt-5 space-y-2.5">
+          {steps.map((step, index) => (
+            <li
+              key={step}
+              className="flex items-center gap-3 rounded-2xl border border-[#0C5A46]/10 bg-white px-4 py-3 text-sm font-semibold text-[#123B31] shadow-[0_1px_2px_rgba(8,59,46,0.04)]"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E6BE63]/30 text-[11px] font-black text-[#083B2E]" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+
+        <button
+          type="button"
+          onClick={onStart}
+          autoFocus
+          className="mt-7 w-full rounded-2xl bg-[#0C5A46] px-6 py-4 text-sm font-black text-white shadow-lg shadow-[#0C5A46]/20 transition-colors hover:bg-[#083B2E] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+        >
+          🧭 {L("متابعة", "Continue", "Devam", "Lanjutkan", "Continuer")}
+        </button>
+        <button
+          type="button"
+          onClick={onSkip}
+          className="mx-auto mt-3 rounded-lg px-3 py-2 text-xs font-semibold text-[#5E6B66] underline decoration-[#5E6B66]/30 underline-offset-4 transition-colors hover:text-[#083B2E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+        >
+          {L("تخطي المعايرة الآن", "Skip calibration for now", "Kalibrasyonu şimdilik atla", "Lewati kalibrasi", "Passer la calibration")}
+        </button>
+        <p className="mx-auto mt-3 max-w-xs text-center text-[11px] leading-5 text-[#5E6B66]">
+          {L(
+            "هيظهر تنبيه تاني لو دقة البوصلة ضعفت، وتقدر تعيد المعايرة من شارة الجودة.",
+            "You'll see a reminder if accuracy drops, and you can reopen this guide from the quality badge.",
+            "Doğruluk düşerse bir hatırlatma görürsünüz; kalite rozetinden bu rehberi yeniden açabilirsiniz.",
+            "Pengingat akan muncul jika akurasi menurun; buka lagi panduan dari lencana kualitas.",
+            "Un rappel apparaît si la précision baisse ; rouvrez ce guide depuis le badge de qualité."
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
    ARCamera — نسخة محسّنة (Priority 0 fixes)
    • قراءة موحّدة للبوصلة: iOS webkitCompassHeading أولاً،
      ثم deviceorientationabsolute، ثم deviceorientation (مع تنبيه non-absolute)
@@ -308,12 +449,13 @@ function normalize(s: string): string {
    • تعيين حد أدنى لجاهزية الفيديو قبل الرسم
    ══════════════════════════════════════════════════════════════ */
 function ARCamera({
-  lat, lng, bearing, onBack, locale, cityName,
+  lat, lng, bearing, onBack, locale, cityName, initialCompassOnly = false,
 }: {
   lat: number; lng: number; bearing: number;
   onBack: () => void;
   locale: Locale;
   cityName?: string;
+  initialCompassOnly?: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -323,17 +465,14 @@ function ARCamera({
   const idleTimerRef = useRef<any>(null);
 
   const headingRef = useRef(-1);            // قراءة خام (بعد التصحيحات)
-  const smoothHeadingRef = useRef(bearing);
+  const smoothHeadingRef = useRef(-1);
   const revealProgressRef = useRef(0);
-  const alignedRef = useRef(false);
   const rafRef = useRef(0);
   const particlesRef = useRef(new ParticleSystem());
-  const burstDoneRef = useRef(false);
   const declinationRef = useRef(0);
   const frameCountRef = useRef(0);
   const lastFrameTimeRef = useRef(0);
   const lastActivityRef = useRef(0);
-  const kaabaImgRef = useRef<HTMLImageElement | null>(null);
   const calibReadingsRef = useRef<number[]>([]);
   const iosPermissionAskedRef = useRef(false);
 
@@ -347,7 +486,17 @@ function ARCamera({
   const localeRef = useRef<Locale>(locale);
   const bearingRef = useRef(bearing);
 
-  const [aligned, setAligned] = useState(false);
+  // Camera lifecycle guards (prevents rebinds, double starts and late setState)
+  const unmountedRef = useRef(false);
+  const startingCameraRef = useRef(false);
+  const cameraGenRef = useRef(0);
+
+  // Sensor state shared with the render loop without re-registering listeners
+  const hasSensorRef = useRef(true);
+  const uprightModeRef = useRef(true);
+  const lastSensorUiRef = useRef(0);
+  const compassOnlyRef = useRef(initialCompassOnly);
+
   const [cameraReady, setCameraReady] = useState(false);
   const [camError, setCamError] = useState("");
   const [camErrorKind, setCamErrorKind] = useState<"" | "insecure" | "denied" | "notfound" | "inuse" | "other">("");
@@ -359,6 +508,8 @@ function ARCamera({
   const [isAbsolute, setIsAbsolute] = useState(false);
   const [confidence, setConfidence] = useState(0.5);
   const [srMessage, setSrMessage] = useState(""); // نص حي لقارئ الشاشة
+  const [compassOnly, setCompassOnly] = useState(initialCompassOnly);
+  const [showCalibrationGuide, setShowCalibrationGuide] = useState(false);
 
   const L = useMemo(() => makeL(locale), [locale]);
 
@@ -367,19 +518,12 @@ function ARCamera({
   useEffect(() => { localeRef.current = locale; }, [locale]);
   useEffect(() => { bearingRef.current = bearing; }, [bearing]);
   useEffect(() => { calibratingRef.current = calibrating; }, [calibrating]);
+  useEffect(() => { compassOnlyRef.current = compassOnly; }, [compassOnly]);
 
   /* الانحراف المغناطيسي (محلياً) */
   useEffect(() => {
     declinationRef.current = estimateMagneticDeclination(lat, lng, new Date());
   }, [lat, lng]);
-
-  /* تحميل صورة الكعبة مع حالة جاهزية */
-  const [kaabaReady, setKaabaReady] = useState(false);
-  useEffect(() => {
-    const img = new Image();
-    img.onload = () => { kaabaImgRef.current = img; setKaabaReady(true); };
-    img.src = KAABA_SVG_DATA;
-  }, []);
 
   /* Wake Lock */
   useEffect(() => {
@@ -421,10 +565,27 @@ function ARCamera({
     };
   }, []);
 
-  /* تشغيل الكاميرا مع تصنيف الأخطاء */
+  /* إيقاف بث الكاميرا وتحرير الفيديو */
+  const stopCameraStream = useCallback((updateState = true) => {
+    const stream = streamRef.current;
+    streamRef.current = null;
+    try { stream?.getTracks().forEach((track) => track.stop()); } catch {}
+    const video = videoRef.current;
+    if (video) {
+      try { video.pause(); video.srcObject = null; } catch {}
+    }
+    if (updateState) setCameraReady(false);
+  }, []);
+
+  /* تشغيل الكاميرا مع تصنيف الأخطاء + حماية من البدء المزدوج */
   const startCamera = useCallback(async () => {
+    if (startingCameraRef.current) return;
+    startingCameraRef.current = true;
+    const generation = ++cameraGenRef.current;
     setCamError("");
     setCamErrorKind("");
+    stopCameraStream();
+
     if (typeof window !== "undefined" && !window.isSecureContext) {
       setCamErrorKind("insecure");
       setCamError(L(
@@ -434,6 +595,7 @@ function ARCamera({
         "Kamera membutuhkan koneksi aman (HTTPS).",
         "La caméra nécessite HTTPS."
       ));
+      startingCameraRef.current = false;
       return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -445,8 +607,10 @@ function ARCamera({
         "Browser Anda tidak mendukung kamera.",
         "Votre navigateur ne prend pas en charge la caméra."
       ));
+      startingCameraRef.current = false;
       return;
     }
+
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -456,13 +620,37 @@ function ARCamera({
         },
         audio: false,
       });
+
+      // The screen may have been closed or the mode switched while permission
+      // was pending: release the stream instead of leaking the camera.
+      if (unmountedRef.current || generation !== cameraGenRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
+      const video = videoRef.current;
+      if (!video) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
       streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
+      video.srcObject = stream;
+      try {
+        await video.play();
+      } catch (playError: any) {
+        // Muted inline playback is normally allowed; ignore AbortError when the
+        // element is torn down mid-play and still show the first frame.
+        if (playError?.name !== "AbortError") {
+          // Keep the stream: metadata can still paint the preview.
+        }
+      }
+
+      if (!unmountedRef.current && generation === cameraGenRef.current) {
         setCameraReady(true);
       }
     } catch (err: any) {
+      if (unmountedRef.current || generation !== cameraGenRef.current) return;
       const name = err?.name || "";
       if (name === "NotAllowedError" || name === "SecurityError") {
         setCamErrorKind("denied");
@@ -501,18 +689,53 @@ function ARCamera({
           "Impossible de démarrer la caméra."
         ));
       }
+    } finally {
+      if (generation === cameraGenRef.current) {
+        startingCameraRef.current = false;
+      }
     }
-  }, [L]);
+  }, [L, stopCameraStream]);
 
-  /* حاول تشغيل الكاميرا فور دخول الشاشة (المستخدم ضغط "افتح الكاميرا" فعلاً) */
+  /* المعايرة أولاً، ثم تشغيل الكاميرا بعد نقرة صريحة من المستخدم */
   useEffect(() => {
-    startCamera();
-    const v = videoRef.current;
+    unmountedRef.current = false;
+    let guideSeen = false;
+    try { guideSeen = sessionStorage.getItem(CALIBRATION_GUIDE_KEY) === "1"; } catch {}
+    setShowCalibrationGuide(!guideSeen);
+    if (guideSeen && !compassOnlyRef.current) {
+      void startCamera();
+    }
     return () => {
-      streamRef.current?.getTracks().forEach(t => t.stop());
-      streamRef.current = null;
-      if (v) { try { v.pause(); v.srcObject = null; } catch {} }
+      unmountedRef.current = true;
+      cameraGenRef.current += 1;
+      stopCameraStream(false);
     };
+  }, [startCamera, stopCameraStream]);
+
+  const dismissCalibrationGuide = useCallback(() => {
+    try { sessionStorage.setItem(CALIBRATION_GUIDE_KEY, "1"); } catch {}
+    setShowCalibrationGuide(false);
+    if (!compassOnlyRef.current && !streamRef.current) {
+      void startCamera();
+    }
+  }, [startCamera]);
+
+  const switchToCompass = useCallback(() => {
+    compassOnlyRef.current = true;
+    setCompassOnly(true);
+    setCamError("");
+    setCamErrorKind("");
+    cameraGenRef.current += 1;
+    startingCameraRef.current = false;
+    stopCameraStream();
+  }, [stopCameraStream]);
+
+  const switchToCamera = useCallback(() => {
+    compassOnlyRef.current = false;
+    setCompassOnly(false);
+    setCamError("");
+    setCamErrorKind("");
+    if (!streamRef.current && !startingCameraRef.current) void startCamera();
   }, [startCamera]);
 
   /* iOS يحتاج إذن صريح لتشغيل DeviceOrientation */
@@ -529,22 +752,31 @@ function ARCamera({
       const res = await DO.requestPermission();
       iosPermissionAskedRef.current = true;
       setNeedsIOSPermission(false);
-      if (res !== "granted") setHasSensor(false);
+      if (res !== "granted") {
+        hasSensorRef.current = false;
+        setHasSensor(false);
+      }
     } catch {
       setNeedsIOSPermission(false);
+      hasSensorRef.current = false;
       setHasSensor(false);
     }
   }, []);
 
-  /* Device Orientation — مصدر واحد فقط، مع فلترة و confidence */
+  /* Device Orientation — fused source with filtering and a sensor guard.
+     The listener is registered once per permission change; React state never
+     re-binds it (equivalent to moving sensor binding out of recomposition). */
   useEffect(() => {
     if (needsIOSPermission) return;
 
     let sensorEverFired = false;
     let usingAbsolute = false;
     const timeout = setTimeout(() => {
-      if (!sensorEverFired) setHasSensor(false);
-    }, 4000);
+      if (!sensorEverFired) {
+        hasSensorRef.current = false;
+        setHasSensor(false);
+      }
+    }, 4500);
 
     // تصحيح للـ screen rotation لقراءة alpha
     const applyScreenAngle = (h: number): number => {
@@ -552,13 +784,32 @@ function ARCamera({
       return (h + ang + 360) % 360;
     };
 
-    const process = (raw: number, hasDeclination: boolean) => {
+    // Upright AR vs flat compass. The heading source is the same on the web,
+    // but upright use needs a faster follow; flat use benefits from filtering.
+    const updateTiltMode = (beta: number | null | undefined) => {
+      if (typeof beta !== "number" || isNaN(beta)) return;
+      const flatFactor = Math.abs(Math.cos((beta * Math.PI) / 180));
+      if (uprightModeRef.current && flatFactor > 0.75) uprightModeRef.current = false;
+      else if (!uprightModeRef.current && flatFactor < 0.65) uprightModeRef.current = true;
+    };
+
+    const process = (
+      raw: number,
+      hasDeclination: boolean,
+      beta?: number | null,
+      accuracyDeg?: number
+    ) => {
       if (raw < 0 || isNaN(raw)) return;
       const declApplied = hasDeclination
         ? (raw + declinationRef.current + 360) % 360
         : raw; // iOS يعطي true north مباشرة
       headingRef.current = declApplied;
       lastActivityRef.current = performance.now();
+      updateTiltMode(beta);
+      if (!hasSensorRef.current) {
+        hasSensorRef.current = true;
+        setHasSensor(true);
+      }
 
       // تسجيل داخل نافذة زمنية للحكم على المعايرة والثقة
       const arr = calibReadingsRef.current;
@@ -566,18 +817,30 @@ function ARCamera({
       if (arr.length > 30) arr.shift();
 
       if (arr.length >= 12) {
-        const conf = computeConfidence(arr);
+        const jitterConfidence = computeConfidence(arr);
+        const accuracyConfidence =
+          typeof accuracyDeg === "number" && accuracyDeg >= 0
+            ? clamp(1 - accuracyDeg / 50, 0.1, 1)
+            : 1;
+        const conf = Math.min(jitterConfidence, accuracyConfidence);
         confidenceRef.current = conf;
-        setConfidence(conf);
-        // نطلب المعايرة فقط لو الثقة منخفضة نتيجة تشويش حقيقي (jitter عالي)
+
         let sumDiff = 0;
         for (let i = 1; i < arr.length; i++) {
           sumDiff += Math.abs(angleDiff(arr[i], arr[i - 1]));
         }
         const avgJitter = sumDiff / (arr.length - 1);
         const noisy = avgJitter > 12; // تشويش حقيقي
-        if (noisy !== calibratingRef.current) {
-          setCalibrating(noisy);
+
+        // Throttle React state to avoid a render on every sensor tick.
+        const now = performance.now();
+        if (now - lastSensorUiRef.current > 450) {
+          lastSensorUiRef.current = now;
+          setConfidence(conf);
+          if (noisy !== calibratingRef.current) {
+            calibratingRef.current = noisy;
+            setCalibrating(noisy);
+          }
         }
       }
     };
@@ -589,16 +852,11 @@ function ARCamera({
         sensorEverFired = true;
         usingAbsolute = true;
         isAbsoluteRef.current = true;
-        if (!isAbsolute) setIsAbsolute(true);
+        setIsAbsolute(true);
         // webkitCompassAccuracy: -1 أو رقم بالدرجات
         const acc = e.webkitCompassAccuracy;
-        if (typeof acc === "number" && acc >= 0) {
-          // خفض الثقة عندما الدقة سيئة (رقم كبير)
-          const q = clamp(1 - acc / 50, 0.1, 1);
-          confidenceRef.current = Math.min(confidenceRef.current + 0.05, q);
-        }
         // iOS يصحح تلقائياً — نضيف declination = 0
-        process(applyScreenAngle(h), false);
+        process(applyScreenAngle(h), false, e.beta, typeof acc === "number" ? acc : undefined);
       }
     };
 
@@ -608,10 +866,10 @@ function ARCamera({
         sensorEverFired = true;
         usingAbsolute = true;
         isAbsoluteRef.current = true;
-        if (!isAbsolute) setIsAbsolute(true);
+        setIsAbsolute(true);
         // alpha = دوران حول Z (0 = شمال مغناطيسي/مشتق حسب النظام)
         const h = (360 - e.alpha) % 360;
-        process(applyScreenAngle(h), true);
+        process(applyScreenAngle(h), true, e.beta);
       }
     };
 
@@ -628,9 +886,14 @@ function ARCamera({
       if (typeof e.alpha !== "number" || e.alpha === null) return;
       sensorEverFired = true;
       const h = (360 - e.alpha) % 360;
-      // ليست true north — سنستخدم declination كتقريب فقط
-      isAbsoluteRef.current = false;
-      process(applyScreenAngle(h), true);
+      // Some browsers expose absolute orientation on the plain event only.
+      // Keep listening to that event stream; do not mark it as consumed.
+      const absolute = (e as any).absolute === true;
+      isAbsoluteRef.current = absolute;
+      if (absolute) {
+        setIsAbsolute(true);
+      }
+      process(applyScreenAngle(h), true, e.beta);
     };
 
     window.addEventListener("deviceorientation", iosHandler as any); // iOS يطلق نفس الحدث لكن مع webkitCompassHeading
@@ -643,7 +906,7 @@ function ARCamera({
       window.removeEventListener("deviceorientationabsolute" as any, absoluteHandler as any);
       window.removeEventListener("deviceorientation", fallbackHandler);
     };
-  }, [needsIOSPermission, isAbsolute]);
+  }, [needsIOSPermission]);
 
   /* الصوت */
   const speak = useCallback((text: string) => {
@@ -658,13 +921,12 @@ function ARCamera({
     } catch {}
   }, []);
 
-  /* لقطة شاشة صحيحة — بنفس قصّ object-cover */
+  /* لقطة شاشة صحيحة — بنفس قصّ object-cover، وتعمل في وضع البوصلة أيضًا */
   const shareSnapshot = useCallback(async () => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
     const container = containerRef.current;
-    if (!video || !canvas || !container) return;
-    if (!video.videoWidth || !video.videoHeight) return;
+    if (!canvas || !container) return;
     try {
       const cw = container.clientWidth;
       const ch = container.clientHeight;
@@ -674,22 +936,38 @@ function ARCamera({
       const octx = off.getContext("2d");
       if (!octx) return;
 
-      // حاكِ object-cover
-      const vw = video.videoWidth;
-      const vh = video.videoHeight;
-      const cRatio = cw / ch;
-      const vRatio = vw / vh;
-      let sx = 0, sy = 0, sWidth = vw, sHeight = vh;
-      if (vRatio > cRatio) {
-        // الفيديو أعرض — نقصّ من الأطراف
-        sWidth = vh * cRatio;
-        sx = (vw - sWidth) / 2;
+      if (!compassOnlyRef.current && video && video.videoWidth && video.videoHeight) {
+
+        // حاكِ object-cover
+        const vw = video.videoWidth;
+        const vh = video.videoHeight;
+        const cRatio = cw / ch;
+        const vRatio = vw / vh;
+        let sx = 0, sy = 0, sWidth = vw, sHeight = vh;
+        if (vRatio > cRatio) {
+          // الفيديو أعرض — نقصّ من الأطراف
+          sWidth = vh * cRatio;
+          sx = (vw - sWidth) / 2;
+        } else {
+          // الفيديو أطول — نقصّ من الأعلى/الأسفل
+          sHeight = vw / cRatio;
+          sy = (vh - sHeight) / 2;
+        }
+        octx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, cw, ch);
       } else {
-        // الفيديو أطول — نقصّ من الأعلى/الأسفل
-        sHeight = vw / cRatio;
-        sy = (vh - sHeight) / 2;
+        // وضع البوصلة: خلفية داكنة بنفس هوية الشاشة
+        const base = octx.createLinearGradient(0, 0, 0, ch);
+        base.addColorStop(0, "#04110D");
+        base.addColorStop(1, "#062B22");
+        octx.fillStyle = base;
+        octx.fillRect(0, 0, cw, ch);
+        const glow = octx.createRadialGradient(cw / 2, ch * 0.42, 0, cw / 2, ch * 0.42, Math.max(cw, ch) * 0.7);
+        glow.addColorStop(0, "rgba(12,90,70,0.7)");
+        glow.addColorStop(1, "rgba(4,17,13,0)");
+        octx.fillStyle = glow;
+        octx.fillRect(0, 0, cw, ch);
       }
-      octx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, cw, ch);
+
       // الطبقة الشفافة نفس أبعاد الحاوية
       octx.drawImage(canvas, 0, 0, cw, ch);
 
@@ -807,7 +1085,14 @@ function ARCamera({
 
       const rawHeading = headingRef.current;
       if (rawHeading >= 0) {
-        smoothHeadingRef.current = lerpAngle(smoothHeadingRef.current, rawHeading, Math.min(1, dt * 8));
+        // Upright AR needs a faster follow; flat compass readings are noisier,
+        // so keep the heavier filter there (same idea as the sensor hysteresis).
+        const smoothFactor = uprightModeRef.current ? 9 : 5;
+        if (smoothHeadingRef.current < 0) {
+          smoothHeadingRef.current = rawHeading;
+        } else {
+          smoothHeadingRef.current = lerpAngle(smoothHeadingRef.current, rawHeading, Math.min(1, dt * smoothFactor));
+        }
       }
 
       let diff = -1;
@@ -815,9 +1100,7 @@ function ARCamera({
         diff = Math.abs(angleDiff(currentBearing, rawHeading));
       }
 
-      const ON_THRESHOLD = 6;
-      const OFF_THRESHOLD = 14;
-      const isAligned = diff >= 0 && diff < (alignedState ? OFF_THRESHOLD : ON_THRESHOLD);
+      const isAligned = diff >= 0 && diff < (alignedState ? ALIGNED_OFF : ALIGNED_ON);
 
       if (isAligned) {
         revealProgressRef.current = Math.min(1, revealProgressRef.current + dt * 2);
@@ -826,7 +1109,6 @@ function ARCamera({
             particles.emit(w / 2, h / 2 - 20, 30, C.gold);
             particles.emit(w / 2, h / 2 - 20, 15, C.goldLight);
           }
-          burstDoneRef.current = false;
           try { if (!prefersReducedMotion) navigator.vibrate?.([200, 100, 100]); } catch {}
           if (time - alignedSpeakRef.current > 5000) {
             speak(Lc("القبلة أمامك", "Qibla is ahead", "Kıble karşınızda", "Kiblat di depan", "La Qibla est devant"));
@@ -835,16 +1117,21 @@ function ARCamera({
         }
       } else {
         revealProgressRef.current = Math.max(0, revealProgressRef.current - dt * 3);
-        burstDoneRef.current = false;
       }
 
       if (isAligned !== alignedState) {
         alignedState = isAligned;
-        alignedRef.current = isAligned;
-        setAligned(isAligned);
         // تحديث النص لقارئ الشاشة
         if (isAligned) {
           setSrMessage(Lc("أنت متجه للقبلة الآن", "You are now facing the Qibla", "Şu an Kıble yönündesiniz", "Anda menghadap kiblat", "Vous êtes maintenant orienté vers la Qibla"));
+        } else {
+          const turn = angleDiff(currentBearing, rawHeading);
+          const turnAbs = Math.abs(Math.round(turn));
+          setSrMessage(
+            turn > 0
+              ? Lc(`اتجه يمينًا ${turnAbs} درجة`, `Turn right ${turnAbs} degrees`, `Sağa ${turnAbs} derece dönün`, `Belok kanan ${turnAbs} derajat`, `Tournez à droite de ${turnAbs} degrés`)
+              : Lc(`اتجه يسارًا ${turnAbs} درجة`, `Turn left ${turnAbs} degrees`, `Sola ${turnAbs} derece dönün`, `Belok kiri ${turnAbs} derajat`, `Tournez à gauche de ${turnAbs} degrés`)
+          );
         }
       }
 
@@ -858,11 +1145,11 @@ function ARCamera({
       ctx!.fillStyle = botGrad;
       ctx!.fillRect(0, h - 200, w, 200);
 
-      const topGrad = ctx!.createLinearGradient(0, 0, 0, 100);
+      const topGrad = ctx!.createLinearGradient(0, 0, 0, 180);
       topGrad.addColorStop(0, "rgba(0,0,0,0.55)");
       topGrad.addColorStop(1, "rgba(0,0,0,0)");
       ctx!.fillStyle = topGrad;
-      ctx!.fillRect(0, 0, w, 100);
+      ctx!.fillRect(0, 0, w, 180);
 
       // تحذير المعايرة — يظهر فقط عند تشويش حقيقي
       if (calibratingRef.current) {
@@ -881,249 +1168,248 @@ function ARCamera({
         ), w / 2, h - 30);
       }
 
+      const compact = h < 560;
       const cx = w / 2;
-      const cy = h / 2 - 20;
+      const cy = compact ? h * 0.44 : h / 2 - 20;
 
-      // قوس البوصلة السفلي
+      // بوصلة خلفية عند استخدام وضع البوصلة فقط (بدون كاميرا)
+      if (compassOnlyRef.current) {
+        drawCompassRose(ctx!, {
+          x: cx,
+          y: cy,
+          radius: Math.min(w, h) * (compact ? 0.24 : 0.31),
+          time,
+          reducedMotion: !!prefersReducedMotion,
+          labels: loc === "ar"
+            ? ["ش", "ق", "ج", "غ"]
+            : ["N", "E", "S", "W"],
+        });
+      }
+
+      // قوس البوصلة السفلي — يُخفى في الشاشات القصيرة
       if (rawHeading >= 0 && diff >= 0) {
-        const arcCX = cx;
-        const arcCY = h - 65;
-        const arcR = Math.min(w * 0.35, 130);
+        if (!compact) {
+          const arcCX = cx;
+          const arcCY = h - 55;
+          const arcR = Math.min(w * 0.28, 92);
+          const panelW = Math.min(w - 32, arcR * 2.6);
+          drawGlassPanel(arcCX, h - 170, panelW, 170, 20);
 
-        drawGlassPanel(arcCX, arcCY, arcR * 2.2, 100, 16);
+          const arcStart = Math.PI;
+          const arcEnd = Math.PI * 2;
 
-        const arcStart = -Math.PI * 0.7;
-        const arcEnd = Math.PI * 0.7;
-        const totalArc = arcEnd - arcStart;
-
-        ctx!.beginPath();
-        ctx!.arc(arcCX, arcCY, arcR, arcStart, arcEnd);
-        ctx!.strokeStyle = C.whiteGhost;
-        ctx!.lineWidth = 3;
-        ctx!.stroke();
-
-        if (!prefersReducedMotion) {
-          const pulseT = (Math.sin(time / 600) + 1) / 2;
           ctx!.beginPath();
           ctx!.arc(arcCX, arcCY, arcR, arcStart, arcEnd);
-          ctx!.strokeStyle = `rgba(123, 108, 246, ${0.15 + pulseT * 0.25})`;
-          ctx!.lineWidth = 8;
+          ctx!.strokeStyle = C.whiteGhost;
+          ctx!.lineWidth = 3;
           ctx!.stroke();
-        }
 
-        for (let deg = 0; deg <= 180; deg += 10) {
-          const a = arcStart + (deg / 180) * Math.PI;
-          const isMain = deg % 30 === 0;
-          const r1 = arcR + (isMain ? 4 : 2);
-          const r2 = arcR + (isMain ? 14 : 8);
-          ctx!.beginPath();
-          ctx!.moveTo(arcCX + Math.cos(a) * r1, arcCY + Math.sin(a) * r1);
-          ctx!.lineTo(arcCX + Math.cos(a) * r2, arcCY + Math.sin(a) * r2);
-          ctx!.strokeStyle = isMain ? C.whiteFaint : C.whiteGhost;
-          ctx!.lineWidth = isMain ? 2 : 1;
-          ctx!.stroke();
-        }
-
-        const normDiff = Math.min(diff, 60) / 60;
-        const markerAngle = arcStart + totalArc * (1 - normDiff);
-
-        ctx!.save();
-        if (!prefersReducedMotion) {
-          ctx!.shadowColor = diff < 10 ? C.teal : C.purple;
-          ctx!.shadowBlur = 10;
-        }
-        ctx!.beginPath();
-        ctx!.arc(arcCX, arcCY, arcR, arcStart, markerAngle);
-        ctx!.strokeStyle = diff < 10 ? C.teal : diff < 20 ? C.purple : C.coral;
-        ctx!.lineWidth = 5;
-        ctx!.lineCap = "round";
-        ctx!.stroke();
-        ctx!.restore();
-
-        const px = arcCX + (arcR + 18) * Math.cos(markerAngle);
-        const py = arcCY + (arcR + 18) * Math.sin(markerAngle);
-        ctx!.save();
-        ctx!.translate(px, py);
-        ctx!.rotate(markerAngle + Math.PI / 2);
-        if (!prefersReducedMotion) {
-          ctx!.shadowColor = C.purple;
-          ctx!.shadowBlur = 8;
-        }
-        ctx!.beginPath();
-        ctx!.moveTo(0, -10);
-        ctx!.lineTo(-7, 7);
-        ctx!.lineTo(7, 7);
-        ctx!.closePath();
-        ctx!.fillStyle = diff < 10 ? C.teal : C.purple;
-        ctx!.fill();
-        ctx!.restore();
-
-        ctx!.fillStyle = C.whiteFaint;
-        ctx!.font = "bold 28px system-ui, sans-serif";
-        ctx!.textAlign = "center";
-        ctx!.textBaseline = "middle";
-        ctx!.fillText(`${Math.round(rawHeading)}°`, arcCX, arcCY - 28);
-        ctx!.fillStyle = C.whiteGhost;
-        ctx!.font = "10px system-ui, sans-serif";
-        ctx!.fillText(Lc("اتجاه الجهاز", "Device", "Cihaz", "Perangkat", "Appareil"), arcCX, arcCY - 14);
-
-        const qiblaLocalDeg = ((currentBearing - rawHeading + 360) % 360);
-        if (qiblaLocalDeg <= 180) {
-          const qiblaAngle = arcStart + (qiblaLocalDeg / 180) * Math.PI;
-          const qx = arcCX + Math.cos(qiblaAngle) * (arcR + 24);
-          const qy = arcCY + Math.sin(qiblaAngle) * (arcR + 24);
-          ctx!.save();
-          ctx!.font = "16px system-ui, sans-serif";
-          ctx!.textAlign = "center";
-          ctx!.textBaseline = "middle";
-          ctx!.fillText("🕋", qx, qy + 2);
-          ctx!.restore();
-        }
-
-        if (!alignedState) {
-          let turnAngle = angleDiff(currentBearing, rawHeading);
-          ctx!.save();
-          ctx!.translate(cx, cy);
-          const intensity = Math.min(Math.abs(turnAngle) / 30, 1);
-          const turnDir = turnAngle > 0 ? 1 : -1;
-          const needleLen = 35 + intensity * 20;
           if (!prefersReducedMotion) {
-            ctx!.shadowColor = C.purple;
-            ctx!.shadowBlur = 15;
+            const pulseT = (Math.sin(time / 600) + 1) / 2;
+            ctx!.beginPath();
+            ctx!.arc(arcCX, arcCY, arcR, arcStart, arcEnd);
+            ctx!.strokeStyle = alignedState
+              ? `rgba(230, 190, 99, ${0.18 + pulseT * 0.24})`
+              : `rgba(123, 108, 246, ${0.12 + pulseT * 0.18})`;
+            ctx!.lineWidth = 8;
+            ctx!.stroke();
           }
-          ctx!.rotate(-turnDir * intensity * (Math.PI / 4));
 
+          for (let deg = 0; deg <= 180; deg += 10) {
+            const a = arcStart + (deg / 180) * Math.PI;
+            const isMain = deg % 30 === 0;
+            const r1 = arcR + (isMain ? 4 : 2);
+            const r2 = arcR + (isMain ? 14 : 8);
+            ctx!.beginPath();
+            ctx!.moveTo(arcCX + Math.cos(a) * r1, arcCY + Math.sin(a) * r1);
+            ctx!.lineTo(arcCX + Math.cos(a) * r2, arcCY + Math.sin(a) * r2);
+            ctx!.strokeStyle = isMain ? C.whiteFaint : C.whiteGhost;
+            ctx!.lineWidth = isMain ? 2 : 1;
+            ctx!.stroke();
+          }
+
+          // The gauge reads like a steering arc: centred when aligned, and
+          // leaning to the side you still need to turn towards.
+          const signedTurn = angleDiff(currentBearing, rawHeading);
+          const normTurn = Math.min(Math.abs(signedTurn), 90) / 90;
+          const markerAngle =
+            Math.PI * 1.5 + (signedTurn >= 0 ? 1 : -1) * normTurn * (Math.PI / 2);
+
+          ctx!.save();
+          if (!prefersReducedMotion) {
+            ctx!.shadowColor = Math.abs(signedTurn) < 10 ? C.gold : C.purple;
+            ctx!.shadowBlur = 10;
+          }
           ctx!.beginPath();
-          ctx!.moveTo(0, -needleLen);
-          ctx!.lineTo(12, -8);
-          ctx!.lineTo(8, 0);
-          ctx!.lineTo(12, 8);
-          ctx!.lineTo(0, needleLen * 0.4);
-          ctx!.lineTo(-12, 8);
-          ctx!.lineTo(-8, 0);
-          ctx!.lineTo(-12, -8);
+          ctx!.arc(arcCX, arcCY, arcR, Math.PI * 1.5, markerAngle, signedTurn < 0);
+          ctx!.strokeStyle = alignedState
+            ? C.gold
+            : Math.abs(signedTurn) < 20
+              ? C.teal
+              : Math.abs(signedTurn) < 45
+                ? C.purple
+                : C.coral;
+          ctx!.lineWidth = 5;
+          ctx!.lineCap = "round";
+          ctx!.stroke();
+          ctx!.restore();
+
+          const px = arcCX + (arcR + 18) * Math.cos(markerAngle);
+          const py = arcCY + (arcR + 18) * Math.sin(markerAngle);
+          ctx!.save();
+          ctx!.translate(px, py);
+          ctx!.rotate(markerAngle + Math.PI / 2);
+          if (!prefersReducedMotion) {
+            ctx!.shadowColor = Math.abs(signedTurn) < 10 ? C.gold : C.purple;
+            ctx!.shadowBlur = 8;
+          }
+          ctx!.beginPath();
+          ctx!.moveTo(0, -9);
+          ctx!.lineTo(-6.5, 6.5);
+          ctx!.lineTo(6.5, 6.5);
           ctx!.closePath();
-
-          const grad = ctx!.createLinearGradient(0, -needleLen, 0, needleLen * 0.4);
-          grad.addColorStop(0, C.goldLight);
-          grad.addColorStop(0.5, C.gold);
-          grad.addColorStop(1, C.goldDeep);
-          ctx!.fillStyle = grad;
+          ctx!.fillStyle = alignedState
+            ? C.gold
+            : Math.abs(signedTurn) < 20
+              ? C.teal
+              : Math.abs(signedTurn) < 45
+                ? C.purple
+                : C.coral;
           ctx!.fill();
-          ctx!.strokeStyle = C.goldDeep;
-          ctx!.lineWidth = 1.5;
-          ctx!.stroke();
-          ctx!.shadowBlur = 0;
-
-          ctx!.beginPath();
-          ctx!.arc(0, 0, 8, 0, Math.PI * 2);
-          ctx!.fillStyle = C.nightDeep;
-          ctx!.fill();
-          ctx!.strokeStyle = C.gold;
-          ctx!.lineWidth = 2;
-          ctx!.stroke();
           ctx!.restore();
 
           ctx!.fillStyle = C.whiteFaint;
-          ctx!.font = "bold 16px system-ui, sans-serif";
+          ctx!.font = "bold 28px system-ui, sans-serif";
           ctx!.textAlign = "center";
           ctx!.textBaseline = "middle";
-          const turnIcon = Math.abs(turnAngle) < 5 ? "⬆️" : turnAngle > 0 ? "↩️" : "↪️";
-          ctx!.fillText(turnIcon, cx, cy + 80);
+          ctx!.fillText(`${Math.round(rawHeading)}°`, arcCX, arcCY - 28);
+          ctx!.fillStyle = "rgba(255,255,255,0.45)";
+          ctx!.font = "10px system-ui, sans-serif";
+          ctx!.fillText(Lc("اتجاه الجهاز", "Device", "Cihaz", "Perangkat", "Appareil"), arcCX, arcCY - 14);
+        }
 
-          ctx!.font = "bold 16px system-ui, sans-serif";
-          ctx!.fillStyle = "rgba(255,255,255,0.9)";
-          const turnText = Math.abs(turnAngle) < 5
-            ? Lc("اتجه للأمام", "Go straight", "Düz ilerleyin", "Lurus", "Tout droit")
-            : turnAngle > 0
-              ? Lc("لف يمينًا", "Turn right", "Sağa dönün", "Belok kanan", "Tournez à droite")
-              : Lc("لف يسارًا", "Turn left", "Sola dönün", "Belok kiri", "Tournez à gauche");
-          ctx!.fillText(turnText, cx, cy + 103);
+        if (rawHeading >= 0) {
+          const turnAngle = angleDiff(currentBearing, rawHeading);
+          const pointerRotation = (angleDiff(currentBearing, smoothHeadingRef.current) * Math.PI) / 180;
+          const pointerW = clamp(Math.min(w, h) * 0.21, 68, 100);
+          const pointerH = pointerW * (4 / 3);
+          const statusY = cy + pointerH * 0.62 + 16;
 
-          ctx!.fillStyle = C.whiteGhost;
-          ctx!.font = "13px system-ui, sans-serif";
-          ctx!.fillText(
-            Lc(`باقي ${Math.round(diff)}°`, `${Math.round(diff)}° remaining`, `${Math.round(diff)}° kaldı`, `${Math.round(diff)}° tersisa`, `${Math.round(diff)}° restant`),
-            cx, cy + 125
-          );
-        } else {
-          ctx!.save();
-          if (!burstDoneRef.current && !prefersReducedMotion) {
-            particles.emit(cx, cy - 20, 20, C.purple);
-            particles.emit(cx, cy - 20, 10, C.gold);
-            burstDoneRef.current = true;
-          }
-          particles.draw(ctx!);
-
-          const t = Math.min(1, revealProgressRef.current * 2);
-          const revealScale = t < 1 ? Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1 : 1;
-          const glowR = 100 * revealScale;
-          const glowGrad = ctx!.createRadialGradient(cx, cy - 20, 0, cx, cy - 20, glowR);
-          glowGrad.addColorStop(0, `rgba(123,108,246,${0.4 * revealScale})`);
-          glowGrad.addColorStop(0.4, `rgba(255,200,87,${0.2 * revealScale})`);
-          glowGrad.addColorStop(1, `rgba(123,108,246,0)`);
-          ctx!.fillStyle = glowGrad;
-          ctx!.beginPath();
-          ctx!.arc(cx, cy - 20, glowR, 0, Math.PI * 2);
-          ctx!.fill();
-
-          if (!prefersReducedMotion) {
-            const rippleR = 60 + 20 * Math.sin(time / 200) * revealScale;
-            ctx!.strokeStyle = `rgba(123,108,246,${0.3 * revealScale})`;
-            ctx!.lineWidth = 2;
+          // Soft aligned aura, kept behind the architectural pointer.
+          if (alignedState) {
+            ctx!.save();
+            const t = Math.min(1, revealProgressRef.current * 2);
+            const revealScale = t < 1
+              ? Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1
+              : 1;
+            const glowR = 104 * revealScale;
+            const glowGrad = ctx!.createRadialGradient(cx, cy, 0, cx, cy, glowR);
+            glowGrad.addColorStop(0, `rgba(230,190,99,${0.38 * revealScale})`);
+            glowGrad.addColorStop(0.42, `rgba(123,108,246,${0.16 * revealScale})`);
+            glowGrad.addColorStop(1, "rgba(123,108,246,0)");
+            ctx!.fillStyle = glowGrad;
             ctx!.beginPath();
-            ctx!.arc(cx, cy - 20, rippleR, 0, Math.PI * 2);
-            ctx!.stroke();
+            ctx!.arc(cx, cy, glowR, 0, Math.PI * 2);
+            ctx!.fill();
 
-            const rippleR2 = 75 + 25 * Math.sin(time / 250 + 1) * revealScale;
-            ctx!.strokeStyle = `rgba(255,200,87,${0.15 * revealScale})`;
-            ctx!.lineWidth = 1;
-            ctx!.beginPath();
-            ctx!.arc(cx, cy - 20, rippleR2, 0, Math.PI * 2);
-            ctx!.stroke();
-
-            for (let i = 0; i < 12; i++) {
-              const rayAngle = (i / 12) * Math.PI * 2 + time / 1000;
-              const rStart = 40 * revealScale;
-              const rEnd = (70 + 20 * Math.sin(time / 400 + i)) * revealScale;
+            if (!prefersReducedMotion) {
+              const rippleR = 64 + 18 * Math.sin(time / 200) * revealScale;
+              ctx!.strokeStyle = `rgba(230,190,99,${0.28 * revealScale})`;
+              ctx!.lineWidth = 1.6;
               ctx!.beginPath();
-              ctx!.moveTo(cx + Math.cos(rayAngle) * rStart, cy - 20 + Math.sin(rayAngle) * rStart);
-              ctx!.lineTo(cx + Math.cos(rayAngle) * rEnd, cy - 20 + Math.sin(rayAngle) * rEnd);
-              ctx!.strokeStyle = i % 2 === 0
-                ? `rgba(123,108,246,${0.08 * revealScale})`
-                : `rgba(255,200,87,${0.06 * revealScale})`;
-              ctx!.lineWidth = 3;
+              ctx!.arc(cx, cy, rippleR, 0, Math.PI * 2);
+              ctx!.stroke();
+
+              const rippleR2 = 82 + 20 * Math.sin(time / 260 + 1) * revealScale;
+              ctx!.strokeStyle = `rgba(255,200,87,${0.12 * revealScale})`;
+              ctx!.lineWidth = 1;
+              ctx!.beginPath();
+              ctx!.arc(cx, cy, rippleR2, 0, Math.PI * 2);
               ctx!.stroke();
             }
+            ctx!.restore();
           }
-          ctx!.restore();
+
+          drawQiblaPointer(ctx!, {
+            x: cx,
+            y: cy,
+            width: pointerW,
+            height: pointerH,
+            rotation: pointerRotation,
+            aligned: alignedState,
+            time,
+            reducedMotion: !!prefersReducedMotion,
+          });
+
+          ctx!.textAlign = "center";
+          ctx!.textBaseline = "middle";
+
+          if (alignedState) {
+            particles.draw(ctx!);
+            ctx!.fillStyle = C.goldLight;
+            ctx!.font = "bold 16px system-ui, -apple-system, sans-serif";
+            ctx!.fillText(
+              Lc("▼ أنت تواجه القبلة ▼", "▼ Facing Qibla ▼", "▼ Kıble yönündesiniz ▼", "▼ Menghadap kiblat ▼", "▼ Vous faites face à la Qibla ▼"),
+              cx, statusY
+            );
+            if (!isAbsoluteRef.current) {
+              ctx!.fillStyle = "rgba(255,255,255,0.45)";
+              ctx!.font = "11px system-ui, sans-serif";
+              ctx!.fillText(
+                Lc("اتجاه تقريبي — عاير البوصلة", "Approximate — calibrate the compass", "Yaklaşık — pusulayı kalibre edin", "Perkiraan — kalibrasi kompas", "Approximatif — calibrez la boussole"),
+                cx, statusY + 20
+              );
+            }
+          } else {
+            ctx!.fillStyle = C.whiteFaint;
+            ctx!.font = "bold 16px system-ui, sans-serif";
+            const turnIcon = Math.abs(turnAngle) < 5 ? "⬆️" : turnAngle > 0 ? "↩️" : "↪️";
+            ctx!.fillText(turnIcon, cx, statusY);
+
+            ctx!.fillStyle = "rgba(255,255,255,0.9)";
+            const turnText = Math.abs(turnAngle) < 5
+              ? Lc("اتجه للأمام", "Go straight", "Düz ilerleyin", "Lurus", "Tout droit")
+              : turnAngle > 0
+                ? Lc("لف يمينًا", "Turn right", "Sağa dönün", "Belok kanan", "Tournez à droite")
+                : Lc("لف يسارًا", "Turn left", "Sola dönün", "Belok kiri", "Tournez à gauche");
+            ctx!.fillText(turnText, cx, statusY + 23);
+
+            ctx!.fillStyle = "rgba(255,255,255,0.45)";
+            ctx!.font = "13px system-ui, sans-serif";
+            ctx!.fillText(
+              Lc(`باقي ${Math.round(diff)}°`, `${Math.round(diff)}° remaining`, `${Math.round(diff)}° kaldı`, `${Math.round(diff)}° tersisa`, `${Math.round(diff)}° restant`),
+              cx, statusY + 45
+            );
+          }
         }
       }
 
-      // HUD علوي
-      ctx!.fillStyle = C.whiteFaint;
-      ctx!.font = "bold 15px system-ui, sans-serif";
-      ctx!.textAlign = loc === "ar" ? "right" : "left";
-      ctx!.textBaseline = "top";
-      const pad = 16;
-      const xPos = loc === "ar" ? w - pad : pad;
-      ctx!.fillText(
-        Lc(`اتجاه القبلة: ${currentBearing.toFixed(1)}°`, `Qibla: ${currentBearing.toFixed(1)}°`, `Kıble: ${currentBearing.toFixed(1)}°`, `Kiblat: ${currentBearing.toFixed(1)}°`, `Qibla: ${currentBearing.toFixed(1)}°`),
-        xPos, pad
-      );
+      // HUD علوي (يُخفى في الشاشات القصيرة لتفادي التزاحم)
+      if (!compact) {
+        ctx!.fillStyle = C.whiteFaint;
+        ctx!.font = "bold 15px system-ui, sans-serif";
+        ctx!.textAlign = loc === "ar" ? "right" : "left";
+        ctx!.textBaseline = "top";
+        const hudTop = 120;
+        const xPos = loc === "ar" ? w - 16 : 16;
+        ctx!.fillText(
+          Lc(`اتجاه القبلة: ${currentBearing.toFixed(1)}°`, `Qibla: ${currentBearing.toFixed(1)}°`, `Kıble: ${currentBearing.toFixed(1)}°`, `Kiblat: ${currentBearing.toFixed(1)}°`, `Qibla: ${currentBearing.toFixed(1)}°`),
+          xPos, hudTop
+        );
 
-      if (rawHeading >= 0) {
-        ctx!.font = "12px system-ui, sans-serif";
-        ctx!.fillStyle = C.whiteGhost;
-        ctx!.fillText(
-          Lc(`جهازك: ${Math.round(rawHeading)}°`, `Device: ${Math.round(rawHeading)}°`, `Cihaz: ${Math.round(rawHeading)}°`, `Perangkat: ${Math.round(rawHeading)}°`, `Appareil: ${Math.round(rawHeading)}°`),
-          xPos, pad + 22
-        );
-        const d = calcDistance(lat, lng);
-        ctx!.fillText(
-          Lc(`المسافة: ${d.toLocaleString('en-US')} كم`, `Distance: ${d.toLocaleString('en-US')} km`, `Mesafe: ${d.toLocaleString('en-US')} km`, `Jarak: ${d.toLocaleString('en-US')} km`, `Distance: ${d.toLocaleString('en-US')} km`),
-          xPos, pad + 40
-        );
+        if (rawHeading >= 0) {
+          ctx!.font = "12px system-ui, sans-serif";
+          ctx!.fillStyle = "rgba(255,255,255,0.45)";
+          ctx!.fillText(
+            Lc(`جهازك: ${Math.round(rawHeading)}°`, `Device: ${Math.round(rawHeading)}°`, `Cihaz: ${Math.round(rawHeading)}°`, `Perangkat: ${Math.round(rawHeading)}°`, `Appareil: ${Math.round(rawHeading)}°`),
+            xPos, hudTop + 22
+          );
+          const d = calcDistance(lat, lng);
+          ctx!.fillText(
+            Lc(`المسافة: ${d.toLocaleString('en-US')} كم`, `Distance: ${d.toLocaleString('en-US')} km`, `Mesafe: ${d.toLocaleString('en-US')} km`, `Jarak: ${d.toLocaleString('en-US')} km`, `Distance: ${d.toLocaleString('en-US')} km`),
+            xPos, hudTop + 40
+          );
+        }
       }
 
       // Idle detection — تقليل FPS إلى ~15 عند السكون
@@ -1136,7 +1422,9 @@ function ARCamera({
       }
     };
 
-    rafRef.current = requestAnimationFrame(draw);
+    // Paint the first frame immediately so the overlay is never blank while
+    // the browser warms up requestAnimationFrame. draw() schedules the loop.
+    draw(performance.now());
     return () => {
       cancelAnimationFrame(rafRef.current);
       if (idleTimerRef.current) { clearTimeout(idleTimerRef.current); idleTimerRef.current = null; }
@@ -1155,22 +1443,32 @@ function ARCamera({
   }, [hasSensor, isAbsolute, confidence, L]);
 
   const toneClass = accuracyBadge.tone === "red"
-    ? "bg-red-500/80 text-white"
+    ? "bg-red-600/90 text-white"
     : accuracyBadge.tone === "amber"
-      ? "bg-amber-400/90 text-amber-950"
-      : "bg-emerald-500/85 text-white";
+      ? "bg-amber-400/95 text-amber-950"
+      : "bg-emerald-700/90 text-white";
 
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-50 bg-black overflow-hidden"
+      className={`fixed inset-0 z-50 overflow-hidden ${compassOnly ? "bg-[#04110D]" : "bg-black"}`}
       role="application"
       aria-label={L("كاميرا اتجاه القبلة", "Qibla Camera", "Kıble Kamerası", "Kamera Kiblat", "Caméra Qibla")}
     >
+      {compassOnly && (
+        <div
+          className="absolute inset-0"
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(ellipse 85% 62% at 50% 42%, rgba(12,90,70,0.58), rgba(4,17,13,0.98) 74%)",
+          }}
+        />
+      )}
       <video
         ref={videoRef}
         autoPlay playsInline muted
-        className="absolute inset-0 w-full h-full object-cover"
+        className={`absolute inset-0 w-full h-full object-cover ${compassOnly ? "invisible" : ""}`}
         aria-hidden="true"
       />
       <canvas
@@ -1190,34 +1488,12 @@ function ARCamera({
         )}
       </div>
 
-      {/* الكعبة عند المحاذاة */}
-      {aligned && kaabaReady && (
-        <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none"
-          style={{ animation: 'kaabaReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both' }}
-          aria-hidden="true"
-        >
-          <div className="relative animate-bounce-gentle">
-            {kaabaImgRef.current && (
-              <img
-                src={kaabaImgRef.current.src}
-                alt=""
-                className="w-48 h-56 md:w-60 md:h-72 object-contain drop-shadow-[0_0_30px_rgba(255,215,0,0.6)]"
-              />
-            )}
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
-              <p
-                className="text-3xl font-bold text-yellow-400 drop-shadow-[0_0_10px_rgba(255,215,0,0.8)]"
-                style={{ animation: 'shimmer 2s ease-in-out infinite' }}
-              >
-                {L("الله أكبر", "Allahu Akbar", "Allahu Ekber", "Allahu Akbar", "Allahu Akbar")}
-              </p>
-              <p className="text-sm text-yellow-200 mt-1 opacity-80">
-                {L("القبلة أمامك — تقريبي", "Qibla is ahead — approximate", "Kıble karşınızda — yaklaşık", "Kiblat di depan — perkiraan", "La Qibla est devant — approximatif")}
-              </p>
-            </div>
-          </div>
-        </div>
+      {showCalibrationGuide && (
+        <CompassCalibrationGuide
+          L={L}
+          onStart={dismissCalibrationGuide}
+          onSkip={dismissCalibrationGuide}
+        />
       )}
 
       {/* iOS Permission */}
@@ -1244,30 +1520,72 @@ function ARCamera({
             >
               ✅ {L("السماح", "Allow", "İzin Ver", "Izinkan", "Autoriser")}
             </button>
+            <button
+              onClick={() => {
+                setNeedsIOSPermission(false);
+                hasSensorRef.current = false;
+                setHasSensor(false);
+              }}
+              className="mx-auto mt-3 rounded-lg px-3 py-2 text-xs font-semibold text-white/65 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6BE63]"
+            >
+              {L("استخدم الزاوية الرقمية فقط", "Use the numeric bearing only", "Yalnızca sayısal açıyı kullan", "Gunakan sudut numerik saja", "Utiliser uniquement l'angle numérique")}
+            </button>
           </div>
         </div>
       )}
 
-      {/* لا يوجد مستشعر — وضع بديل كامل */}
-      {!hasSensor && !needsIOSPermission && cameraReady && (
-        <div className="absolute inset-x-4 top-16 z-20 bg-amber-500/95 text-amber-950 rounded-xl p-4 text-sm shadow-xl">
-          <strong>⚠️ {L("لا يوجد مستشعر اتجاه", "No orientation sensor", "Sensör bulunamadı", "Tidak ada sensor", "Pas de capteur")}</strong>
-          <p className="mt-1 text-xs leading-relaxed">
-            {L(
-              "استخدم بوصلة عادية ووجّهها إلى:",
-              "Use a regular compass and point it to:",
-              "Normal bir pusula kullanın:",
-              "Gunakan kompas biasa dan arahkan ke:",
-              "Utilisez une boussole classique et pointez vers :"
-            )}{" "}
-            <span className="font-bold text-base">{bearing.toFixed(1)}°</span>
-            {L(" من الشمال الجغرافي.", " from true north.", " gerçek kuzeyden.", " dari utara sebenar.", " du Nord vrai.")}
-          </p>
+      {/* لا يوجد مستشعر — لا نعرض سهمًا وهميًا؛ نعطي الزاوية الرقمية بوضوح */}
+      {!hasSensor && !needsIOSPermission && !camError && (
+        <div
+          className="absolute inset-0 z-30 overflow-y-auto bg-[#FBF7EE] text-[#083B2E]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="no-sensor-title"
+        >
+          <div className="mx-auto flex min-h-full w-full max-w-md flex-col items-center justify-center px-6 py-10 text-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#083B2E] text-3xl shadow-lg shadow-[#083B2E]/15" aria-hidden="true">
+              🧭
+            </div>
+            <h2 id="no-sensor-title" className="mt-5 text-2xl font-black leading-9">
+              {L("البوصلة غير متوفرة", "Compass unavailable", "Pusula kullanılamıyor", "Kompas tidak tersedia", "Boussole indisponible")}
+            </h2>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-[#5E6B66]">
+              {L(
+                "هذا الجهاز أو المتصفح لا يرسل قراءة من مستشعر البوصلة، فلا يمكن تدوير السهم بدقة. استخدم الزاوية التالية مع بوصلة عادية.",
+                "This device or browser does not report a magnetic compass reading, so the arrow cannot rotate accurately. Use the bearing below with a physical compass.",
+                "Bu cihaz veya tarayıcı manyetik pusula verisi göndermiyor; ok doğru dönemez. Aşağıdaki açıyı fiziksel pusula ile kullanın.",
+                "Perangkat atau browser ini tidak mengirim data kompas magnetik, jadi panah tidak bisa berputar akurat. Gunakan sudut di bawah dengan kompas fisik.",
+                "Cet appareil ou navigateur ne fournit pas de lecture de boussole magnétique ; la flèche ne peut pas tourner correctement. Utilisez l'angle ci-dessous avec une boussole physique."
+              )}
+            </p>
+
+            <div className="mt-6 w-full rounded-3xl border border-[#0C5A46]/10 bg-white px-6 py-5 shadow-[0_14px_36px_rgba(8,59,46,0.08)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5E6B66]">
+                {L("زاوية القبلة من الشمال الجغرافي", "Qibla from true north", "Gerçek kuzeyden kıble", "Kiblat dari utara sebenarnya", "Qibla depuis le Nord vrai")}
+              </p>
+              <p className="mt-1 text-5xl font-black tabular-nums text-[#0C5A46]">{bearing.toFixed(1)}°</p>
+              {cityName && <p className="mt-1 text-xs font-semibold text-[#5E6B66]">📍 {cityName}</p>}
+            </div>
+
+            <button
+              type="button"
+              onClick={onBack}
+              className="mt-6 w-full rounded-2xl bg-[#0C5A46] px-6 py-4 text-sm font-black text-white transition-colors hover:bg-[#083B2E] active:scale-[0.99]"
+            >
+              {L("رجوع — اختر موقعًا آخر", "Back — choose another location", "Geri — başka konum seç", "Kembali — pilih lokasi lain", "Retour — choisir un autre lieu")}
+            </button>
+            <a
+              href={locale === "ar" ? "/tools/qibla-direction" : `/${locale}/tools/qibla-direction`}
+              className="mt-3 text-xs font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4 hover:text-[#083B2E]"
+            >
+              🧭 {L("افتح بوصلة القبلة الرقمية", "Open the digital Qibla compass", "Dijital kıble pusulasını aç", "Buka kompas kiblat digital", "Ouvrir la boussole Qibla numérique")}
+            </a>
+          </div>
         </div>
       )}
 
       {/* خطأ الكاميرا مع خيارات بديلة */}
-      {camError && (
+      {camError && !needsIOSPermission && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/85 z-30" role="dialog" aria-modal="true">
           <div className="text-center p-6 max-w-sm">
             <div className="text-5xl mb-4" aria-hidden="true">
@@ -1278,6 +1596,12 @@ function ARCamera({
             </div>
             <p className="text-red-300 font-semibold mb-4 text-lg">{camError}</p>
             <div className="flex flex-col gap-3">
+              <button
+                onClick={switchToCompass}
+                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-xl font-bold transition-colors active:scale-95"
+              >
+                🧭 {L("استخدم البوصلة بدون كاميرا", "Use the compass without camera", "Kamerayı kullanmadan pusulayı kullan", "Gunakan kompas tanpa kamera", "Utiliser la boussole sans caméra")}
+              </button>
               {camErrorKind !== "insecure" && (
                 <button
                   onClick={startCamera}
@@ -1297,23 +1621,48 @@ function ARCamera({
         </div>
       )}
 
-      {/* شارة الجودة/الدقة (أعلى المنتصف) */}
-      {cameraReady && !camError && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1">
-          <div className={`${toneClass} text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-md`}>
+      {/* شارة الجودة/الدقة (أعلى المنتصف) — اضغط لفتح دليل المعايرة */}
+      {(cameraReady || compassOnly) && !camError && !showCalibrationGuide && hasSensor && (
+        <div className="absolute top-1 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-0.5">
+          <button
+            type="button"
+            onClick={() => setShowCalibrationGuide(true)}
+            className={`${toneClass} text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6BE63]`}
+            aria-label={`${accuracyBadge.text} — ${L("اضغط لفتح دليل المعايرة", "Tap to open the calibration guide", "Kalibrasyon rehberini açmak için dokunun", "Ketuk untuk membuka panduan kalibrasi", "Touchez pour ouvrir le guide de calibration")}`}
+          >
             {accuracyBadge.text}
-          </div>
-          <div className="bg-black/40 backdrop-blur-md text-white/80 text-[10px] px-3 py-1 rounded-full border border-white/10">
-            {L("أبعد الهاتف عن المعادن والمكيفات", "Keep phone away from metal & AC units", "Metalden uzak durun", "Jauhkan dari logam", "Éloignez du métal")}
-          </div>
+          </button>
+          {compassOnly ? (
+            <div className="bg-black/40 backdrop-blur-md text-white/80 text-[10px] px-3 py-1 rounded-full border border-white/10">
+              {L("وضع البوصلة — بدون كاميرا", "Compass mode — no camera", "Pusula modu — kamerasız", "Mode kompas — tanpa kamera", "Mode boussole — sans caméra")}
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowCalibrationGuide(true)}
+              className="bg-black/40 backdrop-blur-md text-white/80 text-[10px] px-3 py-1 rounded-full border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6BE63]"
+            >
+              {L("اضغط للمعايرة", "Tap to calibrate", "Kalibre etmek için dokunun", "Ketuk untuk kalibrasi", "Touchez pour calibrer")}
+            </button>
+          )}
         </div>
       )}
 
       {/* أزرار التحكم العلوية */}
       <div
-        className="absolute top-4 z-10 flex gap-2"
+        className="absolute top-16 z-10 flex gap-2"
         style={locale === "ar" ? { left: 16 } : { right: 16 }}
       >
+        <button
+          onClick={compassOnly ? switchToCamera : switchToCompass}
+          className="bg-black/30 hover:bg-black/50 text-white w-11 h-11 rounded-xl transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center"
+          aria-label={compassOnly
+            ? L("استخدم الكاميرا", "Use the camera", "Kamerayı kullan", "Gunakan kamera", "Utiliser la caméra")
+            : L("استخدم البوصلة بدون كاميرا", "Use the compass without camera", "Kamerayı kullanmadan pusulayı kullan", "Gunakan kompas tanpa kamera", "Utiliser la boussole sans caméra")}
+          aria-pressed={compassOnly}
+        >
+          {compassOnly ? "📷" : "🧭"}
+        </button>
         <button
           onClick={() => setVoiceOn(v => !v)}
           className={`bg-black/30 hover:bg-black/50 text-white w-11 h-11 rounded-xl transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center ${voiceOn ? "bg-purple-600/60" : ""}`}
@@ -1341,7 +1690,7 @@ function ARCamera({
 
       <button
         onClick={() => { headingRef.current = -1; onBack(); }}
-        className="absolute top-4 z-10 bg-black/30 hover:bg-black/50 text-white px-4 py-2 rounded-xl transition-colors text-sm backdrop-blur-md border border-white/10 font-semibold"
+        className="absolute top-16 z-10 bg-black/30 hover:bg-black/50 text-white px-4 py-2 rounded-xl transition-colors text-sm backdrop-blur-md border border-white/10 font-semibold"
         style={locale === "ar" ? { right: 16 } : { left: 16 }}
         aria-label={L("رجوع للإعدادات", "Back to setup", "Ayarlara dön", "Kembali", "Retour")}
       >
@@ -1349,14 +1698,14 @@ function ARCamera({
       </button>
 
       {/* اسم المدينة في الأسفل */}
-      {cityName && cameraReady && (
+      {cityName && (cameraReady || compassOnly) && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 bg-black/40 backdrop-blur-md text-white text-xs px-4 py-2 rounded-full border border-white/10 font-medium">
           📍 {cityName}
         </div>
       )}
 
       {/* تحميل الكاميرا */}
-      {!cameraReady && !camError && !needsIOSPermission && (
+      {!cameraReady && !camError && !needsIOSPermission && !showCalibrationGuide && !compassOnly && (
         <div className="absolute inset-0 flex items-center justify-center z-20">
           <div className="text-center">
             <div className="w-14 h-14 border-4 border-purple-400/30 border-t-purple-400 rounded-full animate-spin mx-auto mb-4" aria-hidden="true" />
@@ -1367,26 +1716,6 @@ function ARCamera({
         </div>
       )}
 
-      <style jsx>{`
-        @keyframes kaabaReveal {
-          from { opacity: 0; transform: scale(0.3); }
-          to { opacity: 1; transform: scale(1); }
-        }
-        @keyframes shimmer {
-          0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4); }
-          50% { text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 0 40px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.3); }
-        }
-        @keyframes bounce-gentle {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-8px); }
-        }
-        .animate-bounce-gentle {
-          animation: bounce-gentle 3s ease-in-out infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-bounce-gentle { animation: none; }
-        }
-      `}</style>
     </div>
   );
 }
@@ -1400,14 +1729,14 @@ type Mode = "idle" | "city" | "manual" | "locating" | "error" | "preflight";
 
 const seoContentByLocale: Record<Locale, string[]> = {
   ar: [
-    "كاميرا القبلة تعرض سهماً ذهبياً فوق صورة الكاميرا الخلفية. اختر موقعك أولاً (GPS أو مدينة أو إحداثيات يدوية)، ثم اضغط بدء الكاميرا واسمح بالوصول. وجّه الهاتف ببطء نحو المكان الذي تظنه القبلة؛ عندما يظهر السهم في منتصف الشاشة تكون في الاتجاه العام. صورة الكاميرا تُعالج محلياً ولا تُرفع إلى خادم.",
+    "كاميرا القبلة تعرض سهماً ذهبياً فوق صورة الكاميرا الخلفية. اختر موقعك أولاً (GPS أو مدينة أو إحداثيات يدوية)، ثم اضغط بدء الكاميرا واسمح بالوصول. وجّه الهاتف ببطء نحو المكان الذي تظنه القبلة؛ عندما يشير السهم لأعلى تكون في اتجاه القبلة. صورة الكاميرا تُعالج محلياً ولا تُرفع إلى خادم.",
     "إذا لم تظهر الكاميرا، تحقق من إذن الكاميرا في المتصفح ومن أن الصفحة تعمل على HTTPS. على iPhone قد يطلب المتصفح إذن مستشعر الحركة؛ اضغط السماح. الأداة تحتاج حساس اتجاه لتدوير السهم؛ إن لم يوجد فستظهر الزاوية الرقمية فقط.",
     "المعايرة: ابتعد عن المعادن والمكيفات والسماعات والحواسيب، ثم حرّك الهاتف على شكل 8 لعدة ثوانٍ. تظهر رسالة المعايرة عندما يرصد النظام اهتزازاً حقيقياً. شارة الجودة تعطيك ملخصاً: Excellent/Good للاتجاه العام، Approximate/Low quality لإعادة المحاولة.",
     "الخصوصية: الموقع يُحفظ محلياً فقط، ونسخة GPS تُقرّب إلى 0.1 درجة (نحو 11 كم)، وتُحذف بعد 30 يوماً. يمكنك إيقاف الحفظ أو مسح الموقع من داخل الأداة. لا تُرسل صورة الكاميرا أو الموقع إلى أي خادم.",
     "على الأجهزة بدون حساس اتجاه، استخدم الزاوية الرقمية مع بوصلة عادية. الكاميرا تعرض الاتجاه بصرياً لكنها لا تستطيع تعويض حساس غير موجود. للمسافات الصغيرة أو الغرف الصغيرة، العرض البصري أسهل من تحويل رقم إلى اتجاه.",
   ],
   en: [
-    "Qibla Camera draws a gold arrow over the rear camera feed. Choose your location first (GPS, a city, or manual coordinates), then tap Start Camera and grant access. Turn the phone slowly toward what you think is the Qibla; when the arrow sits in the middle of the screen you are in the general direction. The camera frame is processed locally and is never uploaded.",
+    "Qibla Camera draws a gold arrow over the rear camera feed. Choose your location first (GPS, a city, or manual coordinates), then tap Start Camera and grant access. Turn the phone slowly toward what you think is the Qibla; when the arrow points straight up, you are facing the Qibla. The camera frame is processed locally and is never uploaded.",
     "If the camera does not appear, check the browser camera permission and make sure the page is on HTTPS. On iPhone the browser may ask for motion-sensor permission; tap Allow. The tool needs an orientation sensor to rotate the arrow; without one it shows the numeric bearing only.",
     "Calibration: move away from metal, air conditioners, speakers and laptops, then move the phone in a figure-eight for a few seconds. The calibration prompt appears when the system detects real jitter. The quality badge gives you a summary: Excellent/Good for general direction, Approximate/Low quality to retry.",
     "Privacy: the location is stored locally only, a GPS copy is rounded to 0.1° (about 11 km), and it is deleted after 30 days. You can turn saving off or clear the location from inside the tool. The camera frame and location are not sent to any server.",
@@ -1592,6 +1921,7 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
   const [manualLat, setManualLat] = useState("");
   const [manualLng, setManualLng] = useState("");
   const [showAR, setShowAR] = useState(false);
+  const [arCompassOnly, setArCompassOnly] = useState(false);
   const [citySearch, setCitySearch] = useState("");
   const [lastLocation, setLastLocation] = useState<SavedLocation | null>(null);
   const [activeCityName, setActiveCityName] = useState<string>("");
@@ -1666,7 +1996,8 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
     });
   }, [saveLocation]);
 
-  const openCamera = useCallback(() => {
+  const openCamera = useCallback((compassOnly = false) => {
+    setArCompassOnly(compassOnly);
     setShowAR(true);
   }, []);
 
@@ -1820,7 +2151,7 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
       "step": [
         { "@type": "HowToStep", "name": L("تحديد الموقع", "Set location", "Konum ayarla", "Atur lokasi", "Définir la position"), "text": L("اختر GPS أو مدينتك أو أدخل الإحداثيات يدوياً", "Choose GPS, your city, or enter coordinates manually", "GPS, şehir veya manuel koordinat", "Pilih GPS, kota, atau manual", "GPS, ville ou coordonnées") },
         { "@type": "HowToStep", "name": L("السماح بالكاميرا والاتجاه", "Allow camera & orientation", "Kamera ve sensör izni", "Izin kamera dan sensor", "Autoriser caméra et capteur"), "text": L("انقر زر بدء الكاميرا ثم اسمح بالوصول", "Tap the start camera button and grant access", "Kamera başlat butonuna dokunun", "Ketuk mulai kamera lalu izinkan", "Touchez démarrer et autorisez") },
-        { "@type": "HowToStep", "name": L("توجيه الجهاز", "Point device", "Cihazı yönlendirin", "Arahkan perangkat", "Orientez l'appareil"), "text": L("اتبع السهم لتدوير الهاتف حتى تظهر الكعبة", "Follow the arrow to rotate until the Kaaba appears", "Kabe görünene kadar oku takip edin", "Ikuti panah hingga Ka'bah muncul", "Suivez la flèche jusqu'à voir la Kaaba") },
+        { "@type": "HowToStep", "name": L("توجيه الجهاز", "Point device", "Cihazı yönlendirin", "Arahkan perangkat", "Orientez l'appareil"), "text": L("اتبع السهم لتدوير الهاتف حتى يشير إلى القبلة", "Follow the arrow to rotate the phone until it points to the Qibla", "Ok kıbleyi gösterene kadar telefonu döndürün", "Ikuti panah untuk memutar ponsel hingga mengarah ke kiblat", "Suivez la flèche pour tourner le téléphone jusqu'à ce qu'il pointe vers la Qibla") },
       ]
     };
     return [howTo];
@@ -1836,6 +2167,7 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
         onBack={() => { setShowAR(false); setMode("idle"); }}
         locale={locale}
         cityName={activeCityName}
+        initialCompassOnly={arCompassOnly}
       />
     );
   }
@@ -2145,11 +2477,17 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
               </p>
               <div className="flex flex-col gap-3 max-w-xs mx-auto">
                 <button
-                  onClick={openCamera}
+                  onClick={() => openCamera(false)}
                   className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white font-bold px-6 py-3 rounded-xl transition-colors active:scale-[0.98] shadow-md"
                   autoFocus
                 >
                   📸 {L("بدء الكاميرا", "Start Camera", "Kamerayı Başlat", "Mulai Kamera", "Démarrer la caméra")}
+                </button>
+                <button
+                  onClick={() => openCamera(true)}
+                  className="w-full bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-600/25 font-bold px-6 py-3 rounded-xl transition-colors active:scale-[0.98]"
+                >
+                  🧭 {L("استخدم البوصلة بدون كاميرا", "Use the compass without camera", "Kamerayı kullanmadan pusulayı kullan", "Gunakan kompas tanpa kamera", "Utiliser la boussole sans caméra")}
                 </button>
                 <div className="text-sm text-gray-700 py-2 px-3 bg-gray-50 rounded-lg">
                   {L("أو استخدم بوصلة عادية للتوجه إلى:", "Or use a physical compass to point to:", "Fiziksel pusula ile hizalayın:", "Gunakan kompas fisik ke:", "Ou utilisez une boussole physique vers :")}
