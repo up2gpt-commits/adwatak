@@ -299,6 +299,7 @@ function normalize(s: string): string {
    (figure-8 path, three practical checks, then continue)
    ══════════════════════════════════════════════════════════════ */
 const CALIBRATION_GUIDE_KEY = "qibla_calibration_guide_v1";
+const HEADING_FLIP_KEY = "qibla_heading_flip_v1";
 
 const FIGURE8_PATH = (() => {
   const cx = 150;
@@ -430,6 +431,15 @@ function CompassCalibrationGuide({
             "Un rappel apparaît si la précision baisse ; rouvrez ce guide depuis le badge de qualité."
           )}
         </p>
+        <p className="mx-auto mt-2 max-w-xs text-center text-[11px] leading-5 text-[#0C5A46]">
+          {L(
+            "لو القبلة معكوسة 180° بالضبط، استخدم زر ⇅ 180° أعلى الشاشة.",
+            "If the Qibla is exactly reversed, use the ⇅ 180° button at the top.",
+            "Kıble tam 180° ters görünüyorsa üstteki ⇅ 180° düğmesini kullanın.",
+            "Jika kiblat persis terbalik 180°, gunakan tombol ⇅ 180° di atas.",
+            "Si la Qibla est exactement inversée, utilisez le bouton ⇅ 180° en haut."
+          )}
+        </p>
       </div>
     </div>
   );
@@ -439,7 +449,7 @@ function CompassCalibrationGuide({
    ARCamera — نسخة محسّنة (Priority 0 fixes)
    • قراءة موحّدة للبوصلة: iOS webkitCompassHeading أولاً،
      ثم deviceorientationabsolute، ثم deviceorientation (مع تنبيه non-absolute)
-   • تصحيح لتدوير الشاشة (screen.orientation.angle)
+   • بدون تصحيح لدوران الشاشة — نفس منطق نسخة الويب المرجعية
    • كشف معايرة يعتمد على absolute + jitter داخل نافذة زمنية
      (لا يطلب المعايرة لمجرد ثبات القراءة)
    • تطبيق الانحراف المغناطيسي حسب المصدر (iOS لا يحتاج)
@@ -478,7 +488,6 @@ function ARCamera({
 
   // مصدر البيانات: absolute حقيقية أم لا
   const isAbsoluteRef = useRef(false);
-  const screenAngleRef = useRef(0);
   const calibratingRef = useRef(false);
   const alignedSpeakRef = useRef(0);
   const confidenceRef = useRef(0.5);
@@ -496,6 +505,7 @@ function ARCamera({
   const uprightModeRef = useRef(true);
   const lastSensorUiRef = useRef(0);
   const compassOnlyRef = useRef(initialCompassOnly);
+  const headingFlipRef = useRef(0);
 
   const [cameraReady, setCameraReady] = useState(false);
   const [camError, setCamError] = useState("");
@@ -510,6 +520,7 @@ function ARCamera({
   const [srMessage, setSrMessage] = useState(""); // نص حي لقارئ الشاشة
   const [compassOnly, setCompassOnly] = useState(initialCompassOnly);
   const [showCalibrationGuide, setShowCalibrationGuide] = useState(false);
+  const [headingFlip, setHeadingFlip] = useState<0 | 180>(0);
 
   const L = useMemo(() => makeL(locale), [locale]);
 
@@ -524,6 +535,15 @@ function ARCamera({
   useEffect(() => {
     declinationRef.current = estimateMagneticDeclination(lat, lng, new Date());
   }, [lat, lng]);
+
+  /* تصحيح 180° اختياري — لبعض الأجهزة/المتصفحات التي ترجع الاتجاه معكوسًا */
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(HEADING_FLIP_KEY) === "1" ? 180 : 0;
+      headingFlipRef.current = stored;
+      setHeadingFlip(stored as 0 | 180);
+    } catch {}
+  }, []);
 
   /* Wake Lock */
   useEffect(() => {
@@ -543,25 +563,6 @@ function ARCamera({
       document.removeEventListener("visibilitychange", onVisibility);
       try { wakeLockRef.current?.release?.(); } catch {}
       wakeLockRef.current = null;
-    };
-  }, []);
-
-  /* متابعة زاوية دوران الشاشة */
-  useEffect(() => {
-    const update = () => {
-      let ang = 0;
-      const so: any = (screen as any).orientation;
-      if (so && typeof so.angle === "number") ang = so.angle;
-      else if (typeof (window as any).orientation === "number") ang = (window as any).orientation;
-      screenAngleRef.current = ang || 0;
-    };
-    update();
-    const so: any = (screen as any).orientation;
-    so?.addEventListener?.("change", update);
-    window.addEventListener("orientationchange", update);
-    return () => {
-      so?.removeEventListener?.("change", update);
-      window.removeEventListener("orientationchange", update);
     };
   }, []);
 
@@ -625,6 +626,23 @@ function ARCamera({
       // was pending: release the stream instead of leaking the camera.
       if (unmountedRef.current || generation !== cameraGenRef.current) {
         stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
+      // AR must use the rear camera. A selfie camera sees the opposite
+      // direction, which would make the Qibla pointer 180° wrong.
+      const activeTrack = stream.getVideoTracks()[0];
+      const facingMode = activeTrack?.getSettings?.().facingMode;
+      if (facingMode === "user") {
+        stream.getTracks().forEach((track) => track.stop());
+        setCamErrorKind("notfound");
+        setCamError(L(
+          "لم نجد كاميرا خلفية. استخدم وضع البوصلة.",
+          "No rear camera found. Use compass mode.",
+          "Arka kamera bulunamadı. Pusula modunu kullanın.",
+          "Kamera belakang tidak ditemukan. Gunakan mode kompas.",
+          "Aucune caméra arrière trouvée. Utilisez le mode boussole."
+        ));
         return;
       }
 
@@ -720,6 +738,26 @@ function ARCamera({
     }
   }, [startCamera]);
 
+  const toggleHeadingFlip = useCallback(() => {
+    const next: 0 | 180 = headingFlipRef.current === 180 ? 0 : 180;
+    const delta = next - headingFlipRef.current;
+    headingFlipRef.current = next;
+    setHeadingFlip(next);
+    if (headingRef.current >= 0) {
+      headingRef.current = (headingRef.current + delta + 360) % 360;
+    }
+    if (smoothHeadingRef.current >= 0) {
+      smoothHeadingRef.current = (smoothHeadingRef.current + delta + 360) % 360;
+    }
+    // Do not let the 180° jump look like sensor jitter.
+    calibReadingsRef.current = [];
+    confidenceRef.current = 0.5;
+    calibratingRef.current = false;
+    setConfidence(0.5);
+    setCalibrating(false);
+    try { localStorage.setItem(HEADING_FLIP_KEY, next === 180 ? "1" : "0"); } catch {}
+  }, []);
+
   const switchToCompass = useCallback(() => {
     compassOnlyRef.current = true;
     setCompassOnly(true);
@@ -778,12 +816,6 @@ function ARCamera({
       }
     }, 4500);
 
-    // تصحيح للـ screen rotation لقراءة alpha
-    const applyScreenAngle = (h: number): number => {
-      const ang = screenAngleRef.current || 0;
-      return (h + ang + 360) % 360;
-    };
-
     // Upright AR vs flat compass. The heading source is the same on the web,
     // but upright use needs a faster follow; flat use benefits from filtering.
     const updateTiltMode = (beta: number | null | undefined) => {
@@ -803,7 +835,8 @@ function ARCamera({
       const declApplied = hasDeclination
         ? (raw + declinationRef.current + 360) % 360
         : raw; // iOS يعطي true north مباشرة
-      headingRef.current = declApplied;
+      const corrected = (declApplied + headingFlipRef.current + 360) % 360;
+      headingRef.current = corrected;
       lastActivityRef.current = performance.now();
       updateTiltMode(beta);
       if (!hasSensorRef.current) {
@@ -813,7 +846,7 @@ function ARCamera({
 
       // تسجيل داخل نافذة زمنية للحكم على المعايرة والثقة
       const arr = calibReadingsRef.current;
-      arr.push(declApplied);
+      arr.push(corrected);
       if (arr.length > 30) arr.shift();
 
       if (arr.length >= 12) {
@@ -856,7 +889,7 @@ function ARCamera({
         // webkitCompassAccuracy: -1 أو رقم بالدرجات
         const acc = e.webkitCompassAccuracy;
         // iOS يصحح تلقائياً — نضيف declination = 0
-        process(applyScreenAngle(h), false, e.beta, typeof acc === "number" ? acc : undefined);
+        process(h, false, e.beta, typeof acc === "number" ? acc : undefined);
       }
     };
 
@@ -869,7 +902,7 @@ function ARCamera({
         setIsAbsolute(true);
         // alpha = دوران حول Z (0 = شمال مغناطيسي/مشتق حسب النظام)
         const h = (360 - e.alpha) % 360;
-        process(applyScreenAngle(h), true, e.beta);
+        process(h, true, e.beta);
       }
     };
 
@@ -893,7 +926,7 @@ function ARCamera({
       if (absolute) {
         setIsAbsolute(true);
       }
-      process(applyScreenAngle(h), true, e.beta);
+      process(h, true, e.beta);
     };
 
     window.addEventListener("deviceorientation", iosHandler as any); // iOS يطلق نفس الحدث لكن مع webkitCompassHeading
@@ -1632,19 +1665,35 @@ function ARCamera({
           >
             {accuracyBadge.text}
           </button>
-          {compassOnly ? (
-            <div className="bg-black/40 backdrop-blur-md text-white/80 text-[10px] px-3 py-1 rounded-full border border-white/10">
-              {L("وضع البوصلة — بدون كاميرا", "Compass mode — no camera", "Pusula modu — kamerasız", "Mode kompas — tanpa kamera", "Mode boussole — sans caméra")}
-            </div>
-          ) : (
+          <div className="flex items-center gap-1">
+            {compassOnly ? (
+              <div className="bg-black/40 backdrop-blur-md text-white/80 text-[10px] px-3 py-1 rounded-full border border-white/10 whitespace-nowrap">
+                {L("بوصلة", "Compass", "Pusula", "Kompas", "Boussole")}
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowCalibrationGuide(true)}
+                className="bg-black/40 backdrop-blur-md text-white/80 text-[10px] px-3 py-1 rounded-full border border-white/10 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6BE63]"
+              >
+                {L("اضغط للمعايرة", "Tap to calibrate", "Kalibre etmek için dokunun", "Ketuk untuk kalibrasi", "Touchez pour calibrer")}
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setShowCalibrationGuide(true)}
-              className="bg-black/40 backdrop-blur-md text-white/80 text-[10px] px-3 py-1 rounded-full border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6BE63]"
+              onClick={toggleHeadingFlip}
+              className={`text-[10px] font-bold px-2.5 py-1 rounded-full border backdrop-blur-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6BE63] ${
+                headingFlip === 180
+                  ? "bg-[#E6BE63] text-[#083B2E] border-[#E6BE63]"
+                  : "bg-black/40 text-white/80 border-white/10 hover:text-white"
+              }`}
+              aria-pressed={headingFlip === 180}
+              aria-label={L("اقلب الاتجاه 180 درجة", "Flip heading by 180 degrees", "Yönü 180 derece çevir", "Balikkan arah 180 derajat", "Inverser la direction de 180 degrés")}
+              title={L("لو القبلة معكوسة 180° اضغط هنا", "Tap here if the Qibla is reversed by 180°", "Kıble 180° ters görünüyorsa buraya dokunun", "Ketuk jika kiblat terbalik 180°", "Touchez si la Qibla est inversée de 180°")}
             >
-              {L("اضغط للمعايرة", "Tap to calibrate", "Kalibre etmek için dokunun", "Ketuk untuk kalibrasi", "Touchez pour calibrer")}
+              ⇅ 180°
             </button>
-          )}
+          </div>
         </div>
       )}
 
