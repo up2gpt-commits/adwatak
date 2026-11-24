@@ -328,13 +328,6 @@ async function requestCameraStream(): Promise<MediaStream> {
   throw lastError;
 }
 
-function isIOSDevice(): boolean {
-  if (typeof navigator === "undefined") return false;
-  const ua = navigator.userAgent || "";
-  if (/iPad|iPhone|iPod/i.test(ua)) return true;
-  return navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1;
-}
-
 /* ══════════════════════════════════════════════════════════════
    Compass calibration guide — shown before the first camera start
    (figure-8 path, three practical checks, then continue)
@@ -525,7 +518,6 @@ function ARCamera({
   const lastFrameTimeRef = useRef(0);
   const lastActivityRef = useRef(0);
   const calibReadingsRef = useRef<number[]>([]);
-  const motionPermissionAskedRef = useRef(false);
 
   // مصدر البيانات: absolute حقيقية أم لا
   const isAbsoluteRef = useRef(false);
@@ -552,7 +544,6 @@ function ARCamera({
   const [camError, setCamError] = useState("");
   const [camErrorKind, setCamErrorKind] = useState<"" | "insecure" | "denied" | "notfound" | "inuse" | "other">("");
   const [calibrating, setCalibrating] = useState(false);
-  const [needsMotionPermission, setNeedsMotionPermission] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [voiceOn, setVoiceOn] = useState(false);
   const [hasSensor, setHasSensor] = useState(true);
@@ -841,51 +832,17 @@ function ARCamera({
     if (!streamRef.current && !startingCameraRef.current) void startCamera();
   }, [startCamera]);
 
-  /* Motion-sensor permission: iOS requires an explicit prompt. Some non-iOS
-     browsers expose the same API as a stub, so only ask there if the sensor
-     really is silent. */
-  useEffect(() => {
+  /* Motion-sensor permission is requested from the Start button (a real user
+     gesture) before this screen mounts. This helper is only the retry path
+     used by the "no sensor" sheet. */
+  const requestMotionPermission = useCallback(async (): Promise<boolean> => {
     const DO: any = (window as any).DeviceOrientationEvent;
-    if (!DO || typeof DO.requestPermission !== "function" || motionPermissionAskedRef.current) return;
-
-    if (isIOSDevice()) {
-      setNeedsMotionPermission(true);
-      return;
-    }
-
-    let fired = false;
-    const markFired = (event: Event) => {
-      const e = event as DeviceOrientationEvent;
-      if (typeof e.alpha === "number" && e.alpha !== null) fired = true;
-      else if (typeof (e as any).webkitCompassHeading === "number") fired = true;
-    };
-    window.addEventListener("deviceorientation", markFired);
-    window.addEventListener("deviceorientationabsolute", markFired);
-    const timer = setTimeout(() => {
-      if (!fired) setNeedsMotionPermission(true);
-    }, 1200);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("deviceorientation", markFired);
-      window.removeEventListener("deviceorientationabsolute", markFired);
-    };
-  }, []);
-
-  const requestMotionPermission = useCallback(async () => {
-    const DO: any = (window as any).DeviceOrientationEvent;
+    if (!DO || typeof DO.requestPermission !== "function") return true;
     try {
-      const res = await DO.requestPermission();
-      motionPermissionAskedRef.current = true;
-      setNeedsMotionPermission(false);
-      if (res !== "granted") {
-        hasSensorRef.current = false;
-        setHasSensor(false);
-      }
+      // `true` also asks for the magnetometer, which absolute compass heading needs.
+      return (await DO.requestPermission(true)) === "granted";
     } catch {
-      setNeedsMotionPermission(false);
-      hasSensorRef.current = false;
-      setHasSensor(false);
+      return false;
     }
   }, []);
 
@@ -893,8 +850,6 @@ function ARCamera({
      The listener is registered once per permission change; React state never
      re-binds it (equivalent to moving sensor binding out of recomposition). */
   useEffect(() => {
-    if (needsMotionPermission) return;
-
     let sensorEverFired = false;
     let usingAbsolute = false;
     const timeout = setTimeout(() => {
@@ -994,14 +949,8 @@ function ARCamera({
       }
     };
 
-    // مسار fallback (deviceorientation عادي) — نستخدمه فقط لو لم نحصل على absolute
-    let fallbackTimer: any = setTimeout(() => {
-      // بعد 1500ms إن لم يصل absolute نستمع للـ deviceorientation
-      if (!usingAbsolute) {
-        window.addEventListener("deviceorientation", fallbackHandler);
-      }
-    }, 1500);
-
+    // مسار fallback (deviceorientation عادي) — يبدأ فوراً، ويُتجاهل تلقائياً
+    // بمجرد وصول قراءة absolute أدق.
     const fallbackHandler = (e: DeviceOrientationEvent) => {
       if (usingAbsolute) return; // absolute غلبت — تجاهل
       if (typeof e.alpha !== "number" || e.alpha === null) return;
@@ -1019,21 +968,22 @@ function ARCamera({
 
     window.addEventListener("deviceorientation", iosHandler as any); // iOS يطلق نفس الحدث لكن مع webkitCompassHeading
     window.addEventListener("deviceorientationabsolute" as any, absoluteHandler as any);
+    window.addEventListener("deviceorientation", fallbackHandler);
 
     return () => {
       clearTimeout(timeout);
-      clearTimeout(fallbackTimer);
       window.removeEventListener("deviceorientation", iosHandler as any);
       window.removeEventListener("deviceorientationabsolute" as any, absoluteHandler as any);
       window.removeEventListener("deviceorientation", fallbackHandler);
     };
-  }, [needsMotionPermission, sensorAttempt]);
+  }, [sensorAttempt]);
 
-  const retrySensor = useCallback(() => {
+  const retrySensor = useCallback(async () => {
+    await requestMotionPermission();
     hasSensorRef.current = true;
     setHasSensor(true);
     setSensorAttempt((value) => value + 1);
-  }, []);
+  }, [requestMotionPermission]);
 
   /* الصوت */
   const speak = useCallback((text: string) => {
@@ -1311,6 +1261,19 @@ function ARCamera({
             ? ["ش", "ق", "ج", "غ"]
             : ["N", "E", "S", "W"],
         });
+      }
+
+      // قبل أول قراءة: طمأنة بسيطة بدل شاشة فارغة بلا سهم
+      if (!compassOnlyRef.current && rawHeading < 0) {
+        ctx!.fillStyle = "rgba(255,255,255,0.78)";
+        ctx!.font = "bold 14px system-ui, -apple-system, sans-serif";
+        ctx!.textAlign = "center";
+        ctx!.textBaseline = "middle";
+        ctx!.fillText(
+          Lc("⏳ جاري قراءة البوصلة…", "⏳ Reading the compass…", "⏳ Pusula okunuyor…", "⏳ Membaca kompas…", "⏳ Lecture de la boussole…"),
+          cx,
+          cy
+        );
       }
 
       // قوس البوصلة السفلي — يُخفى في الشاشات القصيرة
@@ -1623,120 +1586,67 @@ function ARCamera({
         />
       )}
 
-      {/* iOS Permission */}
-      {needsMotionPermission && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/85 backdrop-blur-md z-30" role="dialog" aria-modal="true">
-          <div className="text-center p-8 max-w-sm">
-            <div className="text-6xl mb-4" aria-hidden="true">🧭</div>
-            <h2 className="text-white text-xl font-bold mb-3">
-              {L("السماح بمستشعر الاتجاه", "Enable Motion Sensor", "Hareket Sensörünü Aç", "Aktifkan Sensor Gerakan", "Activer le capteur")}
-            </h2>
-            <p className="text-white/70 text-sm mb-6 leading-relaxed">
-              {isIOSDevice()
-                ? L(
-                    "جهاز iOS يحتاج إذن للوصول إلى مستشعر الاتجاه لعرض القبلة بدقة.",
-                    "iOS needs permission to access the orientation sensor for accurate Qibla direction.",
-                    "iOS için hareket sensörü izni gerekli.",
-                    "iOS memerlukan izin sensor gerakan.",
-                    "iOS a besoin d'accéder au capteur."
-                  )
-                : L(
-                    "متصفحك يحتاج إذن للوصول إلى مستشعر الحركة لعرض القبلة بدقة. اضغط السماح، ولو لم يظهر طلب إذن اسمح للمستشعر من إعدادات الموقع.",
-                    "Your browser needs permission to access the motion sensor for accurate Qibla direction. Tap Allow; if no prompt appears, allow motion sensors in site settings.",
-                    "Tarayıcınız doğru kıble yönü için hareket sensörüne erişim izni istiyor. İzin Ver'e dokunun; istem görünmezse site ayarlarından hareket sensörlerine izin verin.",
-                    "Browser Anda memerlukan izin akses sensor gerakan untuk arah kiblat yang akurat. Ketuk Izinkan; jika tidak ada prompt, izinkan sensor gerakan di pengaturan situs.",
-                    "Votre navigateur a besoin d'accéder au capteur de mouvement pour une direction de la Qibla précise. Touchez Autoriser ; si aucune demande n'apparaît, autorisez les capteurs de mouvement dans les réglages du site."
+      {/* The camera stays visible: permission is requested before this screen mounts. */}
+      {!hasSensor && !camError && (
+        <div className="absolute inset-x-0 bottom-0 z-30 px-3 pb-3" role="dialog" aria-labelledby="no-sensor-title">
+          <div className="mx-auto w-full max-w-md rounded-[24px] border border-[#0C5A46]/10 bg-[#FBF7EE]/[0.98] p-4 text-[#083B2E] shadow-[0_18px_50px_rgba(0,0,0,0.35)] backdrop-blur-md">
+            <div className="flex items-start gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#083B2E] text-xl shadow-lg shadow-[#083B2E]/15" aria-hidden="true">
+                🧭
+              </div>
+              <div className="min-w-0 flex-1 text-start">
+                <h2 id="no-sensor-title" className="text-base font-black leading-6">
+                  {L("البوصلة غير متوفرة", "Compass unavailable", "Pusula kullanılamıyor", "Kompas tidak tersedia", "Boussole indisponible")}
+                </h2>
+                <p className="mt-0.5 text-[11px] leading-5 text-[#5E6B66]">
+                  {L(
+                    "لا تصل قراءة من مستشعر البوصلة، لذلك السهم لا يدور. استخدم الزاوية مع بوصلة عادية.",
+                    "No compass reading is arriving, so the arrow cannot rotate. Use the bearing with a physical compass.",
+                    "Pusula verisi gelmiyor; ok dönemez. Açıyı fiziksel pusula ile kullanın.",
+                    "Data kompas tidak masuk; panah tidak bisa berputar. Gunakan sudut dengan kompas fisik.",
+                    "Aucune lecture de boussole ; la flèche ne peut pas tourner. Utilisez l'angle avec une boussole physique."
                   )}
-            </p>
-            <button
-              onClick={requestMotionPermission}
-              className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white font-bold py-4 rounded-xl shadow-lg shadow-purple-500/50 transition-all active:scale-95"
-              autoFocus
-            >
-              ✅ {L("السماح", "Allow", "İzin Ver", "Izinkan", "Autoriser")}
-            </button>
-            <button
-              onClick={() => {
-                setNeedsMotionPermission(false);
-                hasSensorRef.current = false;
-                setHasSensor(false);
-              }}
-              className="mx-auto mt-3 rounded-lg px-3 py-2 text-xs font-semibold text-white/65 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6BE63]"
-            >
-              {L("استخدم الزاوية الرقمية فقط", "Use the numeric bearing only", "Yalnızca sayısal açıyı kullan", "Gunakan sudut numerik saja", "Utiliser uniquement l'angle numérique")}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* لا يوجد مستشعر — لا نعرض سهمًا وهميًا؛ نعطي الزاوية الرقمية بوضوح */}
-      {!hasSensor && !needsMotionPermission && !camError && (
-        <div
-          className="absolute inset-0 z-30 overflow-y-auto bg-[#FBF7EE] text-[#083B2E]"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="no-sensor-title"
-        >
-          <div className="mx-auto flex min-h-full w-full max-w-md flex-col items-center justify-center px-6 py-10 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#083B2E] text-3xl shadow-lg shadow-[#083B2E]/15" aria-hidden="true">
-              🧭
+                </p>
+              </div>
+              <div className="shrink-0 text-end">
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#5E6B66]">
+                  {L("القبلة", "Qibla", "Kıble", "Kiblat", "Qibla")}
+                </p>
+                <p className="text-2xl font-black tabular-nums text-[#0C5A46]">{bearing.toFixed(1)}°</p>
+              </div>
             </div>
-            <h2 id="no-sensor-title" className="mt-5 text-2xl font-black leading-9">
-              {L("البوصلة غير متوفرة", "Compass unavailable", "Pusula kullanılamıyor", "Kompas tidak tersedia", "Boussole indisponible")}
-            </h2>
-            <p className="mt-2 max-w-sm text-sm leading-6 text-[#5E6B66]">
+            {cityName && <p className="mt-1 text-[11px] font-semibold text-[#5E6B66]">📍 {cityName}</p>}
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={retrySensor}
+                className="flex-1 rounded-xl bg-[#0C5A46] px-4 py-3 text-xs font-black text-white transition-colors hover:bg-[#083B2E] active:scale-[0.99]"
+              >
+                🔄 {L("إعادة المحاولة", "Retry", "Yeniden dene", "Coba lagi", "Réessayer")}
+              </button>
+              <button
+                type="button"
+                onClick={onBack}
+                className="rounded-xl border border-[#0C5A46]/20 bg-white px-4 py-3 text-xs font-black text-[#0C5A46] transition-colors hover:bg-[#E4F0EC] active:scale-[0.99]"
+              >
+                {L("رجوع", "Back", "Geri", "Kembali", "Retour")}
+              </button>
+            </div>
+            <p className="mt-2 text-[10px] leading-4 text-[#5E6B66]">
               {L(
-                "هذا الجهاز أو المتصفح لا يرسل قراءة من مستشعر البوصلة، فلا يمكن تدوير السهم بدقة. استخدم الزاوية التالية مع بوصلة عادية.",
-                "This device or browser does not report a magnetic compass reading, so the arrow cannot rotate accurately. Use the bearing below with a physical compass.",
-                "Bu cihaz veya tarayıcı manyetik pusula verisi göndermiyor; ok doğru dönemez. Aşağıdaki açıyı fiziksel pusula ile kullanın.",
-                "Perangkat atau browser ini tidak mengirim data kompas magnetik, jadi panah tidak bisa berputar akurat. Gunakan sudut di bawah dengan kompas fisik.",
-                "Cet appareil ou navigateur ne fournit pas de lecture de boussole magnétique ; la flèche ne peut pas tourner correctement. Utilisez l'angle ci-dessous avec une boussole physique."
+                "لو المتصفح طلب إذن المستشعر، اسمح به ثم أعد المحاولة. ولو كان محظورًا، اسمح به من إعدادات الموقع.",
+                "If the browser asked for motion-sensor permission, allow it and retry. If it is blocked, allow motion sensors in site settings.",
+                "Tarayıcı sensör izni istediyse izin verip yeniden deneyin. Engelliyse site ayarlarından izin verin.",
+                "Jika browser meminta izin sensor, izinkan lalu coba lagi. Jika diblokir, izinkan sensor gerakan di pengaturan situs.",
+                "Si le navigateur a demandé l'accès au capteur, autorisez puis réessayez. S'il est bloqué, autorisez les capteurs dans les réglages du site."
               )}
             </p>
-            <p className="mt-2 max-w-sm text-xs leading-5 text-[#5E6B66]">
-              {L(
-                "لو المتصفح طلب إذن المستشعر، اسمح به ثم اضغط إعادة المحاولة. ولو الجهاز لا يحتوي على بوصلة، استخدم الزاوية مع بوصلة عادية.",
-                "If the browser asked for motion-sensor permission, allow it and tap retry. If the device has no compass, use the bearing with a physical compass.",
-                "Tarayıcı hareket sensörü izni istediyse izin verip yeniden deneyin. Cihazda pusula yoksa açıyı fiziksel pusula ile kullanın.",
-                "Jika browser meminta izin sensor gerakan, izinkan lalu ketuk coba lagi. Jika perangkat tidak punya kompas, gunakan sudut dengan kompas fisik.",
-                "Si le navigateur a demandé l'accès au capteur de mouvement, autorisez-le puis réessayez. Si l'appareil n'a pas de boussole, utilisez l'angle avec une boussole physique."
-              )}
-            </p>
-
-            <div className="mt-6 w-full rounded-3xl border border-[#0C5A46]/10 bg-white px-6 py-5 shadow-[0_14px_36px_rgba(8,59,46,0.08)]">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5E6B66]">
-                {L("زاوية القبلة من الشمال الجغرافي", "Qibla from true north", "Gerçek kuzeyden kıble", "Kiblat dari utara sebenarnya", "Qibla depuis le Nord vrai")}
-              </p>
-              <p className="mt-1 text-5xl font-black tabular-nums text-[#0C5A46]">{bearing.toFixed(1)}°</p>
-              {cityName && <p className="mt-1 text-xs font-semibold text-[#5E6B66]">📍 {cityName}</p>}
-            </div>
-
-            <button
-              type="button"
-              onClick={retrySensor}
-              className="mt-6 w-full rounded-2xl bg-[#0C5A46] px-6 py-4 text-sm font-black text-white transition-colors hover:bg-[#083B2E] active:scale-[0.99]"
-            >
-              🔄 {L("إعادة محاولة المستشعر", "Retry sensor", "Sensörü yeniden dene", "Coba sensor lagi", "Réessayer le capteur")}
-            </button>
-            <button
-              type="button"
-              onClick={onBack}
-              className="mt-3 w-full rounded-2xl border border-[#0C5A46]/20 bg-white px-6 py-4 text-sm font-black text-[#0C5A46] transition-colors hover:bg-[#E4F0EC] active:scale-[0.99]"
-            >
-              {L("رجوع — اختر موقعًا آخر", "Back — choose another location", "Geri — başka konum seç", "Kembali — pilih lokasi lain", "Retour — choisir un autre lieu")}
-            </button>
-            <a
-              href={locale === "ar" ? "/tools/qibla-direction" : `/${locale}/tools/qibla-direction`}
-              className="mt-3 text-xs font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4 hover:text-[#083B2E]"
-            >
-              🧭 {L("افتح بوصلة القبلة الرقمية", "Open the digital Qibla compass", "Dijital kıble pusulasını aç", "Buka kompas kiblat digital", "Ouvrir la boussole Qibla numérique")}
-            </a>
           </div>
         </div>
       )}
 
       {/* خطأ الكاميرا مع خيارات بديلة */}
-      {camError && !needsMotionPermission && (
+      {camError && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/85 z-30" role="dialog" aria-modal="true">
           <div className="text-center p-6 max-w-sm">
             <div className="text-5xl mb-4" aria-hidden="true">
@@ -1872,7 +1782,7 @@ function ARCamera({
       )}
 
       {/* تحميل الكاميرا */}
-      {!cameraReady && !camError && !needsMotionPermission && !showCalibrationGuide && !compassOnly && (
+      {!cameraReady && !camError && !showCalibrationGuide && !compassOnly && (
         <div className="absolute inset-0 flex items-center justify-center z-20">
           <div className="text-center">
             <div className="w-14 h-14 border-4 border-purple-400/30 border-t-purple-400 rounded-full animate-spin mx-auto mb-4" aria-hidden="true" />
@@ -2197,10 +2107,19 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
     });
   }, [saveLocation]);
 
+  /* Must be called from the Start button: iOS and Android Chrome only show the
+     motion-sensor prompt during a user gesture. */
+  const askMotionPermission = useCallback(async () => {
+    const DO: any = (window as any).DeviceOrientationEvent;
+    if (!DO || typeof DO.requestPermission !== "function") return;
+    try { await DO.requestPermission(true); } catch {}
+  }, []);
+
   const openCamera = useCallback((compassOnly = false) => {
+    void askMotionPermission();
     setArCompassOnly(compassOnly);
     setShowAR(true);
-  }, []);
+  }, [askMotionPermission]);
 
   const handleGPS = () => {
     if (typeof window !== "undefined" && !window.isSecureContext) {
