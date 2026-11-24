@@ -20,6 +20,89 @@ export function getEnPostBySlug(slug: string): BlogPost | undefined {
 
 const enBlogPosts: BlogPost[] = [
   {
+    slug: "qibla-lens-companion-to-serenity",
+    title: "Qibla Lens: A Calm Companion for Qibla and Prayer",
+    excerpt: "Meet Qibla Lens: a calm, bilingual companion that finds the Qibla through your camera, shows prayer times, and keeps Quran, adhkar, and daily worship in one place.",
+    content: `
+<p>Picture this: you are in a hotel room in a city you are visiting for the first time, a new office, or a busy airport lounge. It is time to pray, so you take out your phone to find the Qibla. You open a familiar app and are greeted by a crowded screen, a small arrow spinning on a flat surface that looks nothing like the room around you. You tilt the phone left and right, wondering: is the Qibla toward the window, or that corner?</p>
+<p>At the moment you were meant to enter a calm state before prayer, the phone steals your focus. That is exactly where the idea of <strong>Qibla Lens</strong> began — not to be another religious app, but to reset the relationship between technology and daily worship under one idea: <strong>a companion toward serenity</strong>.</p>
+
+<h2>What Is Qibla Lens?</h2>
+<p>Qibla Lens is a mobile app that brings a Muslim's daily tools into one quiet interface: finding the Qibla through the camera, prayer times and reminders, the Hijri calendar, and daily verses, hadith, and adhkar. It offers both Arabic and English interfaces, with a palette of deep navy, soft gold, and warm ivory instead of loud colors and crowded screens.</p>
+<p>The point is not to add more buttons. It is to shorten the path to what you actually need before prayer and through the day.</p>
+
+<h2>1. Camera Qibla: direction over reality</h2>
+<p>Instead of a flat compass that asks you to project a bearing onto the walls of a room, Qibla Lens opens the camera and draws the Qibla indicator over the live view. Raise the phone, see what is in front of you, and the arrow appears directly on top of it. Whether you are in a hotel room, an airport, an office, or a new city, the direction becomes part of the scene you are already looking at.</p>
+<p>If the camera is not convenient, you can switch to the classic compass mode. The app uses your location to calculate the Qibla bearing, applies magnetic declination correction, and offers calibration guidance when the compass needs it.</p>
+<blockquote>“The Qibla is no longer a confusing arrow on a flat map; it is a clear destination you can see through your phone's lens, right where you are standing.”</blockquote>
+
+<h2>2. Prayer times: the rhythm of the day at a glance</h2>
+<p>You should not have to dig through complicated menus to know how long is left before the next prayer. The home screen is designed to be your time compass:</p>
+<ul>
+<li><strong>Next prayer card:</strong> the upcoming prayer with a live countdown.</li>
+<li><strong>Day progress bar:</strong> a quiet visual indicator of where you are between the five prayers.</li>
+<li><strong>Adhan reminders:</strong> a reminder at prayer time, with control over notifications based on your location.</li>
+<li><strong>Hijri calendar:</strong> Islamic dates in the same place.</li>
+</ul>
+<p>Open the app for a few seconds and you know where you stand in your day, ready for the next prayer without distraction.</p>
+
+<h2>3. Quran and listening in one place</h2>
+<p>Many users install one app for prayer times, another for Qibla, a third for the Quran, and a fourth for recitations. Qibla Lens brings Quran reading and listening into the same space, with recitations from voices many Muslims know, including Sheikh Mishary Alafasy, Sheikh Abdulrahman Al-Sudais, and Sheikh Maher Al-Muaiqly.</p>
+<p>Whether you are on your way to work or reviewing your daily portion before sleep, the Quran and the recitation are in the same place instead of scattered across multiple apps.</p>
+
+<h2>4. Dhikr as a daily habit</h2>
+<p>A Muslim does not need only a tasbeeh counter; they need something that encourages consistency. Qibla Lens includes a digital tasbeeh and dhikr counter that lets you set a daily goal and follow your progress step by step, so remembrance becomes a small, steady habit that survives a busy day.</p>
+<p>The goal is not to compete for the highest number. It is to help you stay on the path.</p>
+
+<h2>5. A design made for calm</h2>
+<p>The first thing you notice about Qibla Lens is that it does not shout for your attention. Its visual identity is inspired by quiet and reverence:</p>
+<ul>
+<li>A palette of deep navy, soft gold, and warm ivory.</li>
+<li>Subtle Islamic geometric details that respect white space.</li>
+<li>A complete Arabic and English interface, one tap away.</li>
+<li>Focus on the essential content instead of elements that pull your attention away.</li>
+</ul>
+<p>Good design in a worship app is not measured by how many elements it contains, but by how well it disappears when worship begins. That is the standard Qibla Lens tries to approach.</p>
+
+<h2>The difference at a glance</h2>
+<div style="overflow-x:auto;">
+<table class="blog-table">
+<tr><th>Experience</th><th>Cluttered apps</th><th>Qibla Lens</th></tr>
+<tr><td><strong>Finding the Qibla</strong></td><td>A flat compass that leaves you guessing the direction in the room</td><td>Direct camera guidance over reality, plus a compass mode</td></tr>
+<tr><td><strong>Interface</strong></td><td>Clashing colors and too many elements</td><td>A calm identity (navy, gold, ivory) that is easy on the eye</td></tr>
+<tr><td><strong>Following the day</strong></td><td>Dry text tables for prayer times</td><td>A next-prayer card, countdown, and day progress bar</td></tr>
+<tr><td><strong>Tool integration</strong></td><td>Three or four separate apps</td><td>Qibla, prayer times, Quran and listening, and dhikr goals</td></tr>
+<tr><td><strong>Language</strong></td><td>A single language or an inconsistent translation</td><td>A complete Arabic and English experience</td></tr>
+</table>
+</div>
+
+<h2>Who is Qibla Lens for?</h2>
+<p>For the traveler who arrives in a new hotel and does not know which wall to face; for the new Muslim who wants a clear, welcoming app; and for anyone looking for a quiet space that brings the Qibla, prayer times, and daily worship together without jumping between four apps. It is also for anyone who prefers to see the Qibla over reality instead of translating a number on a screen into a direction in the room.</p>
+
+<h2>Try Qibla Lens for yourself</h2>
+<p>Good technology serves you quietly, then steps aside so you can have your moment. Qibla Lens is designed to be that calm companion in your pocket: it keeps your time, guides you to the Qibla through the camera, and brings your daily portion of worship closer without noise.</p>
+<p style="text-align:center;margin:28px 0;"><a href="https://play.google.com/store/apps/details?id=com.sacredpath.qiblalens" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#0C5A46;color:#ffffff;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;">Download Qibla Lens on Google Play</a></p>
+<p>If you would like to try Adwatak's free browser tools as well, you can open the <a href="https://adwatak.cloud/en/tools/qibla-camera">Qibla camera</a> or <a href="https://adwatak.cloud/en/tools/prayer-times">prayer times</a> directly, with no installation.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How does Qibla Lens find the Qibla through the camera?</h3>
+<p>The app opens the rear camera and draws the Qibla arrow over the live view. The direction is calculated from your location and the phone's sensors, with magnetic declination correction, and you can switch to compass mode if the camera is not convenient.</p>
+<h3>Does Qibla Lens work in any city?</h3>
+<p>Yes. The app calculates the Qibla bearing from your location and can be used in any city, country, or time zone. Enable location or update it when you move to a new place.</p>
+<h3>What else does Qibla Lens offer besides the Qibla?</h3>
+<p>It brings together prayer times, adhan reminders, the Hijri calendar, daily verses, hadith and adhkar, plus a space for Quran reading and listening and a digital tasbeeh with daily goals.</p>
+<h3>Is Qibla Lens available in Arabic and English?</h3>
+<p>Yes. You can switch between Arabic and English inside the app with one tap.</p>
+<h3>Who is Qibla Lens for?</h3>
+<p>For travelers, new Muslims, and anyone who wants a calm app that brings the Qibla, prayer times, and daily worship together in one place.</p>
+<p><em>This article is an introduction to Qibla Lens. The download link goes to the app's official Google Play page. No ratings or unverified download figures are included.</em></p>
+`,
+    date: "2026-11-24",
+    category: "Islamic",
+    readTime: "7 min read",
+    keywords: ["Qibla Lens", "Qibla camera app", "AR Qibla finder", "prayer times app", "Quran app", "digital tasbeeh", "Islamic app", "Qibla for travelers", "Adhan reminders"],
+  },
+  {
     slug: "verify-file-integrity-sha-md5-hashes-guide",
     title: "How to Verify File Integrity Using SHA & MD5 Hashes — Complete Guide",
     excerpt:
