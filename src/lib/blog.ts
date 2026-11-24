@@ -28,17 +28,29 @@ const blogPosts: BlogPost[] = [
     title: "Qibla Lens: رفيقك الهادئ للقبلة ومواقيت الصلاة",
     excerpt: "تعرّف على Qibla Lens: تطبيق يجمع تحديد القبلة بالكاميرا، ومواقيت الصلاة، والقرآن والأذكار، في واجهة هادئة بالعربية والإنجليزية.",
     content: `
+
+<p style="text-align:center;margin:0 0 18px;"><img src="/images/blog/qibla-lens/icon.webp" alt="أيقونة تطبيق Qibla Lens" width="72" height="72" loading="eager" decoding="async" style="display:inline-block;border-radius:18px;box-shadow:0 8px 20px rgba(8,59,46,0.18);" /></p>
 <p>تخيّل أنك في غرفة فندق في مدينة تزورها لأول مرة، أو في مكتب جديد، أو في قاعة انتظار بمطار مزدحم. حان وقت الصلاة، فأخرجت هاتفك لتعرف اتجاه القبلة. تفتح أحد التطبيقات المعتادة، فتستقبلك شاشة مزدحمة بالأزرار، وسهم صغير يدور بحيرة على شاشة مسطحة لا تشبه الغرفة التي تقف فيها. وفي النهاية تجد نفسك تميل الهاتف يمينًا ويسارًا وأنت تتساءل: هل القبلة باتجاه النافذة فعلًا، أم نحو ذلك الركن؟</p>
 <p>في اللحظة التي يُفترض أن تبدأ فيها رحلة الخشوع، يسرق الهاتف سكينتك قبل الصلاة. من هنا وُلدت فكرة <strong>Qibla Lens</strong> — ليس ليكون تطبيقًا دينيًا آخر، بل ليعيد ترتيب العلاقة بين التقنية والعبادة اليومية تحت فكرة واحدة: <strong>رفيقك نحو السكينة</strong>.</p>
 
 <h2>ما هو Qibla Lens؟</h2>
 <p>Qibla Lens تطبيق للهاتف يجمع أدوات المسلم اليومية في واجهة واحدة هادئة: تحديد اتجاه القبلة بالكاميرا، مواقيت الصلاة والتنبيهات، التقويم الهجري، ومحتوى يومي من الآيات والأحاديث والأذكار. ويعرض التطبيق واجهة عربية وإنجليزية، مع تصميم يستخدم الأزرق الداكن والذهبي والعاجي بدل الألوان الصارخة والمساحات المزدحمة.</p>
 <p>الفكرة ليست أن يضيف التطبيق مزيدًا من الأزرار، بل أن يختصر الطريق إلى ما تحتاجه فعلًا قبل الصلاة وأثناء اليوم.</p>
+<figure style="margin:24px 0;text-align:center;">
+  <img src="/images/blog/qibla-lens/ar-home.webp" alt="واجهة تطبيق Qibla Lens الرئيسية مع القبلة ومواقيت الصلاة والورد اليومي" width="333" height="592" loading="lazy" decoding="async" style="max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 12px 30px rgba(8,59,46,0.16);" />
+  <figcaption style="margin-top:8px;font-size:12px;line-height:1.7;color:#5E6B66;">لقطة من Qibla Lens — القبلة والمواقيت والورد اليومي في مكان واحد.</figcaption>
+</figure>
+
 
 <h2>١. القبلة بالكاميرا: الاتجاه فوق الواقع</h2>
 <p>بدلًا من بوصلة مسطحة تتركك تحاول إسقاط الاتجاه على جدران الغرفة، يفتح Qibla Lens الكاميرا ويرسم مؤشر القبلة فوق الصورة المباشرة. ترفع الهاتف، ترى ما أمامك، ويظهر السهم فوقه مباشرة؛ أينما كنت — غرفة فندق، مطار، مكتب، أو مدينة جديدة — يصبح الاتجاه جزءًا من المشهد الذي تنظر إليه.</p>
 <p>وإذا لم تكن الكاميرا مناسبة، يمكنك التبديل إلى وضع البوصلة الكلاسيكية. ويعتمد التطبيق على موقعك في تحديد زاوية القبلة، مع تصحيح الانحراف المغناطيسي، وإرشادات معايرة تساعدك على تحسين دقة البوصلة عند الحاجة.</p>
 <blockquote>«القبلة لم تعد سهمًا محيرًا على خريطة صماء؛ بل وجهة واضحة تراها بعدسة هاتفك في قلب المكان الذي تقف فيه.»</blockquote>
+<figure style="margin:24px 0;text-align:center;">
+  <img src="/images/blog/qibla-lens/ar-qibla-camera.webp" alt="شاشة القبلة بالكاميرا في Qibla Lens مع مؤشر الكعبة" width="333" height="592" loading="lazy" decoding="async" style="max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 12px 30px rgba(8,59,46,0.16);" />
+  <figcaption style="margin-top:8px;font-size:12px;line-height:1.7;color:#5E6B66;">لقطة من Qibla Lens — وضع القبلة بالكاميرا فوق الواقع الذي تراه.</figcaption>
+</figure>
+
 
 <h2>٢. مواقيت الصلاة: إيقاع اليوم في نظرة</h2>
 <p>لا ينبغي أن تبحث وسط قوائم معقدة لتعرف كم بقي على الصلاة القادمة. صُممت الشاشة الرئيسية لتكون بوصلتك الزمنية:</p>
@@ -49,14 +61,29 @@ const blogPosts: BlogPost[] = [
 <li><strong>التقويم الهجري:</strong> التواريخ الإسلامية في مكان واحد.</li>
 </ul>
 <p>بمجرد فتح التطبيق لثوانٍ تعرف أين تقف من يومك وتستعد للصلاة دون تشتت.</p>
+<figure style="margin:24px 0;text-align:center;">
+  <img src="/images/blog/qibla-lens/ar-prayer-times.webp" alt="شاشة مواقيت الصلاة في Qibla Lens" width="333" height="592" loading="lazy" decoding="async" style="max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 12px 30px rgba(8,59,46,0.16);" />
+  <figcaption style="margin-top:8px;font-size:12px;line-height:1.7;color:#5E6B66;">لقطة من Qibla Lens — مواقيت الصلاة والعد التنازلي في نظرة واحدة.</figcaption>
+</figure>
+
 
 <h2>٣. القرآن والاستماع في المكان نفسه</h2>
 <p>كثير من المستخدمين يثبتون تطبيقًا للمواقيت، وآخر للقبلة، وثالثًا للمصحف، ورابعًا للتلاوات. يجمع Qibla Lens مساحة للقرآن الكريم قراءةً واستماعًا، مع تلاوات لأصوات يعرفها كثير من المسلمين، ومنهم الشيخ مشاري العفاسي والشيخ عبد الرحمن السديس والشيخ ماهر المعيقلي.</p>
 <p>سواء كنت في طريقك إلى العمل أو تراجع وردك قبل النوم، تجد المصحف والتلاوة في المساحة نفسها بدل التنقل بين تطبيقات متعددة.</p>
+<figure style="margin:24px 0;text-align:center;">
+  <img src="/images/blog/qibla-lens/ar-quran.webp" alt="شاشة القرآن الكريم والاستماع في Qibla Lens" width="333" height="592" loading="lazy" decoding="async" style="max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 12px 30px rgba(8,59,46,0.16);" />
+  <figcaption style="margin-top:8px;font-size:12px;line-height:1.7;color:#5E6B66;">لقطة من Qibla Lens — المصحف والاستماع في المساحة نفسها.</figcaption>
+</figure>
+
 
 <h2>٤. الذكر كعادة يومية</h2>
 <p>لا يحتاج المسلم إلى عداد تسبيح فقط، بل إلى ما يذكّره بالاستمرار. يضم Qibla Lens سبحة إلكترونية وعداد أذكار يتيح تحديد هدف يومي ومتابعة التقدم خطوة بخطوة، حتى يتحول الذكر إلى عادة صغيرة ثابتة لا تنقطع مع زحمة اليوم.</p>
 <p>الفكرة هنا ليست المنافسة على أكبر عدد، بل المساعدة على البقاء على الطريق.</p>
+<figure style="margin:24px 0;text-align:center;">
+  <img src="/images/blog/qibla-lens/ar-tasbeeh.webp" alt="شاشة السبحة الإلكترونية والأذكار في Qibla Lens" width="333" height="592" loading="lazy" decoding="async" style="max-width:300px;width:100%;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 12px 30px rgba(8,59,46,0.16);" />
+  <figcaption style="margin-top:8px;font-size:12px;line-height:1.7;color:#5E6B66;">لقطة من Qibla Lens — سبحة إلكترونية بأهداف يومية.</figcaption>
+</figure>
+
 
 <h2>٥. تصميم صُنع للسكينة</h2>
 <p>أول ما ستلاحظه في Qibla Lens أنه لا يصرخ لجذب انتباهك. الهوية البصرية مستلهمة من الهدوء والوقار:</p>
