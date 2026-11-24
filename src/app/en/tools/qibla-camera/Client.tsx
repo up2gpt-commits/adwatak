@@ -294,6 +294,40 @@ function normalize(s: string): string {
     .trim();
 }
 
+/**
+ * Ask for the camera with progressively looser constraints. Some Android
+ * devices/browsers reject 1920x1080 or the facingMode ideal even though a
+ * perfectly usable camera exists, which used to surface as "camera not working".
+ */
+async function requestCameraStream(): Promise<MediaStream> {
+  const attempts: MediaStreamConstraints[] = [
+    {
+      video: {
+        facingMode: { ideal: "environment" },
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      },
+      audio: false,
+    },
+    { video: { facingMode: { ideal: "environment" } }, audio: false },
+    { video: true, audio: false },
+  ];
+
+  let lastError: any;
+  for (const constraints of attempts) {
+    try {
+      return await navigator.mediaDevices.getUserMedia(constraints);
+    } catch (error: any) {
+      lastError = error;
+      // A permission denial will not be fixed by loosening the constraints.
+      if (error?.name === "NotAllowedError" || error?.name === "SecurityError") {
+        throw error;
+      }
+    }
+  }
+  throw lastError;
+}
+
 /* ══════════════════════════════════════════════════════════════
    Compass calibration guide — shown before the first camera start
    (figure-8 path, three practical checks, then continue)
@@ -521,6 +555,7 @@ function ARCamera({
   const [compassOnly, setCompassOnly] = useState(initialCompassOnly);
   const [showCalibrationGuide, setShowCalibrationGuide] = useState(false);
   const [headingFlip, setHeadingFlip] = useState<0 | 180>(0);
+  const [sensorAttempt, setSensorAttempt] = useState(0);
 
   const L = useMemo(() => makeL(locale), [locale]);
 
@@ -613,14 +648,7 @@ function ARCamera({
     }
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: { ideal: "environment" },
-          width: { ideal: 1920 },
-          height: { ideal: 1080 },
-        },
-        audio: false,
-      });
+      let stream = await requestCameraStream();
 
       // The screen may have been closed or the mode switched while permission
       // was pending: release the stream instead of leaking the camera.
@@ -629,20 +657,38 @@ function ARCamera({
         return;
       }
 
-      // AR must use the rear camera. A selfie camera sees the opposite
-      // direction, which would make the Qibla pointer 180° wrong.
-      const activeTrack = stream.getVideoTracks()[0];
-      const facingMode = activeTrack?.getSettings?.().facingMode;
+      // Prefer the rear camera. If the browser selected the selfie camera,
+      // retry once with an exact rear-camera request. If the device genuinely
+      // has no rear camera, keep the working stream and let the user correct
+      // the heading with the ⇅ 180° control instead of blocking the camera.
+      let facingMode: string | undefined;
+      try {
+        facingMode = stream.getVideoTracks()[0]?.getSettings?.().facingMode;
+      } catch {
+        // getSettings is optional; never let it abort the camera.
+      }
+
       if (facingMode === "user") {
+        try {
+          const rearStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { exact: "environment" } },
+            audio: false,
+          });
+          if (unmountedRef.current || generation !== cameraGenRef.current) {
+            rearStream.getTracks().forEach((track) => track.stop());
+            stream.getTracks().forEach((track) => track.stop());
+            return;
+          }
+          stream.getTracks().forEach((track) => track.stop());
+          stream = rearStream;
+        } catch {
+          // Keep the selfie stream so the camera still works; the 180° button
+          // is available if the heading appears reversed.
+        }
+      }
+
+      if (unmountedRef.current || generation !== cameraGenRef.current) {
         stream.getTracks().forEach((track) => track.stop());
-        setCamErrorKind("notfound");
-        setCamError(L(
-          "لم نجد كاميرا خلفية. استخدم وضع البوصلة.",
-          "No rear camera found. Use compass mode.",
-          "Arka kamera bulunamadı. Pusula modunu kullanın.",
-          "Kamera belakang tidak ditemukan. Gunakan mode kompas.",
-          "Aucune caméra arrière trouvée. Utilisez le mode boussole."
-        ));
         return;
       }
 
@@ -679,7 +725,7 @@ function ARCamera({
           "Akses kamera ditolak. Izinkan di pengaturan situs browser.",
           "Accès caméra refusé. Autorisez-le dans les paramètres du site."
         ));
-      } else if (name === "NotFoundError" || name === "OverconstrainedError") {
+      } else if (name === "NotFoundError") {
         setCamErrorKind("notfound");
         setCamError(L(
           "لم يتم العثور على كاميرا خلفية.",
@@ -687,6 +733,15 @@ function ARCamera({
           "Arka kamera bulunamadı.",
           "Kamera belakang tidak ditemukan.",
           "Aucune caméra arrière trouvée."
+        ));
+      } else if (name === "OverconstrainedError") {
+        setCamErrorKind("other");
+        setCamError(L(
+          "تعذر تشغيل الكاميرا بالإعدادات المتاحة. جرّب متصفحًا آخر أو اسمح بالكاميرا من إعدادات الموقع.",
+          "Could not start the camera with the available settings. Try another browser or allow camera access in site settings.",
+          "Kamera mevcut ayarlarla başlatılamadı. Başka bir tarayıcı deneyin veya site ayarlarından kameraya izin verin.",
+          "Kamera tidak dapat dimulai dengan pengaturan yang tersedia. Coba browser lain atau izinkan kamera di pengaturan situs.",
+          "Impossible de démarrer la caméra avec les réglages disponibles. Essayez un autre navigateur ou autorisez la caméra dans les réglages du site."
         ));
       } else if (name === "NotReadableError" || name === "TrackStartError") {
         setCamErrorKind("inuse");
@@ -720,12 +775,15 @@ function ARCamera({
     let guideSeen = false;
     try { guideSeen = sessionStorage.getItem(CALIBRATION_GUIDE_KEY) === "1"; } catch {}
     setShowCalibrationGuide(!guideSeen);
-    if (guideSeen && !compassOnlyRef.current) {
+    // Start the camera behind the calibration guide so the preview is ready
+    // as soon as the guide is dismissed (matches the native screen behaviour).
+    if (!compassOnlyRef.current) {
       void startCamera();
     }
     return () => {
       unmountedRef.current = true;
       cameraGenRef.current += 1;
+      startingCameraRef.current = false;
       stopCameraStream(false);
     };
   }, [startCamera, stopCameraStream]);
@@ -939,7 +997,13 @@ function ARCamera({
       window.removeEventListener("deviceorientationabsolute" as any, absoluteHandler as any);
       window.removeEventListener("deviceorientation", fallbackHandler);
     };
-  }, [needsIOSPermission]);
+  }, [needsIOSPermission, sensorAttempt]);
+
+  const retrySensor = useCallback(() => {
+    hasSensorRef.current = true;
+    setHasSensor(true);
+    setSensorAttempt((value) => value + 1);
+  }, []);
 
   /* الصوت */
   const speak = useCallback((text: string) => {
@@ -1591,6 +1655,15 @@ function ARCamera({
                 "Cet appareil ou navigateur ne fournit pas de lecture de boussole magnétique ; la flèche ne peut pas tourner correctement. Utilisez l'angle ci-dessous avec une boussole physique."
               )}
             </p>
+            <p className="mt-2 max-w-sm text-xs leading-5 text-[#5E6B66]">
+              {L(
+                "لو المتصفح طلب إذن المستشعر، اسمح به ثم اضغط إعادة المحاولة. ولو الجهاز لا يحتوي على بوصلة، استخدم الزاوية مع بوصلة عادية.",
+                "If the browser asked for motion-sensor permission, allow it and tap retry. If the device has no compass, use the bearing with a physical compass.",
+                "Tarayıcı hareket sensörü izni istediyse izin verip yeniden deneyin. Cihazda pusula yoksa açıyı fiziksel pusula ile kullanın.",
+                "Jika browser meminta izin sensor gerakan, izinkan lalu ketuk coba lagi. Jika perangkat tidak punya kompas, gunakan sudut dengan kompas fisik.",
+                "Si le navigateur a demandé l'accès au capteur de mouvement, autorisez-le puis réessayez. Si l'appareil n'a pas de boussole, utilisez l'angle avec une boussole physique."
+              )}
+            </p>
 
             <div className="mt-6 w-full rounded-3xl border border-[#0C5A46]/10 bg-white px-6 py-5 shadow-[0_14px_36px_rgba(8,59,46,0.08)]">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5E6B66]">
@@ -1602,8 +1675,15 @@ function ARCamera({
 
             <button
               type="button"
-              onClick={onBack}
+              onClick={retrySensor}
               className="mt-6 w-full rounded-2xl bg-[#0C5A46] px-6 py-4 text-sm font-black text-white transition-colors hover:bg-[#083B2E] active:scale-[0.99]"
+            >
+              🔄 {L("إعادة محاولة المستشعر", "Retry sensor", "Sensörü yeniden dene", "Coba sensor lagi", "Réessayer le capteur")}
+            </button>
+            <button
+              type="button"
+              onClick={onBack}
+              className="mt-3 w-full rounded-2xl border border-[#0C5A46]/20 bg-white px-6 py-4 text-sm font-black text-[#0C5A46] transition-colors hover:bg-[#E4F0EC] active:scale-[0.99]"
             >
               {L("رجوع — اختر موقعًا آخر", "Back — choose another location", "Geri — başka konum seç", "Kembali — pilih lokasi lain", "Retour — choisir un autre lieu")}
             </button>
@@ -1945,6 +2025,8 @@ const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: 
    ══════════════════════════════════════════════════════════════ */
 const LAST_LOCATION_KEY = "qibla_last_location_v3";
 const PRIVACY_KEY = "qibla_privacy_v1"; // "off" = لا تحفظ
+const APP_PROMO_KEY = "qibla_app_promo_dismissed_v1";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.sacredpath.qiblalens";
 
 interface SavedLocation {
   lat: number;
@@ -1975,6 +2057,8 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
   const [lastLocation, setLastLocation] = useState<SavedLocation | null>(null);
   const [activeCityName, setActiveCityName] = useState<string>("");
   const [savePrivacy, setSavePrivacy] = useState(true); // true = يحفظ, false = لا
+  const [showAppPromo, setShowAppPromo] = useState(false);
+  const promoCloseRef = useRef<HTMLButtonElement>(null);
 
   const L = useMemo(() => makeL(locale), [locale]);
   const dir = locale === "ar" ? "rtl" : "ltr";
@@ -1998,6 +2082,36 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
       }
     } catch {}
   }, []);
+
+  /* إعلان تطبيق Qibla Lens — يظهر مرة واحدة حتى يغلقه المستخدم */
+  useEffect(() => {
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(APP_PROMO_KEY) === "1"; } catch {}
+    if (dismissed) return;
+    const timer = setTimeout(() => setShowAppPromo(true), 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const dismissAppPromo = useCallback(() => {
+    setShowAppPromo(false);
+    try { localStorage.setItem(APP_PROMO_KEY, "1"); } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!showAppPromo) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismissAppPromo();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    const focusTimer = setTimeout(() => promoCloseRef.current?.focus(), 60);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      clearTimeout(focusTimer);
+    };
+  }, [showAppPromo, dismissAppPromo]);
 
   const togglePrivacy = useCallback(() => {
     setSavePrivacy(v => {
@@ -2600,6 +2714,80 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
         <RelatedTools tools={relatedTools} />
         <ShareButtons lang={locale} />
       </main>
+
+      {showAppPromo && (
+        <div
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#04110D]/60 p-4 backdrop-blur-sm sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="qibla-app-promo-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) dismissAppPromo();
+          }}
+        >
+          <div className="relative w-full max-w-md rounded-[28px] border border-[#0C5A46]/10 bg-[#FBF7EE] p-6 text-center shadow-[0_24px_60px_rgba(8,59,46,0.3)]">
+            <button
+              ref={promoCloseRef}
+              type="button"
+              onClick={dismissAppPromo}
+              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-lg text-[#5E6B66] transition-colors hover:bg-[#0C5A46]/10 hover:text-[#083B2E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+              aria-label={L("إغلاق", "Close")}
+            >
+              ✕
+            </button>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6BE63]/25 px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-[#083B2E]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C89B3C]" aria-hidden="true" />
+              {L("جديد على Google Play", "New on Google Play")}
+            </span>
+
+            <img
+              src="/images/blog/qibla-lens/icon.webp"
+              alt="Qibla Lens"
+              width={64}
+              height={64}
+              className="mx-auto mt-4 h-16 w-16 rounded-2xl shadow-[0_10px_24px_rgba(8,59,46,0.18)]"
+            />
+
+            <h2 id="qibla-app-promo-title" className="mt-4 text-xl font-black leading-8 text-[#083B2E]">
+              {L(
+                "تطبيق Qibla Lens بقى متاح على Google Play",
+                "Qibla Lens is now on Google Play"
+              )}
+            </h2>
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#5E6B66]">
+              {L(
+                "القبلة باتجاه الكاميرا، مواقيت الصلاة، القرآن والأذكار — في تطبيق واحد هادئ. حمّله الآن من Google Play.",
+                "Camera Qibla, prayer times, Quran, and adhkar in one calm app. Get it now on Google Play."
+              )}
+            </p>
+
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={dismissAppPromo}
+              className="mt-5 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0C5A46] px-5 py-4 text-sm font-black text-white shadow-lg shadow-[#0C5A46]/20 transition-colors hover:bg-[#083B2E] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+            >
+              <span aria-hidden="true">▶</span>
+              {L("تحميل من Google Play", "Get it on Google Play")}
+            </a>
+            <button
+              type="button"
+              onClick={dismissAppPromo}
+              className="mt-2 min-h-[44px] w-full rounded-xl px-4 py-3 text-xs font-bold text-[#5E6B66] underline decoration-[#5E6B66]/30 underline-offset-4 transition-colors hover:text-[#083B2E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+            >
+              {L("لاحقًا", "Maybe later")}
+            </button>
+            <p className="mt-2 text-[10px] leading-4 text-[#5E6B66]">
+              {L(
+                "رابط التحميل يؤدي إلى صفحة التطبيق الرسمية على Google Play.",
+                "The download link opens the app's official Google Play page."
+              )}
+            </p>
+          </div>
+        </div>
+      )}
     </>
   );
 }
