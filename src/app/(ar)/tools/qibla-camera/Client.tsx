@@ -328,6 +328,13 @@ async function requestCameraStream(): Promise<MediaStream> {
   throw lastError;
 }
 
+function isIOSDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  if (/iPad|iPhone|iPod/i.test(ua)) return true;
+  return navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1;
+}
+
 /* ══════════════════════════════════════════════════════════════
    Compass calibration guide — shown before the first camera start
    (figure-8 path, three practical checks, then continue)
@@ -518,7 +525,7 @@ function ARCamera({
   const lastFrameTimeRef = useRef(0);
   const lastActivityRef = useRef(0);
   const calibReadingsRef = useRef<number[]>([]);
-  const iosPermissionAskedRef = useRef(false);
+  const motionPermissionAskedRef = useRef(false);
 
   // مصدر البيانات: absolute حقيقية أم لا
   const isAbsoluteRef = useRef(false);
@@ -545,7 +552,7 @@ function ARCamera({
   const [camError, setCamError] = useState("");
   const [camErrorKind, setCamErrorKind] = useState<"" | "insecure" | "denied" | "notfound" | "inuse" | "other">("");
   const [calibrating, setCalibrating] = useState(false);
-  const [needsIOSPermission, setNeedsIOSPermission] = useState(false);
+  const [needsMotionPermission, setNeedsMotionPermission] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [voiceOn, setVoiceOn] = useState(false);
   const [hasSensor, setHasSensor] = useState(true);
@@ -834,26 +841,49 @@ function ARCamera({
     if (!streamRef.current && !startingCameraRef.current) void startCamera();
   }, [startCamera]);
 
-  /* iOS يحتاج إذن صريح لتشغيل DeviceOrientation */
+  /* Motion-sensor permission: iOS requires an explicit prompt. Some non-iOS
+     browsers expose the same API as a stub, so only ask there if the sensor
+     really is silent. */
   useEffect(() => {
     const DO: any = (window as any).DeviceOrientationEvent;
-    if (DO && typeof DO.requestPermission === "function" && !iosPermissionAskedRef.current) {
-      setNeedsIOSPermission(true);
+    if (!DO || typeof DO.requestPermission !== "function" || motionPermissionAskedRef.current) return;
+
+    if (isIOSDevice()) {
+      setNeedsMotionPermission(true);
+      return;
     }
+
+    let fired = false;
+    const markFired = (event: Event) => {
+      const e = event as DeviceOrientationEvent;
+      if (typeof e.alpha === "number" && e.alpha !== null) fired = true;
+      else if (typeof (e as any).webkitCompassHeading === "number") fired = true;
+    };
+    window.addEventListener("deviceorientation", markFired);
+    window.addEventListener("deviceorientationabsolute", markFired);
+    const timer = setTimeout(() => {
+      if (!fired) setNeedsMotionPermission(true);
+    }, 1200);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("deviceorientation", markFired);
+      window.removeEventListener("deviceorientationabsolute", markFired);
+    };
   }, []);
 
-  const requestIOSPermission = useCallback(async () => {
+  const requestMotionPermission = useCallback(async () => {
     const DO: any = (window as any).DeviceOrientationEvent;
     try {
       const res = await DO.requestPermission();
-      iosPermissionAskedRef.current = true;
-      setNeedsIOSPermission(false);
+      motionPermissionAskedRef.current = true;
+      setNeedsMotionPermission(false);
       if (res !== "granted") {
         hasSensorRef.current = false;
         setHasSensor(false);
       }
     } catch {
-      setNeedsIOSPermission(false);
+      setNeedsMotionPermission(false);
       hasSensorRef.current = false;
       setHasSensor(false);
     }
@@ -863,7 +893,7 @@ function ARCamera({
      The listener is registered once per permission change; React state never
      re-binds it (equivalent to moving sensor binding out of recomposition). */
   useEffect(() => {
-    if (needsIOSPermission) return;
+    if (needsMotionPermission) return;
 
     let sensorEverFired = false;
     let usingAbsolute = false;
@@ -997,7 +1027,7 @@ function ARCamera({
       window.removeEventListener("deviceorientationabsolute" as any, absoluteHandler as any);
       window.removeEventListener("deviceorientation", fallbackHandler);
     };
-  }, [needsIOSPermission, sensorAttempt]);
+  }, [needsMotionPermission, sensorAttempt]);
 
   const retrySensor = useCallback(() => {
     hasSensorRef.current = true;
@@ -1594,7 +1624,7 @@ function ARCamera({
       )}
 
       {/* iOS Permission */}
-      {needsIOSPermission && (
+      {needsMotionPermission && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/85 backdrop-blur-md z-30" role="dialog" aria-modal="true">
           <div className="text-center p-8 max-w-sm">
             <div className="text-6xl mb-4" aria-hidden="true">🧭</div>
@@ -1602,16 +1632,24 @@ function ARCamera({
               {L("السماح بمستشعر الاتجاه", "Enable Motion Sensor", "Hareket Sensörünü Aç", "Aktifkan Sensor Gerakan", "Activer le capteur")}
             </h2>
             <p className="text-white/70 text-sm mb-6 leading-relaxed">
-              {L(
-                "جهاز iOS يحتاج إذن للوصول إلى مستشعر الاتجاه لعرض القبلة بدقة.",
-                "iOS needs permission to access the orientation sensor for accurate Qibla direction.",
-                "iOS için hareket sensörü izni gerekli.",
-                "iOS memerlukan izin sensor gerakan.",
-                "iOS a besoin d'accéder au capteur."
-              )}
+              {isIOSDevice()
+                ? L(
+                    "جهاز iOS يحتاج إذن للوصول إلى مستشعر الاتجاه لعرض القبلة بدقة.",
+                    "iOS needs permission to access the orientation sensor for accurate Qibla direction.",
+                    "iOS için hareket sensörü izni gerekli.",
+                    "iOS memerlukan izin sensor gerakan.",
+                    "iOS a besoin d'accéder au capteur."
+                  )
+                : L(
+                    "متصفحك يحتاج إذن للوصول إلى مستشعر الحركة لعرض القبلة بدقة. اضغط السماح، ولو لم يظهر طلب إذن اسمح للمستشعر من إعدادات الموقع.",
+                    "Your browser needs permission to access the motion sensor for accurate Qibla direction. Tap Allow; if no prompt appears, allow motion sensors in site settings.",
+                    "Tarayıcınız doğru kıble yönü için hareket sensörüne erişim izni istiyor. İzin Ver'e dokunun; istem görünmezse site ayarlarından hareket sensörlerine izin verin.",
+                    "Browser Anda memerlukan izin akses sensor gerakan untuk arah kiblat yang akurat. Ketuk Izinkan; jika tidak ada prompt, izinkan sensor gerakan di pengaturan situs.",
+                    "Votre navigateur a besoin d'accéder au capteur de mouvement pour une direction de la Qibla précise. Touchez Autoriser ; si aucune demande n'apparaît, autorisez les capteurs de mouvement dans les réglages du site."
+                  )}
             </p>
             <button
-              onClick={requestIOSPermission}
+              onClick={requestMotionPermission}
               className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white font-bold py-4 rounded-xl shadow-lg shadow-purple-500/50 transition-all active:scale-95"
               autoFocus
             >
@@ -1619,7 +1657,7 @@ function ARCamera({
             </button>
             <button
               onClick={() => {
-                setNeedsIOSPermission(false);
+                setNeedsMotionPermission(false);
                 hasSensorRef.current = false;
                 setHasSensor(false);
               }}
@@ -1632,7 +1670,7 @@ function ARCamera({
       )}
 
       {/* لا يوجد مستشعر — لا نعرض سهمًا وهميًا؛ نعطي الزاوية الرقمية بوضوح */}
-      {!hasSensor && !needsIOSPermission && !camError && (
+      {!hasSensor && !needsMotionPermission && !camError && (
         <div
           className="absolute inset-0 z-30 overflow-y-auto bg-[#FBF7EE] text-[#083B2E]"
           role="dialog"
@@ -1698,7 +1736,7 @@ function ARCamera({
       )}
 
       {/* خطأ الكاميرا مع خيارات بديلة */}
-      {camError && !needsIOSPermission && (
+      {camError && !needsMotionPermission && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/85 z-30" role="dialog" aria-modal="true">
           <div className="text-center p-6 max-w-sm">
             <div className="text-5xl mb-4" aria-hidden="true">
@@ -1834,7 +1872,7 @@ function ARCamera({
       )}
 
       {/* تحميل الكاميرا */}
-      {!cameraReady && !camError && !needsIOSPermission && !showCalibrationGuide && !compassOnly && (
+      {!cameraReady && !camError && !needsMotionPermission && !showCalibrationGuide && !compassOnly && (
         <div className="absolute inset-0 flex items-center justify-center z-20">
           <div className="text-center">
             <div className="w-14 h-14 border-4 border-purple-400/30 border-t-purple-400 rounded-full animate-spin mx-auto mb-4" aria-hidden="true" />
