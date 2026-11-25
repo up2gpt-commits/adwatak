@@ -1553,6 +1553,8 @@ const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: 
    ══════════════════════════════════════════════════════════════ */
 const LAST_LOCATION_KEY = "qibla_last_location_v3";
 const PRIVACY_KEY = "qibla_privacy_v1"; // "off" = لا تحفظ
+const APP_PROMO_KEY = "qibla_app_promo_dismissed_v1";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.sacredpath.qiblalens";
 
 interface SavedLocation {
   lat: number;
@@ -1582,6 +1584,8 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
   const [lastLocation, setLastLocation] = useState<SavedLocation | null>(null);
   const [activeCityName, setActiveCityName] = useState<string>("");
   const [savePrivacy, setSavePrivacy] = useState(true); // true = يحفظ, false = لا
+  const [showAppPromo, setShowAppPromo] = useState(false);
+  const promoCloseRef = useRef<HTMLButtonElement>(null);
 
   const L = useMemo(() => makeL(locale), [locale]);
   const dir = locale === "ar" ? "rtl" : "ltr";
@@ -1605,6 +1609,36 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
       }
     } catch {}
   }, []);
+
+  /* إعلان تطبيق Qibla Lens — يظهر مرة واحدة حتى يغلقه المستخدم */
+  useEffect(() => {
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(APP_PROMO_KEY) === "1"; } catch {}
+    if (dismissed) return;
+    const timer = setTimeout(() => setShowAppPromo(true), 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const dismissAppPromo = useCallback(() => {
+    setShowAppPromo(false);
+    try { localStorage.setItem(APP_PROMO_KEY, "1"); } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!showAppPromo) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismissAppPromo();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    const focusTimer = setTimeout(() => promoCloseRef.current?.focus(), 60);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      clearTimeout(focusTimer);
+    };
+  }, [showAppPromo, dismissAppPromo]);
 
   const togglePrivacy = useCallback(() => {
     setSavePrivacy(v => {
@@ -2205,6 +2239,92 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
         <RelatedTools tools={relatedTools} lang={locale} />
         <ShareButtons lang={locale} />
       </main>
+
+      {showAppPromo && (
+        <div
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#04110D]/60 p-3 backdrop-blur-sm sm:items-center sm:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="qibla-app-promo-title"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) dismissAppPromo();
+          }}
+        >
+          <div
+            className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[26px] border border-[#0C5A46]/10 bg-[#FBF7EE] p-5 text-center shadow-[0_24px_60px_rgba(8,59,46,0.3)] sm:p-6"
+            style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
+          >
+            <button
+              ref={promoCloseRef}
+              type="button"
+              onClick={dismissAppPromo}
+              className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-lg text-[#5E6B66] transition-colors hover:bg-[#0C5A46]/10 hover:text-[#083B2E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+              aria-label={L("إغلاق", "Close", "Kapat", "Tutup", "Fermer")}
+            >
+              ✕
+            </button>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6BE63]/25 px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-[#083B2E]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#C89B3C]" aria-hidden="true" />
+              {L("جديد على Google Play", "New on Google Play", "Google Play'de yeni", "Baru di Google Play", "Nouveau sur Google Play")}
+            </span>
+
+            <img
+              src="/images/blog/qibla-lens/icon.webp"
+              alt="Qibla Lens"
+              width={64}
+              height={64}
+              className="mx-auto mt-4 h-16 w-16 rounded-2xl shadow-[0_10px_24px_rgba(8,59,46,0.18)]"
+            />
+
+            <h2 id="qibla-app-promo-title" className="mt-4 text-xl font-black leading-8 text-[#083B2E]">
+              {L(
+                "تطبيق Qibla Lens بقى متاح على Google Play",
+                "Qibla Lens is now on Google Play",
+                "Qibla Lens artık Google Play'de",
+                "Qibla Lens kini di Google Play",
+                "Qibla Lens est maintenant sur Google Play"
+              )}
+            </h2>
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#5E6B66]">
+              {L(
+                "القبلة باتجاه الكاميرا، مواقيت الصلاة، القرآن والأذكار — في تطبيق واحد هادئ. حمّله الآن من Google Play.",
+                "Camera Qibla, prayer times, Quran, and adhkar in one calm app. Get it now on Google Play.",
+                "Kameralı kıble, namaz vakitleri, Kur'an ve zikirler tek sakin uygulamada. Google Play'den indirin.",
+                "Kiblat kamera, waktu salat, Al-Qur'an, dan zikir dalam satu aplikasi tenang. Unduh di Google Play.",
+                "Qibla caméra, horaires de prière, Coran et invocations dans une app apaisante. Téléchargez-la sur Google Play."
+              )}
+            </p>
+
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={dismissAppPromo}
+              className="mt-5 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0C5A46] px-5 py-4 text-sm font-black text-white shadow-lg shadow-[#0C5A46]/20 transition-colors hover:bg-[#083B2E] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+            >
+              <span aria-hidden="true">▶</span>
+              {L("تحميل من Google Play", "Get it on Google Play", "Google Play'den indir", "Unduh di Google Play", "Télécharger sur Google Play")}
+            </a>
+            <button
+              type="button"
+              onClick={dismissAppPromo}
+              className="mt-2 min-h-[44px] w-full rounded-xl px-4 py-3 text-xs font-bold text-[#5E6B66] underline decoration-[#5E6B66]/30 underline-offset-4 transition-colors hover:text-[#083B2E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+            >
+              {L("لاحقًا", "Maybe later", "Daha sonra", "Nanti saja", "Plus tard")}
+            </button>
+            <p className="mt-2 text-[10px] leading-4 text-[#5E6B66]">
+              {L(
+                "رابط التحميل يؤدي إلى صفحة التطبيق الرسمية على Google Play.",
+                "The download link opens the app's official Google Play page.",
+                "İndirme bağlantısı uygulamanın resmi Google Play sayfasını açar.",
+                "Tautan unduhan membuka halaman resmi aplikasi di Google Play.",
+                "Le lien ouvre la page officielle de l'application sur Google Play."
+              )}
+            </p>
+          </div>
+        </div>
+      )}
     </>
   );
 }
