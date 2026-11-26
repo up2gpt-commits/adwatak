@@ -11,7 +11,11 @@ export default function SignInPage() {
           <p className="text-gray-500 mt-2">سجل دخول بحساب GitHub للوصول</p>
         </div>
         <button
-          onClick={() => signIn("github", { callbackUrl: "/admin" })}
+          onClick={() => {
+            const raw = new URLSearchParams(window.location.search).get("callbackUrl") || "/admin";
+            const callbackUrl = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/admin";
+            signIn("github", { callbackUrl });
+          }}
           className="w-full bg-black text-white py-3 px-4 rounded-xl font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

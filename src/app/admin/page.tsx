@@ -24,7 +24,15 @@ export default async function AdminDashboard() {
           <h1 className="text-3xl font-bold text-gray-900">📊 لوحة تحكم أدواتك</h1>
           <p className="text-gray-500 mt-1">مرحباً، {session.user?.name || "Admin"}</p>
         </div>
-        <a href="/auth/signout" className="text-blue-600 hover:underline">تسجيل خروج</a>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="/admin/shortener"
+            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-emerald-700"
+          >
+            🔗 اختصار الروابط
+          </a>
+          <a href="/auth/signout" className="text-blue-600 hover:underline">تسجيل خروج</a>
+        </div>
       </div>
 
       {/* Stats Cards */}
