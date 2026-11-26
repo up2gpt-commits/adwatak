@@ -1,31 +1,108 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import { signIn } from "next-auth/react";
 
 export default function SignInPage() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+
+    setBusy(true);
+    setError("");
+
+    const rawCallback = new URLSearchParams(window.location.search).get("callbackUrl") || "/admin";
+    const callbackUrl =
+      rawCallback.startsWith("/") && !rawCallback.startsWith("//") ? rawCallback : "/admin";
+
+    try {
+      const result = await signIn("credentials", {
+        username,
+        password,
+        redirect: false,
+        callbackUrl,
+      });
+
+      if (result?.error) {
+        setError("اسم المستخدم أو كلمة المرور غير صحيحة.");
+        setBusy(false);
+        return;
+      }
+
+      window.location.href = callbackUrl;
+    } catch {
+      setError("تعذر تسجيل الدخول. حاول مرة أخرى.");
+      setBusy(false);
+    }
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-sm border p-8">
-        <div className="text-center mb-8">
+    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4" dir="rtl">
+      <div className="w-full max-w-md rounded-2xl border bg-white p-8 shadow-sm">
+        <div className="mb-8 text-center">
           <h1 className="text-2xl font-bold text-gray-900">🔐 لوحة تحكم أدواتك</h1>
-          <p className="text-gray-500 mt-2">سجل دخول بحساب GitHub للوصول</p>
+          <p className="mt-2 text-gray-500">سجّل الدخول باسم المستخدم وكلمة المرور</p>
         </div>
-        <button
-          onClick={() => {
-            const raw = new URLSearchParams(window.location.search).get("callbackUrl") || "/admin";
-            const callbackUrl = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/admin";
-            signIn("github", { callbackUrl });
-          }}
-          className="w-full bg-black text-white py-3 px-4 rounded-xl font-medium hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
-        >
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-          </svg>
-          استمر مع GitHub
-        </button>
-        <p className="text-center text-sm text-gray-400 mt-6">
-          مسموح لدخول: <span className="font-mono">audiencewizard</span> فقط
-        </p>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="username" className="mb-2 block text-sm font-semibold text-gray-700">
+              اسم المستخدم
+            </label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              dir="ltr"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+              className="w-full rounded-xl border border-gray-200 px-4 py-3 text-left text-sm text-gray-900 outline-none transition-colors focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              autoFocus
+              required
+            />
+          </div>
+
+          <div>
+            <label htmlFor="password" className="mb-2 block text-sm font-semibold text-gray-700">
+              كلمة المرور
+            </label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              dir="ltr"
+              autoComplete="current-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              className="w-full rounded-xl border border-gray-200 px-4 py-3 text-left text-sm text-gray-900 outline-none transition-colors focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              required
+            />
+          </div>
+
+          {error && (
+            <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={busy || !username.trim() || !password}
+            className="w-full rounded-xl bg-black px-4 py-3 font-bold text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:bg-gray-300"
+          >
+            {busy ? "جاري الدخول…" : "دخول"}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-gray-400">الدخول مخصص للمالك فقط.</p>
       </div>
     </div>
   );
