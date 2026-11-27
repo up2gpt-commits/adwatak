@@ -1513,8 +1513,10 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     nameEn: "Tasbeeh Counter",
     nameTr: "Tasbih Sayacı",
     nameId: "Penghitung Tasbih",
-    descAr: "مسبحة إلكترونية لتسبيح الله مع عداد أذكار يحفظ العدد في المتصفح، 33 تسبيحة لكل ذكر، أداة بسيطة وسهلة للاستخدام أونلاين مجاناً وبدون تحميل أي تطبيق.",
-    descEn: "Free Tasbeeh Counter: a digital dhikr counter that saves your count in your browser with 33 counts per tasbeeh, simple and easy to use online.",
+    descAr:
+      "استخدم المسبحة الإلكترونية أونلاين مجاناً وبدون تحميل. سبحة إلكترونية ذكية لحساب التسبيح والاستغفار والأذكار اليومية مع حفظ تلقائي للعدد، ووضع ليلي، وإمكانية تخصيص الذكر والهدف.",
+    descEn:
+      "Use a free online tasbeeh counter with no download. A smart digital dhikr tally for tasbeeh, istighfar, and daily adhkar, with automatic saving, dark mode, and custom dhikr and targets.",
     descTr: "Tasbih Sayacı ile zikirlerinizi kolayca takip edin. Tamamen ücretsiz, tarayıcıda çalışır, kurulum gerektirmez ve her cihazda hızlıca kullanılır.",
     descId: "Tasbeeh Counter gratis: penghitung dzikir digital yang menyimpan hitungan di browser dengan 33 hitungan per tasbih, sederhana dan mudah dipakai online.",
     categoryAr: "الأدوات الإسلامية",

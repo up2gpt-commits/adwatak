@@ -1098,12 +1098,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "category": "islamic",
     "ar": {
       "title": "المسبحة الإلكترونية",
-      "desc": "مسبحة إلكترونية للتسبيح والذكر",
+      "desc": "عداد تسبيح وأذكار مع حفظ تلقائي وأهداف",
       "icon": "📿"
     },
     "en": {
       "title": "Tasbeeh Counter",
-      "desc": "Digital tasbeeh for dhikr",
+      "desc": "Digital tasbeeh with auto-save and targets",
       "icon": "📿"
     }
   },

@@ -1,3 +1,12 @@
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "المسبحة الإلكترونية | أدواتك", description: "مسبحة إلكترونية لتسبيح الله — عداد أذكار مع حفظ العدد في المتصفح — 33 تسبيحة لكل ذكر" };
-export default function Layout({ children }: { children: React.ReactNode }) { return <>{children}</>; }
+import { Amiri } from "next/font/google";
+
+const amiri = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-amiri",
+  display: "swap",
+});
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <div className={amiri.variable}>{children}</div>;
+}
