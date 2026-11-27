@@ -1963,6 +1963,37 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
   return (
     <>
       <main className="max-w-[760px] mx-auto" dir={dir} lang={locale}>
+        <a
+          href={PLAY_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mb-4 flex items-center gap-3 rounded-2xl border border-[#C89B3C]/45 bg-gradient-to-l from-[#0C5A46] to-[#083B2E] px-4 py-3.5 text-white shadow-lg shadow-[#0C5A46]/20 transition-all hover:border-[#E6BE63]/75 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C] active:scale-[0.99]"
+        >
+          <span
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lg text-[#E6BE63] ring-1 ring-white/15"
+            aria-hidden="true"
+          >
+            ▶
+          </span>
+          <span className="min-w-0 flex-1 text-start">
+            <span className="block text-sm font-black leading-6">
+              {L(
+                "جرّب تطبيق القبلة بالكاميرا لأندرويد (أسرع وبدون متصفح)",
+                "Try the Qibla Camera Android app (faster, no browser)",
+                "Kıble Kamerası Android uygulamasını deneyin (daha hızlı, tarayıcısız)",
+                "Coba aplikasi Kamera Kiblat Android (lebih cepat, tanpa browser)",
+                "Essayez l'application Caméra Qibla pour Android (plus rapide, sans navigateur)"
+              )}
+            </span>
+            <span className="mt-0.5 block text-[11px] font-semibold text-emerald-100/75">
+              {L("متاح مجاناً على Google Play", "Free on Google Play", "Google Play'de ücretsiz", "Gratis di Google Play", "Gratuit sur Google Play")}
+            </span>
+          </span>
+          <span className="shrink-0 text-lg text-[#E6BE63] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 mb-6">
           <header className="mb-6">
             <h1 className="text-2xl md:text-3xl font-extrabold mb-2 bg-gradient-to-r from-purple-700 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
