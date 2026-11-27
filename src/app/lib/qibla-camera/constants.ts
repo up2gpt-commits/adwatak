@@ -37,5 +37,5 @@ export const COMPASS_WINDOW = 30;
 export const CALIBRATE_JITTER = 12;
 export const CONFIDENCE_THROTTLE_MS = 500;
 /** Alignment starts at ±5° (the glow) and releases at ±8° (hysteresis). */
-export const ALIGNED_ON = 5;
-export const ALIGNED_OFF = 8;
+export const ALIGNED_ON = 3;
+export const ALIGNED_OFF = 6;

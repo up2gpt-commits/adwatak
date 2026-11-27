@@ -1,12 +1,12 @@
 "use client";
 import StructuredData, { breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import Script from "next/script";
+import QRCode from "qrcode";
 
-import SEOContent from "../../../components/SEOContent";
-import FAQSection from "../../../components/FAQSection";
 import RelatedTools from "../../../components/RelatedTools";
 import ShareButtons from "../../../components/ShareButtons";
+import QiblaCameraContent from "@/app/components/QiblaCameraContent";
+import { QIBLA_FAQS } from "@/app/lib/qibla-content";
 
 // === Shared modules (audit refactor) ===
 import { KAABA_LAT, KAABA_LNG, C } from "@/app/lib/qibla-camera/constants";
@@ -294,6 +294,43 @@ function normalize(s: string): string {
     .trim();
 }
 
+const FIGURE8_SVG = `<svg viewBox="0 0 120 60" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M60 30 C 40 5, 10 5, 10 30 C 10 55, 40 55, 60 30 C 80 5, 110 5, 110 30 C 110 55, 80 55, 60 30" fill="none" stroke="rgba(230,190,99,0.55)" stroke-width="2" />
+  <circle r="4" fill="#E6BE63">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M60 30 C 40 5, 10 5, 10 30 C 10 55, 40 55, 60 30 C 80 5, 110 5, 110 30 C 110 55, 80 55, 60 30" />
+  </circle>
+</svg>`;
+
+function MiniCompass({ bearing, labels }: { bearing: number; labels: [string, string, string, string] }) {
+  return (
+    <svg viewBox="0 0 120 120" className="h-24 w-24 shrink-0" aria-hidden="true">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(12,90,70,0.22)" strokeWidth="2" />
+      <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(12,90,70,0.10)" strokeWidth="1" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+        <line
+          key={deg}
+          x1="60"
+          y1="10"
+          x2="60"
+          y2={deg % 90 === 0 ? 18 : 14}
+          stroke="rgba(12,90,70,0.25)"
+          strokeWidth="1"
+          transform={`rotate(${deg} 60 60)`}
+        />
+      ))}
+      <g transform={`rotate(${bearing} 60 60)`}>
+        <line x1="60" y1="60" x2="60" y2="24" stroke="#0C5A46" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="60" cy="24" r="4" fill="#10B981" />
+      </g>
+      <circle cx="60" cy="60" r="4" fill="#0C5A46" />
+      <text x="60" y="10" textAnchor="middle" fontSize="10" fontWeight="700" fill="#5E6B66">{labels[0]}</text>
+      <text x="112" y="64" textAnchor="middle" fontSize="10" fontWeight="700" fill="#5E6B66">{labels[1]}</text>
+      <text x="60" y="118" textAnchor="middle" fontSize="10" fontWeight="700" fill="#5E6B66">{labels[2]}</text>
+      <text x="8" y="64" textAnchor="middle" fontSize="10" fontWeight="700" fill="#5E6B66">{labels[3]}</text>
+    </svg>
+  );
+}
+
 /* ══════════════════════════════════════════════════════════════
    ARCamera — نسخة محسّنة (Priority 0 fixes)
    • قراءة موحّدة للبوصلة: iOS webkitCompassHeading أولاً،
@@ -359,14 +396,57 @@ function ARCamera({
   const [isAbsolute, setIsAbsolute] = useState(false);
   const [confidence, setConfidence] = useState(0.5);
   const [srMessage, setSrMessage] = useState(""); // نص حي لقارئ الشاشة
+  const [qrDataUrl, setQrDataUrl] = useState("");
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+  const [showInstallHelp, setShowInstallHelp] = useState(false);
+  const [calibrationDismissed, setCalibrationDismissed] = useState(false);
 
   const L = useMemo(() => makeL(locale), [locale]);
+  const qiblaDirectionHref =
+    locale === "ar" ? "/tools/qibla-direction" : `/${locale}/tools/qibla-direction`;
 
   // احتفظ بالحالة الأخيرة داخل refs لتفادي إعادة بناء الحلقة
   useEffect(() => { voiceOnRef.current = voiceOn; }, [voiceOn]);
   useEffect(() => { localeRef.current = locale; }, [locale]);
   useEffect(() => { bearingRef.current = bearing; }, [bearing]);
   useEffect(() => { calibratingRef.current = calibrating; }, [calibrating]);
+
+  useEffect(() => {
+    try {
+      setIsDesktop(window.matchMedia("(pointer: fine)").matches);
+    } catch {}
+    const url = window.location.origin + window.location.pathname;
+    QRCode.toDataURL(url, {
+      margin: 1,
+      width: 160,
+      color: { dark: "#083B2E", light: "#FFFFFF" },
+    })
+      .then(setQrDataUrl)
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const handler = (event: any) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
+  const handleInstall = useCallback(async () => {
+    if (installPrompt?.prompt) {
+      await installPrompt.prompt();
+      setInstallPrompt(null);
+    } else {
+      setShowInstallHelp(true);
+    }
+  }, [installPrompt]);
+
+  useEffect(() => {
+    if (!calibrating) setCalibrationDismissed(false);
+  }, [calibrating]);
 
   /* الانحراف المغناطيسي (محلياً) */
   useEffect(() => {
@@ -810,19 +890,19 @@ function ARCamera({
         diff = Math.abs(angleDiff(currentBearing, rawHeading));
       }
 
-      const ON_THRESHOLD = 6;
-      const OFF_THRESHOLD = 14;
+      const ON_THRESHOLD = 3;
+      const OFF_THRESHOLD = 6;
       const isAligned = diff >= 0 && diff < (alignedState ? OFF_THRESHOLD : ON_THRESHOLD);
 
       if (isAligned) {
         revealProgressRef.current = Math.min(1, revealProgressRef.current + dt * 2);
         if (!alignedState) {
           if (!prefersReducedMotion) {
-            particles.emit(w / 2, h / 2 - 20, 30, C.gold);
-            particles.emit(w / 2, h / 2 - 20, 15, C.goldLight);
+            particles.emit(w / 2, h / 2 - 20, 30, "#10B981");
+            particles.emit(w / 2, h / 2 - 20, 15, "#6EE7B7");
           }
           burstDoneRef.current = false;
-          try { if (!prefersReducedMotion) navigator.vibrate?.([200, 100, 100]); } catch {}
+          try { if (!prefersReducedMotion) navigator.vibrate?.(50); } catch {}
           if (time - alignedSpeakRef.current > 5000) {
             speak(Lc("القبلة أمامك", "Qibla is ahead", "Kıble karşınızda", "Kiblat di depan", "La Qibla est devant"));
             alignedSpeakRef.current = time;
@@ -839,7 +919,7 @@ function ARCamera({
         setAligned(isAligned);
         // تحديث النص لقارئ الشاشة
         if (isAligned) {
-          setSrMessage(Lc("أنت متجه للقبلة الآن", "You are now facing the Qibla", "Şu an Kıble yönündesiniz", "Anda menghadap kiblat", "Vous êtes maintenant orienté vers la Qibla"));
+          setSrMessage(Lc("أنت الآن في اتجاه القبلة ✓", "You are now facing the Qibla ✓", "Şu an Kıble yönündesiniz ✓", "Anda sekarang menghadap kiblat ✓", "Vous êtes maintenant face à la Qibla ✓"));
         }
       }
 
@@ -859,25 +939,57 @@ function ARCamera({
       ctx!.fillStyle = topGrad;
       ctx!.fillRect(0, 0, w, 100);
 
-      // تحذير المعايرة — يظهر فقط عند تشويش حقيقي
-      if (calibratingRef.current) {
-        ctx!.fillStyle = "rgba(0,0,0,0.6)";
-        ctx!.fillRect(0, h - 60, w, 60);
-        ctx!.fillStyle = C.amberSoft;
-        ctx!.font = "bold 15px system-ui, -apple-system, sans-serif";
-        ctx!.textAlign = "center";
-        ctx!.textBaseline = "middle";
-        ctx!.fillText(Lc(
-          "🔄 حرّك الجهاز بشكل ٨ لتحسين البوصلة",
-          "🔄 Move your phone in figure-8 to improve compass",
-          "🔄 8 çizin",
-          "🔄 Buat angka 8",
-          "🔄 Bougez en 8"
-        ), w / 2, h - 30);
-      }
-
       const cx = w / 2;
       const cy = h / 2 - 20;
+
+      // توجيه علوي واضح: إلى أين تدير الهاتف؟
+      if (rawHeading >= 0 && diff >= 3 && !alignedState) {
+        const turn = angleDiff(currentBearing, rawHeading);
+        const absTurn = Math.abs(Math.round(turn));
+        const hintText =
+          turn > 0
+            ? Lc(
+                `أدِر الهاتف لليمين ${absTurn}° ➔`,
+                `Turn the phone right ${absTurn}° ➔`,
+                `Telefonu sağa ${absTurn}° çevirin ➔`,
+                `Putar ponsel ke kanan ${absTurn}° ➔`,
+                `Tournez le téléphone à droite de ${absTurn}° ➔`
+              )
+            : Lc(
+                `أدِر الهاتف لليسار ${absTurn}° ⬅`,
+                `Turn the phone left ${absTurn}° ⬅`,
+                `Telefonu sola ${absTurn}° çevirin ⬅`,
+                `Putar ponsel ke kiri ${absTurn}° ⬅`,
+                `Tournez le téléphone à gauche de ${absTurn}° ⬅`
+              );
+        ctx!.font = "bold 13px system-ui, -apple-system, sans-serif";
+        const textWidth = ctx!.measureText(hintText).width;
+        const pillW = Math.min(w - 24, textWidth + 28);
+        const pillH = 34;
+        const pillX = (w - pillW) / 2;
+        const pillY = 96;
+        const radius = 14;
+        ctx!.beginPath();
+        ctx!.moveTo(pillX + radius, pillY);
+        ctx!.lineTo(pillX + pillW - radius, pillY);
+        ctx!.quadraticCurveTo(pillX + pillW, pillY, pillX + pillW, pillY + radius);
+        ctx!.lineTo(pillX + pillW, pillY + pillH - radius);
+        ctx!.quadraticCurveTo(pillX + pillW, pillY + pillH, pillX + pillW - radius, pillY + pillH);
+        ctx!.lineTo(pillX + radius, pillY + pillH);
+        ctx!.quadraticCurveTo(pillX, pillY + pillH, pillX, pillY + pillH - radius);
+        ctx!.lineTo(pillX, pillY + radius);
+        ctx!.quadraticCurveTo(pillX, pillY, pillX + radius, pillY);
+        ctx!.closePath();
+        ctx!.fillStyle = "rgba(4,17,13,0.74)";
+        ctx!.fill();
+        ctx!.strokeStyle = "rgba(16,185,129,0.45)";
+        ctx!.lineWidth = 1;
+        ctx!.stroke();
+        ctx!.fillStyle = "#A7F3D0";
+        ctx!.textAlign = "center";
+        ctx!.textBaseline = "middle";
+        ctx!.fillText(hintText, w / 2, pillY + pillH / 2, pillW - 16);
+      }
 
       // قوس البوصلة السفلي
       if (rawHeading >= 0 && diff >= 0) {
@@ -1019,22 +1131,6 @@ function ARCamera({
           ctx!.stroke();
           ctx!.restore();
 
-          ctx!.fillStyle = C.whiteFaint;
-          ctx!.font = "bold 16px system-ui, sans-serif";
-          ctx!.textAlign = "center";
-          ctx!.textBaseline = "middle";
-          const turnIcon = Math.abs(turnAngle) < 5 ? "⬆️" : turnAngle > 0 ? "↩️" : "↪️";
-          ctx!.fillText(turnIcon, cx, cy + 80);
-
-          ctx!.font = "bold 16px system-ui, sans-serif";
-          ctx!.fillStyle = "rgba(255,255,255,0.9)";
-          const turnText = Math.abs(turnAngle) < 5
-            ? Lc("اتجه للأمام", "Go straight", "Düz ilerleyin", "Lurus", "Tout droit")
-            : turnAngle > 0
-              ? Lc("لف يمينًا", "Turn right", "Sağa dönün", "Belok kanan", "Tournez à droite")
-              : Lc("لف يسارًا", "Turn left", "Sola dönün", "Belok kiri", "Tournez à gauche");
-          ctx!.fillText(turnText, cx, cy + 103);
-
           ctx!.fillStyle = C.whiteGhost;
           ctx!.font = "13px system-ui, sans-serif";
           ctx!.fillText(
@@ -1044,8 +1140,8 @@ function ARCamera({
         } else {
           ctx!.save();
           if (!burstDoneRef.current && !prefersReducedMotion) {
-            particles.emit(cx, cy - 20, 20, C.purple);
-            particles.emit(cx, cy - 20, 10, C.gold);
+            particles.emit(cx, cy - 20, 20, "#10B981");
+            particles.emit(cx, cy - 20, 10, "#6EE7B7");
             burstDoneRef.current = true;
           }
           particles.draw(ctx!);
@@ -1054,9 +1150,9 @@ function ARCamera({
           const revealScale = t < 1 ? Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1 : 1;
           const glowR = 100 * revealScale;
           const glowGrad = ctx!.createRadialGradient(cx, cy - 20, 0, cx, cy - 20, glowR);
-          glowGrad.addColorStop(0, `rgba(123,108,246,${0.4 * revealScale})`);
-          glowGrad.addColorStop(0.4, `rgba(255,200,87,${0.2 * revealScale})`);
-          glowGrad.addColorStop(1, `rgba(123,108,246,0)`);
+          glowGrad.addColorStop(0, `rgba(16,185,129,${0.4 * revealScale})`);
+          glowGrad.addColorStop(0.4, `rgba(110,231,183,${0.2 * revealScale})`);
+          glowGrad.addColorStop(1, `rgba(16,185,129,0)`);
           ctx!.fillStyle = glowGrad;
           ctx!.beginPath();
           ctx!.arc(cx, cy - 20, glowR, 0, Math.PI * 2);
@@ -1064,14 +1160,14 @@ function ARCamera({
 
           if (!prefersReducedMotion) {
             const rippleR = 60 + 20 * Math.sin(time / 200) * revealScale;
-            ctx!.strokeStyle = `rgba(123,108,246,${0.3 * revealScale})`;
+            ctx!.strokeStyle = `rgba(16,185,129,${0.3 * revealScale})`;
             ctx!.lineWidth = 2;
             ctx!.beginPath();
             ctx!.arc(cx, cy - 20, rippleR, 0, Math.PI * 2);
             ctx!.stroke();
 
             const rippleR2 = 75 + 25 * Math.sin(time / 250 + 1) * revealScale;
-            ctx!.strokeStyle = `rgba(255,200,87,${0.15 * revealScale})`;
+            ctx!.strokeStyle = `rgba(110,231,183,${0.15 * revealScale})`;
             ctx!.lineWidth = 1;
             ctx!.beginPath();
             ctx!.arc(cx, cy - 20, rippleR2, 0, Math.PI * 2);
@@ -1192,12 +1288,12 @@ function ARCamera({
           style={{ animation: 'kaabaReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both' }}
           aria-hidden="true"
         >
-          <div className="relative animate-bounce-gentle">
+          <div className="relative animate-bounce-gentle rounded-[32px] ring-4 ring-emerald-400/80 ring-offset-4 ring-offset-black/30 shadow-[0_0_60px_rgba(16,185,129,0.55)]">
             {kaabaImgRef.current && (
               <img
                 src={kaabaImgRef.current.src}
                 alt=""
-                className="w-48 h-56 md:w-60 md:h-72 object-contain drop-shadow-[0_0_30px_rgba(255,215,0,0.6)]"
+                className="w-48 h-56 md:w-60 md:h-72 object-contain drop-shadow-[0_0_35px_rgba(16,185,129,0.75)]"
               />
             )}
             <div className="absolute -top-12 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
@@ -1207,8 +1303,8 @@ function ARCamera({
               >
                 {L("الله أكبر", "Allahu Akbar", "Allahu Ekber", "Allahu Akbar", "Allahu Akbar")}
               </p>
-              <p className="text-sm text-yellow-200 mt-1 opacity-80">
-                {L("القبلة أمامك — تقريبي", "Qibla is ahead — approximate", "Kıble karşınızda — yaklaşık", "Kiblat di depan — perkiraan", "La Qibla est devant — approximatif")}
+              <p className="text-sm text-emerald-200 mt-1 opacity-90">
+                {L("أنت الآن في اتجاه القبلة ✓", "You are now facing the Qibla ✓", "Şu an Kıble yönündesiniz ✓", "Anda sekarang menghadap kiblat ✓", "Vous êtes maintenant face à la Qibla ✓")}
               </p>
             </div>
           </div>
@@ -1218,37 +1314,87 @@ function ARCamera({
 
       {/* لا يوجد مستشعر — وضع بديل كامل */}
       {!hasSensor && cameraReady && (
-        <div className="absolute inset-x-4 top-16 z-20 rounded-xl bg-amber-500/95 p-4 text-sm text-amber-950 shadow-xl">
-          <strong>⚠️ {L("تعذّر قراءة البوصلة", "Compass reading unavailable", "Pusula okunamadı", "Kompas tidak terbaca", "Lecture de boussole indisponible")}</strong>
-          <p className="mt-1 text-xs leading-relaxed">
-            {L(
-              "استخدم بوصلة عادية ووجّهها إلى:",
-              "Use a regular compass and point it to:",
-              "Normal bir pusula kullanın:",
-              "Gunakan kompas biasa dan arahkan ke:",
-              "Utilisez une boussole classique et pointez vers :"
-            )}{" "}
-            <span className="font-bold text-base">{bearing.toFixed(1)}°</span>
-            {L(" من الشمال الجغرافي.", " from true north.", " gerçek kuzeyden.", " dari utara sebenar.", " du Nord vrai.")}
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={retrySensor}
-              className="rounded-lg bg-amber-950/15 px-3 py-1.5 text-xs font-black transition-colors hover:bg-amber-950/25 active:scale-[0.98]"
-            >
-              🔄 {L("إعادة المحاولة", "Retry", "Yeniden dene", "Coba lagi", "Réessayer")}
-            </button>
-            <span className="text-[11px] leading-4 opacity-80">
-              {L(
-                "لو المتصفح طلب إذن المستشعر، اسمح به أو اسمح به من إعدادات الموقع.",
-                "If the browser asked for motion-sensor permission, allow it or allow it in site settings.",
-                "Tarayıcı sensör izni istediyse izin verin veya site ayarlarından izin verin.",
-                "Jika browser meminta izin sensor, izinkan atau izinkan di pengaturan situs.",
-                "Si le navigateur a demandé l'accès au capteur, autorisez-le ou autorisez-le dans les réglages du site."
+        <div className="absolute inset-x-3 top-28 z-20 rounded-2xl border border-amber-300/50 bg-[#FBF7EE] p-4 text-[#083B2E] shadow-2xl">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+            <MiniCompass
+              bearing={bearing}
+              labels={locale === "ar" ? ["ش", "ق", "ج", "غ"] : ["N", "E", "S", "W"]}
+            />
+            <div className="min-w-0 flex-1">
+              <p className="font-black">
+                {L("البوصلة غير متاحة على هذا الجهاز", "Compass unavailable on this device", "Bu cihazda pusula yok", "Kompas tidak tersedia di perangkat ini", "Boussole indisponible sur cet appareil")}
+              </p>
+              <p className="mt-1 text-xs leading-6 text-[#5E6B66]">
+                {L("استخدم الزاوية التالية مع بوصلة عادية، أو افتح الأداة على هاتفك.", "Use the bearing below with a regular compass, or open the tool on your phone.", "Aşağıdaki açıyı normal pusulayla kullanın veya aracı telefonunuzda açın.", "Gunakan sudut di bawah dengan kompas biasa, atau buka alat di ponsel Anda.", "Utilisez l'angle ci-dessous avec une boussole ou ouvrez l'outil sur votre téléphone.")}
+              </p>
+              <p className="mt-1 text-2xl font-black tabular-nums text-[#0C5A46]">
+                {bearing.toFixed(1)}°
+              </p>
+              <p className="text-[10px] font-semibold text-[#5E6B66]">
+                {L("من الشمال الجغرافي", "from true north", "gerçek kuzeyden", "dari utara sebenarnya", "du Nord vrai")}
+              </p>
+              {isDesktop && qrDataUrl && (
+                <div className="mt-2 flex items-center gap-2 rounded-xl bg-white p-2">
+                  <img
+                    src={qrDataUrl}
+                    alt={L("رمز QR لفتح الأداة على هاتفك", "QR code to open the tool on your phone", "Telefonunuzda açmak için QR kod", "Kode QR untuk membuka alat di ponsel", "QR code pour ouvrir l'outil sur votre téléphone")}
+                    width={72}
+                    height={72}
+                    className="h-[72px] w-[72px]"
+                  />
+                  <p className="text-[10px] leading-4 text-[#5E6B66]">
+                    {L("امسح الكود لفتح الأداة على هاتفك", "Scan the code to open the tool on your phone", "Kodu telefonunuzda açın", "Pindai kode untuk membuka alat di ponsel", "Scannez le code pour ouvrir l'outil sur votre téléphone")}
+                  </p>
+                </div>
               )}
-            </span>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={retrySensor}
+                  className="rounded-lg bg-amber-950/15 px-3 py-1.5 text-xs font-black transition-colors hover:bg-amber-950/25 active:scale-[0.98]"
+                >
+                  🔄 {L("إعادة المحاولة", "Retry", "Yeniden dene", "Coba lagi", "Réessayer")}
+                </button>
+                <a
+                  href={qiblaDirectionHref}
+                  className="rounded-lg bg-white px-3 py-1.5 text-xs font-black text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4"
+                >
+                  🧭 {L("بوصلة القبلة الرقمية", "Digital Qibla compass", "Dijital kıble pusulası", "Kompas kiblat digital", "Boussole Qibla numérique")}
+                </a>
+              </div>
+            </div>
           </div>
+          <p className="mt-2 text-[10px] leading-4 text-[#5E6B66]">
+            {L("لو المتصفح طلب إذن المستشعر، اسمح به أو اسمح به من إعدادات الموقع.", "If the browser asked for motion-sensor permission, allow it or allow it in site settings.", "Tarayıcı sensör izni istediyse izin verin veya site ayarlarından izin verin.", "Jika browser meminta izin sensor, izinkan atau izinkan di pengaturan situs.", "Si le navigateur a demandé l'accès au capteur, autorisez-le ou autorisez-le dans les réglages du site.")}
+          </p>
+        </div>
+      )}
+
+      {calibrating && !calibrationDismissed && !camError && (
+        <div
+          className="absolute inset-x-3 top-28 z-20 flex items-start gap-3 rounded-2xl border border-emerald-400/30 bg-black/75 p-3 text-white shadow-xl backdrop-blur-md"
+          role="status"
+        >
+          <div
+            className="h-12 w-20 shrink-0"
+            dangerouslySetInnerHTML={{ __html: FIGURE8_SVG }}
+          />
+          <div className="flex-1">
+            <p className="text-sm font-bold">
+              {L("حرّك الهاتف على شكل 8 لضبط البوصلة", "Move the phone in a figure-8 to calibrate the compass", "Pusulayı kalibre etmek için telefonu 8 şeklinde hareket ettirin", "Gerakkan ponsel membentuk angka 8 untuk kalibrasi kompas", "Bougez le téléphone en 8 pour calibrer la boussole")}
+            </p>
+            <p className="mt-0.5 text-[11px] leading-5 text-white/60">
+              {L("حركة بطيئة 3–5 ثوانٍ بعيداً عن المعادن.", "Slow movement for 3–5 seconds, away from metal.", "3–5 saniye yavaşça, metalden uzakta.", "Gerakan lambat 3–5 detik, jauh dari logam.", "Mouvement lent 3 à 5 secondes, loin du métal.")}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCalibrationDismissed(true)}
+            aria-label={L("إخفاء", "Hide", "Gizle", "Sembunyikan", "Masquer")}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm transition-colors hover:bg-white/20"
+          >
+            ✕
+          </button>
         </div>
       )}
 
@@ -1323,7 +1469,33 @@ function ARCamera({
         >
           {isFullscreen ? "🗗" : "⛶"}
         </button>
+        <button
+          onClick={handleInstall}
+          className="bg-black/30 hover:bg-black/50 text-white w-11 h-11 rounded-xl transition-colors backdrop-blur-md border border-white/10 flex items-center justify-center"
+          aria-label={L("تثبيت الأداة على الشاشة الرئيسية", "Install this tool on your home screen", "Bu aracı ana ekrana ekle", "Pasang alat ini di layar utama", "Installer cet outil sur l'écran d'accueil")}
+          title={L("أضف للشاشة الرئيسية", "Add to home screen", "Ana ekrana ekle", "Tambah ke layar utama", "Ajouter à l'écran d'accueil")}
+        >
+          📲
+        </button>
       </div>
+
+      {showInstallHelp && (
+        <div className="absolute inset-x-4 bottom-4 z-40 rounded-2xl border border-gray-200 bg-white p-4 text-gray-900 shadow-2xl">
+          <p className="text-sm font-black">
+            {L("أضف الأداة إلى الشاشة الرئيسية", "Add the tool to your home screen", "Aracı ana ekrana ekle", "Tambahkan alat ke layar utama", "Ajouter l'outil à l'écran d'accueil")}
+          </p>
+          <p className="mt-1 text-xs leading-6 text-gray-600">
+            {L("من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» لتفتحها بسرعة لاحقاً.", "From the browser menu, choose “Add to Home screen” or “Install app” for quick access later.", "Tarayıcı menüsünden “Ana ekrana ekle” veya “Uygulamayı yükle” seçin.", "Dari menu browser, pilih “Tambahkan ke layar utama” atau “Instal aplikasi”.", "Dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » ou « Installer l'application ».")}
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowInstallHelp(false)}
+            className="mt-2 rounded-lg bg-[#0C5A46] px-3 py-2 text-xs font-bold text-white"
+          >
+            {L("حسنًا", "Got it", "Tamam", "Mengerti", "Compris")}
+          </button>
+        </div>
+      )}
 
       <button
         onClick={() => { headingRef.current = -1; onBack(); }}
@@ -1383,117 +1555,6 @@ function ARCamera({
    ما نضعه هنا هو استكمال للمحتوى المرئي فقط.
    ══════════════════════════════════════════════════════════════ */
 type Mode = "idle" | "city" | "manual" | "locating" | "error" | "preflight";
-
-const seoContentByLocale: Record<Locale, string[]> = {
-  ar: [
-    "كاميرا القبلة تعرض سهماً ذهبياً فوق صورة الكاميرا الخلفية. اختر موقعك أولاً (GPS أو مدينة أو إحداثيات يدوية)، ثم اضغط بدء الكاميرا واسمح بالوصول. وجّه الهاتف ببطء نحو المكان الذي تظنه القبلة؛ عندما يظهر السهم في منتصف الشاشة تكون في الاتجاه العام. صورة الكاميرا تُعالج محلياً ولا تُرفع إلى خادم.",
-    "إذا لم تظهر الكاميرا، تحقق من إذن الكاميرا في المتصفح ومن أن الصفحة تعمل على HTTPS. على iPhone قد يطلب المتصفح إذن مستشعر الحركة؛ اضغط السماح. الأداة تحتاج حساس اتجاه لتدوير السهم؛ إن لم يوجد فستظهر الزاوية الرقمية فقط.",
-    "المعايرة: ابتعد عن المعادن والمكيفات والسماعات والحواسيب، ثم حرّك الهاتف على شكل 8 لعدة ثوانٍ. تظهر رسالة المعايرة عندما يرصد النظام اهتزازاً حقيقياً. شارة الجودة تعطيك ملخصاً: Excellent/Good للاتجاه العام، Approximate/Low quality لإعادة المحاولة.",
-    "الخصوصية: الموقع يُحفظ محلياً فقط، ونسخة GPS تُقرّب إلى 0.1 درجة (نحو 11 كم)، وتُحذف بعد 30 يوماً. يمكنك إيقاف الحفظ أو مسح الموقع من داخل الأداة. لا تُرسل صورة الكاميرا أو الموقع إلى أي خادم.",
-    "على الأجهزة بدون حساس اتجاه، استخدم الزاوية الرقمية مع بوصلة عادية. الكاميرا تعرض الاتجاه بصرياً لكنها لا تستطيع تعويض حساس غير موجود. للمسافات الصغيرة أو الغرف الصغيرة، العرض البصري أسهل من تحويل رقم إلى اتجاه.",
-  ],
-  en: [
-    "Qibla Camera draws a gold arrow over the rear camera feed. Choose your location first (GPS, a city, or manual coordinates), then tap Start Camera and grant access. Turn the phone slowly toward what you think is the Qibla; when the arrow sits in the middle of the screen you are in the general direction. The camera frame is processed locally and is never uploaded.",
-    "If the camera does not appear, check the browser camera permission and make sure the page is on HTTPS. On iPhone the browser may ask for motion-sensor permission; tap Allow. The tool needs an orientation sensor to rotate the arrow; without one it shows the numeric bearing only.",
-    "Calibration: move away from metal, air conditioners, speakers and laptops, then move the phone in a figure-eight for a few seconds. The calibration prompt appears when the system detects real jitter. The quality badge gives you a summary: Excellent/Good for general direction, Approximate/Low quality to retry.",
-    "Privacy: the location is stored locally only, a GPS copy is rounded to 0.1° (about 11 km), and it is deleted after 30 days. You can turn saving off or clear the location from inside the tool. The camera frame and location are not sent to any server.",
-    "On devices without an orientation sensor, use the numeric bearing with a physical compass. The camera visualises the direction but cannot replace a missing sensor. For small spaces or small rooms, the visual overlay is easier than translating a number into a direction.",
-  ],
-  tr: [
-    "Kıble Kamerası, canlı kamera görüntüsünün üzerine bir ok yerleştirerek Kâbe'nin yönünü gösteren ücretsiz bir web aracıdır. Artırılmış gerçeklik (AR) sayesinde yönü doğrudan arka kameranın görüntüsünde görürsünüz.",
-    "Araç, cihazınızdaki GPS, pusula ve jiroskopu kullanarak Mekke'ye doğru büyük daire yönünü hesaplar. Konumunuza göre manyetik sapma uygulanır, böylece sonuç gerçek kuzeye göre verilir — nihai doğruluk cihaz sensörlerinize ve ortama bağlıdır.",
-    "En iyi sonuç için pusulayı birkaç saniye 8 şeklinde hareket ettirerek kalibre edin ve metal nesnelerden ile elektronik cihazlardan uzak durun. Tarayıcı mutlak yön sağlayamadığında \"Yaklaşık\" rozeti görünür.",
-    "Kıble Kamerası, jiroskop/pusula içeren iOS 13+ ve Android cihazlarda Chrome, Safari, Firefox, Edge ve Samsung Internet üzerinde çalışır. Arayüz Arapça, İngilizce, Türkçe, Endonezce ve Fransızca sunulmaktadır.",
-    "Ayarlarınız yalnızca tarayıcınızda yerel olarak saklanır ve hiçbir sunucuya gönderilmez. Konumu kaydetmemeyi seçebilir veya kaydedilen konumu istediğiniz zaman araçtan silebilirsiniz.",
-  ],
-  id: [
-    "Kamera Kiblat adalah alat web gratis yang menampilkan panah di atas tampilan kamera langsung untuk mengarah ke Ka'bah. Menggunakan augmented reality (AR) sehingga arah terlihat langsung di layar kamera belakang.",
-    "Alat ini memakai GPS, kompas, dan giroskop pada perangkat untuk menghitung jalur lingkaran besar ke Mekah. Deklinasi magnetik lokal diterapkan agar hasil relatif terhadap utara sebenar — akurasi akhir bergantung pada sensor perangkat dan lingkungan.",
-    "Untuk hasil terbaik, kalibrasi kompas dengan gerakan angka 8 selama beberapa detik dan jauhi benda logam serta elektronik. Sebuah lencana bertuliskan \"Perkiraan\" muncul saat peramban tidak menyediakan arah mutlak.",
-    "Kamera Kiblat berjalan di perangkat iOS 13+ dan Android modern yang memiliki giroskop/kompas, pada Chrome, Safari, Firefox, Edge, dan Samsung Internet. Antarmuka tersedia dalam Arab, Inggris, Turki, Indonesia, dan Prancis.",
-    "Pengaturan Anda hanya disimpan secara lokal di peramban dan tidak dikirim ke server. Anda dapat menonaktifkan penyimpanan lokasi atau menghapus lokasi tersimpan kapan saja.",
-  ],
-  fr: [
-    "Caméra Qibla est un outil web gratuit qui superpose une flèche sur le flux vidéo pour indiquer la Kaaba. Grâce à la réalité augmentée (AR), la direction s'affiche directement sur la vue de la caméra arrière.",
-    "L'outil utilise le GPS, la boussole et le gyroscope de votre appareil pour calculer le grand cercle vers La Mecque. La déclinaison magnétique locale est appliquée pour un résultat par rapport au nord vrai — la précision dépend de vos capteurs et de l'environnement.",
-    "Pour de meilleurs résultats, calibrez la boussole avec un mouvement en 8 pendant quelques secondes, et éloignez-vous des métaux et de l'électronique. Un badge \"Approximatif\" apparaît si le navigateur ne fournit pas de cap absolu.",
-    "Caméra Qibla fonctionne sur iOS 13+ et Android modernes avec gyroscope/boussole, sur Chrome, Safari, Firefox, Edge et Samsung Internet. L'interface est disponible en arabe, anglais, turc, indonésien et français.",
-    "Vos réglages sont stockés uniquement dans votre navigateur et ne sont jamais envoyés à un serveur. Vous pouvez refuser l'enregistrement de la position ou effacer la position sauvegardée à tout moment.",
-  ],
-};
-
-const faqsByLocale: Record<Locale, { question: string; answer: string }[]> = {
-  ar: [
-    { question: "كيف يرسم الواقع المعزز السهم فوق الكاميرا؟", answer: "تعرض الأداة صورة الكاميرا الخلفية، وترسم فوقها سهماً ذهبياً وعلامة الكعبة في طبقة canvas منفصلة. السهم يدور حسب قراءة اتجاه الجهاز، ولا يغيّر صورة الكاميرا. الصورة تُقرأ محلياً ولا تُرفع إلى خادم." },
-    { question: "لماذا يتحرك السهم عندما أدير الهاتف؟", answer: "لأنه يتابع قراءة اتجاه الجهاز لحظياً. الحركة الطبيعية بطيئة ومتسقة؛ إذا كان السهم يقفز بعنف فابعد الهاتف عن المعادن والأجهزة الكهربائية وأعد المعايرة." },
-    { question: "كيف أعاير بوصلة الهاتف؟", answer: "أمسك الهاتف أفقياً وحرّكه في الهواء على شكل رقم 8 لعدة ثوانٍ. تظهر رسالة المعايرة عندما يرصد النظام اهتزازاً حقيقياً في القراءات، وليس عند ثباتها. انتظر حتى تتحسن شارة الجودة." },
-    { question: "لماذا تنحرف القراءة أو يقفز السهم فجأة؟", answer: "السبب الأشهر هو التداخل المغناطيسي من هيكل معدني أو مكيف أو سماعة أو حاسوب أو غلاف مغناطيسي. قد يكون السبب أيضاً حساساً ضعيفاً أو قراءة نسبية. ابتعد متراً عن المصدر، أزل الغلاف المغناطيسي، ثم أعد المعايرة." },
-    { question: "ماذا تعني شارات تقريبي وجيد وممتاز؟", answer: "«تقريبي»: المتصفح لا يوفّر اتجاهاً مطلقاً. «جودة منخفضة»: الثقة أقل من 0.5. «جيد»: من 0.5 إلى أقل من 0.8. «ممتاز»: 0.8 فأكثر. «لا يوجد مستشعر» تعني أن الهاتف لا يوفّر قراءة اتجاه. الثقة تُحسب من اختلاف القراءات خلال نافذة من 30 قراءة، وتُدمج معها دقة بوصلة iOS إن توفرت." },
-    { question: "ماذا أفعل عندما تظهر جودة منخفضة؟", answer: "ابتعد عن المعادن والأجهزة، أزل الغلاف المغناطيسي، حرّك الهاتف على شكل 8، ثم انتظر ثبات القراءة. إذا استمرت الجودة المنخفضة فقد يكون حساس الجهاز ضعيفاً؛ استخدم بوصلة عادية أو جهازاً آخر للمقارنة." },
-    { question: "متى تكون الكاميرا أفضل من الزاوية الرقمية؟", answer: "في الغرف الصغيرة أو الأماكن الداخلية حيث يصعب تحويل رقم إلى اتجاه، ترى السهم فوق ما أمامك وتحاذي الهاتف مع الجدار أو الباب. تفيد أيضاً إن لم يكن معك بوصلة منفصلة. لكنها لا تحسّن الحساس؛ إن كانت الشارة منخفضة فاجمعها مع بوصلة عادية." },
-    { question: "ماذا لو لم يكن في هاتفي حساس اتجاه؟", answer: "تظهر شارة «لا يوجد مستشعر» وتعرض الأداة الزاوية الرقمية فقط. استخدم بوصلة عادية لمحاذاة الاتجاه؛ صورة الكاميرا وحدها لا تستطيع تحديد الشمال." },
-    { question: "هل تعمل الأداة على iPhone وAndroid؟", answer: "نعم على iPhone بنظام iOS 13 فأحدث، وقد يطلب المتصفح إذن مستشعر الحركة. على Android تحتاج حساس بوصلة/جيروسكوب. تعمل على Chrome وSafari وFirefox وEdge وSamsung Internet الحديثة، مع وضع رقمي بديل عند غياب الحساس." },
-    { question: "لماذا تظهر الكاميرا سوداء؟", answer: "غالباً لأن إذن الكاميرا مرفوض، أو أن تطبيقاً آخر يستخدم الكاميرا، أو الصفحة لا تعمل على HTTPS. اسمح بالكاميرا من إعدادات المتصفح، أغلق التطبيقات الأخرى، وأعد تحميل الصفحة." },
-    { question: "ما البيانات التي تُحفظ عني؟", answer: "الموقع يُحفظ في localStorage داخل متصفحك فقط، ونسخة GPS تُقرّب إلى 0.1 درجة (نحو 11 كم)، وتُحذف بعد 30 يوماً. يمكنك إيقاف الحفظ أو مسح الموقع من داخل الأداة. لا تُرسل صورة الكاميرا أو الموقع إلى أي خادم." },
-    { question: "هل يمكنني مشاركة لقطة من الشاشة؟", answer: "نعم، زر المشاركة يستخدم Web Share API عند دعمه، وإلا ينزّل صورة PNG. اللقطة تتضمن صورة الكاميرا والسهم والشارة، وتُشارك من جهازك مباشرة." },
-  ],
-  en: [
-    { question: "How does the AR overlay draw the arrow over the camera?", answer: "The tool shows the rear camera feed and draws a gold arrow and Kaaba marker in a separate canvas layer. The arrow rotates with the device heading and does not alter the camera image. The frame is read locally and is not uploaded to a server." },
-    { question: "Why does the arrow move when I turn the phone?", answer: "It follows the device heading in real time. A slow, steady movement is normal; if the arrow jumps violently, move away from metal and electrical equipment and recalibrate." },
-    { question: "How do I calibrate the phone compass?", answer: "Hold the phone flat and move it in a figure-eight for a few seconds. The calibration prompt appears when the system detects real jitter in the readings, not when the reading is merely stable. Wait for the quality badge to improve." },
-    { question: "Why does the reading drift or the arrow jump suddenly?", answer: "The usual cause is magnetic interference from a metal frame, air conditioner, speaker, laptop or magnetic case. A weak sensor or a relative rather than absolute heading can also be responsible. Move a metre away, remove a magnetic case, and recalibrate." },
-    { question: "What do Approximate, Good and Excellent mean?", answer: "Approximate means the browser provides no absolute heading. Low quality means confidence below 0.5; Good is 0.5 to below 0.8; Excellent is 0.8 or higher. No sensor means the phone provides no heading. Confidence is calculated from differences between readings over a 30-reading window, blended with iOS compass accuracy when available." },
-    { question: "What should I do when the badge says Low quality?", answer: "Move away from metal and electronics, remove a magnetic case, move the phone in a figure-eight, and wait for the reading to settle. If low quality persists, the device sensor may be weak; compare with a physical compass or another phone." },
-    { question: "When is the camera better than a numeric bearing?", answer: "In small rooms or indoors, where turning a number into a direction is awkward, you see the arrow over what is in front of you and align the phone with a wall or door. It also helps when you do not have a separate compass. It does not improve the sensor, so combine it with a physical compass if the badge is low." },
-    { question: "What if my phone has no orientation sensor?", answer: "The page shows the No sensor badge and falls back to the numeric bearing only. Use a physical compass to align; the camera feed alone cannot establish north." },
-    { question: "Does it work on iPhone and Android?", answer: "Yes on iPhone iOS 13 or later, where the browser may ask for motion-sensor permission. On Android it needs a compass/gyroscope. It works in modern Chrome, Safari, Firefox, Edge and Samsung Internet, with a numeric fallback when no sensor is available." },
-    { question: "Why is the camera view black?", answer: "Usually the camera permission is blocked, another app is using the camera, or the page is not on HTTPS. Allow camera access in the browser settings, close other camera apps, and reload the page." },
-    { question: "What data is saved about me?", answer: "The location is stored in localStorage in your browser only; a GPS copy is rounded to 0.1° (about 11 km) and deleted after 30 days. You can turn saving off or clear the location from inside the tool. The camera frame and location are not sent to any server." },
-    { question: "Can I share a screenshot?", answer: "Yes. The share button uses the Web Share API when available; otherwise it downloads a PNG. The snapshot includes the camera view, arrow and badge, and is shared directly from your device." },
-  ],
-  tr: [
-    { question: "Kıble kamerası ne kadar doğru?", answer: "Doğruluk cihazın pusula/jiroskop kalitesine ve ortama bağlıdır. Manyetik parazitte \"Yaklaşık\" rozeti görünür. Metalden uzak durun ve 8 hareketiyle kalibre edin." },
-    { question: "Çevrimdışı çalışır mı?", answer: "Sayfa yüklendikten sonra hesaplama yerel yapılır; ilk yükleme için ağ gerekir." },
-    { question: "Pusulayı nasıl kalibre ederim?", answer: "Cihazı birkaç saniye 8 şeklinde hareket ettirin. Araç yalnızca gerçek parazit tespit ettiğinde kalibrasyon uyarısı verir." },
-    { question: "iPhone ve Android'de çalışır mı?", answer: "iPhone iOS 13+ ve pusula/jiroskop içeren Android cihazlarda çalışır. Sensörsüz cihazlarda sayısal açı gösterilir." },
-    { question: "GPS gerekli mi?", answer: "En doğru sonuç için GPS önerilir; ancak 150+ şehir listesinden veya manuel koordinatla da çalışır." },
-    { question: "Ok neden sürekli dönüyor?", answer: "Genellikle yakındaki metal veya elektronik cihazlar sebeptir. Bir metre uzaklaşın ve kalibre edin." },
-    { question: "Dijital pusuladan farkı ne?", answer: "Yön canlı kamera görüntüsünün üzerinde çizilir, açı okumak zorunda kalmazsınız." },
-    { question: "Manyetik sapma düzeltiliyor mu?", answer: "Evet, konumunuza ve tarihe göre yerel olarak hesaplanır. iOS zaten gerçek kuzey sağladığı için ek düzeltme uygulanmaz." },
-    { question: "Batarya tüketimi?", answer: "Cihaz sabitken kare hızı düşer, sayfa gizlendiğinde çizim durur." },
-    { question: "Verilerim kaydediliyor mu?", answer: "Konumunuz hiçbir sunucuya gönderilmez. Ayarlar yalnızca tarayıcınızda tutulur; istediğiniz zaman silebilirsiniz." },
-    { question: "Ekran görüntüsü kaydedebilir miyim?", answer: "Evet, 📤 düğmesini kullanın." },
-    { question: "Sensörüm yoksa?", answer: "Kıble açısı sayısal olarak gösterilir; fiziksel bir pusula ile hizalayabilirsiniz." },
-  ],
-  id: [
-    { question: "Seberapa akurat Kamera Kiblat?", answer: "Akurasi tergantung sensor kompas/giroskop dan lingkungan. Saat ada gangguan magnet, muncul lencana \"Perkiraan\". Jauhi logam dan kalibrasi dengan gerakan angka 8." },
-    { question: "Bisa offline?", answer: "Setelah halaman dimuat, perhitungan berjalan lokal; muat awal masih perlu jaringan." },
-    { question: "Cara kalibrasi kompas?", answer: "Gerakkan perangkat dalam pola angka 8 selama beberapa detik. Peringatan hanya muncul saat ada gangguan nyata." },
-    { question: "Berjalan di iPhone dan Android?", answer: "iOS 13+ dan Android dengan kompas/giroskop. Tanpa sensor, ditampilkan sudut numerik saja." },
-    { question: "GPS wajib?", answer: "GPS memberi lokasi paling akurat, tetapi Anda bisa memilih kota dari daftar 150+ atau memasukkan koordinat manual." },
-    { question: "Panah selalu berputar?", answer: "Biasanya karena gangguan magnet dekat. Menjauh sejauh satu meter dan kalibrasi." },
-    { question: "Beda dari kompas digital?", answer: "Arah digambar di atas tampilan kamera langsung — tidak perlu membaca angka sudut." },
-    { question: "Deklinasi magnetik?", answer: "Ya, dihitung lokal berdasarkan lokasi dan tanggal. Pada iOS sudah utara sebenar, tidak ada koreksi tambahan." },
-    { question: "Konsumsi baterai?", answer: "Frame rate berkurang saat idle; menggambar berhenti saat halaman tersembunyi." },
-    { question: "Data disimpan?", answer: "Tidak dikirim ke server. Pengaturan hanya di browser (localStorage). Bisa dinonaktifkan/dihapus dari alat." },
-    { question: "Simpan tangkapan layar?", answer: "Ya, ketuk tombol 📤." },
-    { question: "Tanpa sensor?", answer: "Ditampilkan sudut kiblat secara numerik." },
-  ],
-  fr: [
-    { question: "Quelle est la précision ?", answer: "La précision dépend des capteurs et de l'environnement. En cas d'interférence, le badge devient \"Approximatif\". Éloignez-vous des métaux et calibrez en 8." },
-    { question: "Fonctionne hors ligne ?", answer: "Après le chargement, le calcul est local ; le premier chargement nécessite le réseau." },
-    { question: "Comment calibrer ?", answer: "Bougez l'appareil en 8 pendant quelques secondes. L'avertissement n'apparaît qu'en cas de vraie perturbation." },
-    { question: "iPhone et Android ?", answer: "iOS 13+ et Android avec boussole/gyroscope. Sans capteur, un mode numérique s'affiche." },
-    { question: "GPS obligatoire ?", answer: "GPS est le plus précis ; sinon 150+ villes ou coordonnées manuelles." },
-    { question: "La flèche tourne sans cesse ?", answer: "Interférence magnétique proche. Éloignez-vous d'un mètre et recalibrez." },
-    { question: "Différence avec une boussole numérique ?", answer: "La direction est dessinée par-dessus le flux caméra — pas besoin de lire un angle." },
-    { question: "Correction de déclinaison ?", answer: "Oui, estimée localement selon lieu et date. Sur iOS, déjà nord vrai." },
-    { question: "Batterie ?", answer: "Fréquence réduite en veille ; dessin arrêté si la page est cachée." },
-    { question: "Données ?", answer: "Position jamais envoyée. Réglages en localStorage. Vous pouvez refuser ou effacer." },
-    { question: "Capture ?", answer: "Oui via le bouton 📤." },
-    { question: "Sans capteur ?", answer: "L'angle de la Qibla est affiché en numérique." },
-  ],
-};
 
 const relatedToolsByLocale: Record<Locale, { title: string; icon: string; href: string }[]> = {
   ar: [
@@ -1589,9 +1650,43 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
 
   const L = useMemo(() => makeL(locale), [locale]);
   const dir = locale === "ar" ? "rtl" : "ltr";
-  const faqs = faqsByLocale[locale];
-  const seoContent = seoContentByLocale[locale];
   const relatedTools = relatedToolsByLocale[locale];
+  const localizedFaqs = QIBLA_FAQS.map((faq) => ({
+    question: locale === "ar" ? faq.qAr : faq.qEn,
+    answer: locale === "ar" ? faq.aAr : faq.aEn,
+  }));
+  const webApplicationSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name:
+      locale === "ar"
+        ? "اتجاه القبلة بالكاميرا أونلاين — أدواتك"
+        : "Qibla Direction by Camera Online — Adwatak",
+    url:
+      locale === "ar"
+        ? "https://adwatak.cloud/tools/qibla-camera"
+        : "https://adwatak.cloud/en/tools/qibla-camera",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "All",
+    inLanguage: locale === "ar" ? "ar" : "en",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+      locale === "ar"
+        ? "أداة مجانية لتحديد اتجاه القبلة بالكاميرا عبر تقنية الواقع المعزز (AR) من موقعك أونلاين بدون تحميل تطبيق."
+        : "A free camera Qibla tool using augmented reality (AR) to find the Qibla from your location online, with no app download.",
+  };
+  const breadcrumbItems =
+    locale === "ar"
+      ? [
+          { name: "الرئيسية", url: "https://adwatak.cloud" },
+          { name: "الأدوات الإسلامية", url: "https://adwatak.cloud/category/islamic" },
+          { name: "اتجاه القبلة بالكاميرا أونلاين", url: "https://adwatak.cloud/tools/qibla-camera" },
+        ]
+      : [
+          { name: "Home", url: "https://adwatak.cloud/en" },
+          { name: "Islamic Tools", url: "https://adwatak.cloud/en/category/islamic" },
+          { name: "Qibla Direction by Camera Online", url: "https://adwatak.cloud/en/tools/qibla-camera" },
+        ];
 
   /* استرجاع الإعدادات والموقع الأخير */
   useEffect(() => {
@@ -1835,22 +1930,7 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
 
   /* HowTo JSON-LD only. The page-level WebPage schema is server-rendered in
      page.tsx; FAQ and breadcrumbs are emitted by StructuredData below. */
-  const jsonLd = useMemo(() => {
-    const howTo = {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "inLanguage": locale,
-      "name": L("كيفية استخدام كاميرا القبلة", "How to use Qibla Camera", "Kıble Kamerası nasıl kullanılır", "Cara menggunakan Kamera Kiblat", "Comment utiliser la Caméra Qibla"),
-      "totalTime": "PT2M",
-      "supply": [{ "@type": "HowToSupply", "name": L("هاتف بكاميرا وحساس بوصلة", "Phone with camera & compass sensor", "Kameralı ve pusulalı telefon", "Ponsel berkamera dan kompas", "Téléphone avec caméra et boussole") }],
-      "step": [
-        { "@type": "HowToStep", "name": L("تحديد الموقع", "Set location", "Konum ayarla", "Atur lokasi", "Définir la position"), "text": L("اختر GPS أو مدينتك أو أدخل الإحداثيات يدوياً", "Choose GPS, your city, or enter coordinates manually", "GPS, şehir veya manuel koordinat", "Pilih GPS, kota, atau manual", "GPS, ville ou coordonnées") },
-        { "@type": "HowToStep", "name": L("السماح بالكاميرا والاتجاه", "Allow camera & orientation", "Kamera ve sensör izni", "Izin kamera dan sensor", "Autoriser caméra et capteur"), "text": L("انقر زر بدء الكاميرا ثم اسمح بالوصول", "Tap the start camera button and grant access", "Kamera başlat butonuna dokunun", "Ketuk mulai kamera lalu izinkan", "Touchez démarrer et autorisez") },
-        { "@type": "HowToStep", "name": L("توجيه الجهاز", "Point device", "Cihazı yönlendirin", "Arahkan perangkat", "Orientez l'appareil"), "text": L("اتبع السهم لتدوير الهاتف حتى تظهر الكعبة", "Follow the arrow to rotate until the Kaaba appears", "Kabe görünene kadar oku takip edin", "Ikuti panah hingga Ka'bah muncul", "Suivez la flèche jusqu'à voir la Kaaba") },
-      ]
-    };
-    return [howTo];
-  }, [L, locale]);
+
 
   /* ══════════════════════════ Render ══════════════════════════ */
   if (showAR) {
@@ -1868,30 +1948,19 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
 
   return (
     <>
-      {/* JSON-LD — يُفضّل أن يُنقل إلى page.tsx (server) لتحسين الفهرسة */}
-      {jsonLd.map((s, i) => (
-        <Script
-          key={i}
-          id={`qibla-jsonld-${i}`}
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
-        />
-      ))}
-
       <main className="max-w-[760px] mx-auto" dir={dir} lang={locale}>
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-8 mb-6">
           <header className="mb-6">
             <h1 className="text-2xl md:text-3xl font-extrabold mb-2 bg-gradient-to-r from-purple-700 via-purple-600 to-emerald-600 bg-clip-text text-transparent">
-              📸 {L("اتجاه القبلة بالكاميرا بدون تحميل", "Qibla Camera — No Download", "Kameralı Kıble Yönü — İndirmeden", "Arah Kiblat Kamera — Tanpa Download", "Direction Qibla par Caméra — Sans Téléchargement")}
+              {L("معرفة اتجاه القبلة بالكاميرا أونلاين (الواقع المعزز)", "Find Qibla Direction with Your Camera Online (AR)", "Find Qibla Direction with Your Camera Online (AR)", "Find Qibla Direction with Your Camera Online (AR)", "Find Qibla Direction with Your Camera Online (AR)")}
             </h1>
             <p className="text-sm md:text-base text-gray-600 leading-relaxed">
               {L(
-                "وجّه كاميرتك نحو القبلة. الأداة تعرض شارة \"تقريبي\" أو \"جيد\" أو \"ممتاز\" حسب جودة حساس جهازك.",
-                "Point your camera toward Qibla. The tool shows an Approximate / Good / Excellent badge based on your device sensor quality.",
-                "Kameranızı Kıble yönüne çevirin. Sensör kalitesine göre bir doğruluk rozeti gösterilir.",
-                "Arahkan kamera ke kiblat. Lencana akurasi ditampilkan sesuai kualitas sensor.",
-                "Orientez votre caméra vers la Qibla. Un badge indique la qualité selon vos capteurs."
+                "وجّه كاميرا هاتفك لترى سهم القبلة وموقع الكعبة المشرفة مباشرة على الشاشة بدقة عالية، بدون تحميل تطبيقات أو تسجيل.",
+                "Point your phone camera to see the Qibla arrow and the Kaaba on screen with high accuracy, with no app download or signup.",
+                "Point your phone camera to see the Qibla arrow and the Kaaba on screen with high accuracy, with no app download or signup.",
+                "Point your phone camera to see the Qibla arrow and the Kaaba on screen with high accuracy, with no app download or signup.",
+                "Point your phone camera to see the Qibla arrow and the Kaaba on screen with high accuracy, with no app download or signup."
               )}
             </p>
           </header>
@@ -1929,45 +1998,42 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
 
           {mode === "idle" && (
             <div className="space-y-3">
-              <p className="text-sm font-semibold text-gray-700 mb-2">
-                {L("اختر طريقة تحديد موقعك:", "Choose location method:", "Konum yöntemi:", "Metode lokasi:", "Méthode de localisation :")}
-              </p>
-
               <button
                 onClick={handleGPS}
-                className="w-full flex items-center gap-4 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold px-5 py-4 rounded-xl transition-all active:scale-[0.98] shadow-sm hover:shadow-lg text-start"
+                className="w-full flex items-center gap-4 bg-gradient-to-r from-emerald-600 via-emerald-500 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-black px-5 py-5 rounded-2xl transition-all active:scale-[0.98] shadow-lg shadow-emerald-600/20 text-start"
               >
                 <span className="text-3xl" aria-hidden="true">📍</span>
                 <div className="flex-1">
-                  <p className="font-bold">{L("GPS تلقائي", "Auto GPS", "Otomatik GPS", "GPS Otomatis", "GPS Auto")}</p>
-                  <p className="text-xs opacity-90">{L("الأدق — يستخدم موقعك الحقيقي", "Most accurate — real location", "En doğru", "Paling akurat", "Le plus précis")}</p>
+                  <p className="text-lg font-black">
+                    {L("ابدأ القبلة بالكاميرا الآن", "Start the Qibla camera now", "Start the Qibla camera now", "Start the Qibla camera now", "Start the Qibla camera now")}
+                  </p>
+                  <p className="text-xs opacity-90">
+                    {L("GPS تلقائي — أدق زاوية لموقعك", "Automatic GPS — the most accurate bearing", "Automatic GPS — the most accurate bearing", "Automatic GPS — the most accurate bearing", "Automatic GPS — the most accurate bearing")}
+                  </p>
                 </div>
-                <span className="text-2xl opacity-70" aria-hidden="true">→</span>
+                <span className="text-2xl opacity-80" aria-hidden="true">→</span>
               </button>
 
-              <button
-                onClick={() => setMode("city")}
-                className="w-full flex items-center gap-4 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold px-5 py-4 rounded-xl transition-all active:scale-[0.98] shadow-sm hover:shadow-lg text-start"
-              >
-                <span className="text-3xl" aria-hidden="true">🏙️</span>
-                <div className="flex-1">
-                  <p className="font-bold">{L("اختيار مدينة", "Select city", "Şehir seç", "Pilih kota", "Sélectionner ville")}</p>
-                  <p className="text-xs opacity-90">{L("من قائمة +150 مدينة", "From 150+ cities", "150+ şehir", "150+ kota", "150+ villes")}</p>
-                </div>
-                <span className="text-2xl opacity-70" aria-hidden="true">→</span>
-              </button>
+              <p className="text-center text-xs text-gray-500">
+                {L("أو", "Or", "Or", "Or", "Or")}
+              </p>
 
-              <button
-                onClick={() => setMode("manual")}
-                className="w-full flex items-center gap-4 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-bold px-5 py-4 rounded-xl transition-all active:scale-[0.98] shadow-sm hover:shadow-lg text-start"
-              >
-                <span className="text-3xl" aria-hidden="true">📐</span>
-                <div className="flex-1">
-                  <p className="font-bold">{L("إدخال الإحداثيات", "Manual coordinates", "Manuel koordinat", "Koordinat manual", "Coordonnées manuelles")}</p>
-                  <p className="text-xs opacity-90">{L("خط العرض وخط الطول", "Latitude and longitude", "Enlem/boylam", "Lintang/bujur", "Latitude/longitude")}</p>
-                </div>
-                <span className="text-2xl opacity-70" aria-hidden="true">→</span>
-              </button>
+              <div className="flex flex-wrap justify-center gap-4 text-sm">
+                <button
+                  type="button"
+                  onClick={() => setMode("city")}
+                  className="font-semibold text-blue-600 underline underline-offset-4 transition-colors hover:text-blue-700"
+                >
+                  🏙️ {L("اختيار مدينة", "Choose a city", "Choose a city", "Choose a city", "Choose a city")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode("manual")}
+                  className="font-semibold text-blue-600 underline underline-offset-4 transition-colors hover:text-blue-700"
+                >
+                  📐 {L("إدخال إحداثيات", "Enter coordinates", "Enter coordinates", "Enter coordinates", "Enter coordinates")}
+                </button>
+              </div>
 
               {/* إعداد الخصوصية */}
               <div className="mt-4 flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
@@ -2234,9 +2300,11 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
         </div>
 
         {/* SEO content, FAQ, related tools */}
-        <SEOContent content={seoContent} lang={locale} />
-        <StructuredData data={breadcrumbSchema([{"name":"Home","url":"https://adwatak.cloud/en"},{"name":"Islamic Tools","url":"https://adwatak.cloud/en/category/islamic"},{"name":"Qibla Direction by Camera — No Download","url":"https://adwatak.cloud/en/tools/qibla-camera"}])} /><StructuredData data={faqSchema(faqs)} /><FAQSection faqs={faqs} lang={locale} />
-        <RelatedTools tools={relatedTools} />
+        <QiblaCameraContent locale={locale} />
+        <StructuredData data={breadcrumbSchema(breadcrumbItems)} />
+        <StructuredData data={webApplicationSchema} />
+        <StructuredData data={faqSchema(localizedFaqs)} />
+        <RelatedTools tools={relatedTools} lang={locale} />
         <ShareButtons lang={locale} />
       </main>
 

@@ -34,7 +34,7 @@ export default function ShareButtons({ title, url, lang = "ar" }: ShareButtonsPr
           </h2>
           <p className="text-sm text-gray-500">
             {lang === "ar"
-              ? "شارك الأداة مع أصحابك — كل الأداة مجانية ومتاحة بدون تسجيل"
+              ? "شارك الأداة مع أصحابك — كل الأدوات مجانية ومتاحة بدون تسجيل"
               : lang === "id"
               ? "Bagikan alat ini ke teman — gratis, tanpa daftar"
               : "Share this free tool with friends — no signup required"}
@@ -135,7 +135,7 @@ export default function ShareButtons({ title, url, lang = "ar" }: ShareButtonsPr
         </div>
         <p className="text-sm text-gray-500 mt-3">
           {lang === "ar"
-            ? "شارك الأداة مع أصحابك — كل الأداة مجانية ومتاحة بدون تسجيل"
+            ? "شارك الأداة مع أصحابك — كل الأدوات مجانية ومتاحة بدون تسجيل"
             : lang === "id"
             ? "Bagikan alat ini ke teman — gratis, tanpa daftar"
             : "Share this free tool with friends — no signup required"}

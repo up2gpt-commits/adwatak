@@ -308,12 +308,14 @@ export const TOOLS_META: Record<string, ToolMeta> = {
   },
   "qibla-camera": {
     slug: "qibla-camera",
-    nameAr: "اتجاه القبلة بالكاميرا بدون تحميل",
-    nameEn: "Qibla Direction by Camera — No Download",
+    nameAr: "اتجاه القبلة بالكاميرا أونلاين",
+    nameEn: "Qibla Direction by Camera Online",
     nameTr: "Kameralı Kıble Yönü — İndirmeden",
     nameId: "Arah Kiblat dengan Kamera — Tanpa Download",
-    descAr: "حدّد اتجاه القبلة عبر كاميرا الهاتف والبوصلة بعد المعايرة، مع خيار GPS أو اختيار المدينة أو إدخال الإحداثيات يدوياً على الجوال.",
-    descEn: "Qibla direction by camera: find the Kaaba direction instantly with your phone camera, no app download needed, accurate and free in your browser",
+    descAr:
+      "اعرف اتجاه القبلة بالكاميرا (الواقع المعزز AR) مباشرة من موقعك أونلاين بدون تحميل تطبيق. دقة عالية عبر GPS مع مؤشر جودة البوصلة ودعم آيفون وأندرويد مجاناً.",
+    descEn:
+      "Find the Qibla direction with your camera (AR) directly from your location online, with no app download. High accuracy via GPS with a compass quality indicator, for iPhone and Android — free.",
     descTr: "Kameralı Kıble Yönü aracı, bulunduğunuz konumdan kıble yönünü kameranızla anında gösterir. Ücretsizdir ve tarayıcıda çalışır, indirme gerektirmez.",
     descId: "Arah kiblat dengan kamera: temukan arah Kabah langsung lewat kamera ponsel, tanpa unduh aplikasi, akurat dan gratis sepenuhnya di browser Anda",
     categoryAr: "الأدوات الإسلامية",
