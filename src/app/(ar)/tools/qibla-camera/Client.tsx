@@ -1,7 +1,6 @@
 "use client";
 import StructuredData, { breadcrumbSchema, faqSchema } from "../../../components/StructuredData";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import QRCode from "qrcode";
 
 import RelatedTools from "../../../components/RelatedTools";
 import ShareButtons from "../../../components/ShareButtons";
@@ -413,17 +412,32 @@ function ARCamera({
   useEffect(() => { calibratingRef.current = calibrating; }, [calibrating]);
 
   useEffect(() => {
+    let cancelled = false;
     try {
-      setIsDesktop(window.matchMedia("(pointer: fine)").matches);
+      const desktop = window.matchMedia("(pointer: fine)").matches;
+      setIsDesktop(desktop);
+      if (!desktop) {
+        return () => {
+          cancelled = true;
+        };
+      }
+      const url = window.location.origin + window.location.pathname;
+      import("qrcode")
+        .then(({ default: QRCode }) =>
+          QRCode.toDataURL(url, {
+            margin: 1,
+            width: 160,
+            color: { dark: "#083B2E", light: "#FFFFFF" },
+          })
+        )
+        .then((data) => {
+          if (!cancelled) setQrDataUrl(data);
+        })
+        .catch(() => {});
     } catch {}
-    const url = window.location.origin + window.location.pathname;
-    QRCode.toDataURL(url, {
-      margin: 1,
-      width: 160,
-      color: { dark: "#083B2E", light: "#FFFFFF" },
-    })
-      .then(setQrDataUrl)
-      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
