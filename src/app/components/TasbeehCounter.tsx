@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import RelatedTools from "@/app/components/RelatedTools";
 import ShareButtons from "@/app/components/ShareButtons";
+import TasbeehAppPromo from "@/app/components/TasbeehAppPromo";
 import StructuredData, {
   breadcrumbSchema,
   faqSchema,
@@ -1167,6 +1168,17 @@ export default function TasbeehCounter({ locale }: { locale: TasbeehLocale }) {
           </div>
         </div>
       )}
+
+      <TasbeehAppPromo
+        locale={locale}
+        blocked={
+          focusMode ||
+          customOpen ||
+          resetConfirm !== null ||
+          sequence.active ||
+          showComplete
+        }
+      />
     </div>
   );
 }
