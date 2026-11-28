@@ -1438,6 +1438,50 @@ export const LEAGUES: LeagueDef[] = [
       fr: "Coupe d'Angleterre (FA Cup)",
     },
   },
+  {
+    // 2026-11-20: 105. Re-probed the whole 220-slug ESPN catalogue over the
+    // 3-day window. Seven unpolled slugs carried fixtures; three passed the
+    // content check:
+    //   • club.friendly — international club friendlies. The only source of
+    //     big-club warm-up games in November/winter break windows (this window:
+    //     IFK Norrköping v KuPS). Sibling of fifa.friendly, which is already polled.
+    //   • usa.usl.1 — USL Championship, the US men's second tier. The tool already
+    //     polls usa.1 (MLS) and usa.w.usl.1 (women), so the men's second tier was
+    //     the one hole in US club coverage.
+    //   • swe.1.promotion.relegation — the Allsvenskan/Superettan play-off. Real
+    //     two-legged competitive football, and swe.1 is already polled.
+    // Rejected after reading the fixtures: usa.ncaa.m.1 / usa.ncaa.w.1 (48 rows of
+    // US college soccer), eng.5 (National League, semi-pro) and arg.3 (Primera B
+    // Metropolitana — Deportivo Armenio, Real Pilar: semi-pro, not the audience).
+    slug: "club.friendly",
+    name: {
+      ar: "مباريات ودية بين الأندية",
+      en: "Club Friendlies",
+      tr: "Kulüp Hazırlık Maçları",
+      id: "Laga Uji Coba Klub",
+      fr: "Matchs amicaux de clubs",
+    },
+  },
+  {
+    slug: "usa.usl.1",
+    name: {
+      ar: "دوري USL الأمريكي (الدرجة الثانية)",
+      en: "USL Championship (USA, 2nd tier)",
+      tr: "USL Championship (ABD 2. lig)",
+      id: "USL Championship (AS, kasta 2)",
+      fr: "USL Championship (2e division, États-Unis)",
+    },
+  },
+  {
+    slug: "swe.1.promotion.relegation",
+    name: {
+      ar: "ملحق الصعود والهبوط السويدي",
+      en: "Swedish Promotion/Relegation Play-off",
+      tr: "İsveç Yükselme/Düşme Play-off",
+      id: "Play-off Promosi/Degradasi Swedia",
+      fr: "Barrages de promotion/relégation (Suède)",
+    },
+  },
 ];
 
 /** Fast lookup: ESPN slug → LeagueDef */
