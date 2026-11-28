@@ -121,6 +121,27 @@ function isPlaceholderTeam(name: string): boolean {
   return /^TBD\b/i.test(name.trim());
 }
 
+/**
+ * Reserve, amateur and youth sides — filtered out of `club.friendly` only.
+ *
+ * ESPN's club-friendly feed is the sole source of pre-season matches between the
+ * big European clubs, which is why that league is polled at all. Outside the
+ * summer window the same feed fills with reserve and amateur fixtures: the live
+ * page on 2026-11-28 showed "FC Basel II vs Servette II" and "FSC Eggendorf vs
+ * Wolfsberger AC Amateure" next to the real senior ties. Those rows are not what
+ * this page is for, and the previous coverage judgement had already rejected
+ * college and semi-pro feeds on exactly that basis.
+ *
+ * Scoped to `club.friendly` on purpose: a competitive-league team whose name
+ * happens to end in a bare "B" or "C" must never be dropped.
+ */
+const RESERVE_OR_AMATEUR_SIDE =
+  /(?:^|\s)(?:II|III|IV|B|C|U-?1[5-9]|U-?2[0-3]|Amat\w*|Reserves?|Academy|Youth)\s*$/i;
+
+function isReserveOrAmateurSide(name: string): boolean {
+  return RESERVE_OR_AMATEUR_SIDE.test(name.trim());
+}
+
 function normalise(raw: EspnEvent, leagueSlug: string): MatchRow | null {
   const comp = raw.competitions?.[0];
   if (!comp || !raw.id || !raw.date) return null;
@@ -189,7 +210,12 @@ async function fetchLeagueDate(leagueSlug: string, date: string): Promise<MatchR
   return events
     .map((e) => normalise(e, leagueSlug))
     .filter((m): m is MatchRow => m !== null)
-    .filter((m) => LEAGUE_BY_SLUG[m.leagueSlug] !== undefined);
+    .filter((m) => LEAGUE_BY_SLUG[m.leagueSlug] !== undefined)
+    .filter(
+      (m) =>
+        m.leagueSlug !== "club.friendly" ||
+        (!isReserveOrAmateurSide(m.home.name) && !isReserveOrAmateurSide(m.away.name))
+    );
 }
 
 export async function GET() {
