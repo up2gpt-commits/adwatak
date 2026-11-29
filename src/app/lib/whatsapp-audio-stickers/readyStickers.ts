@@ -193,8 +193,8 @@ export const READY_COPY = {
     badge: "معرض الستيكرات",
     title: "معرض ستيكرات واتساب الصوتية الجاهزة",
     subtitle:
-      "تصفّح مجموعة مختارة من الملصقات الصوتية الجاهزة. المعاينة متحركة، ويمكنك إيقاف الحركة في أي وقت. شغّل الصوت للاستماع ثم نزّل الملصق والصوت وأضفهما عبر محرر واتساب من خيار «إنشاء ملصق» ثم «إضافة صوت».",
-    play: "استماع",
+      "تصفّح مجموعة مختارة من الملصقات الصوتية الجاهزة. اضغط على أي ملصق لتشغيل الصوت والحركة معاً من البداية. يمكنك إيقاف الحركة في أي وقت، ثم نزّل الملصق والصوت وأضفهما عبر محرر واتساب من خيار «إنشاء ملصق» ثم «إضافة صوت».",
+    play: "معاينة بالصوت",
     stop: "إيقاف",
     downloadSticker: "تنزيل الملصق",
     downloadSound: "تنزيل الصوت",
@@ -205,8 +205,8 @@ export const READY_COPY = {
     badge: "STICKER GALLERY",
     title: "Ready WhatsApp sound stickers",
     subtitle:
-      "Browse a curated set of ready audio stickers. Previews are animated and you can pause the motion at any time. Play the sound, then download the sticker and its audio and add them in WhatsApp's sticker editor via Create sticker → Add sound.",
-    play: "Listen",
+      "Browse a curated set of ready audio stickers. Tap any sticker to play its sound and motion together from the start. You can pause the motion at any time, then download the sticker and its audio and add them in WhatsApp's sticker editor via Create sticker → Add sound.",
+    play: "Play preview",
     stop: "Stop",
     downloadSticker: "Download sticker",
     downloadSound: "Download audio",

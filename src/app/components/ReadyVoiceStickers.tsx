@@ -9,6 +9,7 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "sound" | "silent">("all");
   const [animate, setAnimate] = useState(true);
+  const [playToken, setPlayToken] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const stickers = useMemo(() => READY_STICKERS, []);
@@ -48,6 +49,7 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
     audioRef.current = audio;
     audio.onended = () => setPlayingId((current) => (current === id ? null : current));
     void audio.play().catch(() => setPlayingId(null));
+    setPlayToken((value) => value + 1);
     setPlayingId(id);
   };
 
@@ -130,7 +132,8 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
                 </span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={animate ? sticker.thumb : sticker.still}
+                  key={active ? `${sticker.id}-playing-${playToken}` : sticker.id}
+                  src={active || animate ? sticker.thumb : sticker.still}
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -143,7 +146,7 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
                     sticker.audio ? "text-[#0C5A46]" : "text-[#6F6049]"
                   }`}
                 >
-                  {sticker.audio ? (active ? "◼ " + t.stop : "🔊 " + t.play) : t.silent}
+                  {sticker.audio ? (active ? "◼ " + t.stop : "▶ " + t.play) : t.silent}
                 </span>
               </button>
 
