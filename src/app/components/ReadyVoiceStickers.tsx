@@ -8,6 +8,7 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
   const t = READY_COPY[locale];
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "sound" | "silent">("all");
+  const [animate, setAnimate] = useState(true);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const stickers = useMemo(() => READY_STICKERS, []);
@@ -25,6 +26,14 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
       audioRef.current?.pause();
       audioRef.current = null;
     };
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (query.matches) setAnimate(false);
+    const onChange = (event: MediaQueryListEvent) => setAnimate(!event.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
   }, []);
 
   const toggle = (id: string, src: string | null) => {
@@ -57,7 +66,7 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
         </p>
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
         {(
           [
             ["all", locale === "ar" ? "الكل" : "All"],
@@ -79,6 +88,20 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
             {label}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => setAnimate((value) => !value)}
+          aria-pressed={!animate}
+          className="ms-auto min-h-[34px] rounded-full border border-[#D9D0BE] bg-white px-3 text-[11px] font-black text-[#5E6B66] transition-colors hover:border-[#C89B3C]"
+        >
+          {animate
+            ? locale === "ar"
+              ? "⏸️ إيقاف الحركة"
+              : "⏸️ Pause motion"
+            : locale === "ar"
+              ? "▶️ تشغيل الحركة"
+              : "▶️ Play motion"}
+        </button>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-5">
@@ -107,11 +130,12 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
                 </span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={sticker.thumb}
+                  src={animate ? sticker.thumb : sticker.still}
                   alt=""
                   loading="lazy"
-                  width={240}
-                  height={240}
+                  decoding="async"
+                  width={200}
+                  height={200}
                   className="mx-auto h-auto w-full max-w-[112px] select-none drop-shadow-[0_5px_10px_rgba(8,59,46,0.18)]"
                 />
                 <span
