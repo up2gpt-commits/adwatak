@@ -7,10 +7,18 @@ import type { StickerLocale } from "../lib/whatsapp-audio-stickers/types";
 export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }) {
   const t = READY_COPY[locale];
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [filter, setFilter] = useState<"all" | "sound" | "silent">("all");
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const stickers = useMemo(() => READY_STICKERS, []);
-  const withSound = useMemo(() => stickers.filter((s) => s.ogg).length, [stickers]);
+  const withSound = useMemo(() => stickers.filter((s) => s.audio).length, [stickers]);
+  const visibleStickers = useMemo(
+    () =>
+      stickers.filter((sticker) =>
+        filter === "all" ? true : filter === "sound" ? Boolean(sticker.audio) : !sticker.audio,
+      ),
+    [filter, stickers],
+  );
 
   useEffect(() => {
     return () => {
@@ -49,8 +57,32 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
         </p>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
-        {stickers.map((sticker) => {
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {(
+          [
+            ["all", locale === "ar" ? "الكل" : "All"],
+            ["sound", locale === "ar" ? "بصوت" : "With sound"],
+            ["silent", locale === "ar" ? "بدون صوت" : "No sound"],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => setFilter(value)}
+            aria-pressed={filter === value}
+            className={`min-h-[34px] rounded-full border px-3 text-[11px] font-black transition-colors ${
+              filter === value
+                ? "border-[#0C5A46] bg-[#0C5A46] text-white"
+                : "border-[#D9D0BE] bg-white text-[#5E6B66] hover:border-[#C89B3C]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-5">
+        {visibleStickers.map((sticker) => {
           const active = playingId === sticker.id;
           return (
             <div
@@ -61,25 +93,33 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
             >
               <button
                 type="button"
-                onClick={() => toggle(sticker.id, sticker.ogg)}
-                aria-label={active ? t.stop : t.play}
+                onClick={() => toggle(sticker.id, sticker.audio)}
+                aria-label={!sticker.audio ? t.silent : active ? t.stop : t.play}
                 className="block w-full rounded-xl bg-[#FBF7EE] p-1"
               >
+                <span
+                  className={`absolute end-3 top-3 z-10 rounded-full px-1.5 py-0.5 text-[9px] font-black text-white ${
+                    sticker.audio ? "bg-[#0C5A46]/85" : "bg-[#6F6049]/80"
+                  }`}
+                  aria-hidden="true"
+                >
+                  {sticker.audio ? "🔊" : "🔇"}
+                </span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={sticker.webp}
+                  src={sticker.thumb}
                   alt=""
                   loading="lazy"
-                  width={512}
-                  height={512}
-                  className="mx-auto h-auto w-full max-w-[112px] select-none"
+                  width={240}
+                  height={240}
+                  className="mx-auto h-auto w-full max-w-[112px] select-none drop-shadow-[0_5px_10px_rgba(8,59,46,0.18)]"
                 />
                 <span
                   className={`mt-1 block text-center text-[10px] font-black ${
-                    sticker.ogg ? "text-[#0C5A46]" : "text-[#A79B84]"
+                    sticker.audio ? "text-[#0C5A46]" : "text-[#6F6049]"
                   }`}
                 >
-                  {sticker.ogg ? (active ? "◼ " + t.stop : "🔊 " + t.play) : t.silent}
+                  {sticker.audio ? (active ? "◼ " + t.stop : "🔊 " + t.play) : t.silent}
                 </span>
               </button>
 
@@ -91,10 +131,10 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
                 >
                   ⬇ {t.downloadSticker}
                 </a>
-                {sticker.ogg ? (
+                {sticker.audio ? (
                   <a
-                    href={sticker.ogg}
-                    download={`${sticker.id}.ogg`}
+                    href={sticker.audio}
+                    download={`${sticker.id}.mp3`}
                     className="rounded-lg border border-[#0C5A46]/20 bg-[#F3F8F5] px-1.5 py-1 text-center text-[10px] font-black text-[#0C5A46] hover:border-[#0C5A46]"
                   >
                     ⬇ {t.downloadSound}

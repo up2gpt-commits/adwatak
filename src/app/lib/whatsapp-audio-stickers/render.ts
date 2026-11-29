@@ -251,6 +251,15 @@ function drawShapePath(
   ctx.rect(0, 0, SIZE, SIZE);
 }
 
+function drawVideoCover(ctx: CanvasRenderingContext2D, video: HTMLVideoElement) {
+  const width = video.videoWidth || 512;
+  const height = video.videoHeight || 512;
+  const scale = Math.max(SIZE / width, SIZE / height);
+  const drawWidth = width * scale;
+  const drawHeight = height * scale;
+  ctx.drawImage(video, (SIZE - drawWidth) / 2, (SIZE - drawHeight) / 2, drawWidth, drawHeight);
+}
+
 function drawImageCover(
   ctx: CanvasRenderingContext2D,
   image: HTMLImageElement,
@@ -293,7 +302,15 @@ export function drawSticker(
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, SIZE, SIZE);
 
-  if (image) {
+  if (options.video && options.video.readyState >= 2) {
+    drawVideoCover(ctx, options.video);
+    const shade = ctx.createLinearGradient(0, 0, 0, SIZE);
+    shade.addColorStop(0, "rgba(0,0,0,0.06)");
+    shade.addColorStop(0.6, "rgba(0,0,0,0.04)");
+    shade.addColorStop(1, "rgba(0,0,0,0.6)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, SIZE, SIZE);
+  } else if (image) {
     const shape = options.imageShape ?? "square";
     if (shape !== "square") {
       ctx.fillStyle = "#FBF7EE";
@@ -367,7 +384,7 @@ export function drawSticker(
   ctx.rotate(rotate);
   ctx.scale(scale, scale);
 
-  if (image) {
+  if (options.video || image) {
     const customText = text.trim();
     if (customText) {
       const layout = layoutText(ctx, customText, 410, 58, 28);

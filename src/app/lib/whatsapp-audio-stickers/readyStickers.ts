@@ -3,157 +3,185 @@ import type { StickerLocale } from "./types";
 export type ReadySticker = {
   id: string;
   webp: string;
-  ogg: string | null;
+  thumb: string;
+  audio: string | null;
 };
 
 export const READY_STICKERS: ReadySticker[] = [
   {
     "id": "sticker_001",
     "webp": "/stickers/voice/sticker_001.webp",
-    "ogg": null
+    "thumb": "/stickers/voice/thumbs/sticker_001.webp",
+    "audio": null
   },
   {
     "id": "sticker_002",
     "webp": "/stickers/voice/sticker_002.webp",
-    "ogg": "/stickers/voice/sticker_002.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_002.webp",
+    "audio": "/stickers/voice/sticker_002.mp3"
   },
   {
     "id": "sticker_003",
     "webp": "/stickers/voice/sticker_003.webp",
-    "ogg": "/stickers/voice/sticker_003.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_003.webp",
+    "audio": "/stickers/voice/sticker_003.mp3"
   },
   {
     "id": "sticker_004",
     "webp": "/stickers/voice/sticker_004.webp",
-    "ogg": "/stickers/voice/sticker_004.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_004.webp",
+    "audio": "/stickers/voice/sticker_004.mp3"
   },
   {
     "id": "sticker_005",
     "webp": "/stickers/voice/sticker_005.webp",
-    "ogg": "/stickers/voice/sticker_005.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_005.webp",
+    "audio": "/stickers/voice/sticker_005.mp3"
   },
   {
     "id": "sticker_006",
     "webp": "/stickers/voice/sticker_006.webp",
-    "ogg": "/stickers/voice/sticker_006.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_006.webp",
+    "audio": "/stickers/voice/sticker_006.mp3"
   },
   {
     "id": "sticker_007",
     "webp": "/stickers/voice/sticker_007.webp",
-    "ogg": "/stickers/voice/sticker_007.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_007.webp",
+    "audio": "/stickers/voice/sticker_007.mp3"
   },
   {
     "id": "sticker_008",
     "webp": "/stickers/voice/sticker_008.webp",
-    "ogg": "/stickers/voice/sticker_008.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_008.webp",
+    "audio": "/stickers/voice/sticker_008.mp3"
   },
   {
     "id": "sticker_009",
     "webp": "/stickers/voice/sticker_009.webp",
-    "ogg": null
+    "thumb": "/stickers/voice/thumbs/sticker_009.webp",
+    "audio": null
   },
   {
     "id": "sticker_010",
     "webp": "/stickers/voice/sticker_010.webp",
-    "ogg": "/stickers/voice/sticker_010.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_010.webp",
+    "audio": "/stickers/voice/sticker_010.mp3"
   },
   {
     "id": "sticker_011",
     "webp": "/stickers/voice/sticker_011.webp",
-    "ogg": null
+    "thumb": "/stickers/voice/thumbs/sticker_011.webp",
+    "audio": null
   },
   {
     "id": "sticker_012",
     "webp": "/stickers/voice/sticker_012.webp",
-    "ogg": "/stickers/voice/sticker_012.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_012.webp",
+    "audio": "/stickers/voice/sticker_012.mp3"
   },
   {
     "id": "sticker_013",
     "webp": "/stickers/voice/sticker_013.webp",
-    "ogg": "/stickers/voice/sticker_013.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_013.webp",
+    "audio": "/stickers/voice/sticker_013.mp3"
   },
   {
     "id": "sticker_014",
     "webp": "/stickers/voice/sticker_014.webp",
-    "ogg": "/stickers/voice/sticker_014.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_014.webp",
+    "audio": "/stickers/voice/sticker_014.mp3"
   },
   {
     "id": "sticker_015",
     "webp": "/stickers/voice/sticker_015.webp",
-    "ogg": "/stickers/voice/sticker_015.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_015.webp",
+    "audio": "/stickers/voice/sticker_015.mp3"
   },
   {
     "id": "sticker_016",
     "webp": "/stickers/voice/sticker_016.webp",
-    "ogg": "/stickers/voice/sticker_016.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_016.webp",
+    "audio": "/stickers/voice/sticker_016.mp3"
   },
   {
     "id": "sticker_017",
     "webp": "/stickers/voice/sticker_017.webp",
-    "ogg": "/stickers/voice/sticker_017.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_017.webp",
+    "audio": "/stickers/voice/sticker_017.mp3"
   },
   {
     "id": "sticker_018",
     "webp": "/stickers/voice/sticker_018.webp",
-    "ogg": "/stickers/voice/sticker_018.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_018.webp",
+    "audio": "/stickers/voice/sticker_018.mp3"
   },
   {
     "id": "sticker_019",
     "webp": "/stickers/voice/sticker_019.webp",
-    "ogg": null
+    "thumb": "/stickers/voice/thumbs/sticker_019.webp",
+    "audio": null
   },
   {
     "id": "sticker_020",
     "webp": "/stickers/voice/sticker_020.webp",
-    "ogg": "/stickers/voice/sticker_020.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_020.webp",
+    "audio": "/stickers/voice/sticker_020.mp3"
   },
   {
     "id": "sticker_021",
     "webp": "/stickers/voice/sticker_021.webp",
-    "ogg": "/stickers/voice/sticker_021.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_021.webp",
+    "audio": "/stickers/voice/sticker_021.mp3"
   },
   {
     "id": "sticker_022",
     "webp": "/stickers/voice/sticker_022.webp",
-    "ogg": null
+    "thumb": "/stickers/voice/thumbs/sticker_022.webp",
+    "audio": null
   },
   {
     "id": "sticker_023",
     "webp": "/stickers/voice/sticker_023.webp",
-    "ogg": "/stickers/voice/sticker_023.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_023.webp",
+    "audio": "/stickers/voice/sticker_023.mp3"
   },
   {
     "id": "sticker_024",
     "webp": "/stickers/voice/sticker_024.webp",
-    "ogg": "/stickers/voice/sticker_024.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_024.webp",
+    "audio": "/stickers/voice/sticker_024.mp3"
   },
   {
     "id": "sticker_025",
     "webp": "/stickers/voice/sticker_025.webp",
-    "ogg": "/stickers/voice/sticker_025.ogg"
+    "thumb": "/stickers/voice/thumbs/sticker_025.webp",
+    "audio": "/stickers/voice/sticker_025.mp3"
   }
 ];
 
 export const READY_COPY = {
   ar: {
-    badge: "معرض جاهز",
-    title: "ستيكرات جاهزة بصوت",
-    subtitle: "اضغط على أي ستيكر تسمع صوته، ونزّله بزرار التنزيل. الصوت بيتضاف جوه واتساب من شاشة «Create sticker ← Add sound».",
-    play: "تشغيل الصوت",
+    badge: "معرض الستيكرات",
+    title: "معرض ستيكرات واتساب الصوتية الجاهزة",
+    subtitle:
+      "تصفّح مجموعة مختارة من الملصقات الصوتية الجاهزة للاستخدام الفوري. يمكنك تشغيل الصوت للمعاينة، ثم تنزيل الملصق والصوت وإضافتهما عبر محرر واتساب من خيار «إنشاء ملصق» ثم «إضافة صوت».",
+    play: "استماع",
     stop: "إيقاف",
-    downloadSticker: "تنزيل الستيكر",
+    downloadSticker: "تنزيل الملصق",
     downloadSound: "تنزيل الصوت",
     silent: "بدون صوت",
     count: "ستيكر",
   },
   en: {
-    badge: "Ready gallery",
-    title: "Ready-made sound stickers",
-    subtitle: "Tap any sticker to hear its sound, then download it. WhatsApp adds the sound inside the app from Create sticker → Add sound.",
-    play: "Play sound",
+    badge: "STICKER GALLERY",
+    title: "Ready WhatsApp sound stickers",
+    subtitle:
+      "Browse a curated set of ready audio stickers. Preview the sound, then download the sticker and its audio and add them in WhatsApp's sticker editor via Create sticker → Add sound.",
+    play: "Listen",
     stop: "Stop",
     downloadSticker: "Download sticker",
-    downloadSound: "Download sound",
+    downloadSound: "Download audio",
     silent: "No sound",
     count: "stickers",
   },

@@ -171,11 +171,21 @@ export async function exportStickerMp4(
     if (!ctx) throw new StickerExportError("ENCODE_FAILED", "Canvas unavailable");
     await document.fonts?.ready;
 
+    if (options.video) {
+      try {
+        options.video.pause();
+        options.video.currentTime = 0;
+      } catch {}
+    }
+
     const totalFrames = Math.round(duration * STICKER_FPS);
     for (let frame = 0; frame < totalFrames; frame++) {
       if (encoderError) throw encoderError;
       const time = frame / STICKER_FPS;
-      if (options.video) await seekVideo(options.video, time);
+      if (options.video) {
+        const clipDuration = options.video.duration || duration;
+        await seekVideo(options.video, time % Math.max(0.1, clipDuration));
+      }
       drawSticker(ctx, { ...options, time, duration });
       const videoFrame = new VideoFrame(canvas, {
         timestamp: Math.round((frame * 1_000_000) / STICKER_FPS),

@@ -1539,7 +1539,7 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     nameId: "Stiker Audio WhatsApp",
     nameFr: "Stickers Audio WhatsApp",
     descAr:
-      "اصنع وحمّل ملصقات واتساب الصوتية أونلاين مجاناً بدون برامج. معرض ستيكرات جاهزة بالصوت واستوديو لصنع ملصق من صورتك وصوتك بصيغة MP4 512×512 متوافقة مع تحديث واتساب 2026.",
+      "اصنع ملصقات واتساب بالصوت (Sound Stickers) أونلاين مجاناً من صورك أو فيديوهاتك بدون تحميل تطبيقات، أو نزّل من معرض الستيكرات الصوتية الجاهزة بخصوصية تامة.",
     descEn:
       "Create and download WhatsApp audio stickers online for free, with no software. Browse ready sound stickers or make one from your photo and voice as a 512×512 MP4 compatible with the WhatsApp 2026 update.",
     descTr:

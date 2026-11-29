@@ -6,56 +6,86 @@ export const FAQS: Record<
 > = {
   ar: [
     {
-      question: "هل ميزة ملصقات واتساب الصوتية متاحة لجميع المستخدمين الآن؟",
+      question: "لماذا لا يظهر زر إضافة الصوت داخل محرر الملصقات في واتساب لدي؟",
       answer:
-        "بدأت الميزة بالوصول تدريجياً منذ نوفمبر 2026 على هواتف أندرويد ونسخ آيفون التجريبية. تتيح لك أداتنا تجهيز ملف MP4 بالمواصفات الرسمية مسبقاً، وعندما يتوفر تحديث واتساب لحسابك سيظهر لك زر «إضافة صوت» داخل محرر الملصقات. تأكد دائماً من تحديث تطبيق واتساب إلى آخر إصدار من Google Play أو App Store.",
+        "يطرح واتساب ميزة الملصقات الصوتية بشكل تدريجي على دفعات، بدءاً من النسخ التجريبية ثم النسخ المستقرة. تأكد من تحديث تطبيق واتساب إلى آخر إصدار من Google Play أو App Store، وإذا لم يظهر الزر بعد فسيصل لحسابك تلقائياً خلال التحديثات القادمة.",
     },
     {
-      question: "هل يتم رفع صوري أو تسجيلاتي الصوتية إلى أي خادم خارجي؟",
+      question: "هل يعمل صوت الملصق تلقائياً بمجرد فتح المحادثة؟",
       answer:
-        "لا، جميع عمليات قص الصور، تسجيل الصوت، الدمج، وتصدير ملف MP4 تتم محلياً داخل متصفحك على جهازك فقط. لا نقوم برفع أو تخزين أي صورة أو مقطع صوتي، ولا نطلب إنشاء حساب.",
+        "لا، حفاظاً على خصوصيتك ومنع الإزعاج تظل الملصقات الصوتية صامتة تلقائياً، ولا يعمل الصوت إلا عند النقر على أيقونة مكبر الصوت الموجودة على الملصق، ثم يتكرر 3 مرات ويتوقف.",
     },
     {
-      question: "لماذا لا يعمل الصوت عند استلام الملصق في واتساب؟",
+      question: "هل يتم رفع صوري أو تسجيلاتي الصوتية إلى خوادم موقع أدواتك؟",
       answer:
-        "يعود ذلك لأحد الأسباب التالية: الصوت لا يشتغل تلقائياً ويجب على المستلم الضغط على أيقونة السماعة فوق الملصق، أو أن هاتف المستلم في الوضع الصامت أو مستوى صوت الوسائط منخفض، أو أن أحد الطرفين يستخدم إصداراً قديماً من واتساب لا يدعم الملصقات الصوتية بعد.",
+        "إطلاقاً. تعمل الأداة بتقنية المعالجة المحلية 100% داخل متصفحك، ولا يتم رفع أو تخزين أي صورة أو فيديو أو ملف صوتي على أي خادم خارجي.",
     },
     {
-      question: "هل تعمل أداة صنع الملصق الصوتي على هواتف آيفون (iPhone)؟",
+      question: "لماذا يظهر زر «إنشاء ملصق MP4» معطلاً في متصفحي؟",
       answer:
-        "نعم، يمكنك إنشاء وتحميل ملف MP4 أو تحميل الصورة (PNG) والصوت (WAV) مباشرة عبر متصفح Safari على آيفون. وإذا لم يدعم متصفحك تصدير الفيديو المباشر، يمكنك استخدام خيار «تحميل صورة PNG + تحميل الصوت WAV» كبديل جاهز.",
+        "تعتمد ميزة تصدير الفيديو المباشر داخل المتصفح على تقنية WebCodecs المدعومة بالكامل في Chrome وEdge. إذا كنت تستخدم Safari أو متصفحاً آخر، يمكنك استخدام خيار «تنزيل الصورة PNG + الصوت WAV» ودمجهما مباشرة داخل محرر واتساب.",
     },
     {
-      question: "ما الفرق بين تحميل MP4 وتحميل PNG + WAV في الاستوديو؟",
+      question: "هل تعمل الملصقات الصوتية على واتساب ويب (WhatsApp Web)؟",
       answer:
-        "ملف MP4 يجمع الصورة والصوت في ملف واحد جاهز للاستيراد السريع عبر خيار «فيديو» في محرر ملصقات واتساب (بمدة تصل إلى 5 ثوانٍ). أما خيار PNG + WAV فيفصل الصورة عن الصوت، وهو مثالي كبديل في حال لم يدعم متصفحك تصدير MP4 أو إذا رغبت في استخدام صوت منفصل.",
+        "نعم، تدعم النسخ المحدثة من واتساب ويب تشغيل الملصقات الصوتية الواردة بالنقر على أيقونة الصوت، بينما يتم إنشاء الملصق واستيراده حالياً عبر تطبيق واتساب على الهاتف (أندرويد وآيفون).",
+    },
+    {
+      question: "ما المدة القصوى المسموح بها للصوت في ملصق واتساب؟",
+      answer:
+        "للملصقات المتحركة المأخوذة من فيديو، المدة المثالية من 3 إلى 5 ثوانٍ. أما عند إنشاء ملصق من صورة ثابتة وإرفاق صوت داخل محرر واتساب، فقد أظهرت الاختبارات إمكانية إضافة صوت يصل إلى 10 ثوانٍ.",
+    },
+    {
+      question: "ماذا أفعل إذا استلمت ملصقاً صوتياً ولم أسمع صوته؟",
+      answer:
+        "تأكد أولاً من وجود أيقونة مكبر الصوت على الملصق والنقر عليها، وتحقق من رفع مستوى صوت الوسائط في هاتفك وعدم كتم تبويب المتصفح إذا كنت تستخدم واتساب ويب.",
+    },
+    {
+      question: "هل الأداة مجانية بالكامل وهل تضع علامة مائية على الملصق؟",
+      answer:
+        "الأداة مجانية 100% ولا تتطلب تسجيل حساب، وتصدر لك الملصق نظيفاً تماماً بدون أي علامة مائية.",
     },
   ],
   en: [
     {
-      question: "Are WhatsApp audio stickers available to everyone?",
+      question: "Why is the Add sound button missing from my WhatsApp sticker editor?",
       answer:
-        "No. The feature started rolling out in November 2026 on Android and in iOS beta builds. This tool prepares an MP4 with the required format in advance; the Add sound button appears inside WhatsApp's sticker editor once the feature is enabled for your account. Keep WhatsApp updated from Google Play or the App Store.",
+        "WhatsApp is rolling out sound stickers gradually, starting with beta builds and then stable releases. Update WhatsApp from Google Play or the App Store; if the button is still missing, it will reach your account in a future update.",
     },
     {
-      question: "Does the tool upload my photo or voice recording?",
+      question: "Does the sticker sound play automatically when I open the chat?",
       answer:
-        "No. Photo cropping, voice recording, merging, and MP4 export all happen locally in your browser on your device. We do not upload or store your images or recordings, and no account is required.",
+        "No. To protect privacy and avoid noise, audio stickers stay muted by default. Sound plays only when the recipient taps the speaker icon, loops three times, then stops.",
     },
     {
-      question: "Why is the sound not playing for the recipient?",
+      question: "Does Adwatak upload my photos or voice recordings?",
       answer:
-        "Audio stickers do not autoplay; the recipient must tap the speaker icon on the sticker. Sound also stays muted when the phone is in silent mode or media volume is low, and both people need a WhatsApp version that supports the feature.",
+        "Not at all. The tool processes everything locally in your browser, and no image, video, or audio file is uploaded or stored on any external server.",
     },
     {
-      question: "Does it work on iPhone?",
+      question: "Why is the Create MP4 sticker button disabled in my browser?",
       answer:
-        "Yes, you can create and download the MP4 or download a PNG image plus WAV audio from Safari on iPhone. If your browser does not support direct MP4 export, use the PNG + WAV fallback.",
+        "Direct video export relies on WebCodecs, fully supported in Chrome and Edge. If you use Safari or another browser, use the PNG image + WAV audio fallback and add them inside WhatsApp's sticker editor.",
     },
     {
-      question: "What is the difference between MP4 and PNG + WAV?",
+      question: "Do audio stickers work on WhatsApp Web?",
       answer:
-        "An MP4 combines the image and sound in one file ready for WhatsApp's sticker editor via the Video option, up to 5 seconds. PNG + WAV keeps them separate and is ideal when your browser cannot export MP4 or when you want to use a separate audio track.",
+        "Updated WhatsApp Web versions can play incoming audio stickers when you tap the sound icon, while creating and importing a sticker is currently done through the WhatsApp phone app on Android and iPhone.",
+    },
+    {
+      question: "What is the maximum audio length for a WhatsApp sticker?",
+      answer:
+        "For animated stickers made from video, 3 to 5 seconds is the practical limit. A still image with a separate audio track inside WhatsApp's editor can support up to 10 seconds in testing.",
+    },
+    {
+      question: "What should I do if I receive an audio sticker and hear nothing?",
+      answer:
+        "Make sure you tap the speaker icon on the sticker, raise your phone's media volume, and unmute the browser tab if you are using WhatsApp Web.",
+    },
+    {
+      question: "Is the tool completely free, and does it add a watermark?",
+      answer:
+        "The tool is 100% free, requires no account, and exports a clean sticker with no watermark.",
     },
   ],
 };

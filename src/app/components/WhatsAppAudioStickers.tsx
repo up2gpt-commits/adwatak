@@ -62,14 +62,14 @@ type CustomAudio = {
 const UI = {
   ar: {
     badge: "جديد · واتساب 2026",
-    title: "ملصقات واتساب بالصوت — صانع ستيكرات صوتية ومعرض جاهز أونلاين",
+    title: "صانع ملصقات واتساب بالصوت — أنشئ وحمّل ستيكرات صوتية مجاناً",
     subtitle:
-      "تصفّح معرض الستيكرات الصوتية الجاهزة للتحميل الفوري، أو اصنع ملصقك الصوتي الخاص من صورتك أو من قالب جاهز بصوتك أو بمؤثرات صوتية — معالجة محلية 100% داخل متصفحك دون رفع ملفاتك.",
+      "حوّل صورك أو مقاطع الفيديو القصيرة إلى ملصقات واتساب صوتية (Sound Stickers) بالمواصفات الرسمية (512×512)، أو اختر من معرض الستيكرات الجاهزة. المعالجة تتم بالكامل داخل متصفحك بخصوصية تامة ودون رفع أي ملفات.",
     compatibility:
-      "بدأت ميزة الملصقات الصوتية في واتساب بالوصول تدريجياً لمستخدمي أندرويد وآيفون في تحديثات نوفمبر 2026. تُجهّز لك هذه الأداة الملف بالمواصفات الرسمية (MP4 512×512)، ويظهر خيار «إضافة صوت» داخل محرر واتساب بمجرد تفعيل الميزة في حسابك.",
+      "تنبيه مهم: بدأ واتساب طرح ميزة الملصقات الصوتية تدريجياً منذ نوفمبر 2026 على النسخ التجريبية وبعض الحسابات. هذه الأداة تجهّز لك ملف الملصق بالمواصفات الرسمية (MP4 512×512) ليكون جاهزاً للاستيراد فوراً، كما توفر لك خيار تنزيل الصورة والصوت منفصلين.",
     compatibilityShort: "الميزة قيد الوصول التدريجي — اقرأ خطوات الاستيراد قبل البدء.",
     studioBadge: "استوديو الإنشاء",
-    studioTitle: "أنشئ ملصقاً صوتياً",
+    studioTitle: "استوديو إنشاء ملصق واتساب صوتي",
     studioSubtitle: "اختر الشكل، أضف الصوت، ثم نزّل ملفاً جاهزاً.",
     previewLabel: "معاينة حية",
     previewHint: "هكذا يظهر داخل المحادثة",
@@ -112,9 +112,9 @@ const UI = {
     unsupported:
       "هذا المتصفح لا يدعم تصدير MP4. استخدم Chrome أو Edge على أندرويد/الحاسوب، أو نزّل صورة PNG + صوت WAV واستخدمهما في محرر واتساب.",
     galleryBadge: "معرض الستيكرات",
-    galleryTitle: "معرض الستيكرات الصوتية الجاهزة",
+    galleryTitle: "معرض ستيكرات واتساب الصوتية الجاهزة",
     gallerySubtitle:
-      "اضغط على أي ستيكر لسماع صوته، أو حمّله فوراً، أو اختر «تعديل» لتغيير النص والصوت.",
+      "تصفّح مجموعة مختارة من الملصقات الصوتية الجاهزة للاستخدام الفوري. يمكنك تشغيل الصوت للمعاينة، ثم تنزيل الملصق وإضافته عبر محرر واتساب من خيار «إنشاء ملصق» ثم «إضافة صوت».",
     useTemplate: "استخدم القالب",
     downloadShort: "تحميل",
     all: "الكل",
@@ -400,6 +400,7 @@ export default function WhatsAppAudioStickers({
   useEffect(() => {
     return () => {
       if (imageObjectUrlRef.current) URL.revokeObjectURL(imageObjectUrlRef.current);
+      if (videoObjectUrlRef.current) URL.revokeObjectURL(videoObjectUrlRef.current);
       if (recordTimerRef.current) window.clearInterval(recordTimerRef.current);
       if (recordStopRef.current) window.clearTimeout(recordStopRef.current);
       if (recordLevelTimerRef.current) window.clearInterval(recordLevelTimerRef.current);
@@ -407,6 +408,24 @@ export default function WhatsAppAudioStickers({
       recorderStreamRef.current?.getTracks().forEach((track) => track.stop());
     };
   }, []);
+
+  useEffect(() => {
+    return () => {
+      if (video) {
+        video.pause();
+        video.remove();
+      }
+    };
+  }, [video]);
+
+  useEffect(() => {
+    if (!video) return;
+    if (mode === "video") {
+      void video.play().catch(() => undefined);
+    } else {
+      video.pause();
+    }
+  }, [mode, video]);
 
   useEffect(() => {
     return () => {
@@ -520,6 +539,15 @@ export default function WhatsAppAudioStickers({
     resetResult();
   }, [locale, resetResult, template, text]);
 
+  const tryExample = useCallback(() => {
+    const example = STICKER_TEMPLATES[0];
+    setCustomAudio(null);
+    setAudioStart(0);
+    setDuration(5);
+    setPresetSound(example.sound);
+    selectTemplate(example);
+  }, [selectTemplate]);
+
   const chooseVideoMode = useCallback(() => {
     setMode("video");
     resetResult();
@@ -536,6 +564,10 @@ export default function WhatsAppAudioStickers({
       const file = event.target.files?.[0];
       event.target.value = "";
       if (!file) return;
+      if (file.size > 30 * 1024 * 1024) {
+        setError(isArabic ? "حجم الفيديو كبير — الحد 30 ميجابايت." : "Video is too large — 30 MB max.");
+        return;
+      }
       const url = URL.createObjectURL(file);
       const element = document.createElement("video");
       element.muted = true;
@@ -543,16 +575,44 @@ export default function WhatsAppAudioStickers({
       element.playsInline = true;
       element.preload = "auto";
       element.crossOrigin = "anonymous";
+      element.style.position = "fixed";
+      element.style.left = "-9999px";
+      element.style.top = "0";
+      element.style.width = "1px";
+      element.style.height = "1px";
+      element.style.opacity = "0";
+      element.setAttribute("aria-hidden", "true");
+      document.body.appendChild(element);
       element.onloadedmetadata = () => {
-        const seconds = Math.max(1, Math.min(5, Math.round(element.duration || 3)));
+        const seconds = Math.max(3, Math.min(5, Math.ceil(element.duration || 3)));
+        video?.pause();
+        video?.remove();
         if (videoObjectUrlRef.current) URL.revokeObjectURL(videoObjectUrlRef.current);
         videoObjectUrlRef.current = url;
         setVideo(element);
         setVideoName(file.name);
         setMode("video");
         setDuration(seconds);
+        void element.play().catch(() => undefined);
         resetResult();
         setError("");
+        void (async () => {
+          try {
+            const ctx = getAudioContext();
+            const array = await file.arrayBuffer();
+            const audio = await ctx.decodeAudioData(array.slice(0));
+            const samples = mixToMono(audio, 48000);
+            const available = Math.min(audio.duration, 30);
+            setCustomAudio({
+              samples: samples.slice(0, Math.round(available * 48000)),
+              name: file.name,
+              duration: available,
+            });
+            setAudioStart(0);
+          } catch {
+            // The video may have no audio track; the user can pick a sound below.
+          }
+        })();
       };
       element.onerror = () => {
         URL.revokeObjectURL(url);
@@ -560,7 +620,7 @@ export default function WhatsAppAudioStickers({
       };
       element.src = url;
     },
-    [isArabic, resetResult],
+    [getAudioContext, isArabic, resetResult, video],
   );
 
   const handleImageFile = useCallback(
@@ -844,6 +904,11 @@ export default function WhatsAppAudioStickers({
     }
   }, [currentSamples, duration, t.errorExport]);
 
+  const handleDownloadFallback = useCallback(async () => {
+    await handleDownloadPng();
+    window.setTimeout(handleDownloadWav, 400);
+  }, [handleDownloadPng, handleDownloadWav]);
+
   const downloadTemplate = useCallback(
     async (next: StickerTemplate) => {
       if (exportingTemplateId) return;
@@ -928,6 +993,12 @@ export default function WhatsAppAudioStickers({
     ? Math.max(0, customAudio.duration - duration)
     : 0;
   const showTrimmer = Boolean(customAudio && customAudio.duration > duration + 0.1);
+
+  const shareToolHref = `https://wa.me/?text=${encodeURIComponent(
+    isArabic
+      ? "جرّب صانع ملصقات واتساب بالصوت من أدواتك — معرض ستيكرات صوتية جاهزة واستوديو مجاني: https://adwatak.cloud/tools/whatsapp-audio-stickers"
+      : "Try the WhatsApp audio sticker maker from Adwatak — ready sound stickers and a free studio: https://adwatak.cloud/en/tools/whatsapp-audio-stickers",
+  )}`;
 
   const webApplicationSchema = {
     "@context": "https://schema.org",
@@ -1018,9 +1089,18 @@ export default function WhatsAppAudioStickers({
             </h2>
             <p className="mt-1 text-sm text-[#5E6B66]">{t.studioSubtitle}</p>
           </div>
-          <span className="rounded-full bg-[#0C5A46]/[0.06] px-3 py-1 text-[10px] font-bold text-[#0C5A46]">
-            🔒 {isArabic ? "معالجة محلية بالكامل" : "100% local processing"}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={tryExample}
+              className="min-h-[38px] rounded-full border border-[#C89B3C]/45 bg-[#FBF7EE] px-3 text-[10px] font-black text-[#8A5A12] transition-colors hover:border-[#C89B3C]"
+            >
+              ✨ {isArabic ? "جرّب مثالاً جاهزاً" : "Try a ready example"}
+            </button>
+            <span className="rounded-full bg-[#0C5A46]/[0.06] px-3 py-1 text-[10px] font-bold text-[#0C5A46]">
+              🔒 {isArabic ? "معالجة محلية بالكامل" : "100% local processing"}
+            </span>
+          </div>
         </div>
 
         <div className="rounded-[30px] border border-[#0C5A46]/12 bg-white p-4 shadow-[0_18px_50px_rgba(8,59,46,0.08)] sm:p-6">
@@ -1109,7 +1189,7 @@ export default function WhatsAppAudioStickers({
                             ? "تشغيل صوت الملصق"
                             : "Play sticker sound"
                       }
-                      className={`absolute bottom-3 end-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#0C5A46] text-sm text-white shadow-lg transition-transform active:scale-95 ${
+                      className={`absolute left-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#0C5A46] text-sm text-white shadow-lg transition-transform active:scale-95 ${
                         playing ? "ring-4 ring-emerald-300/60" : ""
                       }`}
                     >
@@ -1123,11 +1203,18 @@ export default function WhatsAppAudioStickers({
                     </button>
                     <div
                       className={`mt-1 flex items-center justify-end gap-1 px-1 text-[10px] font-semibold ${
-                        previewTheme === "light" ? "text-[#4B6B5D]" : "text-[#A7C7B8]"
+                        previewTheme === "light" ? "text-[#4B6B5D]" : "text-[#A0B3B8]"
                       }`}
                     >
                       <span>{isArabic ? "الآن" : "now"}</span>
-                      <span aria-hidden="true">✓✓</span>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          color: previewTheme === "dark" ? "#53BDEB" : "#34B7F1",
+                        }}
+                      >
+                        ✓✓
+                      </span>
                       <span aria-hidden="true">🔊</span>
                     </div>
                   </div>
@@ -1218,8 +1305,8 @@ export default function WhatsAppAudioStickers({
                     </label>
                     <p className="text-[10px] leading-5 text-[#6F6049]">
                       {isArabic
-                        ? "هنحوّل المقطع لستيكر مربّع 512×512، وبعدها تختار الصوت من القسم اللي تحت."
-                        : "The clip becomes a 512×512 square sticker, then you pick the sound below."}
+                        ? "هنحوّل المقطع لستيكر مربّع 512×512، ونستخدم الصوت الأصلي إن وجد — وتقدر تغيّره من قسم الصوت تحت."
+                        : "The clip becomes a 512×512 square sticker and uses its original audio when available — you can change it below."}
                     </p>
                   </div>
                 ) : mode === "template" ? (
@@ -1629,21 +1716,31 @@ export default function WhatsAppAudioStickers({
                   <span className="text-[10px] text-[#6F6049]">≤ {MAX_MP4_SECONDS}s</span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleCreate}
-                  disabled={isExporting || mp4Supported === false}
-                  className="mt-4 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0C5A46] to-[#12745B] px-4 py-3 text-sm font-black text-white shadow-lg shadow-[#0C5A46]/20 transition-all hover:from-[#083B2E] hover:to-[#0C5A46] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55"
-                >
-                  {isExporting ? (
-                    <>
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />
-                      {t.creating}
-                    </>
-                  ) : (
-                    <>🎬 {t.create}</>
-                  )}
-                </button>
+                {mp4Supported === false ? (
+                  <button
+                    type="button"
+                    onClick={handleDownloadFallback}
+                    className="mt-4 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-500 px-4 py-3 text-sm font-black text-white shadow-lg shadow-emerald-600/20 transition-all hover:from-emerald-500 hover:to-green-400 active:scale-[0.99]"
+                  >
+                    ⬇️ {isArabic ? "تنزيل الصورة + الصوت للآيفون" : "Download image + audio for iPhone"}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleCreate}
+                    disabled={isExporting}
+                    className="mt-4 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0C5A46] to-[#12745B] px-4 py-3 text-sm font-black text-white shadow-lg shadow-[#0C5A46]/20 transition-all hover:from-[#083B2E] hover:to-[#0C5A46] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55"
+                  >
+                    {isExporting ? (
+                      <>
+                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />
+                        {t.creating}
+                      </>
+                    ) : (
+                      <>🎬 {t.create}</>
+                    )}
+                  </button>
+                )}
                 {isExporting && (
                   <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E7DFD3]">
                     <div
@@ -1653,8 +1750,10 @@ export default function WhatsAppAudioStickers({
                   </div>
                 )}
                 {mp4Supported === false && (
-                  <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-900">
-                    {t.unsupported}
+                  <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-[11px] leading-5 text-emerald-900">
+                    {isArabic
+                      ? "متصفحك لا يدعم تصدير MP4 مباشرة. استخدم الزر الأخضر لتنزيل صورة PNG وصوت WAV، ثم أضفهما من محرر واتساب."
+                      : "Your browser cannot export MP4 directly. Use the green button to download a PNG image and WAV audio, then add both in WhatsApp's sticker editor."}
                   </p>
                 )}
                 {error && (
@@ -1717,6 +1816,26 @@ export default function WhatsAppAudioStickers({
                       {isArabic ? "الصوت الأصلي" : "Original sound"}
                     </div>
                   </div>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetResult();
+                        setMode("template");
+                      }}
+                      className="min-h-[38px] rounded-xl border border-[#0C5A46]/25 bg-white px-2 text-[10px] font-black text-[#0C5A46]"
+                    >
+                      ✨ {isArabic ? "جرّب ملصقاً آخر" : "Make another sticker"}
+                    </button>
+                    <a
+                      href={shareToolHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-[38px] items-center justify-center rounded-xl border border-[#0C5A46]/25 bg-[#0C5A46]/[0.05] px-2 text-[10px] font-black text-[#0C5A46]"
+                    >
+                      💬 {isArabic ? "شارك الأداة على واتساب" : "Share the tool on WhatsApp"}
+                    </a>
+                  </div>
                 </div>
               )}
 
@@ -1762,13 +1881,13 @@ export default function WhatsAppAudioStickers({
         <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
           <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
             {isArabic
-              ? "ما هي ميزة ملصقات واتساب بالصوت (تحديث 2026)؟"
-              : "What are WhatsApp audio stickers (2026 update)?"}
+              ? "ما هي ميزة ملصقات واتساب بالصوت (Sound Stickers) وكيف تعمل؟"
+              : "What are WhatsApp Sound Stickers and how do they work?"}
           </h2>
           <p className="mt-3 text-sm leading-8 text-[#5E6B66]">
             {isArabic ? (
               <>
-                أطلق تطبيق واتساب تحديثاً جديداً يدعم الملصقات الصوتية (Audio Stickers)، وهي ملصقات تدمج بين صورة أو مقطع قصير مع صوت يشتغل فور ضغط المستلم على أيقونة السماعة داخل المحادثة. بدلاً من إرسال رمز تعبيري صامت أو رسالة نصية تقليدية، يمكنك الآن إرسال ستيكر «مبروك» بصوت تصفيق، أو ستيكر «ضحكتني» بصوت ضحكة حقيقية، أو دعاء قصير بنبرة دافئة.{" "}
+                أطلق تطبيق واتساب ميزة الملصقات الصوتية (Sound Stickers) لإضافة بُعد تفاعلي جديد للمحادثات الفردية والجماعية، حيث تجمع بين الملصقات المتحركة والمقاطع الصوتية القصيرة. تتيح الميزة تحويل مقاطع الفيديو إلى ملصقات مع الاحتفاظ بالصوت الأصلي، أو إضافة مؤثرات صوتية جاهزة، أو تسجيل صوتك الشخصي، أو استيراد ملف صوتي من هاتفك.{" "}
                 <a
                   href={isArabic ? "/blog/whatsapp-audio-stickers-2026" : "/en/blog/whatsapp-audio-stickers-2026"}
                   className="font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4"
@@ -1792,7 +1911,12 @@ export default function WhatsAppAudioStickers({
           </p>
           <p className="mt-2 text-sm leading-8 text-[#5E6B66]">
             {isArabic
-              ? "تجمع أداة «أدواتك» بين ميزتين في مكان واحد: معرض ستيكرات صوتية جاهزة يمكنك معاينتها وسماع صوتها وتحميلها أو التعديل على نصها فوراً، واستوديو صنع ملصق صوتي مخصص يتيح لك رفع صورتك أو اختيار قالب جاهز، وتسجيل صوتك مباشرة أو اختيار مؤثر صوتي، ثم تصدير ملف MP4 بمقاس 512×512 بكسل متوافق تماماً مع محرر ملصقات واتساب."
+              ? "وللحفاظ على هدوء المحادثات، تصل الملصقات الصوتية صامتة بشكل افتراضي مع ظهور أيقونة مكبر صوت صغيرة عليها؛ وعندما ينقر المستلم على الأيقونة يعمل الصوت ويتكرر ثلاث مرات ثم يتوقف تلقائياً. وكما هو الحال مع باقي رسائل واتساب، تخضع الملصقات الصوتية بالكامل للتشفير التام بين الطرفين."
+              : "To keep conversations calm, audio stickers arrive muted by default with a small speaker icon. When the recipient taps it, the sound plays three times and stops. Like other WhatsApp messages, audio stickers are end-to-end encrypted."}
+          </p>
+          <p className="mt-2 text-sm leading-8 text-[#5E6B66]">
+            {isArabic
+              ? "تجمع أداة «أدواتك» بين ميزتين في مكان واحد: معرض ستيكرات صوتية جاهزة يمكنك معاينتها وسماع صوتها وتحميلها أو التعديل على نصها فوراً، واستوديو صنع ملصق صوتي مخصص يتيح لك رفع صورتك أو فيديو قصير أو اختيار قالب جاهز، وتسجيل صوتك مباشرة أو اختيار مؤثر صوتي، ثم تصدير ملف MP4 بمقاس 512×512 بكسل متوافق تماماً مع محرر ملصقات واتساب."
               : "This tool combines two things: a gallery of ready sound stickers you can preview, hear, download, or edit instantly, and a studio that turns your photo or a ready template into a custom 512×512 MP4 compatible with WhatsApp's sticker editor."}
           </p>
         </div>
@@ -1800,8 +1924,8 @@ export default function WhatsAppAudioStickers({
         <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
           <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
             {isArabic
-              ? "طريقة عمل ملصق صوتي في واتساب في 3 خطوات"
-              : "How to make an audio sticker in 3 steps"}
+              ? "طريقة استيراد الملصق الصوتي في واتساب (3 خطوات)"
+              : "How to import a WhatsApp audio sticker (3 steps)"}
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {steps.map((step, index) => (
@@ -1841,14 +1965,14 @@ export default function WhatsAppAudioStickers({
           </div>
           <p className="mt-3 text-xs leading-6 text-[#6F6049]">
             {isArabic
-              ? "الأداة تصدّر MP4 مباشرة من المتصفح. لو المتصفح لا يدعم WebCodecs، استخدم بديل PNG + WAV من الاستوديو."
-              : "The tool exports MP4 directly from your browser. If your browser does not support WebCodecs, use the PNG + WAV fallback in the studio."}
+              ? "الأداة تصدّر MP4 مباشرة من المتصفح. لو المتصفح لا يدعم WebCodecs، استخدم بديل PNG + WAV من الاستوديو. ولتجهيز صورة بمقاس 512×512 استخدم أداة تغيير مقاس الصور، ولو محتاج خلفية شفافة جرّب إزالة خلفية الصورة."
+              : "The tool exports MP4 directly from your browser. If your browser does not support WebCodecs, use the PNG + WAV fallback in the studio. To prepare a 512×512 image, use the image resizer; for a transparent background, try the background remover."}
           </p>
         </div>
 
         <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
           <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
-            {isArabic ? "أفكار ملصقات صوتية مميزة لمحادثاتك" : "Audio sticker ideas for your chats"}
+            {isArabic ? "أفكار ملصقات صوتية تفاعلية لمحادثاتك اليومية" : "Interactive audio sticker ideas for daily chats"}
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {IDEAS[locale].map((idea) => (
@@ -1866,7 +1990,7 @@ export default function WhatsAppAudioStickers({
 
       <section className="mt-6 rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
         <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
-          {isArabic ? "الأسئلة الشائعة حول ملصقات واتساب بالصوت" : "WhatsApp audio stickers FAQs"}
+          {isArabic ? "الأسئلة الشائعة حول ملصقات واتساب الصوتية" : "WhatsApp audio stickers FAQs"}
         </h2>
         <div className="mt-3">
           {faqs.map((faq) => (
@@ -1885,7 +2009,7 @@ export default function WhatsAppAudioStickers({
 
       <section className="mt-4 rounded-3xl border border-[#0C5A46]/15 bg-[#FBF7EE] p-4 text-xs leading-6 text-[#5E4A2A]">
         <p className="font-black text-[#083B2E]">
-          {isArabic ? "أدوات واتساب وميديا ذات صلة" : "Related WhatsApp and media tools"}
+          {isArabic ? "أدوات واتساب وميديا مجانية أخرى من أدواتك" : "More free WhatsApp and media tools"}
         </p>
         <p className="mt-1">
           {isArabic ? (
@@ -1940,6 +2064,14 @@ export default function WhatsAppAudioStickers({
           {toast}
         </div>
       )}
+
+      <a
+        href="#studio-preview"
+        aria-label={isArabic ? "معاينة الملصق" : "Preview the sticker"}
+        className="fixed bottom-4 right-4 z-40 flex h-12 items-center gap-1.5 rounded-full border border-[#C89B3C]/40 bg-[#0C5A46] px-4 text-xs font-black text-white shadow-xl shadow-[#0C5A46]/25 lg:hidden"
+      >
+        👁️ {isArabic ? "معاينة" : "Preview"}
+      </a>
 
     </div>
   );
