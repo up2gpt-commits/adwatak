@@ -1163,20 +1163,40 @@ export default function WhatsAppAudioStickers({
                       previewTheme === "light" ? "bg-[#DCF8C6]" : "bg-[#005C4B]"
                     }`}
                   >
-                    <StickerCanvas
-                      template={template}
-                      locale={locale}
-                      video={mode === "video" ? video : null}
-                      text={text}
-                      subtitle={mode === "template" ? subtitle : ""}
-                      image={mode === "image" ? image : null}
-                      imageZoom={imageZoom}
-                      imageOffsetY={imageOffsetY}
-                      imageShape={imageShape}
-                      whiteBorder={whiteBorder}
-                      duration={duration}
-                      canvasRef={canvasRef}
-                    />
+                    <button
+                      type="button"
+                      onClick={playing ? stopAudio : playCurrent}
+                      aria-label={
+                        playing
+                          ? isArabic
+                            ? "إيقاف صوت الملصق"
+                            : "Stop sticker sound"
+                          : isArabic
+                            ? "تشغيل صوت الملصق"
+                            : "Play sticker sound"
+                      }
+                      className="block w-full rounded-[16px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                      title={
+                        isArabic
+                          ? "اضغط على الملصق لتشغيل الصوت"
+                          : "Tap the sticker to play the sound"
+                      }
+                    >
+                      <StickerCanvas
+                        template={template}
+                        locale={locale}
+                        video={mode === "video" ? video : null}
+                        text={text}
+                        subtitle={mode === "template" ? subtitle : ""}
+                        image={mode === "image" ? image : null}
+                        imageZoom={imageZoom}
+                        imageOffsetY={imageOffsetY}
+                        imageShape={imageShape}
+                        whiteBorder={whiteBorder}
+                        duration={duration}
+                        canvasRef={canvasRef}
+                      />
+                    </button>
                     <button
                       type="button"
                       onClick={playing ? stopAudio : playCurrent}
