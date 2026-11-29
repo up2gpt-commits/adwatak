@@ -168,6 +168,7 @@ function getToolIcon(slug: string): string {
     "password-generator": "🔐",
     "invoice-generator": "🧾",
     "whatsapp-link": "💬",
+    "whatsapp-audio-stickers": "🎙️",
     "random-number": "🎲",
     "name-generator": "👤",
     "json-formatter": "📋",

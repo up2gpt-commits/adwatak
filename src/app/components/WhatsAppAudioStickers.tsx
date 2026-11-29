@@ -1,0 +1,1610 @@
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type RefObject,
+} from "react";
+import Breadcrumb from "@/app/components/Breadcrumb";
+import StructuredData, {
+  breadcrumbSchema,
+  faqSchema,
+} from "@/app/components/StructuredData";
+import {
+  FAQS,
+  HOW_TO_STEPS,
+  IDEAS,
+  SPECS,
+} from "@/app/lib/whatsapp-audio-stickers/content";
+import {
+  SOUND_LABELS,
+  mixToMono,
+  renderPresetSound,
+  samplesToWav,
+  trimOrPad,
+} from "@/app/lib/whatsapp-audio-stickers/audio";
+import {
+  MAX_MP4_SECONDS,
+  canvasToPng,
+  downloadBlob,
+  exportStickerMp4,
+  supportsMp4Export,
+} from "@/app/lib/whatsapp-audio-stickers/export";
+import { drawSticker } from "@/app/lib/whatsapp-audio-stickers/render";
+import {
+  STICKER_CATEGORIES,
+  STICKER_TEMPLATES,
+  templateById,
+} from "@/app/lib/whatsapp-audio-stickers/templates";
+import type {
+  SoundKind,
+  StickerCategory,
+  StickerLocale,
+  StickerTemplate,
+} from "@/app/lib/whatsapp-audio-stickers/types";
+
+const MAX_TEXT = 40;
+const MAX_IMAGE_MB = 10;
+const MAX_AUDIO_MB = 10;
+
+type CustomAudio = {
+  samples: Float32Array;
+  name: string;
+  duration: number;
+};
+
+const UI = {
+  ar: {
+    badge: "جديد · واتساب 2026",
+    title: "ملصقات واتساب بالصوت",
+    subtitle:
+      "معرض ستيكرات صوتية جاهزة + استوديو يصنع ستيكر من صورتك أو من قالب، بصوتك أو بمؤثر جاهز. كل حاجة بتتم داخل متصفحك.",
+    compatibility:
+      "ميزة الصوت في واتساب بدأت على أندرويد في نوفمبر 2026 وبتتنزل تدريجياً، وظهرت في نسخة آيفون التجريبية. الأداة تجهّز الملف، لكن زر «إضافة صوت» بيظهر لما واتساب يفعّل الميزة لحسابك.",
+    compatibilityShort: "الميزة لسه Beta — اقرأ خطوات الاستيراد قبل ما تبدأ.",
+    studioBadge: "استوديو الصنع",
+    studioTitle: "اصنع ستيكر صوتي",
+    studioSubtitle: "اختار الشكل، أضف الصوت، ونزّل ملف جاهز.",
+    previewLabel: "معاينة حية",
+    previewHint: "كده هيظهر داخل الشات",
+    listen: "اسمع الصوت",
+    stop: "إيقاف",
+    stepOne: "1 · اختار الشكل",
+    stepTwo: "2 · أضف الصوت",
+    stepThree: "3 · نزّل واستورد",
+    templateTab: "قالب جاهز",
+    imageTab: "صورتك",
+    templateLabel: "القالب",
+    mainText: "النص الأساسي",
+    subText: "النص الصغير",
+    imageUpload: "ارفع صورة من جهازك",
+    imageHint: "JPG أو PNG أو WebP — حتى 10 ميجا",
+    imageChange: "تغيير الصورة",
+    imageRemove: "إزالة",
+    zoom: "تكبير",
+    position: "موضع الصورة",
+    soundLabel: "الصوت",
+    presetSound: "مؤثر جاهز",
+    useTemplateSound: "استخدم صوت القالب",
+    record: "سجّل صوتك",
+    stopRecord: "إيقاف التسجيل",
+    uploadAudio: "ارفع ملف صوت",
+    customAudio: "صوتك المخصص",
+    recordingHint: "سجّل حتى 5 ثوانٍ — اضغط إيقاف لما تخلص.",
+    duration: "مدة الملصق",
+    seconds: "ثوانٍ",
+    create: "إنشاء ملصق MP4",
+    creating: "بنجهّز الملصق…",
+    resultTitle: "ملصقك جاهز",
+    resultHint: "نزّل الملف، وبعدها استورده من واتساب ← الملصقات ← إنشاء ملصق ← اختر فيديو.",
+    download: "تحميل MP4",
+    share: "مشاركة",
+    again: "تعديل تاني",
+    fallback: "بديل لو الميزة لسه مش عندك",
+    downloadPng: "تحميل صورة PNG",
+    downloadWav: "تحميل الصوت WAV",
+    unsupported:
+      "المتصفح ده مش بيدعم تصدير MP4. استخدم Chrome أو Edge على أندرويد/كمبيوتر، أو نزّل صورة PNG + صوت WAV واستخدمهما في محرر واتساب.",
+    galleryBadge: "معرض الستيكرات",
+    galleryTitle: "ستيكرات صوتية جاهزة",
+    gallerySubtitle:
+      "دوس على أي ستيكر تسمع صوته، أو استخدمه كبداية وعدّل النص عليه.",
+    useTemplate: "استخدم القالب",
+    downloadShort: "تحميل",
+    all: "الكل",
+    noImage: "لسه مفيش صورة — ارفع صورة الأول.",
+    errorAudio: "مش قدرنا نقرأ الملف الصوتي. جرّب ملف تاني.",
+    errorRecord: "مش قدرنا نوصل للميكروفون. اسمح بالوصول من إعدادات المتصفح.",
+    errorImage: "مش قدرنا نقرأ الصورة. جرّب صورة تانية.",
+    errorExport: "حصلت مشكلة أثناء إنشاء الملف. جرّب Chrome/Edge أو استخدم بديل PNG + WAV.",
+    recorded: "تسجيل صوتي",
+    uploaded: "ملف صوت",
+    templateSound: "صوت القالب",
+    noText: "اكتب نص أو اختار قالب.",
+    toastDownload: "تم تحميل الملصق ✓",
+    toastUse: "تم اختيار القالب — كمّل الصوت والنزيل من الاستوديو.",
+    privacy:
+      "خصوصيتك: الصور والتسجيلات بتتعالج محلياً في متصفحك، ومفيش أي ملف بيترفع لسيرفر.",
+    stepsTitle: "إزاي تستورد الملف في واتساب؟",
+    stepList: [
+      "نزّل ملف MP4 من الأداة واحفظه في معرض الصور.",
+      "افتح واتساب ← أي شات ← أيقونة الملصقات ← إنشاء ملصق.",
+      "اختار «فيديو» وحدد الملف، وبعدها اضغط أيقونة الصوت واختار «الصوت الأصلي».",
+    ],
+    qrNote: "لو الميزة مش ظاهرة، حدّث واتساب من Google Play وجرّب تاني.",
+  },
+  en: {
+    badge: "NEW · WHATSAPP 2026",
+    title: "WhatsApp audio stickers",
+    subtitle:
+      "A gallery of ready sound stickers plus a studio that turns your photo or a template into a sticker with your voice or a sound effect. Everything stays in your browser.",
+    compatibility:
+      "WhatsApp sound stickers began rolling out on Android in November 2026 and are gradually reaching accounts, with an iOS beta too. This tool prepares the file, but the Add sound button appears only when WhatsApp enables the feature for your account.",
+    compatibilityShort: "The feature is still in beta — read the import steps first.",
+    studioBadge: "THE STUDIO",
+    studioTitle: "Make an audio sticker",
+    studioSubtitle: "Pick a look, add sound, and download a ready file.",
+    previewLabel: "Live preview",
+    previewHint: "This is how it looks in a chat",
+    listen: "Play sound",
+    stop: "Stop",
+    stepOne: "1 · Pick a look",
+    stepTwo: "2 · Add sound",
+    stepThree: "3 · Download and import",
+    templateTab: "Ready template",
+    imageTab: "Your photo",
+    templateLabel: "Template",
+    mainText: "Main text",
+    subText: "Small text",
+    imageUpload: "Upload a photo from your device",
+    imageHint: "JPG, PNG, or WebP — up to 10 MB",
+    imageChange: "Change photo",
+    imageRemove: "Remove",
+    zoom: "Zoom",
+    position: "Photo position",
+    soundLabel: "Sound",
+    presetSound: "Sound effect",
+    useTemplateSound: "Use template sound",
+    record: "Record your voice",
+    stopRecord: "Stop recording",
+    uploadAudio: "Upload audio",
+    customAudio: "Your audio",
+    recordingHint: "Record up to 5 seconds — tap stop when done.",
+    duration: "Sticker length",
+    seconds: "seconds",
+    create: "Create MP4 sticker",
+    creating: "Building your sticker…",
+    resultTitle: "Your sticker is ready",
+    resultHint: "Download the file, then import it in WhatsApp: Stickers → Create sticker → Choose video.",
+    download: "Download MP4",
+    share: "Share",
+    again: "Edit again",
+    fallback: "Fallback if the feature is not on your account yet",
+    downloadPng: "Download PNG",
+    downloadWav: "Download WAV audio",
+    unsupported:
+      "This browser cannot export MP4. Use Chrome or Edge on Android/desktop, or download a PNG image + WAV audio and use them in WhatsApp's sticker editor.",
+    galleryBadge: "STICKER GALLERY",
+    galleryTitle: "Ready sound stickers",
+    gallerySubtitle:
+      "Tap any sticker to hear its sound, or use it as a starting point and edit the text.",
+    useTemplate: "Use template",
+    downloadShort: "Download",
+    all: "All",
+    noImage: "No photo yet — upload one first.",
+    errorAudio: "Could not read that audio file. Try another one.",
+    errorRecord: "Could not reach the microphone. Allow access in your browser settings.",
+    errorImage: "Could not read that image. Try another one.",
+    errorExport: "Something went wrong while creating the file. Try Chrome/Edge or use the PNG + WAV fallback.",
+    recorded: "Voice recording",
+    uploaded: "Audio file",
+    templateSound: "Template sound",
+    noText: "Write some text or pick a template.",
+    toastDownload: "Sticker downloaded ✓",
+    toastUse: "Template selected — finish the sound and download from the studio.",
+    privacy:
+      "Privacy: photos and recordings are processed locally in your browser; no file is uploaded to a server.",
+    stepsTitle: "How to import the file in WhatsApp",
+    stepList: [
+      "Download the MP4 from the tool and save it to your gallery.",
+      "Open WhatsApp → any chat → sticker icon → Create sticker.",
+      "Choose “Video”, select the file, then tap the sound icon and choose “Original sound”.",
+    ],
+    qrNote: "If the option is missing, update WhatsApp from Google Play and try again.",
+  },
+} as const;
+
+function labelForSound(kind: SoundKind, locale: StickerLocale): string {
+  return SOUND_LABELS[kind][locale];
+}
+
+function formatSeconds(value: number): string {
+  return value.toFixed(1);
+}
+
+function StickerCanvas({
+  template,
+  locale,
+  text,
+  subtitle,
+  image,
+  imageZoom,
+  imageOffsetY,
+  duration,
+  canvasRef,
+}: {
+  template: StickerTemplate;
+  locale: StickerLocale;
+  text: string;
+  subtitle: string;
+  image: HTMLImageElement | null;
+  imageZoom: number;
+  imageOffsetY: number;
+  duration: number;
+  canvasRef: RefObject<HTMLCanvasElement | null>;
+}) {
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let frame = 0;
+    let last = 0;
+    const started = performance.now();
+
+    const loop = (now: number) => {
+      if (now - last >= 33) {
+        last = now;
+        const time = ((now - started) / 1000) % duration;
+        drawSticker(ctx, {
+          template,
+          locale,
+          text,
+          subtitle,
+          image,
+          imageZoom,
+          imageOffsetY,
+          time,
+          duration,
+        });
+      }
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(frame);
+  }, [
+    canvasRef,
+    duration,
+    image,
+    imageOffsetY,
+    imageZoom,
+    locale,
+    subtitle,
+    template,
+    text,
+  ]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={512}
+      height={512}
+      className="aspect-square w-full rounded-[16px] bg-[#0C5A46]"
+      aria-label={locale === "ar" ? "معاينة الملصق الصوتي" : "Audio sticker preview"}
+    />
+  );
+}
+
+export default function WhatsAppAudioStickers({
+  locale,
+}: {
+  locale: StickerLocale;
+}) {
+  const t = UI[locale];
+  const isArabic = locale === "ar";
+  const [templateId, setTemplateId] = useState(STICKER_TEMPLATES[0].id);
+  const template = templateById(templateId);
+  const [mode, setMode] = useState<"template" | "image">("template");
+  const [text, setText] = useState(template[locale].title);
+  const [subtitle, setSubtitle] = useState(template[locale].subtitle);
+  const [image, setImage] = useState<HTMLImageElement | null>(null);
+  const [imageName, setImageName] = useState("");
+  const [imageZoom, setImageZoom] = useState(1);
+  const [imageOffsetY, setImageOffsetY] = useState(0);
+  const [duration, setDuration] = useState(5);
+  const [presetSound, setPresetSound] = useState<SoundKind>(template.sound);
+  const [customAudio, setCustomAudio] = useState<CustomAudio | null>(null);
+  const [recording, setRecording] = useState(false);
+  const [recordSeconds, setRecordSeconds] = useState(0);
+  const [isExporting, setIsExporting] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [resultUrl, setResultUrl] = useState("");
+  const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [error, setError] = useState("");
+  const [toast, setToast] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const [playingSoundId, setPlayingSoundId] = useState<string | null>(null);
+  const [galleryCategory, setGalleryCategory] = useState<"all" | StickerCategory>("all");
+  const [exportingTemplateId, setExportingTemplateId] = useState<string | null>(null);
+  const [mp4Supported, setMp4Supported] = useState<boolean | null>(null);
+
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const imageObjectUrlRef = useRef<string>("");
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const audioInputRef = useRef<HTMLInputElement>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const recorderStreamRef = useRef<MediaStream | null>(null);
+  const recordTimerRef = useRef<number | null>(null);
+  const recordStopRef = useRef<number | null>(null);
+  const studioRef = useRef<HTMLDivElement>(null);
+
+  const faqs = FAQS[locale];
+  const steps = HOW_TO_STEPS[locale];
+
+  useEffect(() => {
+    let alive = true;
+    supportsMp4Export()
+      .then((supported) => {
+        if (alive) setMp4Supported(supported);
+      })
+      .catch(() => {
+        if (alive) setMp4Supported(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (imageObjectUrlRef.current) URL.revokeObjectURL(imageObjectUrlRef.current);
+      if (recordTimerRef.current) window.clearInterval(recordTimerRef.current);
+      if (recordStopRef.current) window.clearTimeout(recordStopRef.current);
+      recorderStreamRef.current?.getTracks().forEach((track) => track.stop());
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+    };
+  }, [resultUrl]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(""), 3200);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const getAudioContext = useCallback(() => {
+    if (!audioContextRef.current) {
+      const Ctx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) throw new Error("AUDIO_CONTEXT_UNAVAILABLE");
+      audioContextRef.current = new Ctx({ sampleRate: 48000 });
+    }
+    if (audioContextRef.current.state === "suspended") {
+      void audioContextRef.current.resume();
+    }
+    return audioContextRef.current;
+  }, []);
+
+  const stopAudio = useCallback(() => {
+    try {
+      audioSourceRef.current?.stop();
+    } catch {}
+    audioSourceRef.current = null;
+    setPlaying(false);
+    setPlayingSoundId(null);
+  }, []);
+
+  const playSamples = useCallback(
+    async (samples: Float32Array, soundId: string | null) => {
+      try {
+        stopAudio();
+        const ctx = getAudioContext();
+        const buffer = ctx.createBuffer(1, samples.length, 48000);
+        const channel = new Float32Array(samples.length);
+        channel.set(samples);
+        buffer.copyToChannel(channel, 0);
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(ctx.destination);
+        source.onended = () => {
+          setPlaying(false);
+          setPlayingSoundId(null);
+          audioSourceRef.current = null;
+        };
+        audioSourceRef.current = source;
+        source.start();
+        setPlaying(true);
+        setPlayingSoundId(soundId);
+      } catch {
+        setError(t.errorAudio);
+      }
+    },
+    [getAudioContext, stopAudio, t.errorAudio],
+  );
+
+  const currentSamples = useCallback(() => {
+    if (customAudio) return trimOrPad(customAudio.samples, duration);
+    return renderPresetSound(presetSound, duration);
+  }, [customAudio, duration, presetSound]);
+
+  const playCurrent = useCallback(() => {
+    void playSamples(currentSamples(), "studio");
+  }, [currentSamples, playSamples]);
+
+  const resetResult = useCallback(() => {
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+    setResultUrl("");
+    setResultBlob(null);
+    setProgress(0);
+    setError("");
+  }, [resultUrl]);
+
+  const selectTemplate = useCallback(
+    (next: StickerTemplate, scroll = false) => {
+      setTemplateId(next.id);
+      setMode("template");
+      setText(next[locale].title);
+      setSubtitle(next[locale].subtitle);
+      if (!customAudio) setPresetSound(next.sound);
+      resetResult();
+      if (scroll) {
+        studioRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    },
+    [customAudio, locale, resetResult],
+  );
+
+  const chooseTemplateMode = useCallback(() => {
+    setMode("template");
+    if (!text.trim()) setText(template[locale].title);
+    resetResult();
+  }, [locale, resetResult, template, text]);
+
+  const chooseImageMode = useCallback(() => {
+    setMode("image");
+    if (text === template[locale].title) setText("");
+    resetResult();
+  }, [locale, resetResult, template, text]);
+
+  const handleImageFile = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file) return;
+      if (file.size > MAX_IMAGE_MB * 1024 * 1024) {
+        setError(t.errorImage);
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      const nextImage = new Image();
+      nextImage.onload = () => {
+        if (imageObjectUrlRef.current) URL.revokeObjectURL(imageObjectUrlRef.current);
+        imageObjectUrlRef.current = url;
+        setImage(nextImage);
+        setImageName(file.name);
+        setMode("image");
+        setImageZoom(1);
+        setImageOffsetY(0);
+        resetResult();
+        setError("");
+      };
+      nextImage.onerror = () => {
+        URL.revokeObjectURL(url);
+        setError(t.errorImage);
+      };
+      nextImage.src = url;
+    },
+    [resetResult, t.errorImage],
+  );
+
+  const handleAudioBuffer = useCallback(
+    async (blob: Blob, name: string, sourceLabel: string) => {
+      try {
+        const ctx = getAudioContext();
+        const array = await blob.arrayBuffer();
+        const buffer = await ctx.decodeAudioData(array.slice(0));
+        const samples = mixToMono(buffer, 48000);
+        const trimmed = trimOrPad(samples, Math.min(buffer.duration, 5), 48000);
+        setCustomAudio({
+          samples: trimmed,
+          name,
+          duration: Math.min(buffer.duration, 5),
+        });
+        setDuration(Math.min(5, Math.max(3, Math.ceil(buffer.duration))));
+        resetResult();
+        setError("");
+        setToast(sourceLabel);
+      } catch {
+        setError(t.errorAudio);
+      }
+    },
+    [getAudioContext, resetResult, t.errorAudio],
+  );
+
+  const handleAudioFile = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file) return;
+      if (file.size > MAX_AUDIO_MB * 1024 * 1024) {
+        setError(t.errorAudio);
+        return;
+      }
+      void handleAudioBuffer(file, file.name, `${t.uploaded}: ${file.name}`);
+    },
+    [handleAudioBuffer, t.errorAudio, t.uploaded],
+  );
+
+  const startRecording = useCallback(async () => {
+    if (recording) {
+      recorderRef.current?.stop();
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      setError(t.errorRecord);
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recorderStreamRef.current = stream;
+      const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? "audio/webm;codecs=opus"
+        : MediaRecorder.isTypeSupported("audio/mp4")
+          ? "audio/mp4"
+          : "";
+      const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      const chunks: Blob[] = [];
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) chunks.push(event.data);
+      };
+      recorder.onstop = () => {
+        stream.getTracks().forEach((track) => track.stop());
+        recorderStreamRef.current = null;
+        if (recordTimerRef.current) window.clearInterval(recordTimerRef.current);
+        if (recordStopRef.current) window.clearTimeout(recordStopRef.current);
+        recordTimerRef.current = null;
+        recordStopRef.current = null;
+        setRecording(false);
+        setRecordSeconds(0);
+        if (chunks.length) {
+          void handleAudioBuffer(
+            new Blob(chunks, { type: recorder.mimeType || "audio/webm" }),
+            t.recorded,
+            t.recorded,
+          );
+        }
+      };
+      recorderRef.current = recorder;
+      recorder.start();
+      setRecording(true);
+      setRecordSeconds(0);
+      setError("");
+      let elapsed = 0;
+      recordTimerRef.current = window.setInterval(() => {
+        elapsed += 0.1;
+        setRecordSeconds(Math.min(5, elapsed));
+        if (elapsed >= 5) recorder.stop();
+      }, 100);
+      recordStopRef.current = window.setTimeout(() => {
+        if (recorder.state !== "inactive") recorder.stop();
+      }, 5100);
+    } catch {
+      setError(t.errorRecord);
+    }
+  }, [handleAudioBuffer, recording, t.errorRecord, t.recorded]);
+
+  const handleCreate = useCallback(async () => {
+    if (isExporting) return;
+    if (mode === "image" && !image) {
+      setError(t.noImage);
+      return;
+    }
+    if (mode === "template" && !text.trim()) {
+      setError(t.noText);
+      return;
+    }
+    setIsExporting(true);
+    setProgress(0);
+    setError("");
+    resetResult();
+    try {
+      const options = {
+        template,
+        locale,
+        text,
+        subtitle: mode === "template" ? subtitle : "",
+        image: mode === "image" ? image : null,
+        imageZoom,
+        imageOffsetY,
+        time: 0,
+        duration,
+      };
+      const samples = currentSamples();
+      const blob = await exportStickerMp4(options, samples, setProgress);
+      const url = URL.createObjectURL(blob);
+      setResultBlob(blob);
+      setResultUrl(url);
+      setProgress(1);
+    } catch {
+      setError(t.errorExport);
+    } finally {
+      setIsExporting(false);
+    }
+  }, [
+    currentSamples,
+    duration,
+    image,
+    imageOffsetY,
+    imageZoom,
+    isExporting,
+    locale,
+    mode,
+    resetResult,
+    subtitle,
+    t.errorExport,
+    t.noImage,
+    t.noText,
+    template,
+    text,
+  ]);
+
+  const handleDownloadResult = useCallback(() => {
+    if (!resultBlob) return;
+    downloadBlob(resultBlob, `adwatak-whatsapp-sticker-${Date.now()}.mp4`);
+  }, [resultBlob]);
+
+  const handleShareResult = useCallback(async () => {
+    if (!resultBlob) return;
+    const file = new File([resultBlob], "adwatak-whatsapp-sticker.mp4", {
+      type: "video/mp4",
+    });
+    try {
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: isArabic ? "ملصق واتساب صوتي" : "WhatsApp audio sticker",
+          text: isArabic
+            ? "ستيكر صوتي معمول في أدواتك"
+            : "An audio sticker made with Adwatak",
+        });
+        return;
+      }
+    } catch {}
+    handleDownloadResult();
+  }, [handleDownloadResult, isArabic, resultBlob]);
+
+  const handleDownloadPng = useCallback(async () => {
+    try {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const png = await canvasToPng(canvas);
+      downloadBlob(png, `adwatak-sticker-${Date.now()}.png`);
+    } catch {
+      setError(t.errorExport);
+    }
+  }, [t.errorExport]);
+
+  const handleDownloadWav = useCallback(() => {
+    try {
+      const wav = samplesToWav(
+        trimOrPad(currentSamples(), Math.min(10, duration), 48000),
+        48000,
+      );
+      downloadBlob(wav, `adwatak-sticker-audio-${Date.now()}.wav`);
+    } catch {
+      setError(t.errorExport);
+    }
+  }, [currentSamples, duration, t.errorExport]);
+
+  const downloadTemplate = useCallback(
+    async (next: StickerTemplate) => {
+      if (exportingTemplateId) return;
+      setExportingTemplateId(next.id);
+      setError("");
+      try {
+        const samples = renderPresetSound(next.sound, 5);
+        const blob = await exportStickerMp4(
+          {
+            template: next,
+            locale,
+            text: next[locale].title,
+            subtitle: next[locale].subtitle,
+            image: null,
+            time: 0,
+            duration: 5,
+          },
+          samples,
+        );
+        downloadBlob(blob, `adwatak-${next.id}-${Date.now()}.mp4`);
+        setToast(t.toastDownload);
+      } catch {
+        setError(t.errorExport);
+      } finally {
+        setExportingTemplateId(null);
+      }
+    },
+    [exportingTemplateId, locale, t.errorExport, t.toastDownload],
+  );
+
+  const playTemplate = useCallback(
+    (next: StickerTemplate) => {
+      if (playingSoundId === next.id) {
+        stopAudio();
+        return;
+      }
+      void playSamples(renderPresetSound(next.sound, 5), next.id);
+    },
+    [playSamples, playingSoundId, stopAudio],
+  );
+
+  const filteredTemplates = useMemo(
+    () =>
+      galleryCategory === "all"
+        ? STICKER_TEMPLATES
+        : STICKER_TEMPLATES.filter((item) => item.category === galleryCategory),
+    [galleryCategory],
+  );
+
+  const webApplicationSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: isArabic ? "ملصقات واتساب بالصوت — أدواتك" : "WhatsApp Audio Stickers — Adwatak",
+    url: isArabic
+      ? "https://adwatak.cloud/tools/whatsapp-audio-stickers"
+      : "https://adwatak.cloud/en/tools/whatsapp-audio-stickers",
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "All",
+    inLanguage: locale,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description: isArabic
+      ? "صانع ومعرض ملصقات واتساب بالصوت: ارفع صورة أو اختار قالباً، سجّل صوتك، ونزّل MP4 512×512 جاهزاً لميزة الملصقات الصوتية."
+      : "Create and browse WhatsApp audio stickers: upload a photo or pick a template, record your voice, and download a 512×512 MP4 ready for sound stickers.",
+  };
+  const breadcrumbItems = isArabic
+    ? [
+        { name: "الرئيسية", url: "https://adwatak.cloud" },
+        { name: "المولدات", url: "https://adwatak.cloud/category/generators" },
+        {
+          name: "ملصقات واتساب بالصوت",
+          url: "https://adwatak.cloud/tools/whatsapp-audio-stickers",
+        },
+      ]
+    : [
+        { name: "Home", url: "https://adwatak.cloud/en" },
+        { name: "Generators", url: "https://adwatak.cloud/en/category/generators" },
+        {
+          name: "WhatsApp Audio Stickers",
+          url: "https://adwatak.cloud/en/tools/whatsapp-audio-stickers",
+        },
+      ];
+
+  return (
+    <div className="mx-auto max-w-[1040px]" dir={isArabic ? "rtl" : "ltr"}>
+      <StructuredData data={webApplicationSchema} />
+      <StructuredData data={faqSchema(faqs)} />
+      <StructuredData data={breadcrumbSchema(breadcrumbItems)} />
+
+      <Breadcrumb
+        lang={locale}
+        category={isArabic ? "المولدات" : "Generators"}
+        categorySlug="generators"
+        toolName={isArabic ? "ملصقات واتساب بالصوت" : "WhatsApp Audio Stickers"}
+      />
+
+      <header className="text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#E6BE63]/45 bg-[#FBF7EE] px-3 py-1 text-[10px] font-black tracking-[0.08em] text-[#8A5A12]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#C89B3C]" aria-hidden="true" />
+          {t.badge}
+        </span>
+        <h1 className="mx-auto mt-3 max-w-3xl text-2xl font-black leading-[1.55] text-[#083B2E] sm:text-4xl">
+          {t.title}
+        </h1>
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-8 text-[#5E6B66] sm:text-base">
+          {t.subtitle}
+        </p>
+      </header>
+
+      <div className="mt-5 rounded-2xl border border-[#C89B3C]/25 bg-[#FBF7EE] px-4 py-3 text-start text-xs leading-6 text-[#5E4A2A]">
+        <span className="font-black text-[#8A5A12]">
+          {isArabic ? "تنبيه مهم: " : "Good to know: "}
+        </span>
+        {t.compatibility}
+      </div>
+
+      <div ref={studioRef} className="mt-6 scroll-mt-24">
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-[10px] font-black tracking-[0.12em] text-[#C89B3C]">
+              {t.studioBadge}
+            </p>
+            <h2 className="mt-1 text-xl font-black text-[#083B2E] sm:text-2xl">
+              {t.studioTitle}
+            </h2>
+            <p className="mt-1 text-sm text-[#5E6B66]">{t.studioSubtitle}</p>
+          </div>
+          <span className="rounded-full bg-[#0C5A46]/[0.06] px-3 py-1 text-[10px] font-bold text-[#0C5A46]">
+            🔒 {isArabic ? "معالجة محلية بالكامل" : "100% local processing"}
+          </span>
+        </div>
+
+        <div className="rounded-[30px] border border-[#0C5A46]/12 bg-white p-4 shadow-[0_18px_50px_rgba(8,59,46,0.08)] sm:p-6">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
+            <div
+              id="studio-preview"
+              className="order-2 scroll-mt-24 lg:order-1 lg:sticky lg:top-4 lg:self-start"
+            >
+              <div className="relative overflow-hidden rounded-[26px] bg-[#E7DFD3] p-4">
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-[0.18]"
+                  style={{
+                    backgroundImage:
+                      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230C5A46' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M20 60c10-18 30-18 40 0s30 18 40 0M20 36c10-18 30-18 40 0s30 18 40 0M20 84c10-18 30-18 40 0s30 18 40 0'/%3E%3C/g%3E%3C/svg%3E\")",
+                    backgroundSize: "120px 120px",
+                  }}
+                  aria-hidden="true"
+                />
+                <div className="relative mx-auto max-w-[240px] sm:max-w-[310px]">
+                  <div className="rounded-[22px] bg-[#DCF8C6] p-2 shadow-[0_14px_34px_rgba(8,59,46,0.2)]">
+                    <StickerCanvas
+                      template={template}
+                      locale={locale}
+                      text={text}
+                      subtitle={mode === "template" ? subtitle : ""}
+                      image={mode === "image" ? image : null}
+                      imageZoom={imageZoom}
+                      imageOffsetY={imageOffsetY}
+                      duration={duration}
+                      canvasRef={canvasRef}
+                    />
+                    <div className="mt-1 flex items-center justify-end gap-1 px-1 text-[10px] font-semibold text-[#4B6B5D]">
+                      <span>{isArabic ? "دلوقتي" : "now"}</span>
+                      <span aria-hidden="true">✓✓</span>
+                      <span aria-hidden="true">🔊</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={playing ? stopAudio : playCurrent}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0C5A46] px-4 py-2 text-xs font-black text-white shadow-sm transition-colors hover:bg-[#083B2E]"
+                    >
+                      <span aria-hidden="true">{playing ? "■" : "▶"}</span>
+                      {playing ? t.stop : t.listen}
+                    </button>
+                    <span className="text-[10px] font-bold text-[#5E6B66]">
+                      {t.previewHint}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="order-1 space-y-5 lg:order-2">
+              <div>
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <p className="text-xs font-black text-[#083B2E]">{t.stepOne}</p>
+                  <a
+                    href="#studio-preview"
+                    className="text-[10px] font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4 lg:hidden"
+                  >
+                    👁️ {isArabic ? "معاينة الستيكر" : "Preview sticker"}
+                  </a>
+                </div>
+                <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F3EEE4] p-1">
+                  <button
+                    type="button"
+                    onClick={chooseTemplateMode}
+                    className={`min-h-[42px] rounded-lg px-3 text-xs font-black transition-colors ${
+                      mode === "template"
+                        ? "bg-white text-[#083B2E] shadow-sm"
+                        : "text-[#5E6B66] hover:text-[#083B2E]"
+                    }`}
+                  >
+                    {t.templateTab}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={chooseImageMode}
+                    className={`min-h-[42px] rounded-lg px-3 text-xs font-black transition-colors ${
+                      mode === "image"
+                        ? "bg-white text-[#083B2E] shadow-sm"
+                        : "text-[#5E6B66] hover:text-[#083B2E]"
+                    }`}
+                  >
+                    {t.imageTab}
+                  </button>
+                </div>
+
+                {mode === "template" ? (
+                  <div className="mt-3 space-y-3">
+                    <label className="block text-[11px] font-bold text-[#5E6B66]">
+                      {t.templateLabel}
+                      <select
+                        value={templateId}
+                        onChange={(event) => selectTemplate(templateById(event.target.value))}
+                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D9D0BE] bg-[#FBF7EE] px-3 text-sm font-bold text-[#083B2E] outline-none focus:border-[#C89B3C]"
+                      >
+                        {STICKER_TEMPLATES.map((item) => (
+                          <option key={item.id} value={item.id}>
+                            {item.emoji} {item[locale].title}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="block text-[11px] font-bold text-[#5E6B66]">
+                      {t.mainText}
+                      <input
+                        value={text}
+                        onChange={(event) => {
+                          setText(event.target.value.slice(0, MAX_TEXT));
+                          resetResult();
+                        }}
+                        maxLength={MAX_TEXT}
+                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D9D0BE] bg-white px-3 text-sm font-bold text-[#083B2E] outline-none focus:border-[#C89B3C]"
+                      />
+                    </label>
+                    <label className="block text-[11px] font-bold text-[#5E6B66]">
+                      {t.subText}
+                      <input
+                        value={subtitle}
+                        onChange={(event) => {
+                          setSubtitle(event.target.value.slice(0, MAX_TEXT));
+                          resetResult();
+                        }}
+                        maxLength={MAX_TEXT}
+                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D9D0BE] bg-white px-3 text-sm text-[#083B2E] outline-none focus:border-[#C89B3C]"
+                      />
+                    </label>
+                  </div>
+                ) : (
+                  <div className="mt-3 space-y-3">
+                    <input
+                      ref={imageInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageFile}
+                      className="hidden"
+                    />
+                    {image ? (
+                      <div className="rounded-2xl border border-[#D9D0BE] bg-[#FBF7EE] p-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="min-w-0 truncate text-xs font-bold text-[#083B2E]">
+                            🖼️ {imageName}
+                          </p>
+                          <div className="flex shrink-0 gap-2">
+                            <button
+                              type="button"
+                              onClick={() => imageInputRef.current?.click()}
+                              className="text-[11px] font-bold text-[#0C5A46] underline underline-offset-4"
+                            >
+                              {t.imageChange}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setImage(null);
+                                setImageName("");
+                                if (imageObjectUrlRef.current) {
+                                  URL.revokeObjectURL(imageObjectUrlRef.current);
+                                  imageObjectUrlRef.current = "";
+                                }
+                                resetResult();
+                              }}
+                              className="text-[11px] font-bold text-red-600 underline underline-offset-4"
+                            >
+                              {t.imageRemove}
+                            </button>
+                          </div>
+                        </div>
+                        <label className="mt-3 block text-[10px] font-bold text-[#5E6B66]">
+                          {t.zoom}
+                          <input
+                            type="range"
+                            min={1}
+                            max={1.8}
+                            step={0.02}
+                            value={imageZoom}
+                            onChange={(event) => {
+                              setImageZoom(Number(event.target.value));
+                              resetResult();
+                            }}
+                            className="mt-1 w-full accent-[#0C5A46]"
+                          />
+                        </label>
+                        <label className="mt-2 block text-[10px] font-bold text-[#5E6B66]">
+                          {t.position}
+                          <input
+                            type="range"
+                            min={-0.6}
+                            max={0.6}
+                            step={0.02}
+                            value={imageOffsetY}
+                            onChange={(event) => {
+                              setImageOffsetY(Number(event.target.value));
+                              resetResult();
+                            }}
+                            className="mt-1 w-full accent-[#0C5A46]"
+                          />
+                        </label>
+                        <label className="mt-2 block text-[10px] font-bold text-[#5E6B66]">
+                          {t.mainText}
+                          <input
+                            value={text}
+                            onChange={(event) => {
+                              setText(event.target.value.slice(0, MAX_TEXT));
+                              resetResult();
+                            }}
+                            maxLength={MAX_TEXT}
+                            className="mt-1 min-h-[40px] w-full rounded-lg border border-[#D9D0BE] bg-white px-3 text-sm font-bold text-[#083B2E] outline-none focus:border-[#C89B3C]"
+                          />
+                        </label>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => imageInputRef.current?.click()}
+                        className="flex min-h-[150px] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#C89B3C]/45 bg-[#FBF7EE] px-4 py-6 text-center transition-colors hover:border-[#C89B3C]"
+                      >
+                        <span className="text-3xl" aria-hidden="true">
+                          🖼️
+                        </span>
+                        <span className="text-sm font-black text-[#083B2E]">
+                          {t.imageUpload}
+                        </span>
+                        <span className="text-[10px] text-[#5E6B66]">{t.imageHint}</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <p className="mb-2 text-xs font-black text-[#083B2E]">{t.stepTwo}</p>
+                <div className="rounded-2xl border border-[#E3DAC8] bg-[#FBF7EE] p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold text-[#7A6850]">{t.soundLabel}</p>
+                      <p className="truncate text-sm font-black text-[#083B2E]">
+                        {customAudio
+                          ? `🎙️ ${customAudio.name}`
+                          : `🔊 ${labelForSound(presetSound, locale)}`}
+                      </p>
+                      {customAudio && (
+                        <p className="text-[10px] text-[#5E6B66]">
+                          {formatSeconds(customAudio.duration)} {t.seconds}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={playing ? stopAudio : playCurrent}
+                        className="min-h-[36px] rounded-lg border border-[#0C5A46]/20 bg-white px-2.5 text-[11px] font-black text-[#0C5A46]"
+                      >
+                        {playing ? t.stop : t.listen}
+                      </button>
+                      {customAudio && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCustomAudio(null);
+                            setPresetSound(template.sound);
+                            resetResult();
+                          }}
+                          className="min-h-[36px] rounded-lg border border-[#D9D0BE] bg-white px-2.5 text-[10px] font-bold text-[#5E6B66]"
+                        >
+                          {t.useTemplateSound}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    <label className="block text-[10px] font-bold text-[#5E6B66]">
+                      {t.presetSound}
+                      <select
+                        value={customAudio ? "" : presetSound}
+                        onChange={(event) => {
+                          setCustomAudio(null);
+                          setPresetSound(event.target.value as SoundKind);
+                          resetResult();
+                        }}
+                        className="mt-1 min-h-[40px] w-full rounded-lg border border-[#D9D0BE] bg-white px-2 text-xs font-bold text-[#083B2E] outline-none focus:border-[#C89B3C]"
+                      >
+                        {customAudio && <option value="">{t.customAudio}</option>}
+                        {(Object.keys(SOUND_LABELS) as SoundKind[]).map((kind) => (
+                          <option key={kind} value={kind}>
+                            {labelForSound(kind, locale)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <div className="flex items-end gap-2">
+                      <button
+                        type="button"
+                        onClick={startRecording}
+                        className={`min-h-[40px] flex-1 rounded-lg border px-2 text-[11px] font-black transition-colors ${
+                          recording
+                            ? "border-red-300 bg-red-50 text-red-700"
+                            : "border-[#0C5A46]/20 bg-white text-[#0C5A46]"
+                        }`}
+                      >
+                        {recording
+                          ? `● ${t.stopRecord} ${formatSeconds(recordSeconds)}s`
+                          : `🎙️ ${t.record}`}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => audioInputRef.current?.click()}
+                        className="min-h-[40px] flex-1 rounded-lg border border-[#0C5A46]/20 bg-white px-2 text-[11px] font-black text-[#0C5A46]"
+                      >
+                        🎵 {t.uploadAudio}
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    ref={audioInputRef}
+                    type="file"
+                    accept="audio/*"
+                    onChange={handleAudioFile}
+                    className="hidden"
+                  />
+                  <p className="mt-2 text-[10px] leading-5 text-[#7A6850]">
+                    {recording ? t.recordingHint : t.privacy}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-2 text-xs font-black text-[#083B2E]">{t.stepThree}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-bold text-[#5E6B66]">{t.duration}</span>
+                  {[3, 4, 5].map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => {
+                        setDuration(value);
+                        resetResult();
+                      }}
+                      className={`min-h-[38px] rounded-full border px-3 text-xs font-black ${
+                        duration === value
+                          ? "border-[#0C5A46] bg-[#0C5A46] text-white"
+                          : "border-[#D9D0BE] bg-white text-[#5E6B66]"
+                      }`}
+                    >
+                      {value} {t.seconds}
+                    </button>
+                  ))}
+                  <span className="text-[10px] text-[#6F6049]">≤ {MAX_MP4_SECONDS}s</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCreate}
+                  disabled={isExporting || mp4Supported === false}
+                  className="mt-4 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0C5A46] to-[#12745B] px-4 py-3 text-sm font-black text-white shadow-lg shadow-[#0C5A46]/20 transition-all hover:from-[#083B2E] hover:to-[#0C5A46] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55"
+                >
+                  {isExporting ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />
+                      {t.creating}
+                    </>
+                  ) : (
+                    <>🎬 {t.create}</>
+                  )}
+                </button>
+                {isExporting && (
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E7DFD3]">
+                    <div
+                      className="h-full rounded-full bg-[#C89B3C] transition-[width] duration-200"
+                      style={{ width: `${Math.round(progress * 100)}%` }}
+                    />
+                  </div>
+                )}
+                {mp4Supported === false && (
+                  <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[11px] leading-5 text-amber-900">
+                    {t.unsupported}
+                  </p>
+                )}
+                {error && (
+                  <p className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-[11px] font-bold leading-5 text-red-700" role="alert">
+                    {error}
+                  </p>
+                )}
+              </div>
+
+              {resultUrl && (
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-sm font-black text-[#083B2E]">✅ {t.resultTitle}</p>
+                      <p className="mt-0.5 text-[10px] leading-5 text-[#5E6B66]">
+                        {t.resultHint}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={resetResult}
+                      className="text-[10px] font-bold text-[#5E6B66] underline underline-offset-4"
+                    >
+                      {t.again}
+                    </button>
+                  </div>
+                  <video
+                    src={resultUrl}
+                    controls
+                    playsInline
+                    className="mt-3 aspect-square w-full rounded-xl bg-black"
+                  />
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={handleDownloadResult}
+                      className="min-h-[42px] flex-1 rounded-xl bg-[#0C5A46] px-3 text-xs font-black text-white"
+                    >
+                      ⬇️ {t.download}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleShareResult}
+                      className="min-h-[42px] rounded-xl border border-[#0C5A46]/25 bg-white px-3 text-xs font-black text-[#0C5A46]"
+                    >
+                      ↗ {t.share}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <details className="rounded-2xl border border-[#E3DAC8] bg-white px-3 py-2">
+                <summary className="cursor-pointer text-[11px] font-black text-[#5E6B66]">
+                  {t.fallback}
+                </summary>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={handleDownloadPng}
+                    className="min-h-[38px] rounded-lg border border-[#D9D0BE] bg-[#FBF7EE] px-3 text-[10px] font-bold text-[#083B2E]"
+                  >
+                    🖼️ {t.downloadPng}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadWav}
+                    className="min-h-[38px] rounded-lg border border-[#D9D0BE] bg-[#FBF7EE] px-3 text-[10px] font-bold text-[#083B2E]"
+                  >
+                    🎵 {t.downloadWav}
+                  </button>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div className="mt-5 rounded-2xl bg-[#FBF7EE] px-4 py-3 text-xs leading-6 text-[#5E4A2A]">
+            <p className="font-black text-[#8A5A12]">{t.stepsTitle}</p>
+            <ol className="mt-1 list-decimal space-y-1 ps-4">
+              {t.stepList.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <p className="mt-2 text-[10px] text-[#7A6850]">{t.qrNote}</p>
+          </div>
+        </div>
+      </div>
+
+      <section className="mt-10" aria-labelledby="sticker-gallery-title">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-black tracking-[0.12em] text-[#C89B3C]">
+              {t.galleryBadge}
+            </p>
+            <h2 id="sticker-gallery-title" className="mt-1 text-xl font-black text-[#083B2E] sm:text-2xl">
+              {t.galleryTitle}
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm leading-7 text-[#5E6B66]">
+              {t.gallerySubtitle}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {STICKER_CATEGORIES.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => setGalleryCategory(category.id)}
+                className={`min-h-[34px] rounded-full border px-3 text-[11px] font-black transition-colors ${
+                  galleryCategory === category.id
+                    ? "border-[#0C5A46] bg-[#0C5A46] text-white"
+                    : "border-[#D9D0BE] bg-white text-[#5E6B66] hover:border-[#C89B3C]"
+                }`}
+              >
+                {category[locale]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {filteredTemplates.map((item) => {
+            const isPlaying = playingSoundId === item.id;
+            const isDownloading = exportingTemplateId === item.id;
+            return (
+              <article
+                key={item.id}
+                className="overflow-hidden rounded-2xl border border-[#E3DAC8] bg-white shadow-[0_8px_24px_rgba(8,59,46,0.06)]"
+              >
+                <div
+                  className="relative aspect-square overflow-hidden"
+                  style={{
+                    background: `linear-gradient(145deg, ${item.palette.from}, ${item.palette.via} 55%, ${item.palette.to})`,
+                  }}
+                >
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.13]"
+                    style={{
+                      backgroundImage:
+                        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.8' stroke-width='.8'%3E%3Cpath d='M40 4l8 24 24 8-24 8-8 24-8-24-24-8 24-8z'/%3E%3C/g%3E%3C/svg%3E\")",
+                      backgroundSize: "80px 80px",
+                    }}
+                    aria-hidden="true"
+                  />
+                  <span className="absolute start-2 top-2 rounded-full border border-white/20 bg-black/25 px-2 py-0.5 text-[9px] font-black text-[#F2DCA8] backdrop-blur-sm">
+                    {STICKER_CATEGORIES.find((category) => category.id === item.category)?.[locale]}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => playTemplate(item)}
+                    aria-label={
+                      isPlaying
+                        ? isArabic
+                          ? `إيقاف صوت ${item[locale].title}`
+                          : `Stop ${item[locale].title}`
+                        : isArabic
+                          ? `سماع صوت ${item[locale].title}`
+                          : `Play ${item[locale].title}`
+                    }
+                    className="absolute end-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/30 text-xs text-white backdrop-blur-sm transition-colors hover:bg-black/50"
+                  >
+                    {isPlaying ? "■" : "▶"}
+                  </button>
+                  <div className="relative flex h-full flex-col items-center justify-center px-2 text-center">
+                    <span
+                      className={`text-5xl drop-shadow-[0_8px_14px_rgba(0,0,0,0.28)] ${
+                        isPlaying ? "animate-bounce" : ""
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {item.emoji}
+                    </span>
+                    <p
+                      className="mt-2 max-w-full text-lg font-black leading-6"
+                      style={{ color: item.palette.ink }}
+                    >
+                      {item[locale].title}
+                    </p>
+                    <p
+                      className="mt-0.5 max-w-full truncate text-[10px] font-bold"
+                      style={{ color: item.palette.sub }}
+                    >
+                      {item[locale].subtitle}
+                    </p>
+                    {isPlaying && (
+                      <span className="mt-2 flex items-end gap-0.5" aria-hidden="true">
+                        {[0, 1, 2, 3].map((bar) => (
+                          <span
+                            key={bar}
+                            className="w-0.5 animate-pulse rounded-full bg-white/80"
+                            style={{
+                              height: `${6 + bar * 3}px`,
+                              animationDelay: `${bar * 80}ms`,
+                            }}
+                          />
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-1 p-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-[10px] font-black text-[#083B2E]">
+                      🔊 {labelForSound(item.sound, locale)}
+                    </p>
+                    <p className="text-[9px] text-[#6F6049]">
+                      {isArabic ? "5 ثوانٍ" : "5 seconds"}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 gap-1">
+                    <button
+                      type="button"
+                      onClick={() => selectTemplate(item, true)}
+                      className="min-h-[34px] rounded-lg bg-[#0C5A46]/[0.07] px-2 text-[9px] font-black text-[#0C5A46]"
+                    >
+                      {t.useTemplate}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void downloadTemplate(item)}
+                      disabled={isDownloading || mp4Supported === false}
+                      aria-label={isArabic ? `تحميل ${item[locale].title}` : `Download ${item[locale].title}`}
+                      className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#D9D0BE] bg-white text-[11px] text-[#083B2E] disabled:opacity-50"
+                    >
+                      {isDownloading ? "…" : "⬇"}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="mt-10 space-y-4">
+        <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
+          <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
+            {isArabic ? "ملصقات واتساب بالصوت: إيه الجديد؟" : "WhatsApp audio stickers: what is new?"}
+          </h2>
+          <p className="mt-3 text-sm leading-8 text-[#5E6B66]">
+            {isArabic
+              ? "واتساب بدأ في نوفمبر 2026 يختبر ملصقات صوتية: صورة أو فيديو قصير مع مقطع صوتي يشتغل لما المستلم يدوس على أيقونة السماعة. الميزة لسه بتتنزل تدريجياً، لكن الفكرة بسيطة: بدل ما تبعت «😂» أو «مبروك» نص، تبعت ستيكر بصوت ضحكتك أو تصفيق أو دعوة حلوة."
+              : "In November 2026 WhatsApp began testing sound stickers: a photo or short video with an audio clip that plays when the recipient taps the speaker icon. The rollout is gradual, but the idea is simple: instead of sending a text “😂” or “Congrats”, send a sticker with your laugh, applause, or a warm wish."}
+          </p>
+          <p className="mt-2 text-sm leading-8 text-[#5E6B66]">
+            {isArabic
+              ? "الأداة هنا بتجمع حاجتين: معرض ستيكرات جاهزة تسمع صوتها فوراً، واستوديو يصنع ستيكر مخصص من صورتك أو من قالب، مع تسجيل صوتك أو اختيار مؤثر. الملف اللي بيتنزّل هو MP4 بمقاس 512×512، وده اللي واتساب بيستخدمه في محرر الملصقات."
+              : "This tool combines two things: a gallery of ready stickers you can hear instantly, and a studio that makes a custom sticker from your photo or a template, with your voice or a sound effect. The downloaded file is a 512×512 MP4, which is what WhatsApp uses in its sticker editor."}
+          </p>
+        </div>
+
+        <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
+          <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
+            {isArabic ? "إزاي تعمل ستيكر صوتي في 3 خطوات؟" : "How to make an audio sticker in 3 steps"}
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {steps.map((step, index) => (
+              <div key={step.title} className="rounded-2xl bg-[#FBF7EE] p-4">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0C5A46] text-xs font-black text-white">
+                  {index + 1}
+                </span>
+                <h3 className="mt-3 text-sm font-black text-[#083B2E]">{step.title}</h3>
+                <p className="mt-1 text-xs leading-6 text-[#5E6B66]">{step.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs leading-6 text-[#6F6049]">
+            {isArabic ? "لو ظهر زر الصوت عندك: " : "If the sound button is available: "}
+            {isArabic
+              ? "من محرر الملصق اختار «إضافة صوت» ← «الصوت الأصلي» ← احفظ. الصوت مش هيشتغل تلقائياً عند المستلم؛ لازم يدوس على أيقونة السماعة، وبيتكرر 3 مرات."
+              : "in the sticker editor choose “Add sound” → “Original sound” → save. It will not autoplay for the recipient; they must tap the speaker icon, and it loops three times."}
+          </p>
+        </div>
+
+        <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
+          <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
+            {isArabic ? "مواصفات الملف اللي واتساب بيقبله" : "The file specs WhatsApp accepts"}
+          </h2>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            <SpecsList locale={locale} />
+          </div>
+          <p className="mt-3 text-xs leading-6 text-[#6F6049]">
+            {isArabic
+              ? "الأداة تصدّر MP4 مباشرة من المتصفح. لو المتصفح لا يدعم WebCodecs، استخدم بديل PNG + WAV من الاستوديو."
+              : "The tool exports MP4 directly from your browser. If your browser does not support WebCodecs, use the PNG + WAV fallback in the studio."}
+          </p>
+        </div>
+
+        <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
+          <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
+            {isArabic ? "أفكار ستيكرات صوتية" : "Audio sticker ideas"}
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {IDEAS[locale].map((idea) => (
+              <div key={idea.title} className="flex gap-3 rounded-2xl bg-[#FBF7EE] p-3">
+                <span className="text-2xl" aria-hidden="true">{idea.emoji}</span>
+                <div>
+                  <p className="text-sm font-black text-[#083B2E]">{idea.title}</p>
+                  <p className="mt-1 text-xs leading-6 text-[#5E6B66]">{idea.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-6 rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
+        <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
+          {isArabic ? "أسئلة شائعة" : "Frequently asked questions"}
+        </h2>
+        <div className="mt-3">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="group border-b border-[#E3DAC8] py-1 last:border-b-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 text-start text-sm font-bold text-[#083B2E] [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <span className="shrink-0 text-lg text-[#C89B3C] transition-transform group-open:rotate-45" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p className="pb-4 text-sm leading-8 text-[#5E6B66]">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-4 rounded-3xl border border-[#0C5A46]/15 bg-[#FBF7EE] p-4 text-xs leading-6 text-[#5E4A2A]">
+        <p className="font-black text-[#083B2E]">
+          {isArabic ? "أدوات قريبة قد تفيدك" : "Related tools"}
+        </p>
+        <p className="mt-1">
+          {isArabic ? (
+            <>
+              محتاج تدريب صوتي أو مواقيت؟ جرّب{" "}
+              <a href="/tools/tasbeeh-counter" className="font-bold text-[#0C5A46] underline underline-offset-4">
+                المسبحة الإلكترونية
+              </a>{" "}
+              أو{" "}
+              <a href="/tools/qibla-camera" className="font-bold text-[#0C5A46] underline underline-offset-4">
+                اتجاه القبلة بالكاميرا
+              </a>
+              . ولروابط واتساب الجاهزة استخدم{" "}
+              <a href="/tools/whatsapp-link" className="font-bold text-[#0C5A46] underline underline-offset-4">
+                مولد رابط واتساب
+              </a>
+              .
+            </>
+          ) : (
+            <>
+              Need a dhikr counter or Qibla? Try the{" "}
+              <a href="/en/tools/tasbeeh-counter" className="font-bold text-[#0C5A46] underline underline-offset-4">
+                Tasbeeh Counter
+              </a>{" "}
+              or{" "}
+              <a href="/en/tools/qibla-camera" className="font-bold text-[#0C5A46] underline underline-offset-4">
+                Qibla Camera
+              </a>
+              . For ready chat links, use the{" "}
+              <a href="/en/tools/whatsapp-link" className="font-bold text-[#0C5A46] underline underline-offset-4">
+                WhatsApp Link Generator
+              </a>
+              .
+            </>
+          )}
+        </p>
+      </section>
+
+      {toast && (
+        <div
+          className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-md rounded-xl bg-[#083B2E] px-4 py-3 text-center text-xs font-bold text-white shadow-2xl"
+          role="status"
+        >
+          {toast}
+        </div>
+      )}
+
+    </div>
+  );
+}
+
+function SpecsList({ locale }: { locale: StickerLocale }) {
+  return (
+    <>
+      {SPECS[locale].map((spec) => (
+        <div
+          key={spec.label}
+          className="flex items-center justify-between gap-3 rounded-xl bg-[#FBF7EE] px-3 py-2"
+        >
+          <span className="text-xs font-bold text-[#5E6B66]">{spec.label}</span>
+          <span className="text-xs font-black text-[#083B2E]">{spec.value}</span>
+        </div>
+      ))}
+    </>
+  );
+}

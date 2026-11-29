@@ -1,5 +1,5 @@
 // Single source of truth for the tools hub (/tools, /en/tools).
-// Generated from the 91 tool directories + tool-metadata.ts + ToolGrid.tsx
+// Generated from the 92 tool directories + tool-metadata.ts + ToolGrid.tsx
 // + the en/ar category pages. Do not hand-edit entries; regenerate instead.
 
 export type ToolCategoryKey =
@@ -1021,6 +1021,20 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       "title": "WhatsApp Link",
       "desc": "Direct chat link with pre-filled message",
       "icon": "💬"
+    }
+  },
+  {
+    "slug": "whatsapp-audio-stickers",
+    "category": "generators",
+    "ar": {
+      "title": "ملصقات واتساب بالصوت",
+      "desc": "معرض ستيكرات صوتية وصانع ستيكر من صورتك بصوتك",
+      "icon": "🎙️"
+    },
+    "en": {
+      "title": "WhatsApp Audio Stickers",
+      "desc": "Browse sound stickers and make your own with a photo and voice",
+      "icon": "🎙️"
     }
   },
   {

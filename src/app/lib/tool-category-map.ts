@@ -70,6 +70,7 @@ export const TOOL_CATEGORY: Record<string, ToolCategoryKey> = {
   "random-number": "generators",
   "signature-maker": "generators",
   "whatsapp-link": "generators",
+  "whatsapp-audio-stickers": "generators",
   "fidyah-kaffarah": "islamic",
   "inheritance-calculator": "islamic",
   "prayer-times": "islamic",

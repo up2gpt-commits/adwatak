@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "qibla-direction", "qibla-camera", "qr-generator", "qr-reader", "random-number",
     "salary-calculator", "seo-audit", "social-character-counter", "stopwatch",
     "typing-test", "text-case", "text-cleaner", "text-compare",
-    "vat-calculator", "whatsapp-link", "word-counter", "zakat-calculator",
+    "vat-calculator", "whatsapp-link", "whatsapp-audio-stickers", "word-counter", "zakat-calculator",
     "plagiarism-checker", "grammar-checker", "paraphrasing-tool", "image-resizer",
     "image-compressor", "youtube-thumbnail-downloader", "css-minifier",
     "markdown-editor", "ip-lookup", "seo-content-generator",

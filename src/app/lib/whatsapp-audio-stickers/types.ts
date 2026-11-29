@@ -1,0 +1,65 @@
+export type StickerLocale = "ar" | "en";
+
+export type StickerCategory =
+  | "trend"
+  | "laugh"
+  | "greeting"
+  | "islamic"
+  | "celebrate";
+
+export type StickerAnimation =
+  | "pop"
+  | "bounce"
+  | "shake"
+  | "slide"
+  | "pulse"
+  | "float";
+
+export type StickerDecor = "stars" | "hearts" | "confetti" | "rings" | "rays" | "none";
+
+export type SoundKind =
+  | "pop"
+  | "sparkle"
+  | "chime"
+  | "whoosh"
+  | "laugh"
+  | "sad"
+  | "tick"
+  | "heart"
+  | "drum"
+  | "applause"
+  | "fanfare"
+  | "soft";
+
+export type StickerPalette = {
+  from: string;
+  via: string;
+  to: string;
+  accent: string;
+  ink: string;
+  sub: string;
+};
+
+export type StickerTemplate = {
+  id: string;
+  category: StickerCategory;
+  emoji: string;
+  palette: StickerPalette;
+  animation: StickerAnimation;
+  sound: SoundKind;
+  decor: StickerDecor;
+  ar: { title: string; subtitle: string };
+  en: { title: string; subtitle: string };
+};
+
+export type StickerRenderOptions = {
+  template: StickerTemplate;
+  locale: StickerLocale;
+  text: string;
+  subtitle?: string;
+  image?: HTMLImageElement | null;
+  imageZoom?: number;
+  imageOffsetY?: number;
+  time: number;
+  duration: number;
+};

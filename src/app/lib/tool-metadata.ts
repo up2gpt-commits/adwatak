@@ -1531,6 +1531,31 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "islamic",
     schemaCategory: "Islamic",
   },
+  "whatsapp-audio-stickers": {
+    slug: "whatsapp-audio-stickers",
+    nameAr: "ملصقات واتساب بالصوت",
+    nameEn: "WhatsApp Audio Stickers",
+    nameTr: "WhatsApp Sesli Çıkartmalar",
+    nameId: "Stiker Audio WhatsApp",
+    nameFr: "Stickers Audio WhatsApp",
+    descAr:
+      "اصنع ملصق واتساب بالصوت من صورتك أو من قالب جاهز: سجّل صوتك أو أضف مؤثراً، ونزّل MP4 512×512 جاهزاً لميزة الملصقات الصوتية. مجاناً وبدون رفع ملفات.",
+    descEn:
+      "Create a WhatsApp audio sticker from your photo or a ready template: record your voice or add a sound effect, then download a 512×512 MP4 ready for the sound sticker editor. Free, with no file upload.",
+    descTr:
+      "Fotoğrafınızdan veya hazır şablondan WhatsApp sesli çıkartması oluşturun: sesinizi kaydedin veya efekt ekleyin, 512×512 MP4 indirin. Ücretsiz ve dosya yüklemeden.",
+    descId:
+      "Buat stiker audio WhatsApp dari foto atau template siap pakai: rekam suara atau tambahkan efek, lalu unduh MP4 512×512 siap untuk editor stiker suara. Gratis tanpa unggah file.",
+    descFr:
+      "Créez un sticker audio WhatsApp à partir de votre photo ou d'un modèle : enregistrez votre voix ou ajoutez un effet, puis téléchargez un MP4 512×512 prêt pour l'éditeur. Gratuit, sans envoi de fichier.",
+    categoryAr: "المولدات",
+    categoryEn: "Generators",
+    categoryTr: "Oluşturucular",
+    categoryId: "Generator",
+    categoryFr: "Générateurs",
+    categorySlug: "generators",
+    schemaCategory: "MultimediaApplication",
+  },
   "uuid-generator": {
     slug: "uuid-generator",
     nameAr: "مولّد UUID",
