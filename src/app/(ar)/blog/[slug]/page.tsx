@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { blogAlternates } from "@/lib/blog-alternates";
+import ArticleToolCta from "@/app/components/ArticleToolCta";
 
 import { extractFaqFromHtml, buildFaqSchema, buildBreadcrumbSchema, fitSerpTitle, fitMetaDescription } from "@/lib/blog-seo";
 import { withBlogExtra } from "@/lib/blog-extra";
@@ -50,16 +51,61 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: fitMetaDescription(post.excerpt),
     url: `https://adwatak.cloud/blog/${slug}`,
+    mainEntityOfPage: `https://adwatak.cloud/blog/${slug}`,
     datePublished: post.date,
     dateModified: post.date,
     inLanguage: "ar",
+    articleSection: post.category,
+    keywords: post.keywords.join(", "),
     author: { "@type": "Organization", name: "أدواتك" },
-    image: slug === "youtube-thumbnail-downloader-guide" ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/ar.jpg" : "https://adwatak.cloud/og-ar.png",
+    publisher: {
+      "@type": "Organization",
+      name: "أدواتك",
+      url: "https://adwatak.cloud",
+    },
+    image:
+      slug === "whatsapp-audio-stickers-2026"
+        ? "https://adwatak.cloud/og/whatsapp-audio-stickers.jpg"
+        : slug === "youtube-thumbnail-downloader-guide"
+          ? "https://adwatak.cloud/images/blog/youtube-thumbnail-downloader-guide/ar.jpg"
+          : "https://adwatak.cloud/og-ar.png",
   };
+  const howToJsonLd =
+    slug === "whatsapp-audio-stickers-2026"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: "طريقة عمل ملصق صوتي في واتساب",
+          description:
+            "جهّز صورة أو فيديو، أضف صوتاً، ثم استورد ملف MP4 في محرر ملصقات واتساب.",
+          inLanguage: "ar",
+          totalTime: "PT3M",
+          step: [
+            {
+              "@type": "HowToStep",
+              position: 1,
+              name: "اختر الشكل",
+              text: "ارفع مقطع فيديو أو صورة أو اختر قالباً جاهزاً من استوديو أدواتك.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 2,
+              name: "أضف الصوت",
+              text: "اختر مؤثراً صوتياً أو سجّل صوتك أو ارفع ملفاً صوتياً، ثم حدد مدة الملصق.",
+            },
+            {
+              "@type": "HowToStep",
+              position: 3,
+              name: "نزّل واستورد",
+              text: "نزّل ملف MP4 واستورده من واتساب عبر الملصقات ← إنشاء ملصق ← فيديو ← الصوت الأصلي.",
+            },
+          ],
+        }
+      : null;
 
   // Extract FAQ from article content (article body + its own FAQ block)
   const bodyHtml = withBlogExtra(post.content, slug, "ar");
@@ -69,6 +115,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const breadcrumbJsonLd = buildBreadcrumbSchema([
     { name: "الرئيسية", url: "https://adwatak.cloud" },
     { name: "المدونة", url: "https://adwatak.cloud/blog" },
+    { name: post.category, url: "https://adwatak.cloud/blog" },
     { name: post.title, url: `https://adwatak.cloud/blog/${slug}` },
   ]);
   return (
@@ -83,6 +130,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
+      {howToJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -92,6 +145,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <Link href="/" className="hover:text-blue-600">الرئيسية</Link>
         <span>›</span>
         <Link href="/blog" className="hover:text-blue-600">المدونة</Link>
+        <span>›</span>
+        <span className="text-gray-500">{post.category}</span>
         <span>›</span>
         <span className="text-gray-700">{post.title}</span>
       </div>
@@ -116,8 +171,10 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           />
         )}
 
-        <div className="prose prose-lg max-w-none text-gray-700 leading-loose" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+        <div className="article-content prose prose-lg max-w-none text-gray-700 leading-loose" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
       </article>
+
+      {slug === "whatsapp-audio-stickers-2026" && <ArticleToolCta />}
 
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
