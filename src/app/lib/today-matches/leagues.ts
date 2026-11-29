@@ -310,6 +310,28 @@
  *      concluding anything. `scripts/dump_candidates.py` does this (5 attempts, curl-based).
  *      A probe that mixes 400 and 403 for one slug also corrupts `probe_pairs.py`'s
  *      "exists" list, because only a pure-400 set is treated as non-existent.
+ *
+ * 2026-11-29: 111 competitions polled. Added `fifa.friendly.w` (16 senior women's
+ * international friendlies in the 3-day window, incl. Algeria vs Nigeria and
+ * Tunisia vs Russia), `fifa.wwcq.ply` (Women's World Cup qualifying play-offs:
+ * Chinese Taipei vs South Africa, Uzbekistan vs Papua New Guinea, Ghana vs Ecuador),
+ * `concacaf.womens.championship` (Canada vs Panama, Mexico vs Haiti) and
+ * `nor.1.promotion.relegation` (Stabaek vs Odds BK) — the Norwegian counterpart of
+ * the Swedish play-off already polled.
+ *
+ *   🔴 THE DIAGNOSTIC: `fifa.friendly.w` had been rejected on 2026-11-03 because only
+ *      2 of its 6 rows were real ("TBD Home vs TBD Away" placeholders). Re-probed, the
+ *      same slug carried **16 real fixtures and zero placeholders** — a rejection list
+ *      is a snapshot of ONE round, exactly like the stale "HTTP 400" notes. `normalise()`
+ *      in the route now also drops placeholder teams (`isPlaceholderTeam()`), so the
+ *      safety guard that made this slug risky is already in place.
+ *      Rejected from the same sweep: `sco.tennents` (19, amateur Scottish cup),
+ *      `eng.5` (11, 5th tier), `usa.ncaa.m.1` (8) / `usa.ncaa.w.1` (8) college,
+ *      `arg.3` (2, regional third tier).
+ *
+ *   ⚠️ The women's count in the coverage copy moves with these additions:
+ *      fifteen -> eighteen women's competitions (Client.tsx, ar + en slots, 2x each),
+ *      and the league count 107 -> 111 (Client.tsx 10x, tool-seo/daily.ts 5x).
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -1482,6 +1504,47 @@ export const LEAGUES: LeagueDef[] = [
       fr: "Barrages de promotion/relégation (Suède)",
     },
   },
+  {
+    slug: "fifa.friendly.w",
+    name: {
+      ar: "المباريات الدولية الودية للسيدات",
+      en: "Women's International Friendlies",
+      tr: "Kadınlar Uluslararası Hazırlık Maçları",
+      id: "Laga Uji Coba Internasional Wanita",
+      fr: "Matchs amicaux internationaux féminins",
+    },
+  },
+  {
+    slug: "fifa.wwcq.ply",
+    name: {
+      ar: "تصفيات كأس العالم للسيدات — الملحق",
+      en: "Women's World Cup Qualifying Play-offs",
+      tr: "Kadınlar Dünya Kupası Elemeleri Play-off",
+      id: "Play-off Kualifikasi Piala Dunia Wanita",
+      fr: "Barrages de qualification à la Coupe du Monde féminine",
+    },
+  },
+  {
+    slug: "concacaf.womens.championship",
+    name: {
+      ar: "كأس الكونكاكاف للسيدات",
+      en: "CONCACAF W Championship",
+      tr: "CONCACAF Kadınlar Şampiyonası",
+      id: "CONCACAF W Championship",
+      fr: "Championnat CONCACAF féminin",
+    },
+  },
+  {
+    slug: "nor.1.promotion.relegation",
+    name: {
+      ar: "ملحق الصعود والهبوط النرويجي",
+      en: "Norwegian Promotion/Relegation Play-off",
+      tr: "Norveç Yükselme/Düşme Play-off",
+      id: "Play-off Promosi/Degradasi Norwegia",
+      fr: "Barrages de promotion/rélégation (Norvège)",
+    },
+  },
+
 ];
 
 /** Fast lookup: ESPN slug → LeagueDef */
