@@ -18,6 +18,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPostBySlug(slug);
   if (!post) return { title: "المقال غير موجود" };
   const baseUrl = "https://adwatak.cloud";
+  const image =
+    slug === "whatsapp-audio-stickers-2026"
+      ? `${baseUrl}/og/whatsapp-audio-stickers.jpg`
+      : slug === "youtube-thumbnail-downloader-guide"
+        ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/ar.jpg`
+        : `${baseUrl}/og-ar.png`;
   return {
     title: { absolute: fitSerpTitle(post.title, "أدواتك") },
     description: fitMetaDescription(post.excerpt),
@@ -29,13 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       siteName: "أدواتك",
       locale: "ar_SA",
-      images: [{ url: slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/ar.jpg` : `${baseUrl}/og-ar.png`, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: image, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: fitMetaDescription(post.excerpt),
-      images: [slug === "youtube-thumbnail-downloader-guide" ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/ar.jpg` : `${baseUrl}/og-ar.png`],
+      images: [image],
     },
   };
 }
