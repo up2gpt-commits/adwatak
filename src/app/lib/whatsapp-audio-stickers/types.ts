@@ -56,6 +56,8 @@ export type StickerTemplate = {
 
 export type StickerRenderOptions = {
   template: StickerTemplate;
+  /** Optional video source: frames are drawn cover-cropped into the 512x512 sticker. */
+  video?: HTMLVideoElement | null;
   locale: StickerLocale;
   text: string;
   subtitle?: string;

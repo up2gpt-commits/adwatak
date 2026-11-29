@@ -61,6 +61,27 @@ export function createStickerCanvas(): HTMLCanvasElement {
   return canvas;
 }
 
+async function seekVideo(video: HTMLVideoElement, time: number): Promise<void> {
+  const target = Math.min(Math.max(0, time), Math.max(0, (video.duration || 1) - 0.05));
+  await new Promise<void>((resolve) => {
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      video.removeEventListener("seeked", done);
+      resolve();
+    };
+    video.addEventListener("seeked", done);
+    try {
+      video.currentTime = target;
+    } catch {
+      done();
+      return;
+    }
+    window.setTimeout(done, 500);
+  });
+}
+
 export async function exportStickerMp4(
   options: StickerRenderOptions,
   audioSamples: Float32Array,
@@ -154,6 +175,7 @@ export async function exportStickerMp4(
     for (let frame = 0; frame < totalFrames; frame++) {
       if (encoderError) throw encoderError;
       const time = frame / STICKER_FPS;
+      if (options.video) await seekVideo(options.video, time);
       drawSticker(ctx, { ...options, time, duration });
       const videoFrame = new VideoFrame(canvas, {
         timestamp: Math.round((frame * 1_000_000) / STICKER_FPS),

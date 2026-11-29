@@ -240,6 +240,7 @@ function StickerCanvas({
   locale,
   text,
   subtitle,
+  video,
   image,
   imageZoom,
   imageOffsetY,
@@ -252,6 +253,7 @@ function StickerCanvas({
   locale: StickerLocale;
   text: string;
   subtitle: string;
+  video?: HTMLVideoElement | null;
   image: HTMLImageElement | null;
   imageZoom: number;
   imageOffsetY: number;
@@ -273,11 +275,15 @@ function StickerCanvas({
       if (now - last >= 33) {
         last = now;
         const time = ((now - started) / 1000) % duration;
+        if (video && video.paused) {
+          void video.play().catch(() => undefined);
+        }
         drawSticker(ctx, {
           template,
           locale,
           text,
           subtitle,
+          video,
           image,
           imageZoom,
           imageOffsetY,
@@ -302,6 +308,7 @@ function StickerCanvas({
     subtitle,
     template,
     text,
+    video,
     whiteBorder,
   ]);
 
@@ -325,11 +332,13 @@ export default function WhatsAppAudioStickers({
   const isArabic = locale === "ar";
   const [templateId, setTemplateId] = useState(STICKER_TEMPLATES[0].id);
   const template = templateById(templateId);
-  const [mode, setMode] = useState<"template" | "image">("template");
+  const [mode, setMode] = useState<"video" | "template" | "image">("video");
   const [text, setText] = useState(template[locale].title);
   const [subtitle, setSubtitle] = useState(template[locale].subtitle);
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const [imageName, setImageName] = useState("");
+  const [video, setVideo] = useState<HTMLVideoElement | null>(null);
+  const [videoName, setVideoName] = useState("");
   const [imageZoom, setImageZoom] = useState(1);
   const [imageOffsetY, setImageOffsetY] = useState(0);
   const [imageShape, setImageShape] = useState<"square" | "rounded" | "circle">("square");
@@ -369,6 +378,7 @@ export default function WhatsAppAudioStickers({
   const recordAnalyserRef = useRef<AnalyserNode | null>(null);
   const recordLevelTimerRef = useRef<number | null>(null);
   const studioRef = useRef<HTMLDivElement>(null);
+  const videoObjectUrlRef = useRef<string | null>(null);
 
   const faqs = FAQS[locale];
   const steps = HOW_TO_STEPS[locale];
@@ -510,11 +520,48 @@ export default function WhatsAppAudioStickers({
     resetResult();
   }, [locale, resetResult, template, text]);
 
+  const chooseVideoMode = useCallback(() => {
+    setMode("video");
+    resetResult();
+  }, [resetResult]);
+
   const chooseImageMode = useCallback(() => {
     setMode("image");
     if (text === template[locale].title) setText("");
     resetResult();
   }, [locale, resetResult, template, text]);
+
+  const handleVideoFile = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const element = document.createElement("video");
+      element.muted = true;
+      element.loop = true;
+      element.playsInline = true;
+      element.preload = "auto";
+      element.crossOrigin = "anonymous";
+      element.onloadedmetadata = () => {
+        const seconds = Math.max(1, Math.min(5, Math.round(element.duration || 3)));
+        if (videoObjectUrlRef.current) URL.revokeObjectURL(videoObjectUrlRef.current);
+        videoObjectUrlRef.current = url;
+        setVideo(element);
+        setVideoName(file.name);
+        setMode("video");
+        setDuration(seconds);
+        resetResult();
+        setError("");
+      };
+      element.onerror = () => {
+        URL.revokeObjectURL(url);
+        setError(isArabic ? "الملف مش فيديو مدعوم — جرّب MP4 صغير" : "Unsupported video — try a small MP4");
+      };
+      element.src = url;
+    },
+    [isArabic, resetResult],
+  );
 
   const handleImageFile = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
@@ -686,6 +733,14 @@ export default function WhatsAppAudioStickers({
       setError(t.noImage);
       return;
     }
+    if (mode === "video" && !video) {
+      setError(
+        isArabic
+          ? "ارفع مقطع فيديو صغير الأول (لحد 5 ثواني)."
+          : "Upload a short video first (up to 5 seconds).",
+      );
+      return;
+    }
     if (mode === "template" && !text.trim()) {
       setError(t.noText);
       return;
@@ -701,6 +756,7 @@ export default function WhatsAppAudioStickers({
         text,
         subtitle: mode === "template" ? subtitle : "",
         image: mode === "image" ? image : null,
+        video: mode === "video" ? video : null,
         imageZoom,
         imageOffsetY,
         imageShape,
@@ -730,6 +786,7 @@ export default function WhatsAppAudioStickers({
     whiteBorder,
     locale,
     mode,
+    video,
     resetResult,
     subtitle,
     t.errorExport,
@@ -1029,6 +1086,7 @@ export default function WhatsAppAudioStickers({
                     <StickerCanvas
                       template={template}
                       locale={locale}
+                      video={mode === "video" ? video : null}
                       text={text}
                       subtitle={mode === "template" ? subtitle : ""}
                       image={mode === "image" ? image : null}
@@ -1105,7 +1163,18 @@ export default function WhatsAppAudioStickers({
                     👁️ {isArabic ? "معاينة الستيكر" : "Preview sticker"}
                   </a>
                 </div>
-                <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F3EEE4] p-1">
+                <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#F3EEE4] p-1">
+                  <button
+                    type="button"
+                    onClick={chooseVideoMode}
+                    className={`min-h-[42px] rounded-lg px-2 text-xs font-black transition-colors ${
+                      mode === "video"
+                        ? "bg-white text-[#083B2E] shadow-sm"
+                        : "text-[#5E6B66] hover:text-[#083B2E]"
+                    }`}
+                  >
+                    {isArabic ? "فيديو" : "Video"}
+                  </button>
                   <button
                     type="button"
                     onClick={chooseTemplateMode}
@@ -1130,7 +1199,30 @@ export default function WhatsAppAudioStickers({
                   </button>
                 </div>
 
-                {mode === "template" ? (
+                {mode === "video" ? (
+                  <div className="mt-3 space-y-2">
+                    <label className="flex min-h-[104px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#C9BFAE] bg-[#FBF7EE] px-3 py-4 text-center transition-colors hover:border-[#C89B3C]">
+                      <input
+                        type="file"
+                        accept="video/*"
+                        onChange={handleVideoFile}
+                        className="sr-only"
+                      />
+                      <span className="text-2xl" aria-hidden="true">🎬</span>
+                      <span className="mt-1 text-xs font-black text-[#083B2E]">
+                        {isArabic ? "ارفع مقطع فيديو صغير" : "Upload a short video"}
+                      </span>
+                      <span className="mt-0.5 text-[10px] font-bold text-[#6F6049]">
+                        {videoName || (isArabic ? "MP4 أو WebM — لحد 5 ثواني" : "MP4 or WebM — up to 5 seconds")}
+                      </span>
+                    </label>
+                    <p className="text-[10px] leading-5 text-[#6F6049]">
+                      {isArabic
+                        ? "هنحوّل المقطع لستيكر مربّع 512×512، وبعدها تختار الصوت من القسم اللي تحت."
+                        : "The clip becomes a 512×512 square sticker, then you pick the sound below."}
+                    </p>
+                  </div>
+                ) : mode === "template" ? (
                   <div className="mt-3 space-y-3">
                     <label className="block text-[11px] font-bold text-[#5E6B66]">
                       {t.templateLabel}

@@ -276,6 +276,16 @@ export function drawSticker(
   ctx.clearRect(0, 0, SIZE, SIZE);
   ctx.direction = locale === "ar" ? "rtl" : "ltr";
 
+  const video = options.video;
+  if (video && video.videoWidth > 0 && video.videoHeight > 0) {
+    const scale = Math.max(SIZE / video.videoWidth, SIZE / video.videoHeight);
+    const width = video.videoWidth * scale;
+    const height = video.videoHeight * scale;
+    ctx.drawImage(video, (SIZE - width) / 2, (SIZE - height) / 2, width, height);
+    ctx.restore();
+    return;
+  }
+
   const gradient = ctx.createLinearGradient(0, 0, SIZE, SIZE);
   gradient.addColorStop(0, palette.from);
   gradient.addColorStop(0.52, palette.via);
