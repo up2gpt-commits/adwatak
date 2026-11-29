@@ -36,6 +36,7 @@ import {
   supportsMp4Export,
 } from "@/app/lib/whatsapp-audio-stickers/export";
 import { drawSticker } from "@/app/lib/whatsapp-audio-stickers/render";
+import ReadyVoiceStickers from "@/app/components/ReadyVoiceStickers";
 import {
   STICKER_CATEGORIES,
   STICKER_TEMPLATES,
@@ -1836,6 +1837,8 @@ export default function WhatsAppAudioStickers({
           })}
         </div>
       </section>
+
+      <ReadyVoiceStickers locale={locale} />
 
       <section className="mt-10 space-y-4">
         <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
