@@ -5,7 +5,9 @@ export type StickerCategory =
   | "laugh"
   | "greeting"
   | "islamic"
-  | "celebrate";
+  | "celebrate"
+  | "morning"
+  | "sports";
 
 export type StickerAnimation =
   | "pop"
@@ -60,6 +62,8 @@ export type StickerRenderOptions = {
   image?: HTMLImageElement | null;
   imageZoom?: number;
   imageOffsetY?: number;
+  imageShape?: "square" | "rounded" | "circle";
+  whiteBorder?: boolean;
   time: number;
   duration: number;
 };

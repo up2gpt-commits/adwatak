@@ -234,6 +234,23 @@ function drawEmoji(
   ctx.restore();
 }
 
+function drawShapePath(
+  ctx: CanvasRenderingContext2D,
+  shape: "square" | "rounded" | "circle",
+) {
+  if (shape === "circle") {
+    ctx.beginPath();
+    ctx.arc(SIZE / 2, SIZE / 2, 244, 0, TAU);
+    return;
+  }
+  if (shape === "rounded") {
+    roundRect(ctx, 12, 12, SIZE - 24, SIZE - 24, 42);
+    return;
+  }
+  ctx.beginPath();
+  ctx.rect(0, 0, SIZE, SIZE);
+}
+
 function drawImageCover(
   ctx: CanvasRenderingContext2D,
   image: HTMLImageElement,
@@ -267,6 +284,14 @@ export function drawSticker(
   ctx.fillRect(0, 0, SIZE, SIZE);
 
   if (image) {
+    const shape = options.imageShape ?? "square";
+    if (shape !== "square") {
+      ctx.fillStyle = "#FBF7EE";
+      ctx.fillRect(0, 0, SIZE, SIZE);
+    }
+    ctx.save();
+    drawShapePath(ctx, shape);
+    ctx.clip();
     drawImageCover(ctx, image, options.imageZoom ?? 1, options.imageOffsetY ?? 0);
     const shade = ctx.createLinearGradient(0, 0, 0, SIZE);
     shade.addColorStop(0, "rgba(0,0,0,0.08)");
@@ -274,6 +299,15 @@ export function drawSticker(
     shade.addColorStop(1, "rgba(0,0,0,0.72)");
     ctx.fillStyle = shade;
     ctx.fillRect(0, 0, SIZE, SIZE);
+    ctx.restore();
+    if (options.whiteBorder) {
+      ctx.save();
+      drawShapePath(ctx, shape);
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 18;
+      ctx.stroke();
+      ctx.restore();
+    }
   } else {
     drawPattern(ctx, palette.accent, 0.06);
     drawDecorations(ctx, options);
@@ -378,12 +412,14 @@ export function drawSticker(
 
   ctx.restore();
 
-  ctx.save();
-  ctx.strokeStyle = "rgba(255,255,255,0.2)";
-  ctx.lineWidth = 4;
-  roundRect(ctx, 11, 11, SIZE - 22, SIZE - 22, 38);
-  ctx.stroke();
-  ctx.restore();
+  if (!(image && (options.imageShape ?? "square") !== "square")) {
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,255,255,0.2)";
+    ctx.lineWidth = 4;
+    roundRect(ctx, 11, 11, SIZE - 22, SIZE - 22, 38);
+    ctx.stroke();
+    ctx.restore();
+  }
 
   ctx.restore();
 }
