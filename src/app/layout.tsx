@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
-import Script from "next/script";
 import "./globals.css";
 import { Cairo } from "next/font/google";
 import StructuredData, { orgSchema, websiteSchema } from "./components/StructuredData";
@@ -113,16 +112,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           })();
         `}} />
         {/* Ezoic: consent manager first, then the header script and analytics */}
-        <Script
-          id="ezoic-cmp"
+        <script
           src="https://cmp.gatekeeperconsent.com/min.js"
-          strategy="beforeInteractive"
           data-cfasync="false"
         />
-        <Script
-          id="ezoic-cmp-2"
+        <script
           src="https://the.gatekeeperconsent.com/cmp.min.js"
-          strategy="beforeInteractive"
           data-cfasync="false"
         />
         <script async src="https://www.ezojs.com/ezoic/sa.min.js" />
