@@ -120,10 +120,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           src="https://the.gatekeeperconsent.com/cmp.min.js"
           data-cfasync="false"
         />
-        <script async src="https://www.ezojs.com/ezoic/sa.min.js" />
-        <script async src="https://ezoicanalytics.com/analytics.js" />
+        <script defer src="https://www.ezojs.com/ezoic/sa.min.js" />
+        <script defer src="https://ezoicanalytics.com/analytics.js" />
         {/* Google Analytics */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-X3SRR9PMGN"></script>
+        <script defer src="https://www.googletagmanager.com/gtag/js?id=G-X3SRR9PMGN"></script>
         <script dangerouslySetInnerHTML={{ __html: `
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
