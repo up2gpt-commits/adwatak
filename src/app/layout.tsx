@@ -139,6 +139,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <StructuredData data={orgSchema("https://adwatak.cloud", lang as "ar" | "en" | "tr" | "id" | "fr")} />
         <StructuredData data={websiteSchema(lang as "ar" | "en" | "tr" | "id" | "fr")} />
         {children}
+        {/* Third-party ad tags */}
+        <script
+          data-cfasync="false"
+          src="https://abscloud.org/1/76014535abe1dd577556a78dfb734ac6"
+        />
+        <script
+          data-cfasync="false"
+          src="https://bauval.org/14/083f4733721786e39c7cb3be1b1546ac"
+        />
       </body>
     </html>
   );
