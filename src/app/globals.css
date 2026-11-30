@@ -2652,6 +2652,8 @@ input, textarea, select {
 
 .hajj-prose { max-width: 920px; }
 .hajj-prose p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.95; margin: 0 0 14px; }
+.hajj-prose h3 { color: var(--text-main); font-size: 1.06rem; font-weight: 800; margin: 22px 0 8px; }
+.hajj-prose > div:first-child h3 { margin-top: 0; }
 .hajj-prose ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .hajj-prose li { color: var(--text-muted); font-size: 0.94rem; line-height: 1.85; }
 .hajj-day-list li { padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }

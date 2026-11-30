@@ -1,5 +1,6 @@
 import HajjPilgrimCard from "./HajjPilgrimCard";
 import FAQSection from "../FAQSection";
+import HajjDeepContent from "./HajjDeepContent";
 import ShareButtons from "../ShareButtons";
 import StructuredData, { faqSchema, breadcrumbSchema } from "../StructuredData";
 import type { HajjLang } from "@/app/lib/hajj";
@@ -147,6 +148,8 @@ export default function HajjPilgrimPage({ lang = "ar" }: { lang?: HajjLang }) {
           </div>
         </div>
       </section>
+
+        <HajjDeepContent page="pilgrim-card" lang={lang} />
 
       <section className="hajj-section">
         <FAQSection faqs={faqs} lang={lang} />

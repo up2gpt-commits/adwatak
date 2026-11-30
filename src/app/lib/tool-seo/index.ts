@@ -15,6 +15,7 @@ import { batchB } from "./batchB";
 import { batchC } from "./batchC";
 import { batchF } from "./batchF";
 import { batchG } from "./batchG";
+import { extra4 } from "./extra4";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -48,6 +49,7 @@ for (const [slug, langMap] of [
   ...Object.entries(extra),
   ...Object.entries(extra2),
   ...Object.entries(extra3),
+  ...Object.entries(extra4),
 ]) {
   REGISTRY[slug] = REGISTRY[slug] ?? {};
   for (const [lang, e] of Object.entries(langMap)) {

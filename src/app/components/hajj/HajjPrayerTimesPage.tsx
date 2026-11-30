@@ -1,4 +1,5 @@
 import FAQSection from "../FAQSection";
+import HajjDeepContent from "./HajjDeepContent";
 import ShareButtons from "../ShareButtons";
 import StructuredData, { faqSchema, breadcrumbSchema } from "../StructuredData";
 import type { HajjLang } from "@/app/lib/hajj";
@@ -183,6 +184,8 @@ export default function HajjPrayerTimesPage({ lang = "ar" }: { lang?: HajjLang }
           </div>
         </div>
       </section>
+
+        <HajjDeepContent page="prayer-times" lang={lang} />
 
       <section className="hajj-section">
         <FAQSection faqs={faqs} lang={lang} />
