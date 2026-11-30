@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
+import Script from "next/script";
 import "./globals.css";
 import { Cairo } from "next/font/google";
 import StructuredData, { orgSchema, websiteSchema } from "./components/StructuredData";
 import DynamicHtmlLang from "./components/DynamicHtmlLang";
 import FormA11y from "./components/FormA11y";
+import EzoicRouteHandler from "./components/EzoicRouteHandler";
 
 const arabic = Cairo({
   subsets: ["arabic"],
@@ -110,6 +112,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             }
           })();
         `}} />
+        {/* Ezoic: consent manager first, then the header script and analytics */}
+        <Script
+          id="ezoic-cmp"
+          src="https://cmp.gatekeeperconsent.com/min.js"
+          strategy="beforeInteractive"
+          data-cfasync="false"
+        />
+        <Script
+          id="ezoic-cmp-2"
+          src="https://the.gatekeeperconsent.com/cmp.min.js"
+          strategy="beforeInteractive"
+          data-cfasync="false"
+        />
+        <script async src="https://www.ezojs.com/ezoic/sa.min.js" />
+        <script async src="https://ezoicanalytics.com/analytics.js" />
         {/* Google Analytics */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-X3SRR9PMGN"></script>
         <script dangerouslySetInnerHTML={{ __html: `
@@ -121,6 +138,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Google AdSense — removed pending approval; re-add after AdSense approves the site */}
       </head>
       <body>
+        <EzoicRouteHandler />
         <DynamicHtmlLang />
         <FormA11y />
         <StructuredData data={orgSchema("https://adwatak.cloud", lang as "ar" | "en" | "tr" | "id" | "fr")} />
