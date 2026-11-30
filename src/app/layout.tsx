@@ -5,7 +5,6 @@ import { Cairo } from "next/font/google";
 import StructuredData, { orgSchema, websiteSchema } from "./components/StructuredData";
 import DynamicHtmlLang from "./components/DynamicHtmlLang";
 import FormA11y from "./components/FormA11y";
-import EzoicRouteHandler from "./components/EzoicRouteHandler";
 
 const arabic = Cairo({
   subsets: ["arabic"],
@@ -111,17 +110,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             }
           })();
         `}} />
-        {/* Ezoic: consent manager first, then the header script and analytics */}
-        <script
-          src="https://cmp.gatekeeperconsent.com/min.js"
-          data-cfasync="false"
-        />
-        <script
-          src="https://the.gatekeeperconsent.com/cmp.min.js"
-          data-cfasync="false"
-        />
-        <script defer src="https://www.ezojs.com/ezoic/sa.min.js" />
-        <script defer src="https://ezoicanalytics.com/analytics.js" />
+        {/* Ad integrations are intentionally disabled until AdSense or Ezoic approves the site. */}
         {/* Google Analytics */}
         <script defer src="https://www.googletagmanager.com/gtag/js?id=G-X3SRR9PMGN"></script>
         <script dangerouslySetInnerHTML={{ __html: `
@@ -133,21 +122,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Google AdSense — removed pending approval; re-add after AdSense approves the site */}
       </head>
       <body>
-        <EzoicRouteHandler />
         <DynamicHtmlLang />
         <FormA11y />
         <StructuredData data={orgSchema("https://adwatak.cloud", lang as "ar" | "en" | "tr" | "id" | "fr")} />
         <StructuredData data={websiteSchema(lang as "ar" | "en" | "tr" | "id" | "fr")} />
         {children}
-        {/* Third-party ad tags */}
-        <script
-          data-cfasync="false"
-          src="https://abscloud.org/1/76014535abe1dd577556a78dfb734ac6"
-        />
-        <script
-          data-cfasync="false"
-          src="https://bauval.org/14/083f4733721786e39c7cb3be1b1546ac"
-        />
       </body>
     </html>
   );
