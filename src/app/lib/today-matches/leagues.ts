@@ -332,6 +332,28 @@
  *   ⚠️ The women's count in the coverage copy moves with these additions:
  *      fifteen -> eighteen women's competitions (Client.tsx, ar + en slots, 2x each),
  *      and the league count 107 -> 111 (Client.tsx 10x, tool-seo/daily.ts 5x).
+ *
+ * 2026-11-30: 112 competitions polled. Added `fifa.wworldq.uefa` — the UEFA Women's
+ * World Cup qualifiers, 8 real fixtures on the ship window's D+1 tab (Slovenia vs
+ * Netherlands, Ukraine vs England, Wales vs Norway, Scotland vs Sweden, Portugal vs
+ * Iceland, Poland vs Republic of Ireland, Finland vs Italy, Switzerland vs Austria).
+ *
+ *   🔴 THE DIAGNOSTIC, 4th confirmation: the men's/women's PAIR. `fifa.worldq.uefa`
+ *      (men's UEFA World Cup qualifiers) has been polled since the first ship while
+ *      `fifa.wworldq.uefa` was invisible — same gap class as `ned.w.1` (10-31),
+ *      `aus.1` (10-22) and `fifa.world.u17` (11-08). The other WWCQ confederations
+ *      (`fifa.wworldq.caf/afc/concacaf/conmebol/ofc`) are all HTTP 400 — only the
+ *      UEFA one exists on ESPN, so this axis is now complete.
+ *
+ *   ⚠️ 2026-11-30 also confirmed the 403-burst trap again: a full-catalogue sweep run
+ *      straight after `probe_pairs` reported **0 candidates with fixtures**, and the
+ *      control slug `ksa.1` answered 403. The 403-cleared re-run of the same sweep
+ *      found `fifa.wworldq.uefa`. A 0-candidate sweep is not a result until a known-good
+ *      slug answers 200 in the same minute.
+ *
+ *   ⚠️ Copy obligation this pass: women's count eighteen -> nineteen (ar + en, 2x each),
+ *      league count 111 -> 112 (Client.tsx 10x, tool-seo/daily.ts 5x), plus one
+ *      enumeration insert per active locale.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -1522,6 +1544,16 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Kadınlar Dünya Kupası Elemeleri Play-off",
       id: "Play-off Kualifikasi Piala Dunia Wanita",
       fr: "Barrages de qualification à la Coupe du Monde féminine",
+    },
+  },
+  {
+    slug: "fifa.wworldq.uefa",
+    name: {
+      ar: "تصفيات كأس العالم للسيدات — أوروبا",
+      en: "Women's World Cup Qualifiers — UEFA",
+      tr: "Kadınlar Dünya Kupası Elemeleri — UEFA",
+      id: "Kualifikasi Piala Dunia Wanita — UEFA",
+      fr: "Éliminatoires de la Coupe du Monde féminine — UEFA",
     },
   },
   {
