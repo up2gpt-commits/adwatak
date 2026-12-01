@@ -2027,6 +2027,34 @@ export default function WhatsAppAudioStickers({
         </div>
       </section>
 
+      {isArabic && (
+        <section className="mt-6 overflow-hidden rounded-3xl border border-[#0C5A46]/15 bg-white p-5 sm:p-7">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-[560px]">
+              <p className="text-[11px] font-black uppercase tracking-wide text-[#C89B3C]">
+                دليل مرتبط
+              </p>
+              <h2 className="mt-1 text-lg font-black text-[#083B2E] sm:text-xl">
+                باقة ملصقات صوتية جاهزة للتحميل — دليل 2026
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-[#5E6B66]">
+                شرح مفصّل لمحتويات الباقة ومواصفاتها وخطوات إضافتها على أندرويد وآيفون، مع رابط
+                تنزيل مباشر للملصقات الصوتية الجاهزة.
+              </p>
+            </div>
+            <a
+              href="https://7chat.blogspot.com/2026/12/whatsapp-audio-stickers-pack.html"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#0C5A46] px-5 py-3 text-sm font-black text-white transition hover:bg-[#083B2E]"
+            >
+              اقرأ الدليل
+              <span aria-hidden="true">←</span>
+            </a>
+          </div>
+        </section>
+      )}
+
       <section className="mt-4 rounded-3xl border border-[#0C5A46]/15 bg-[#FBF7EE] p-4 text-xs leading-6 text-[#5E4A2A]">
         <p className="font-black text-[#083B2E]">
           {isArabic ? "أدوات واتساب وميديا مجانية أخرى من أدواتك" : "More free WhatsApp and media tools"}
