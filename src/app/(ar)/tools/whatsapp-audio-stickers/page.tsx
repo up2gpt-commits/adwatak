@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { generateToolSchemas } from "@/app/lib/tool-metadata";
 import StructuredData from "@/app/components/StructuredData";
 import WhatsAppStickerAdTags from "@/app/components/WhatsAppStickerAdTags";
+import WhatsAppStickerBannerAd from "@/app/components/WhatsAppStickerBannerAd";
 import Client from "./Client";
 
 const TITLE =
@@ -58,6 +59,7 @@ export default function Page() {
         <StructuredData key={i} data={schema} />
       ))}
       <Client />
+      <WhatsAppStickerBannerAd />
       <WhatsAppStickerAdTags />
     </>
   );

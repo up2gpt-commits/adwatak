@@ -30,7 +30,10 @@ export default {
       return openNextWorker.fetch(request, env, ctx);
     }
 
-    const cacheKey = new Request(new URL(request.url).toString(), { method: "GET" });
+    // Version the key by deployment so a new deploy never serves stale HTML.
+    const keyUrl = new URL(request.url);
+    keyUrl.searchParams.set("__v", (env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "0");
+    const cacheKey = new Request(keyUrl.toString(), { method: "GET" });
 
     try {
       const cached = await CACHE.match(cacheKey);
