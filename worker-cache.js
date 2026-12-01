@@ -47,14 +47,19 @@ export default {
 
     const type = res.headers.get("content-type") || "";
     if (res.status === 200 && type.includes("text/html")) {
-      const toCache = new Response(res.body, res);
-      toCache.headers.set("cache-control", `public, s-maxage=${TTL_SECONDS}`);
-      toCache.headers.delete("vary");
-      ctx.waitUntil(CACHE.put(cacheKey, toCache).catch(() => {}));
+      const body = await res.arrayBuffer();
+      const headers = new Headers(res.headers);
+      headers.set("cache-control", `public, s-maxage=${TTL_SECONDS}`);
+      headers.delete("vary");
+      headers.delete("set-cookie");
+      headers.set("x-edge-cache", "MISS");
+      const storable = new Response(body, { status: 200, statusText: res.statusText, headers });
+      ctx.waitUntil(CACHE.put(cacheKey, storable.clone()).catch(() => {}));
+      return storable;
     }
 
     const out = new Response(res.body, res);
-    out.headers.set("x-edge-cache", "MISS");
+    out.headers.set("x-edge-cache", "BYPASS");
     return out;
   },
 };
