@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEnPostBySlug, getAllEnPosts } from "@/lib/blog-en";
 import { blogAlternates } from "@/lib/blog-alternates";
+import WhatsAppStickerAdTags from "@/app/components/WhatsAppStickerAdTags";
 
 import { extractFaqFromHtml, buildFaqSchema, buildBreadcrumbSchema, fitSerpTitle, fitMetaDescription } from "@/lib/blog-seo";
 import { withBlogExtra } from "@/lib/blog-extra";
@@ -136,6 +137,8 @@ export default async function EnBlogPost({
           dangerouslySetInnerHTML={{ __html: bodyHtml }}
         />
       </article>
+
+      {slug === "whatsapp-audio-stickers-2026" && <WhatsAppStickerAdTags />}
 
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
