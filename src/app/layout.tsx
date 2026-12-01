@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cookies, headers } from "next/headers";
 import "./globals.css";
 import { Cairo } from "next/font/google";
 import StructuredData, { orgSchema, websiteSchema } from "./components/StructuredData";
@@ -75,16 +74,14 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // Server-side lang detection:
-  //   1. x-locale header (set by proxy.ts on every request — works for crawlers too)
-  //   2. lang cookie (set by proxy.ts for human visitors)
-  //   3. "ar" (safe default for Arabic-root domain)
-  const headersList = await headers();
-  const xLocale = headersList.get("x-locale") ?? undefined;
-  const cookieStore = await cookies();
-  const langCookie = cookieStore.get("lang")?.value;
-  const lang = resolveLocale(xLocale, langCookie);
-  const dir = lang === "ar" ? "rtl" : "ltr";
+  // Static shell: the Arabic root is always ar/rtl. Visitors whose browser or
+  // country prefers another language are redirected by proxy.ts to /en, /tr,
+  // /fr or /id, which have their own static layouts. Reading headers() or
+  // cookies() here forced every page to render per request, which cannot run
+  // inside the Workers CPU budget — so the shell stays fully static and all
+  // pages are prerendered at build time.
+  const lang = "ar";
+  const dir = "rtl";
 
   return (
     <html lang={lang} dir={dir} className={arabic.variable}>

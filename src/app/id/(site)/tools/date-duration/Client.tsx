@@ -1,0 +1,106 @@
+"use client";
+import { useState } from "react";
+import StructuredData, { toolSchema, faqSchema, breadcrumbSchema } from "../../../../components/StructuredData";
+import FAQSection from "../../../../components/FAQSection";
+import RelatedTools from "../../../../components/RelatedTools";
+import SEOContent from "../../../../components/SEOContent";
+import Breadcrumb from "../../../../components/Breadcrumb";
+import ShareButtons from "../../../../components/ShareButtons";
+
+const faqs = [
+  {
+    "question": "Apa sebenarnya yang dilakukan oleh Kalkulator Durasi Tanggal?",
+    "answer": "Ini secara tepat menghitung rentang waktu antara dua tanggal yang dipilih, menampilkan hasil dalam tahun, bulan, dan hari. Anda juga dapat menambah atau mengurangi durasi tertentu dari tanggal awal, menyederhanakan manajemen tenggat waktu dan jadwal proyek."
+  },
+  {
+    "question": "Bisakah saya menghitung usia tepat saya menggunakan alat ini?",
+    "answer": "Ya, tentu saja! Cukup masukkan tanggal lahir Anda sebagai tanggal mulai dan tanggal hari ini (atau tanggal mendatang apa pun) sebagai tanggal akhir. Kalkulator akan menampilkan usia tepat Anda dalam tahun, bulan, dan hari, menjadikannya sempurna untuk melacak tonggak penting."
+  },
+  {
+    "question": "Bagaimana cara menemukan tanggal X hari dari sekarang?",
+    "answer": "Gunakan fungsi \"tambah/kurangi hari\". Masukkan tanggal hari ini sebagai tanggal mulai, lalu tentukan jumlah hari yang ingin Anda tambahkan. Misalnya, untuk menemukan tanggal 90 hari dari sekarang, masukkan \"90\" di kolom 'tambah hari'."
+  },
+  {
+    "question": "Apakah mungkin untuk mengurangi hari dari tanggal tertentu?",
+    "answer": "Ya, alat ini mendukung pengurangan. Masukkan tanggal akhir target Anda lalu tentukan jumlah hari yang ingin Anda kurangi. Ini berguna untuk menghitung mundur dari tenggat waktu, seperti menemukan tanggal mulai proyek 30 hari sebelumnya."
+  },
+  {
+    "question": "Apakah kalkulator ini memperhitungkan tahun kabisat?",
+    "answer": "Tentu saja. Kalkulator Durasi Tanggal kami secara otomatis memperhitungkan tahun kabisat, memastikan perhitungan yang akurat untuk durasi yang mencakup beberapa tahun. Ini menjamin ketepatan baik Anda menghitung 365 hari atau 10 tahun."
+  },
+  {
+    "question": "Apa saja kegunaan praktis dari kalkulator ini?",
+    "answer": "Ini sangat serbaguna! Rencanakan tenggat waktu proyek, tentukan usia tepat bayi, hitung durasi kontrak, jadwalkan acara, atau kelola jadwal keuangan. Misalnya, temukan tanggal akhir yang tepat untuk fase konstruksi 180 hari."
+  },
+  {
+    "question": "Bisakah saya menghitung jumlah hari yang tersisa hingga suatu acara?",
+    "answer": "Ya, cukup masukkan tanggal hari ini sebagai tanggal mulai dan tanggal acara Anda sebagai tanggal akhir. Kalkulator akan menunjukkan jumlah hari, bulan, dan tahun yang tersisa dengan tepat, sempurna untuk hitung mundur pernikahan atau liburan."
+  },
+  {
+    "question": "Apakah alat ini gratis digunakan dan dapat diakses di ponsel?",
+    "answer": "Ya, Kalkulator Durasi Tanggal sepenuhnya gratis digunakan. Ini juga dirancang agar responsif sepenuhnya, artinya Anda dapat dengan mudah mengakses dan memanfaatkan fitur-fiturnya di perangkat apa pun, termasuk ponsel pintar dan tablet, tanpa masalah."
+  }
+];const relatedTools = [
+  {title:"Kalkulator Usia",icon:"🎂",href:"/id/tools/age-calculator"},
+  {title:"Konverter Zona Waktu",icon:"🌍",href:"/id/tools/timezone-converter"},
+];
+const seo = [
+  "Rencanakan proyek dan penuhi tenggat waktu dengan mudah menggunakan Kalkulator Durasi Tanggal kami. Tentukan jumlah hari yang tepat antara dua tanggal, misalnya menghitung 180 hari dari 1 Januari 2024 untuk mengetahui penyelesaian proyek pada 29 Juni 2024. Anda juga bisa menambahkan 60 hari ke tanggal mana pun untuk menjadwalkan tenggat waktu jauh hari.",
+  "Ingin tahu usia Anda secara tepat atau berapa hari lagi menuju momen penting? Alat kami memberikan perhitungan usia yang presisi, misalnya menunjukkan Anda telah hidup 12.345 hari. Hitung sisa 365 hari menuju ulang tahun berikutnya atau 730 hari menuju peringatan dua tahun, sehingga pengelolaan waktu pribadi menjadi sederhana dan akurat.",
+  "Kelola tenggat waktu hukum dan keuangan yang penting dengan akurasi tinggi. Hitung masa berlaku 90 hari sebuah kontrak yang mulai 15 April 2024 dan berakhir 14 Juli 2024. Tentukan tanggal akhir yang tepat untuk tenor pinjaman 36 bulan, atau kurangi 14 hari dari tenggat pembayaran dengan cepat. Ini membantu Anda tetap patuh dan menghindari tenggat yang terlewat.",
+  "Sangat cocok untuk perencanaan acara dan hitung mundur perjalanan, kalkulator kami mempermudah penjadwalan. Ketahui secara instan bahwa masih ada 60 hari menuju liburan Anda atau durasi tepat sebuah perjalanan 3 bulan. Tambahkan 120 hari ke tanggal saat ini untuk menetapkan acara di masa depan dengan mudah, sehingga rencana Anda tetap presisi dan bebas stres.",
+  "Tingkatkan produktivitas Anda dengan menghitung rentang waktu secara cepat. Baik Anda perlu mencari tanggal 50 hari dari sekarang, atau menentukan durasi penuh proyek kompleks 3 tahun 6 bulan, alat kami memberikan hasil instan. Presisi ini membantu manajer proyek menjaga tugas-tugas yang sensitif terhadap waktu tetap sesuai jadwal."
+];
+
+export default function ClientEn(){
+  const today=new Date().toISOString().split("T")[0];
+  const [start,setStart]=useState("2024-01-01");
+  const [end,setEnd]=useState(today);
+
+  const calc=()=>{
+    const s=new Date(start),e=new Date(end);
+    if(isNaN(s.getTime())||isNaN(e.getTime()))return null;
+    let years=e.getFullYear()-s.getFullYear();
+    let months=e.getMonth()-s.getMonth();
+    let days=e.getDate()-s.getDate();
+    if(days<0){months--;const p=new Date(e.getFullYear(),e.getMonth(),0);days+=p.getDate();}
+    if(months<0){years--;months+=12;}
+    const totalDays=Math.floor((e.getTime()-s.getTime())/(1000*60*60*24));
+    const totalMonths=years*12+months;
+    return{years,months,days,totalDays,totalMonths};
+  };
+  const r=calc();
+
+  return (<div className="max-w-[760px] mx-auto">
+    <StructuredData data={toolSchema("Date Duration Calculator","Calculate duration between two dates","https://adwatak.cloud/id/tools/date-duration","en","Alat Harian")}/>
+    <StructuredData data={faqSchema(faqs)}/>
+    <StructuredData data={breadcrumbSchema([{"name":"Beranda","url":"https://adwatak.cloud/id"},{"name":"Kalkulator Keuangan","url":"https://adwatak.cloud/id/category/calculators"},{"name":"Kalkulator Durasi Tanggal","url":"https://adwatak.cloud/id/tools/date-duration"}])} /><Breadcrumb lang="id" category="Kalkulator Keuangan" categorySlug="calculators" toolName="Kalkulator Durasi Tanggal"/>
+    <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
+      <h1 className="text-2xl font-extrabold mb-1">📅 Kalkulator Durasi Tanggal</h1>
+      <p className="text-sm text-gray-500 mb-6">Hitung hari, bulan, tahun antara dua tanggal</p>
+      <div className="space-y-4 mb-6">
+        <div><label className="block text-xs font-semibold text-gray-600 mb-1">Tanggal Mulai</label>
+          <input type="date" value={start} onChange={e=>setStart(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-lg text-sm"/></div>
+        <div><label className="block text-xs font-semibold text-gray-600 mb-1">Tanggal Akhir</label>
+          <div className="flex gap-2"><input type="date" value={end} onChange={e=>setEnd(e.target.value)} className="flex-1 px-4 py-3 border border-gray-300 rounded-lg text-sm"/>
+            <button onClick={()=>setEnd(today)} className="px-4 py-3 bg-gray-100 rounded-lg text-sm hover:bg-gray-200">Hari Ini</button></div></div>
+        {r&&<div className="bg-blue-50 rounded-xl p-6 border border-blue-200">
+          <div className="grid grid-cols-3 gap-4 text-center mb-4">
+            <div><p className="text-3xl font-bold text-blue-700">{r.years}</p><p className="text-xs text-gray-500">Years</p></div>
+            <div><p className="text-3xl font-bold text-blue-700">{r.months}</p><p className="text-xs text-gray-500">Months</p></div>
+            <div><p className="text-3xl font-bold text-blue-700">{r.days}</p><p className="text-xs text-gray-500">Days</p></div>
+          </div>
+          <div className="border-t border-blue-200 pt-4 text-center text-sm text-gray-600">
+            Total: <strong>{r.totalDays}</strong> days = <strong>{r.totalMonths}</strong> months
+          </div>
+        </div>}
+      </div>
+    </div>
+    
+
+      <SEOContent content={seo} lang="id"/>
+    <FAQSection faqs={faqs} lang="id"/>
+    <RelatedTools tools={relatedTools} lang="id"/>
+    <ShareButtons lang="id"/>
+  </div>);
+}

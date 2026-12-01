@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "adwatak",
+  "main": "./worker-cache.js",
+  "compatibility_date": "2026-01-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  "upload_source_maps": false,
+  "routes": [
+    { "pattern": "adwatak.cloud", "custom_domain": true },
+    { "pattern": "www.adwatak.cloud", "custom_domain": true }
+  ]
+}

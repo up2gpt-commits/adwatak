@@ -1,0 +1,60 @@
+// Edge HTML cache for Worker-rendered pages.
+// Cloudflare does not edge-cache responses produced by a Worker on a custom
+// domain, so pages are cached here with the Cache API instead.
+import openNextWorker from "./.open-next/worker.js";
+
+const CACHE = caches.default;
+const TTL_SECONDS = 3600;
+
+const BYPASS_PREFIXES = ["/api/", "/admin", "/_next/", "/s/", "/cdn-cgi/"];
+
+function isCacheable(request) {
+  if (request.method !== "GET") return false;
+  const url = new URL(request.url);
+  for (const p of BYPASS_PREFIXES) {
+    if (url.pathname.startsWith(p)) return false;
+  }
+  if (url.searchParams.has("_rsc")) return false;
+  const cookie = request.headers.get("cookie") || "";
+  if (/authjs|next-auth|session|admin/i.test(cookie)) return false;
+  const auth = request.headers.get("authorization");
+  if (auth) return false;
+  const prefetch = request.headers.get("next-router-prefetch") || request.headers.get("purpose") || "";
+  if (prefetch && prefetch !== "") return false;
+  return true;
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    if (!isCacheable(request)) {
+      return openNextWorker.fetch(request, env, ctx);
+    }
+
+    const cacheKey = new Request(new URL(request.url).toString(), { method: "GET" });
+
+    try {
+      const cached = await CACHE.match(cacheKey);
+      if (cached) {
+        const hit = new Response(cached.body, cached);
+        hit.headers.set("x-edge-cache", "HIT");
+        return hit;
+      }
+    } catch (e) {
+      // cache unavailable: fall through to origin
+    }
+
+    const res = await openNextWorker.fetch(request, env, ctx);
+
+    const type = res.headers.get("content-type") || "";
+    if (res.status === 200 && type.includes("text/html")) {
+      const toCache = new Response(res.body, res);
+      toCache.headers.set("cache-control", `public, s-maxage=${TTL_SECONDS}`);
+      toCache.headers.delete("vary");
+      ctx.waitUntil(CACHE.put(cacheKey, toCache).catch(() => {}));
+    }
+
+    const out = new Response(res.body, res);
+    out.headers.set("x-edge-cache", "MISS");
+    return out;
+  },
+};

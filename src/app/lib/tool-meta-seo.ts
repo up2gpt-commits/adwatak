@@ -106,15 +106,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
       type: "website" as const,
       images: [
         {
-          url: lang === "ar"
-            ? `https://adwatak.cloud/og/${slug}`
-            : lang === "tr"
-            ? `https://adwatak.cloud/tr/og/${slug}`
-            : lang === "id"
-            ? `https://adwatak.cloud/id/og/${slug}`
-            : lang === "fr"
-            ? `https://adwatak.cloud/fr/og/${slug}`
-            : `https://adwatak.cloud/en/og/${slug}`,
+          url: `https://adwatak.cloud/og-${lang === "tr" ? "tr" : lang === "id" ? "id" : lang === "ar" ? "ar" : "en"}.png`,
           width: 1200,
           height: 630,
           alt: name,
@@ -126,13 +118,7 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
       title,
       description: clipWords(metaDesc, 200, true),
       images: [
-        lang === "ar"
-          ? `https://adwatak.cloud/og/${slug}`
-          : lang === "tr"
-          ? `https://adwatak.cloud/tr/og/${slug}`
-          : lang === "id"
-          ? `https://adwatak.cloud/id/og/${slug}`
-          : `https://adwatak.cloud/en/og/${slug}`,
+        `https://adwatak.cloud/og-${lang === "tr" ? "tr" : lang === "id" ? "id" : lang === "ar" ? "ar" : "en"}.png`,
       ],
     },
   };
