@@ -354,6 +354,30 @@
  *   ⚠️ Copy obligation this pass: women's count eighteen -> nineteen (ar + en, 2x each),
  *      league count 111 -> 112 (Client.tsx 10x, tool-seo/daily.ts 5x), plus one
  *      enumeration insert per active locale.
+ *
+ * 2026-12-01: 116 competitions polled (was 112). Seventh saturated 3-day whole-catalogue
+ * sweep (2 candidates, both standing usa.ncaa.* rejects), `probe_noncup 21` found nothing
+ * new, `probe_pairs 12` returned 0 fixtures for all 93 constructed slugs. The finds came
+ * from the CUP probe (`probe_cups 12`) and a valid re-run of `probe_idle 31`:
+ *
+ *   • `ned.w.knvb_cup` (8 in-window) — the Dutch women's cup. A cup of a league we already
+ *     poll (`ned.w.1`) is never low value (the `por.taca.portugal` rule); the rows are
+ *     PSV/Ajax/Feyenoord/Twente/AZ ties, not an amateur-only round like `sco.tennents`.
+ *   • `ita.super_cup` (1: Internazionale vs Lazio, Dec 22) — single-match competition,
+ *     exactly the `arg.supercopa` precedent (added with one fixture at D+9).
+ *   • `fifa.intercontinental_cup` (3 rows, 2 of them TBD) — FIFA men's club competition:
+ *     Palmeiras vs Toluca, then Mamelodi Sundowns and PSG in the later rounds. The global
+ *     `isPlaceholderTeam()` guard drops the TBD rows, so no fake fixtures reach the UI.
+ *   • `fifa.w.champions_cup` (1: AS FAR vs Naegohyang) — FIFA women's club competition
+ *     with a Moroccan club (الجيش الملكي), i.e. Arab content on a women's axis.
+ *
+ *   ⚠️ The first `probe_idle 31` run reported 0 fixtures for ALL 49 slugs — including
+ *      competitions the cup probe had found real fixtures for two minutes earlier. That
+ *      whole run was void: ESPN had started answering 403 (the documented burst trap).
+ *      `probe_idle.py` returns on the first HTTPError without retrying and does not flag a
+ *      non-400 error set, so a burst is indistinguishable from "all idle". Re-ran after the
+ *      burst cleared: 8 / 3 / 1 / 1. **Always curl a control slug before trusting a
+ *      wide-window probe too, not just the catalogue sweep.**
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -1574,6 +1598,46 @@ export const LEAGUES: LeagueDef[] = [
       tr: "Norveç Yükselme/Düşme Play-off",
       id: "Play-off Promosi/Degradasi Norwegia",
       fr: "Barrages de promotion/rélégation (Norvège)",
+    },
+  },
+  {
+    slug: "ita.super_cup",
+    name: {
+      ar: "كأس السوبر الإيطالي",
+      en: "Supercoppa Italiana",
+      tr: "İtalya Süper Kupası",
+      id: "Piala Super Italia",
+      fr: "Supercoupe d'Italie",
+    },
+  },
+  {
+    slug: "ned.w.knvb_cup",
+    name: {
+      ar: "كأس هولندا للسيدات",
+      en: "KNVB Cup (Netherlands Women)",
+      tr: "KNVB Kupası (Hollanda Kadınlar)",
+      id: "Piala KNVB (Sepak Bola Wanita Belanda)",
+      fr: "Coupe KNVB (Pays-Bas féminine)",
+    },
+  },
+  {
+    slug: "fifa.intercontinental_cup",
+    name: {
+      ar: "كأس إنتركونتيننتال للأندية (فيفا)",
+      en: "FIFA Intercontinental Cup",
+      tr: "FIFA Kıtalararası Kulüp Kupası",
+      id: "Piala Interkontinental FIFA",
+      fr: "Coupe Intercontinentale de la FIFA",
+    },
+  },
+  {
+    slug: "fifa.w.champions_cup",
+    name: {
+      ar: "كأس أبطال الأندية للسيدات (فيفا)",
+      en: "FIFA Women's Champions Cup",
+      tr: "FIFA Kadınlar Şampiyonlar Kupası",
+      id: "Piala Juara Wanita FIFA",
+      fr: "Coupe des Champions Féminine de la FIFA",
     },
   },
 
