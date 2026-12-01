@@ -4,7 +4,7 @@
 import openNextWorker from "./.open-next/worker.js";
 
 const CACHE = caches.default;
-const TTL_SECONDS = 3600;
+const TTL_SECONDS = 86400;
 
 const BYPASS_PREFIXES = ["/api/", "/admin", "/_next/", "/s/", "/cdn-cgi/"];
 
