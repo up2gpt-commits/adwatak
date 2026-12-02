@@ -38,6 +38,7 @@ import {
 import { exportStickerWebp } from "@/app/lib/whatsapp-audio-stickers/webp";
 import { drawSticker } from "@/app/lib/whatsapp-audio-stickers/render";
 import ReadyVoiceStickers from "@/app/components/ReadyVoiceStickers";
+import WhatsAppStickerStudioV2 from "@/app/components/WhatsAppStickerStudioV2";
 import {
   STICKER_CATEGORIES,
   STICKER_TEMPLATES,
@@ -1144,20 +1145,25 @@ export default function WhatsAppAudioStickers({
             <p className="mt-1 text-sm text-[#5E6B66]">{t.studioSubtitle}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={tryExample}
-              className="min-h-[38px] rounded-full border border-[#C89B3C]/45 bg-[#FBF7EE] px-3 text-[10px] font-black text-[#8A5A12] transition-colors hover:border-[#C89B3C]"
-            >
-              ✨ {isArabic ? "جرّب مثالاً جاهزاً" : "Try a ready example"}
-            </button>
+            {!isArabic && (
+              <button
+                type="button"
+                onClick={tryExample}
+                className="min-h-[38px] rounded-full border border-[#C89B3C]/45 bg-[#FBF7EE] px-3 text-[10px] font-black text-[#8A5A12] transition-colors hover:border-[#C89B3C]"
+              >
+                ✨ {isArabic ? "جرّب مثالاً جاهزاً" : "Try a ready example"}
+              </button>
+            )}
             <span className="rounded-full bg-[#0C5A46]/[0.06] px-3 py-1 text-[10px] font-bold text-[#0C5A46]">
               🔒 {isArabic ? "معالجة محلية بالكامل" : "100% local processing"}
             </span>
           </div>
         </div>
 
-        <div className="rounded-[30px] border border-[#0C5A46]/12 bg-white p-4 shadow-[0_18px_50px_rgba(8,59,46,0.08)] sm:p-6">
+        {isArabic ? (
+          <WhatsAppStickerStudioV2 />
+        ) : (
+          <div className="rounded-[30px] border border-[#0C5A46]/12 bg-white p-4 shadow-[0_18px_50px_rgba(8,59,46,0.08)] sm:p-6">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
             <div
               id="studio-preview"
@@ -1954,6 +1960,8 @@ export default function WhatsAppAudioStickers({
             <p className="mt-2 text-[10px] text-[#7A6850]">{t.qrNote}</p>
           </div>
         </div>
+        )}
+
       </div>
 
       <ReadyVoiceStickers locale={locale} />
