@@ -1126,14 +1126,29 @@ export default function WhatsAppAudioStickers({
         </p>
       </header>
 
-      <div className="mt-5 rounded-2xl border border-[#C89B3C]/25 bg-[#FBF7EE] px-4 py-3 text-start text-xs leading-6 text-[#5E4A2A]">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <a
+          href="#studio"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0C5A46] px-5 text-xs font-black text-white shadow-sm transition-colors hover:bg-[#0A4A3A]"
+        >
+          🛠️ {isArabic ? "جرّب الأداة الآن" : "Open the studio"}
+        </a>
+        <a
+          href="#ready-stickers"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#C89B3C]/50 bg-[#FBF7EE] px-5 text-xs font-black text-[#8A5A12] transition-colors hover:border-[#C89B3C] hover:bg-[#F7EFD9]"
+        >
+          🎙️ {isArabic ? "شوف الستيكرات الجاهزة" : "Browse ready stickers"}
+        </a>
+      </div>
+
+      <div className="mt-4 rounded-2xl border border-[#C89B3C]/25 bg-[#FBF7EE] px-4 py-3 text-start text-xs leading-6 text-[#5E4A2A]">
         <span className="font-black text-[#8A5A12]">
           {isArabic ? "تنبيه مهم: " : "Good to know: "}
         </span>
         {t.compatibility}
       </div>
 
-      <div ref={studioRef} className="mt-6 scroll-mt-24">
+      <div id="studio" ref={studioRef} className="mt-6 scroll-mt-24">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="text-[10px] font-black tracking-[0.12em] text-[#C89B3C]">

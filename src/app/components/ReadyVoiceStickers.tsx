@@ -54,7 +54,7 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
   };
 
   return (
-    <section className="mt-10" aria-labelledby="ready-stickers-title">
+    <section id="ready-stickers" className="mt-10 scroll-mt-24" aria-labelledby="ready-stickers-title">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-[10px] font-black tracking-[0.12em] text-[#C89B3C]">{t.badge}</p>
