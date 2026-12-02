@@ -35,6 +35,7 @@ import {
   exportStickerMp4,
   supportsMp4Export,
 } from "@/app/lib/whatsapp-audio-stickers/export";
+import { exportStickerWebp } from "@/app/lib/whatsapp-audio-stickers/webp";
 import { drawSticker } from "@/app/lib/whatsapp-audio-stickers/render";
 import ReadyVoiceStickers from "@/app/components/ReadyVoiceStickers";
 import {
@@ -891,6 +892,59 @@ export default function WhatsAppAudioStickers({
       setError(t.errorExport);
     }
   }, [t.errorExport]);
+
+  const handleExportWebp = useCallback(async () => {
+    if (isExporting) return;
+    setIsExporting(true);
+    setProgress(0);
+    setError("");
+    try {
+      // The real WhatsApp sticker: animated WebP (512px, ≤500 KB) + its WAV.
+      const options = {
+        template,
+        locale,
+        text,
+        subtitle: mode === "template" ? subtitle : "",
+        image: mode === "image" ? image : null,
+        video: mode === "video" ? video : null,
+        imageZoom,
+        imageOffsetY,
+        imageShape,
+        whiteBorder,
+        time: 0,
+        duration,
+      };
+      const webp = await exportStickerWebp(options, setProgress);
+      const stamp = Date.now();
+      downloadBlob(webp, `adwatak-sticker-${stamp}.webp`);
+      const wav = samplesToWav(
+        trimOrPad(currentSamples(), Math.min(10, duration), 48000),
+        48000,
+      );
+      window.setTimeout(() => downloadBlob(wav, `adwatak-sticker-audio-${stamp}.wav`), 700);
+      setProgress(1);
+    } catch {
+      setError(t.errorExport);
+    } finally {
+      setIsExporting(false);
+    }
+  }, [
+    currentSamples,
+    duration,
+    image,
+    imageOffsetY,
+    imageShape,
+    imageZoom,
+    isExporting,
+    locale,
+    mode,
+    subtitle,
+    t.errorExport,
+    template,
+    text,
+    video,
+    whiteBorder,
+  ]);
 
   const handleDownloadWav = useCallback(() => {
     try {
@@ -1870,6 +1924,13 @@ export default function WhatsAppAudioStickers({
                     className="min-h-[38px] rounded-lg border border-[#D9D0BE] bg-[#FBF7EE] px-3 text-[10px] font-bold text-[#083B2E]"
                   >
                     🖼️ {t.downloadPng}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportWebp}
+                    className="min-h-[38px] rounded-lg border border-[#0C5A46] bg-[#0C5A46] px-3 text-[10px] font-bold text-white"
+                  >
+                    🌐 {isArabic ? "ستيكر WebP لواتساب" : "WhatsApp WebP sticker"}
                   </button>
                   <button
                     type="button"

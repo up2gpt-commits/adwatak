@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { blogAlternates } from "@/lib/blog-alternates";
 import ArticleToolCta from "@/app/components/ArticleToolCta";
-import WhatsAppStickerAdTags from "@/app/components/WhatsAppStickerAdTags";
 
 import { extractFaqFromHtml, buildFaqSchema, buildBreadcrumbSchema, fitSerpTitle, fitMetaDescription } from "@/lib/blog-seo";
 import { withBlogExtra } from "@/lib/blog-extra";
@@ -182,7 +181,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       </article>
 
       {slug === "whatsapp-audio-stickers-2026" && <ArticleToolCta />}
-      {slug === "whatsapp-audio-stickers-2026" && <WhatsAppStickerAdTags />}
 
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
