@@ -66,13 +66,13 @@ const UI = {
     badge: "جديد · واتساب 2026",
     title: "صانع ملصقات واتساب بالصوت — أنشئ وحمّل ستيكرات صوتية مجاناً",
     subtitle:
-      "حوّل صورك أو مقاطع الفيديو القصيرة إلى ملصقات واتساب صوتية (Sound Stickers) بالمواصفات الرسمية (512×512)، أو اختر من معرض الستيكرات الجاهزة. المعالجة تتم بالكامل داخل متصفحك بخصوصية تامة ودون رفع أي ملفات.",
+      "حوّل مقاطع الفيديو القصيرة إلى ملصقات واتساب صوتية (Sound Stickers) بملف WebP متحرك 512×512 وصوت WAV منفصل، أو اختر من معرض الستيكرات الجاهزة. المعالجة تتم بالكامل داخل متصفحك بخصوصية تامة ودون رفع أي ملفات.",
     compatibility:
-      "تنبيه مهم: بدأ واتساب طرح ميزة الملصقات الصوتية تدريجياً منذ نوفمبر 2026 على النسخ التجريبية وبعض الحسابات. هذه الأداة تجهّز لك ملف الملصق بالمواصفات الرسمية (MP4 512×512) ليكون جاهزاً للاستيراد فوراً، كما توفر لك خيار تنزيل الصورة والصوت منفصلين.",
+      "تنبيه مهم: بدأ واتساب طرح ميزة الملصقات الصوتية تدريجياً منذ نوفمبر 2026 على النسخ التجريبية وبعض الحسابات. هذه الأداة تجهّز لك ملف ملصق WebP متحرك 512×512 أقل من 500 كيلوبايت مع ملف صوت WAV منفصل، ليكون جاهزاً للاستيراد فوراً.",
     compatibilityShort: "الميزة قيد الوصول التدريجي — اقرأ خطوات الاستيراد قبل البدء.",
     studioBadge: "استوديو الإنشاء",
     studioTitle: "استوديو إنشاء ملصق واتساب صوتي",
-    studioSubtitle: "اختر الشكل، أضف الصوت، ثم نزّل ملفاً جاهزاً.",
+    studioSubtitle: "ارفع فيديو، حدّد الجزء حتى 10 ثوانٍ، ثم نزّل الاستيكر والصوت.",
     previewLabel: "معاينة حية",
     previewHint: "هكذا يظهر داخل المحادثة",
     listen: "اسمع الصوت",
@@ -1067,7 +1067,7 @@ export default function WhatsAppAudioStickers({
     inLanguage: locale,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description: isArabic
-      ? "صانع ومعرض ملصقات واتساب بالصوت: ارفع صورة أو اختار قالباً، سجّل صوتك، ونزّل MP4 512×512 جاهزاً لميزة الملصقات الصوتية."
+      ? "صانع ومعرض ملصقات واتساب بالصوت: ارفع مقطع فيديو قصيراً، اقصصه حتى 10 ثوانٍ، ونزّل ملصق WebP متحرك 512×512 أقل من 500 كيلوبايت مع ملف صوت WAV منفصل."
       : "Create and browse WhatsApp audio stickers: upload a photo or pick a template, record your voice, and download a 512×512 MP4 ready for sound stickers.",
   };
   const howTo = howToSchema(
@@ -1075,7 +1075,7 @@ export default function WhatsAppAudioStickers({
       ? "طريقة عمل ملصق صوتي في واتساب أونلاين"
       : "How to make a WhatsApp audio sticker online",
     isArabic
-      ? "ارفع صورة أو اختر قالباً، أضف صوتك أو مؤثراً، ثم نزّل MP4 512×512 واستورده في محرر ملصقات واتساب."
+      ? "ارفع مقطع فيديو، اقصص الجزء المطلوب حتى 10 ثوانٍ، ثم نزّل WebP متحرك 512×512 وصوت WAV واستوردهما في محرر ملصقات واتساب."
       : "Upload a photo or pick a template, add your voice or a sound effect, then download a 512×512 MP4 and import it in WhatsApp's sticker editor.",
     steps.map((step) => ({ name: step.title, text: step.text })),
     "PT3M",
@@ -2005,7 +2005,7 @@ export default function WhatsAppAudioStickers({
           </p>
           <p className="mt-2 text-sm leading-8 text-[#5E6B66]">
             {isArabic
-              ? "تجمع أداة «أدواتك» بين ميزتين في مكان واحد: معرض ستيكرات صوتية جاهزة يمكنك معاينتها وسماع صوتها وتحميلها أو التعديل على نصها فوراً، واستوديو صنع ملصق صوتي مخصص يتيح لك رفع صورتك أو فيديو قصير أو اختيار قالب جاهز، وتسجيل صوتك مباشرة أو اختيار مؤثر صوتي، ثم تصدير ملف MP4 بمقاس 512×512 بكسل متوافق تماماً مع محرر ملصقات واتساب."
+              ? "تجمع أداة «أدواتك» بين ميزتين في مكان واحد: معرض ستيكرات صوتية جاهزة يمكنك معاينتها وسماع صوتها وتحميلها أو التعديل على نصها فوراً، واستوديو يصنع ملصقاً صوتياً مخصصاً من مقطع فيديو: ارفع الفيديو، واقصص الجزء المطلوب حتى 10 ثوانٍ، ثم نزّل ملف WebP متحرك 512×512 أقل من 500 كيلوبايت مع ملف صوت WAV منفصل لنفس اللقطة."
               : "This tool combines two things: a gallery of ready sound stickers you can preview, hear, download, or edit instantly, and a studio that turns your photo or a ready template into a custom 512×512 MP4 compatible with WhatsApp's sticker editor."}
           </p>
         </div>
@@ -2054,7 +2054,7 @@ export default function WhatsAppAudioStickers({
           </div>
           <p className="mt-3 text-xs leading-6 text-[#6F6049]">
             {isArabic
-              ? "الأداة تصدّر MP4 مباشرة من المتصفح. لو المتصفح لا يدعم WebCodecs، استخدم بديل PNG + WAV من الاستوديو. ولتجهيز صورة بمقاس 512×512 استخدم أداة تغيير مقاس الصور، ولو محتاج خلفية شفافة جرّب إزالة خلفية الصورة."
+              ? "الأداة تصدّر WebP متحركاً وWAV مباشرة من المتصفح بدون رفع أي ملف. لو متصفحك لا يدعم إنشاء WebP، جرّب Chrome أو Edge أو Firefox. ولو محتاج تزيل الصمت من مقطع أطول قبل القص، استخدم أداة إزالة الصمت من الفيديو."
               : "The tool exports MP4 directly from your browser. If your browser does not support WebCodecs, use the PNG + WAV fallback in the studio. To prepare a 512×512 image, use the image resizer; for a transparent background, try the background remover."}
           </p>
         </div>
@@ -2135,13 +2135,9 @@ export default function WhatsAppAudioStickers({
               <a href="/tools/whatsapp-link" className="font-bold text-[#0C5A46] underline underline-offset-4">
                 مولد رابط واتساب المباشر
               </a>{" "}
-              لإنشاء روابط دردشة جاهزة، أو عدّل صورتك عبر{" "}
-              <a href="/tools/image-resizer" className="font-bold text-[#0C5A46] underline underline-offset-4">
-                أداة تغيير مقاس الصور
-              </a>{" "}
-              أو{" "}
-              <a href="/tools/background-remover" className="font-bold text-[#0C5A46] underline underline-offset-4">
-                إزالة خلفية الصورة
+              لإنشاء روابط دردشة جاهزة، أو أزل الصمت من مقطع فيديو أطول عبر{" "}
+              <a href="/tools/video-silence-remover" className="font-bold text-[#0C5A46] underline underline-offset-4">
+                مزيل الصمت من الفيديو
               </a>
               ، أو نظّف مقطعاً صوتياً من الصمت باستخدام{" "}
               <a href="/tools/silence-remover" className="font-bold text-[#0C5A46] underline underline-offset-4">
@@ -2182,13 +2178,15 @@ export default function WhatsAppAudioStickers({
         </div>
       )}
 
-      <a
-        href="#studio-preview"
-        aria-label={isArabic ? "معاينة الملصق" : "Preview the sticker"}
-        className="fixed bottom-4 right-4 z-40 flex h-12 items-center gap-1.5 rounded-full border border-[#C89B3C]/40 bg-[#0C5A46] px-4 text-xs font-black text-white shadow-xl shadow-[#0C5A46]/25 lg:hidden"
-      >
-        👁️ {isArabic ? "معاينة" : "Preview"}
-      </a>
+      {!isArabic && (
+        <a
+          href="#studio-preview"
+          aria-label="Preview the sticker"
+          className="fixed bottom-4 right-4 z-40 flex h-12 items-center gap-1.5 rounded-full border border-[#C89B3C]/40 bg-[#0C5A46] px-4 text-xs font-black text-white shadow-xl shadow-[#0C5A46]/25 lg:hidden"
+        >
+          👁️ Preview
+        </a>
+      )}
 
     </div>
   );
