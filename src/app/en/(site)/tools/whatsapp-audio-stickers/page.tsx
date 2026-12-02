@@ -9,7 +9,7 @@ const TITLE =
 const DESCRIPTION =
   "Create WhatsApp audio stickers from short videos for free: animated 512×512 WebP under 500 KB plus a separate WAV audio clip, all in your browser.";
 const URL = "https://adwatak.cloud/en/tools/whatsapp-audio-stickers";
-const IMAGE = "https://adwatak.cloud/en/og/whatsapp-audio-stickers";
+const IMAGE = "https://adwatak.cloud/og/whatsapp-audio-stickers.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

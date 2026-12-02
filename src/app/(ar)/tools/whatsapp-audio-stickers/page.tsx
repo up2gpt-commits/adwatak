@@ -13,7 +13,7 @@ const OG_TITLE =
 const OG_DESCRIPTION =
   "أداة مجانية تعمل داخل المتصفح لتحويل الفيديو إلى ملصق واتساب WebP 512×512 أقل من 500 كيلوبايت مع فصل الصوت WAV ومعرض ستيكرات جاهزة.";
 const URL = "https://adwatak.cloud/tools/whatsapp-audio-stickers";
-const IMAGE = "https://adwatak.cloud/og/whatsapp-audio-stickers";
+const IMAGE = "https://adwatak.cloud/og/whatsapp-audio-stickers.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
