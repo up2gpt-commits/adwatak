@@ -24,8 +24,27 @@ then `/en`), ~90 tools, ~330 sitemap URLs. Brand name in copy is **«أدوات�
    retired. **Change the two together:** `detectFromAcceptLanguage` matches against `LOCALES`, and `detectFromGeo`
    reads `COUNTRY_LOCALE` — leaving either stale can still emit a retired code. That exact mismatch is why a
    Turkish visitor kept landing on `/tr` after retirement.
-2. **Deploy only with `python3 scripts/vdeploy.py`** (build + prod deploy from the working tree). `git push` is broken (401).
-   Use `python3 scripts/vdeploy.py --skip-build` only if `npx next build` already succeeded in this same session.
+2. **Deploy only to Cloudflare Workers** — the site runs on the worker `adwatak` via the OpenNext adapter
+   (`server: cloudflare` on the live domain). `git push` is broken (401), and the Vercel path is **legacy**.
+
+   ```bash
+   cd /home/ops123/adwatak
+   npx tsc --noEmit
+   npx next build                      # or let the adapter build it (it runs next build itself)
+   npx opennextjs-cloudflare build     # → "Worker saved in .open-next/worker.js"
+   npx wrangler deploy --config wrangler.prod.jsonc
+   ```
+
+   - `wrangler.prod.jsonc` is the **production** config: `main` = `./worker-cache.js` (the Cache-API HTML
+     wrapper), custom-domain routes for `adwatak.cloud` + `www`, `version_metadata` binding, source maps off.
+   - `wrangler.jsonc` (default) points at `.open-next/worker.js` and carries **no** custom-domain route.
+     Deploying with it silently drops the edge-cache wrapper.
+   - `npm run deploy:cf` = `opennextjs-cloudflare build && opennextjs-cloudflare deploy` → uses the default
+     config, so it ships the **unwrapped** worker. Use it only for a `*.workers.dev` preview, not production.
+   - Adapter deploy alone dies with `Could not find compiled Open Next config` when `.open-next/` is missing:
+     always `build && deploy`.
+   - Legacy fallback (only if Cloudflare itself is down): `python3 scripts/vdeploy.py` → Vercel.
+     `--skip-build` only if `npx next build` already succeeded in the same session.
 
 ## Required workflow for ANY change
 
@@ -35,10 +54,37 @@ git add -A && git commit -m "backup: <what>"      # restore point BEFORE any edi
 npx tsc --noEmit                                   # type gate
 npx next build                                     # build gate (dev server is NOT proof)
 git add -A && git commit -m "<change>"
-python3 scripts/vdeploy.py                          # publish
+npx opennextjs-cloudflare build && npx wrangler deploy --config wrangler.prod.jsonc   # publish
 curl -sL https://adwatak.cloud/<url> | ...          # verify on the LIVE domain
 ```
-Never report a fix as done without a live `curl` that proves it. Never claim a deploy succeeded without the Vercel output line.
+Never report a fix as done without a live `curl` that proves it. Never claim a deploy succeeded without the
+wrangler output line (`Uploaded adwatak` / `Deployed adwatak triggers`).
+
+Verify which worker is actually live, not just that HTML came back:
+
+```bash
+curl -s -D - -o /dev/null https://adwatak.cloud/tools | grep -i 'x-opennext\|x-edge-cache'
+# x-opennext: 1            → the OpenNext worker is serving
+# x-edge-cache: HIT|BYPASS → worker-cache.js is deployed (production config)
+# no x-edge-cache          → you deployed with wrangler.jsonc: the cache wrapper is missing
+```
+
+`HEAD` requests answer `503` on this zone; always probe with `GET`.
+
+## Hosting, caching and the "sometimes 503" behaviour
+
+- Live host: Cloudflare Workers, worker `adwatak`, custom domains `adwatak.cloud` + `www.adwatak.cloud`
+  (routes live in `wrangler.prod.jsonc`). Vercel still exists as a legacy fallback only.
+- Free-plan Workers allow ~10 ms CPU per request. A cold, uncached HTML render exceeds it and the visitor
+  gets a bare `503` — measured 2026-12-02 as roughly 1 failure in 6 requests, including `/` and `/en`.
+  That is **the platform ceiling, not a code bug**: re-request a failing URL serially before calling a page broken.
+- Fix path is the edge-cache wrapper (`worker-cache.js`): Cache API storage, `TTL_SECONDS = 86400`, keyed by
+  `CF_VERSION_METADATA.id` so a new deploy starts from an empty cache. It only takes effect when deployed
+  with `wrangler.prod.jsonc`.
+- HTML `cache-control` is a long `s-maxage`, but a Worker response on a custom domain is **not** edge-cached
+  by Cloudflare's HTTP cache — hence the Cache API wrapper. Cache Rules cannot fix Worker HTML here.
+- A new deploy does not change visitor-visible HTML until the versioned cache is refilled; prewarm with serial
+  requests after deploying (one prewarm at a time — overlapping runs produce their own `503`s).
 
 ## Measuring — crawl the live site, never guess from source
 
@@ -66,5 +112,6 @@ Rules learned the hard way:
 
 ## Skills
 
-Load `seo-audit-repair` (the full SEO/AdSense repair playbook + scripts) and `adwatak-tools` (site structure, deployment,
-content pipelines) before starting. They encode the exact commands and the pitfalls that already cost hours.
+Load `seo-audit-repair` (the full SEO/AdSense repair playbook + scripts), `adwatak-tools` (site structure, deployment,
+content pipelines) and `nextjs-cloudflare-workers-migration` (Workers limits, the edge-cache wrapper, the 503 triage)
+before starting. They encode the exact commands and the pitfalls that already cost hours.
