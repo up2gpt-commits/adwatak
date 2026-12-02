@@ -68,7 +68,7 @@ const UI = {
     subtitle:
       "حوّل مقاطع الفيديو القصيرة إلى ملصقات واتساب صوتية (Sound Stickers) بملف WebP متحرك 512×512 وصوت WAV منفصل، أو اختر من معرض الستيكرات الجاهزة. المعالجة تتم بالكامل داخل متصفحك بخصوصية تامة ودون رفع أي ملفات.",
     compatibility:
-      "تنبيه مهم: بدأ واتساب طرح ميزة الملصقات الصوتية تدريجياً منذ نوفمبر 2026 على النسخ التجريبية وبعض الحسابات. هذه الأداة تجهّز لك ملف ملصق WebP متحرك 512×512 أقل من 500 كيلوبايت مع ملف صوت WAV منفصل، ليكون جاهزاً للاستيراد فوراً.",
+      "بدأ واتساب طرح ميزة الملصقات الصوتية تدريجياً منذ نوفمبر 2026 على النسخ التجريبية وبعض الحسابات. هذه الأداة تجهّز لك ملف ملصق WebP متحرك 512×512 أقل من 500 كيلوبايت مع ملف صوت WAV منفصل، ليكون جاهزاً للاستيراد فوراً.",
     compatibilityShort: "الميزة قيد الوصول التدريجي — اقرأ خطوات الاستيراد قبل البدء.",
     studioBadge: "استوديو الإنشاء",
     studioTitle: "استوديو إنشاء ملصق واتساب صوتي",
@@ -98,21 +98,21 @@ const UI = {
     stopRecord: "إيقاف التسجيل",
     uploadAudio: "ارفع ملف صوت",
     customAudio: "صوتك المخصص",
-    recordingHint: "سجّل حتى 5 ثوانٍ — اضغط «إيقاف» عند الانتهاء.",
+    recordingHint: "سجّل حتى 10 ثوانٍ — اضغط «إيقاف» عند الانتهاء.",
     duration: "مدة الملصق",
     seconds: "ثوانٍ",
-    create: "إنشاء ملصق MP4",
+    create: "إنشاء ملصق WebP",
     creating: "جارٍ تجهيز الملصق…",
     resultTitle: "ملصقك جاهز",
-    resultHint: "نزّل الملف، ثم استورده من واتساب ← الملصقات ← إنشاء ملصق ← اختر فيديو.",
-    download: "تحميل MP4",
+    resultHint: "نزّل ملف WebP والصوت WAV، ثم أضف WebP إلى ملصقات واتساب وأرسل WAV معه.",
+    download: "تحميل WebP",
     share: "مشاركة",
     again: "تعديل مرة أخرى",
     fallback: "بديل إذا لم تكن الميزة متاحة بعد",
-    downloadPng: "تحميل صورة PNG",
+    downloadPng: "تحميل الاستيكر WebP",
     downloadWav: "تحميل الصوت WAV",
     unsupported:
-      "هذا المتصفح لا يدعم تصدير MP4. استخدم Chrome أو Edge على أندرويد/الحاسوب، أو نزّل صورة PNG + صوت WAV واستخدمهما في محرر واتساب.",
+      "هذا المتصفح لا يدعم إنشاء WebP. استخدم Chrome أو Edge أو Firefox، أو نزّل ملف WAV للصوت بشكل منفصل.",
     galleryBadge: "معرض الستيكرات",
     galleryTitle: "معرض ستيكرات واتساب الصوتية الجاهزة",
     gallerySubtitle:
@@ -124,7 +124,7 @@ const UI = {
     errorAudio: "مش قدرنا نقرأ الملف الصوتي. جرّب ملف تاني.",
     errorRecord: "مش قدرنا نوصل للميكروفون. اسمح بالوصول من إعدادات المتصفح.",
     errorImage: "مش قدرنا نقرأ الصورة. جرّب صورة تانية.",
-    errorExport: "حصلت مشكلة أثناء إنشاء الملف. جرّب Chrome/Edge أو استخدم بديل PNG + WAV.",
+    errorExport: "حصلت مشكلة أثناء إنشاء الملف. جرّب Chrome/Edge/Firefox أو نزّل الصوت WAV منفصلاً.",
     recorded: "تسجيل صوتي",
     uploaded: "ملف صوت",
     templateSound: "صوت القالب",
@@ -135,9 +135,9 @@ const UI = {
       "خصوصيتك: الصور والتسجيلات بتتعالج محلياً في متصفحك، ومفيش أي ملف بيترفع لسيرفر.",
     stepsTitle: "إزاي تستورد الملف في واتساب؟",
     stepList: [
-      "نزّل ملف MP4 من الأداة واحفظه في معرض الصور.",
-      "افتح واتساب ← أي شات ← أيقونة الملصقات ← إنشاء ملصق.",
-      "اختار «فيديو» وحدد الملف، وبعدها اضغط أيقونة الصوت واختار «الصوت الأصلي».",
+      "نزّل ملف WebP المتحرك وملف WAV للصوت من الأداة.",
+      "افتح واتساب ← أي شات ← أيقونة الملصقات ← إنشاء ملصق، وأضف WebP إلى حزمة الملصقات.",
+      "أرسل WAV مع الملصق، أو استخدم «إضافة صوت» في محرر الملصقات عند توفره.",
     ],
     qrNote: "لو الميزة مش ظاهرة، حدّث واتساب من Google Play وجرّب تاني.",
   },
@@ -799,7 +799,7 @@ export default function WhatsAppAudioStickers({
       setError(
         isArabic
           ? "ارفع مقطع فيديو صغير الأول (لحد 5 ثواني)."
-          : "Upload a short video first (up to 5 seconds).",
+          : "Upload a short video first (up to 10 seconds).",
       );
       return;
     }
@@ -1204,7 +1204,7 @@ export default function WhatsAppAudioStickers({
         <div className="rounded-3xl border border-[#E3DAC8] bg-white p-5 sm:p-7">
           <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
             {isArabic
-              ? "طريقة استيراد الملصق الصوتي في واتساب (3 خطوات)"
+              ? "طريقة عمل ملصق واتساب صوتي (3 خطوات)"
               : "How to make a WhatsApp audio sticker (3 steps)"}
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -1221,7 +1221,7 @@ export default function WhatsAppAudioStickers({
           <p className="mt-3 text-xs leading-6 text-[#6F6049]">
             {isArabic ? (
               <>
-                عند ظهور زر الصوت: من محرر الملصق اختر «إضافة صوت» ← «الصوت الأصلي» ← احفظ. الصوت لا يشتغل تلقائياً عند المستلم؛ يجب الضغط على أيقونة السماعة، ويتكرر حتى 3 مرات.{" "}
+                بعد التنزيل: افتح واتساب ← أي محادثة ← أيقونة الملصقات ← «إنشاء ملصق»، ثم أضف ملف WebP إلى حزمة الملصقات وأرسل ملف WAV معه في المحادثة. وعند ظهور زر الصوت: اختر «إضافة صوت» ← «الصوت الأصلي» ← احفظ. الصوت لا يشتغل تلقائياً عند المستلم؛ يجب الضغط على أيقونة السماعة، ويتكرر حتى 3 مرات.{" "}
                 <a
                   href="/blog/whatsapp-audio-stickers-2026"
                   className="font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4"
@@ -1231,7 +1231,7 @@ export default function WhatsAppAudioStickers({
                 .
               </>
             ) : (
-              "In the sticker editor choose “Add sound” → “Original sound” → save. It will not autoplay for the recipient; they must tap the speaker icon, and it loops up to three times."
+              "After downloading: open WhatsApp → any chat → sticker icon → Create sticker, add the WebP to your pack, and send the WAV with it. When Add sound appears, choose “Add sound” → “Original sound” → save. It will not autoplay for the recipient; they must tap the speaker icon, and it loops up to three times."
             )}
           </p>
         </div>

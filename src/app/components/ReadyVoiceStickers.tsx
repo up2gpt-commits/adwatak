@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { READY_COPY, READY_STICKERS } from "../lib/whatsapp-audio-stickers/readyStickers";
+import { READY_COPY, READY_STICKER_META, READY_STICKERS } from "../lib/whatsapp-audio-stickers/readyStickers";
 import type { StickerLocale } from "../lib/whatsapp-audio-stickers/types";
 
 export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }) {
@@ -109,6 +109,13 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-5">
         {visibleStickers.map((sticker) => {
           const active = playingId === sticker.id;
+          const meta = READY_STICKER_META[sticker.id];
+          const stickerTitle = meta ? (locale === "ar" ? meta.ar : meta.en) : sticker.id;
+          const stickerCategory = meta ? (locale === "ar" ? meta.categoryAr : meta.categoryEn) : "";
+          const stickerAlt =
+            locale === "ar"
+              ? `${stickerTitle} — ستيكر واتساب صوتي جاهز للتحميل`
+              : `${stickerTitle} — ready WhatsApp sound sticker`;
           return (
             <div
               key={sticker.id}
@@ -119,7 +126,6 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
               <button
                 type="button"
                 onClick={() => toggle(sticker.id, sticker.audio)}
-                aria-label={!sticker.audio ? t.silent : active ? t.stop : t.play}
                 className="block w-full rounded-xl bg-[#FBF7EE] p-1"
               >
                 <span
@@ -134,15 +140,21 @@ export default function ReadyVoiceStickers({ locale }: { locale: StickerLocale }
                 <img
                   key={active ? `${sticker.id}-playing-${playToken}` : sticker.id}
                   src={active || animate ? sticker.thumb : sticker.still}
-                  alt=""
+                  alt={stickerAlt}
                   loading="lazy"
                   decoding="async"
                   width={200}
                   height={200}
                   className="mx-auto h-auto w-full max-w-[112px] select-none drop-shadow-[0_5px_10px_rgba(8,59,46,0.18)]"
                 />
+                <span className="mt-1 block text-center text-[9px] font-bold leading-4 text-[#083B2E]">
+                  {stickerTitle}
+                </span>
+                <span className="block text-center text-[9px] font-medium leading-4 text-[#8A5A12]">
+                  {stickerCategory}
+                </span>
                 <span
-                  className={`mt-1 block text-center text-[10px] font-black ${
+                  className={`mt-0.5 block text-center text-[10px] font-black ${
                     sticker.audio ? "text-[#0C5A46]" : "text-[#6F6049]"
                   }`}
                 >

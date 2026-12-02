@@ -99,7 +99,7 @@ export default function ArabicLayout({ children }: { children: React.ReactNode }
             <div className="footer">
               <h3>📬 ابق على تواصل</h3>
               <p style={{ fontSize: "0.82rem", color: "#94a3b8", marginBottom: "12px", lineHeight: "1.7" }}>
-                وصلك الجديد في أدواتنا أول ما يتنشر.
+                ليصلك الجديد في أدواتنا أول ما ينشر.
               </p>
               <NewsletterForm lang="ar" />
             </div>

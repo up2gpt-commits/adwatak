@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { generateToolSchemas } from "@/app/lib/tool-metadata";
 import StructuredData from "@/app/components/StructuredData";
 import WhatsAppStickerVignetteAd from "@/app/components/WhatsAppStickerVignetteAd";
+import IframeTitleFix from "@/app/components/IframeTitleFix";
 import Client from "./Client";
 
 const TITLE =
@@ -59,6 +60,7 @@ export default function Page() {
       ))}
       <Client />
       <WhatsAppStickerVignetteAd />
+      <IframeTitleFix />
     </>
   );
 }

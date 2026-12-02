@@ -188,6 +188,37 @@ export const READY_STICKERS: ReadySticker[] = [
   }
 ];
 
+export const READY_STICKER_META: Record<
+  string,
+  { ar: string; en: string; categoryAr: string; categoryEn: string }
+> = {
+  sticker_001: { ar: "مشتاق وبنادي عليك", en: "I miss you and I'm calling", categoryAr: "تحيات واشتياق", categoryEn: "Greetings" },
+  sticker_002: { ar: "قطة بتضحك", en: "Laughing cat", categoryAr: "حيوانات ومضحكة", categoryEn: "Animals & funny" },
+  sticker_003: { ar: "إفيه الراجل بالبدلة", en: "Suit guy meme", categoryAr: "إفيهات", categoryEn: "Memes" },
+  sticker_004: { ar: "بيبي مستغرب", en: "Surprised baby", categoryAr: "أطفال ومضحكة", categoryEn: "Kids & funny" },
+  sticker_005: { ar: "لما تكشف سروال الجيران", en: "When you expose the neighbors", categoryAr: "إفيهات مصرية", categoryEn: "Egyptian memes" },
+  sticker_006: { ar: "مطرب في الكواليس", en: "Backstage singer", categoryAr: "إفيهات", categoryEn: "Memes" },
+  sticker_007: { ar: "إفيه النظارة", en: "Glasses meme", categoryAr: "إفيهات", categoryEn: "Memes" },
+  sticker_008: { ar: "تصفيق", en: "Applause", categoryAr: "تهاني وتحيات", categoryEn: "Celebrations" },
+  sticker_009: { ar: "فريق الكورة", en: "Football team", categoryAr: "رياضة وتحيات", categoryEn: "Sports" },
+  sticker_010: { ar: "في الحقيقة... In the navel", en: "In the navel", categoryAr: "إفيهات", categoryEn: "Memes" },
+  sticker_011: { ar: "إفيه السواقة", en: "Driving meme", categoryAr: "إفيهات مصرية", categoryEn: "Egyptian memes" },
+  sticker_012: { ar: "لا إله إلا الله محمد", en: "La ilaha illa Allah", categoryAr: "أدعية ودينية", categoryEn: "Religious" },
+  sticker_013: { ar: "كله بالفلوس", en: "It's all about money", categoryAr: "إفيهات مصرية", categoryEn: "Egyptian memes" },
+  sticker_014: { ar: "إفيه الجد", en: "Grandpa meme", categoryAr: "إفيهات", categoryEn: "Memes" },
+  sticker_015: { ar: "وش السيد", en: "The man's face", categoryAr: "إفيهات", categoryEn: "Memes" },
+  sticker_016: { ar: "ليل هادي", en: "Quiet night", categoryAr: "تحيات", categoryEn: "Greetings" },
+  sticker_017: { ar: "طفل كرتون", en: "Cartoon kid", categoryAr: "أطفال ومضحكة", categoryEn: "Kids & funny" },
+  sticker_018: { ar: "يلا بينا", en: "Let's go", categoryAr: "إفيهات مصرية", categoryEn: "Egyptian memes" },
+  sticker_019: { ar: "قاعد على السرير", en: "Lying on the bed", categoryAr: "إفيهات", categoryEn: "Memes" },
+  sticker_020: { ar: "إفيه العربية", en: "Car meme", categoryAr: "إفيهات مصرية", categoryEn: "Egyptian memes" },
+  sticker_021: { ar: "ست الحبايب", en: "Grandma", categoryAr: "تحيات ومصرية", categoryEn: "Greetings" },
+  sticker_022: { ar: "POV: إفيه", en: "POV meme", categoryAr: "ترند وإفيهات", categoryEn: "Trending" },
+  sticker_023: { ar: "قطة كرتون", en: "Cartoon cat", categoryAr: "حيوانات ومضحكة", categoryEn: "Animals & funny" },
+  sticker_024: { ar: "وش مستغرب", en: "Surprised face", categoryAr: "إفيهات", categoryEn: "Memes" },
+  sticker_025: { ar: "الراجل في الباب", en: "The man at the door", categoryAr: "إفيهات مصرية", categoryEn: "Egyptian memes" },
+};
+
 export const READY_COPY = {
   ar: {
     badge: "معرض الستيكرات",
