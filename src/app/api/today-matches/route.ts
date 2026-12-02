@@ -43,6 +43,19 @@ const CONCURRENCY = 16;
 /** Per-request timeout. */
 const TIMEOUT_MS = 9000;
 
+/**
+ * Subrequest budget per invocation.
+ *
+ * Cloudflare Workers allows ~50 `fetch()` subrequests per invocation on the free
+ * plan. Keep each shard comfortably under that so no request is ever silently
+ * rejected — 116 competitions × 3 dates split into 8 shards is 44 calls each.
+ */
+const MAX_JOBS_PER_INVOCATION = 45;
+/** Shards the client asks for; the route raises this if the catalogue outgrows it. */
+const DEFAULT_SHARDS = 8;
+/** Hard ceiling — keeps a hostile `?shards=` from fanning out into the hundreds. */
+const MAX_SHARDS = 16;
+
 export interface MatchRow {
   id: string;
   leagueSlug: string;
@@ -218,16 +231,43 @@ async function fetchLeagueDate(leagueSlug: string, date: string): Promise<MatchR
     );
 }
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
     const now = new Date();
     const dates = [shiftDays(now, -1), now, shiftDays(now, 1)].map(ymd);
 
     // (league × date) work units
-    const jobs: Array<{ slug: string; date: string }> = [];
+    const allJobs: Array<{ slug: string; date: string }> = [];
     for (const slug of LEAGUE_SLUGS) {
-      for (const date of dates) jobs.push({ slug, date });
+      for (const date of dates) allJobs.push({ slug, date });
     }
+
+    /**
+     * Sharded fan-out.
+     *
+     * Cloudflare Workers caps `fetch()` subrequests per invocation (50 on the free
+     * plan, 1000 paid). This feed needs leagues × 3 dates — 348 calls at 116
+     * competitions — so a single unsharded invocation is silently truncated: the
+     * runtime rejects the surplus fetches, `pool()`'s catch discards them, and the
+     * API answers with only the first ~17 competitions. That is exactly what
+     * happened on 2026-12-02 after the Vercel → Workers migration: 207 real
+     * fixtures across 35 competitions existed, the site served 16 across 4.
+     *
+     * So the catalogue is split into shards small enough to fit the cap
+     * (MAX_JOBS_PER_INVOCATION), the client requests every shard in parallel and
+     * merges them. Total upstream load is unchanged — it is the same 348 calls,
+     * simply spread over several invocations instead of truncated inside one.
+     */
+    const params = new URL(req.url).searchParams;
+    const needed = Math.ceil(allJobs.length / MAX_JOBS_PER_INVOCATION);
+    const requested = Number(params.get("shards")) || DEFAULT_SHARDS;
+    const shards = Math.max(1, Math.min(MAX_SHARDS, Math.max(requested, needed)));
+    const shard = Math.max(
+      0,
+      Math.min(shards - 1, Number(params.get("shard")) || 0)
+    );
+    const jobs =
+      shards === 1 ? allJobs : allJobs.filter((_, i) => i % shards === shard);
 
     const batches = await pool(jobs, CONCURRENCY, (j) => fetchLeagueDate(j.slug, j.date));
 
@@ -248,6 +288,10 @@ export async function GET() {
         ok: true,
         updatedAt: new Date().toISOString(),
         window: { from: dates[0], to: dates[2] },
+        // Shard geometry — lets the client detect a catalogue that needs more shards.
+        shard,
+        shards,
+        jobs: jobs.length,
         // Only leagues that actually returned fixtures — keeps the response lean.
         leagues: Array.from(new Set(events.map((e) => e.leagueSlug))),
         count: events.length,

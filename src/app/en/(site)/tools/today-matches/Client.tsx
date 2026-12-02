@@ -41,7 +41,17 @@ interface ApiPayload {
   updatedAt?: string;
   count?: number;
   events?: MatchRow[];
+  /** Shard geometry echoed by the API; `shards > SHARDS` means the catalogue grew. */
+  shards?: number;
+  shard?: number;
 }
+
+/**
+ * Shards requested per refresh. The API splits 116 competitions × 3 UTC dates
+ * (348 upstream calls) into slices small enough to fit Cloudflare Workers'
+ * subrequest cap; the components below merge them back into one feed.
+ */
+const SHARDS = 8;
 
 interface Dict {
   h1: string;
@@ -535,12 +545,63 @@ export default function Client({ locale = "ar" }: { locale?: Locale }) {
     if (!silent) setLoading(true);
     else setRefreshing(true);
     try {
-      const res = await fetch("/api/today-matches", { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = (await res.json()) as ApiPayload;
-      setData(json);
+      // The API is sharded: one invocation cannot fan out to 116 competitions ×
+      // 3 dates inside Cloudflare Workers' subrequest cap, so it serves a slice
+      // per shard. Fetch them in parallel and merge — the union is the full feed.
+      const fetchShard = async (i: number, shards: number): Promise<ApiPayload | null> => {
+        try {
+          const res = await fetch(`/api/today-matches?shard=${i}&shards=${shards}`, {
+            cache: "no-store",
+          });
+          if (!res.ok) return null;
+          return (await res.json()) as ApiPayload;
+        } catch {
+          return null;
+        }
+      };
+
+      const first = await Promise.all(
+        Array.from({ length: SHARDS }, (_, i) => fetchShard(i, SHARDS))
+      );
+
+      // If the catalogue has outgrown SHARDS, the route reports a larger count —
+      // top up with the remaining shards in a second parallel round.
+      const reported = Math.max(0, ...first.map((p) => p?.shards ?? 0));
+      const extra =
+        reported > SHARDS
+          ? await Promise.all(
+              Array.from({ length: reported - SHARDS }, (_, k) =>
+                fetchShard(SHARDS + k, reported)
+              )
+            )
+          : [];
+      const parts = [...first, ...extra];
+
+      const good = parts.filter((p): p is ApiPayload => !!p && p.ok !== false);
+      if (!good.length) throw new Error("all shards failed");
+
+      const seen = new Map<string, MatchRow>();
+      for (const part of good) {
+        for (const ev of part.events ?? []) if (!seen.has(ev.id)) seen.set(ev.id, ev);
+      }
+      const events = Array.from(seen.values()).sort((a, b) =>
+        a.kickoff.localeCompare(b.kickoff)
+      );
+
+      const merged: ApiPayload = {
+        ok: true,
+        updatedAt: good
+          .map((p) => p.updatedAt ?? "")
+          .filter(Boolean)
+          .sort()
+          .pop(),
+        count: events.length,
+        events,
+      };
+
+      setData(merged);
       setFailed(false);
-      if (json.updatedAt) setUpdatedAt(json.updatedAt);
+      if (merged.updatedAt) setUpdatedAt(merged.updatedAt);
     } catch {
       setFailed(true);
     } finally {
