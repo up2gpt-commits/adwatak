@@ -8,7 +8,7 @@ import Client from "./Client";
 const TITLE =
   "WhatsApp Audio Stickers Online — Sound Sticker Maker & Ready Gallery | Adwatak";
 const DESCRIPTION =
-  "Create WhatsApp audio stickers from short videos for free: animated 512×512 WebP under 500 KB plus a separate WAV audio clip, all in your browser.";
+  "Create WhatsApp audio stickers from short videos free: add a caption or record your voice, then download an animated 512×512 WebP plus a separate WAV clip.";
 const URL = "https://adwatak.cloud/en/tools/whatsapp-audio-stickers";
 const IMAGE = "https://adwatak.cloud/og/whatsapp-audio-stickers.jpg";
 

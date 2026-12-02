@@ -1539,9 +1539,9 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     nameId: "Stiker Audio WhatsApp",
     nameFr: "Stickers Audio WhatsApp",
     descAr:
-      "اصنع ملصقات واتساب بالصوت من مقاطع الفيديو القصيرة أونلاين مجاناً، وحوّلها إلى WebP 512×512 مع صوت WAV منفصل، أو نزّل من المعرض الجاهز بخصوصية تامة.",
+      "اصنع ملصقات واتساب بالصوت من مقاطع الفيديو القصيرة مجاناً، أضف نصاً أو سجّل صوتك، وحمّل WebP 512×512 مع WAV منفصل أو تصفّح المعرض الجاهز.",
     descEn:
-      "Create WhatsApp audio stickers from short videos for free: animated 512×512 WebP under 500 KB plus a separate WAV audio clip, all in your browser.",
+      "Create WhatsApp audio stickers from short videos free: add a caption or record your voice, then download an animated 512×512 WebP plus a separate WAV clip.",
     descTr:
       "Fotoğrafınızdan veya hazır şablondan WhatsApp sesli çıkartması oluşturun: sesinizi kaydedin veya efekt ekleyin, 512×512 MP4 indirin. Ücretsiz ve dosya yüklemeden.",
     descId:
