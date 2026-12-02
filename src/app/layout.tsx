@@ -98,6 +98,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
+        {/* Set the correct lang/dir before first paint for every locale route. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function() {
+            var match = window.location.pathname.match(/^\\/(en|tr|id|fr)(\\/|$)/);
+            var lang = match ? match[1] : 'ar';
+            var dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+            document.documentElement.setAttribute('dir', dir);
+          })();
+        `}} />
         {/* Prevent flash of wrong theme */}
         <script dangerouslySetInnerHTML={{ __html: `
           (function() {
