@@ -58,14 +58,14 @@ export const FAQS: Record<
         "No. To protect privacy and avoid noise, audio stickers stay muted by default. Sound plays only when the recipient taps the speaker icon, loops three times, then stops.",
     },
     {
-      question: "Does Adwatak upload my photos or voice recordings?",
+      question: "Does Adwatak upload my videos or audio files?",
       answer:
-        "Not at all. The tool processes everything locally in your browser, and no image, video, or audio file is uploaded or stored on any external server.",
+        "Not at all. The tool processes everything locally in your browser, and no video or audio file is uploaded or stored on any external server.",
     },
     {
-      question: "Why is the Create MP4 sticker button disabled in my browser?",
+      question: "How do I use the tool on iPhone, and what is the difference between WebP and WAV?",
       answer:
-        "Direct video export relies on WebCodecs, fully supported in Chrome and Edge. If you use Safari or another browser, use the PNG image + WAV audio fallback and add them inside WhatsApp's sticker editor.",
+        "The tool exports two files: an animated 512×512 WebP sticker and a 16-bit WAV audio clip. It works in Safari on iPhone; if your browser cannot create WebP, use Chrome, Edge or Firefox. Add the WebP to your WhatsApp sticker pack and send the WAV alongside it in the chat.",
     },
     {
       question: "Do audio stickers work on WhatsApp Web?",
@@ -73,9 +73,9 @@ export const FAQS: Record<
         "Updated WhatsApp Web versions can play incoming audio stickers when you tap the sound icon, while creating and importing a sticker is currently done through the WhatsApp phone app on Android and iPhone.",
     },
     {
-      question: "What is the maximum audio length for a WhatsApp sticker?",
+      question: "What is the maximum clip length in the tool?",
       answer:
-        "For animated stickers made from video, 3 to 5 seconds is the practical limit. A still image with a separate audio track inside WhatsApp's editor can support up to 10 seconds in testing.",
+        "Up to 10 seconds. 3–5 seconds works best for light motion, while 10 seconds suits longer phrases. The tool compresses automatically to keep the WebP sticker under 500 KB.",
     },
     {
       question: "What should I do if I receive an audio sticker and hear nothing?",
@@ -107,16 +107,16 @@ export const HOW_TO_STEPS: Record<StickerLocale, { title: string; text: string }
   ],
   en: [
     {
-      title: "Pick a photo or a ready template",
-      text: "Upload a photo from your device, or choose a template from the gallery and edit its text. Zoom and reposition the image for the best crop.",
+      title: "Upload your video",
+      text: "Choose an MP4, WebM or MOV video from your device. The tool automatically center-crops it to a 512×512 square and shows a live crop preview.",
     },
     {
-      title: "Add the sound",
-      text: "Record your voice for up to 5 seconds, upload an audio file, or use a ready sound effect. Choose a 3, 4, or 5-second sticker.",
+      title: "Choose the part, up to 10 seconds",
+      text: "Use the start and end sliders or pick a 3, 5, 7 or 10-second preset, then check the square preview before converting.",
     },
     {
-      title: "Download the MP4 and import it in WhatsApp",
-      text: "Tap Create sticker, download the MP4, then in WhatsApp: Stickers → Create sticker → Choose video → select the file → Add original sound.",
+      title: "Download the WebP and WAV audio",
+      text: "Tap Create WebP sticker + extract audio to get an animated WebP under 500 KB and a WAV file for the same clip, then add the WebP to your WhatsApp stickers and send the WAV with it.",
     },
   ],
 };
@@ -132,10 +132,10 @@ export const SPECS: Record<StickerLocale, { label: string; value: string }[]> = 
   ],
   en: [
     { label: "Sticker size", value: "512 × 512 px (square)" },
-    { label: "Video format", value: "MP4 — H.264" },
-    { label: "Audio format", value: "AAC" },
-    { label: "Max audio with video", value: "5 seconds" },
-    { label: "Still image fallback", value: "PNG + WAV audio up to 10 seconds" },
+    { label: "Sticker format", value: "Animated WebP" },
+    { label: "Max file size", value: "Under 500 KB (auto-compressed)" },
+    { label: "Max clip length", value: "10 seconds" },
+    { label: "Audio", value: "16-bit WAV, separate from the sticker" },
     { label: "Privacy and processing", value: "100% local processing — no upload" },
   ],
 };
@@ -167,22 +167,22 @@ export const IDEAS: Record<StickerLocale, { emoji: string; title: string; text: 
     {
       emoji: "😂",
       title: "Funny reactions",
-      text: "Record your laugh or an inside joke and attach it to the “You cracked me up” or “It’s okay” sticker.",
+      text: "Upload a funny video clip, trim the punchline or the laugh, and download the WebP with its WAV audio.",
     },
     {
       emoji: "🎉",
       title: "Celebrations",
-      text: "Make a “Congrats” or “Eid Mubarak” sticker with applause or a short celebratory sound.",
+      text: "Turn a short celebration video into a sticker with applause or a celebratory sound.",
     },
     {
       emoji: "🌤️",
       title: "Greetings",
-      text: "A calm “Good morning” or “Peace be upon you” sticker for family groups.",
+      text: "A short greeting video with calm audio that suits family groups.",
     },
     {
       emoji: "🤲",
       title: "Short duas",
-      text: "“Alhamdulillah” or “Good luck” in a warm voice leaves a kind impression.",
+      text: "A short dua clip in a warm voice, with the WebP and WAV ready for the chat.",
     },
   ],
 };

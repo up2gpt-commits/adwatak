@@ -1541,7 +1541,7 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     descAr:
       "اصنع ملصقات واتساب بالصوت من مقاطع الفيديو القصيرة أونلاين مجاناً، وحوّلها إلى WebP 512×512 مع صوت WAV منفصل، أو نزّل من المعرض الجاهز بخصوصية تامة.",
     descEn:
-      "Create and download WhatsApp audio stickers online for free, with no software. Browse ready sound stickers or make one from your photo and voice as a 512×512 MP4 compatible with the WhatsApp 2026 update.",
+      "Create WhatsApp audio stickers from short videos for free: animated 512×512 WebP under 500 KB plus a separate WAV audio clip, all in your browser.",
     descTr:
       "Fotoğrafınızdan veya hazır şablondan WhatsApp sesli çıkartması oluşturun: sesinizi kaydedin veya efekt ekleyin, 512×512 MP4 indirin. Ücretsiz ve dosya yüklemeden.",
     descId:

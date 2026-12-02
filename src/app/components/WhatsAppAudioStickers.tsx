@@ -145,78 +145,78 @@ const UI = {
     badge: "NEW · WHATSAPP 2026",
     title: "WhatsApp audio stickers",
     subtitle:
-      "A gallery of ready sound stickers plus a studio that turns your photo or a template into a sticker with your voice or a sound effect. Everything stays in your browser.",
+      "Turn short videos into WhatsApp sound stickers as an animated 512×512 WebP plus a separate WAV audio clip, or browse the ready sticker gallery. Everything is processed locally in your browser with no uploads.",
     compatibility:
-      "WhatsApp sound stickers began rolling out on Android in November 2026 and are gradually reaching accounts, with an iOS beta too. This tool prepares the file, but the Add sound button appears only when WhatsApp enables the feature for your account.",
-    compatibilityShort: "The feature is still in beta — read the import steps first.",
+      "WhatsApp sound stickers began rolling out on Android in November 2026 and are gradually reaching accounts, with an iOS beta too. This tool prepares an animated 512×512 WebP sticker under 500 KB plus a separate WAV audio file, ready to import as soon as the feature reaches your account.",
+    compatibilityShort: "The feature is still rolling out — read the import steps first.",
     studioBadge: "THE STUDIO",
     studioTitle: "Make an audio sticker",
-    studioSubtitle: "Pick a look, add sound, and download a ready file.",
+    studioSubtitle: "Upload a video, choose up to 10 seconds, then download the sticker and audio.",
     previewLabel: "Live preview",
     previewHint: "This is how it looks in a chat",
     listen: "Play sound",
     stop: "Stop",
-    stepOne: "1 · Pick a look",
-    stepTwo: "2 · Add sound",
-    stepThree: "3 · Download and import",
-    templateTab: "Ready template",
-    imageTab: "Your photo",
-    templateLabel: "Template",
+    stepOne: "1 · Upload a video",
+    stepTwo: "2 · Choose up to 10 seconds",
+    stepThree: "3 · Download WebP and WAV",
+    templateTab: "Sticker style",
+    imageTab: "Your video",
+    templateLabel: "Style",
     mainText: "Main text",
     subText: "Small text",
-    imageUpload: "Upload a photo from your device",
-    imageHint: "JPG, PNG, or WebP — up to 10 MB",
-    imageChange: "Change photo",
+    imageUpload: "Upload a video from your device",
+    imageHint: "MP4, WebM, or MOV",
+    imageChange: "Change video",
     imageRemove: "Remove",
     zoom: "Zoom",
-    position: "Photo position",
-    soundLabel: "Sound",
+    position: "Video position",
+    soundLabel: "Audio",
     presetSound: "Sound effect",
-    useTemplateSound: "Use template sound",
+    useTemplateSound: "Use clip audio",
     record: "Record your voice",
     stopRecord: "Stop recording",
     uploadAudio: "Upload audio",
     customAudio: "Your audio",
-    recordingHint: "Record up to 5 seconds — tap stop when done.",
+    recordingHint: "Record up to 10 seconds — tap stop when done.",
     duration: "Sticker length",
     seconds: "seconds",
-    create: "Create MP4 sticker",
+    create: "Create WebP sticker + extract audio",
     creating: "Building your sticker…",
     resultTitle: "Your sticker is ready",
-    resultHint: "Download the file, then import it in WhatsApp: Stickers → Create sticker → Choose video.",
-    download: "Download MP4",
+    resultHint: "Download the WebP and WAV, then add the WebP to your WhatsApp stickers and send the WAV with it.",
+    download: "Download WebP",
     share: "Share",
     again: "Edit again",
     fallback: "Fallback if the feature is not on your account yet",
-    downloadPng: "Download PNG",
+    downloadPng: "Download sticker WebP",
     downloadWav: "Download WAV audio",
     unsupported:
-      "This browser cannot export MP4. Use Chrome or Edge on Android/desktop, or download a PNG image + WAV audio and use them in WhatsApp's sticker editor.",
+      "This browser cannot create WebP. Use Chrome, Edge or Firefox, or download the WAV audio separately.",
     galleryBadge: "STICKER GALLERY",
     galleryTitle: "Ready sound stickers",
     gallerySubtitle:
       "Tap any sticker to hear its sound, or use it as a starting point and edit the text.",
-    useTemplate: "Use template",
+    useTemplate: "Use sticker",
     downloadShort: "Download",
     all: "All",
-    noImage: "No photo yet — upload one first.",
+    noImage: "No video yet — upload one first.",
     errorAudio: "Could not read that audio file. Try another one.",
     errorRecord: "Could not reach the microphone. Allow access in your browser settings.",
-    errorImage: "Could not read that image. Try another one.",
-    errorExport: "Something went wrong while creating the file. Try Chrome/Edge or use the PNG + WAV fallback.",
+    errorImage: "Could not read that video. Try another one.",
+    errorExport: "Something went wrong while creating the file. Try Chrome, Edge or Firefox, or extract the WAV audio separately.",
     recorded: "Voice recording",
     uploaded: "Audio file",
-    templateSound: "Template sound",
-    noText: "Write some text or pick a template.",
+    templateSound: "Clip audio",
+    noText: "Write some text or pick a sticker.",
     toastDownload: "Sticker downloaded ✓",
-    toastUse: "Template selected — finish the sound and download from the studio.",
+    toastUse: "Sticker selected — finish the audio and download from the studio.",
     privacy:
-      "Privacy: photos and recordings are processed locally in your browser; no file is uploaded to a server.",
-    stepsTitle: "How to import the file in WhatsApp",
+      "Privacy: videos and audio are processed locally in your browser; no file is uploaded to a server.",
+    stepsTitle: "How to import the files in WhatsApp",
     stepList: [
-      "Download the MP4 from the tool and save it to your gallery.",
-      "Open WhatsApp → any chat → sticker icon → Create sticker.",
-      "Choose “Video”, select the file, then tap the sound icon and choose “Original sound”.",
+      "Download the animated WebP sticker and the WAV audio from the tool.",
+      "Open WhatsApp → any chat → sticker icon → Create sticker, or add the WebP to a sticker pack.",
+      "Send the WAV with the sticker, or use Add sound in the sticker editor when it is available on your account.",
     ],
     qrNote: "If the option is missing, update WhatsApp from Google Play and try again.",
   },
@@ -1068,7 +1068,7 @@ export default function WhatsAppAudioStickers({
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description: isArabic
       ? "صانع ومعرض ملصقات واتساب بالصوت: ارفع مقطع فيديو قصيراً، اقصصه حتى 10 ثوانٍ، ونزّل ملصق WebP متحرك 512×512 أقل من 500 كيلوبايت مع ملف صوت WAV منفصل."
-      : "Create and browse WhatsApp audio stickers: upload a photo or pick a template, record your voice, and download a 512×512 MP4 ready for sound stickers.",
+      : "Create and browse WhatsApp audio stickers: upload a short video, trim it up to 10 seconds, and download an animated 512×512 WebP under 500 KB with a separate WAV audio file.",
   };
   const howTo = howToSchema(
     isArabic
@@ -1076,7 +1076,7 @@ export default function WhatsAppAudioStickers({
       : "How to make a WhatsApp audio sticker online",
     isArabic
       ? "ارفع مقطع فيديو، اقصص الجزء المطلوب حتى 10 ثوانٍ، ثم نزّل WebP متحرك 512×512 وصوت WAV واستوردهما في محرر ملصقات واتساب."
-      : "Upload a photo or pick a template, add your voice or a sound effect, then download a 512×512 MP4 and import it in WhatsApp's sticker editor.",
+      : "Upload a video, trim the part you want up to 10 seconds, then download an animated 512×512 WebP and a WAV audio file and import them in WhatsApp's sticker editor.",
     steps.map((step) => ({ name: step.title, text: step.text })),
     "PT3M",
     locale,
@@ -1145,822 +1145,13 @@ export default function WhatsAppAudioStickers({
             <p className="mt-1 text-sm text-[#5E6B66]">{t.studioSubtitle}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {!isArabic && (
-              <button
-                type="button"
-                onClick={tryExample}
-                className="min-h-[38px] rounded-full border border-[#C89B3C]/45 bg-[#FBF7EE] px-3 text-[10px] font-black text-[#8A5A12] transition-colors hover:border-[#C89B3C]"
-              >
-                ✨ {isArabic ? "جرّب مثالاً جاهزاً" : "Try a ready example"}
-              </button>
-            )}
             <span className="rounded-full bg-[#0C5A46]/[0.06] px-3 py-1 text-[10px] font-bold text-[#0C5A46]">
               🔒 {isArabic ? "معالجة محلية بالكامل" : "100% local processing"}
             </span>
           </div>
         </div>
 
-        {isArabic ? (
-          <WhatsAppStickerStudioV2 />
-        ) : (
-          <div className="rounded-[30px] border border-[#0C5A46]/12 bg-white p-4 shadow-[0_18px_50px_rgba(8,59,46,0.08)] sm:p-6">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
-            <div
-              id="studio-preview"
-              className="order-2 scroll-mt-24 lg:order-1 lg:sticky lg:top-4 lg:self-start"
-            >
-              <div
-                className={`relative overflow-hidden rounded-[26px] p-4 ${
-                  previewTheme === "light" ? "bg-[#E7DFD3]" : "bg-[#0B141A]"
-                }`}
-              >
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-[0.18]"
-                  style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='${
-                      previewTheme === "light" ? "%230C5A46" : "%23E6BE63"
-                    }' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M20 60c10-18 30-18 40 0s30 18 40 0M20 36c10-18 30-18 40 0s30 18 40 0M20 84c10-18 30-18 40 0s30 18 40 0'/%3E%3C/g%3E%3C/svg%3E")`,
-                    backgroundSize: "120px 120px",
-                  }}
-                  aria-hidden="true"
-                />
-                <div className="relative mx-auto max-w-[240px] sm:max-w-[310px]">
-                  <div className="mb-2 flex items-center justify-end gap-1">
-                    <span
-                      className={`me-1 text-[9px] font-bold ${
-                        previewTheme === "light" ? "text-[#5E6B66]" : "text-[#A7C7B8]"
-                      }`}
-                    >
-                      {isArabic ? "معاينة المحادثة" : "Chat preview"}
-                    </span>
-                    {(["light", "dark"] as const).map((theme) => (
-                      <button
-                        key={theme}
-                        type="button"
-                        onClick={() => setPreviewTheme(theme)}
-                        aria-pressed={previewTheme === theme}
-                        aria-label={
-                          theme === "light"
-                            ? isArabic
-                              ? "معاينة فاتحة"
-                              : "Light preview"
-                            : isArabic
-                              ? "معاينة داكنة"
-                              : "Dark preview"
-                        }
-                        className={`flex h-8 w-8 items-center justify-center rounded-lg border text-xs transition-colors ${
-                          previewTheme === theme
-                            ? "border-[#0C5A46] bg-[#0C5A46] text-white"
-                            : "border-[#C9BFAE] bg-white/60 text-[#5E6B66] hover:border-[#C89B3C]"
-                        }`}
-                      >
-                        {theme === "light" ? "☀️" : "🌙"}
-                      </button>
-                    ))}
-                  </div>
-                  <div
-                    className={`relative rounded-[22px] p-2 shadow-[0_14px_34px_rgba(8,59,46,0.2)] ${
-                      previewTheme === "light" ? "bg-[#DCF8C6]" : "bg-[#005C4B]"
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={playing ? stopAudio : playCurrent}
-                      aria-label={
-                        playing
-                          ? isArabic
-                            ? "إيقاف صوت الملصق"
-                            : "Stop sticker sound"
-                          : isArabic
-                            ? "تشغيل صوت الملصق"
-                            : "Play sticker sound"
-                      }
-                      className="block w-full rounded-[16px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-                      title={
-                        isArabic
-                          ? "اضغط على الملصق لتشغيل الصوت"
-                          : "Tap the sticker to play the sound"
-                      }
-                    >
-                      <StickerCanvas
-                        template={template}
-                        locale={locale}
-                        video={mode === "video" ? video : null}
-                        text={text}
-                        subtitle={mode === "template" ? subtitle : ""}
-                        image={mode === "image" ? image : null}
-                        imageZoom={imageZoom}
-                        imageOffsetY={imageOffsetY}
-                        imageShape={imageShape}
-                        whiteBorder={whiteBorder}
-                        duration={duration}
-                        canvasRef={canvasRef}
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={playing ? stopAudio : playCurrent}
-                      aria-label={
-                        playing
-                          ? isArabic
-                            ? "إيقاف صوت الملصق"
-                            : "Stop sticker sound"
-                          : isArabic
-                            ? "تشغيل صوت الملصق"
-                            : "Play sticker sound"
-                      }
-                      className={`absolute left-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#0C5A46] text-sm text-white shadow-lg transition-transform active:scale-95 ${
-                        playing ? "ring-4 ring-emerald-300/60" : ""
-                      }`}
-                    >
-                      {playing ? "■" : "🔊"}
-                      {playing && (
-                        <span
-                          className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-emerald-300/40"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </button>
-                    <div
-                      className={`mt-1 flex items-center justify-end gap-1 px-1 text-[10px] font-semibold ${
-                        previewTheme === "light" ? "text-[#4B6B5D]" : "text-[#A0B3B8]"
-                      }`}
-                    >
-                      <span>{isArabic ? "الآن" : "now"}</span>
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          color: previewTheme === "dark" ? "#53BDEB" : "#34B7F1",
-                        }}
-                      >
-                        ✓✓
-                      </span>
-                      <span aria-hidden="true">🔊</span>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={playing ? stopAudio : playCurrent}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0C5A46] px-4 py-2 text-xs font-black text-white shadow-sm transition-colors hover:bg-[#083B2E]"
-                    >
-                      <span aria-hidden="true">{playing ? "■" : "▶"}</span>
-                      {playing ? t.stop : t.listen}
-                    </button>
-                    <span
-                      className={`text-[10px] font-bold ${
-                        previewTheme === "light" ? "text-[#5E6B66]" : "text-[#A7C7B8]"
-                      }`}
-                    >
-                      {t.previewHint}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="order-1 space-y-5 lg:order-2">
-              <div>
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <p className="text-xs font-black text-[#083B2E]">{t.stepOne}</p>
-                  <a
-                    href="#studio-preview"
-                    className="text-[10px] font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4 lg:hidden"
-                  >
-                    👁️ {isArabic ? "معاينة الستيكر" : "Preview sticker"}
-                  </a>
-                </div>
-                <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#F3EEE4] p-1">
-                  <button
-                    type="button"
-                    onClick={chooseVideoMode}
-                    className={`min-h-[42px] rounded-lg px-2 text-xs font-black transition-colors ${
-                      mode === "video"
-                        ? "bg-white text-[#083B2E] shadow-sm"
-                        : "text-[#5E6B66] hover:text-[#083B2E]"
-                    }`}
-                  >
-                    {isArabic ? "فيديو" : "Video"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={chooseTemplateMode}
-                    className={`min-h-[42px] rounded-lg px-3 text-xs font-black transition-colors ${
-                      mode === "template"
-                        ? "bg-white text-[#083B2E] shadow-sm"
-                        : "text-[#5E6B66] hover:text-[#083B2E]"
-                    }`}
-                  >
-                    {t.templateTab}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={chooseImageMode}
-                    className={`min-h-[42px] rounded-lg px-3 text-xs font-black transition-colors ${
-                      mode === "image"
-                        ? "bg-white text-[#083B2E] shadow-sm"
-                        : "text-[#5E6B66] hover:text-[#083B2E]"
-                    }`}
-                  >
-                    {t.imageTab}
-                  </button>
-                </div>
-
-                {mode === "video" ? (
-                  <div className="mt-3 space-y-2">
-                    <label className="flex min-h-[104px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#C9BFAE] bg-[#FBF7EE] px-3 py-4 text-center transition-colors hover:border-[#C89B3C]">
-                      <input
-                        type="file"
-                        accept="video/*"
-                        onChange={handleVideoFile}
-                        className="sr-only"
-                      />
-                      <span className="text-2xl" aria-hidden="true">🎬</span>
-                      <span className="mt-1 text-xs font-black text-[#083B2E]">
-                        {isArabic ? "ارفع مقطع فيديو صغير" : "Upload a short video"}
-                      </span>
-                      <span className="mt-0.5 text-[10px] font-bold text-[#6F6049]">
-                        {videoName || (isArabic ? "MP4 أو WebM — لحد 5 ثواني" : "MP4 or WebM — up to 5 seconds")}
-                      </span>
-                    </label>
-                    <p className="text-[10px] leading-5 text-[#6F6049]">
-                      {isArabic
-                        ? "هنحوّل المقطع لستيكر مربّع 512×512، ونستخدم الصوت الأصلي إن وجد — وتقدر تغيّره من قسم الصوت تحت."
-                        : "The clip becomes a 512×512 square sticker and uses its original audio when available — you can change it below."}
-                    </p>
-                  </div>
-                ) : mode === "template" ? (
-                  <div className="mt-3 space-y-3">
-                    <label className="block text-[11px] font-bold text-[#5E6B66]">
-                      {t.templateLabel}
-                      <select
-                        value={templateId}
-                        onChange={(event) => selectTemplate(templateById(event.target.value))}
-                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D9D0BE] bg-[#FBF7EE] px-3 text-sm font-bold text-[#083B2E] outline-none focus:border-[#C89B3C]"
-                      >
-                        {STICKER_TEMPLATES.map((item) => (
-                          <option key={item.id} value={item.id}>
-                            {item.emoji} {item[locale].title}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="block text-[11px] font-bold text-[#5E6B66]">
-                      {t.mainText}
-                      <input
-                        value={text}
-                        onChange={(event) => {
-                          setText(event.target.value.slice(0, MAX_TEXT));
-                          resetResult();
-                        }}
-                        maxLength={MAX_TEXT}
-                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D9D0BE] bg-white px-3 text-sm font-bold text-[#083B2E] outline-none focus:border-[#C89B3C]"
-                      />
-                    </label>
-                    <label className="block text-[11px] font-bold text-[#5E6B66]">
-                      {t.subText}
-                      <input
-                        value={subtitle}
-                        onChange={(event) => {
-                          setSubtitle(event.target.value.slice(0, MAX_TEXT));
-                          resetResult();
-                        }}
-                        maxLength={MAX_TEXT}
-                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D9D0BE] bg-white px-3 text-sm text-[#083B2E] outline-none focus:border-[#C89B3C]"
-                      />
-                    </label>
-                  </div>
-                ) : (
-                  <div className="mt-3 space-y-3">
-                    <input
-                      ref={imageInputRef}
-                      type="file"
-                      accept="image/*"
-                      onChange={handleImageFile}
-                      className="hidden"
-                    />
-                    {image ? (
-                      <div className="rounded-2xl border border-[#D9D0BE] bg-[#FBF7EE] p-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="min-w-0 truncate text-xs font-bold text-[#083B2E]">
-                            🖼️ {imageName}
-                          </p>
-                          <div className="flex shrink-0 gap-2">
-                            <button
-                              type="button"
-                              onClick={() => imageInputRef.current?.click()}
-                              className="text-[11px] font-bold text-[#0C5A46] underline underline-offset-4"
-                            >
-                              {t.imageChange}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setImage(null);
-                                setImageName("");
-                                if (imageObjectUrlRef.current) {
-                                  URL.revokeObjectURL(imageObjectUrlRef.current);
-                                  imageObjectUrlRef.current = "";
-                                }
-                                resetResult();
-                              }}
-                              className="text-[11px] font-bold text-red-600 underline underline-offset-4"
-                            >
-                              {t.imageRemove}
-                            </button>
-                          </div>
-                        </div>
-                        <label className="mt-3 block text-[10px] font-bold text-[#5E6B66]">
-                          {t.zoom}
-                          <input
-                            type="range"
-                            min={1}
-                            max={1.8}
-                            step={0.02}
-                            value={imageZoom}
-                            onChange={(event) => {
-                              setImageZoom(Number(event.target.value));
-                              resetResult();
-                            }}
-                            className="mt-1 w-full accent-[#0C5A46]"
-                          />
-                        </label>
-                        <label className="mt-2 block text-[10px] font-bold text-[#5E6B66]">
-                          {t.position}
-                          <input
-                            type="range"
-                            min={-0.6}
-                            max={0.6}
-                            step={0.02}
-                            value={imageOffsetY}
-                            onChange={(event) => {
-                              setImageOffsetY(Number(event.target.value));
-                              resetResult();
-                            }}
-                            className="mt-1 w-full accent-[#0C5A46]"
-                          />
-                        </label>
-                        <div className="mt-3">
-                          <p className="text-[10px] font-bold text-[#5E6B66]">
-                            {isArabic ? "شكل الملصق" : "Sticker shape"}
-                          </p>
-                          <div className="mt-1 grid grid-cols-3 gap-1">
-                            {(
-                              [
-                                ["square", isArabic ? "مربع" : "Square"],
-                                ["rounded", isArabic ? "حواف ناعمة" : "Rounded"],
-                                ["circle", isArabic ? "دائري" : "Circle"],
-                              ] as const
-                            ).map(([value, label]) => (
-                              <button
-                                key={value}
-                                type="button"
-                                onClick={() => {
-                                  setImageShape(value);
-                                  resetResult();
-                                }}
-                                aria-pressed={imageShape === value}
-                                className={`min-h-[34px] rounded-lg border px-1 text-[9px] font-black ${
-                                  imageShape === value
-                                    ? "border-[#0C5A46] bg-[#0C5A46] text-white"
-                                    : "border-[#D9D0BE] bg-white text-[#5E6B66]"
-                                }`}
-                              >
-                                {label}
-                              </button>
-                            ))}
-                          </div>
-                          <label className="mt-2 flex min-h-[34px] cursor-pointer items-center gap-2 rounded-lg bg-white px-2 text-[10px] font-bold text-[#5E6B66]">
-                            <input
-                              type="checkbox"
-                              checked={whiteBorder}
-                              onChange={(event) => {
-                                setWhiteBorder(event.target.checked);
-                                resetResult();
-                              }}
-                              className="h-4 w-4 accent-[#0C5A46]"
-                            />
-                            {isArabic ? "إضافة حدود بيضاء للستيكر" : "Add a white sticker border"}
-                          </label>
-                        </div>
-                        <label className="mt-2 block text-[10px] font-bold text-[#5E6B66]">
-                          {t.mainText}
-                          <input
-                            value={text}
-                            onChange={(event) => {
-                              setText(event.target.value.slice(0, MAX_TEXT));
-                              resetResult();
-                            }}
-                            maxLength={MAX_TEXT}
-                            className="mt-1 min-h-[40px] w-full rounded-lg border border-[#D9D0BE] bg-white px-3 text-sm font-bold text-[#083B2E] outline-none focus:border-[#C89B3C]"
-                          />
-                        </label>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => imageInputRef.current?.click()}
-                        className="flex min-h-[150px] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#C89B3C]/45 bg-[#FBF7EE] px-4 py-6 text-center transition-colors hover:border-[#C89B3C]"
-                      >
-                        <span className="text-3xl" aria-hidden="true">
-                          🖼️
-                        </span>
-                        <span className="text-sm font-black text-[#083B2E]">
-                          {t.imageUpload}
-                        </span>
-                        <span className="text-[10px] text-[#5E6B66]">{t.imageHint}</span>
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <p className="mb-2 text-xs font-black text-[#083B2E]">{t.stepTwo}</p>
-                <div className="rounded-2xl border border-[#E3DAC8] bg-[#FBF7EE] p-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-bold text-[#7A6850]">{t.soundLabel}</p>
-                      <p className="truncate text-sm font-black text-[#083B2E]">
-                        {customAudio
-                          ? `🎙️ ${customAudio.name}`
-                          : `🔊 ${labelForSound(presetSound, locale)}`}
-                      </p>
-                      {customAudio && (
-                        <p className="text-[10px] text-[#5E6B66]">
-                          {formatSeconds(customAudio.duration)} {t.seconds}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      <button
-                        type="button"
-                        onClick={playing ? stopAudio : playCurrent}
-                        className="min-h-[36px] rounded-lg border border-[#0C5A46]/20 bg-white px-2.5 text-[11px] font-black text-[#0C5A46]"
-                      >
-                        {playing ? t.stop : t.listen}
-                      </button>
-                      {customAudio && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setCustomAudio(null);
-                            setAudioStart(0);
-                            setPresetSound(template.sound);
-                            resetResult();
-                          }}
-                          className="min-h-[36px] rounded-lg border border-[#D9D0BE] bg-white px-2.5 text-[10px] font-bold text-[#5E6B66]"
-                        >
-                          {t.useTemplateSound}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                    <label className="block text-[10px] font-bold text-[#5E6B66]">
-                      {t.presetSound}
-                      <select
-                        value={customAudio ? "" : presetSound}
-                        onChange={(event) => {
-                          setCustomAudio(null);
-                          setAudioStart(0);
-                          setPresetSound(event.target.value as SoundKind);
-                          resetResult();
-                        }}
-                        className="mt-1 min-h-[40px] w-full rounded-lg border border-[#D9D0BE] bg-white px-2 text-xs font-bold text-[#083B2E] outline-none focus:border-[#C89B3C]"
-                      >
-                        {customAudio && <option value="">{t.customAudio}</option>}
-                        {(Object.keys(SOUND_LABELS) as SoundKind[]).map((kind) => (
-                          <option key={kind} value={kind}>
-                            {labelForSound(kind, locale)}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <div className="flex items-end gap-2">
-                      <button
-                        type="button"
-                        onClick={startRecording}
-                        className={`min-h-[40px] flex-1 rounded-lg border px-2 text-[11px] font-black transition-colors ${
-                          recording
-                            ? "border-red-300 bg-red-50 text-red-700"
-                            : "border-[#0C5A46]/20 bg-white text-[#0C5A46]"
-                        }`}
-                      >
-                        {recording
-                          ? `● ${t.stopRecord} ${formatSeconds(recordSeconds)}s`
-                          : `🎙️ ${t.record}`}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => audioInputRef.current?.click()}
-                        className="min-h-[40px] flex-1 rounded-lg border border-[#0C5A46]/20 bg-white px-2 text-[11px] font-black text-[#0C5A46]"
-                      >
-                        🎵 {t.uploadAudio}
-                      </button>
-                    </div>
-                  </div>
-
-                  {recording && (
-                    <div className="mt-3 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-3">
-                      <div
-                        className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
-                        style={{
-                          background: `conic-gradient(#DC2626 ${
-                            (Math.min(recordSeconds, 5) / 5) * 360
-                          }deg, #FECACA 0)`,
-                        }}
-                      >
-                        <div className="absolute inset-1 flex items-center justify-center rounded-full bg-white text-sm font-black text-red-700">
-                          {Math.max(0, Math.ceil(5 - recordSeconds))}
-                        </div>
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[11px] font-black text-red-700">
-                          {isArabic ? "جارٍ التسجيل…" : "Recording…"}
-                        </p>
-                        <div className="mt-1 flex h-5 items-end gap-0.5" aria-hidden="true">
-                          {Array.from({ length: 14 }).map((_, index) => (
-                            <span
-                              key={index}
-                              className="w-1 rounded-full bg-red-400 transition-[height] duration-100"
-                              style={{
-                                height: `${5 + recordLevel * (8 + (index % 5) * 2)}px`,
-                              }}
-                            />
-                          ))}
-                        </div>
-                        <p className="mt-1 text-[9px] text-red-700/80">
-                          {t.recordingHint}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {showTrimmer && (
-                    <div className="mt-3 rounded-xl border border-[#D9D0BE] bg-white p-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-[10px] font-black text-[#083B2E]">
-                          {isArabic ? "قص الصوت" : "Trim audio"}
-                        </p>
-                        <p className="text-[9px] font-bold text-[#6F6049]" dir="ltr">
-                          {formatTime(audioStart)} — {formatTime(audioStart + duration)}
-                        </p>
-                      </div>
-                      <div className="relative mt-2 flex h-12 items-end gap-[1px] overflow-hidden rounded-lg bg-[#F3EEE4] px-1">
-                        {waveform.map((peak, index) => (
-                          <span
-                            key={index}
-                            className="min-w-0 flex-1 rounded-t-sm bg-[#0C5A46]/35"
-                            style={{ height: `${Math.max(8, peak * 100)}%` }}
-                            aria-hidden="true"
-                          />
-                        ))}
-                        <span
-                          className="pointer-events-none absolute inset-y-0 border-x-2 border-[#0C5A46] bg-[#0C5A46]/10"
-                          style={{
-                            left: `${
-                              customAudio && customAudio.duration > 0
-                                ? (audioStart / customAudio.duration) * 100
-                                : 0
-                            }%`,
-                            width: `${
-                              customAudio && customAudio.duration > 0
-                                ? (duration / customAudio.duration) * 100
-                                : 100
-                            }%`,
-                          }}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <input
-                        type="range"
-                        min={0}
-                        max={maxAudioStart}
-                        step={0.05}
-                        value={Math.min(audioStart, maxAudioStart)}
-                        onChange={(event) => {
-                          setAudioStart(Number(event.target.value));
-                          resetResult();
-                        }}
-                        aria-label={
-                          isArabic
-                            ? "اختيار بداية المقطع الصوتي"
-                            : "Choose the audio start point"
-                        }
-                        className="mt-2 w-full accent-[#0C5A46]"
-                      />
-                      <p className="text-[9px] leading-4 text-[#6F6049]">
-                        {isArabic
-                          ? `اسحب لاختيار أفضل ${duration} ثوانٍ من المقطع.`
-                          : `Drag to choose the best ${duration} seconds of the clip.`}
-                      </p>
-                    </div>
-                  )}
-
-                  <input
-                    ref={audioInputRef}
-                    type="file"
-                    accept="audio/*"
-                    onChange={handleAudioFile}
-                    className="hidden"
-                  />
-                  <p className="mt-2 text-[10px] leading-5 text-[#7A6850]">
-                    {recording ? t.recordingHint : t.privacy}
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <p className="mb-2 text-xs font-black text-[#083B2E]">{t.stepThree}</p>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold text-[#5E6B66]">{t.duration}</span>
-                  {[3, 4, 5].map((value) => (
-                    <button
-                      key={value}
-                      type="button"
-                      onClick={() => {
-                        setDuration(value);
-                        resetResult();
-                      }}
-                      className={`min-h-[38px] rounded-full border px-3 text-xs font-black ${
-                        duration === value
-                          ? "border-[#0C5A46] bg-[#0C5A46] text-white"
-                          : "border-[#D9D0BE] bg-white text-[#5E6B66]"
-                      }`}
-                    >
-                      {value} {t.seconds}
-                    </button>
-                  ))}
-                  <span className="text-[10px] text-[#6F6049]">≤ {MAX_MP4_SECONDS}s</span>
-                </div>
-
-                {mp4Supported === false ? (
-                  <button
-                    type="button"
-                    onClick={handleDownloadFallback}
-                    className="mt-4 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-500 px-4 py-3 text-sm font-black text-white shadow-lg shadow-emerald-600/20 transition-all hover:from-emerald-500 hover:to-green-400 active:scale-[0.99]"
-                  >
-                    ⬇️ {isArabic ? "تنزيل الصورة + الصوت للآيفون" : "Download image + audio for iPhone"}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleCreate}
-                    disabled={isExporting}
-                    className="mt-4 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0C5A46] to-[#12745B] px-4 py-3 text-sm font-black text-white shadow-lg shadow-[#0C5A46]/20 transition-all hover:from-[#083B2E] hover:to-[#0C5A46] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55"
-                  >
-                    {isExporting ? (
-                      <>
-                        <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />
-                        {t.creating}
-                      </>
-                    ) : (
-                      <>🎬 {t.create}</>
-                    )}
-                  </button>
-                )}
-                {isExporting && (
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E7DFD3]">
-                    <div
-                      className="h-full rounded-full bg-[#C89B3C] transition-[width] duration-200"
-                      style={{ width: `${Math.round(progress * 100)}%` }}
-                    />
-                  </div>
-                )}
-                {mp4Supported === false && (
-                  <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-[11px] leading-5 text-emerald-900">
-                    {isArabic
-                      ? "متصفحك لا يدعم تصدير MP4 مباشرة. استخدم الزر الأخضر لتنزيل صورة PNG وصوت WAV، ثم أضفهما من محرر واتساب."
-                      : "Your browser cannot export MP4 directly. Use the green button to download a PNG image and WAV audio, then add both in WhatsApp's sticker editor."}
-                  </p>
-                )}
-                {error && (
-                  <p className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-[11px] font-bold leading-5 text-red-700" role="alert">
-                    {error}
-                  </p>
-                )}
-              </div>
-
-              {resultUrl && (
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-black text-[#083B2E]">✅ {t.resultTitle}</p>
-                      <p className="mt-0.5 text-[10px] leading-5 text-[#5E6B66]">
-                        {t.resultHint}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={resetResult}
-                      className="text-[10px] font-bold text-[#5E6B66] underline underline-offset-4"
-                    >
-                      {t.again}
-                    </button>
-                  </div>
-                  <video
-                    src={resultUrl}
-                    controls
-                    playsInline
-                    className="mt-3 aspect-square w-full rounded-xl bg-black"
-                  />
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={handleDownloadResult}
-                      className="min-h-[42px] flex-1 rounded-xl bg-[#0C5A46] px-3 text-xs font-black text-white"
-                    >
-                      ⬇️ {t.download}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleShareResult}
-                      className="min-h-[42px] rounded-xl border border-[#0C5A46]/25 bg-white px-3 text-xs font-black text-[#0C5A46]"
-                    >
-                      ↗ {t.share}
-                    </button>
-                  </div>
-                  <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[9px] font-bold text-[#5E6B66]">
-                    <div className="rounded-lg bg-white/70 px-1 py-2">
-                      <span className="block text-base" aria-hidden="true">🗂️</span>
-                      {isArabic ? "الملصقات" : "Stickers"}
-                    </div>
-                    <div className="rounded-lg bg-white/70 px-1 py-2">
-                      <span className="block text-base" aria-hidden="true">➕</span>
-                      {isArabic ? "إنشاء" : "Create"}
-                    </div>
-                    <div className="rounded-lg bg-white/70 px-1 py-2">
-                      <span className="block text-base" aria-hidden="true">🔊</span>
-                      {isArabic ? "الصوت الأصلي" : "Original sound"}
-                    </div>
-                  </div>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        resetResult();
-                        setMode("template");
-                      }}
-                      className="min-h-[38px] rounded-xl border border-[#0C5A46]/25 bg-white px-2 text-[10px] font-black text-[#0C5A46]"
-                    >
-                      ✨ {isArabic ? "جرّب ملصقاً آخر" : "Make another sticker"}
-                    </button>
-                    <a
-                      href={shareToolHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-[38px] items-center justify-center rounded-xl border border-[#0C5A46]/25 bg-[#0C5A46]/[0.05] px-2 text-[10px] font-black text-[#0C5A46]"
-                    >
-                      💬 {isArabic ? "شارك الأداة على واتساب" : "Share the tool on WhatsApp"}
-                    </a>
-                  </div>
-                </div>
-              )}
-
-              <details className="rounded-2xl border border-[#E3DAC8] bg-white px-3 py-2">
-                <summary className="cursor-pointer text-[11px] font-black text-[#5E6B66]">
-                  {t.fallback}
-                </summary>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={handleDownloadPng}
-                    className="min-h-[38px] rounded-lg border border-[#D9D0BE] bg-[#FBF7EE] px-3 text-[10px] font-bold text-[#083B2E]"
-                  >
-                    🖼️ {t.downloadPng}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleExportWebp}
-                    className="min-h-[38px] rounded-lg border border-[#0C5A46] bg-[#0C5A46] px-3 text-[10px] font-bold text-white"
-                  >
-                    🌐 {isArabic ? "ستيكر WebP لواتساب" : "WhatsApp WebP sticker"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleDownloadWav}
-                    className="min-h-[38px] rounded-lg border border-[#D9D0BE] bg-[#FBF7EE] px-3 text-[10px] font-bold text-[#083B2E]"
-                  >
-                    🎵 {t.downloadWav}
-                  </button>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div className="mt-5 rounded-2xl bg-[#FBF7EE] px-4 py-3 text-xs leading-6 text-[#5E4A2A]">
-            <p className="font-black text-[#8A5A12]">{t.stepsTitle}</p>
-            <ol className="mt-1 list-decimal space-y-1 ps-4">
-              {t.stepList.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            <p className="mt-2 text-[10px] text-[#7A6850]">{t.qrNote}</p>
-          </div>
-        </div>
-        )}
+        <WhatsAppStickerStudioV2 locale={locale} />
 
       </div>
 
@@ -1987,7 +1178,7 @@ export default function WhatsAppAudioStickers({
               </>
             ) : (
               <>
-                In November 2026 WhatsApp began rolling out sound stickers: a photo or short video with an audio clip that plays when the recipient taps the speaker icon. Instead of a silent emoji or a text message, you can send a “Congrats” sticker with applause, a “You cracked me up” sticker with a real laugh, or a short dua in a warm voice.{" "}
+                In November 2026 WhatsApp began rolling out sound stickers: a short video with an audio clip that plays when the recipient taps the speaker icon. Instead of a silent emoji or a text message, you can send a “Congrats” sticker with applause, a “You cracked me up” sticker with a real laugh, or a short dua in a warm voice.{" "}
                 <a
                   href="/en/blog/whatsapp-audio-stickers-2026"
                   className="font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4"
@@ -2006,7 +1197,7 @@ export default function WhatsAppAudioStickers({
           <p className="mt-2 text-sm leading-8 text-[#5E6B66]">
             {isArabic
               ? "تجمع أداة «أدواتك» بين ميزتين في مكان واحد: معرض ستيكرات صوتية جاهزة يمكنك معاينتها وسماع صوتها وتحميلها أو التعديل على نصها فوراً، واستوديو يصنع ملصقاً صوتياً مخصصاً من مقطع فيديو: ارفع الفيديو، واقصص الجزء المطلوب حتى 10 ثوانٍ، ثم نزّل ملف WebP متحرك 512×512 أقل من 500 كيلوبايت مع ملف صوت WAV منفصل لنفس اللقطة."
-              : "This tool combines two things: a gallery of ready sound stickers you can preview, hear, download, or edit instantly, and a studio that turns your photo or a ready template into a custom 512×512 MP4 compatible with WhatsApp's sticker editor."}
+              : "This tool combines two things: a gallery of ready sound stickers you can preview, hear, download, or edit instantly, and a studio that turns a short video into a custom sticker: upload the video, trim the part you want up to 10 seconds, then download an animated 512×512 WebP under 500 KB with a separate WAV audio file for the same clip."}
           </p>
         </div>
 
@@ -2014,7 +1205,7 @@ export default function WhatsAppAudioStickers({
           <h2 className="text-xl font-black text-[#083B2E] sm:text-2xl">
             {isArabic
               ? "طريقة استيراد الملصق الصوتي في واتساب (3 خطوات)"
-              : "How to import a WhatsApp audio sticker (3 steps)"}
+              : "How to make a WhatsApp audio sticker (3 steps)"}
           </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {steps.map((step, index) => (
@@ -2055,7 +1246,7 @@ export default function WhatsAppAudioStickers({
           <p className="mt-3 text-xs leading-6 text-[#6F6049]">
             {isArabic
               ? "الأداة تصدّر WebP متحركاً وWAV مباشرة من المتصفح بدون رفع أي ملف. لو متصفحك لا يدعم إنشاء WebP، جرّب Chrome أو Edge أو Firefox. ولو محتاج تزيل الصمت من مقطع أطول قبل القص، استخدم أداة إزالة الصمت من الفيديو."
-              : "The tool exports MP4 directly from your browser. If your browser does not support WebCodecs, use the PNG + WAV fallback in the studio. To prepare a 512×512 image, use the image resizer; for a transparent background, try the background remover."}
+              : "The tool exports an animated WebP and WAV directly from your browser with no uploads. If your browser cannot create WebP, try Chrome, Edge or Firefox. To remove silence from a longer clip before trimming, use the video silence remover."}
           </p>
         </div>
 
@@ -2151,13 +1342,9 @@ export default function WhatsAppAudioStickers({
               <a href="/en/tools/whatsapp-link" className="font-bold text-[#0C5A46] underline underline-offset-4">
                 WhatsApp Link Generator
               </a>
-              , resize a photo with the{" "}
-              <a href="/en/tools/image-resizer" className="font-bold text-[#0C5A46] underline underline-offset-4">
-                Image Resizer
-              </a>
-              , remove a background with the{" "}
-              <a href="/en/tools/background-remover" className="font-bold text-[#0C5A46] underline underline-offset-4">
-                Background Remover
+              , remove silence from a longer video with the{" "}
+              <a href="/en/tools/video-silence-remover" className="font-bold text-[#0C5A46] underline underline-offset-4">
+                Video Silence Remover
               </a>
               , or clean an audio clip with the{" "}
               <a href="/en/tools/silence-remover" className="font-bold text-[#0C5A46] underline underline-offset-4">
@@ -2178,15 +1365,6 @@ export default function WhatsAppAudioStickers({
         </div>
       )}
 
-      {!isArabic && (
-        <a
-          href="#studio-preview"
-          aria-label="Preview the sticker"
-          className="fixed bottom-4 right-4 z-40 flex h-12 items-center gap-1.5 rounded-full border border-[#C89B3C]/40 bg-[#0C5A46] px-4 text-xs font-black text-white shadow-xl shadow-[#0C5A46]/25 lg:hidden"
-        >
-          👁️ Preview
-        </a>
-      )}
 
     </div>
   );

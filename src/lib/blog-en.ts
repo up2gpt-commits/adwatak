@@ -23,7 +23,7 @@ const enBlogPosts: BlogPost[] = [
     slug: "whatsapp-audio-stickers-2026",
     title: "WhatsApp Audio Stickers in 2026: How to Enable and Use Them (Android & iPhone)",
     excerpt:
-      "A practical guide to WhatsApp sound stickers in 2026: the official specs, how to make a sticker from your photo and voice, how to import it, and what to do when the sound button is missing.",
+      "A practical guide to WhatsApp sound stickers in 2026: the official specs, how to turn a short video into an animated WebP sticker with a separate WAV audio clip, how to import it, and what to do when the sound button is missing.",
     date: "2026-11-29",
     category: "Tech",
     readTime: "7 min",
@@ -32,10 +32,12 @@ const enBlogPosts: BlogPost[] = [
       "WhatsApp sound stickers 2026",
       "audio sticker maker",
       "create WhatsApp sticker with sound",
+      "video to WhatsApp sticker WebP",
+      "extract audio WAV",
     ],
     content: `
 <p style="text-align:center;margin:0 0 20px;"><img src="/og/whatsapp-audio-stickers.jpg" alt="WhatsApp audio stickers — gallery and sound sticker maker" width="1200" height="630" loading="eager" decoding="async" style="width:100%;height:auto;border-radius:18px;box-shadow:0 12px 30px rgba(8,59,46,0.16);" /></p>
-<p>WhatsApp started rolling out sound stickers in November 2026. The idea is simple: a photo or short clip with a sound that plays when the recipient taps the speaker icon on the sticker. The rollout is gradual, so some accounts see the feature before others. This guide covers the official file specs, how to prepare the MP4, and how to import it on Android and iPhone.</p>
+<p>WhatsApp started rolling out sound stickers in November 2026. The idea is simple: a short clip with a sound that plays when the recipient taps the speaker icon on the sticker. The rollout is gradual, so some accounts see the feature before others. This guide covers the official file specs, how to prepare an animated WebP sticker and its WAV audio, and how to import them on Android and iPhone.</p>
 <p style="text-align:center;margin:24px 0;"><a href="/en/tools/whatsapp-audio-stickers" style="display:inline-block;background:#0C5A46;color:#fff;padding:14px 24px;border-radius:14px;font-weight:800;text-decoration:none;">Try the WhatsApp Audio Sticker Maker</a></p>
 
 <h2>What is new in WhatsApp sound stickers?</h2>
@@ -46,36 +48,37 @@ const enBlogPosts: BlogPost[] = [
 <thead><tr style="background:#FBF7EE;"><th style="border:1px solid #E3DAC8;padding:10px;text-align:left;">Item</th><th style="border:1px solid #E3DAC8;padding:10px;text-align:left;">Spec</th></tr></thead>
 <tbody>
 <tr><td style="border:1px solid #E3DAC8;padding:10px;">Sticker size</td><td style="border:1px solid #E3DAC8;padding:10px;">512 × 512 px (square)</td></tr>
-<tr><td style="border:1px solid #E3DAC8;padding:10px;">Video</td><td style="border:1px solid #E3DAC8;padding:10px;">MP4, H.264</td></tr>
-<tr><td style="border:1px solid #E3DAC8;padding:10px;">Audio</td><td style="border:1px solid #E3DAC8;padding:10px;">AAC</td></tr>
-<tr><td style="border:1px solid #E3DAC8;padding:10px;">Max duration with video</td><td style="border:1px solid #E3DAC8;padding:10px;">5 seconds</td></tr>
-<tr><td style="border:1px solid #E3DAC8;padding:10px;">Still image fallback</td><td style="border:1px solid #E3DAC8;padding:10px;">PNG + WAV audio up to 10 seconds</td></tr>
+<tr><td style="border:1px solid #E3DAC8;padding:10px;">Sticker format</td><td style="border:1px solid #E3DAC8;padding:10px;">Animated WebP</td></tr>
+<tr><td style="border:1px solid #E3DAC8;padding:10px;">Max file size</td><td style="border:1px solid #E3DAC8;padding:10px;">Under 500 KB (auto-compressed)</td></tr>
+<tr><td style="border:1px solid #E3DAC8;padding:10px;">Max clip length</td><td style="border:1px solid #E3DAC8;padding:10px;">10 seconds (best 3–5)</td></tr>
+<tr><td style="border:1px solid #E3DAC8;padding:10px;">Audio</td><td style="border:1px solid #E3DAC8;padding:10px;">16-bit WAV, separate from the sticker</td></tr>
+<tr><td style="border:1px solid #E3DAC8;padding:10px;">Input video</td><td style="border:1px solid #E3DAC8;padding:10px;">MP4, WebM, MOV</td></tr>
 </tbody>
 </table>
 
 <h2>Make an audio sticker in 3 steps</h2>
-<h3>1. Pick a photo or a template</h3>
-<p>Open the <a href="/en/tools/whatsapp-audio-stickers">WhatsApp audio sticker maker</a>, upload a photo or choose a template, then edit the text and adjust the crop. You can add a white sticker border or choose a rounded or circular shape.</p>
-<h3>2. Add sound</h3>
-<p>Record your voice, upload an audio file, or pick a sound effect such as a laugh, applause, chime, heartbeat, or celebration. Trim the best 5 seconds and choose a 3, 4, or 5-second sticker.</p>
-<h3>3. Download and import</h3>
-<p>Tap “Create MP4 sticker” and download the file. Then open any WhatsApp chat → Stickers → Create sticker → Video → select the MP4 → tap the sound icon → Original sound → save and send.</p>
+<h3>1. Upload your video</h3>
+<p>Open the <a href="/en/tools/whatsapp-audio-stickers">WhatsApp audio sticker maker</a>, then upload an MP4, WebM or MOV video. The tool automatically center-crops it to a 512×512 square and shows a live crop preview.</p>
+<h3>2. Choose the part, up to 10 seconds</h3>
+<p>Use the start and end sliders or pick a 3, 5, 7 or 10-second preset, then check the square preview. The tool compresses automatically to keep the WebP under 500 KB.</p>
+<h3>3. Download the WebP and WAV audio</h3>
+<p>Tap “Create WebP sticker + extract audio” to get an animated WebP sticker and a WAV file for the same clip. Add the WebP to your WhatsApp sticker pack, then send the WAV with it in the chat, or use Add sound in the sticker editor when it is available.</p>
 <p style="text-align:center;margin:24px 0;"><a href="/en/tools/whatsapp-audio-stickers" style="display:inline-block;background:#0C5A46;color:#fff;padding:12px 22px;border-radius:12px;font-weight:800;text-decoration:none;">Create your audio sticker</a></p>
 
 <h2>Why is the “Add sound” button missing?</h2>
-<p>The feature is rolling out per account, not just per app version. Update WhatsApp from Google Play or the App Store, then restart the app. If the button is still missing, wait for the gradual rollout, try another account, or use the PNG + WAV fallback from the tool until it arrives.</p>
+<p>The feature is rolling out per account, not just per app version. Update WhatsApp from Google Play or the App Store, then restart the app. If the button is still missing, wait for the gradual rollout, try another account, or send the WebP sticker with its WAV audio file from the tool until the button arrives.</p>
 
 <h2>Why can’t the recipient hear the sound?</h2>
 <p>The audio does not autoplay. The recipient must tap the speaker icon on the sticker. It also stays silent when the phone is in silent mode or media volume is low. Both people need a WhatsApp version that supports sound stickers.</p>
 
 <h2>Does it work on iPhone?</h2>
-<p>You can create and download the MP4 from Safari on iPhone. Turning it into an audio sticker inside WhatsApp depends on whether the feature is available in your build. If it is not, download the PNG + WAV fallback and add them from the sticker editor when the sound option appears.</p>
+<p>You can create and download the animated WebP and WAV from Safari on iPhone. If Safari cannot create WebP, use Chrome, Edge or Firefox; the WAV still downloads normally. Turning them into an audio sticker inside WhatsApp depends on whether the feature is available in your build. If it is not, add the WebP to a sticker pack and send the WAV alongside it until the sound option appears.</p>
 
 <h2>Quick questions</h2>
-<h3>Does the tool upload my photo or voice?</h3>
-<p>No. All processing happens locally in your browser; images and recordings are never uploaded to a server.</p>
+<h3>Does the tool upload my video or audio?</h3>
+<p>No. All processing happens locally in your browser; videos and audio files are never uploaded to a server.</p>
 <h3>What is the best sticker length?</h3>
-<p>3 to 5 seconds. Shorter clips feel snappier; 5 seconds suits full phrases and sound effects.</p>
+<p>3 to 5 seconds works best for most clips; up to 10 seconds suits longer phrases. The tool compresses automatically to keep the WebP under 500 KB.</p>
 <h3>Can I use a famous song or TikTok clip?</h3>
 <p>Use your own voice or sounds you have permission to use. You are responsible for the rights to any audio you upload or share.</p>
 `,

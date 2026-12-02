@@ -1028,12 +1028,12 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "category": "generators",
     "ar": {
       "title": "ملصقات واتساب بالصوت",
-      "desc": "معرض ستيكرات صوتية وصانع ستيكر من صورتك بصوتك",
+      "desc": "حوّل فيديو قصيراً إلى ملصق WebP وصوت WAV، أو تصفّح معرض الستيكرات",
       "icon": "🎙️"
     },
     "en": {
       "title": "WhatsApp Audio Stickers",
-      "desc": "Browse sound stickers and make your own with a photo and voice",
+      "desc": "Turn short videos into WebP stickers with separate WAV audio",
       "icon": "🎙️"
     }
   },
