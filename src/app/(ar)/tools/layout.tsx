@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ReactNode } from "react";
+import QiblaLensBanner from "@/app/components/QiblaLensBanner";
 
 const baseUrl = "https://adwatak.cloud";
 
@@ -59,5 +60,10 @@ export function createToolMetadata(
 }
 
 export default function ToolsLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <QiblaLensBanner />
+    </>
+  );
 }
