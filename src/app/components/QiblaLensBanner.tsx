@@ -369,7 +369,7 @@ const BANNER_HTML = `
              class="ql-icon"
              width="64"
              height="64"
-             loading="lazy"
+             loading="eager"
              decoding="async"
              itemprop="image" />
       </div>
