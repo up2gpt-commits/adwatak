@@ -5,7 +5,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/admin", "/s/"],
+      // /_next/ must stay crawlable: blocking it stops Googlebot fetching the
+      // JS/CSS chunks it needs to render pages. /og/ is dead (404) — crawling
+      // those URLs only burns crawl budget.
+      disallow: ["/api/", "/admin", "/s/", "/og/"],
     },
     sitemap: "https://adwatak.cloud/sitemap.xml",
   };

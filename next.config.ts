@@ -92,6 +92,11 @@ const nextConfig: NextConfig = {
 
       // /tools and /en/tools are real hub pages now — no redirects here.
 
+      // ── GSC 404 cleanup (2026-12-03): crawled URLs that no longer exist ──
+      { source: "/en/tools/seo", destination: "/en/tools/seo-content-generator", permanent: true },
+      // EN post never existed; the Arabic article is the only live version.
+      { source: "/en/blog/password-security-guide-2026", destination: "/blog/password-security-guide-2026", permanent: true },
+
       // ── Blog slug redirects: AR slugs that differ from EN slugs ──
       // REMOVED 2026-08-04: these slugs exist as REAL Arabic posts in blog.ts,
       // so the redirects hijacked valid AR URLs (sitemap URL → 308 = Redirect error in GSC).
