@@ -444,6 +444,39 @@ export const documents: ToolSeoCluster = {
         },
       ],
     },
+    en: {
+      title: "ATS Resume Checker — Match Score vs a Job Ad",
+      headings: [
+        {
+          h: "What the parser does to your file",
+          p: [
+            "An applicant tracking system converts your file to plain text and then maps that text onto fields: name, contact details, employers, job titles, dates, education, skills. Whatever survives that conversion is what the recruiter's search runs against. A two-column template, a table, a text box, a header or a logo can reorder the text, so a job title lands in the education field and a date range splits across two lines.",
+            "That is why a resume can look excellent on screen and still score badly: the layout carries meaning the parser cannot see. Single column, standard section headings, one date format throughout and a text-based file are the four choices that keep the structure intact.",
+          ],
+        },
+        {
+          h: "Matching the posting without stuffing it",
+          p: [
+            "Use the posting's own wording rather than a synonym: if the ad says stakeholder management, write that, not dealing with stakeholders. Include both the acronym and the spelled-out form of a certification once each, because a recruiter's filter may search either. Put the terms that matter most in the summary and the most recent role, where a human reads first, and never hide keywords in white text or a tiny font — parsers strip formatting and a recruiter still sees the trick.",
+            "A match score measures term overlap with one posting and nothing more. It cannot tell you whether the achievements are strong, whether the seniority fits, or whether a recruiter will recognise the industry. Run it per application on the version you are about to send, fix the missing terms that are genuinely true of your experience, and leave out the ones that are not. An inflated match that collapses in the interview is worse than a lower score that holds up when someone asks about it.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Should I send a PDF or a Word file?",
+          answer: "Either works if it carries selectable text. Export a text-based PDF and check by selecting a line in a viewer, and never send a scan or an image-only export, because the parser gets nothing to read.",
+        },
+        {
+          question: "Why does my two-column resume score badly?",
+          answer: "Parsers read across the page rather than down each column, so a two-column layout interleaves your job titles, dates and bullet points into unusable text. Rebuild it as a single column and the score normally recovers.",
+        },
+        {
+          question: "Does a high match score guarantee an interview?",
+          answer: "No. The score only compares wording with one posting. Interview decisions rest on the strength of your achievements, the fit of your seniority and how a human reads the document.",
+        },
+      ],
+    },
   },
   "bio-generator": {
     ar: {

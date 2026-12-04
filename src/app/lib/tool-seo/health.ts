@@ -519,6 +519,40 @@ export const health: ToolSeoCluster = {
         },
       ],
     },
+    en: {
+      title: "Age Calculator — Exact Age in Years, Months, Days",
+      headings: [
+        {
+          h: "How age is calculated by hand (and why the day count looks odd)",
+          p: [
+            "Subtracting a birth date is done in three columns — days, months, years — and when a column goes negative you borrow from the one on its left. Born 15 March 1990, measured on 10 January 2024: the day column reads 10 minus 15, so borrow the 31 days of December and it becomes 41 minus 15 = 26 days. The month column is now 1 minus 3 minus the borrowed month, still negative, so borrow twelve months from the year column: 13 minus 3 minus 1 = 9 months, and the year column drops to 33. The age is 33 years, 9 months and 26 days, which checks out by adding it back: 15 March 1990 plus 33 years is 15 March 2023, plus nine months is 15 December 2023, plus 26 days is 10 January 2024.",
+            "The borrowing step is where hand calculations usually go wrong: people borrow a flat 30 days instead of the real length of the month before the measuring date, which shifts the answer by a day or two. This calculator uses the actual month length and the leap-year rule, so the day count always adds back to the measuring date exactly.",
+          ],
+        },
+        {
+          h: "Where an exact age is actually required",
+          p: [
+            "School admission is the clearest case. Places are allocated against a cutoff date, not against today, so set the calculate-as-of field to the cutoff and read the years and months. A child who turns six three weeks after the cutoff falls into the next intake, and those three weeks decide the year group. Check the local rule before relying on it, because cutoffs differ between countries and even between school networks.",
+            "Clinics record infants in completed months and weeks rather than years. Age in weeks is total days divided by seven, and the total-days figure on this page is the number to use. HR forms work the other way round: gratuity, probation and notice periods run from the hire date to the last working day, so enter the hire date in the birth field, set the measuring date to the leaving date, and read the service length in years, months and days exactly as the policy states it.",
+            "The same three-column subtraction gives the interval between any two dates — siblings' age difference, the spread of ages in a class, or the gap between two contract milestones. Set the earlier date as the birth date and the later one as the measuring date, and the result is an exact interval rather than a rounded number of years.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "How do I calculate age by hand without a calculator?",
+          answer: "Subtract days, months and years in three columns and borrow from the next column whenever a value is negative. The borrowed month contributes as many days as the month before the measuring date actually has — 28, 29, 30 or 31 — which is why hand totals are often a day out.",
+        },
+        {
+          question: "Does the time of day change my age?",
+          answer: "No. Birth certificates record a calendar date and the calculator compares dates, not timestamps, so the answer is the same at 00:05 and at 23:55 on the same day.",
+        },
+        {
+          question: "How do I get exact years of service for an HR form?",
+          answer: "Put the hire date in the date-of-birth field, tick calculate as of a specific date and enter the last working day. The result is the service length in years, months and days, and the total-days line is what policies that count days use.",
+        },
+      ],
+    },
   },
   "food-calorie-analyzer": {
     ar: {

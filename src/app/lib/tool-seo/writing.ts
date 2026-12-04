@@ -309,6 +309,40 @@ export const writing: ToolSeoCluster = {
         },
       ],
     },
+    en: {
+      title: "Arabic Lorem Ipsum — RTL Placeholder Text",
+      headings: [
+        {
+          h: "What Latin filler cannot show about Arabic text",
+          p: [
+            "Arabic is a joined script: most letters take a different shape at the start, middle and end of a word, and some do not join to the following letter at all. Word width therefore varies far more than in Latin text, and a paragraph that looks balanced in English can break into ragged lines in Arabic at the same column width. Placeholder text in the actual script is the only way to see that happen before launch.",
+            "Two details decide the vertical rhythm. Diacritics sit above and below the letters and need extra line height, so a font that reads well without them can collide once they appear. Numerals are a separate decision: Western digits and Arabic-Indic digits have different widths and different bidirectional behaviour, and a table sized for one misaligns with the other.",
+          ],
+        },
+        {
+          h: "What to test with the placeholder",
+          p: [
+            "Start with the mixed-direction line, because that is where real Arabic interfaces break: a sentence with a product name, a URL or a number in the middle must keep the Arabic reading order while the Latin fragment stays intact. Then check truncation, since in a right-to-left layout the ellipsis belongs at the left end, and the label-to-input alignment in forms, where a long Arabic label wraps to two lines and pushes the field out of line.",
+            "Generate a different length per element instead of pasting one block everywhere: three to six words for a headline, twelve to twenty for a card, eighty to a hundred and twenty for an article body. Keep the same words at every breakpoint so you are comparing layout rather than content.",
+            "One limit is worth stating plainly: this text is for layout only. It has letter shapes but no meaning, so it has to be replaced before publishing, and it cannot stand in for a screen-reader test of real content.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Should the placeholder include diacritics (tashkeel)?",
+          answer: "Test both. Most production Arabic interface copy carries no diacritics, but headings, religious text and poetry often do, and diacritics change the required line height.",
+        },
+        {
+          question: "How do I test a line that mixes Arabic and English?",
+          answer: "Put a Latin product name or a number in the middle of an Arabic sentence and check that the reading order stays correct and the fragment is not split. Wrap the Latin part in an inline element with its own direction if it drifts.",
+        },
+        {
+          question: "Can I publish the generated text as real content?",
+          answer: "No. It is placeholder text with letter shapes but no meaning, meant for layout work, so replace it with real copy before the page goes live.",
+        },
+      ],
+    },
   },
   "ai-essay-writer": {
     ar: {
@@ -347,6 +381,39 @@ export const writing: ToolSeoCluster = {
           question: "هل يمكن الكتابة عن موضوع تقني أو إسلامي؟",
           answer:
             "نعم، وكلما أضفت مراجع أو ضوابط محددة في الطلب خرج النص أقرب لما تريد.",
+        },
+      ],
+    },
+    en: {
+      title: "AI Essay Writer — Structured Drafts on Any Topic",
+      headings: [
+        {
+          h: "Writing a prompt that produces a usable draft",
+          p: [
+            "The output is only as specific as the brief. A prompt carrying five things comes back close to submittable: the exact question or thesis, the audience and level, the length in words, the required structure or citation style, and two or three points the essay must argue. Adding what to avoid helps as well — no rhetorical questions, no filler opener about the modern world, no invented statistics.",
+            "A worked example: 'Write a 700-word argumentative essay for a university politics seminar arguing that compulsory voting raises turnout but weakens informed choice. Use three body sections, one counterargument, APA in-text citations, and no invented sources.' The constraint about sources matters most, because a language model will readily produce a citation that looks correct and does not exist.",
+          ],
+        },
+        {
+          h: "Turning the draft into an essay you can defend",
+          p: [
+            "Read the outline before the prose. If the sections do not answer the question, regenerate instead of patching, because a well-structured wrong answer costs more to repair than a weak first attempt. Once the structure holds, go paragraph by paragraph: verify every factual claim against a source you have opened, replace generic examples with something from your own reading or data, and delete any sentence that only restates the one before it.",
+            "Then rewrite the opening and the conclusion in your own words. Those are the two places a reader hears your voice, and also the two places a generated draft is most likely to be vague. If the essay will be graded, check the institution's rules on AI assistance and disclose what you used; policies differ between departments, and the disclosure is usually what separates acceptable help from a misconduct finding.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Are the citations in the draft real?",
+          answer: "Not necessarily. Open every citation and confirm the source exists and says what the draft claims. Models can produce plausible author names, years and titles for work that was never published.",
+        },
+        {
+          question: "How do I keep my own voice in an AI-assisted essay?",
+          answer: "Write the outline, the opening and the conclusion yourself, then use the generated text only for body paragraphs you have verified and rewritten. Replace generic examples with your own reading, data or observations.",
+        },
+        {
+          question: "Can I submit the output as my own work?",
+          answer: "That depends on your institution's policy, and many treat undisclosed generated text as misconduct. Use the tool for outlining and drafting, check the rule first, and disclose the assistance when disclosure is required.",
         },
       ],
     },
@@ -470,6 +537,40 @@ export const writing: ToolSeoCluster = {
           question: "هل يدعم النص العربي؟",
           answer:
             "نعم، يعمل على النص العربي بالمعايير نفسها مع انتباه أن الأنماط تختلف بين اللغات.",
+        },
+      ],
+    },
+    en: {
+      title: "AI Content Detector — Likelihood Score for Text",
+      headings: [
+        {
+          h: "How a detector turns text into a score",
+          p: [
+            "Most detectors, including this one, do not look for a hidden watermark. They score two statistical properties of the writing. Perplexity measures how predictable each next word is: a model that keeps choosing the most likely continuation produces low-perplexity text. Burstiness measures how much sentence length and structure vary: generated prose tends to hold a steady rhythm, while people write a long clause, then a short one, then a fragment. Low perplexity plus flat burstiness raises the machine score; varied sentences with unexpected word choices push it down.",
+            "Both are probabilities, not evidence. A well-edited human text can score high, because legal boilerplate, lab reports, product descriptions and news briefs are formulaic by design. A translated text often scores higher still, since translation smooths phrasing toward the most predictable option in the target language, and non-native writers are the group most often caught by that effect.",
+          ],
+        },
+        {
+          h: "What to do when a text is flagged",
+          p: [
+            "Treat the score as a reason to look, not a verdict. If you are the author, keep the material that shows the work: successive drafts, notes, the outline, the sources you read, and the dates they were saved. That record is far stronger than any detector reading, in an editorial review and in an academic one.",
+            "If you are the reviewer, ask for the draft history and the source list, then read for what a score cannot measure: specific, checkable detail, an argument that answers an objection, and citations that actually exist. A short conversation about how the piece was researched resolves more cases than a percentage does.",
+            "Run over a queue of submissions, the score works as triage: sort the highest readings to the top and check those first with the source test. What it should not do is decide on its own, because a false positive here costs a writer their credibility and a reviewer their judgement.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What do perplexity and burstiness mean?",
+          answer: "Perplexity is how predictable the next word is at each point in the text; burstiness is how much sentence length and structure vary across the piece. Machine-written prose usually shows both low perplexity and low burstiness.",
+        },
+        {
+          question: "Why does a text I wrote myself score as AI?",
+          answer: "Formulaic genres, heavy editing, translation and writing in a second language all push the text toward predictable phrasing, which is the same pattern the detector looks for. Longer samples and your draft history are the practical answer.",
+        },
+        {
+          question: "Is a high score proof of AI authorship?",
+          answer: "No. The score estimates a linguistic pattern, and even the large paid detectors produce false positives on mixed and translated text. Decisions should rest on drafts, sources and human review rather than one reading.",
         },
       ],
     },
