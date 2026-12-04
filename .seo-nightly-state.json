@@ -1,13 +1,8 @@
 {
  "started": "2026-12-03",
  "goal": "index every valuable page and clear all GSC issues",
- "batch_size": 3,
+ "batch_size": 5,
  "queue": [
-  "age-calculator",
-  "ai-content-detector",
-  "ai-essay-writer",
-  "arabic-lorem",
-  "ats-resume-checker",
   "background-remover",
   "barcode-generator",
   "base64-encoder",
@@ -96,8 +91,33 @@
   "youtube-thumbnail-downloader",
   "zakat-calculator"
  ],
- "done": [],
- "runs": [],
+ "done": [
+  "age-calculator",
+  "ai-content-detector",
+  "ai-essay-writer",
+  "arabic-lorem",
+  "ats-resume-checker"
+ ],
+ "runs": [
+  {
+   "date": "2026-12-04",
+   "batch": [
+    "age-calculator",
+    "ai-content-detector",
+    "ai-essay-writer",
+    "arabic-lorem",
+    "ats-resume-checker"
+   ],
+   "deploy_version": "ba888600-0573-455c-8d14-4075906b2685",
+   "commit": "cb49e6e",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 345,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections +3 FAQs each; SERP title de-dup; removed unverified % claims from arabic-lorem copy"
+  }
+ ],
  "known_gsc_issues": {
   "crawled_not_indexed": 115,
   "discovered_not_indexed": 151,
