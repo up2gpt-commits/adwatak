@@ -3,11 +3,6 @@
  "goal": "index every valuable page and clear all GSC issues",
  "batch_size": 5,
  "queue": [
-  "background-remover",
-  "barcode-generator",
-  "base64-encoder",
-  "bio-generator",
-  "bmi-calculator",
   "calorie-calculator",
   "car-installment",
   "color-converter",
@@ -96,7 +91,12 @@
   "ai-content-detector",
   "ai-essay-writer",
   "arabic-lorem",
-  "ats-resume-checker"
+  "ats-resume-checker",
+  "background-remover",
+  "barcode-generator",
+  "base64-encoder",
+  "bio-generator",
+  "bmi-calculator"
  ],
  "runs": [
   {
@@ -116,6 +116,24 @@
    "sitemap_bad": 0,
    "result": "ok",
    "note": "en deep sections +3 FAQs each; SERP title de-dup; removed unverified % claims from arabic-lorem copy"
+  },
+  {
+   "date": "2026-12-05",
+   "batch": [
+    "background-remover",
+    "barcode-generator",
+    "base64-encoder",
+    "bio-generator",
+    "bmi-calculator"
+   ],
+   "deploy_version": "0e24168c-1b47-4804-978e-15baef992575",
+   "commit": "f9cdcba",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 345,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections (+259 to +340 words each) + 3 FAQs per page from tool-seo/nightly.ts; SERP titles de-duplicated (barcode/bmi/bio/base64/background-remover); build script PATH fixed for node"
   }
  ],
  "known_gsc_issues": {
