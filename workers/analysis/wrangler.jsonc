@@ -37,7 +37,7 @@
     {
       "binding": "DB",
       "database_name": "adwatak-analysis",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "fd82d4b1-892e-42f4-aad2-68135690fd0f",
       "migrations_dir": "migrations"
     }
   ],
