@@ -1,0 +1,29 @@
+{
+  "name": "@adwatak/analysis-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate:local": "wrangler d1 migrations apply adwatak-analysis --local",
+    "db:migrate:remote": "wrangler d1 migrations apply adwatak-analysis --remote",
+    "db:seed:local": "node scripts/build-seed.mjs && wrangler d1 execute adwatak-analysis --local --file=seed.sql",
+    "db:seed:remote": "node scripts/build-seed.mjs && wrangler d1 execute adwatak-analysis --remote --file=seed.sql",
+    "db:status:local": "wrangler d1 execute adwatak-analysis --local --command=\"SELECT report_date, lang, status, is_fallback, published_at FROM daily_reports ORDER BY report_date DESC LIMIT 10\"",
+    "db:status:remote": "wrangler d1 execute adwatak-analysis --remote --command=\"SELECT report_date, lang, status, is_fallback, published_at FROM daily_reports ORDER BY report_date DESC LIMIT 10\""
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.3.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.169.1"
+  }
+}

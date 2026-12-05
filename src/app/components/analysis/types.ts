@@ -14,6 +14,21 @@ export interface AnalysisSnapshot {
   changePercent: number;
   ounceUsd: number;
   usdToEgp: number;
+  /** Extended indicators returned by the Phase 2A analysis worker. */
+  openUsdPerOz?: number;
+  highUsdPerOz?: number;
+  lowUsdPerOz?: number;
+  closeUsdPerOz?: number;
+  change1dPercent?: number;
+  change7dPercent?: number;
+  change30dPercent?: number;
+  sma7Egp21?: number;
+  sma20Egp21?: number;
+  rsi14?: number;
+  volatilityPercent?: number;
+  avgRangePercent?: number;
+  range30HighEgp21?: number;
+  range30LowEgp21?: number;
 }
 
 export interface AnalysisLevel {

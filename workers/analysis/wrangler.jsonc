@@ -1,0 +1,58 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "adwatak-analysis",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "workers_dev": true,
+  "upload_source_maps": false,
+
+  // 10:30 NY primary, 11:30 NY retry. One of the 14:30/15:30 triggers is the
+  // primary and the other is the retry depending on US daylight saving time.
+  // 16:30 UTC is the EST retry.
+  "triggers": {
+    "crons": [
+      "30 14 * * 1-5",
+      "30 15 * * 1-5",
+      "30 16 * * 1-5"
+    ]
+  },
+
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SITE_URL": "https://adwatak.cloud",
+    "REPORT_LANG": "ar",
+    "GENERATION_MODEL": "deepseek-v4-flash",
+    "PROMPT_VERSION": "phase2a-v1",
+    "GOLD_FALLBACK_URL": "https://green-darkness-beba.nutnutnut223344.workers.dev"
+  },
+
+  // Replace these with the IDs returned by:
+  //   npx wrangler d1 create adwatak-analysis
+  //   npx wrangler kv namespace create CACHE
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "adwatak-analysis",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "997c3578405244ea91e3f327ce0b99ae"
+    }
+  ]
+
+  // Public API routing:
+  // Option A (recommended for phase 2A): keep workers.dev for testing.
+  // Option B: uncomment and set a custom domain:
+  // "routes": [{ "pattern": "analysis.adwatak.cloud", "custom_domain": true }]
+  //
+  // The public API on adwatak.cloud/api/analysis should be a small site proxy
+  // (service binding or fetch) to this worker. See README.md.
+}

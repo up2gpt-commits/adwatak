@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate Cloudflare Worker package (own tsconfig/toolchain).
+    "workers/**",
   ]),
 ]);
 
