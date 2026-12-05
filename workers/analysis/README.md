@@ -264,7 +264,10 @@ Update `wrangler.jsonc` with the returned `database_id` and KV `id`.
 
 ```bash
 npm run db:migrate:remote
-npm run db:seed:remote
+
+# Demo seed only. It overwrites reports for the same dates, so never run it
+# against a database that already has real published reports.
+SEED_CONFIRM=yes npm run db:seed:remote
 
 npx wrangler secret put DEEPSEEK_API_KEY
 npx wrangler secret put CRON_SECRET
