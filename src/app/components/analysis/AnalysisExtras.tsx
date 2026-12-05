@@ -73,7 +73,7 @@ function NewsCard({ report }: { report: AnalysisReport }) {
             أخبار السوق
           </div>
           <h2 className="text-2xl font-extrabold text-[#0B3B2E]">
-            أهم أخبار الذهب
+            أهم أخبار السوق
           </h2>
         </div>
         <Badge tone="neutral">

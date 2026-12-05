@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseGoogleNews, parseYahooChart } from "../src/lib/market-data";
+import {
+  parseGoogleNews,
+  parseRssNews,
+  parseYahooChart,
+} from "../src/lib/market-data";
 
 describe("Yahoo chart parsing", () => {
   it("parses candles and the current price", () => {
@@ -60,5 +64,24 @@ describe("Google News RSS parsing", () => {
     expect(items[0]?.title).toContain("الذهب");
     expect(items[0]?.source).toBe("Reuters");
     expect(items[0]?.url).toBe("https://example.com/gold");
+  });
+
+  it("uses the feed name when the RSS item has no source tag", () => {
+    const xml = `
+      <rss>
+        <channel>
+          <item>
+            <title>الذهب يتداول قرب أعلى مستوى أسبوعي</title>
+            <link>https://example.com/gold-weekly</link>
+            <pubDate>Sat, 05 Dec 2026 21:24:00 GMT</pubDate>
+          </item>
+        </channel>
+      </rss>
+    `;
+
+    const items = parseRssNews(xml, "أرقام — نبض السوق");
+    expect(items).toHaveLength(1);
+    expect(items[0]?.source).toBe("أرقام — نبض السوق");
+    expect(items[0]?.publishedAt).toBe("2026-12-05T21:24:00.000Z");
   });
 });

@@ -28,6 +28,22 @@ const YAHOO_HOSTS = [
 const NEWS_URL =
   "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%B0%D9%87%D8%A8&hl=ar&gl=EG&ceid=EG:ar";
 
+/**
+ * Google News aggressively rate-limits Cloudflare egress IPs (observed 503).
+ * These Arabic financial feeds are tested from inside Cloudflare and return
+ * valid RSS, so they act as ordered fallbacks when Google is unavailable.
+ */
+export const NEWS_FALLBACK_FEEDS = [
+  {
+    name: "سكاي نيوز عربية — اقتصاد",
+    url: "https://www.snabusiness.com/rss/iqtisad/rss.xml",
+  },
+  {
+    name: "أرقام — نبض السوق",
+    url: "https://www.argaam.com/ar/rss/ho-market-pulse?sectionid=70",
+  },
+] as const;
+
 interface YahooChart {
   candles: MarketCandle[];
   current: number;
@@ -370,7 +386,10 @@ function textValue(value: unknown): string {
   return "";
 }
 
-export function parseGoogleNews(xml: string): MarketNewsItem[] {
+export function parseRssNews(
+  xml: string,
+  defaultSource = "Google News"
+): MarketNewsItem[] {
   const parser = new XMLParser({
     ignoreAttributes: false,
     trimValues: true,
@@ -388,7 +407,7 @@ export function parseGoogleNews(xml: string): MarketNewsItem[] {
     const record = entry as Record<string, unknown>;
     const title = textValue(record.title);
     if (!title) continue;
-    const source = textValue(record.source) || "Google News";
+    const source = textValue(record.source) || defaultSource;
     const link = textValue(record.link);
     const pubDate = textValue(record.pubDate);
     const published = pubDate ? new Date(pubDate) : null;
@@ -408,39 +427,110 @@ export function parseGoogleNews(xml: string): MarketNewsItem[] {
   }
 
   const seen = new Set<string>();
-  return items
-    .filter((item) => {
-      const key = item.title.toLowerCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .slice(0, 8);
+  return items.filter((item) => {
+    const key = item.title.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
-async function loadNews(env: Env): Promise<SourcedNews> {
+export function parseGoogleNews(xml: string): MarketNewsItem[] {
+  return parseRssNews(xml, "Google News").slice(0, 8);
+}
+
+const STRONG_NEWS_KEYWORDS = [
+  "ذهب",
+  "فضة",
+  "معادن",
+  "نفط",
+  "فيدرالي",
+  "تضخم",
+  "فائدة",
+  "دولار",
+  "عوائد",
+  "البنك المركزي",
+  "سلع",
+];
+
+const WEAK_NEWS_KEYWORDS = ["اقتصاد", "أسواق", "بورصة", "استثمار", "بنك", "مالية"];
+
+function rankByRelevance(items: MarketNewsItem[]): MarketNewsItem[] {
+  return items
+    .map((item, index) => {
+      const strong = STRONG_NEWS_KEYWORDS.filter((word) =>
+        item.title.includes(word)
+      ).length;
+      const weak = WEAK_NEWS_KEYWORDS.filter((word) =>
+        item.title.includes(word)
+      ).length;
+      return { item, index, score: strong * 2 + weak };
+    })
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((entry) => entry.item);
+}
+
+async function fetchNewsFeed(
+  url: string,
+  defaultSource: string,
+  rank = false
+): Promise<MarketNewsItem[] | null> {
   try {
-    const response = await fetchWithTimeout(NEWS_URL, {
+    const response = await fetchWithTimeout(url, {
       headers: { accept: "application/rss+xml,application/xml,text/xml" },
     });
     if (!response.ok) {
-      throw new Error(`Google News returned ${response.status}`);
+      console.warn(`${defaultSource} returned ${response.status}`);
+      return null;
     }
-    const items = parseGoogleNews(await response.text());
+    const parsed = parseRssNews(await response.text(), defaultSource);
+    const items = (rank ? rankByRelevance(parsed) : parsed).slice(0, 8);
+    if (items.length === 0) {
+      console.warn(`${defaultSource} returned no items`);
+      return null;
+    }
+    return items;
+  } catch (error) {
+    console.warn(`${defaultSource} failed`, String(error));
+    return null;
+  }
+}
+
+async function loadNews(env: Env): Promise<SourcedNews> {
+  const primary = await fetchNewsFeed(NEWS_URL, "Google News");
+  if (primary) {
     const news: SourcedNews = {
-      items,
+      items: primary,
       source: "Google News RSS",
-      degraded: items.length === 0,
+      degraded: false,
       fetchedAt: new Date().toISOString(),
     };
     await writeCache(env, KV_KEYS.marketNews("ar"), news);
     return news;
-  } catch (error) {
-    console.warn("News primary failed; trying cache", String(error));
+  }
+
+  const fallbackResults = await Promise.all(
+    NEWS_FALLBACK_FEEDS.map(async (feed) => ({
+      feed,
+      items: await fetchNewsFeed(feed.url, feed.name, true),
+    }))
+  );
+  const fallback = fallbackResults.find(
+    (result) => result.items && result.items.length > 0
+  );
+  if (fallback?.items) {
+    const news: SourcedNews = {
+      items: fallback.items,
+      source: fallback.feed.name,
+      degraded: true,
+      fetchedAt: new Date().toISOString(),
+    };
+    await writeCache(env, KV_KEYS.marketNews("ar"), news);
+    return news;
   }
 
   const cached = await readCache<SourcedNews>(env, KV_KEYS.marketNews("ar"));
-  if (cached?.items) {
+  if (cached?.items?.length) {
     return {
       ...cached,
       source: `${cached.source} (cache)`,

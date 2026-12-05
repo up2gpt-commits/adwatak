@@ -141,8 +141,12 @@ bypass the lock safety of a concurrent run.
 |---|---|---|---|
 | Gold candles | Yahoo `GC=F` (`query1`, then `query2`) | adwatak gold Worker `/history` (SAR/g 24K converted to USD/oz) | KV `market:gold:latest` |
 | USD/EGP | Yahoo `EGP=X` | `open.er-api.com/v6/latest/USD` | `@fawazahmed0/currency-api` then KV |
-| News | Google News RSS (Arabic) | KV `market:news:ar:latest` | empty list, report still publishes |
+| News | Google News RSS (Arabic) | SNA Business RSS (Sky News Arabia economy) | Argaam Market Pulse, then KV |
 
+- Google News returns `503` to Cloudflare egress IPs while the same URL works
+  from a normal network. The two Arabic financial feeds above were verified
+  from inside a Cloudflare Worker, so they fill the news section when Google
+  is unavailable. Fallback items are ranked by gold/macro relevance.
 - All fetches have a 15s timeout and a browser User-Agent.
 - Successful market data is cached in KV for 3 days.
 - If gold or FX completely fail, the run is marked failed and retried by the
