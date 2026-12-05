@@ -28,7 +28,7 @@ function MetricCard({
 }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-3.5 sm:p-4">
-      <div className="text-[11px] font-medium text-white/60">{label}</div>
+      <div className="text-[11px] font-medium text-white/70">{label}</div>
       <div
         className={cx(
           "mt-1.5 text-lg font-extrabold leading-tight sm:text-xl",
@@ -40,7 +40,7 @@ function MetricCard({
         {value}
       </div>
       {detail ? (
-        <div className="mt-1 text-[10px] text-white/40">{detail}</div>
+        <div className="mt-1 text-[10px] text-white/70">{detail}</div>
       ) : null}
     </div>
   );
@@ -62,7 +62,7 @@ function ConfidenceRing({ value }: { value: number }) {
           <div className="text-xl font-extrabold leading-none text-[#F8F2E6]">
             {safe}%
           </div>
-          <div className="mt-1 text-[9px] text-white/50">ثقة</div>
+          <div className="mt-1 text-[9px] text-white/70">ثقة</div>
         </div>
       </div>
     </div>
@@ -119,7 +119,7 @@ export function AnalysisHero({
 
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <VerdictBadge verdict={report.verdict} />
-              <span className="text-[11px] text-white/50">
+              <span className="text-[11px] text-white/70">
                 تقرير منشور {formatDateTime(report.publishedAt)} بتوقيت القاهرة
               </span>
             </div>
@@ -185,7 +185,7 @@ export function AnalysisHero({
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-white/40">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-white/70">
           <span>
             التقرير القادم: {formatDateTime(report.nextExpectedAt)} بتوقيت القاهرة
           </span>

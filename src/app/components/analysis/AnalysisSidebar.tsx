@@ -85,7 +85,7 @@ function LevelsCard({ report }: { report: AnalysisReport }) {
       </div>
 
       <div className="mt-4 rounded-2xl bg-[#0B3B2E] px-4 py-3 text-white">
-        <div className="text-[10px] text-white/50">السعر الحالي</div>
+        <div className="text-[10px] text-white/70">السعر الحالي</div>
         <div className="mt-1 text-lg font-extrabold">
           <Money
             value={report.snapshot.currentEgp21}
@@ -94,7 +94,7 @@ function LevelsCard({ report }: { report: AnalysisReport }) {
             className="text-white"
           />
         </div>
-        <div className="mt-1 text-[10px] text-white/50">
+        <div className="mt-1 text-[10px] text-white/70">
           التغير اليومي{" "}
           <span className="font-semibold text-white/70">
             {formatPercent(report.snapshot.changePercent)}

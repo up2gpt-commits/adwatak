@@ -148,7 +148,7 @@ export function Money({
   const currency = (
     <span
       className={cx(
-        "text-[0.56em] font-normal opacity-60",
+        "text-[0.56em] font-normal opacity-80",
         position === "after" ? "ms-1" : "me-1",
         symbolClassName
       )}
@@ -196,6 +196,8 @@ export function ButtonLink({
     className
   );
 
+  const colorStyle = variant === "gold" ? { color: "#12251E" } : undefined;
+
   if (external) {
     return (
       <a
@@ -203,6 +205,7 @@ export function ButtonLink({
         target="_blank"
         rel="noopener noreferrer"
         className={classes}
+        style={colorStyle}
       >
         {children}
         {icon}
@@ -211,7 +214,7 @@ export function ButtonLink({
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} className={classes} style={colorStyle}>
       {children}
       {icon}
     </Link>
@@ -374,7 +377,7 @@ export function CtaCard({
         >
           {buttonLabel}
         </ButtonLink>
-        <p className="mt-3 text-[11px] text-white/50">{note}</p>
+        <p className="mt-3 text-[11px] text-white/70">{note}</p>
       </div>
     </div>
   );
