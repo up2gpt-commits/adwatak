@@ -16,6 +16,7 @@ import { batchC } from "./batchC";
 import { batchF } from "./batchF";
 import { batchG } from "./batchG";
 import { extra4 } from "./extra4";
+import { nightly } from "./nightly";
 
 export type { SeoFaq, SeoHeading, SeoLang, ToolSeoEntry, ToolSeoMap };
 
@@ -133,6 +134,23 @@ for (const [slug, langMap] of Object.entries(batchG)) {
       ...(prev ?? {}),
       headings: e.headings ?? prev?.headings ?? [],
       faqs: e.faqs ?? prev?.faqs ?? [],
+    };
+  }
+}
+
+// دفعات الليلية (cron): تُلحق أقسامًا وأسئلة جديدة، ولا تستبدل أي محتوى قائم.
+// العنوان/الوصف يُؤخذان من الدفعة فقط لو موجودين، لأن باقي المداخل بلا title.
+for (const [slug, langMap] of Object.entries(nightly)) {
+  REGISTRY[slug] = REGISTRY[slug] ?? {};
+  for (const [lang, e] of Object.entries(langMap)) {
+    const key = lang as SeoLang;
+    const prev = REGISTRY[slug][key];
+    REGISTRY[slug][key] = {
+      ...(prev ?? {}),
+      title: e.title ?? prev?.title,
+      description: e.description ?? prev?.description,
+      headings: [...(prev?.headings ?? []), ...(e.headings ?? [])],
+      faqs: [...(prev?.faqs ?? []), ...(e.faqs ?? [])],
     };
   }
 }

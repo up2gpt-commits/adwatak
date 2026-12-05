@@ -4,7 +4,7 @@
 set -euo pipefail
 
 cd /home/ops123/adwatak
-export PATH=/usr/local/bin:/usr/bin:/bin:$PATH
+export PATH=/home/ops123/.hermes/node/bin:/usr/local/bin:/usr/bin:/bin:$PATH
 
 # Credentials live in the Windows desktop env file (never committed).
 ENV_FILE="/mnt/c/Users/SO__W/Desktop/cloudflare.env"
