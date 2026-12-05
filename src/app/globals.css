@@ -259,6 +259,11 @@ input, textarea, select {
 
 /* Dark mode overrides */
 [data-theme="dark"] .bg-white { background-color: #15261F !important; }
+
+/* The daily-analysis section is intentionally light in both themes. */
+html[data-theme="dark"] .analysis-light .bg-white {
+  background-color: #FFFFFF !important;
+}
 [data-theme="dark"] .bg-gray-50 { background-color: #10201A !important; }
 [data-theme="dark"] .border-gray-100,
 [data-theme="dark"] .border-gray-200,
