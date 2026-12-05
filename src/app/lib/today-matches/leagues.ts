@@ -378,6 +378,32 @@
  *      non-400 error set, so a burst is indistinguishable from "all idle". Re-ran after the
  *      burst cleared: 8 / 3 / 1 / 1. **Always curl a control slug before trusting a
  *      wide-window probe too, not just the catalogue sweep.**
+ *
+ * 2026-12-05: 119 competitions polled (was 116). Tenth saturated 3-day whole-catalogue
+ * sweep (4 candidates, all standing rejects: eng.5 8, usa.ncaa.m.1 4, usa.ncaa.w.1 4,
+ * arg.3 2) and `probe_cups 12` found only `eng.trophy` (mixed EFL/U21, standing reject).
+ * The find came from `probe_idle 31`, which flagged `bra.camp.mineiro` (1 fixture at
+ * D+29) — an UNPOLLED competition that no 3-day sweep can ever see because Brazil's
+ * state championships kick off in January. Probing the four `bra.camp.*` slugs across
+ * 61 days:
+ *
+ *   • `bra.camp.paulista` — 48 fixtures (Palmeiras, Corinthians, Santos, São Paulo,
+ *     Red Bull Bragantino, Mirassol, Novorizontino), first round 2027-01-10.
+ *   • `bra.camp.carioca` — 30 fixtures (Flamengo, Fluminense, Vasco da Gama, Botafogo),
+ *     first round 2027-01-13.
+ *   • `bra.camp.mineiro` — 36 fixtures (Cruzeiro, Atlético-MG, América Mineiro), first
+ *     round 2027-01-03.
+ *   • `bra.camp.gaucho` — 0 across 61 days (Grêmio/Internacional start later); left out
+ *     until a pass actually sees fixtures for it.
+ *
+ *   THE AXIS: after ten passes the *league* matrix is exhausted, but the tool carried
+ *   `bra.1` + `bra.2` + `bra.copa_do_brazil` and none of Brazil's state championships —
+ *   the competitions where Flamengo, Palmeiras and Corinthians actually play in Jan-Feb.
+ *   Judge them by what the fixtures ARE (the 10-28 cup rule), not by in-window count.
+ *   119 × 3 = 357 jobs → still 8 shards at MAX_JOBS_PER_INVOCATION=45, no route change.
+ *
+ *   ⚠️ All three render NOTHING on ship day (Dec 5): their rounds sit at D+29..D+39,
+ *      far outside the 3-day tab strip. They surface automatically in January.
  */
 
 export type Locale = "ar" | "en" | "tr" | "id" | "fr";
@@ -1638,6 +1664,36 @@ export const LEAGUES: LeagueDef[] = [
       tr: "FIFA Kadınlar Şampiyonlar Kupası",
       id: "Piala Juara Wanita FIFA",
       fr: "Coupe des Champions Féminine de la FIFA",
+    },
+  },
+  {
+    slug: "bra.camp.paulista",
+    name: {
+      ar: "بطولة ولاية ساو باولو (باوليستا)",
+      en: "Campeonato Paulista",
+      tr: "Campeonato Paulista (São Paulo eyalet şampiyonası)",
+      id: "Campeonato Paulista (kejuaraan negara bagian São Paulo)",
+      fr: "Championnat de l'État de São Paulo (Paulista)",
+    },
+  },
+  {
+    slug: "bra.camp.carioca",
+    name: {
+      ar: "بطولة ولاية ريو دي جانيرو (كاريوكا)",
+      en: "Campeonato Carioca",
+      tr: "Campeonato Carioca (Rio de Janeiro eyalet şampiyonası)",
+      id: "Campeonato Carioca (kejuaraan negara bagian Rio de Janeiro)",
+      fr: "Championnat de l'État de Rio de Janeiro (Carioca)",
+    },
+  },
+  {
+    slug: "bra.camp.mineiro",
+    name: {
+      ar: "بطولة ولاية ميناس جيرايس (مينيرو)",
+      en: "Campeonato Mineiro",
+      tr: "Campeonato Mineiro (Minas Gerais eyalet şampiyonası)",
+      id: "Campeonato Mineiro (kejuaraan negara bagian Minas Gerais)",
+      fr: "Championnat de l'État du Minas Gerais (Mineiro)",
     },
   },
 
