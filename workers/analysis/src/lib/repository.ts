@@ -323,13 +323,27 @@ export async function publishReport(
     .run();
 
   try {
-    await Promise.all([
-      env.CACHE.put(KV_KEYS.latest(report.lang), JSON.stringify(report)),
-      env.CACHE.put(
-        KV_KEYS.report(report.date, report.lang),
-        JSON.stringify(report)
-      ),
-    ]);
+    const writes = [
+      env.CACHE.put(KV_KEYS.report(report.date, report.lang), JSON.stringify(report)),
+    ];
+
+    // Backfilling an older date must never replace the latest-report cache.
+    // D1 is authoritative, but keeping this key correct avoids an unnecessary
+    // D1 read on every /latest request.
+    const latest = await env.DB.prepare(
+      `SELECT MAX(report_date) AS last_date FROM daily_reports
+       WHERE lang = ? AND status = 'published'`
+    )
+      .bind(report.lang)
+      .first<{ last_date: string | null }>();
+
+    if (!latest?.last_date || report.date >= latest.last_date) {
+      writes.push(
+        env.CACHE.put(KV_KEYS.latest(report.lang), JSON.stringify(report))
+      );
+    }
+
+    await Promise.all(writes);
   } catch (error) {
     // D1 is the source of truth. A KV outage must not mark a published report
     // as failed; the next read can fall back to D1.
