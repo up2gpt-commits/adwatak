@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { APP_IS_LIVE } from "./config";
 import { formatNumber, formatPriceNumber, scoreLabel, verdictLabels } from "./format";
 import type { AnalysisVerdict, BreadcrumbItem } from "./types";
 
@@ -368,15 +369,21 @@ export function CtaCard({
         <GoldMedallion size="sm" />
         <h3 className="mt-4 text-xl font-extrabold leading-snug">{title}</h3>
         <p className="mt-2 text-sm leading-7 text-white/70">{description}</p>
-        <ButtonLink
-          href={href}
-          external
-          variant="gold"
-          className="mt-5 w-full"
-          icon={<DownloadIcon className="h-4 w-4" />}
-        >
-          {buttonLabel}
-        </ButtonLink>
+        {APP_IS_LIVE ? (
+          <ButtonLink
+            href={href}
+            external
+            variant="gold"
+            className="mt-5 w-full"
+            icon={<DownloadIcon className="h-4 w-4" />}
+          >
+            {buttonLabel}
+          </ButtonLink>
+        ) : (
+          <span className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-bold text-[#E9CB84]">
+            قريباً على Google Play
+          </span>
+        )}
         <p className="mt-3 text-[11px] text-white/70">{note}</p>
       </div>
     </div>

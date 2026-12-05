@@ -25,6 +25,9 @@ export const APP_NAME = "جرامك";
 export const APP_DOWNLOAD_URL =
   "https://play.google.com/store/apps/details?id=com.aistudio.goldlive.egp";
 
+/** Flip to true once the Gramak Play Store listing is publicly available. */
+export const APP_IS_LIVE = false;
+
 export const ANALYSIS_BASE_PATH = "/analysis";
 
 export const OG_IMAGE = "/og/adwatak-analysis.png";

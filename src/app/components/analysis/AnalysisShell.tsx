@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { APP_DOWNLOAD_URL, PHASE1_SAMPLE_DATA } from "./config";
+import { APP_DOWNLOAD_URL, APP_IS_LIVE, PHASE1_SAMPLE_DATA } from "./config";
 import { ButtonLink, DownloadIcon, cx } from "./ui";
 
 type ActiveNav = "latest" | "archive";
@@ -58,15 +58,21 @@ export function AnalysisShell({
             الأرشيف
           </NavLink>
         </nav>
-        <ButtonLink
-          href={APP_DOWNLOAD_URL}
-          external
-          variant="gold"
-          className="px-4 py-2 text-xs"
-          icon={<DownloadIcon className="h-4 w-4" />}
-        >
-          حمّل جرامك
-        </ButtonLink>
+        {APP_IS_LIVE ? (
+          <ButtonLink
+            href={APP_DOWNLOAD_URL}
+            external
+            variant="gold"
+            className="px-4 py-2 text-xs"
+            icon={<DownloadIcon className="h-4 w-4" />}
+          >
+            حمّل جرامك
+          </ButtonLink>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A24B]/40 bg-[#C9A24B]/10 px-3 py-2 text-xs font-bold text-[#8A6A1F]">
+            قريباً على Google Play
+          </span>
+        )}
       </div>
 
       {children}
