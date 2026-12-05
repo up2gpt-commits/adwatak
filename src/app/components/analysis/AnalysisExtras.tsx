@@ -62,6 +62,8 @@ function RisksCard({ report }: { report: AnalysisReport }) {
 }
 
 function NewsCard({ report }: { report: AnalysisReport }) {
+  const news = report.news ?? [];
+
   return (
     <section id="analysis-news" className="scroll-mt-24">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -74,44 +76,66 @@ function NewsCard({ report }: { report: AnalysisReport }) {
             أهم أخبار الذهب
           </h2>
         </div>
-        <Badge tone="neutral">{report.news.length} أخبار</Badge>
+        <Badge tone="neutral">
+          {news.length > 0 ? `${news.length} أخبار` : "لا أخبار حديثة"}
+        </Badge>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        {report.news.map((item) => (
-          <a
-            key={item.title}
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col rounded-2xl border border-[#0B3B2E]/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#C9A24B]/50 hover:shadow-[0_16px_40px_-24px_rgba(11,59,46,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A24B]"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <Badge tone="neutral">{item.source}</Badge>
-              <span className="text-[10px] text-[#77685A]">
-                {formatDateTime(item.publishedAt)}
-              </span>
-            </div>
-            <div className="mt-3 flex-1 text-sm font-bold leading-7 text-[#1C1915] group-hover:text-[#0B3B2E]">
-              {item.title}
-            </div>
-            <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8A6A1F]">
-              اقرأ من المصدر
-              <ExternalLinkIcon className="h-3.5 w-3.5" />
-            </div>
-          </a>
-        ))}
-      </div>
+      {news.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[#0B3B2E]/20 bg-white p-6 text-center">
+          <p className="text-sm font-bold text-[#0B3B2E]">
+            لا توجد أخبار متاحة من المصدر الآن
+          </p>
+          <p className="mx-auto mt-2 max-w-xl text-xs leading-6 text-[#77685A]">
+            التحليل الحالي مبني على بيانات السوق والمؤشرات الفنية. أخبار الذهب
+            تظهر هنا تلقائيًا بمجرد توفرها من المصدر.
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {news.map((item) => (
+            <a
+              key={item.title}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col rounded-2xl border border-[#0B3B2E]/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#C9A24B]/50 hover:shadow-[0_16px_40px_-24px_rgba(11,59,46,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A24B]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <Badge tone="neutral">{item.source}</Badge>
+                <span className="text-[10px] text-[#77685A]">
+                  {formatDateTime(item.publishedAt)}
+                </span>
+              </div>
+              <div className="mt-3 flex-1 text-sm font-bold leading-7 text-[#1C1915] group-hover:text-[#0B3B2E]">
+                {item.title}
+              </div>
+              <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8A6A1F]">
+                اقرأ من المصدر
+                <ExternalLinkIcon className="h-3.5 w-3.5" />
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
 
 function SourcesAndDisclaimer({ report }: { report: AnalysisReport }) {
+  const sources = [
+    ...new Set(
+      (report.sources ?? []).filter(
+        (source) => source && source !== "unavailable"
+      )
+    ),
+  ];
+
   return (
     <section className="rounded-3xl border border-[#0B3B2E]/10 bg-[#F7F3EC] p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-bold text-[#0B3B2E]">المصادر:</span>
-        {report.sources.map((source) => (
+        {sources.map((source) => (
           <Badge key={source} tone="neutral">
             {source}
           </Badge>

@@ -119,7 +119,16 @@ export function normalizeScenarios(
 }
 
 function uniqueSources(values: string[]): string[] {
-  return [...new Set(values.filter((value) => value.trim().length > 0))];
+  return [
+    ...new Set(
+      values
+        .map((value) => value.trim())
+        .filter(
+          (value) =>
+            value.length > 0 && value.toLowerCase() !== "unavailable"
+        )
+    ),
+  ];
 }
 
 export function buildReport(

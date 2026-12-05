@@ -10,7 +10,7 @@ export const RETRY_HOUR_NY = 11;
 export const RETRY_MINUTE_NY = 30;
 
 export const DEFAULT_SITE_URL = "https://adwatak.cloud";
-export const DEFAULT_MODEL = "deepseek-v4-flash";
+export const DEFAULT_MODEL = "deepseek-v4-pro";
 export const DEFAULT_PROMPT_VERSION = "phase2a-v1";
 export const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
 
@@ -26,7 +26,7 @@ export const DEEPSEEK_TIMEOUT_MS = 90_000;
 export const MARKET_CACHE_TTL_SECONDS = 60 * 60 * 24 * 3;
 export const LOCK_MINUTES = 15;
 export const MAX_AI_ATTEMPTS = 2;
-export const DEEPSEEK_MAX_TOKENS = 6000;
+export const DEEPSEEK_MAX_TOKENS = 8000;
 export const DEEPSEEK_TEMPERATURE = 0.3;
 
 export const ARCHIVE_PAGE_SIZE = 8;

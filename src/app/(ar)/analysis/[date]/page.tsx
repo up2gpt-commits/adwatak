@@ -9,7 +9,6 @@ import {
 } from "@/app/components/analysis/config";
 import {
   getAdjacentReports,
-  getArchiveItems,
   getReportByDate,
 } from "@/app/components/analysis/data";
 import { formatDateLong } from "@/app/components/analysis/format";
@@ -27,26 +26,20 @@ type PageProps = {
   params: Promise<{ date: string }>;
 };
 
-/**
- * Phase 1: only the sample dates are generated.
- * Phase 2: remove this flag and let D1/KV resolve any valid archive date.
- */
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  return getArchiveItems().map((item) => ({ date: item.date }));
-}
+// Any published date resolves on demand; the edge cache holds the HTML for a
+// short window. New archive dates need no rebuild or generateStaticParams.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { date } = await params;
-  const report = getReportByDate(date);
+  const report = await getReportByDate(date);
   if (!report) return buildAnalysisNotFoundMetadata();
   return buildAnalysisMetadata(report);
 }
 
 export default async function AnalysisDatePage({ params }: PageProps) {
   const { date } = await params;
-  const report = getReportByDate(date);
+  const report = await getReportByDate(date);
   if (!report) notFound();
 
   const breadcrumbs = [
@@ -54,7 +47,7 @@ export default async function AnalysisDatePage({ params }: PageProps) {
     { label: "تحليل الذهب", href: ANALYSIS_BASE_PATH },
     { label: formatDateLong(report.date) },
   ];
-  const { previous, next } = getAdjacentReports(report.date);
+  const { previous, next } = await getAdjacentReports(report.date);
 
   return (
     <AnalysisShell active="latest">

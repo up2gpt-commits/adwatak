@@ -8,15 +8,19 @@ import { formatDateLong } from "@/app/components/analysis/format";
 import { buildAnalysisMetadata } from "@/app/components/analysis/metadata";
 import { Breadcrumbs } from "@/app/components/analysis/ui";
 
+// Always read the latest published report on an edge-cache miss. The site
+// worker caches the rendered HTML for a short window (see worker-cache.js).
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
-  const report = getLatestReport();
+  const report = await getLatestReport();
   return buildAnalysisMetadata(report, {
     canonicalPath: `${ANALYSIS_BASE_PATH}/${report.date}`,
   });
 }
 
-export default function AnalysisLatestPage() {
-  const report = getLatestReport();
+export default async function AnalysisLatestPage() {
+  const report = await getLatestReport();
   const breadcrumbs = [
     { label: "الرئيسية", href: "/" },
     { label: "تحليل الذهب", href: ANALYSIS_BASE_PATH },

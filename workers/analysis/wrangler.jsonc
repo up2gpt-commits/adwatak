@@ -25,7 +25,7 @@
     "ENVIRONMENT": "production",
     "SITE_URL": "https://adwatak.cloud",
     "REPORT_LANG": "ar",
-    "GENERATION_MODEL": "deepseek-v4-flash",
+    "GENERATION_MODEL": "deepseek-v4-pro",
     "PROMPT_VERSION": "phase2a-v1",
     "GOLD_FALLBACK_URL": "https://green-darkness-beba.nutnutnut223344.workers.dev"
   },

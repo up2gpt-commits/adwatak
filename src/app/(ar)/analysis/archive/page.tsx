@@ -23,12 +23,15 @@ type ArchivePageProps = {
   searchParams: Promise<{ page?: string | string[] }>;
 };
 
+// The archive grows every trading day; never freeze it at build time.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   searchParams,
 }: ArchivePageProps): Promise<Metadata> {
   const params = await searchParams;
   const requestedPage = parsePageParam(params.page);
-  const safePage = getArchivePage(requestedPage).pagination.page;
+  const safePage = (await getArchivePage(requestedPage)).pagination.page;
   return buildArchiveMetadata(safePage);
 }
 
@@ -37,7 +40,7 @@ export default async function AnalysisArchivePage({
 }: ArchivePageProps) {
   const params = await searchParams;
   const requestedPage = parsePageParam(params.page);
-  const { items, pagination } = getArchivePage(requestedPage);
+  const { items, pagination } = await getArchivePage(requestedPage);
   const currentPage = pagination.page;
 
   const breadcrumbs = [

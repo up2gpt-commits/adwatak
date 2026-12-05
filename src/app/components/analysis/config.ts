@@ -9,10 +9,11 @@ export const SITE_URL = (
 ).replace(/\/+$/, "");
 
 /**
- * Phase 1 ships sample content so the page can be reviewed before D1/KV is
- * connected. Keep this true until real reports are published.
+ * Shows the trial banner and keeps the pages out of search results while the
+ * pages still use sample content. Real D1-backed reports are live now, so this
+ * stays false; flip it back only if the page must return to sample data.
  */
-export const PHASE1_SAMPLE_DATA = true;
+export const PHASE1_SAMPLE_DATA = false;
 
 export const SITE_NAME = "أدواتك";
 

@@ -205,5 +205,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // Arabic-only daily gold analysis. The date pages are linked from these
+  // two hubs, so the sitemap does not need to freeze a report date at build.
+  entries.push(
+    {
+      url: `${baseUrl}/analysis`,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/analysis/archive`,
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    }
+  );
+
   return entries;
 }

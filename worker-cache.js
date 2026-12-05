@@ -5,8 +5,16 @@ import openNextWorker from "./.open-next/worker.js";
 
 const CACHE = caches.default;
 const TTL_SECONDS = 86400;
+const LATEST_ANALYSIS_TTL_SECONDS = 60;
+const ANALYSIS_TTL_SECONDS = 300;
 
 const BYPASS_PREFIXES = ["/api/", "/admin", "/_next/", "/s/", "/cdn-cgi/"];
+
+function ttlFor(pathname) {
+  if (pathname === "/analysis") return LATEST_ANALYSIS_TTL_SECONDS;
+  if (pathname.startsWith("/analysis/")) return ANALYSIS_TTL_SECONDS;
+  return TTL_SECONDS;
+}
 
 function isCacheable(request) {
   if (request.method !== "GET") return false;
@@ -52,7 +60,10 @@ export default {
     if (res.status === 200 && type.includes("text/html")) {
       const body = await res.arrayBuffer();
       const headers = new Headers(res.headers);
-      headers.set("cache-control", `public, s-maxage=${TTL_SECONDS}`);
+      headers.set(
+        "cache-control",
+        `public, s-maxage=${ttlFor(new URL(request.url).pathname)}`
+      );
       headers.delete("vary");
       headers.delete("set-cookie");
       headers.set("x-edge-cache", "MISS");
