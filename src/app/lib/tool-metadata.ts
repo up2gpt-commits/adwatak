@@ -1968,12 +1968,15 @@ export function generateToolSchemas(
   return [
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
-      "@id": `${url}#webpage`,
+      "@type": "WebApplication",
+      "@id": `${url}#webapp`,
       url,
       name,
       description: description.substring(0, 200),
       inLanguage: inLang,
+      applicationCategory: tool.categoryEn || "Utility",
+      operatingSystem: "All",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       isPartOf: {
         "@type": "WebSite",
         name: "أدواتك — Adwatak",

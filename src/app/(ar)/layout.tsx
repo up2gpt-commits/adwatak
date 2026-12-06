@@ -5,9 +5,11 @@ import StructuredData, { orgSchema, websiteSchema } from "../components/Structur
 
 export const metadata: Metadata = {
   title: {
-    default: "أدواتك — كل الأدوات اللي محتاجها بالعربي",
+    default: "أدواتك — حاسبات مالية ومحولات وأدوات مجانية بدون تسجيل",
     template: "%s — أدواتك",
   },
+  description:
+    "أدوات مجانية أونلاين بالعربية: حاسبات مالية وزكاة وميراث، محولات PDF وصور ونصوص — 92 أداة بدون تسجيل.",
   alternates: {
     canonical: "https://adwatak.cloud",
     languages: {

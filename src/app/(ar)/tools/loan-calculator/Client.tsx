@@ -6,6 +6,7 @@ import RelatedTools from "../../../components/RelatedTools";
 import SEOContent from "../../../components/SEOContent";
 import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
+import TrustNote from "../../../components/TrustNote";
 
 function fmt(n: number) {
   return n.toLocaleString("ar-SA", { maximumFractionDigits: 2 });
@@ -195,6 +196,13 @@ return (
           </div>
         </div>
       )}
+      <TrustNote
+        lang="ar"
+        sources={[
+          { label: "البنك المركزي السعودي", href: "https://www.sama.gov.sa/" },
+          { label: "هيئة الزكاة والضريبة والجمارك", href: "https://zatca.gov.sa/" },
+        ]}
+      />
       <RelatedTools tools={relatedTools} lang="ar" />
       <SEOContent content={seoContent} lang="ar" />
       <FAQSection faqs={faqs} lang="ar" />

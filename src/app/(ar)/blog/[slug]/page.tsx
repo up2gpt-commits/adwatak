@@ -165,7 +165,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <span className="text-sm text-gray-400">⏱️ {post.readTime}</span>
         </div>
 
-        <h1 className="text-3xl font-bold text-gray-900 mb-6 leading-relaxed">{post.title}</h1>
+        <h1 className="text-3xl font-bold text-gray-900 mb-4 leading-relaxed">{post.title}</h1>
+        <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-gray-500">
+          <span>✍️ إعداد: فريق أدواتك</span>
+          <span aria-hidden="true">·</span>
+          <span>آخر تحديث: {post.date}</span>
+        </div>
 
         {/* Featured image */}
         {slug === "youtube-thumbnail-downloader-guide" && (

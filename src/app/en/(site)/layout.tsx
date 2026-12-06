@@ -13,7 +13,7 @@ const baseUrl = "https://adwatak.cloud";
 
 export const metadata: Metadata = {
   title: {
-    default: "Adwatak — Free Online Tools",
+    default: "Adwatak — Free Calculators, Converters & Online Tools",
     template: "%s — Adwatak",
   },
   description: "Free online tools for everyone — calculators, converters, generators, and more. No signup required. 92 tools available.",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Adwatak",
-    title: "Adwatak — 92 Free Online Tools",
+    title: "Adwatak — Free Calculators, Converters & Online Tools",
     description: "Adwatak is the #1 free online tools platform. 92 tools: calculators, converters, QR generators, PDF tools, text tools, image tools, Islamic tools, and AI tools. 100% free, no signup.",
     url: `${baseUrl}/en`,
     images: [
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
         url: `${baseUrl}/og-en.png`,
         width: 1200,
         height: 630,
-        alt: "Adwatak — 92 Free Online Tools",
+        alt: "Adwatak — Free Calculators, Converters & Online Tools",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Adwatak — 92 Free Online Tools",
+    title: "Adwatak — Free Calculators, Converters & Online Tools",
     description: "Adwatak: 92 free online tools. Calculators, converters, generators, PDF, text, image & Islamic tools. No signup. Free forever.",
     images: [`${baseUrl}/og-en.png`],
   },

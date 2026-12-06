@@ -371,7 +371,7 @@ function EnHomeInner() {
             Adwatak (أدواتك) is a free online tools platform built for everyday use — from financial planning and Islamic calculations to text processing, PDF manipulation, and developer utilities. Every tool runs entirely in your browser, so your data stays private. No signup, no uploads, no tracking.
           </p>
           <p className="text-base text-gray-600 leading-8 mb-3">
-            We serve a global audience across five languages: English, Arabic, Turkish, Indonesian, and French. Whether you need a mortgage calculator for a home purchase, a QR code for your business card, or a keyword research tool for SEO, Adwatak has you covered with 92 free utilities.
+            We serve readers in Arabic and English. Whether you need a mortgage calculator for a home purchase, a QR code for your business card, or a keyword research tool for SEO, Adwatak has you covered with 92 free utilities.
           </p>
           <p className="text-base text-gray-600 leading-8">
             All tools are developed with privacy-first architecture — client-side processing means your sensitive financial data, personal documents, and private text never reach a server. We believe useful tools should be accessible to everyone, everywhere, without barriers.

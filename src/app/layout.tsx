@@ -38,8 +38,8 @@ function resolveLocale(
 // once. Adding a template here leaked the Arabic "— أدواتك" suffix onto every
 // non-Arabic locale AND double-suffixed Arabic pages.
 export const metadata: Metadata = {
-  title: "أدواتك — كل الأدوات اللي محتاجها بالعربي",
-  description: "أدوات مجانية أونلاين بالعربية: حاسبات مالية وزكاة وميراث، تحويل هجري وميلادي، PDF، نصوص، صور، أدوات إسلامية وذكاء اصطناعي. أكثر من 80 أداة بدون تسجيل.",
+  title: "أدواتك — حاسبات مالية ومحولات وأدوات مجانية بدون تسجيل",
+  description: "أدوات مجانية أونلاين بالعربية: حاسبات مالية وزكاة وميراث، محولات PDF وصور ونصوص، وأدوات إسلامية — 92 أداة بدون تسجيل.",
   metadataBase: new URL(baseUrl),
   alternates: {
     canonical: baseUrl,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_SA",
     siteName: "أدواتك",
-    title: "أدواتك — 92 أداة مجانية بالعربي",
+    title: "أدواتك — حاسبات مالية ومحولات وأدوات مجانية بدون تسجيل",
     description: "أدواتك منصة الأدوات المجانية الأولى بالعربية. 92 أداة: حاسبات مالية، أدوات إسلامية، محولات، مولدات QR، أدوات PDF ونصوص وصور. كلها مجانية بدون تسجيل.",
     url: baseUrl,
     images: [
@@ -61,13 +61,13 @@ export const metadata: Metadata = {
         url: `${baseUrl}/og-ar.png`,
         width: 1200,
         height: 630,
-        alt: "أدواتك — 92 أداة مجانية بالعربي",
+        alt: "أدواتك — حاسبات ومحولات وأدوات مجانية بدون تسجيل",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "أدواتك — 92 أداة مجانية بالعربي",
+    title: "أدواتك — حاسبات مالية ومحولات وأدوات مجانية بدون تسجيل",
     description: "أدواتك منصة الأدوات المجانية الأولى بالعربية. 92 أداة: حاسبات مالية، أدوات إسلامية، محولات، مولدات QR، أدوات PDF ونصوص وصور. كلها مجانية بدون تسجيل.",
     images: [`${baseUrl}/og-ar.png`],
   },

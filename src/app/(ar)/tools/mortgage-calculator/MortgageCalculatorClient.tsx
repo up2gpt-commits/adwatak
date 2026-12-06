@@ -7,6 +7,7 @@ import RelatedTools from "@/app/components/RelatedTools";
 import SEOContent from "@/app/components/SEOContent";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import ShareButtons from "@/app/components/ShareButtons";
+import TrustNote from "@/app/components/TrustNote";
 import { calculateAmortization, type AmortizationResult } from "@/lib/amortization";
 
 function fmt(n: number) {
@@ -153,9 +154,23 @@ export default function MortgageCalculatorClient(props: Props) {
         </div>
       )}
 
+      <TrustNote
+        lang={lang}
+        sources={
+          lang === "ar"
+            ? [
+                { label: "البنك المركزي السعودي", href: "https://www.sama.gov.sa/" },
+                { label: "الهيئة العامة للإحصاء", href: "https://www.stats.gov.sa/" },
+              ]
+            : [
+                { label: "Saudi Central Bank (SAMA)", href: "https://www.sama.gov.sa/en-US/Pages/default.aspx" },
+                { label: "General Authority for Statistics", href: "https://www.stats.gov.sa/en" },
+              ]
+        }
+      />
+      <RelatedTools tools={relatedTools} lang={lang} />
       <SEOContent content={seoContent} lang={lang} />
       <FAQSection faqs={faqs} lang={lang} />
-      <RelatedTools tools={relatedTools} lang={lang} />
       <ShareButtons lang={lang} />
     </div>
   );

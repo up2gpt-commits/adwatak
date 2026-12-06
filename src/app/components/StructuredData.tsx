@@ -86,16 +86,35 @@ export function websiteSchema(lang: "ar" | "en" | "tr" | "id" | "fr" = "ar") {
 // generateToolSchemas(); two competing WebApplication blocks per page are what
 // produced the duplicate Software App rows in Search Console.
 export function toolSchema(
-  _name: string,
-  _description: string,
+  name: string,
+  description: string,
   url: string,
-  _lang: "ar" | "en" | "tr" | "id" | "fr" = "ar",
-  _category: string = "Finance"
+  lang: "ar" | "en" | "tr" | "id" | "fr" = "ar",
+  category: string = "Finance"
 ) {
+  const inLang =
+    lang === "tr" ? "tr" : lang === "ar" ? "ar" : lang === "id" ? "id" : "en";
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${url}#webpage`,
+    "@type": "WebApplication",
+    "@id": `${url}#webapp`,
+    name,
+    description: description.slice(0, 200),
+    url,
+    inLanguage: inLang,
+    applicationCategory: category || "Utility",
+    operatingSystem: "All",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    isPartOf: {
+      "@type": "WebSite",
+      name: "أدواتك — Adwatak",
+      url: "https://adwatak.cloud/",
+    },
+    author: {
+      "@type": "Organization",
+      name: "Adwatak",
+      url: "https://adwatak.cloud",
+    },
   };
 }
 

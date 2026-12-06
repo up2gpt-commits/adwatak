@@ -46,8 +46,25 @@ export function buildToolSerpTitle(core: string, desc: string, brand: string, mi
   if ((t + suffix).length > max) return clipWords(t, max - suffix.length, true, false);
   if ((t + suffix).length < min && desc) {
     const room = max - suffix.length - t.length - 3;
-    const extra = clipWords(desc, room, true, false);
-    if (extra.length >= 8) return `${t} — ${extra}`;
+    let extra = clipWords(desc, room, true, false);
+
+    // Some registry descriptions start with the tool name itself
+    // ("Mortgage Calculator: calculate…"). Appending that verbatim produced
+    // titles such as "Mortgage Calculator — Mortgage Calculator — Adwatak".
+    // Strip the duplicated prefix, and skip fragments that begin with a
+    // dangling connector ("to find gold…").
+    if (extra.toLowerCase().startsWith(t.toLowerCase())) {
+      extra = extra
+        .slice(t.length)
+        .replace(/^[\s:—–\-|]+/, "")
+        .trim();
+    }
+    if (
+      extra.length >= 8 &&
+      !/^(?:to|for|with|and|or|the|a|an)\b/i.test(extra)
+    ) {
+      return `${t} — ${extra}`;
+    }
   }
   return t;
 }
