@@ -215,7 +215,7 @@ export default function EgyptianStickerLibrary({ locale }: { locale: "ar" | "en"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={CDN + item.thumb}
+                  src={CDN + item.thumb + "?v=2"}
                   alt={`${isAr ? "ملصق صوتي" : "audio sticker"} ${item.id.slice(-4)}`}
                   width={160}
                   height={160}
