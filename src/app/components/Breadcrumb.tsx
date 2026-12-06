@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TOOL_CATEGORY } from "@/app/lib/tool-category-map";
 
@@ -10,7 +11,6 @@ interface BreadcrumbProps {
   categorySlug: string;
   toolName: string;
   lang?: Lang;
-  /** Optional hub URL; keeps the visible trail in sync with the page's JSON-LD. */
   categoryHref?: string;
 }
 
@@ -24,8 +24,6 @@ function slugFromPath(pathname: string): string {
   return m ? decodeURIComponent(m[1]) : "";
 }
 
-// Valid category paths — legacy slugs are kept as a fallback for pages that
-// are not in TOOL_CATEGORY (custom clients), and always point at a live hub.
 const CATEGORY_PATHS: Record<string, string> = {
   calculators: "calculators",
   calculatrices: "calculators",
@@ -58,37 +56,56 @@ const CATEGORY_LABELS: Record<string, Record<Lang, string>> = {
   daily: { ar: "أدوات يومية", en: "Daily Tools", tr: "Diğer", id: "Lainnya", fr: "Autres" },
 };
 
-export default function Breadcrumb({ category, categorySlug, toolName, lang, categoryHref: customCategoryHref }: BreadcrumbProps) {
+export default function Breadcrumb({
+  category,
+  categorySlug,
+  toolName,
+  lang,
+  categoryHref: customCategoryHref,
+}: BreadcrumbProps) {
   const pathname = usePathname() || "/";
   const active = lang ?? langFromPath(pathname);
   const homeText =
-    active === "ar" ? "الرئيسية"
-    : active === "tr" ? "Ana Sayfa"
-    : active === "id" ? "Beranda"
-    : active === "fr" ? "Accueil"
-    : "Home";
+    active === "ar"
+      ? "الرئيسية"
+      : active === "tr"
+        ? "Ana Sayfa"
+        : active === "id"
+          ? "Beranda"
+          : active === "fr"
+            ? "Accueil"
+            : "Home";
   const homeHref = active === "ar" ? "/" : `/${active}`;
   const prefix = active === "ar" ? "" : `/${active}`;
 
-  // The catalog is the source of truth. This fixes stale/mislabelled breadcrumbs
-  // such as the age calculator being filed under "Islamic tools".
-  // A custom hub overrides the catalog so the visible trail matches the
-  // breadcrumb JSON-LD emitted by the page.
-  const categoryKey = customCategoryHref ? null : (TOOL_CATEGORY[slugFromPath(pathname)] ?? CATEGORY_PATHS[categorySlug] ?? null);
-  const categoryLabel = customCategoryHref ? category : categoryKey ? (CATEGORY_LABELS[categoryKey]?.[active] ?? category) : category;
-  const categoryHref = customCategoryHref ?? (categoryKey ? `${prefix}/category/${categoryKey}` : null);
+  const categoryKey = customCategoryHref
+    ? null
+    : (TOOL_CATEGORY[slugFromPath(pathname)] ?? CATEGORY_PATHS[categorySlug] ?? null);
+  const categoryLabel = customCategoryHref
+    ? category
+    : categoryKey
+      ? (CATEGORY_LABELS[categoryKey]?.[active] ?? category)
+      : category;
+  const categoryHref =
+    customCategoryHref ?? (categoryKey ? `${prefix}/category/${categoryKey}` : null);
 
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-gray-500 mb-5 flex items-center gap-2">
-      <a href={homeHref} className="text-blue-600 no-underline hover:underline">{homeText}</a>
+    <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-gray-500">
+      <Link href={homeHref} className="text-blue-600 no-underline hover:underline">
+        {homeText}
+      </Link>
       <span aria-hidden="true" className="text-gray-400">›</span>
       {categoryHref ? (
-        <a href={categoryHref} className="text-blue-600 no-underline hover:underline">{categoryLabel}</a>
+        <Link href={categoryHref} className="text-blue-600 no-underline hover:underline">
+          {categoryLabel}
+        </Link>
       ) : (
         <span className="text-gray-500">{categoryLabel}</span>
       )}
       <span aria-hidden="true" className="text-gray-400">›</span>
-      <span className="text-gray-700 font-medium" aria-current="page">{toolName}</span>
+      <span className="font-medium text-gray-700" aria-current="page">
+        {toolName}
+      </span>
     </nav>
   );
 }

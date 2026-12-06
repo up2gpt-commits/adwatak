@@ -37,6 +37,11 @@ export interface GoldCountry {
   name: string;
   currency: string;
   symbol: string;
+  ogLocale: string;
+  intlLocale: string;
+  timezone: string;
+  jewelryVatRate: number;
+  vatOnMakingOnly?: boolean;
   fixedFx?: number;
 }
 
@@ -46,6 +51,10 @@ export const GOLD_COUNTRIES: Record<GoldCountryKey, GoldCountry> = {
     name: "السعودية",
     currency: "ريال سعودي",
     symbol: "ر.س",
+    ogLocale: "ar_SA",
+    intlLocale: "ar-SA-u-nu-latn",
+    timezone: "Asia/Riyadh",
+    jewelryVatRate: 0.15,
     fixedFx: SAR_PER_USD,
   },
   egypt: {
@@ -53,12 +62,21 @@ export const GOLD_COUNTRIES: Record<GoldCountryKey, GoldCountry> = {
     name: "مصر",
     currency: "جنيه مصري",
     symbol: "ج.م",
+    ogLocale: "ar_EG",
+    intlLocale: "ar-EG-u-nu-latn",
+    timezone: "Africa/Cairo",
+    jewelryVatRate: 0.14,
+    vatOnMakingOnly: true,
   },
   uae: {
     key: "uae",
     name: "الإمارات",
     currency: "درهم إماراتي",
     symbol: "د.إ",
+    ogLocale: "ar_AE",
+    intlLocale: "ar-AE-u-nu-latn",
+    timezone: "Asia/Dubai",
+    jewelryVatRate: 0.05,
     fixedFx: 3.6725,
   },
 };
@@ -164,8 +182,6 @@ async function getUsdToEgp(): Promise<number | null> {
   ) {
     return fallbackRate;
   }
-  // No invented rate: a missing FX quote must fail the page rather than show
-  // a stale constant as today's Egyptian price.
   return null;
 }
 
@@ -173,6 +189,15 @@ export interface GoldHistoryPoint {
   date: string;
   price24: number;
   price21: number;
+  price18: number;
+  changePct: number | null;
+}
+
+export interface GoldBullionItem {
+  label: string;
+  grams: number;
+  price: number;
+  usd: number;
 }
 
 export interface GoldDailyData {
@@ -187,16 +212,40 @@ export interface GoldDailyData {
     k22: number;
     k21: number;
     k18: number;
+    k14: number;
+    k12: number;
   };
+  currentUsd: {
+    ounce: number;
+    k24: number;
+    k22: number;
+    k21: number;
+    k18: number;
+    k14: number;
+    k12: number;
+  };
+  pounds: {
+    p21: number;
+    p22: number;
+    p24: number;
+    p21Usd: number;
+  };
+  bullion: GoldBullionItem[];
+  zakatNisab: number;
   previous24: number;
+  previous21: number;
   change24: number;
+  change21: number;
   changePercent: number;
-  history: GoldHistoryPoint[];
-  last7: GoldHistoryPoint[];
+  weekChangePercent: number | null;
+  history: GoldHistoryPoint[]; // تصاعدي للرسم البياني
+  last7: GoldHistoryPoint[];   // تنازلي (الأحدث أولًا)
+  last30: GoldHistoryPoint[];  // تنازلي (الأحدث أولًا)
 }
 
 export async function getGoldDaily(
-  countryKey: GoldCountryKey
+  countryKey: GoldCountryKey,
+  options?: { throwOnFailure?: boolean }
 ): Promise<GoldDailyData | null> {
   const country = GOLD_COUNTRIES[countryKey];
   if (!country) return null;
@@ -214,21 +263,26 @@ export async function getGoldDaily(
   ]);
 
   const usdPerOz = gold?.price;
-  if (!usdPerOz || !Number.isFinite(usdPerOz) || usdPerOz <= 0) {
-    return null;
-  }
-
   const fxRate =
     typeof egpRate === "number" && Number.isFinite(egpRate) && egpRate > 0
       ? egpRate
       : null;
-  if (fxRate === null) return null;
+
+  if (!usdPerOz || !Number.isFinite(usdPerOz) || usdPerOz <= 0 || fxRate === null) {
+    // عند تفعيل throwOnFailure أثناء ISR، يحتفظ Next.js بآخر نسخة كاش سليمة
+    // بدل استبدالها بصفحة خطأ 200 OK قد يفهرسها Googlebot كـ Soft 404.
+    if (options?.throwOnFailure) {
+      throw new Error(`Failed to fetch live gold data for ${countryKey}`);
+    }
+    return null;
+  }
 
   const factor = fxRate / SAR_PER_USD;
-  const current24 = (usdPerOz / GOLD_OUNCE_GRAMS) * fxRate;
+  const usdGram24 = usdPerOz / GOLD_OUNCE_GRAMS;
+  const current24 = usdGram24 * fxRate;
   const karat = (value: number, k: number) => round(value * (k / 24), 2);
 
-  const history: GoldHistoryPoint[] = (historyRaw ?? [])
+  const rawHistory = (historyRaw ?? [])
     .filter(
       (point) =>
         point &&
@@ -242,15 +296,60 @@ export async function getGoldDaily(
         date: point.date,
         price24: round(price24, 2),
         price21: round(price24 * (21 / 24), 2),
+        price18: round(price24 * (18 / 24), 2),
       };
     })
     .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(-30);
+    .slice(-31); // نأخذ 31 يومًا لحساب نسبة التغير لليوم الـ 30 بدقة
 
+  const historyWithChange: GoldHistoryPoint[] = rawHistory.map((point, index) => {
+    const prev = rawHistory[index - 1];
+    const changePct =
+      prev && prev.price21 > 0
+        ? round(((point.price21 - prev.price21) / prev.price21) * 100, 2)
+        : null;
+    return { ...point, changePct };
+  });
+
+  const history = historyWithChange.slice(-30);
   const previous24 = history.at(-1)?.price24 ?? current24;
+  const current21 = karat(current24, 21);
+  const previous21 = round(previous24 * (21 / 24), 2);
   const change24 = current24 - previous24;
-  const changePercent =
-    previous24 > 0 ? (change24 / previous24) * 100 : 0;
+  const change21 = current21 - previous21;
+  const changePercent = previous24 > 0 ? (change24 / previous24) * 100 : 0;
+
+  const weekAgo = history.length >= 7 ? history[history.length - 7] : history[0];
+  const weekChangePercent =
+    weekAgo && weekAgo.price21 > 0
+      ? round(((current21 - weekAgo.price21) / weekAgo.price21) * 100, 2)
+      : null;
+
+  const bullionSpecs: Array<{ label: string; grams: number }> = [
+    { label: "سبيكة 1 جرام", grams: 1 },
+    { label: "سبيكة 2.5 جرام", grams: 2.5 },
+    { label: "سبيكة 5 جرام", grams: 5 },
+    { label: "سبيكة 10 جرام", grams: 10 },
+    { label: "سبيكة 20 جرام", grams: 20 },
+    { label: "سبيكة أونصة (31.1 جرام)", grams: GOLD_OUNCE_GRAMS },
+    { label: "سبيكة 50 جرام", grams: 50 },
+    { label: "سبيكة 100 جرام", grams: 100 },
+    { label: "سبيكة 1 كيلو", grams: 1000 },
+  ];
+
+  const bullion: GoldBullionItem[] = bullionSpecs.map((item) => ({
+    label: item.label,
+    grams: item.grams,
+    price: round(current24 * item.grams, 2),
+    usd: round(usdGram24 * item.grams, 2),
+  }));
+
+  const k24 = round(current24, 2);
+  const k22 = karat(current24, 22);
+  const k21 = current21;
+  const k18 = karat(current24, 18);
+  const k14 = karat(current24, 14);
+  const k12 = karat(current24, 12);
 
   return {
     country,
@@ -260,16 +359,39 @@ export async function getGoldDaily(
     current: {
       ounce: round(usdPerOz * fxRate, 2),
       kg24: round(current24 * 1000, 2),
-      k24: round(current24, 2),
-      k22: karat(current24, 22),
-      k21: karat(current24, 21),
-      k18: karat(current24, 18),
+      k24,
+      k22,
+      k21,
+      k18,
+      k14,
+      k12,
     },
+    currentUsd: {
+      ounce: round(usdPerOz, 2),
+      k24: round(usdGram24, 2),
+      k22: karat(usdGram24, 22),
+      k21: karat(usdGram24, 21),
+      k18: karat(usdGram24, 18),
+      k14: karat(usdGram24, 14),
+      k12: karat(usdGram24, 12),
+    },
+    pounds: {
+      p21: round(k21 * 8, 2),
+      p22: round(k22 * 8, 2),
+      p24: round(k24 * 8, 2),
+      p21Usd: round(karat(usdGram24, 21) * 8, 2),
+    },
+    bullion,
+    zakatNisab: round(current24 * 85, 2),
     previous24: round(previous24, 2),
+    previous21: round(previous21, 2),
     change24: round(change24, 2),
+    change21: round(change21, 2),
     changePercent: round(changePercent, 2),
+    weekChangePercent,
     history,
-    last7: history.slice(-7),
+    last7: [...history.slice(-7)].reverse(),
+    last30: [...history].reverse(),
   };
 }
 
@@ -338,8 +460,8 @@ function localDateParts(date: Date, timeZone: string) {
 }
 
 function qiblaBearing(lat: number, lng: number): number {
-  const kaabaLat = ((21.4225 * Math.PI) / 180);
-  const kaabaLng = ((39.8262 * Math.PI) / 180);
+  const kaabaLat = (21.4225 * Math.PI) / 180;
+  const kaabaLng = (39.8262 * Math.PI) / 180;
   const phi = (lat * Math.PI) / 180;
   const lambda = (lng * Math.PI) / 180;
   const y = Math.sin(kaabaLng - lambda);
@@ -453,9 +575,6 @@ function getUmalquraFormatter(): Intl.DateTimeFormat | null {
   return umalquraFormatter;
 }
 
-// Umm al-Qura is the calendar Saudi Arabia uses officially. It is computed
-// locally by Intl, so the daily page needs no API. Fall back to the tabular
-// algorithm only if the runtime lacks the calendar.
 function hijriParts(gregorian: Date): { y: number; m: number; d: number } {
   const formatter = getUmalquraFormatter();
   if (formatter) {
@@ -479,8 +598,6 @@ function hijriParts(gregorian: Date): { y: number; m: number; d: number } {
   );
 }
 
-// Gregorian date for a Hijri (Umm al-Qura) date. The tabular converter gives
-// an estimate within a couple of days; scan that window for the exact match.
 function toGregorianUmalqura(
   hy: number,
   hm: number,
@@ -525,10 +642,8 @@ export function getHijriMonthData(hy: number, hm: number): HijriMonthData {
     });
   }
   const last = days.at(-1)?.gregorian ?? first;
-  const prev =
-    hm === 1 ? { hy: hy - 1, hm: 12 } : { hy, hm: hm - 1 };
-  const next =
-    hm === 12 ? { hy: hy + 1, hm: 1 } : { hy, hm: hm + 1 };
+  const prev = hm === 1 ? { hy: hy - 1, hm: 12 } : { hy, hm: hm - 1 };
+  const next = hm === 12 ? { hy: hy + 1, hm: 1 } : { hy, hm: hm + 1 };
   const leading = firstDate.getUTCDay();
   return {
     hy,
@@ -544,8 +659,8 @@ export function getHijriMonthData(hy: number, hm: number): HijriMonthData {
   };
 }
 
-export function getHijriToday(now = new Date()) {
-  const local = localDateParts(now, "Asia/Riyadh");
+export function getHijriToday(now = new Date(), timeZone = "Asia/Riyadh") {
+  const local = localDateParts(now, timeZone);
   const date = toUtcDate(local.y, local.m, local.d);
   const hijri = hijriParts(date);
   const weekday = date.getUTCDay();
@@ -569,8 +684,6 @@ export function getHijriCountdowns(now = new Date()): HijriCountdown[] {
   const todayDate = toUtcDate(local.y, local.m, local.d);
   const today = todayDate.getTime();
   const currentHijriYear = hijriParts(todayDate).y;
-  // Fixed month/day events, rolled forward to the next Hijri year once the
-  // current year's occurrence has passed. Nothing goes stale after Eid.
   const events = [
     { label: "رمضان", hm: 9, hd: 1 },
     { label: "عيد الفطر", hm: 10, hd: 1 },

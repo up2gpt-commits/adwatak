@@ -4,8 +4,14 @@ import { notFound } from "next/navigation";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import DailyGoldChart from "@/app/components/DailyGoldChart";
 import FAQSection from "@/app/components/FAQSection";
+import GoldQuickCalculator from "@/app/components/GoldQuickCalculator";
+import HistoryTable from "@/app/components/HistoryTable";
 import RelatedTools from "@/app/components/RelatedTools";
-import StructuredData, { breadcrumbSchema, faqSchema } from "@/app/components/StructuredData";
+import StructuredData, {
+  breadcrumbSchema,
+  faqSchema,
+  speakableSchema,
+} from "@/app/components/StructuredData";
 import {
   GOLD_COUNTRIES,
   getGoldDaily,
@@ -23,16 +29,9 @@ function isCountry(value: string): value is GoldCountryKey {
   return VALID_COUNTRIES.includes(value as GoldCountryKey);
 }
 
-function tzFor(country: GoldCountryKey): string {
-  return country === "egypt"
-    ? "Africa/Cairo"
-    : country === "uae"
-      ? "Asia/Dubai"
-      : "Asia/Riyadh";
-}
-
-function formatDate(date: { y: number; m: number; d: number }): string {
-  return new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+function formatDate(date: { y: number; m: number; d: number }, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -41,8 +40,18 @@ function formatDate(date: { y: number; m: number; d: number }): string {
   }).format(new Date(Date.UTC(date.y, date.m - 1, date.d)));
 }
 
-function formatUpdated(iso: string, timeZone: string): string {
-  return new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+function formatShortDate(date: { y: number; m: number; d: number }, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(date.y, date.m - 1, date.d)));
+}
+
+function formatUpdated(iso: string, timeZone: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
     dateStyle: "medium",
     timeStyle: "short",
     timeZone,
@@ -58,53 +67,73 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!isCountry(country)) return {};
   const info = GOLD_COUNTRIES[country];
   const data = await getGoldDaily(country);
-  const title = `سعر الذهب اليوم في ${info.name} — عيار 21 و24 | أدواتك`;
+  const hijri = getHijriToday(new Date(), info.timezone);
+  const shortDate = formatShortDate(hijri.gregorian, info.intlLocale);
+
+  const title = data
+    ? `سعر الذهب اليوم في ${info.name} ${shortDate} — عيار 21 بـ ${data.current.k21} ${info.symbol} | أدواتك`
+    : `سعر الذهب اليوم في ${info.name} — عيار 21 و24 والسبائك | أدواتك`;
+
   const description = data
-    ? `سعر جرام الذهب اليوم في ${info.name}: عيار 21 بـ ${data.current.k21} ${info.symbol} وعيار 24 بـ ${data.current.k24} ${info.symbol}، مع حركة آخر 30 يومًا وجدول آخر 7 أيام.`
-    : `سعر الذهب اليوم في ${info.name} بعيارات 21 و24 و22 و18، مع حركة السعر وجدول آخر 7 أيام.`;
+    ? `تحديث مباشر لسعر الذهب اليوم في ${info.name} (${shortDate}): عيار 21 بـ ${data.current.k21} ${info.symbol}، عيار 24 بـ ${data.current.k24} ${info.symbol}، والجنيه الذهب بـ ${data.pounds.p21} ${info.symbol}، مع أسعار السبائك وحاسبة المصنعية وجدول آخر 30 يومًا.`
+    : `سعر الذهب اليوم في ${info.name} بعيارات 24 و22 و21 و18 و14 مع أسعار السبائك والجنيه الذهب وحركة آخر 30 يومًا.`;
+
   const url = `https://adwatak.cloud/gold-price/${country}`;
+
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
-      locale: "ar_EG",
+      locale: info.ogLocale,
       siteName: "أدواتك",
       title,
       description,
       url,
-      images: [{ url: "https://adwatak.cloud/og-ar.png", width: 1200, height: 630, alt: title }],
+      images: [
+        {
+          url: "https://adwatak.cloud/og-ar.png",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
-    twitter: { card: "summary_large_image", title, description, images: ["https://adwatak.cloud/og-ar.png"] },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://adwatak.cloud/og-ar.png"],
+    },
   };
 }
 
-const faqs = [
+const staticFaqs = [
   {
     question: "كيف يتم حساب سعر الذهب اليوم؟",
     answer:
-      "نحوّل سعر الأونصة العالمي بالدولار إلى سعر الجرام، ثم نضربه في سعر صرف العملة المحلية وفي نسبة نقاء العيار. عيار 21 مثلًا = سعر الجرام 24 × 0.875.",
+      "نحوّل سعر الأونصة العالمي الفوري بالدولار إلى سعر الجرام (بالقسمة على 31.1035)، ثم نضربه في سعر صرف العملة المحلية وفي نسبة نقاء العيار. عيار 21 مثلًا يساوي سعر جرام 24 × 0.875.",
   },
   {
     question: "هل السعر المعروض يشمل المصنعية والضريبة؟",
     answer:
-      "لا. السعر استرشادي لقيمة المعدن فقط، ولا يشمل مصنعية الصاغة أو ضريبة المشغولات أو هامش التاجر عند الشراء.",
+      "لا. السعر المعروض هو قيمة الذهب الخام (سعر البورصة العالمي محوّلًا للعملة المحلية) ولا يشمل مصنعية الصاغة أو ضريبة المشغولات. يمكنك استخدام الحاسبة المدمجة أعلى الصفحة لحساب السعر بالمصنعية والضريبة.",
   },
   {
     question: "ما الفرق بين عيار 21 وعيار 24؟",
     answer:
-      "عيار 24 هو ذهب خالص بنسبة 99.9%، وعيار 21 يحتوي على 87.5% ذهب مع معادن أخرى لزيادة الصلابة. لذلك سعر جرام 21 أقل من 24 بنفس النسبة تقريبًا.",
+      "عيار 24 ذهب خالص بنسبة نقاء 99.9% ويُستخدم غالبًا في السبائك الاستثمارية، أما عيار 21 فيحتوي على 87.5% ذهب خالص مع معادن أخرى لزيادة الصلابة وهو الأكثر شيوعًا في المشغولات.",
   },
   {
-    question: "متى يتم تحديث السعر؟",
+    question: "متى يتم تحديث سعر الذهب في الصفحة؟",
     answer:
-      "نحدّث بيانات السوق دوريًا خلال ساعات العمل، ويظهر وقت آخر تحديث أعلى الصفحة. عند تعطل المصدر نعرض آخر قيمة مع وقتها الحقيقي ولا نقدّمها كسعر اليوم.",
+      "تُحدّث بيانات السوق تلقائيًا كل 15 دقيقة خلال ساعات التداول العالمية، ويظهر وقت آخر تحديث فعلي أعلى البطاقة الرئيسية.",
   },
   {
     question: "كيف أحسب زكاة الذهب؟",
     answer:
-      "إذا بلغ الذهب النصاب (85 جرامًا من الذهب الخالص) وحال عليه الحول، تجب الزكاة بنسبة 2.5%. استخدم حاسبة الزكاة لإدخال الوزن والعيار وسعر اليوم.",
+      "تجب الزكاة بنسبة 2.5% إذا بلغ ما تملكه من الذهب النصاب (85 جرامًا من الذهب الخالص عيار 24) وحال عليه حول هجري كامل. تجد قيمة النصاب اليوم محسوبة تلقائيًا في الصفحة مع رابط حاسبة الزكاة.",
   },
 ];
 
@@ -112,27 +141,42 @@ export default async function GoldCountryPage({ params }: PageProps) {
   const { country } = await params;
   if (!isCountry(country)) notFound();
   const info = GOLD_COUNTRIES[country];
+  // ملاحظة: لو رغبت في تفعيل الاحتفاظ بالكاش القديم عند تعطل المصدر أثناء ISR،
+  // مرّر { throwOnFailure: true } بعد التأكد من وجود نسخة مبنية مسبقًا.
   const data = await getGoldDaily(country);
-  const hijri = getHijriToday();
+  const hijri = getHijriToday(new Date(), info.timezone);
   const url = `https://adwatak.cloud/gold-price/${country}`;
-  const tz = tzFor(country);
+  const fullGregorian = formatDate(hijri.gregorian, info.intlLocale);
+
+  const dynamicFaqs = [
+    ...(data
+      ? [
+          {
+            question: `كم سعر جرام الذهب عيار 21 اليوم في ${info.name}؟`,
+            answer: `سجل سعر جرام الذهب عيار 21 اليوم ${fullGregorian} في ${info.name} نحو ${data.current.k21.toLocaleString(info.intlLocale)} ${info.symbol} (${data.currentUsd.k21} دولار)، بينما سجل عيار 24 نحو ${data.current.k24.toLocaleString(info.intlLocale)} ${info.symbol} قبل المصنعية والضريبة.`,
+          },
+          {
+            question: `كم سعر الجنيه الذهب وسبيكة 10 جرام اليوم في ${info.name}؟`,
+            answer: `بلغ سعر الجنيه الذهب (8 جرام عيار 21) اليوم في ${info.name} نحو ${data.pounds.p21.toLocaleString(info.intlLocale)} ${info.symbol}، وسجلت قيمة الذهب الخام في سبيكة 10 جرام عيار 24 نحو ${(data.bullion.find((b) => b.grams === 10)?.price ?? data.current.k24 * 10).toLocaleString(info.intlLocale)} ${info.symbol}.`,
+          },
+          ...(country === "saudi-arabia"
+            ? [
+                {
+                  question: "هل سبائك الذهب معفاة من ضريبة القيمة المضافة في السعودية؟",
+                  answer:
+                    "نعم. وفقًا لضوابط هيئة الزكاة والضريبة والجمارك، تخضع سبائك الذهب الاستثمارية عيار 24 (بنسبة نقاء 99% فأكثر القابلة للتداول العالمي) لنسبة 0% ضريبة قيمة مضافة، بينما تخضع المشغولات الذهبية (عيار 21 و18) لضريبة 15%.",
+                },
+              ]
+            : []),
+        ]
+      : []),
+    ...staticFaqs,
+  ];
 
   const related = [
-    {
-      title: "حاسبة الذهب",
-      icon: "🥇",
-      href: "/tools/gold-calculator",
-    },
-    {
-      title: "حاسبة الزكاة",
-      icon: "🕌",
-      href: "/tools/zakat-calculator",
-    },
-    {
-      title: "محول العملات",
-      icon: "💱",
-      href: "/tools/currency-converter",
-    },
+    { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
+    { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
+    { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },
     ...VALID_COUNTRIES.filter((key) => key !== country).map((key) => ({
       title: `سعر الذهب في ${GOLD_COUNTRIES[key].name}`,
       icon: "📍",
@@ -140,21 +184,42 @@ export default async function GoldCountryPage({ params }: PageProps) {
     })),
   ];
 
-  const schema = {
+  const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: `سعر الذهب اليوم في ${info.name}`,
-    description: `سعر جرام الذهب اليوم في ${info.name} بعيارات 21 و24 و22 و18.`,
+    description: `سعر جرام الذهب اليوم في ${info.name} بعيارات 24 و22 و21 و18 و14 مع أسعار السبائك والجنيه الذهب.`,
     url,
     inLanguage: "ar",
     dateModified: data?.updatedAt ?? new Date().toISOString(),
+    speakable: speakableSchema(["h1", ".gold-summary"]),
     isPartOf: { "@type": "WebSite", name: "أدواتك", url: "https://adwatak.cloud" },
   };
 
+  const karatRows = data
+    ? [
+        { label: "عيار 24", purity: "99.9%", local: data.current.k24, usd: data.currentUsd.k24 },
+        { label: "عيار 22", purity: "91.6%", local: data.current.k22, usd: data.currentUsd.k22 },
+        { label: "عيار 21", purity: "87.5%", local: data.current.k21, usd: data.currentUsd.k21 },
+        { label: "عيار 18", purity: "75.0%", local: data.current.k18, usd: data.currentUsd.k18 },
+        { label: "عيار 14", purity: "58.3%", local: data.current.k14, usd: data.currentUsd.k14 },
+        { label: "عيار 12", purity: "50.0%", local: data.current.k12, usd: data.currentUsd.k12 },
+      ]
+    : [];
+
+  const trendLabel =
+    !data
+      ? ""
+      : Math.abs(data.changePercent) < 0.05
+        ? "مستقر"
+        : data.changePercent > 0
+          ? "مرتفع"
+          : "منخفض";
+
   return (
     <div className="mx-auto max-w-5xl">
-      <StructuredData data={schema} />
-      <StructuredData data={faqSchema(faqs)} />
+      <StructuredData data={webPageSchema} />
+      <StructuredData data={faqSchema(dynamicFaqs)} />
       <StructuredData
         data={breadcrumbSchema([
           { name: "الرئيسية", url: "https://adwatak.cloud" },
@@ -162,6 +227,7 @@ export default async function GoldCountryPage({ params }: PageProps) {
           { name: `سعر الذهب في ${info.name}`, url },
         ])}
       />
+
       <Breadcrumb
         lang="ar"
         category="سعر الذهب اليوم"
@@ -172,13 +238,13 @@ export default async function GoldCountryPage({ params }: PageProps) {
 
       <header className="mb-6 text-center">
         <p className="text-[11px] font-black tracking-[0.14em] text-[#8A5A12]">
-          سعر الذهب · {info.name}
+          سعر الذهب المباشر · {info.name}
         </p>
         <h1 className="mx-auto mt-2 max-w-3xl text-3xl font-black leading-[1.35] text-[#083B2E] sm:text-4xl">
           سعر الذهب اليوم في {info.name}
         </h1>
         <p className="mt-2 text-sm text-[#5E6B66]">
-          {formatDate(hijri.gregorian)} · {hijri.longLabel}
+          {fullGregorian} · {hijri.longLabel}
         </p>
       </header>
 
@@ -189,35 +255,50 @@ export default async function GoldCountryPage({ params }: PageProps) {
         </div>
       ) : (
         <>
+          {/* البطاقة الرئيسية للسعر */}
           <section className="overflow-hidden rounded-3xl border border-[#C89B3C]/25 bg-gradient-to-br from-[#0B3B2E] via-[#0A3328] to-[#061E17] p-6 text-white shadow-[0_24px_70px_-40px_rgba(11,59,46,0.9)] sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold text-[#E9CB84]">
-                  عيار 21 / جرام
+                  سعر جرام الذهب عيار 21 اليوم
                 </p>
                 <p className="mt-1 text-4xl font-black tabular-nums text-[#F8F2E6] sm:text-5xl">
-                  {data.current.k21.toLocaleString("ar-EG-u-nu-latn")}{" "}
+                  {data.current.k21.toLocaleString(info.intlLocale)}{" "}
                   <span className="text-lg font-bold text-[#E9CB84]">{info.symbol}</span>
                 </p>
-                <p className={`mt-2 text-sm font-bold ${data.changePercent >= 0 ? "text-emerald-300" : "text-rose-300"}`}>
+                <p
+                  className={`mt-2 text-sm font-bold ${
+                    data.changePercent >= 0 ? "text-emerald-300" : "text-rose-300"
+                  }`}
+                >
                   {data.changePercent >= 0 ? "▲" : "▼"}{" "}
                   {Math.abs(data.changePercent).toFixed(2)}% عن آخر إغلاق
-                  <span className="ms-2 font-medium text-white/65">
-                    ({data.change24 >= 0 ? "+" : ""}
-                    {data.change24.toFixed(2)} {info.symbol})
+                  <span className="ms-2 font-medium text-white/70">
+                    ({data.change21 >= 0 ? "+" : ""}
+                    {data.change21.toFixed(2)} {info.symbol})
                   </span>
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs leading-6 text-white/80">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs leading-6 text-white/85">
                 <p>
                   آخر تحديث:{" "}
                   <span className="font-bold text-[#F8F2E6]">
-                    {formatUpdated(data.updatedAt, tz)}
+                    {formatUpdated(data.updatedAt, info.timezone, info.intlLocale)}
                   </span>
                 </p>
-                <p>السوق: {info.currency}</p>
-                <p>الأونصة: {data.current.ounce.toLocaleString("ar-EG-u-nu-latn")} {info.symbol}</p>
-                <p className="text-white/70">الطريقة: أونصة ÷ 31.1035 × سعر الصرف</p>
+                <p>
+                  الأونصة عالميًا:{" "}
+                  <span className="font-bold text-[#F8F2E6]">
+                    ${data.usdPerOz.toLocaleString("en-US")}
+                  </span>
+                </p>
+                <p>
+                  الأونصة محليًا:{" "}
+                  {data.current.ounce.toLocaleString(info.intlLocale)} {info.symbol}
+                </p>
+                <p className="text-white/70">
+                  سعر الصرف: 1$ = {data.fxRate} {info.symbol}
+                </p>
               </div>
             </div>
 
@@ -226,12 +307,15 @@ export default async function GoldCountryPage({ params }: PageProps) {
                 { label: "عيار 24", value: data.current.k24 },
                 { label: "عيار 22", value: data.current.k22 },
                 { label: "عيار 18", value: data.current.k18 },
-                { label: "كيلو 24", value: data.current.kg24 },
+                { label: "الجنيه الذهب (21)", value: data.pounds.p21 },
               ].map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.045] p-3.5">
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-white/10 bg-white/[0.045] p-3.5"
+                >
                   <p className="text-[10px] text-white/65">{item.label}</p>
                   <p className="mt-1 text-base font-extrabold tabular-nums text-[#F8F2E6]">
-                    {item.value.toLocaleString("ar-EG-u-nu-latn")}{" "}
+                    {item.value.toLocaleString(info.intlLocale)}{" "}
                     <span className="text-[10px] font-medium text-[#E9CB84]">{info.symbol}</span>
                   </p>
                 </div>
@@ -239,8 +323,183 @@ export default async function GoldCountryPage({ params }: PageProps) {
             </div>
           </section>
 
+          {/* ملخص السوق اليومي التلقائي (مخصص للـ Featured Snippets و AI Overviews) */}
+          <section className="gold-summary mt-5 rounded-2xl border border-[#E3D8C0] bg-[#FBF7EE] p-4 text-sm leading-7 text-[#083B2E] sm:p-5">
+            <strong>هل الذهب مرتفع أم منخفض اليوم في {info.name}؟</strong>{" "}
+            الذهب <strong>{trendLabel}</strong> اليوم {fullGregorian} عند{" "}
+            <strong className="tabular-nums">
+              {data.current.k21.toLocaleString(info.intlLocale)} {info.symbol}
+            </strong>{" "}
+            لجرام عيار 21 و
+            <strong className="tabular-nums">
+              {data.current.k24.toLocaleString(info.intlLocale)} {info.symbol}
+            </strong>{" "}
+            لعيار 24، بتغير يومي{" "}
+            <strong className="tabular-nums">
+              {data.changePercent >= 0 ? "+" : ""}
+              {data.changePercent.toFixed(2)}%
+            </strong>
+            {data.weekChangePercent !== null && (
+              <>
+                {" "}
+                وتغير أسبوعي{" "}
+                <strong className="tabular-nums">
+                  {data.weekChangePercent >= 0 ? "+" : ""}
+                  {data.weekChangePercent.toFixed(2)}%
+                </strong>
+              </>
+            )}
+            . الأسعار تمثل قيمة المعدن الخام قبل المصنعية والضريبة.
+          </section>
+
+          {/* جدول العيارات الكامل (بالعملة المحلية والدولار) */}
+          <section className="mt-6 rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6">
+            <h2 className="text-xl font-black text-[#083B2E]">
+              جدول أسعار جرام الذهب اليوم في {info.name} بجميع العيارات
+            </h2>
+            <p className="mt-1 text-xs text-[#5E6B66]">
+              سعر الجرام الخام بـ {info.currency} والدولار الأمريكي بدون مصنعية
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[440px] border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-[#EDE4D3] text-right text-xs text-[#6B5B45]">
+                    <th className="py-2.5 font-bold">العيار</th>
+                    <th className="py-2.5 font-bold">نسبة النقاء</th>
+                    <th className="py-2.5 font-bold">السعر ({info.symbol})</th>
+                    <th className="py-2.5 font-bold">السعر بالدولار ($)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {karatRows.map((row) => (
+                    <tr
+                      key={row.label}
+                      className="border-b border-[#F3EDE1] last:border-0"
+                    >
+                      <td className="py-2.5 font-bold text-[#083B2E]">{row.label}</td>
+                      <td className="py-2.5 text-xs text-[#5E6B66]">{row.purity}</td>
+                      <td className="py-2.5 font-extrabold tabular-nums text-[#083B2E]">
+                        {row.local.toLocaleString(info.intlLocale)} {info.symbol}
+                      </td>
+                      <td className="py-2.5 font-semibold tabular-nums text-[#5E6B66]">
+                        ${row.usd.toLocaleString("en-US")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* الحاسبة المدمجة */}
+          <GoldQuickCalculator
+            prices={{
+              k24: data.current.k24,
+              k22: data.current.k22,
+              k21: data.current.k21,
+              k18: data.current.k18,
+              k14: data.current.k14,
+            }}
+            symbol={info.symbol}
+            locale={info.intlLocale}
+            countryName={info.name}
+            jewelryVatRate={info.jewelryVatRate}
+            vatOnMakingOnly={info.vatOnMakingOnly ?? false}
+          />
+
+          {/* جدول السبائك الذهبية والجنيه الذهب */}
+          <section className="mt-6 grid gap-6 lg:grid-cols-3">
+            <div className="rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6 lg:col-span-2">
+              <h2 className="text-xl font-black text-[#083B2E]">
+                أسعار سبائك الذهب اليوم في {info.name} (عيار 24)
+              </h2>
+              <p className="mt-1 text-xs text-[#5E6B66]">
+                قيمة الذهب الخالص (نقاء 999.9) قبل مصنعية السبائك
+              </p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[380px] border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-[#EDE4D3] text-right text-xs text-[#6B5B45]">
+                      <th className="py-2 font-bold">وزن السبيكة</th>
+                      <th className="py-2 font-bold">السعر ({info.symbol})</th>
+                      <th className="py-2 font-bold">بالدولار ($)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.bullion.map((item) => (
+                      <tr
+                        key={item.label}
+                        className="border-b border-[#F3EDE1] last:border-0"
+                      >
+                        <td className="py-2.5 font-bold text-[#083B2E]">{item.label}</td>
+                        <td className="py-2.5 font-extrabold tabular-nums text-[#083B2E]">
+                          {item.price.toLocaleString(info.intlLocale)} {info.symbol}
+                        </td>
+                        <td className="py-2.5 text-xs font-semibold tabular-nums text-[#5E6B66]">
+                          ${item.usd.toLocaleString("en-US")}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <div className="rounded-2xl border border-[#E3D8C0] bg-white p-5">
+                <h2 className="text-lg font-black text-[#083B2E]">
+                  سعر الجنيه الذهب اليوم
+                </h2>
+                <p className="mt-1 text-xs text-[#5E6B66]">الوزن القياسي 8 جرامات</p>
+                <dl className="mt-4 space-y-3 text-sm">
+                  <div className="flex items-center justify-between border-b border-[#F3EDE1] pb-2">
+                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 21</dt>
+                    <dd className="font-extrabold tabular-nums text-[#083B2E]">
+                      {data.pounds.p21.toLocaleString(info.intlLocale)} {info.symbol}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between border-b border-[#F3EDE1] pb-2">
+                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 22</dt>
+                    <dd className="font-extrabold tabular-nums text-[#083B2E]">
+                      {data.pounds.p22.toLocaleString(info.intlLocale)} {info.symbol}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 24</dt>
+                    <dd className="font-extrabold tabular-nums text-[#083B2E]">
+                      {data.pounds.p24.toLocaleString(info.intlLocale)} {info.symbol}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="rounded-2xl border border-[#C89B3C]/35 bg-[#FBF7EE] p-5">
+                <p className="text-xs font-black text-[#8A5A12]">نصاب الزكاة اليوم</p>
+                <p className="mt-1 text-2xl font-black tabular-nums text-[#083B2E]">
+                  {data.zakatNisab.toLocaleString(info.intlLocale)}{" "}
+                  <span className="text-sm font-bold text-[#8A5A12]">{info.symbol}</span>
+                </p>
+                <p className="mt-1.5 text-xs leading-6 text-[#5E6B66]">
+                  يعادل قيمة 85 جرامًا من الذهب الخالص (عيار 24) بسعر اليوم. إذا
+                  بلغ مالك هذا النصاب وحال عليه الحول تجب الزكاة بنسبة 2.5%.
+                </p>
+                <Link
+                  href="/tools/zakat-calculator"
+                  className="mt-3 inline-block text-xs font-bold text-[#0C5A46] underline underline-offset-4"
+                >
+                  احسب زكاتك الآن ←
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* الرسم البياني */}
           <div className="mt-6">
-            <DailyGoldChart history={data.history} symbol={info.symbol} />
+            <DailyGoldChart
+              history={data.history}
+              symbol={info.symbol}
+              locale={info.intlLocale}
+            />
             {country === "egypt" && (
               <p className="mt-2 px-1 text-[10px] leading-5 text-[#6B5B45]">
                 ملاحظة: سجل الحركة مبني على سعر الجرام بالريال السعودي، ويُحوّل
@@ -250,66 +509,51 @@ export default async function GoldCountryPage({ params }: PageProps) {
             )}
           </div>
 
-          <section className="mt-6 rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-              <div>
-                <h2 className="text-xl font-black text-[#083B2E]">آخر 7 أيام</h2>
-                <p className="mt-1 text-xs text-[#5E6B66]">
-                  سعر جرام عيار 21 بالعملة المحلية
-                </p>
-              </div>
-              <Link href="/gold-price" className="text-xs font-bold text-[#0C5A46] underline underline-offset-4">
-                كل الدول
-              </Link>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[420px] border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-[#EDE4D3] text-right text-xs text-[#6B5B45]">
-                    <th className="py-2 font-bold">التاريخ</th>
-                    <th className="py-2 font-bold">عيار 21</th>
-                    <th className="py-2 font-bold">عيار 24</th>
-                    <th className="py-2 font-bold">التغير</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.last7.map((point, index) => {
-                    const previous = data.last7[index - 1];
-                    const change = previous
-                      ? ((point.price21 - previous.price21) / previous.price21) * 100
-                      : 0;
-                    return (
-                      <tr key={point.date} className="border-b border-[#F3EDE1] last:border-0">
-                        <td className="py-2.5 text-xs font-semibold text-[#5E6B66]">{point.date}</td>
-                        <td className="py-2.5 font-bold tabular-nums text-[#083B2E]">{point.price21.toLocaleString("ar-EG-u-nu-latn")}</td>
-                        <td className="py-2.5 font-bold tabular-nums text-[#083B2E]">{point.price24.toLocaleString("ar-EG-u-nu-latn")}</td>
-                        <td className={`py-2.5 text-xs font-bold tabular-nums ${change >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
-                          {previous ? `${change >= 0 ? "▲" : "▼"} ${Math.abs(change).toFixed(1)}%` : "—"}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </section>
+          {/* الجدول التاريخي 7 / 30 يومًا */}
+          <HistoryTable
+            rows={data.last30}
+            symbol={info.symbol}
+            locale={info.intlLocale}
+            countryName={info.name}
+          />
 
-          <section className="mt-6 grid gap-4 sm:grid-cols-2">
-            <Link href="/tools/gold-calculator" className="rounded-2xl border border-[#C89B3C]/35 bg-[#FBF7EE] p-5 transition hover:border-[#C89B3C]">
-              <p className="text-xs font-black text-[#8A5A12]">أداة مرتبطة</p>
-              <h2 className="mt-1 text-lg font-black text-[#083B2E]">احسب قيمة ذهبك</h2>
-              <p className="mt-1 text-xs leading-6 text-[#5E6B66]">أدخل الوزن والعيار لتحصل على القيمة بسعر اليوم.</p>
-            </Link>
-            <Link href="/tools/zakat-calculator" className="rounded-2xl border border-[#C89B3C]/35 bg-[#FBF7EE] p-5 transition hover:border-[#C89B3C]">
-              <p className="text-xs font-black text-[#8A5A12]">أداة مرتبطة</p>
-              <h2 className="mt-1 text-lg font-black text-[#083B2E]">احسب زكاة الذهب</h2>
-              <p className="mt-1 text-xs leading-6 text-[#5E6B66]">تحقق من النصاب واحسب 2.5% بسعر الذهب الحالي.</p>
-            </Link>
-          </section>
+          {/* محتوى محلي موثوق (E-E-A-T) للسوق السعودي */}
+          {country === "saudi-arabia" && (
+            <section className="mt-6 rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6">
+              <h2 className="text-xl font-black text-[#083B2E]">
+                معلومات مهمة قبل شراء أو بيع الذهب في السعودية
+              </h2>
+              <div className="mt-3 grid gap-4 text-sm leading-7 text-[#5E6B66] sm:grid-cols-3">
+                <div>
+                  <h3 className="font-extrabold text-[#083B2E]">السعر موحّد في كل المدن</h3>
+                  <p className="mt-1 text-xs leading-6">
+                    سعر الذهب الخام واحد في الرياض وجدة والدمام ومكة والمدينة لارتباط
+                    الريال بالدولار (3.75 ر.س)، والاختلاف بين المحلات يكون في قيمة
+                    المصنعية فقط.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-[#083B2E]">ضريبة القيمة المضافة (ZATCA)</h3>
+                  <p className="mt-1 text-xs leading-6">
+                    تُعفى سبائك الذهب الاستثمارية عيار 24 (نقاء 99% فأكثر) من
+                    الضريبة بنسبة 0%، بينما تُطبّق ضريبة 15% على المشغولات الذهبية
+                    والمصنعية.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-[#083B2E]">فرق البيع والشراء</h3>
+                  <p className="mt-1 text-xs leading-6">
+                    عند بيع الذهب المستعمل يشتري المحل على أساس سعر الجرام الخام
+                    ناقصًا هامشًا بسيطًا بدون احتساب المصنعية التي دفعتها عند الشراء.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
         </>
       )}
 
-      <FAQSection faqs={faqs} lang="ar" />
+      <FAQSection faqs={dynamicFaqs} lang="ar" />
       <RelatedTools tools={related} lang="ar" />
     </div>
   );
