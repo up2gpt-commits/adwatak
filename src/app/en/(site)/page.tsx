@@ -20,7 +20,7 @@ const categories = [
 const allTools = [
   { title: "Mortgage Calculator", icon: "🏠", href: "/en/tools/mortgage-calculator", desc: "Monthly payments and amortization schedule", cat: "Financial Calculators" },
   { title: "Loan Calculator", icon: "💰", href: "/en/tools/loan-calculator", desc: "Personal loan payment and interest", cat: "Financial Calculators" },
-  { title: "EMI Calculator", icon: "🧮", href: "/en/tools/emi-calculator", desc: "Equated Monthly Installment calculator", cat: "Financial Calculators" },
+  { title: "EMI Calculator", icon: "🧮", href: "/en/tools/installment-calculator", desc: "Equated Monthly Installment calculator", cat: "Financial Calculators" },
   { title: "Compound Interest", icon: "📈", href: "/en/tools/compound-interest", desc: "Investment growth with compound interest", cat: "Financial Calculators" },
   { title: "Profit Margin", icon: "📐", href: "/en/tools/profit-margin", desc: "Calculate margin and markup", cat: "Financial Calculators" },
   { title: "UAE Salary Calculator", icon: "🇦🇪", href: "/en/tools/uae-salary-calculator", desc: "Net salary after pension and unemployment insurance deductions in UAE", cat: "Financial Calculators" },
@@ -196,7 +196,7 @@ function EnHomeInner() {
   const visualIcons = [
     { icon: "🏠", label: "Mortgage", href: "/en/tools/mortgage-calculator" },
     { icon: "💰", label: "Finance", href: "/en/category/calculators" },
-    { icon: "🧮", label: "EMI", href: "/en/tools/emi-calculator" },
+    { icon: "🧮", label: "EMI", href: "/en/tools/installment-calculator" },
     { icon: "🔄", label: "Convert", href: "/en/category/converters" },
     { icon: "🔳", label: "QR Code", href: "/en/tools/qr-generator" },
     { icon: "🕌", label: "Islamic", href: "/en/category/islamic" },

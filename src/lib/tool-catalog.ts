@@ -114,20 +114,6 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     }
   },
   {
-    "slug": "emi-calculator",
-    "category": "calculators",
-    "ar": {
-      "title": "حاسبة EMI",
-      "desc": "القسط الشهري الثابت للقروض",
-      "icon": "🧮"
-    },
-    "en": {
-      "title": "EMI Calculator",
-      "desc": "Equated Monthly Installment",
-      "icon": "🧮"
-    }
-  },
-  {
     "slug": "gold-and-currency-prices",
     "category": "calculators",
     "ar": {
@@ -1357,6 +1343,20 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       "title": "Word Counter",
       "desc": "Count words, characters, and sentences",
       "icon": "📝"
+    }
+  },
+  {
+    "slug": "egyptian-audio-stickers",
+    "category": "generators",
+    "ar": {
+      "title": "ستيكرات واتساب بالصوت المصري",
+      "desc": "مكتبة ستيكرات صوتية مصرية جاهزة للتحميل والمعاينة",
+      "icon": "🎙️"
+    },
+    "en": {
+      "title": "Egyptian WhatsApp Audio Stickers",
+      "desc": "Ready Egyptian audio sticker library with previews and downloads",
+      "icon": "🎙️"
     }
   }
 ];

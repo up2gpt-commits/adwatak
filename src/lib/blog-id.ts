@@ -46,7 +46,7 @@ const idBlogPosts: BlogPost[] = [
 <ul>
   <li><strong><a href="https://adwatak.cloud/id/tools/mortgage-calculator"><strong>Kalkulator KPR</strong></a> — Cicilan bulanan dan tabel amortisasi</li>
   <li><strong><a href="https://adwatak.cloud/id/tools/loan-calculator"><strong>Kalkulator Pinjaman</strong></a> — Bunga pinjaman dan total pembayaran</li>
-  <li><strong><a href="https://adwatak.cloud/id/tools/emi-calculator"><strong>Kalkulator EMI</strong></a> — Cicilan Bulanan Tetap (EMI)</li>
+  <li><strong><a href="https://adwatak.cloud/id/tools/installment-calculator"><strong>Kalkulator EMI</strong></a> — Cicilan Bulanan Tetap (EMI)</li>
   <li><strong><a href="https://adwatak.cloud/id/tools/compound-interest"><strong>Kalkulator Bunga Majemuk</strong></a> — Perhitungan pertumbuhan investasi</li>
   <li><strong><a href="https://adwatak.cloud/id/tools/vat-calculator"><strong>Kalkulator PPN</strong></a> — Tambah atau kurangi PPN</li>
   <li><strong><a href="https://adwatak.cloud/id/tools/salary-calculator"><strong>Kalkulator Gaji Bersih</strong></a> — Gaji setelah potongan</li>

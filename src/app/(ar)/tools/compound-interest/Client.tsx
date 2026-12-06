@@ -28,7 +28,7 @@ const relatedTools = [
   { title: "حاسبة القرض الشخصي", icon: "💰", href: "/tools/loan-calculator" },
   { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },
   { title: "حاسبة الراتب الصافي", icon: "💵", href: "/tools/salary-calculator" },
-  { title: "حاسبة EMI", icon: "🧮", href: "/tools/emi-calculator" },
+  { title: "حاسبة EMI", icon: "🧮", href: "/tools/installment-calculator" },
   { title: "حاسبة هامش الربح", icon: "📈", href: "/tools/profit-margin" },
 ];
 

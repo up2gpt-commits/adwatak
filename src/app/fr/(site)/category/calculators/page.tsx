@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const tools = [
   { title: "Calculateur Hypothécaire", icon: "🏠", href: "/fr/tools/mortgage-calculator", desc: "Paiements mensuels et calendrier d'amortissement" },
   { title: "Calculateur de Prêt", icon: "💰", href: "/fr/tools/loan-calculator", desc: "Paiement de prêt personnel et intérêts" },
-  { title: "Calculateur EMI", icon: "🧮", href: "/fr/tools/emi-calculator", desc: "Calculateur de mensualités équivalentes (EMI)" },
+  { title: "Calculateur EMI", icon: "🧮", href: "/fr/tools/installment-calculator", desc: "Calculateur de mensualités équivalentes (EMI)" },
   { title: "Intérêts Composés", icon: "📈", href: "/fr/tools/compound-interest", desc: "Croissance de l'investissement avec intérêts composés" },
   { title: "Marge Bénéficiaire", icon: "📐", href: "/fr/tools/profit-margin", desc: "Calculer la marge et la majoration" },
   { title: "Calculateur de Salaire EAU", icon: "🇦🇪", href: "/fr/tools/uae-salary-calculator", desc: "Salaire net après déductions retraite et assurance chômage" },
@@ -64,7 +64,7 @@ export default function CalculatorsCategory() {
               "@type": "ListItem",
               "position": 3,
               "name": "Calculateur EMI",
-              "url": "https://adwatak.cloud/fr/tools/emi-calculator"
+              "url": "https://adwatak.cloud/fr/tools/installment-calculator"
         },
         {
               "@type": "ListItem",

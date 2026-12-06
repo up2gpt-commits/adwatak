@@ -59,11 +59,11 @@ export default function Client() {
   const schemaName = "حاسبة EMI";
 const schemaDesc = `Online حاسبة EMI - free tool`;
 const schemaCategory = "Utility";
-const schemaUrl = "https://adwatak.cloud/tools/emi-calculator";
+const schemaUrl = "https://adwatak.cloud/tools/installment-calculator";
 const breadcrumbItems = [
   { name: "الرئيسية", url: "https://adwatak.cloud" },
   { name: "الحاسبات المالية", url: "https://adwatak.cloud/category/calculators" },
-  { name: "حاسبة EMI", url: "https://adwatak.cloud/tools/emi-calculator" },
+  { name: "حاسبة EMI", url: "https://adwatak.cloud/tools/installment-calculator" },
 ];
 return (
     <div className="max-w-[760px] mx-auto">

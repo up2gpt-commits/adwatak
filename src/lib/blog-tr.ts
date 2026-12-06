@@ -284,7 +284,7 @@ const trBlogPosts: BlogPost[] = [
 <ul>
   <li><strong><a href="https://adwatak.cloud/tr/tools/mortgage-calculator"><strong>Konut Kredisi Hesaplama</strong></a> — Aylık ödeme ve amortisman tablosu</li>
   <li><strong><a href="https://adwatak.cloud/tr/tools/loan-calculator"><strong>Kişisel Kredi Hesaplama</strong></a> — Kredi faizi ve toplam geri ödeme</li>
-  <li><strong><a href="https://adwatak.cloud/tr/tools/emi-calculator"><strong>EMI Hesaplama</strong></a> — Eşit aylık taksit hesaplama</li>
+  <li><strong><a href="https://adwatak.cloud/tr/tools/installment-calculator"><strong>EMI Hesaplama</strong></a> — Eşit aylık taksit hesaplama</li>
   <li><strong><a href="https://adwatak.cloud/tr/tools/compound-interest"><strong>Bileşik Faiz Hesaplama</strong></a> — Yatırım büyüme hesaplamaları</li>
   <li><strong><a href="https://adwatak.cloud/tr/tools/vat-calculator"><strong>KDV Hesaplama</strong></a> — KDV ekleme ve çıkarma</li>
   <li><strong><a href="https://adwatak.cloud/tr/tools/salary-calculator"><strong>Net Maaş Hesaplama</strong></a> — Kesintiler sonrası net maaş</li>
@@ -471,7 +471,7 @@ const trBlogPosts: BlogPost[] = [
 <p>Konut kredisi hesaplamanın yanı sıra Adwatak'ta şu finansal araçları da ücretsiz kullanabilirsiniz:</p>
 <ul>
   <li><a href="https://adwatak.cloud/tr/tools/loan-calculator" target="_blank" rel="noopener"><strong>Kişisel Kredi Hesaplama</strong></a> — Taşıt ve ihtiyaç kredileri için</li>
-  <li><a href="https://adwatak.cloud/tr/tools/emi-calculator" target="_blank" rel="noopener"><strong>EMI Hesaplama</strong></a> — Eşit aylık taksit hesaplama</li>
+  <li><a href="https://adwatak.cloud/tr/tools/installment-calculator" target="_blank" rel="noopener"><strong>EMI Hesaplama</strong></a> — Eşit aylık taksit hesaplama</li>
   <li><a href="https://adwatak.cloud/tr/tools/compound-interest" target="_blank" rel="noopener"><strong>Bileşik Faiz Hesaplama</strong></a> — Yatırım büyüme hesaplamaları</li>
   <li><a href="https://adwatak.cloud/tr/tools/vat-calculator" target="_blank" rel="noopener"><strong>KDV Hesaplama</strong></a> — KDV ekleme ve çıkarma</li>
   <li><a href="https://adwatak.cloud/tr/tools/salary-calculator" target="_blank" rel="noopener"><strong>Net Maaş Hesaplama</strong></a> — Brütten nete maaş hesaplama</li>
@@ -4304,7 +4304,7 @@ h`,
     title: "EMI Hesaplama Rehberi 2026 — Aylık Kredi Ödemelerini Profesyonel Gibi Hesaplayın",
     excerpt: "Eşit Aylık Taksitlerin (EMI) hesaplanması hakkında bilmeniz gereken her şey: formül, ödemenizi etkileyen faktörler, pratik örnekler ve faizden tasarruf etmek için akıllı ipuçları. Kredi ödemenizi şimdi hesaplayın!",
     content: `<h2>Giriş: Neden Bir EMI Hesaplayıcıya İhtiyacınız Var</h2>
-<p>EMI (Eşit Aylık Taksit), kredinin principal ve faiz dahil toplam tutarını eşit parçalara böler. Her ay ödeyeceğiniz tutarı bilmek, bütçenizi planlamanın en pratik yoludur. Bizim <a href="/tr/tools/emi-calculator">EMI Hesaplayıcımız</a> ile formülü uygulayarak sonucu saniyeler içinde görün.</p>
+<p>EMI (Eşit Aylık Taksit), kredinin principal ve faiz dahil toplam tutarını eşit parçalara böler. Her ay ödeyeceğiniz tutarı bilmek, bütçenizi planlamanın en pratik yoludur. Bizim <a href="/tr/tools/installment-calculator">EMI Hesaplayıcımız</a> ile formülü uygulayarak sonucu saniyeler içinde görün.</p>
 <h2>EMI Formülü Nedir?</h2>
 <p>Standart EMI formülü şu şekildedir:<br><strong>EMI = [P × R × (1+R)^N] / [(1+R)^N - 1]</strong><br>Burada P = ana para (principal), R = aylık faiz oranı (yıllık oran ÷ 12 ÷ 100), N = toplam ödeme sayısı (ay).</p>
 <p>Örnek: 100.000 TL kredi, yıllık %25 faiz, 24 ay vadeli. Aylık faiz = 25 ÷ 12 ÷ 100 = 0,02083. EMI = [100.000 × 0,02083 × (1,02083)^24] / [(1,02083)^24 - 1] ≈ 5.893 TL. Toplam ödeme = 5.893 × 24 = 141.432 TL. Ödenen toplam faiz = 41.432 TL.</p>

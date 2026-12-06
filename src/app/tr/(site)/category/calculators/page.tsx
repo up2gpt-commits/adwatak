@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const tools = [
   { title: "Konut Kredisi Hesaplama", icon: "🏠", href: "/tr/tools/mortgage-calculator", desc: "Aylık ödeme ve amortisman hesaplama" },
   { title: "Kişisel Kredi Hesaplama", icon: "💰", href: "/tr/tools/loan-calculator", desc: "Kredi faizi ve toplam geri ödeme" },
-  { title: "EMI Hesaplama", icon: "🧮", href: "/tr/tools/emi-calculator", desc: "Eşit aylık taksit hesaplama" },
+  { title: "EMI Hesaplama", icon: "🧮", href: "/tr/tools/installment-calculator", desc: "Eşit aylık taksit hesaplama" },
   { title: "Bileşik Faiz Hesaplama", icon: "📈", href: "/tr/tools/compound-interest", desc: "Yatırım büyüme hesaplaması" },
   { title: "Kâr Marjı Hesaplama", icon: "📐", href: "/tr/tools/profit-margin", desc: "Marj ve kar oranı hesaplama" },
   { title: "BAE Maaş Hesaplama", icon: "🇦🇪", href: "/tr/tools/uae-salary-calculator", desc: "Emeklilik ve işsizlik sigortası sonrası net maaş" },
@@ -64,7 +64,7 @@ export default function CalculatorsCategory() {
               "@type": "ListItem",
               "position": 3,
               "name": "EMI Hesaplama",
-              "url": "https://adwatak.cloud/tr/tools/emi-calculator"
+              "url": "https://adwatak.cloud/tr/tools/installment-calculator"
         },
         {
               "@type": "ListItem",

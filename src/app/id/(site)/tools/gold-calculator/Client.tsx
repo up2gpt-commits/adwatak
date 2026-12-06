@@ -63,7 +63,7 @@ const relatedTools = [
   { title: "Kalkulator Zakat", icon: "🕌", href: "/id/tools/zakat-calculator" },
   { title: "Konverter Mata Uang", icon: "💱", href: "/id/tools/currency-converter" },
   { title: "Profit Margin", icon: "📈", href: "/id/tools/profit-margin" },
-  { title: "Kalkulator EMI", icon: "🏦", href: "/id/tools/emi-calculator" },
+  { title: "Kalkulator EMI", icon: "🏦", href: "/id/tools/installment-calculator" },
   { title: "Kalkulator PPN", icon: "🏛️", href: "/id/tools/vat-calculator" },
   { title: "Bunga Majemuk", icon: "📊", href: "/id/tools/compound-interest" },
 ];

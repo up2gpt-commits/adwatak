@@ -8,6 +8,7 @@ import Breadcrumb from "../../../components/Breadcrumb";
 import ShareButtons from "../../../components/ShareButtons";
 
 const faqs = [
+  { question: "هل حاسبة التقسيط هي نفسها حاسبة EMI؟", answer: "نعم في الخطط ذات القسط الثابت: الاثنان يستخدمان معادلة القسط المتساوي نفسها. EMI هو الاسم الشائع لأقساط القروض، والتقسيط هو الاسم الشائع لأقساط المشتريات، وهذه الحاسبة تغطي الحالتين." },
   { question: "ما الفرق بين التقسيط والقرض الشخصي؟", answer: "التقسيط مرتبط بسلعة أو خدمة محددة (سيارة، أثاث، أجهزة). تستلم السلعة فوراً وتدفع أقساطاً شهرية. القرض الشخصي يعطيك مبلغاً حراً تستخدمه كيفما شئت. التقسيط أسهل في الإجراءات لكن الفائدة قد تكون أعلى." },
   { question: "هل التقسيط بدون فوائد حقيقي؟", answer: "أحياناً يكون حقيقياً — خصوصاً في العروض الترويجية من المتاجر الكبرى والبنوك (مثلاً 0% على 12 شهر). لكن غالباً الفائدة تكون مضمنة في سعر السلعة. اقسم سعر التقسيط الإجمالي ÷ سعر الكاش لتشوف الفرق." },
   { question: "ماذا يحدث عند التأخر عن سداد القسط؟", answer: "تضاف غرامات تأخير (تتراوح بين 1-3% من قيمة القسط المتأخر شهرياً). ترتفع الفائدة المتبقية. قد يؤثر سلباً على سجلك في سمة ويقلل تصنيفك الائتماني. في الحالات المستمرة قد يتم حجز راتبك أو اتخاذ إجراءات قانونية." },
@@ -24,7 +25,6 @@ const faqs = [
 
 const relatedTools = [
   { title: "حاسبة القرض الشخصي", icon: "💰", href: "/tools/loan-calculator" },
-  { title: "حاسبة EMI", icon: "🧮", href: "/tools/emi-calculator" },
   { title: "حاسبة القرض العقاري", icon: "🏠", href: "/tools/mortgage-calculator" },
   { title: "حاسبة الفائدة المركبة", icon: "📈", href: "/tools/compound-interest" },
   { title: "حاسبة الضريبة المضافة", icon: "🏛️", href: "/tools/vat-calculator" },
@@ -55,7 +55,7 @@ export default function Client() {
     setResult({ monthly, total: monthly * m });
   };
 
-  const schemaName = "حاسبة التقسيط";
+  const schemaName = "حاسبة التقسيط و EMI";
 const schemaDesc = `Online حاسبة التقسيط - free tool`;
 const schemaCategory = "Utility";
 const schemaUrl = "https://adwatak.cloud/tools/installment-calculator";
@@ -74,8 +74,8 @@ return (
       />
       <Breadcrumb lang="ar" category="الحاسبات المالية" categorySlug="calculators" toolName="حاسبة التقسيط" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
-        <h1 className="text-2xl font-extrabold mb-1">📊 حاسبة التقسيط</h1>
-        <p className="text-sm text-gray-500 mb-6">احسب قيمة القسط الشهري لأي عملية تقسيط</p>
+        <h1 className="text-2xl font-extrabold mb-1">📊 حاسبة التقسيط و EMI</h1>
+        <p className="text-sm text-gray-500 mb-6">احسب القسط الشهري لأي عملية تقسيط أو قرض ثابت</p>
         <div className="mb-4">
           <label className="block text-sm font-semibold text-gray-700 mb-1.5">المبلغ الإجمالي (ريال)</label>
           <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)}

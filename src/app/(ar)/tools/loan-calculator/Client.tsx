@@ -66,7 +66,7 @@ const faqs = [
 const relatedTools = [
   { title: "حاسبة القرض العقاري", icon: "🏠", href: "/tools/mortgage-calculator" },
   { title: "حاسبة التقسيط", icon: "📊", href: "/tools/installment-calculator" },
-  { title: "حاسبة EMI", icon: "🧮", href: "/tools/emi-calculator" },
+  { title: "حاسبة EMI", icon: "🧮", href: "/tools/installment-calculator" },
   { title: "حاسبة الفائدة المركبة", icon: "📈", href: "/tools/compound-interest" },
   { title: "حاسبة الراتب الصافي", icon: "💵", href: "/tools/salary-calculator" },
   { title: "حاسبة الضريبة المضافة", icon: "🏛️", href: "/tools/vat-calculator" },

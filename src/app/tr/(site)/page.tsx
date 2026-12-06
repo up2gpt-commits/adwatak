@@ -19,7 +19,7 @@ const categories = [
 const allTools = [
   { title: "Konut Kredisi Hesaplama", icon: "🏠", href: "/tr/tools/mortgage-calculator", desc: "Aylık ödeme ve amortisman tablosu", cat: "Finansal Hesaplamalar" },
   { title: "Kişisel Kredi Hesaplama", icon: "💰", href: "/tr/tools/loan-calculator", desc: "Kredi faizi ve toplam geri ödeme", cat: "Finansal Hesaplamalar" },
-  { title: "EMI Hesaplama", icon: "🧮", href: "/tr/tools/emi-calculator", desc: "Eşit aylık taksit hesaplama", cat: "Finansal Hesaplamalar" },
+  { title: "EMI Hesaplama", icon: "🧮", href: "/tr/tools/installment-calculator", desc: "Eşit aylık taksit hesaplama", cat: "Finansal Hesaplamalar" },
   { title: "Bileşik Faiz Hesaplama", icon: "📈", href: "/tr/tools/compound-interest", desc: "Bileşik faizle yatırım büyümesi", cat: "Finansal Hesaplamalar" },
   { title: "Kâr Marjı Hesaplama", icon: "📐", href: "/tr/tools/profit-margin", desc: "Marj ve kar oranı hesaplama", cat: "Finansal Hesaplamalar" },
   { title: "BAE Maaş Hesaplama", icon: "🇦🇪", href: "/tr/tools/uae-salary-calculator", desc: "Emeklilik ve işsizlik sigortası sonrası net maaş", cat: "Finansal Hesaplamalar" },

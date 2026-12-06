@@ -81,7 +81,7 @@ const relatedTools = [
   { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
   { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },
   { title: "هامش الربح", icon: "📈", href: "/tools/profit-margin" },
-  { title: "حاسبة القسط الشهري", icon: "🏦", href: "/tools/emi-calculator" },
+  { title: "حاسبة القسط الشهري", icon: "🏦", href: "/tools/installment-calculator" },
   { title: "حاسبة الضريبة", icon: "🏛️", href: "/tools/vat-calculator" },
   { title: "الفائدة المركبة", icon: "📊", href: "/tools/compound-interest" },
 ];

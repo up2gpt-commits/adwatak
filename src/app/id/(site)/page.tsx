@@ -19,7 +19,7 @@ const categories = [
 const allTools = [
   { title: "Kalkulator KPR", icon: "🏠", href: "/id/tools/mortgage-calculator", desc: "Cicilan bulanan dan tabel amortisasi", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator Pinjaman", icon: "💰", href: "/id/tools/loan-calculator", desc: "Bunga pinjaman dan total pembayaran", cat: "Kalkulator Keuangan" },
-  { title: "Kalkulator EMI", icon: "🧮", href: "/id/tools/emi-calculator", desc: "Cicilan Bulanan Tetap (EMI)", cat: "Kalkulator Keuangan" },
+  { title: "Kalkulator EMI", icon: "🧮", href: "/id/tools/installment-calculator", desc: "Cicilan Bulanan Tetap (EMI)", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator Bunga Majemuk", icon: "📈", href: "/id/tools/compound-interest", desc: "Pertumbuhan investasi dengan bunga majemuk", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator margin Keuntungan", icon: "📐", href: "/id/tools/profit-margin", desc: "Margin dan rasio keuntungan", cat: "Kalkulator Keuangan" },
   { title: "Kalkulator Gaji UAE", icon: "🇦🇪", href: "/id/tools/uae-salary-calculator", desc: "Gaji bersih setelah potongan pensiun dan asuransi pengangguran", cat: "Kalkulator Keuangan" },

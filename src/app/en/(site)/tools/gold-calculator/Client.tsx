@@ -94,7 +94,7 @@ const relatedTools = [
   { title: "Zakat Calculator", icon: "🕌", href: "/en/tools/zakat-calculator" },
   { title: "Currency Converter", icon: "💱", href: "/en/tools/currency-converter" },
   { title: "Profit Margin", icon: "📈", href: "/en/tools/profit-margin" },
-  { title: "EMI Calculator", icon: "🏦", href: "/en/tools/emi-calculator" },
+  { title: "EMI Calculator", icon: "🏦", href: "/en/tools/installment-calculator" },
   { title: "VAT Calculator", icon: "🏛️", href: "/en/tools/vat-calculator" },
   { title: "Compound Interest", icon: "📊", href: "/en/tools/compound-interest" },
 ];

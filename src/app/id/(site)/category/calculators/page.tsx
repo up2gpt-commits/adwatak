@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const tools = [
   { title: "Kalkulator KPR", icon: "🏠", href: "/id/tools/mortgage-calculator", desc: "Cicilan bulanan dan perhitungan amortisasi" },
   { title: "Kalkulator Pinjaman", icon: "💰", href: "/id/tools/loan-calculator", desc: "Bunga pinjaman dan total pembayaran kembali" },
-  { title: "Kalkulator EMI", icon: "🧮", href: "/id/tools/emi-calculator", desc: "Cicilan Bulanan Tetap (EMI)" },
+  { title: "Kalkulator EMI", icon: "🧮", href: "/id/tools/installment-calculator", desc: "Cicilan Bulanan Tetap (EMI)" },
   { title: "Kalkulator Bunga Majemuk", icon: "📈", href: "/id/tools/compound-interest", desc: "Perhitungan pertumbuhan investasi" },
   { title: "Kalkulator Margin Keuntungan", icon: "📐", href: "/id/tools/profit-margin", desc: "Margin dan rasio keuntungan" },
   { title: "Kalkulator Gaji UAE", icon: "🇦🇪", href: "/id/tools/uae-salary-calculator", desc: "Gaji bersih setelah potongan pensiun dan asuransi" },
@@ -64,7 +64,7 @@ export default function CalculatorsCategory() {
               "@type": "ListItem",
               "position": 3,
               "name": "Kalkulator EMI",
-              "url": "https://adwatak.cloud/id/tools/emi-calculator"
+              "url": "https://adwatak.cloud/id/tools/installment-calculator"
         },
         {
               "@type": "ListItem",

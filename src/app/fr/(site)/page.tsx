@@ -19,7 +19,7 @@ const categories = [
 const allTools = [
   { title: "Calculateur Hypothécaire", icon: "🏠", href: "/fr/tools/mortgage-calculator", desc: "Paiements mensuels et calendrier d'amortissement", cat: "Calculatrices Financières" },
   { title: "Calculateur de Prêt", icon: "💰", href: "/fr/tools/loan-calculator", desc: "Paiement de prêt personnel et intérêts", cat: "Calculatrices Financières" },
-  { title: "Calculateur EMI", icon: "🧮", href: "/fr/tools/emi-calculator", desc: "Calculateur de mensualités équivalentes (EMI)", cat: "Calculatrices Financières" },
+  { title: "Calculateur EMI", icon: "🧮", href: "/fr/tools/installment-calculator", desc: "Calculateur de mensualités équivalentes (EMI)", cat: "Calculatrices Financières" },
   { title: "Intérêts Composés", icon: "📈", href: "/fr/tools/compound-interest", desc: "Croissance de l'investissement avec intérêts composés", cat: "Calculatrices Financières" },
   { title: "Marge Bénéficiaire", icon: "📐", href: "/fr/tools/profit-margin", desc: "Calculer la marge et la majoration", cat: "Calculatrices Financières" },
   { title: "Calculateur de Salaire EAU", icon: "🇦🇪", href: "/fr/tools/uae-salary-calculator", desc: "Salaire net après déductions retraite et assurance chômage", cat: "Calculatrices Financières" },

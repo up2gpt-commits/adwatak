@@ -63,7 +63,7 @@ const relatedTools = [
   { title: "Zekat Hesaplayıcı", icon: "🕌", href: "/tr/tools/zakat-calculator" },
   { title: "Döviz Çevirici", icon: "💱", href: "/tr/tools/currency-converter" },
   { title: "Profit Margin", icon: "📈", href: "/tr/tools/profit-margin" },
-  { title: "EMI Hesaplayıcı", icon: "🏦", href: "/tr/tools/emi-calculator" },
+  { title: "EMI Hesaplayıcı", icon: "🏦", href: "/tr/tools/installment-calculator" },
   { title: "KDV Hesaplayıcı", icon: "🏛️", href: "/tr/tools/vat-calculator" },
   { title: "Bileşik Faiz", icon: "📊", href: "/tr/tools/compound-interest" },
 ];

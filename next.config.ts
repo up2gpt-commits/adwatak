@@ -90,6 +90,11 @@ const nextConfig: NextConfig = {
       { source: "/tools/timer", destination: "/", permanent: true },
       { source: "/en/tools/timer", destination: "/en", permanent: true },
 
+      // EMI is merged into the installment calculator: same fixed-payment math,
+      // one canonical page instead of two competing loan calculators.
+      { source: "/tools/emi-calculator", destination: "/tools/installment-calculator", statusCode: 301 },
+      { source: "/en/tools/emi-calculator", destination: "/en/tools/installment-calculator", statusCode: 301 },
+
       // /tools and /en/tools are real hub pages now — no redirects here.
 
       // ── GSC 404 cleanup (2026-12-03): crawled URLs that no longer exist ──
