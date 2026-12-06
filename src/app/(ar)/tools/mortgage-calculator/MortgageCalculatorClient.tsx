@@ -123,7 +123,7 @@ export default function MortgageCalculatorClient(props: Props) {
 
           <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
             <div className="p-4 bg-gray-50 border-b border-gray-200">
-              <h2 className="font-bold">📋 جدول الاستفلال (سنوي)</h2>
+              <h2 className="font-bold">📋 جدول الاستهلاك (سنوي)</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">

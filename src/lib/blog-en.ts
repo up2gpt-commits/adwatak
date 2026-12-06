@@ -1672,8 +1672,8 @@ md5sum /path/to/file       # Linux</code></pre>
   },
   {
     slug: "best-free-arabic-tools-2026",
-    title: "91 Free Online Tools Every Professional Needs in 2026",
-    excerpt: "Your complete guide to 91 free online tools: financial calculators, Islamic tools, converters, generators, and text tools. All free, no signup required.",
+    title: "92 Free Online Tools Every Professional Needs in 2026",
+    excerpt: "Your complete guide to 92 free online tools: financial calculators, Islamic tools, converters, generators, and text tools. All free, no signup required.",
     // Pinned to the launch date; do not bump for freshness (see AR twin).
     date: "2026-06-01",
     category: "Tech",
@@ -1682,7 +1682,7 @@ md5sum /path/to/file       # Linux</code></pre>
     content: `
       <h2>Introduction</h2>
       <p>We all need quick, free online tools to get work done. The problem? Most tool directories are outdated, full of broken links, or require paid subscriptions.</p>
-      <p><strong>Adwatak</strong> is the largest Arabic free tools platform — 91 tools, completely free, in Arabic and English, no signup required. <a href="/en/tools">Browse all tools</a>. Here is the complete guide to every tool on the platform.</p>
+      <p><strong>Adwatak</strong> is the largest Arabic free tools platform — 92 tools, completely free, in Arabic and English, no signup required. <a href="/en/tools">Browse all tools</a>. Here is the complete guide to every tool on the platform.</p>
 
       <h2>1. Financial Calculators — Precision Financial Planning</h2>
       <ul>

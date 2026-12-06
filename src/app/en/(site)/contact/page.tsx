@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Contact Us — Support and Help",
   description:
-    "Contact us to report a bug, request a new tool, or ask about any of our 91 free tools — calculators, converters, PDF, text, image, Islamic, and AI tools.",
+    "Contact us to report a bug, request a new tool, or ask about any of our 92 free tools — calculators, converters, PDF, text, image, Islamic, and AI tools.",
   alternates: {
     canonical: "https://adwatak.cloud/en/contact",
     languages: {
@@ -88,8 +88,8 @@ export default function ContactPage() {
               </p>
               <p>
                 The most reliable way to reach us is email or the message form on this page; both
-                arrive directly with the team. The X (Twitter) account is fine for quick remarks,
-                but it is not the right place to report a technical problem that needs detail.
+                arrive directly with the team. Quick remarks can go through the contact form, but
+                a technical problem that needs detail should be reported with full information.
               </p>
 
               <div className="mt-6 space-y-4">

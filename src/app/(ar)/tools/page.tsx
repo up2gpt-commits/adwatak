@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { TOOL_CATALOG, TOOL_CATEGORIES } from "@/lib/tool-catalog";
 
 const baseUrl = "https://adwatak.cloud";
+const TOOL_COUNT = TOOL_CATALOG.length;
 
 export const metadata: Metadata = {
-  title: "كل الأدوات — 91 أداة مجانية",
+  title: `كل الأدوات — ${TOOL_COUNT} أداة مجانية`,
   description:
-    "كل أدوات أدواتك: 91 أداة مجانية للحاسبات والتحويلات والنصوص والصور وPDF والمولدات والأدوات الإسلامية. تصفح حسب الفئة وافتح الأداة بدون تسجيل.",
+    `كل أدوات أدواتك: ${TOOL_COUNT} أداة مجانية للحاسبات والتحويلات والنصوص والصور وPDF والمولدات والأدوات الإسلامية. تصفح حسب الفئة وافتح الأداة بدون تسجيل.`,
   alternates: {
     canonical: `${baseUrl}/tools`,
     languages: {
@@ -30,7 +31,7 @@ export default function ToolsHubPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "كل الأدوات — 91 أداة مجانية",
+    name: `كل الأدوات — ${TOOL_COUNT} أداة مجانية`,
     url: `${baseUrl}/tools`,
     inLanguage: "ar",
     mainEntity: {
@@ -65,7 +66,7 @@ export default function ToolsHubPage() {
       <div className="bg-white rounded-2xl p-8 border border-gray-200 mb-8">
         <h1 className="text-2xl font-extrabold text-gray-900 mb-2">🗂️ كل الأدوات</h1>
         <p className="text-sm text-gray-500 leading-relaxed">
-          91 أداة مجانية مرتبة في سبع فئات: الحاسبات المالية، المحولات، الأدوات الإسلامية،
+          {TOOL_COUNT} أداة مجانية مرتبة في سبع فئات: الحاسبات المالية، المحولات، الأدوات الإسلامية،
           المولدات، أدوات النصوص، أدوات المطورين، والأدوات اليومية. اختر الفئة ثم افتح الأداة
           مباشرة في المتصفح — بدون تسجيل وبدون تحميل.
         </p>

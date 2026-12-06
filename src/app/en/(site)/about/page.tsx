@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About — Free Online Tools Platform",
   description:
-    "Adwatak is a free online tools platform offering 91 interactive tools in Arabic and English — calculators, Islamic tools, generators, and converters. No signup required.",
+    "Adwatak is a free online tools platform offering 92 interactive tools in Arabic and English — calculators, Islamic tools, generators, and converters. No signup required.",
   alternates: {
     canonical: "https://adwatak.cloud/en/about",
     languages: {

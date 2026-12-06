@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     default: "Adwatak — Free Online Tools",
     template: "%s — Adwatak",
   },
-  description: "Free online tools for everyone — calculators, converters, generators, and more. No signup required. 91 tools available.",
+  description: "Free online tools for everyone — calculators, converters, generators, and more. No signup required. 92 tools available.",
   keywords: ["tools", "calculators", "converters", "generators", "free tools", "online tools"],
   metadataBase: new URL(baseUrl),
   alternates: {
@@ -31,22 +31,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Adwatak",
-    title: "Adwatak — 91 Free Online Tools",
-    description: "Adwatak is the #1 free online tools platform. 91 tools: calculators, converters, QR generators, PDF tools, text tools, image tools, Islamic tools, and AI tools. 100% free, no signup.",
+    title: "Adwatak — 92 Free Online Tools",
+    description: "Adwatak is the #1 free online tools platform. 92 tools: calculators, converters, QR generators, PDF tools, text tools, image tools, Islamic tools, and AI tools. 100% free, no signup.",
     url: `${baseUrl}/en`,
     images: [
       {
         url: `${baseUrl}/og-en.png`,
         width: 1200,
         height: 630,
-        alt: "Adwatak — 91 Free Online Tools",
+        alt: "Adwatak — 92 Free Online Tools",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Adwatak — 91 Free Online Tools",
-    description: "Adwatak: 91 free online tools. Calculators, converters, generators, PDF, text, image & Islamic tools. No signup. Free forever.",
+    title: "Adwatak — 92 Free Online Tools",
+    description: "Adwatak: 92 free online tools. Calculators, converters, generators, PDF, text, image & Islamic tools. No signup. Free forever.",
     images: [`${baseUrl}/og-en.png`],
   },
 };
@@ -71,7 +71,7 @@ export default function EnLayout({ children }: { children: React.ReactNode }) {
                 <span>Adwatak</span>
               </div>
               <p className="footer-desc">
-                Free online tools platform with 91 free tools — calculators, converters, generators, and utilities — all running in your browser. No signup, no uploads, no tracking.
+                Free online tools platform with 92 free tools — calculators, converters, generators, and utilities — all running in your browser. No signup, no uploads, no tracking.
               </p>
               <div className="footer-social">
                 <a href="https://www.facebook.com/people/Adwatak-Cloud-%D8%A7%D8%AF%D9%88%D8%A7%D8%AA%D9%83/61590469507527/" target="_blank" rel="noopener noreferrer" title="Facebook">

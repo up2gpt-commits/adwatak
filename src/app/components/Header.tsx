@@ -114,6 +114,14 @@ const DD_LABELS: Record<string, string> = {
   fr: "Tous les Outils",
 };
 
+const VIEW_ALL_LABELS: Record<string, string> = {
+  ar: "عرض كل الأدوات",
+  en: "View all tools",
+  tr: "Tüm araçları gör",
+  id: "Lihat semua alat",
+  fr: "Voir tous les outils",
+};
+
 // Brand names
 const BRAND_NAMES: Record<string, string> = {
   ar: "أدواتك",
@@ -192,6 +200,7 @@ export default function Header({ lang = "ar" }: HeaderProps) {
   const toolsIndex = activeLang.code === "ar" ? "/tools" : "/en/tools";
   const navLinks = NAV_LINKS[activeLang.code] || NAV_LINKS.en;
   const ddLabel = DD_LABELS[activeLang.code] || DD_LABELS.en;
+  const viewAllLabel = VIEW_ALL_LABELS[activeLang.code] || VIEW_ALL_LABELS.en;
   const brandName = BRAND_NAMES[activeLang.code] || BRAND_NAMES.en;
 
   // Desktop nav: show first 3 links (home, blog, about)
@@ -273,6 +282,11 @@ export default function Header({ lang = "ar" }: HeaderProps) {
                       {cat.label}
                     </a>
                   ))}
+                  <a href={toolsIndex} className="dd-item" onClick={() => setDdOpen(false)}
+                    style={{ borderTop: "1px solid #e5e7eb", marginTop: 4, paddingTop: 8, fontWeight: 700 }}>
+                    <span style={{ fontSize: "1rem", flexShrink: 0 }}>🗂️</span>
+                    {viewAllLabel}
+                  </a>
                 </div>
               )}
             </div>
@@ -352,6 +366,11 @@ export default function Header({ lang = "ar" }: HeaderProps) {
                       {cat.label}
                     </a>
                   ))}
+                  <a href={toolsIndex} onClick={() => setDdOpen(false)} className="dd-mobile-item"
+                    style={{ borderTop: "1px solid #e5e7eb", marginTop: 4, paddingTop: 8, fontWeight: 700 }}>
+                    <span style={{ fontSize: "1rem", flexShrink: 0 }}>🗂️</span>
+                    {viewAllLabel}
+                  </a>
                 </div>
               )}
             </div>

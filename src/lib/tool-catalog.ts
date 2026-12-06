@@ -157,7 +157,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   },
   {
     "slug": "ideal-weight",
-    "category": "calculators",
+    "category": "daily",
     "ar": {
       "title": "حاسبة الوزن المثالي",
       "desc": "احسب وزنك المثالي بناءً على الطول والعمر",
@@ -493,7 +493,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   },
   {
     "slug": "image-to-pdf",
-    "category": "daily",
+    "category": "converters",
     "ar": {
       "title": "صورة إلى PDF",
       "desc": "حوّل الصور إلى ملف PDF",
@@ -549,7 +549,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   },
   {
     "slug": "pdf-compressor",
-    "category": "daily",
+    "category": "converters",
     "ar": {
       "title": "ضغط ملفات PDF",
       "desc": "تقليل حجم ملفات PDF بجودة عالية",
@@ -563,7 +563,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   },
   {
     "slug": "pdf-merger",
-    "category": "daily",
+    "category": "converters",
     "ar": {
       "title": "دمج ملفات PDF",
       "desc": "ادمج عدة PDF في ملف واحد",
@@ -577,7 +577,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   },
   {
     "slug": "pdf-splitter",
-    "category": "daily",
+    "category": "converters",
     "ar": {
       "title": "تقسيم ملفات PDF",
       "desc": "قسّم PDF إلى صفحات منفصلة",
@@ -591,7 +591,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   },
   {
     "slug": "pdf-to-jpg",
-    "category": "daily",
+    "category": "converters",
     "ar": {
       "title": "تحويل PDF إلى صور",
       "desc": "تحويل صفحات PDF إلى صور JPG/PNG",
@@ -605,7 +605,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   },
   {
     "slug": "pdf-to-word",
-    "category": "daily",
+    "category": "converters",
     "ar": {
       "title": "PDF إلى Word",
       "desc": "تحويل ملفات PDF إلى نصوص Word قابلة للتعديل",
@@ -689,7 +689,7 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   },
   {
     "slug": "word-to-pdf",
-    "category": "daily",
+    "category": "converters",
     "ar": {
       "title": "تحويل Word إلى PDF",
       "desc": "تحويل ملفات Word .docx إلى PDF مجاناً",

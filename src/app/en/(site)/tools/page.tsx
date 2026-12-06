@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { TOOL_CATALOG, TOOL_CATEGORIES } from "@/lib/tool-catalog";
 
 const baseUrl = "https://adwatak.cloud";
+const TOOL_COUNT = TOOL_CATALOG.length;
 
 export const metadata: Metadata = {
-  title: "All Tools — 91 Free Online Tools",
+  title: `All Tools — ${TOOL_COUNT} Free Online Tools`,
   description:
-    "All 91 Adwatak tools in one place: calculators, converters, text and image tools, PDF utilities, generators and Islamic tools. Browse by category, no signup.",
+    `All ${TOOL_COUNT} Adwatak tools in one place: calculators, converters, text and image tools, PDF utilities, generators and Islamic tools. Browse by category, no signup.`,
   alternates: {
     canonical: `${baseUrl}/en/tools`,
     languages: {
@@ -30,7 +31,7 @@ export default function ToolsHubPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "All Tools — 91 Free Online Tools",
+    name: `All Tools — ${TOOL_COUNT} Free Online Tools`,
     url: `${baseUrl}/en/tools`,
     inLanguage: "en",
     mainEntity: {
@@ -65,7 +66,7 @@ export default function ToolsHubPage() {
       <div className="bg-white rounded-2xl p-8 border border-gray-200 mb-8">
         <h1 className="text-2xl font-extrabold text-gray-900 mb-2">🗂️ All Tools</h1>
         <p className="text-sm text-gray-500 leading-relaxed">
-          91 free tools in seven categories: financial calculators, converters, Islamic tools,
+          {TOOL_COUNT} free tools in seven categories: financial calculators, converters, Islamic tools,
           generators, text tools, developer tools and everyday utilities. Pick a category and open
           any tool directly in your browser — no signup, no download.
         </p>

@@ -26,7 +26,7 @@ export default function Home() {
           <div className="hero-content">
             <div className="hero-badge">
               <span className="hero-badge-dot"></span>
-              <span>المنصة العربية الأولى للأدوات المجانية — 91 أداة</span>
+              <span>المنصة العربية الأولى للأدوات المجانية — 92 أداة</span>
             </div>
             <h1><span className="hero-gradient-text">كل الأدوات اللي محتاجها</span><br />في مكان واحد</h1>
             <p>
@@ -101,7 +101,7 @@ export default function Home() {
       {/* Stats */}
       <div className="stats scroll-fade-in">
         {[
-          { num: "91", label: "أداة مجانية", icon: "🔧" },
+          { num: "92", label: "أداة مجانية", icon: "🔧" },
           { num: "100%", label: "بدون تسجيل", icon: "🔓" },
           { num: "0$", label: "مجاني للأبد", icon: "💚" },
           { num: "24/7", label: "متاح دائماً", icon: "🌐" },
@@ -121,7 +121,7 @@ export default function Home() {
         </h2>
         <div className="text-base text-gray-600 leading-8">
           <p className="mb-3">
-            أدواتك هي منصة عربية مجانية تجمع 91 أداة في مكان واحد. نوفر حاسبات مالية متقدمة
+            أدواتك هي منصة عربية مجانية تجمع 92 أداة في مكان واحد. نوفر حاسبات مالية متقدمة
             (قرض عقاري، قرض شخصي، تقسيط، EMI، هامش ربح، ضريبة مضافة)، أدوات إسلامية فريدة
             (ميراث، زكاة، تحويل هجري، مواقيت صلاة، اتجاه قبلة)، أدوات نصية للكتّاب والطلاب،
             محولات ملفات وألوان، وأدوات تطوير ويب، ومولدات متنوعة.

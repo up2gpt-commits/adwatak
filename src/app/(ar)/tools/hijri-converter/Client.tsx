@@ -49,22 +49,84 @@ const seoContent = [
 
 const monthNames = ["محرم","صفر","ربيع الأول","ربيع الثاني","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
 
+type ConversionResult = {
+  from: string;
+  to: string;
+  input: string;
+  output: string;
+};
+
 export default function Client() {
   const [mode, setMode] = useState<"h2g" | "g2h">("h2g");
-  const [year, setYear] = useState("");
+  const [year, setYear] = useState("1448");
   const [month, setMonth] = useState("1");
-  const [day, setDay] = useState("");
-  const [result, setResult] = useState<any>(null);
+  const [day, setDay] = useState("1");
+  const [result, setResult] = useState<ConversionResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const convert = () => {
-    const y = parseFloat(year), m = parseFloat(month), d = parseFloat(day);
-    if (y <= 0 || m <= 0 || d <= 0) return;
-    if (mode === "h2g") {
-      const r = toGregorian(y, m, d);
-      setResult({ from: `${d} ${monthNames[m-1] || ''} ${y} هـ`, to: `${r.d}/${r.m}/${r.y} م`, input: "هجري", output: "ميلادي" });
-    } else {
-      const r = toHijri(y, m, d);
-      setResult({ from: `${d}/${m}/${y} م`, to: `${r.d} ${monthNames[r.m-1] || ''} ${r.y} هـ`, input: "ميلادي", output: "هجري" });
+    const y = Number(year);
+    const m = Number(month);
+    const d = Number(day);
+
+    if (
+      !Number.isInteger(y) ||
+      !Number.isInteger(m) ||
+      !Number.isInteger(d) ||
+      y < 1 ||
+      m < 1 ||
+      m > 12 ||
+      d < 1
+    ) {
+      setError("أدخل اليوم والشهر والسنة أولاً بقيم صحيحة.");
+      setResult(null);
+      return;
+    }
+
+    try {
+      if (mode === "h2g") {
+        if (d > 30) {
+          setError("اليوم في التاريخ الهجري لازم يكون بين 1 و30.");
+          setResult(null);
+          return;
+        }
+        const r = toGregorian(y, m, d);
+        if (![r.y, r.m, r.d].every(Number.isFinite)) {
+          setError("التاريخ الهجري غير صالح. راجع اليوم والشهر والسنة.");
+          setResult(null);
+          return;
+        }
+        setError(null);
+        setResult({
+          from: `${d} ${monthNames[m - 1]} ${y} هـ`,
+          to: `${r.d}/${r.m}/${r.y} م`,
+          input: "هجري",
+          output: "ميلادي",
+        });
+      } else {
+        const daysInMonth = new Date(y, m, 0).getDate();
+        if (d > daysInMonth) {
+          setError("اليوم غير صالح للشهر الميلادي المحدد.");
+          setResult(null);
+          return;
+        }
+        const r = toHijri(y, m, d);
+        if (![r.y, r.m, r.d].every(Number.isFinite)) {
+          setError("التاريخ الميلادي غير صالح. راجع اليوم والشهر والسنة.");
+          setResult(null);
+          return;
+        }
+        setError(null);
+        setResult({
+          from: `${d}/${m}/${y} م`,
+          to: `${r.d} ${monthNames[r.m - 1]} ${r.y} هـ`,
+          input: "ميلادي",
+          output: "هجري",
+        });
+      }
+    } catch {
+      setError("تعذّر تحويل التاريخ. راجع اليوم والشهر والسنة وحاول تاني.");
+      setResult(null);
     }
   };
 
@@ -90,35 +152,40 @@ return (
         <h1 className="text-2xl font-extrabold mb-1">📅 تحويل هجري ↔ ميلادي</h1>
         <p className="text-sm text-gray-500 mb-6">حوّل التاريخ بين الهجري والميلادي بدقة</p>
         <div className="flex gap-2 mb-4">
-          <button onClick={() => setMode("h2g")}
+          <button onClick={() => { setMode("h2g"); setError(null); setResult(null); }}
             className={`flex-1 p-3 rounded-xl border-2 font-semibold cursor-pointer font-inherit ${mode === "h2g" ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-gray-200 text-gray-700"}`}>
             هجري → ميلادي
           </button>
-          <button onClick={() => setMode("g2h")}
+          <button onClick={() => { setMode("g2h"); setError(null); setResult(null); }}
             className={`flex-1 p-3 rounded-xl border-2 font-semibold cursor-pointer font-inherit ${mode === "g2h" ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-gray-200 text-gray-700"}`}>
             ميلادي → هجري
           </button>
         </div>
         <div className="grid grid-cols-3 gap-3 mb-4">
-          <div><label className="block text-sm font-semibold text-gray-700 mb-1.5">اليوم</label><input type="number" value={day} onChange={(e) => setDay(e.target.value)} className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="1" /></div>
-          <div><label className="block text-sm font-semibold text-gray-700 mb-1.5">الشهر</label><input type="number" value={month} onChange={(e) => setMonth(e.target.value)} className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="1" /></div>
-          <div><label className="block text-sm font-semibold text-gray-700 mb-1.5">السنة</label><input type="number" value={year} onChange={(e) => setYear(e.target.value)} className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="1445" /></div>
+          <div><label className="block text-sm font-semibold text-gray-700 mb-1.5">اليوم</label><input type="number" value={day} onChange={(e) => { setDay(e.target.value); setError(null); }} min={1} max={mode === "h2g" ? 30 : 31} inputMode="numeric" className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="1" /></div>
+          <div><label className="block text-sm font-semibold text-gray-700 mb-1.5">الشهر</label><input type="number" value={month} onChange={(e) => { setMonth(e.target.value); setError(null); }} min={1} max={12} inputMode="numeric" className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="1" /></div>
+          <div><label className="block text-sm font-semibold text-gray-700 mb-1.5">السنة</label><input type="number" value={year} onChange={(e) => { setYear(e.target.value); setError(null); }} min={1} inputMode="numeric" className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="1448" /></div>
         </div>
         <button onClick={convert}
           className="bg-blue-600 text-white font-bold p-3 rounded-xl border-none text-lg w-full cursor-pointer">
           حوّل
         </button>
       </div>
+      {error && (
+        <div role="alert" className="bg-red-50 rounded-xl p-4 text-center border border-red-200 mb-6 text-sm font-semibold text-red-700">
+          {error}
+        </div>
+      )}
       {result && (
-        <div className="bg-green-50 rounded-xl p-6 text-center border border-green-200 mb-6">
+        <div aria-live="polite" className="bg-green-50 rounded-xl p-6 text-center border border-green-200 mb-6">
           <p className="text-xs text-green-600">{result.from}</p>
           <p className="text-xs text-gray-400 my-1">↓ التحويل ↓</p>
           <p className="text-xl font-extrabold text-green-900">{result.to}</p>
         </div>
       )}
+      <RelatedTools tools={relatedTools} lang="ar" />
       <SEOContent content={seoContent} lang="ar" />
       <FAQSection faqs={faqs} lang="ar" />
-      <RelatedTools tools={relatedTools} lang="ar" />
     <ShareButtons lang="ar" />
     </div>
   );

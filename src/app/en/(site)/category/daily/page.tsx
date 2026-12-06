@@ -10,7 +10,7 @@ export const metadata: Metadata = {
       "x-default": "https://adwatak.cloud/en/category/daily"
     },
   },
-  title: "PDF, Image & Everyday Tools",
+  title: "Image & Everyday Tools",
   description: "BMI calculator, stopwatch and timer, mosquito repellent sound, video silence remover, social character counter, calorie calculator and more daily tools.",
 };
 
@@ -43,8 +43,8 @@ export default function DailyCategory() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Are the PDF and image tools free, and what are the usage limits?",
-        acceptedAnswer: { "@type": "Answer", text: "Yes, all PDF and image tools are free with no signup. The typical file size limit is 20 MB, and files are processed on the server and auto-deleted after one hour. The Word to PDF converter preserves formatting and Arabic fonts." },
+        name: "Are the image tools free, and what are the usage limits?",
+        acceptedAnswer: { "@type": "Answer", text: "Yes, all image tools are free with no signup, and most process files directly in your browser. PDF tools now live in the Converters section: merge, split, compress, and convert PDF to Word." },
       },
       {
         "@type": "Question",
@@ -100,7 +100,7 @@ export default function DailyCategory() {
       <div style={{ marginTop: "32px", padding: "24px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
         <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "16px" }}>Frequently Asked Questions</h2>
         {[
-          { q: "Are the PDF and image tools free, and what are the usage limits?", a: "Yes, all PDF and image tools are free with no signup. The typical file size limit is 20 MB, and files are processed on the server and auto-deleted after one hour. The Word to PDF converter preserves formatting and Arabic fonts." },
+          { q: "Are the image tools free, and what are the usage limits?", a: "Yes, all image tools are free with no signup, and most process files directly in your browser. PDF tools now live in the Converters section: merge, split, compress, and convert PDF to Word." },
           { q: "How is BMI calculated, and is it suitable for athletes?", a: "BMI is weight in kilograms divided by height in meters squared (BMI = kg/m²). Ranges: under 18.5 underweight, 18.5-24.9 normal, 25-29.9 overweight, 30+ obese. It is not reliable for muscular athletes because it cannot distinguish muscle from fat." },
           { q: "How does the video silence remover work, and which formats are supported?", a: "The tool detects silent segments by analyzing audio levels and cuts them automatically while keeping sync. It supports MP4, MOV, MP3, and WAV up to 500 MB. You can adjust the silence threshold and minimum duration before cutting for precise results." },
           { q: "Are the ovulation and pregnancy calculators accurate, and how do they work?", a: "The ovulation calculator uses the rule of day 14 before the next period, so with a 28-day cycle ovulation is around day 14. The pregnancy calculator adds 280 days (40 weeks) to your last period. Results are estimates and vary with irregular cycles, so confirm with your doctor." },

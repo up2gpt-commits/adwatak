@@ -81,18 +81,56 @@ const seoContent = [
 ];
 
 export default function Client() {
-  const [amount, setAmount] = useState("");
-  const [rate, setRate] = useState("");
-  const [years, setYears] = useState("");
+  const [amount, setAmount] = useState("50000");
+  const [rate, setRate] = useState("5");
+  const [years, setYears] = useState("5");
   const [result, setResult] = useState<{ monthly: number; total: number; interest: number } | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const calculate = () => {
-    const p = parseFloat(amount);
-    const r = parseFloat(rate) / 100 / 12;
-    const n = parseFloat(years) * 12;
-    if (p <= 0 || r <= 0 || n <= 0) return;
-    const monthly = p * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    setResult({ monthly, total: monthly * n, interest: monthly * n - p });
+    const p = Number(amount);
+    const annualRate = Number(rate);
+    const termYears = Number(years);
+
+    if (
+      !Number.isFinite(p) ||
+      !Number.isFinite(annualRate) ||
+      !Number.isFinite(termYears) ||
+      p <= 0 ||
+      annualRate < 0 ||
+      termYears <= 0
+    ) {
+      setError("أدخل مبلغ القرض ونسبة الفائدة والمدة بقيم صحيحة أولاً.");
+      setResult(null);
+      return;
+    }
+
+    const n = Math.round(termYears * 12);
+    if (n <= 0) {
+      setError("مدة القرض لازم تكون شهر واحد على الأقل.");
+      setResult(null);
+      return;
+    }
+
+    const monthlyRate = annualRate / 100 / 12;
+    const monthly =
+      monthlyRate === 0
+        ? p / n
+        : (p * (monthlyRate * Math.pow(1 + monthlyRate, n))) /
+          (Math.pow(1 + monthlyRate, n) - 1);
+
+    if (!Number.isFinite(monthly)) {
+      setError("تعذّر حساب القرض بهذه القيم. راجع المبلغ والنسبة والمدة.");
+      setResult(null);
+      return;
+    }
+
+    setError(null);
+    setResult({
+      monthly,
+      total: monthly * n,
+      interest: monthly * n - p,
+    });
   };
 
   const schemaName = "حاسبة القرض الشخصي";
@@ -118,17 +156,17 @@ return (
         <p className="text-sm text-gray-500 mb-6">احسب القسط الشهري وإجمالي الفائدة للقرض الشخصي — مجاناً وبالعربي</p>
         <div className="mb-4">
           <label className="block text-sm font-semibold text-gray-700 mb-1.5">مبلغ القرض (ريال)</label>
-          <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)}
+          <input type="number" value={amount} onChange={(e) => { setAmount(e.target.value); setError(null); }} min={1} inputMode="numeric"
             className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="50,000" />
         </div>
         <div className="mb-4">
           <label className="block text-sm font-semibold text-gray-700 mb-1.5">نسبة الفائدة السنوية (%)</label>
-          <input type="number" value={rate} onChange={(e) => setRate(e.target.value)} step="0.1"
+          <input type="number" value={rate} onChange={(e) => { setRate(e.target.value); setError(null); }} min={0} step="0.1" inputMode="decimal"
             className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="5.5" />
         </div>
         <div className="mb-4">
           <label className="block text-sm font-semibold text-gray-700 mb-1.5">مدة القرض (سنوات)</label>
-          <input type="number" value={years} onChange={(e) => setYears(e.target.value)}
+          <input type="number" value={years} onChange={(e) => { setYears(e.target.value); setError(null); }} min={0.25} step="0.25" inputMode="decimal"
             className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none" placeholder="5" />
         </div>
         <button onClick={calculate}
@@ -136,8 +174,13 @@ return (
           احسب القسط
         </button>
       </div>
+      {error && (
+        <div role="alert" className="bg-red-50 rounded-xl p-4 text-center border border-red-200 mb-6 text-sm font-semibold text-red-700">
+          {error}
+        </div>
+      )}
       {result && (
-        <div className="grid grid-cols-3 gap-3 mb-6">
+        <div aria-live="polite" className="grid grid-cols-3 gap-3 mb-6">
           <div className="bg-blue-50 rounded-xl p-5 text-center border border-blue-200">
             <p className="text-xs text-blue-600 mb-1">القسط الشهري</p>
             <p className="text-xl font-extrabold text-blue-900">{fmt(result.monthly)} <span className="text-xs">ر.س</span></p>
@@ -152,9 +195,9 @@ return (
           </div>
         </div>
       )}
+      <RelatedTools tools={relatedTools} lang="ar" />
       <SEOContent content={seoContent} lang="ar" />
       <FAQSection faqs={faqs} lang="ar" />
-      <RelatedTools tools={relatedTools} lang="ar" />
     <ShareButtons lang="ar" />
     </div>
   );
