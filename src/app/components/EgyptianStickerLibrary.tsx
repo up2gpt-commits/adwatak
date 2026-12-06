@@ -168,7 +168,7 @@ export default function EgyptianStickerLibrary({
   };
 
   return (
-    <section dir={t.dir} className="mx-auto w-full max-w-6xl px-1 pb-12 sm:px-4">
+    <section dir={t.dir} className="mx-auto w-full max-w-6xl px-0 pb-12 sm:px-4">
       <div className="mb-5 rounded-3xl border border-[#E3DAC8] bg-[#FBF7EE] p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-black text-[#083B2E]">{countLabel}</p>

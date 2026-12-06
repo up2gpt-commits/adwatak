@@ -83,7 +83,7 @@ export default function Page() {
 
   return (
     <div
-      className="mx-auto w-full max-w-6xl rounded-3xl bg-[#F7F3EC] px-4 pb-16 pt-6 sm:px-6"
+      className="mx-auto w-full max-w-6xl rounded-3xl bg-[#F7F3EC] px-0 pb-16 pt-6 sm:px-6"
       dir="ltr"
     >
       {schemas.map((schema, i) => (
