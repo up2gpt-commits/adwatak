@@ -196,4 +196,207 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+  "car-installment": {
+    en: {
+      title: "Car Installment Calculator: Monthly Payment",
+      headings: [
+        {
+          h: "Flat rate versus reducing balance: why the same percentage gives different payments",
+          p: [
+            "A showroom often quotes a flat rate, charged on the original amount for the whole term. A bank quotes a reducing-balance rate, charged on what is still owed. The same headline number therefore produces very different payments: a flat rate of 5% over five years behaves much like a reducing-balance rate of about 9% a year. Ask which basis a quote uses before comparing two offers at all.",
+            "The quick test is arithmetic. Multiply the flat rate by the term in years and double it; for terms between three and five years that lands close to the effective rate. If neither the contract nor the salesperson names the basis, treat the quote as flat, which is the convention behind most showroom offers in the Gulf and in Egypt.",
+            "Reducing-balance loans also reward early repayment, usually against a small settlement fee. On a flat-rate contract the interest for the full term is often fixed at signing, so settling early saves far less than most buyers expect.",
+          ],
+        },
+        {
+          h: "Choosing the term: total interest against monthly comfort",
+          p: [
+            "Stretching a loan from three years to six lowers the instalment but roughly doubles the interest paid, because the balance stays outstanding for twice as long. Run both terms through the calculator and compare the totals, not the monthly figures alone.",
+            "The sensible ceiling is the payment that still fits in the month something breaks. A car also needs insurance, tyres and servicing, and those costs arrive whether or not there is a loan attached to it.",
+            "A larger down payment is the cheapest lever: it shrinks the financed amount before any interest is calculated, while a longer term only spreads the same interest more thinly over more months.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is a zero-interest car offer really free?",
+          answer: "Rarely. A zero-rate offer usually moves the cost into the cash price or into an administration fee, so compare the total paid over the term against the cash price. If the cash price is lower by roughly what the interest would have been, the offer is a pricing decision rather than a discount.",
+        },
+        {
+          question: "Does the calculator include insurance and registration?",
+          answer: "It calculates principal and interest only. Insurance, registration and any dealer administration fee are quoted separately, so add those annual costs divided by twelve before deciding whether the monthly figure fits your budget.",
+        },
+        {
+          question: "What happens if I settle the loan early?",
+          answer: "On a reducing-balance loan the remaining interest is cancelled and a small settlement fee may apply. On a flat-rate contract the interest for the whole term is often already fixed, so the saving is much smaller. Read the early-settlement clause before signing.",
+        },
+      ],
+    },
+  },
+
+  "color-converter": {
+    en: {
+      title: "Color Converter: HEX, RGB and HSL Codes",
+      headings: [
+        {
+          h: "Picking text that stays readable on a coloured background",
+          p: [
+            "The reliable way to judge a pair of colours is the contrast ratio. WCAG asks for at least 4.5:1 for normal body text and 3:1 for large text, roughly 24 px or 19 px bold. Convert both colours, keep the ratio in mind, and treat anything below those numbers as decoration rather than as text.",
+            "A practical shortcut: mid-tone backgrounds are the hardest to pair, because white is too bright against them and black is too heavy. Lighten the background two steps and use dark text, or darken it and use white; the contrast climbs quickly either way.",
+            "Colour alone cannot carry meaning either. An error state shown only in red disappears for a colour-blind reader, so pair the colour with an icon or a word.",
+          ],
+        },
+        {
+          h: "Why the same colour is written in HEX, RGB and HSL",
+          p: [
+            "HEX and RGB describe the same thing: 8-bit red, green and blue channels. #FF8800 and rgb(255, 136, 0) are identical values written two ways. HSL rewrites that mix as hue, saturation and lightness, which is easier to reason about when you want a lighter or duller version of a colour.",
+            "Raising lightness in HSL moves toward white or black while holding the hue, which is why palettes built that way stay consistent. Changing the RGB channels independently shifts the hue as well, so swatches drift away from the family you started with.",
+            "Transparency is a fourth channel, written as the last two digits of an eight-digit hex value or as the fourth argument of rgba(). Browsers accept both, and a colour copied without that channel silently loses its transparency.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why does my HEX code have eight digits?",
+          answer: "The last two digits are the alpha channel: FF is fully opaque, 80 is roughly half transparent. Six digits mean no transparency at all. Both forms are valid CSS and both are accepted by modern browsers.",
+        },
+        {
+          question: "How do I make a colour 20% lighter?",
+          answer: "Convert to HSL and raise the lightness value by about 20 points while leaving hue and saturation alone. Adding a fixed amount to each RGB channel instead also washes out the saturation, which is why the result usually looks grey.",
+        },
+        {
+          question: "Is HSL the same as HSB or HSV?",
+          answer: "No. HSL and HSV share hue and saturation but measure the third axis differently: HSL runs from black through the pure colour to white, while HSV runs from black to the pure colour. Design tools often display HSV while CSS only understands HSL.",
+        },
+      ],
+    },
+  },
+
+  "compound-interest": {
+    en: {
+      title: "Compound Interest Calculator: Growth by Year",
+      headings: [
+        {
+          h: "Doubling time without a calculator: the rule of 72",
+          p: [
+            "Divide 72 by the annual rate to estimate the years needed to double a sum. At 6% that is about twelve years, at 9% about eight, at 12% about six. The rule comes from the logarithm of two and stays within a few percent for rates between roughly 4% and 15%, which covers most savings products.",
+            "Below that band it overestimates slightly and far above it, in high-inflation currencies, it underestimates. The calculator gives the exact figure; the rule is the fast sanity check you run before trusting a projection.",
+            "It also shows why small rate differences matter over long horizons: 4% and 6% look close, but one doubles in eighteen years and the other in twelve.",
+          ],
+        },
+        {
+          h: "Nominal rate, effective rate, and what the account actually pays",
+          p: [
+            "A nominal rate of 12% compounded monthly does not produce 12% a year. Each month earns one twelfth, and those monthly gains then earn interest themselves, which lifts the effective annual yield to about 12.68%.",
+            "The gap widens with frequency: daily compounding on the same nominal rate lands near 12.75%. The more often interest is added, the higher the effective rate behind the same headline number.",
+            "Compare savings products on the effective annual rate, never on the nominal one. When comparing with a loan, use the loan's own effective figure, the APR, which also folds in fees.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What is the difference between simple and compound interest?",
+          answer: "Simple interest is calculated on the original amount only. Compound interest is calculated on the original amount plus interest already earned, so the balance accelerates and the gap between the two widens every period.",
+        },
+        {
+          question: "How long until my money doubles?",
+          answer: "Divide 72 by the annual rate: 8% gives about nine years, 6% about twelve, 12% about six. For an exact date, enter the figures in the calculator and read the year-by-year table.",
+        },
+        {
+          question: "Do monthly contributions change the result that much?",
+          answer: "Yes. Every deposit adds principal at a different moment, so each one compounds for a different number of periods. Over ten years a regular monthly deposit often contributes more to the final balance than the opening sum.",
+        },
+      ],
+    },
+  },
+
+  "css-minifier": {
+    en: {
+      title: "CSS Minifier: Compress and Beautify CSS",
+      description: "Minify CSS to cut file size for production, or beautify a compressed stylesheet back into readable code. Free and entirely in your browser, nothing uploaded.",
+      headings: [
+        {
+          h: "What minification must not touch: calc(), custom properties and string values",
+          p: [
+            "Whitespace is not always optional in CSS. Inside calc() the operators need spaces around them: calc(100% - 20px) is valid, calc(100%-20px) is not, and a minifier that strips those spaces breaks the layout with no error in the console.",
+            "Quoted strings and custom properties are the other danger area. content: \" \" is a deliberate space and has to survive; a variable holding a value with meaningful whitespace should be left alone. The font shorthand and media query features also depend on spacing that looks removable.",
+            "That is why a correct minifier tokenises the stylesheet instead of running search-and-replace on spaces. After minifying, open the page on a phone: the failures show up as a broken layout, not as an error message.",
+          ],
+        },
+        {
+          h: "Measuring the real gain: transfer size, not file size",
+          p: [
+            "A stylesheet of 60 KB minifies to roughly 45 KB, but that is not what a visitor downloads. Servers compress CSS with gzip or brotli, and repeated property names and selectors compress extremely well, so the delivered size may move only from 11 KB to 10 KB.",
+            "That does not make minification pointless: parsing and matching a smaller stylesheet is still faster, and on a large framework build the byte saving is real. But if the goal is a faster first paint, the bigger wins usually come from dropping unused framework rules and inlining the critical ones.",
+            "Measure in the network panel and compare the transferred column before and after. The build output reports the size of a file that never crosses the wire in that form.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can minification break my site?",
+          answer: "Only when the tool mishandles whitespace inside calc(), quoted strings or custom properties. A tokeniser-based minifier will not damage valid CSS; a naive whitespace remover can, and the result is a broken layout rather than an error.",
+        },
+        {
+          question: "Should I minify CSS during development?",
+          answer: "No. Minify the production build only. Formatted CSS is far easier to debug, and the difference matters on the wire, not on your local server.",
+        },
+        {
+          question: "Does minification replace gzip or brotli?",
+          answer: "No, the two stack. Minification removes bytes from the file; gzip or brotli removes repetition from the transfer. Enable both, and judge the result by the transferred size.",
+        },
+      ],
+    },
+  },
+
+  "date-duration": {
+    en: {
+      title: "Date Duration Calculator: Days Between Dates",
+      headings: [
+        {
+          h: "Counting deadlines: is the first day included?",
+          p: [
+            "There are two honest answers to \"how many days until 30 June\": a count that excludes today, giving the number of nights to wait, and an inclusive count, giving the calendar days the period touches. Contracts and courts usually mean the second, so a seven-day notice served on Monday ends the following Monday, not the Sunday.",
+            "When the deadline is a date rather than a duration the rule flips. A return due on the 15th includes the 15th, and the period is measured backwards from it.",
+            "Business days are a separate count. Weekends and public holidays drop out, so a five-business-day deadline can span a full week, and a holiday inside the window pushes the end date out by another day.",
+          ],
+        },
+        {
+          h: "Why month arithmetic surprises people at month-end",
+          p: [
+            "Months are not fixed lengths, so a one-month period starting on 31 January has no exact counterpart in February. The usual convention clamps to the last valid day and ends on 28 or 29 February.",
+            "Year fractions inherit the same problem: 31 January to 31 March is two calendar months but 59 or 60 days, depending on the leap year. Age calculations avoid it by counting completed months instead of dividing days by thirty.",
+            "For anything with legal or financial weight — notice periods, warranty windows, interest accrual — use whichever measure the contract names, and quote both the day count and the month count when they disagree.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Are the start and end dates both counted?",
+          answer: "Usually not. A duration is the gap between two moments, so 1 March to 8 March is seven days; counting both ends gives eight. Use the inclusive count for notice periods and the exclusive one for how long until a date.",
+        },
+        {
+          question: "How do I count business days between two dates?",
+          answer: "Count weekdays and subtract public holidays that fall inside the range. The calculator returns the calendar total, so adjust for the local holiday calendar before relying on a business-day figure.",
+        },
+        {
+          question: "Why is 31 January to 28 February one month in some tools and 28 days in others?",
+          answer: "Because February has no 31st, so the end date is clamped to the last valid day. Both answers are defensible, and the difference matters when a contract specifies a month rather than a number of days.",
+        },
+      ],
+    },
+  },
+
+  "currency-converter": {
+    en: {
+      title: "Currency Converter With Live Exchange Rates",
+    },
+  },
+
+  "calorie-calculator": {
+    en: {
+      title: "Daily Calorie Needs Calculator: TDEE and Goals",
+      description: "Work out your daily calorie needs for weight loss, maintenance or gain from age, sex, height and activity, with a worked example of the equation used.",
+    },
+  },
 };
