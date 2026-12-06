@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import StructuredData, {
   breadcrumbSchema,
@@ -150,6 +151,32 @@ export default function WhatsAppAudioStickers({
           🎙️ {isArabic ? "شوف الستيكرات الجاهزة" : "Browse ready stickers"}
         </a>
       </div>
+
+      <p className="mt-3 text-center text-xs leading-6 text-[#5E6B66]">
+        {isArabic ? (
+          <>
+            عايز مكتبة أكبر؟{" "}
+            <Link
+              href="/tools/egyptian-audio-stickers"
+              className="font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4 transition-colors hover:text-[#083B2E]"
+            >
+              تصفّح مكتبة الستيكرات الصوتية المصرية
+            </Link>{" "}
+            — 448 ستيكر جاهز للتحميل.
+          </>
+        ) : (
+          <>
+            Want a bigger ready-made collection?{" "}
+            <Link
+              href="/en/tools/egyptian-audio-stickers"
+              className="font-bold text-[#0C5A46] underline decoration-[#0C5A46]/30 underline-offset-4 transition-colors hover:text-[#083B2E]"
+            >
+              Browse the Egyptian audio stickers library
+            </Link>{" "}
+            — 448 ready stickers.
+          </>
+        )}
+      </p>
 
       <div className="mt-4 rounded-2xl border border-[#C89B3C]/25 bg-[#FBF7EE] px-4 py-3 text-start text-xs leading-6 text-[#5E4A2A]">
         <span className="font-black text-[#8A5A12]">
