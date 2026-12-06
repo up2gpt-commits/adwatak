@@ -38,7 +38,7 @@ const COPY = {
       sound: "بالصوت بس",
       silent: "بدون صوت",
     },
-    play: "شغّل الصوت",
+    play: "تشغيل",
     stop: "إيقاف",
     silent: "بدون صوت",
     loadMore: "حمّل 60 ملصق كمان",
@@ -63,7 +63,7 @@ const COPY = {
       sound: "With sound",
       silent: "No sound",
     },
-    play: "Play sound",
+    play: "Play",
     stop: "Stop",
     silent: "No sound",
     loadMore: "Load 60 more",
@@ -90,7 +90,9 @@ export default function EgyptianStickerLibrary({
   const [filter, setFilter] = useState<SoundFilter>("all");
   const [visible, setVisible] = useState(PAGE);
   const [playing, setPlaying] = useState<string | null>(null);
+  const [playToken, setPlayToken] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const preloadedRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     let alive = true;
@@ -126,16 +128,30 @@ export default function EgyptianStickerLibrary({
         return;
       }
       audioRef.current?.pause();
+      setPlayToken((value) => value + 1);
+      setPlaying(item.id);
       const audio = new Audio(`${baseUrl}/${item.audio}`);
       audioRef.current = audio;
       audio.onended = () =>
         setPlaying((current) => (current === item.id ? null : current));
-      void audio
-        .play()
-        .then(() => setPlaying(item.id))
-        .catch(() => setPlaying(null));
+      void audio.play().catch(() => setPlaying(null));
     },
     [playing, baseUrl]
+  );
+
+  const preload = useCallback(
+    (item: Sticker) => {
+      if (!item.audio || preloadedRef.current.has(item.id)) return;
+      preloadedRef.current.add(item.id);
+      // Warm the full animated WebP and the MP3 so the image starts moving
+      // together with the sound on the first tap.
+      const image = new Image();
+      image.src = `${baseUrl}/${item.webp}`;
+      const audio = new Audio();
+      audio.preload = "auto";
+      audio.src = `${baseUrl}/${item.audio}`;
+    },
+    [baseUrl]
   );
 
   const filtered = useMemo(() => {
@@ -252,7 +268,11 @@ export default function EgyptianStickerLibrary({
           return (
             <article
               key={item.id}
-              className="group relative flex flex-col rounded-2xl border border-[#E3DAC8] bg-[#FFFFFF] p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className={`group relative flex flex-col rounded-2xl border bg-[#FFFFFF] p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+                active
+                  ? "border-[#C89B3C] shadow-[0_0_0_3px_rgba(200,155,60,0.22)]"
+                  : "border-[#E3DAC8]"
+              }`}
             >
               <div className="relative rounded-xl bg-[#FBF7EE] p-1.5">
                 <span
@@ -268,19 +288,32 @@ export default function EgyptianStickerLibrary({
                   <button
                     type="button"
                     onClick={() => play(item)}
+                    onPointerEnter={() => preload(item)}
+                    onTouchStart={() => preload(item)}
                     aria-label={
                       active ? `${t.stop} ${shortId}` : `${t.play} ${shortId}`
                     }
+                    aria-pressed={active}
                     className="block w-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={`${baseUrl}/${item.thumb}?v=2`}
+                      key={
+                        active ? `${item.id}-playing-${playToken}` : item.id
+                      }
+                      src={
+                        active
+                          ? `${baseUrl}/${item.webp}`
+                          : `${baseUrl}/${item.thumb}?v=2`
+                      }
                       alt={`${isAr ? "ملصق واتساب صوتي" : "WhatsApp audio sticker"} ${shortId}`}
                       width={200}
                       height={200}
-                      loading="lazy"
+                      loading={active ? "eager" : "lazy"}
                       decoding="async"
+                      onError={(event) => {
+                        event.currentTarget.src = `${baseUrl}/${item.thumb}?v=2`;
+                      }}
                       className="mx-auto h-auto w-full max-w-[180px] select-none object-contain drop-shadow-[0_5px_10px_rgba(8,59,46,0.18)]"
                     />
                   </button>
@@ -360,8 +393,8 @@ export default function EgyptianStickerLibrary({
 
       <p className="mt-4 text-center text-xs font-medium text-[#5E6B66]">
         {isAr
-          ? "دوس على الملصق تسمع صوته · نزّل الـWebP والـMP3 وحطهم في محرر ملصقات واتساب"
-          : "Tap a sticker to hear it · download the WebP and MP3, then import them into the WhatsApp sticker maker"}
+          ? "دوس على الملصق تشوفه متحرك وتسمع صوته · نزّل الـWebP والـMP3 وحطهم في محرر ملصقات واتساب"
+          : "Tap a sticker to see it move and hear its sound · download the WebP and MP3, then import them into the WhatsApp sticker maker"}
       </p>
     </section>
   );

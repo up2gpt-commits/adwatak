@@ -101,8 +101,8 @@ export default function Page() {
           Egyptian WhatsApp Audio Stickers — 448 ready to download
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-8 text-[#5E6B66] sm:text-base">
-          Preview each sticker&apos;s sound, then grab the animated WebP and its MP3 and import them
-          into WhatsApp. No sign-up, no uploads, no download limits.
+          Preview each sticker in motion with its sound, then grab the animated WebP and its MP3 and
+          import them into WhatsApp. No sign-up, no uploads, no download limits.
         </p>
       </header>
 
