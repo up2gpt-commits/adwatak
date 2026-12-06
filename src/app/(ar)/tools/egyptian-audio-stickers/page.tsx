@@ -7,6 +7,7 @@ const URL = "https://adwatak.cloud/tools/egyptian-audio-stickers";
 const TITLE = "ستيكرات واتساب بالصوت مصري — مكتبة 448 ملصق جاهز للتحميل";
 const DESCRIPTION =
   "مكتبة مجانية فيها 448 ستيكر واتساب بصوت مصري جاهز: اسمع الملصق، حمّل الـWebP والصوت MP3، وحطهم في محرر ملصقات واتساب في ثواني.";
+const IMAGE = "https://adwatak.cloud/og/whatsapp-audio-stickers.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -21,13 +22,26 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "ar_SA",
+    locale: "ar_EG",
     siteName: "أدواتك",
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
+    images: [
+      {
+        url: IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "ستيكرات واتساب بالصوت مصري — مكتبة أدواتك",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [IMAGE],
+  },
 };
 
 const faqs = [
@@ -73,7 +87,10 @@ export default function Page() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6" dir="rtl">
+    <div
+      className="mx-auto w-full max-w-6xl rounded-3xl bg-[#F7F3EC] px-4 pb-16 pt-6 sm:px-6"
+      dir="rtl"
+    >
       {schemas.map((schema, i) => (
         <StructuredData key={i} data={schema} />
       ))}
@@ -85,10 +102,10 @@ export default function Page() {
       />
 
       <header className="mb-8 text-center">
-        <h1 className="text-2xl font-extrabold text-[#0C5A46] sm:text-4xl dark:text-[#E6BE63]">
+        <h1 className="mx-auto max-w-3xl text-2xl font-black leading-[1.5] text-[#083B2E] sm:text-4xl">
           ستيكرات واتساب بالصوت مصري — 448 ملصق جاهز
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#6B5B45] sm:text-base dark:text-white/70">
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-8 text-[#5E6B66] sm:text-base">
           مكتبة ملصقات صوتية مصرية جاهزة للتحميل مجاناً: اسمع صوت كل ملصق قبل ما تنزّله، وحمّل الـWebP
           والـMP3 وضيفهم في واتساب. مفيش تسجيل، مفيش رفع ملفات، ومفيش حدود.
         </p>
@@ -96,8 +113,8 @@ export default function Page() {
 
       <Client />
 
-      <section className="mx-auto mt-12 max-w-3xl space-y-6 text-[#3A3129] dark:text-white/80">
-        <h2 className="text-xl font-bold text-[#0C5A46] dark:text-[#E6BE63]">
+      <section className="mx-auto mt-12 max-w-3xl space-y-6 text-[#3A3129]">
+        <h2 className="text-xl font-black text-[#083B2E]">
           إزاي تحمّل ملصقات واتساب صوتية مصرية؟
         </h2>
         <ol className="list-decimal space-y-2 pe-6 text-sm leading-8">
@@ -107,7 +124,7 @@ export default function Page() {
           <li>لو عايز تعمل ملصق بنفسك من فيديو، استخدم صانع الملصقات الصوتية.</li>
         </ol>
 
-        <h2 className="text-xl font-bold text-[#0C5A46] dark:text-[#E6BE63]">
+        <h2 className="text-xl font-black text-[#083B2E]">
           الفرق بين الملصق العادي والملصق الصوتي
         </h2>
         <p className="text-sm leading-8">
@@ -117,7 +134,7 @@ export default function Page() {
           اللي بتوصل على واتساب.
         </p>
 
-        <h2 className="text-xl font-bold text-[#0C5A46] dark:text-[#E6BE63]">
+        <h2 className="text-xl font-black text-[#083B2E]">
           حاجات لازم تعرفها قبل التحميل
         </h2>
         <ul className="list-disc space-y-2 pe-6 text-sm leading-8">
@@ -128,20 +145,20 @@ export default function Page() {
         </ul>
       </section>
 
-      <section className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-[#F8F4EC] p-5 dark:border-white/10 dark:bg-white/5">
-        <h2 className="mb-3 text-lg font-bold text-[#0C5A46] dark:text-[#E6BE63]">أدوات مرتبطة</h2>
+      <section className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-[#FBF7EE] p-5">
+        <h2 className="mb-3 text-lg font-black text-[#083B2E]">أدوات مرتبطة</h2>
         <div className="flex flex-wrap gap-2 text-sm">
           <a href="/tools/whatsapp-audio-stickers" className="rounded-full bg-[#0C5A46] px-4 py-2 font-semibold text-white">
             صانع ملصقات واتساب بالصوت
           </a>
-          <a href="/tools/whatsapp-link" className="rounded-full border border-[#0C5A46] px-4 py-2 font-semibold text-[#0C5A46] dark:border-[#E6BE63] dark:text-[#E6BE63]">
+          <a href="/tools/whatsapp-link" className="rounded-full border border-[#0C5A46] px-4 py-2 font-semibold text-[#0C5A46]">
             مولّد روابط واتساب
           </a>
-          <a href="/tools/qr-generator" className="rounded-full border border-[#0C5A46] px-4 py-2 font-semibold text-[#0C5A46] dark:border-[#E6BE63] dark:text-[#E6BE63]">
+          <a href="/tools/qr-generator" className="rounded-full border border-[#0C5A46] px-4 py-2 font-semibold text-[#0C5A46]">
             مولّد QR
           </a>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

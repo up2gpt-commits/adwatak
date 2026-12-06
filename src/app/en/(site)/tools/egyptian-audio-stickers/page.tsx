@@ -7,6 +7,7 @@ const URL = "https://adwatak.cloud/en/tools/egyptian-audio-stickers";
 const TITLE = "Egyptian WhatsApp Audio Stickers — 448 Ready Stickers With Sound";
 const DESCRIPTION =
   "Free library of 448 Egyptian WhatsApp audio stickers: preview the sound, download the animated WebP plus its MP3, and import them into the WhatsApp sticker maker.";
+const IMAGE = "https://adwatak.cloud/og/whatsapp-audio-stickers.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -26,8 +27,21 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: URL,
+    images: [
+      {
+        url: IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Egyptian WhatsApp audio stickers — Adwatak library",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [IMAGE],
+  },
 };
 
 const faqs = [
@@ -68,7 +82,10 @@ export default function Page() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6" dir="ltr">
+    <div
+      className="mx-auto w-full max-w-6xl rounded-3xl bg-[#F7F3EC] px-4 pb-16 pt-6 sm:px-6"
+      dir="ltr"
+    >
       {schemas.map((schema, i) => (
         <StructuredData key={i} data={schema} />
       ))}
@@ -80,10 +97,10 @@ export default function Page() {
       />
 
       <header className="mb-8 text-center">
-        <h1 className="text-2xl font-extrabold text-[#0C5A46] sm:text-4xl dark:text-[#E6BE63]">
+        <h1 className="mx-auto max-w-3xl text-2xl font-black leading-[1.3] text-[#083B2E] sm:text-4xl">
           Egyptian WhatsApp Audio Stickers — 448 ready to download
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#6B5B45] sm:text-base dark:text-white/70">
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-8 text-[#5E6B66] sm:text-base">
           Preview each sticker&apos;s sound, then grab the animated WebP and its MP3 and import them
           into WhatsApp. No sign-up, no uploads, no download limits.
         </p>
@@ -91,8 +108,8 @@ export default function Page() {
 
       <Client />
 
-      <section className="mx-auto mt-12 max-w-3xl space-y-6 text-[#3A3129] dark:text-white/80">
-        <h2 className="text-xl font-bold text-[#0C5A46] dark:text-[#E6BE63]">
+      <section className="mx-auto mt-12 max-w-3xl space-y-6 text-[#3A3129]">
+        <h2 className="text-xl font-black text-[#083B2E]">
           How to download Egyptian audio stickers
         </h2>
         <ol className="list-decimal space-y-2 ps-6 text-sm leading-8">
@@ -101,7 +118,7 @@ export default function Page() {
           <li>Open WhatsApp, create a new sticker pack and import both files.</li>
         </ol>
 
-        <h2 className="text-xl font-bold text-[#0C5A46] dark:text-[#E6BE63]">
+        <h2 className="text-xl font-black text-[#083B2E]">
           Sticker + sound: how the files fit together
         </h2>
         <p className="text-sm leading-8">
@@ -111,17 +128,17 @@ export default function Page() {
         </p>
       </section>
 
-      <section className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-[#F8F4EC] p-5 dark:border-white/10 dark:bg-white/5">
-        <h2 className="mb-3 text-lg font-bold text-[#0C5A46] dark:text-[#E6BE63]">Related tools</h2>
+      <section className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-[#FBF7EE] p-5">
+        <h2 className="mb-3 text-lg font-black text-[#083B2E]">Related tools</h2>
         <div className="flex flex-wrap gap-2 text-sm">
           <a href="/en/tools/whatsapp-audio-stickers" className="rounded-full bg-[#0C5A46] px-4 py-2 font-semibold text-white">
             WhatsApp audio sticker maker
           </a>
-          <a href="/en/tools/whatsapp-link" className="rounded-full border border-[#0C5A46] px-4 py-2 font-semibold text-[#0C5A46] dark:border-[#E6BE63] dark:text-[#E6BE63]">
+          <a href="/en/tools/whatsapp-link" className="rounded-full border border-[#0C5A46] px-4 py-2 font-semibold text-[#0C5A46]">
             WhatsApp link generator
           </a>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

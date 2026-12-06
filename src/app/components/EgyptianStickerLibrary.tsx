@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-const CDN = "https://adwatak.cloud/stickers-eg/";
+const FALLBACK_CDN = "https://adwatak.cloud/stickers-eg";
 
 type Sticker = {
   id: string;
@@ -13,61 +13,88 @@ type Sticker = {
   kb: number;
 };
 
-type Catalog = { total: number; with_audio: number; items: Sticker[] };
+type Catalog = {
+  base?: string;
+  total: number;
+  with_audio: number;
+  items: Sticker[];
+};
+
+type SoundFilter = "all" | "sound" | "silent";
+
+const PAGE = 60;
 
 const COPY = {
   ar: {
     dir: "rtl" as const,
     loading: "بنجهّز المكتبة…",
     error: "تعذّر تحميل المكتبة. حدّث الصفحة وحاول تاني.",
-    count: (n: number) => `${n} ملصق`,
-    searchPlaceholder: "دوّر برقم الملصق…",
-    soundOnly: "بالصوت بس",
-    all: "الكل",
+    summary: (total: number, withAudio: number) =>
+      `${total} ملصق · ${withAudio} بصوت`,
+    results: (n: number) => `${n} نتيجة`,
+    searchPlaceholder: "ابحث برقم الملصق…",
+    filters: {
+      all: "الكل",
+      sound: "بالصوت بس",
+      silent: "بدون صوت",
+    },
     play: "شغّل الصوت",
     stop: "إيقاف",
-    downloadSticker: "تحميل الملصق",
-    downloadAudio: "تحميل الصوت",
+    silent: "بدون صوت",
     loadMore: "حمّل 60 ملصق كمان",
-    empty: "مفيش نتائج مطابقة.",
+    empty: "مفيش نتائج مطابقة. جرّب «الكل» أو امسح البحث.",
     shuffle: "شغّل ملصق عشوائي",
     secs: "ث",
+    stickerDownload: "الملصق",
+    audioDownload: "الصوت",
+    downloadSticker: "تحميل الملصق WebP",
+    downloadAudio: "تحميل الصوت MP3",
   },
   en: {
     dir: "ltr" as const,
     loading: "Loading the library…",
     error: "Could not load the library. Refresh and try again.",
-    count: (n: number) => `${n} stickers`,
+    summary: (total: number, withAudio: number) =>
+      `${total} stickers · ${withAudio} with sound`,
+    results: (n: number) => `${n} result${n === 1 ? "" : "s"}`,
     searchPlaceholder: "Search by sticker number…",
-    soundOnly: "With sound only",
-    all: "All",
+    filters: {
+      all: "All",
+      sound: "With sound",
+      silent: "No sound",
+    },
     play: "Play sound",
     stop: "Stop",
-    downloadSticker: "Download sticker",
-    downloadAudio: "Download audio",
+    silent: "No sound",
     loadMore: "Load 60 more",
-    empty: "No matching stickers.",
+    empty: "No matching stickers. Try All or clear the search box.",
     shuffle: "Play a random sticker",
     secs: "s",
+    stickerDownload: "WebP",
+    audioDownload: "MP3",
+    downloadSticker: "Download WebP sticker",
+    downloadAudio: "Download MP3 audio",
   },
 };
 
-const PAGE = 60;
-
-export default function EgyptianStickerLibrary({ locale }: { locale: "ar" | "en" }) {
+export default function EgyptianStickerLibrary({
+  locale,
+}: {
+  locale: "ar" | "en";
+}) {
   const isAr = locale === "ar";
   const t = COPY[locale];
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState(false);
   const [query, setQuery] = useState("");
-  const [soundOnly, setSoundOnly] = useState(false);
+  const [filter, setFilter] = useState<SoundFilter>("all");
   const [visible, setVisible] = useState(PAGE);
   const [playing, setPlaying] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     let alive = true;
-    fetch(CDN + "catalog.json", { cache: "force-cache" })
+    fetch(`${FALLBACK_CDN}/catalog.json`, { cache: "force-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((data: Catalog) => {
         if (alive) setCatalog(data);
@@ -83,8 +110,12 @@ export default function EgyptianStickerLibrary({ locale }: { locale: "ar" | "en"
   useEffect(() => {
     return () => {
       audioRef.current?.pause();
+      audioRef.current = null;
     };
   }, []);
+
+  const items = catalog?.items ?? [];
+  const baseUrl = (catalog?.base ?? FALLBACK_CDN).replace(/\/+$/, "");
 
   const play = useCallback(
     (item: Sticker) => {
@@ -94,162 +125,221 @@ export default function EgyptianStickerLibrary({ locale }: { locale: "ar" | "en"
         setPlaying(null);
         return;
       }
-      if (!audioRef.current) audioRef.current = new Audio();
-      const el = audioRef.current;
-      el.src = CDN + item.audio;
-      el.currentTime = 0;
-      el.onended = () => setPlaying(null);
-      void el.play().then(() => setPlaying(item.id)).catch(() => setPlaying(null));
+      audioRef.current?.pause();
+      const audio = new Audio(`${baseUrl}/${item.audio}`);
+      audioRef.current = audio;
+      audio.onended = () =>
+        setPlaying((current) => (current === item.id ? null : current));
+      void audio
+        .play()
+        .then(() => setPlaying(item.id))
+        .catch(() => setPlaying(null));
     },
-    [playing]
+    [playing, baseUrl]
   );
 
-  const items = catalog?.items ?? [];
-
   const filtered = useMemo(() => {
-    const q = query.trim();
+    const q = query.trim().toLowerCase();
     return items.filter((item) => {
-      if (soundOnly && !item.audio) return false;
+      if (filter === "sound" && !item.audio) return false;
+      if (filter === "silent" && item.audio) return false;
       if (!q) return true;
-      return item.id.toLowerCase().includes(q.toLowerCase());
+      return item.id.toLowerCase().includes(q);
     });
-  }, [items, query, soundOnly]);
+  }, [items, query, filter]);
 
   const shown = filtered.slice(0, visible);
 
+  const countLabel = catalog
+    ? query.trim() || filter !== "all"
+      ? t.results(filtered.length)
+      : t.summary(catalog.total, catalog.with_audio)
+    : t.loading;
+
   const shuffle = () => {
-    const pool = filtered.filter((i) => i.audio);
+    const pool = filtered.filter((item) => item.audio);
     if (!pool.length) return;
     play(pool[Math.floor(Math.random() * pool.length)]);
   };
 
+  const setSoundFilter = (value: SoundFilter) => {
+    setFilter(value);
+    setVisible(PAGE);
+  };
+
   return (
-    <section dir={t.dir} className="mx-auto w-full max-w-6xl px-4 pb-16">
-      <div className="mb-6 rounded-3xl border border-[#D4C5A9] bg-[#F8F4EC] p-5 shadow-sm dark:border-white/10 dark:bg-white/5">
+    <section dir={t.dir} className="mx-auto w-full max-w-6xl px-1 pb-12 sm:px-4">
+      <div className="mb-5 rounded-3xl border border-[#E3DAC8] bg-[#FBF7EE] p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-sm font-semibold text-[#0C5A46] dark:text-[#E6BE63]">
-            {catalog ? t.count(catalog.with_audio) : t.loading}
-          </div>
+          <p className="text-sm font-black text-[#083B2E]">{countLabel}</p>
           <button
             type="button"
             onClick={shuffle}
-            className="rounded-full bg-[#0C5A46] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#083B2E]"
+            className="min-h-[38px] rounded-full bg-[#0C5A46] px-4 text-xs font-black text-white transition-colors hover:bg-[#083B2E]"
           >
             {t.shuffle}
           </button>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
           <input
+            type="search"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setVisible(PAGE);
             }}
             placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
             dir="ltr"
-            className="w-full max-w-xs rounded-full border border-[#D4C5A9] bg-white px-4 py-2 text-sm text-[#3A3129] outline-none focus:border-[#0C5A46] dark:border-white/15 dark:bg-[#141414] dark:text-white"
+            className="w-full rounded-full border border-[#D9D0BE] bg-[#FFFFFF] px-4 py-2 text-sm font-medium text-[#083B2E] placeholder:text-[#8B9691] focus:border-[#0C5A46] focus:outline-none sm:max-w-xs"
           />
-          <div className="flex overflow-hidden rounded-full border border-[#D4C5A9] dark:border-white/15">
-            <button
-              type="button"
-              onClick={() => {
-                setSoundOnly(false);
-                setVisible(PAGE);
-              }}
-              className={`px-4 py-2 text-sm font-semibold ${
-                !soundOnly ? "bg-[#0C5A46] text-white" : "bg-white text-[#8B7355] dark:bg-transparent dark:text-white/70"
-              }`}
-            >
-              {t.all}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setSoundOnly(true);
-                setVisible(PAGE);
-              }}
-              className={`px-4 py-2 text-sm font-semibold ${
-                soundOnly ? "bg-[#0C5A46] text-white" : "bg-white text-[#8B7355] dark:bg-transparent dark:text-white/70"
-              }`}
-            >
-              {t.soundOnly}
-            </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                ["all", t.filters.all],
+                ["sound", t.filters.sound],
+                ["silent", t.filters.silent],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setSoundFilter(value)}
+                aria-pressed={filter === value}
+                className={`min-h-[36px] rounded-full border px-3 text-[11px] font-black transition-colors ${
+                  filter === value
+                    ? "border-[#0C5A46] bg-[#0C5A46] text-white"
+                    : "border-[#D9D0BE] bg-[#FFFFFF] text-[#5E6B66] hover:border-[#C89B3C]"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
       {error && (
-        <p className="rounded-2xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">{t.error}</p>
+        <p className="rounded-2xl bg-red-50 p-4 text-sm font-bold text-red-700">
+          {t.error}
+        </p>
       )}
 
       {!error && !catalog && (
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
-          {Array.from({ length: 18 }).map((_, i) => (
-            <div key={i} className="aspect-square animate-pulse rounded-2xl bg-[#E7DECB] dark:bg-white/10" />
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <div
+              key={i}
+              className="aspect-square animate-pulse rounded-2xl bg-[#E7DECB]"
+            />
           ))}
         </div>
       )}
 
       {catalog && shown.length === 0 && (
-        <p className="rounded-2xl bg-[#F8F4EC] p-6 text-center text-sm text-[#8B7355] dark:bg-white/5 dark:text-white/60">
+        <p className="rounded-2xl border border-[#E3DAC8] bg-[#FFFFFF] p-6 text-center text-sm font-bold text-[#5E6B66]">
           {t.empty}
         </p>
       )}
 
-      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {shown.map((item) => {
           const active = playing === item.id;
+          const hasAudio = Boolean(item.audio);
+          const shortId = item.id.slice(-6);
+
           return (
             <article
               key={item.id}
-              className={`group relative overflow-hidden rounded-2xl border bg-white p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:bg-[#151515] ${
-                active ? "border-[#0E7A5F] ring-2 ring-[#0E7A5F]/40" : "border-[#E3D8C0] dark:border-white/10"
-              }`}
+              className="group relative flex flex-col rounded-2xl border border-[#E3DAC8] bg-[#FFFFFF] p-2 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
-              <button
-                type="button"
-                onClick={() => play(item)}
-                aria-label={active ? t.stop : t.play}
-                className="block w-full"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={CDN + item.thumb + "?v=2"}
-                  alt={`${isAr ? "ملصق صوتي" : "audio sticker"} ${item.id.slice(-4)}`}
-                  width={160}
-                  height={160}
-                  loading="lazy"
-                  className="aspect-square w-full rounded-xl bg-[#F8F4EC] object-contain dark:bg-black/30"
-                />
-              </button>
+              <div className="relative rounded-xl bg-[#FBF7EE] p-1.5">
+                <span
+                  className={`absolute end-2.5 top-2.5 z-10 rounded-full px-1.5 py-0.5 text-[10px] font-black text-white ${
+                    hasAudio ? "bg-[#0C5A46]/85" : "bg-[#6F6049]/80"
+                  }`}
+                  aria-hidden="true"
+                >
+                  {hasAudio ? "🔊" : "🔇"}
+                </span>
 
-              <div className="mt-2 flex items-center justify-between gap-1 text-[11px] text-[#8B7355] dark:text-white/60">
-                <span dir="ltr">{item.dur ? `${Math.round(item.dur)}${t.secs}` : "—"}</span>
-                <span className={`rounded-full px-1.5 py-0.5 ${item.audio ? "bg-[#E9F5EF] text-[#0C5A46] dark:bg-[#0C5A46]/30 dark:text-[#9FE0C8]" : "bg-[#F3EDE1] text-[#8B7355] dark:bg-white/10"}`}>
-                  {item.audio ? "♪" : "•"}
+                {hasAudio ? (
+                  <button
+                    type="button"
+                    onClick={() => play(item)}
+                    aria-label={
+                      active ? `${t.stop} ${shortId}` : `${t.play} ${shortId}`
+                    }
+                    className="block w-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`${baseUrl}/${item.thumb}?v=2`}
+                      alt={`${isAr ? "ملصق واتساب صوتي" : "WhatsApp audio sticker"} ${shortId}`}
+                      width={200}
+                      height={200}
+                      loading="lazy"
+                      decoding="async"
+                      className="mx-auto h-auto w-full max-w-[180px] select-none object-contain drop-shadow-[0_5px_10px_rgba(8,59,46,0.18)]"
+                    />
+                  </button>
+                ) : (
+                  <div aria-label={t.silent}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`${baseUrl}/${item.thumb}?v=2`}
+                      alt={`${isAr ? "ملصق واتساب" : "WhatsApp sticker"} ${shortId} — ${t.silent}`}
+                      width={200}
+                      height={200}
+                      loading="lazy"
+                      decoding="async"
+                      className="mx-auto h-auto w-full max-w-[180px] select-none object-contain opacity-95 drop-shadow-[0_5px_10px_rgba(8,59,46,0.18)]"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px] font-bold">
+                <span dir="ltr" className="text-[#083B2E]">
+                  #{shortId}
+                </span>
+                <span dir="ltr" className="text-[#8A5A12]">
+                  {item.dur ? `${Math.round(item.dur)}${t.secs}` : "—"}
                 </span>
               </div>
 
-              <div className="mt-1 flex gap-1">
+              <div
+                className={`mt-1 text-center text-[10px] font-black ${
+                  hasAudio ? "text-[#0C5A46]" : "text-[#6F6049]"
+                }`}
+              >
+                {hasAudio
+                  ? active
+                    ? `◼ ${t.stop}`
+                    : `▶ ${t.play}`
+                  : t.silent}
+              </div>
+
+              <div className="mt-auto flex gap-1 pt-1.5">
                 <a
-                  href={CDN + item.webp}
-                  target="_blank"
-                  rel="noopener"
-                  className="flex-1 rounded-lg bg-[#0C5A46] py-1 text-center text-[11px] font-semibold text-white transition hover:bg-[#083B2E]"
+                  href={`${baseUrl}/${item.webp}`}
+                  download={`${item.id}.webp`}
+                  aria-label={`${t.downloadSticker} ${shortId}`}
+                  className="flex-1 rounded-lg bg-[#0C5A46] px-1.5 py-1.5 text-center text-[10px] font-black text-white transition-colors hover:bg-[#083B2E]"
                 >
-                  {isAr ? "الملصق" : "WebP"}
+                  ⬇ {t.stickerDownload}
                 </a>
-                {item.audio && (
+                {hasAudio && item.audio ? (
                   <a
-                    href={CDN + item.audio}
-                    target="_blank"
-                    rel="noopener"
-                    className="flex-1 rounded-lg bg-[#E6BE63] py-1 text-center text-[11px] font-semibold text-[#3A3129] transition hover:bg-[#d8ad4f]"
+                    href={`${baseUrl}/${item.audio}`}
+                    download={`${item.id}.mp3`}
+                    aria-label={`${t.downloadAudio} ${shortId}`}
+                    className="flex-1 rounded-lg bg-[#E6BE63] px-1.5 py-1.5 text-center text-[10px] font-black text-[#3A3129] transition-colors hover:bg-[#D8AD4F]"
                   >
-                    {isAr ? "الصوت" : "MP3"}
+                    ⬇ {t.audioDownload}
                   </a>
-                )}
+                ) : null}
               </div>
             </article>
           );
@@ -260,15 +350,15 @@ export default function EgyptianStickerLibrary({ locale }: { locale: "ar" | "en"
         <div className="mt-6 flex justify-center">
           <button
             type="button"
-            onClick={() => setVisible((v) => v + PAGE)}
-            className="rounded-full border border-[#0C5A46] px-6 py-2 text-sm font-semibold text-[#0C5A46] transition hover:bg-[#0C5A46] hover:text-white dark:border-[#E6BE63] dark:text-[#E6BE63]"
+            onClick={() => setVisible((value) => value + PAGE)}
+            className="min-h-[42px] rounded-full border border-[#0C5A46] px-6 text-sm font-black text-[#0C5A46] transition-colors hover:bg-[#0C5A46] hover:text-white"
           >
             {t.loadMore}
           </button>
         </div>
       )}
 
-      <p className="mt-4 text-center text-xs text-[#8B7355] dark:text-white/50">
+      <p className="mt-4 text-center text-xs font-medium text-[#5E6B66]">
         {isAr
           ? "دوس على الملصق تسمع صوته · نزّل الـWebP والـMP3 وحطهم في محرر ملصقات واتساب"
           : "Tap a sticker to hear it · download the WebP and MP3, then import them into the WhatsApp sticker maker"}
