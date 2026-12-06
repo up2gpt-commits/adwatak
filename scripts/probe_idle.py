@@ -42,7 +42,15 @@ start = datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta
 dates = [(start + datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(days + 1)]
 
 
-def get(url, timeout=20, attempts=3):
+def get(url, timeout=20, attempts=4):
+    """Fetch one scoreboard date.
+
+    ⚠️ Retry everything except HTTP 400. ESPN answers 403 in BURSTS when we hammer it
+    (~2000 calls / 10 min), and the first version of this function returned on ANY
+    HTTPError — so a 403 burst read as "0 fixtures" and an idle competition looked
+    identical to a rate-limited one. 400 is the only answer that means "slug does not
+    exist"; everything else must be retried and, if it still fails, reported.
+    """
     last = None
     for i in range(attempts):
         try:
@@ -50,10 +58,13 @@ def get(url, timeout=20, attempts=3):
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8", "replace")), None
         except urllib.error.HTTPError as e:
-            return None, e.code
+            if e.code == 400:
+                return None, 400
+            last = e.code
+            time.sleep(2.0 * (i + 1))
         except Exception as e:
             last = type(e).__name__
-            time.sleep(1.0 * (i + 1))
+            time.sleep(2.0 * (i + 1))
     return None, last
 
 
@@ -78,9 +89,13 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         res[slug] = res.get(slug, 0) + n
 
 bad = sorted(s for s, e in errs.items() if e == {400})
+# A slug is only "0 fixtures" if EVERY date was answered. A 403/timeout mix puts it here.
+unreachable = sorted((s, sorted(errs[s], key=str)) for s in errs if s not in bad
+                     and any(e != 400 for e in errs[s]))
 ok = sorted(((s, res[s]) for s in res if s not in bad), key=lambda x: -x[1])
-print("\n=== EXISTING, FIXTURES IN WINDOW ===")
+print("\n=== FIXTURES IN WINDOW (includes already-polled slugs) ===")
 for s, n in ok:
-    print(f"{n:5d}  {s}")
+    print(f"{n:5d}  {s}" + (f"   ⚠️ partial: {errs[s]}" if s in dict(unreachable) else ""))
 print("\nHTTP400 (does not exist):", bad)
+print("UNREACHABLE (403/timeout — 0 is NOT evidence, re-probe):", unreachable)
 json.dump(dict(ok), open("/tmp/idle_result.json", "w"))

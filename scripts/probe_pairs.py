@@ -34,7 +34,11 @@ start = datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta
 dates = [(start + datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(days + 1)]
 
 
-def get(url, timeout=20, attempts=3):
+def get(url, timeout=20, attempts=4):
+    """⚠️ Retry everything except HTTP 400. ESPN answers 403 in BURSTS; the original
+    version returned on ANY HTTPError, so a burst made 30 women's slugs look like valid
+    competitions with 0 fixtures (and one run reported a phantom HTTP400 list). Only 400
+    means "slug does not exist"."""
     last = None
     for i in range(attempts):
         try:
@@ -42,10 +46,13 @@ def get(url, timeout=20, attempts=3):
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8", "replace")), None
         except urllib.error.HTTPError as e:
-            return None, e.code
+            if e.code == 400:
+                return None, 400
+            last = e.code
+            time.sleep(2.0 * (i + 1))
         except Exception as e:
             last = type(e).__name__
-            time.sleep(1.0 * (i + 1))
+            time.sleep(2.0 * (i + 1))
     return None, last
 
 
@@ -68,9 +75,14 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
         res[slug] = res.get(slug, 0) + n
 
 bad = sorted(s for s, e in errs.items() if e == {400})
-ok = sorted(((s, res[s]) for s in res if s not in bad), key=lambda x: -x[1])
+# A mix of errors is a 403 burst, NOT "exists with 0 fixtures" — never report it as ok.
+unreachable = sorted((s, sorted(errs[s], key=str)) for s in errs
+                     if s not in bad and any(e != 400 for e in errs[s]))
+ok = sorted(((s, res[s]) for s in res if s not in bad and s not in dict(unreachable)),
+            key=lambda x: -x[1])
 print("\n=== EXISTS, FIXTURES IN WINDOW ===")
 for s, n in ok:
     print(f"{n:5d}  {s}")
 print("\nHTTP400 (does not exist):", bad)
+print("UNREACHABLE (403/timeout — 0 is NOT evidence, re-probe):", unreachable)
 json.dump(dict(ok), open("/tmp/pairs_result.json", "w"))
