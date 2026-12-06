@@ -3,13 +3,6 @@
  "goal": "index every valuable page and clear all GSC issues",
  "batch_size": 5,
  "queue": [
-  "calorie-calculator",
-  "car-installment",
-  "color-converter",
-  "compound-interest",
-  "css-minifier",
-  "currency-converter",
-  "date-duration",
   "emi-calculator",
   "encoder",
   "encryption-tool",
@@ -96,7 +89,14 @@
   "barcode-generator",
   "base64-encoder",
   "bio-generator",
-  "bmi-calculator"
+  "bmi-calculator",
+  "calorie-calculator",
+  "car-installment",
+  "color-converter",
+  "compound-interest",
+  "css-minifier",
+  "currency-converter",
+  "date-duration"
  ],
  "runs": [
   {
@@ -134,6 +134,28 @@
    "sitemap_bad": 0,
    "result": "ok",
    "note": "en deep sections (+259 to +340 words each) + 3 FAQs per page from tool-seo/nightly.ts; SERP titles de-duplicated (barcode/bmi/bio/base64/background-remover); build script PATH fixed for node"
+  },
+  {
+   "date": "2026-12-06",
+   "batch": [
+    "car-installment",
+    "color-converter",
+    "compound-interest",
+    "css-minifier",
+    "date-duration"
+   ],
+   "metadata_only": [
+    "currency-converter",
+    "calorie-calculator"
+   ],
+   "deploy_version": "cbbdd372-7ab5-44a9-9026-e32e8b5bd4e1",
+   "commit": "6ab27d6",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 349,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections + 3 FAQs each (car-installment 836→1282, color-converter 682→1101, compound-interest 833→1195, css-minifier 760→1134, date-duration 769→1154); SERP titles de-duplicated for color-converter/css-minifier/currency-converter/calorie-calculator; prewarm 349/349 ok"
   }
  ],
  "known_gsc_issues": {
