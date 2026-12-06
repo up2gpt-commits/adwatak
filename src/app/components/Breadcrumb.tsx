@@ -10,6 +10,8 @@ interface BreadcrumbProps {
   categorySlug: string;
   toolName: string;
   lang?: Lang;
+  /** Optional hub URL; keeps the visible trail in sync with the page's JSON-LD. */
+  categoryHref?: string;
 }
 
 function langFromPath(pathname: string): Lang {
@@ -56,7 +58,7 @@ const CATEGORY_LABELS: Record<string, Record<Lang, string>> = {
   daily: { ar: "أدوات يومية", en: "Daily Tools", tr: "Diğer", id: "Lainnya", fr: "Autres" },
 };
 
-export default function Breadcrumb({ category, categorySlug, toolName, lang }: BreadcrumbProps) {
+export default function Breadcrumb({ category, categorySlug, toolName, lang, categoryHref: customCategoryHref }: BreadcrumbProps) {
   const pathname = usePathname() || "/";
   const active = lang ?? langFromPath(pathname);
   const homeText =
@@ -70,9 +72,11 @@ export default function Breadcrumb({ category, categorySlug, toolName, lang }: B
 
   // The catalog is the source of truth. This fixes stale/mislabelled breadcrumbs
   // such as the age calculator being filed under "Islamic tools".
-  const categoryKey = TOOL_CATEGORY[slugFromPath(pathname)] ?? CATEGORY_PATHS[categorySlug] ?? null;
-  const categoryLabel = categoryKey ? (CATEGORY_LABELS[categoryKey]?.[active] ?? category) : category;
-  const categoryHref = categoryKey ? `${prefix}/category/${categoryKey}` : null;
+  // A custom hub overrides the catalog so the visible trail matches the
+  // breadcrumb JSON-LD emitted by the page.
+  const categoryKey = customCategoryHref ? null : (TOOL_CATEGORY[slugFromPath(pathname)] ?? CATEGORY_PATHS[categorySlug] ?? null);
+  const categoryLabel = customCategoryHref ? category : categoryKey ? (CATEGORY_LABELS[categoryKey]?.[active] ?? category) : category;
+  const categoryHref = customCategoryHref ?? (categoryKey ? `${prefix}/category/${categoryKey}` : null);
 
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-gray-500 mb-5 flex items-center gap-2">

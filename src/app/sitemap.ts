@@ -205,6 +205,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // Arabic-only daily pages (no English parity yet). Daily values change in
+  // place, so the URLs stay stable and only the rendered content is refreshed.
+  const dailyPaths = [
+    { path: "/gold-price", priority: 0.9, freq: "daily" as const },
+    { path: "/gold-price/saudi-arabia", priority: 0.9, freq: "daily" as const },
+    { path: "/gold-price/egypt", priority: 0.9, freq: "daily" as const },
+    { path: "/gold-price/uae", priority: 0.9, freq: "daily" as const },
+    { path: "/hijri-date/today", priority: 0.9, freq: "daily" as const },
+    { path: "/prayer-times", priority: 0.9, freq: "daily" as const },
+    { path: "/prayer-times/riyadh", priority: 0.9, freq: "daily" as const },
+    { path: "/prayer-times/makkah", priority: 0.9, freq: "daily" as const },
+    { path: "/prayer-times/cairo", priority: 0.9, freq: "daily" as const },
+    { path: "/prayer-times/dubai", priority: 0.9, freq: "daily" as const },
+  ];
+  for (const daily of dailyPaths) {
+    entries.push({
+      url: `${baseUrl}${daily.path}`,
+      changeFrequency: daily.freq,
+      priority: daily.priority,
+    });
+  }
+
   // Arabic-only daily gold analysis. The date pages are linked from these
   // two hubs, so the sitemap does not need to freeze a report date at build.
   entries.push(

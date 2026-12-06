@@ -25,6 +25,7 @@ const faqs = [
 
 const relatedTools = [
 
+  { title: "التاريخ الهجري اليوم", icon: "🌙", href: "/hijri-date/today" },
   { title: "حاسبة العمر", icon: "🎂", href: "/tools/age-calculator" },
   { title: "مواقيت الصلاة", icon: "🕐", href: "/tools/prayer-times" },
   { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },

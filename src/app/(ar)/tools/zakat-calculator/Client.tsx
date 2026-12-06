@@ -26,6 +26,7 @@ const faqs = [
 
 const relatedTools = [
 
+  { title: "سعر الذهب اليوم", icon: "🥇", href: "/gold-price" },
   { title: "حاسبة الميراث", icon: "📜", href: "/tools/inheritance-calculator" },
   { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
   { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },

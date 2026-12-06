@@ -550,6 +550,8 @@ export default function Client() {
       ]} lang="ar" />
       <RelatedTools tools={[
 
+        { title: "مواقيت الصلاة اليوم في الرياض", icon: "🕌", href: "/prayer-times/riyadh" },
+        { title: "مواقيت الصلاة في مكة المكرمة", icon: "🕋", href: "/prayer-times/makkah" },
         { title: "القبلة بالكاميرا", icon: "📸", href: "/tools/qibla-camera" },
         { title: "اتجاه القبلة", icon: "🧭", href: "/tools/qibla-direction" },
         { title: "تحويل هجري ميلادي", icon: "📅", href: "/tools/hijri-converter" },

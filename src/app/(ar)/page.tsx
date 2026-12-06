@@ -89,6 +89,67 @@ export default function Home() {
 
       <HajjSeasonBanner lang="ar" />
 
+      {/* Daily pages — gold, Hijri, prayer */}
+      <section className="mt-10 scroll-fade-in" aria-labelledby="daily-pages-title">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="daily-pages-title" className="text-2xl font-extrabold text-gray-900">
+              🌅 اليوم في أدواتك
+            </h2>
+            <p className="mt-1 text-sm text-gray-500">
+              أسعار الذهب والتاريخ الهجري ومواقيت الصلاة — صفحات تتحدث تلقائيًا كل يوم.
+            </p>
+          </div>
+          <a href="/prayer-times" className="text-sm font-bold text-[#0C5A46] underline underline-offset-4">
+            كل المدن
+          </a>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              icon: "🥇",
+              title: "سعر الذهب في السعودية",
+              desc: "عيار 21 و24 بالريال، مع حركة آخر 30 يومًا.",
+              href: "/gold-price/saudi-arabia",
+            },
+            {
+              icon: "🥇",
+              title: "سعر الذهب في مصر",
+              desc: "سعر الجرام بالجنيه المصري وسعر الأونصة.",
+              href: "/gold-price/egypt",
+            },
+            {
+              icon: "🌙",
+              title: "التاريخ الهجري اليوم",
+              desc: "التاريخ الهجري وما يوافقه بالميلادي وتقويم الشهر.",
+              href: "/hijri-date/today",
+            },
+            {
+              icon: "🕌",
+              title: "مواقيت الصلاة اليوم",
+              desc: "الرياض ومكة والقاهرة ودبي، مع جدول الشهر والقبلة.",
+              href: "/prayer-times/riyadh",
+            },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="group rounded-2xl border border-[#E3D8C0] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#C89B3C] hover:shadow-md"
+            >
+              <span className="text-2xl" aria-hidden="true">{item.icon}</span>
+              <h3 className="mt-2 text-base font-extrabold text-[#083B2E] group-hover:text-[#0C5A46]">
+                {item.title}
+              </h3>
+              <p className="mt-1 text-xs leading-6 text-[#5E6B66]">{item.desc}</p>
+              <span className="mt-2 inline-flex items-center gap-1 text-xs font-black text-[#8A5A12]">
+                اعرض الآن
+                <span aria-hidden="true">←</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* Featured / Popular Tools — hides automatically when search is active */}
       <FeaturedTools />
 

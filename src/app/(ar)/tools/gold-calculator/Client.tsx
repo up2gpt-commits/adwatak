@@ -77,6 +77,8 @@ const faqs = [
 ];
 
 const relatedTools = [
+  { title: "سعر الذهب اليوم في السعودية", icon: "🇸🇦", href: "/gold-price/saudi-arabia" },
+  { title: "سعر الذهب اليوم في مصر", icon: "🇪🇬", href: "/gold-price/egypt" },
   { title: "أسعار الذهب والعملات مباشر", icon: "📈", href: "/tools/gold-and-currency-prices" },
   { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
   { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },
