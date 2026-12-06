@@ -1556,6 +1556,31 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     categorySlug: "generators",
     schemaCategory: "MultimediaApplication",
   },
+  "egyptian-audio-stickers": {
+    slug: "egyptian-audio-stickers",
+    nameAr: "ستيكرات واتساب بالصوت مصري",
+    nameEn: "Egyptian WhatsApp Audio Stickers",
+    nameTr: "Mısır WhatsApp Sesli Çıkartmaları",
+    nameId: "Stiker Audio WhatsApp Mesir",
+    nameFr: "Stickers Audio WhatsApp Égyptiens",
+    descAr:
+      "مكتبة مجانية فيها 448 ستيكر واتساب بصوت مصري: اسمع الملصق وحمّل الـWebP والصوت MP3 جاهزين لمحرر ملصقات واتساب.",
+    descEn:
+      "Free library of 448 Egyptian WhatsApp audio stickers: preview the sound and download the WebP plus MP3, ready for the WhatsApp sticker maker.",
+    descTr:
+      "448 Mısır sesli WhatsApp çıkartmasından oluşan ücretsiz kitaplık: sesi dinleyin, WebP ve MP3 dosyalarını indirin.",
+    descId:
+      "Perpustakaan gratis berisi 448 stiker audio WhatsApp Mesir: dengarkan suaranya, unduh WebP dan MP3 siap dipakai.",
+    descFr:
+      "Bibliothèque gratuite de 448 stickers audio WhatsApp égyptiens : écoutez le son, téléchargez le WebP et le MP3 prêts à importer.",
+    categoryAr: "المحوّلات",
+    categoryEn: "Converters",
+    categoryTr: "Dönüştürücüler",
+    categoryId: "Konverter",
+    categoryFr: "Convertisseurs",
+    categorySlug: "converters",
+    schemaCategory: "CollectionPage",
+  },
   "uuid-generator": {
     slug: "uuid-generator",
     nameAr: "مولّد UUID",
