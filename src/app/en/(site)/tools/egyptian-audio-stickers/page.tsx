@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import StructuredData, {
   breadcrumbSchema,
   faqSchema,
@@ -231,25 +230,6 @@ export default async function Page() {
         </div>
       </section>
 
-      <section className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-[#FBF7EE] p-5">
-        <h2 className="mb-3 text-lg font-black text-[#083B2E]">
-          Related tools
-        </h2>
-        <div className="flex flex-wrap gap-2 text-sm">
-          <Link
-            href="/en/tools/whatsapp-audio-stickers"
-            className="rounded-full bg-[#0C5A46] px-4 py-2 font-semibold text-white transition-colors hover:bg-[#083B2E]"
-          >
-            WhatsApp audio sticker maker
-          </Link>
-          <Link
-            href="/en/tools/whatsapp-link"
-            className="rounded-full border border-[#0C5A46] px-4 py-2 font-semibold text-[#0C5A46] transition-colors hover:bg-[#0C5A46] hover:text-white"
-          >
-            WhatsApp link generator
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

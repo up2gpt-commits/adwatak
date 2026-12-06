@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Sticker, StickerCatalog } from "@/app/lib/egyptianStickers";
 
@@ -30,6 +31,7 @@ const COPY = {
     loadMore: "حمّل 60 ملصق كمان",
     empty: "مفيش نتائج مطابقة. جرّب «الكل» أو امسح البحث.",
     shuffle: "شغّل ملصق عشوائي",
+    makeSticker: "اصنع ستيكرك",
     secs: "ث",
     kb: "ك.ب",
     stickerDownload: "الملصق",
@@ -57,6 +59,7 @@ const COPY = {
     loadMore: "Load 60 more",
     empty: "No matching stickers. Try All or clear the search box.",
     shuffle: "Play a random sticker",
+    makeSticker: "Make a sticker",
     secs: "s",
     kb: "KB",
     stickerDownload: "WebP",
@@ -111,6 +114,9 @@ export default function EgyptianStickerLibrary({
 
   const items = catalog?.items ?? [];
   const baseUrl = (catalog?.base ?? STICKERS_CDN).replace(/\/+$/, "");
+  const makerHref = isAr
+    ? "/tools/whatsapp-audio-stickers"
+    : "/en/tools/whatsapp-audio-stickers";
 
   const topTags = useMemo(() => {
     const counts = new Map<string, number>();
@@ -206,13 +212,22 @@ export default function EgyptianStickerLibrary({
       <div className="mb-5 rounded-3xl border border-[#E3DAC8] bg-[#FBF7EE] p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-black text-[#083B2E]">{countLabel}</p>
-          <button
-            type="button"
-            onClick={shuffle}
-            className="min-h-[38px] rounded-full bg-[#0C5A46] px-4 text-xs font-black text-white transition-colors hover:bg-[#083B2E]"
-          >
-            {t.shuffle}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={makerHref}
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-[#C89B3C] bg-[#FBF7EE] px-4 text-xs font-black text-[#8A5A12] transition-colors hover:bg-[#F7EFD9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B3C]"
+            >
+              <span aria-hidden="true">✨</span>
+              {t.makeSticker}
+            </Link>
+            <button
+              type="button"
+              onClick={shuffle}
+              className="min-h-[38px] rounded-full bg-[#0C5A46] px-4 text-xs font-black text-white transition-colors hover:bg-[#083B2E]"
+            >
+              {t.shuffle}
+            </button>
+          </div>
         </div>
 
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
