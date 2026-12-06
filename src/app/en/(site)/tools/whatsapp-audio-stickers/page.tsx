@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { generateToolSchemas } from "@/app/lib/tool-metadata";
 import StructuredData from "@/app/components/StructuredData";
 import WhatsAppStickerVignetteAd from "@/app/components/WhatsAppStickerVignetteAd";
@@ -55,6 +56,24 @@ export default function Page() {
         <StructuredData key={i} data={schema} />
       ))}
       <Client />
+      <section
+        className="mx-auto mt-8 max-w-3xl rounded-2xl border border-[#C89B3C]/40 bg-[#FBF7EE] p-5 text-center"
+        dir="ltr"
+      >
+        <h2 className="text-lg font-black text-[#083B2E]">
+          Looking for ready-to-download Egyptian WhatsApp audio stickers?
+        </h2>
+        <p className="mt-2 text-sm text-[#5E6B66]">
+          Browse 448+ ready Egyptian stickers with sound: preview the animation
+          and audio, then download both WebP and MP3 for free.
+        </p>
+        <Link
+          href="/en/tools/egyptian-audio-stickers"
+          className="mt-4 inline-block rounded-full bg-[#0C5A46] px-6 py-2.5 text-sm font-black text-white transition-colors hover:bg-[#083B2E]"
+        >
+          Browse Egyptian Audio Stickers Library
+        </Link>
+      </section>
       <WhatsAppStickerVignetteAd />
       <IframeTitleFix />
     </>

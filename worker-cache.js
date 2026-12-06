@@ -13,6 +13,13 @@ const BYPASS_PREFIXES = ["/api/", "/admin", "/_next/", "/s/", "/cdn-cgi/"];
 function ttlFor(pathname) {
   if (pathname === "/analysis") return LATEST_ANALYSIS_TTL_SECONDS;
   if (pathname.startsWith("/analysis/")) return ANALYSIS_TTL_SECONDS;
+  if (
+    pathname === "/tools/egyptian-audio-stickers" ||
+    pathname === "/en/tools/egyptian-audio-stickers"
+  ) {
+    // Matches the page's ISR window, so catalog title/tag updates are visible.
+    return 3600;
+  }
   return TTL_SECONDS;
 }
 

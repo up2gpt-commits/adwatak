@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { generateToolSchemas } from "@/app/lib/tool-metadata";
 import StructuredData from "@/app/components/StructuredData";
 import WhatsAppStickerVignetteAd from "@/app/components/WhatsAppStickerVignetteAd";
@@ -59,6 +60,24 @@ export default function Page() {
         <StructuredData key={i} data={schema} />
       ))}
       <Client />
+      <section
+        className="mx-auto mt-8 max-w-3xl rounded-2xl border border-[#C89B3C]/40 bg-[#FBF7EE] p-5 text-center"
+        dir="rtl"
+      >
+        <h2 className="text-lg font-black text-[#083B2E]">
+          عايز ستيكرات واتساب بالصوت مصرية جاهزة للتحميل فوراً؟
+        </h2>
+        <p className="mt-2 text-sm text-[#5E6B66]">
+          تصفّح مكتبة تضم أكثر من 448 ملصق واتساب صوتي مصري جاهز: اسمع الصوت
+          وشوف الحركة ونزّل الـWebP والـMP3 مجاناً.
+        </p>
+        <Link
+          href="/tools/egyptian-audio-stickers"
+          className="mt-4 inline-block rounded-full bg-[#0C5A46] px-6 py-2.5 text-sm font-black text-white transition-colors hover:bg-[#083B2E]"
+        >
+          تصفّح مكتبة الستيكرات الصوتية المصرية
+        </Link>
+      </section>
       <WhatsAppStickerVignetteAd />
       <IframeTitleFix />
     </>
