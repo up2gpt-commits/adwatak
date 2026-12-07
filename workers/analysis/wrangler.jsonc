@@ -26,9 +26,17 @@
     "SITE_URL": "https://adwatak.cloud",
     "REPORT_LANG": "ar",
     "GENERATION_MODEL": "deepseek-v4-pro",
+    "ADVISOR_MODEL": "deepseek-v4-flash",
     "PROMPT_VERSION": "phase2a-v1",
-    "GOLD_FALLBACK_URL": "https://green-darkness-beba.nutnutnut223344.workers.dev"
+    "GOLD_FALLBACK_URL": "https://green-darkness-beba.nutnutnut223344.workers.dev",
+    "FCM_TOPIC": "daily-analysis-ar"
   },
+
+  // FCM (HTTP v1) needs a Firebase service account. Store the whole JSON as a
+  // Cloudflare secret, never in this file:
+  //   npx wrangler secret put FCM_SERVICE_ACCOUNT_JSON
+  // FCM_PROJECT_ID is optional; when omitted it is read from the service
+  // account's project_id.
 
   // Replace these with the IDs returned by:
   //   npx wrangler d1 create adwatak-analysis

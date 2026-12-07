@@ -17,6 +17,12 @@ export const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
 export const DEFAULT_GOLD_FALLBACK_URL =
   "https://green-darkness-beba.nutnutnut223344.workers.dev";
 
+export const DEFAULT_FCM_TOPIC = "daily-analysis-ar";
+export const FCM_ANDROID_CHANNEL_ID = "dahabak_daily_analysis";
+export const FCM_CLICK_ACTION = "com.example.OPEN_ANALYSIS";
+export const FCM_TOKEN_URL = "https://oauth2.googleapis.com/token";
+export const FCM_SCOPE = "https://www.googleapis.com/auth/firebase.messaging";
+
 export const SAR_PER_USD = 3.75;
 export const GOLD_OUNCE_GRAMS = 31.1035;
 export const KARAT_21_FACTOR = 21 / 24;
@@ -28,6 +34,12 @@ export const LOCK_MINUTES = 15;
 export const MAX_AI_ATTEMPTS = 2;
 export const DEEPSEEK_MAX_TOKENS = 8000;
 export const DEEPSEEK_TEMPERATURE = 0.3;
+export const ADVISOR_MODEL = "deepseek-v4-flash";
+export const ADVISOR_MAX_TOKENS = 700;
+export const ADVISOR_TEMPERATURE = 0.4;
+export const ADVISOR_TIMEOUT_MS = 30_000;
+export const ADVISOR_DAILY_LIMIT = 15;
+export const ADVISOR_MAX_QUESTION_LENGTH = 500;
 
 export const ARCHIVE_PAGE_SIZE = 8;
 export const ARCHIVE_MAX_LIMIT = 50;
@@ -43,6 +55,8 @@ export const KV_KEYS = {
   marketGold: "market:gold:latest",
   marketFx: "market:fx:latest",
   marketNews: (lang: string) => `market:news:${lang}:latest`,
+  fcmToken: (clientEmail: string) => `fcm:token:${clientEmail}`,
+  advisorRate: (ip: string, day: string) => `advisor:rate:${ip}:${day}`,
 } as const;
 
 export function siteUrl(env: Env): string {

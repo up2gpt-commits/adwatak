@@ -16,6 +16,7 @@ import type {
   GenerationRunRow,
   GenerationStatus,
   GenerationTrigger,
+  ReportPushState,
   ReportRow,
 } from "../types";
 
@@ -453,4 +454,53 @@ export async function countPublishedReports(
     .bind(lang)
     .first<{ total: number }>();
   return row?.total || 0;
+}
+
+export async function getPushState(
+  env: Env,
+  date: string,
+  lang: AnalysisLang = REPORT_LANG
+): Promise<ReportPushState> {
+  const row = await env.DB.prepare(
+    `SELECT push_sent_at, push_error FROM daily_reports
+     WHERE report_date = ? AND lang = ?
+     LIMIT 1`
+  )
+    .bind(date, lang)
+    .first<{ push_sent_at: string | null; push_error: string | null }>();
+
+  return {
+    sentAt: row?.push_sent_at || null,
+    error: row?.push_error || null,
+  };
+}
+
+export async function markPushSent(
+  env: Env,
+  date: string,
+  lang: AnalysisLang,
+  sentAt: string
+): Promise<void> {
+  await env.DB.prepare(
+    `UPDATE daily_reports
+     SET push_sent_at = ?, push_error = NULL, updated_at = ?
+     WHERE report_date = ? AND lang = ?`
+  )
+    .bind(sentAt, nowIso(), date, lang)
+    .run();
+}
+
+export async function markPushFailed(
+  env: Env,
+  date: string,
+  lang: AnalysisLang,
+  error: string
+): Promise<void> {
+  await env.DB.prepare(
+    `UPDATE daily_reports
+     SET push_error = ?, updated_at = ?
+     WHERE report_date = ? AND lang = ?`
+  )
+    .bind(error.slice(0, 1000), nowIso(), date, lang)
+    .run();
 }

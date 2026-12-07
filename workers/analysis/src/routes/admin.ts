@@ -1,20 +1,24 @@
-import { REPORT_LANG } from "../config";
+import { DEFAULT_FCM_TOPIC, REPORT_LANG } from "../config";
 import {
   errorResponse,
   isAuthorized,
   jsonResponse,
 } from "../http";
+import { isFcmConfigured } from "../lib/fcm";
 import {
   isComexHoliday,
   isComexTradingDay,
   nextReportAt,
 } from "../lib/holidays";
 import { generateDailyReport } from "../lib/generator";
+import { sendReportPush } from "../lib/push";
 import {
   countPublishedReports,
   getLastPublishedDate,
   getLatestPublishedReport,
   getLatestRun,
+  getPublishedReport,
+  getPushState,
 } from "../lib/repository";
 import { isValidDateKey, nyDateKey, nyTimeKey } from "../lib/time";
 import type { Env } from "../types";
@@ -47,6 +51,19 @@ export async function handleAdminRequest(
         countPublishedReports(env, REPORT_LANG),
       ]);
 
+    let latestPush: Awaited<ReturnType<typeof getPushState>> | null = null;
+    if (lastPublishedDate) {
+      try {
+        latestPush = await getPushState(
+          env,
+          lastPublishedDate,
+          REPORT_LANG
+        );
+      } catch {
+        // Status must still work while a pending migration is being applied.
+      }
+    }
+
     return jsonResponse({
       status: "ok",
       nowNy: nyDateKey(now),
@@ -56,6 +73,11 @@ export async function handleAdminRequest(
       nextExpectedAt: nextReportAt(now),
       lastPublishedDate,
       publishedReports,
+      fcm: {
+        configured: isFcmConfigured(env),
+        topic: env.FCM_TOPIC || DEFAULT_FCM_TOPIC,
+        latestPush,
+      },
       latest: latest
         ? {
             date: latest.date,
@@ -64,6 +86,8 @@ export async function handleAdminRequest(
             confidence: latest.confidence,
             isFallback: latest.isFallback,
             publishedAt: latest.publishedAt,
+            pushSentAt: latestPush?.sentAt || null,
+            pushError: latestPush?.error || null,
           }
         : null,
       lastRun,
@@ -100,6 +124,47 @@ export async function handleAdminRequest(
     }
 
     return jsonResponse(result, result.status === "success" ? 200 : 202);
+  }
+
+  if (path === "/api/admin/analysis/push" && request.method === "POST") {
+    let body: { date?: string; force?: boolean } = {};
+    try {
+      body = (await request.json()) as { date?: string; force?: boolean };
+    } catch {
+      // Empty body is valid; use the latest published report.
+    }
+
+    if (body.date && !isValidDateKey(body.date)) {
+      return errorResponse("INVALID_DATE", "صيغة التاريخ غير صالحة.", 400);
+    }
+
+    const report = body.date
+      ? await getPublishedReport(env, body.date, REPORT_LANG)
+      : await getLatestPublishedReport(env, REPORT_LANG);
+
+    if (!report) {
+      return errorResponse(
+        "NOT_FOUND",
+        "لا يوجد تقرير منشور لإرساله.",
+        404
+      );
+    }
+
+    const push = await sendReportPush(env, report, {
+      force: body.force === true,
+    });
+
+    return jsonResponse(
+      {
+        status: push.status,
+        date: report.date,
+        lang: report.lang,
+        reason: push.reason,
+        messageId: push.messageId,
+        error: push.error,
+      },
+      push.status === "failed" ? 502 : 200
+    );
   }
 
   return errorResponse("NOT_FOUND", "المسار غير موجود.", 404);

@@ -399,4 +399,195 @@ export const nightly: ToolSeoCluster = {
       description: "Work out your daily calorie needs for weight loss, maintenance or gain from age, sex, height and activity, with a worked example of the equation used.",
     },
   },
+
+  "emi-calculator": {
+    en: {
+      title: "EMI Calculator with Amortization Schedule",
+      description: "Enter a loan amount, rate and term to get the exact monthly EMI, total interest, and a full year-by-year amortization table you can read at a glance.",
+      headings: [
+        {
+          h: "Reading the amortization table instead of only the monthly figure",
+          p: [
+            "The monthly EMI is one number, and it hides the only thing that decides whether a loan is expensive: how fast the balance actually falls. The amortization table this calculator produces splits every year into principal, interest and remaining balance, and the shape of those rows is the same for every fixed-rate loan. On 250,000 at 6.5% over 30 years, the first year costs 18,962 in payments, of which 16,168 is interest and only 2,794 reduces the balance. In the final year the split has reversed: about 651 of interest against 18,311 of principal.",
+            "That is why a loan can feel stuck for a decade. The balance at the end of year one is 247,206, barely moved from where it started. Interest is charged on whatever balance is outstanding, so the lender is paid first and the borrower's equity accumulates late. Reading the table before signing tells you how long you will stay in that phase, and whether an early repayment is worth planning for now rather than in year eight.",
+            "Use the table for a second purpose: pricing an early repayment. Any extra amount you pay goes straight against the balance, and the interest saved is the sum of the interest rows that disappear. Compare that saving with the prepayment penalty, which is often a percentage of the outstanding amount, before deciding. The rows also let you audit a lender's own schedule line by line; a mismatch in the first two years usually means fees were capitalised into the principal.",
+          ],
+        },
+        {
+          h: "Choosing a term: the monthly payment and the total cost pull in opposite directions",
+          p: [
+            "A longer term lowers the monthly figure and raises the total. The same 250,000 at 6.5% costs 1,580 a month over 30 years, or 2,178 a month over 15. The shorter loan asks for about 598 more every month and returns roughly 176,800 in interest that is never paid. Whether that trade is worth it depends on cash flow, not on the rate alone.",
+            "A useful rule when comparing two terms: divide the extra monthly payment into the interest saved to see how many months of the higher payment it takes to recover the difference. On the pair above that break-even is around 295 months, most of the shorter loan, so the 15-year option only wins if the borrower can comfortably carry 2,178 and values being debt-free early. Someone whose income is variable should take the longer term and prepay voluntarily, keeping the lower contractual obligation.",
+            "Run the numbers before adding fees into the comparison. Arrangement fees, valuation charges and insurance are usually deducted up front, which raises the effective rate above the quoted one, and a loan with the lower nominal rate but a 2% fee can cost more than its neighbour. When two offers are close, compare the annual percentage rate rather than the advertised rate.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does a longer term ever cost less in total?",
+          answer: "No, for a fixed rate it always costs more. Interest is charged on the outstanding balance each month, so stretching the repayment over more months keeps a balance alive for longer. A longer term is a cash-flow decision, not a cheaper one.",
+        },
+        {
+          question: "Why is most of my early payment interest?",
+          answer: "Because interest is calculated on the balance, which is at its largest at the start. On 250,000 at 6.5%, the first month charges about 1,354 in interest out of a 1,580 payment, leaving roughly 226 for principal. The proportion shifts every month as the balance falls.",
+        },
+        {
+          question: "Can I use this for a car or personal loan?",
+          answer: "Yes. The formula is identical for any fixed-rate instalment loan: principal, monthly rate (annual divided by twelve) and number of months. Only the amounts and typical rates change. Floating-rate loans differ, because the payment is recalculated whenever the reference rate moves.",
+        },
+      ],
+    },
+  },
+  "encoder": {
+    en: {
+      title: "Base64 and URL Encoder / Decoder",
+      description: "Encode or decode Base64, URL parameters and HTML entities in your browser. See which method each situation needs, and the three bugs that break text.",
+      headings: [
+        {
+          h: "Base64, URL encoding and HTML entities solve three different problems",
+          p: [
+            "All three turn readable text into something else and all three are reversible, which is why they get confused. Base64 packs arbitrary bytes into a 64-character alphabet so binary data can travel through channels that only accept text: email attachments, JSON payloads, data URLs and the segments of a JSON Web Token. It is not compression, and the output is about a third larger than the input. URL encoding escapes characters that carry a reserved meaning in a URL, so a value containing an ampersand, a question mark, a hash or a space cannot end the parameter early. HTML entity encoding replaces angle brackets, ampersands and quotes so text is displayed rather than parsed as markup.",
+            "Pick by asking what breaks if you skip it. A Base64 payload pasted raw into a JSON string breaks on quotes and control characters. An unencoded search query containing an ampersand silently truncates the request, and the server receives half of what the user typed. A comment containing a script tag rendered without entity encoding becomes executable markup. None of these failures is about secrecy.",
+            "The one thing none of them does is protect data. Base64 of a password is a password with a costume on: anyone who intercepts it decodes it in one step, and it is the first thing an attacker tries. Confidentiality needs actual encryption, and integrity needs a signature. Encoding only changes the representation.",
+          ],
+        },
+        {
+          h: "Three encoding bugs worth recognising before they cost an afternoon",
+          p: [
+            "Double encoding. Encoding text that is already encoded turns %20 into %2520, and the server then decodes once and hands your application a literal percent-two-zero. It usually starts when a form value is escaped on submit and the same value is escaped again by an HTTP client. The symptom is a URL that looks correct in a log but arrives wrong at the endpoint.",
+            "Encoding the wrong scope. encodeURI keeps the structural characters of a URL intact because it is meant for a complete URL; encodeURIComponent escapes them because it is meant for one parameter. Using the first on a parameter containing an ampersand splits the request, and using the second on a whole URL destroys the path separators. The rule is simple: one value, one component.",
+            "Ignoring the character set. btoa in the browser accepts only Latin-1, so Arabic, Chinese or emoji throw an InvalidCharacterError, and a workaround that skips UTF-8 leaves mojibake that cannot be reversed reliably. Encode to UTF-8 bytes first, then to Base64. The same problem appears in reverse when decoding: if the text looks like random accented characters, the bytes were not UTF-8 to begin with.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can I decode Base64 output that looks garbled?",
+          answer: "Sometimes. A Base64 string decodes to bytes, and what those bytes mean depends on the original character set. If the result is unreadable, decode the bytes as UTF-8 before displaying them. The fault is usually the character set, not the Base64 itself.",
+        },
+        {
+          question: "Should a URL parameter ever be encoded twice?",
+          answer: "No. Encode once, decode once. Double encoding appears when a value is escaped both by the form and by the HTTP client, and the resulting %2520 is a symptom of two encoders, not of a requirement.",
+        },
+        {
+          question: "Is HTML entity encoding enough to stop XSS?",
+          answer: "No. It is the correct defence only where untrusted text is inserted into HTML body or attribute context, and it must be applied there by the templating layer. JavaScript context, CSS context and URL context each need their own escaping, which is why output encoding belongs to the framework rather than to a manual find-and-replace.",
+        },
+      ],
+    },
+  },
+  "encryption-tool": {
+    en: {
+      title: "Text Encryption Tool: Caesar Cipher & Scrambler",
+      description: "Encrypt or decrypt text with a Caesar cipher, Base64 encoding or reversed text, and understand exactly what each method protects and what it cannot do.",
+      headings: [
+        {
+          h: "What a Caesar cipher can and cannot do",
+          p: [
+            "A Caesar cipher shifts every letter a fixed number of places in the alphabet. It is one of the oldest recorded ciphers and it is still genuinely useful for what it was never meant to protect: puzzle answers, classroom demonstrations of how substitution works, a spoiler hidden in a chat, or a line of text you want a casual reader to skip. Encoding and decoding are the same operation with opposite shifts.",
+            "What it cannot do is keep a secret from someone who wants it. There are only 25 useful keys, so a person can try every one by hand in a few minutes and a computer tries them instantly. Even without brute force, letter frequency gives it away: in English the most common letter is E, so the most frequent symbol in the ciphertext is almost certainly E shifted. Longer text makes the break easier, not harder, because the statistics get stronger.",
+            "The same warning applies to the other two options in this tool. Base64 is an encoding, designed to be reversible by anyone. Reversing text is obfuscation at best. If the material is a password, a card number, a private message or a document, none of these operations is the right tool, and treating them as protection is the actual risk.",
+          ],
+        },
+        {
+          h: "Where each option in this tool belongs",
+          p: [
+            "Caesar cipher: teaching, puzzles, treasure-hunt clues, light obfuscation inside a game. Set a shift and share it separately from the text, because the shift is the whole key and sending both together removes even the puzzle value.",
+            "Base64: moving data through a text-only channel, such as embedding a small image in CSS or JSON, or inspecting the payload of a token while debugging. Use the Base64 tool when the goal is transport rather than secrecy.",
+            "Reversed text: hiding an answer from someone glancing at a screen, nothing more. For anything that must stay private, use real encryption: a password manager for credentials, a messenger with end-to-end encryption for messages, and an authenticated mode such as AES-GCM (available in the browser through the Web Crypto API) or a well-reviewed archive tool for files. Real encryption also detects tampering, which none of the classical methods can do.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can I use the Caesar cipher for passwords or private files?",
+          answer: "No. With 25 possible shifts it offers no confidentiality, and a tool that holds the shift next to the ciphertext offers even less. Passwords belong in a password manager, files in an encrypted archive, and messages in an end-to-end encrypted app.",
+        },
+        {
+          question: "Why does Base64 output look encrypted?",
+          answer: "Because it is unreadable to a human, which is a property of representation, not of secrecy. Base64 maps bytes to a fixed alphabet and every step is public; decoding needs no key at all. Unreadable and unbreakable are different claims.",
+        },
+        {
+          question: "Is a Caesar cipher with a random shift stronger?",
+          answer: "Only slightly. The key space is still 25, so a random shift does not slow down anyone who tries all of them, and frequency analysis still works on any text longer than a sentence. Changing the alphabet order helps more, but a substitution cipher is broken by the same statistics.",
+        },
+      ],
+    },
+  },
+  "fidyah-kaffarah": {
+    en: {
+      title: "Fidyah & Kaffarah Calculator with Food Amounts",
+      description: "Work out kaffarah for a broken oath, Ramadan or zhihar and fidyah per missed fast, with the food amount each option requires and who may receive it.",
+      headings: [
+        {
+          h: "Kaffarah and fidyah are two different obligations",
+          p: [
+            "Kaffarah is an expiation owed after a specific violation: breaking a deliberate oath (Quran 5:89), zhihar, the pre-Islamic formula in which a husband likens his wife to a relative (Quran 58:3), or intentionally breaking a Ramadan fast by intercourse, which also requires making that day up. Fidyah is not a penalty at all. It is a ransom paid per missed fast by someone who is permanently unable to fast, such as an elderly person or someone with a chronic condition that will not improve (Quran 2:184).",
+            "The distinction decides the amount and the eligibility. Kaffarah for an oath is feeding ten needy people from the average of what you feed your own family, or clothing them, or freeing a slave; whoever cannot do any of these fasts three days. Kaffarah for Ramadan and for zhihar follows a fixed order: freeing a slave, then fasting sixty consecutive days, then feeding sixty needy people, and a person may only move to the next option if the previous one is genuinely beyond their ability. A healthy person who could fast sixty days may not pay food instead.",
+            "Fidyah, by contrast, is one meal per missed day, and it does not replace making the days up. If a person was ill during Ramadan and recovered, the obligation is to make up the missed days (Quran 2:185); fidyah is only for a condition that will not lift. Paying fidyah for days that could still be made up is a common mistake, and the calculator cannot detect it, because the state of the person decides.",
+          ],
+        },
+        {
+          h: "Who receives it, and why the cost shown here is an estimate",
+          p: [
+            "The food is given as ownership, not served as a meal: the needy person must be able to take it and use it. It goes to poor Muslims who qualify for zakat, and the amount is measured from the local staple. Many scholars set it at half a sa' of the staple, commonly around 1.5 kg of rice, while the more defensible measure for kaffarah is the average of what your own household eats, since that is the wording of the verse.",
+            "That is why the cost in this tool is a guide, not a ruling. The per-kilogram prices are placeholders based on typical prices, and food prices differ by country, season and staple. Replace them with the price you actually pay, and prefer giving the food itself where that is feasible, since the majority position requires actual food or clothing rather than their cash value.",
+            "Two practical notes. Distributing the amount among ten or sixty people means each must receive a share, not one person receiving the whole. And if you cannot determine the exact number of days or oaths, the safer course is to estimate on the higher side. For a specific case, such as a chronic illness, an oath whose wording you are unsure of, or an inability to fast, ask a qualified scholar or the fatwa body in your country before paying.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can I pay cash instead of giving food?",
+          answer: "The majority of scholars require actual food or clothing, because the verse names them. Some contemporary scholars permit the cash value so the needy can buy what they need. Follow the position of the scholar or fatwa body you rely on, and do not treat the two as interchangeable.",
+        },
+        {
+          question: "Does paying fidyah cover missed Ramadan days?",
+          answer: "No. If you were ill or travelling and can make the days up later, you must make them up. Fidyah is only for a permanent inability to fast, so paying it while you are still able to fast does not discharge the obligation.",
+        },
+        {
+          question: "How much is kaffarah for a broken oath?",
+          answer: "Feeding ten needy people from the average of what you feed your family, or clothing ten people. If you genuinely cannot, three days of fasting. The calculator multiplies a per-person amount by the number of oaths you enter.",
+        },
+      ],
+    },
+  },
+  "food-calorie-analyzer": {
+    en: {
+      title: "Food Calorie Analyzer from a Photo",
+      description: "Photograph a meal and get an estimated calorie and macro breakdown per item, plus what a photo can and cannot tell about portion size and cooking oil.",
+      headings: [
+        {
+          h: "Why a photo-based calorie estimate is a range, not a number",
+          p: [
+            "A vision model sees the plate, not the kitchen. It can recognise rice, grilled chicken and salad, but it cannot see the two tablespoons of oil the rice was cooked in, the sugar in the sauce, or how much of the plate is hidden behind the rim of a bowl. Those additions are exactly where calories concentrate: a tablespoon of oil is around 120 kcal, and a spoon of mayonnaise or ghee can add more than the visible protein on the plate.",
+            "Portion size is the second source of error. Depth is invisible in a photograph, so a heaped plate and a shallow one look similar, and a bowl of rice photographed from the side can be read as half its real weight. The confidence label the tool shows per item is the model's own signal: treat a high-confidence item as a reasonable anchor and a low-confidence item as a guess that needs checking.",
+            "The honest use of the result is comparison, not accounting. If the same breakfast reads around 450 kcal on three different mornings, that number is useful for judging whether a change helped. Treating a single reading as exact to the calorie is not, and no photo estimate should drive a medical decision; for a prescribed diet, a weighed record or a dietitian's plan is the reliable route.",
+          ],
+        },
+        {
+          h: "How to photograph a plate so the estimate is worth reading",
+          p: [
+            "Shoot from directly above with the whole plate in frame. An overhead angle removes most of the depth ambiguity, keeps every item visible, and stops the near edge of the plate from hiding what is behind it. Include a familiar reference object, such as a fork, a spoon or a hand, so the model has a scale to work from.",
+            "Use daylight and avoid strong coloured light. A plate photographed under a warm restaurant lamp shifts the colour of sauces and browned meat, and heavy shadow across half the plate hides the texture that distinguishes grilled from fried.",
+            "For mixed dishes such as stews, biryani, casseroles and stir-fries, a photo gives the weakest reading, because the ingredients are combined and the oil is invisible. Log the components separately instead: rice, meat, sauce. And note that the photo is sent to a vision model for analysis. It is not stored by this site, but it does leave your device, which matters if the image shows more than the plate.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "How accurate is a calorie estimate from a photo?",
+          answer: "It depends more on the dish than on the model. A plate of separate, recognisable items is estimated within a workable range, while a mixed dish with invisible oil can be off by a wide margin in either direction. Use the result as a starting range and correct it when you know the real ingredients.",
+        },
+        {
+          question: "Does the analyzer store my photos?",
+          answer: "The image is sent to a vision model for analysis and is not stored by this site. It does leave your device for that request, so avoid photographing anything you would not send to a third-party service.",
+        },
+        {
+          question: "Why does the same meal give different numbers on different days?",
+          answer: "Because the estimate depends on the angle, the light and the visible portion, and because the model is probabilistic. A difference of a few percent is normal; a large jump usually means the plate was framed differently or an item was misidentified.",
+        },
+      ],
+    },
+  },
 };

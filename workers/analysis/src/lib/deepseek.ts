@@ -1,4 +1,8 @@
 import {
+  ADVISOR_MAX_TOKENS,
+  ADVISOR_MODEL,
+  ADVISOR_TEMPERATURE,
+  ADVISOR_TIMEOUT_MS,
   DEEPSEEK_MAX_TOKENS,
   DEEPSEEK_TEMPERATURE,
   DEEPSEEK_TIMEOUT_MS,
@@ -141,4 +145,71 @@ export async function callDeepSeek(
     model,
     error: lastError instanceof Error ? lastError.message : String(lastError),
   };
+}
+
+/**
+ * Free-text completion for the in-app gold advisor. The daily report keeps its
+ * strict JSON path; this path only returns a user-facing answer.
+ */
+export async function callDeepSeekText(
+  env: Env,
+  prompt: string
+): Promise<{ text: string; tokensIn: number; tokensOut: number } | null> {
+  const apiKey = env.DEEPSEEK_API_KEY?.trim();
+  if (!apiKey) return null;
+
+  const model = env.ADVISOR_MODEL?.trim() || ADVISOR_MODEL;
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ADVISOR_TIMEOUT_MS);
+    try {
+      const response = await fetch(DEEPSEEK_URL, {
+        method: "POST",
+        headers: {
+          authorization: `Bearer ${apiKey}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          max_tokens: ADVISOR_MAX_TOKENS,
+          temperature: ADVISOR_TEMPERATURE,
+          messages: [{ role: "user", content: prompt }],
+        }),
+        signal: controller.signal,
+      });
+      const body = await response.text();
+      if (!response.ok) {
+        throw new Error(
+          `DeepSeek returned ${response.status}: ${body.slice(0, 300)}`
+        );
+      }
+      const parsed = JSON.parse(body) as DeepSeekResponse;
+      const text = parsed.choices?.[0]?.message?.content || "";
+      if (text.trim()) {
+        return {
+          text: text.trim(),
+          tokensIn: parsed.usage?.prompt_tokens || 0,
+          tokensOut: parsed.usage?.completion_tokens || 0,
+        };
+      }
+      lastError = new Error("DeepSeek returned an empty advisor response");
+    } catch (error) {
+      lastError = error;
+      console.warn("DeepSeek advisor attempt failed", attempt, String(error));
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (attempt < 2) {
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    }
+  }
+
+  console.warn(
+    "DeepSeek advisor failed",
+    lastError instanceof Error ? lastError.message : String(lastError)
+  );
+  return null;
 }

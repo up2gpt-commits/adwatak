@@ -137,7 +137,10 @@ export interface AnalysisErrorResponse {
       | "NOT_FOUND"
       | "INTERNAL_ERROR"
       | "UNAUTHORIZED"
-      | "NOT_CONFIGURED";
+      | "NOT_CONFIGURED"
+      | "INVALID_REQUEST"
+      | "METHOD_NOT_ALLOWED"
+      | "RATE_LIMITED";
     message: string;
   };
 }
@@ -227,6 +230,11 @@ export interface GenerationRun {
   error?: string;
 }
 
+export interface ReportPushState {
+  sentAt: string | null;
+  error: string | null;
+}
+
 export interface ReportRow {
   id: string;
   report_date: string;
@@ -247,6 +255,8 @@ export interface ReportRow {
   published_at: string | null;
   locked_until: string | null;
   last_error: string | null;
+  push_sent_at: string | null;
+  push_error: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -275,6 +285,10 @@ export interface Env {
   SITE_URL?: string;
   REPORT_LANG?: string;
   GENERATION_MODEL?: string;
+  ADVISOR_MODEL?: string;
   PROMPT_VERSION?: string;
   GOLD_FALLBACK_URL?: string;
+  FCM_SERVICE_ACCOUNT_JSON?: string;
+  FCM_PROJECT_ID?: string;
+  FCM_TOPIC?: string;
 }

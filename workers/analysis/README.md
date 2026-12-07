@@ -1,22 +1,22 @@
-# adwatak-analysis Worker — Phase 2A
+# adwatak-analysis Worker — Phase 2B
 
 A standalone Cloudflare Worker for the daily gold analysis. It is intentionally
 separate from the OpenNext site worker.
 
-**Phase 2A scope**
+**What it does**
 - D1 schema + migrations.
-- KV cache design.
+- KV cache.
 - API routes + seed data.
-- Cron skeleton with New York timezone / DST / NYSE–COMEX holiday checks.
+- Cron with New York timezone / DST / NYSE–COMEX holiday checks.
 - Yahoo Finance + Google News fetchers with fallbacks and KV cache.
 - Deterministic fallback report when `DEEPSEEK_API_KEY` is missing or AI fails.
 - Idempotency locks + generation runs.
-- Small admin status/retry API.
+- Event-based FCM push once per published report (HTTP v1, topic message).
+- Small admin status / retry / push API.
 - Tests.
 
-**Not in this phase:** DeepSeek secret, FCM, site proxy, Android changes, D1/KV
-production creation, deployment. The public site remains on sample data +
-`noindex` + the trial banner until real generation is verified.
+The public API is proxied at `https://adwatak.cloud/api/analysis/...`; the
+Gramak Android app reads that stable URL. English is still Phase 3.
 
 ---
 
@@ -35,9 +35,9 @@ adwatak-analysis Worker
   6. calls DeepSeek once (if key exists)
   7. validates JSON, falls back deterministically if needed
         │
-        ├── D1 daily_reports + generation_runs
-        ├── KV analysis:latest:ar / analysis:date:*
-        └── future: FCM push
+        ├── D1 daily_reports + generation_runs + push state
+        ├── KV analysis:latest:ar / analysis:date:* / fcm token
+        └── FCM HTTP v1 topic push (daily-analysis-ar)
         │
         ▼
 adwatak.cloud/api/analysis (site proxy — phase 2B)
@@ -53,6 +53,7 @@ Gramak Android app (phase 2B)
 ```text
 workers/analysis/
 ├─ migrations/0001_initial.sql
+├─ migrations/0002_push.sql
 ├─ scripts/build-seed.mjs
 ├─ seed/latest.json
 ├─ seed/date-2026-12-03.json
@@ -73,9 +74,12 @@ workers/analysis/
 │     ├─ prompt.ts
 │     ├─ deepseek.ts
 │     ├─ fallback.ts
-│     ├─ repository.ts          # D1 + KV + idempotency
+│     ├─ repository.ts          # D1 + KV + idempotency + push state
+│     ├─ fcm.ts                 # FCM HTTP v1 JWT, token cache, message
+│     ├─ push.ts                # publish-time push idempotency
+│     ├─ advisor.ts             # server-side AI advisor + daily quota
 │     └─ generator.ts
-├─ test/                        # 32 unit tests
+├─ test/                        # 49 unit tests
 ├─ wrangler.jsonc
 ├─ tsconfig.json
 ├─ vitest.config.ts
@@ -109,8 +113,10 @@ at `https://adwatak.cloud/api/analysis/...` in phase 2B.
 | GET | `/api/analysis/{YYYY-MM-DD}?lang=ar` | report by date |
 | GET | `/api/analysis/archive?lang=ar&page=1&limit=8` | archive + pagination |
 | GET | `/api/analysis/health` | DB/KV/last run/next expected |
-| GET | `/api/admin/analysis/status` | protected status |
+| POST | `/api/analysis/advisor` | server-side AI advisor (rate-limited) |
+| GET | `/api/admin/analysis/status` | protected status + FCM/push state |
 | POST | `/api/admin/analysis/run` | protected retry/force run |
+| POST | `/api/admin/analysis/push` | protected send/resend latest report push |
 
 - `lang=en` returns `400 INVALID_LANG` until Phase 3.
 - Reports include `ETag`, `Cache-Control`, CORS and `If-None-Match` → 304.
@@ -128,6 +134,13 @@ curl -s -X POST \
   -H "content-type: application/json" \
   -d '{"force":true}' \
   http://localhost:8787/api/admin/analysis/run
+
+# Send the latest report push now (no regeneration).
+curl -s -X POST \
+  -H "Authorization: Bearer $CRON_SECRET" \
+  -H "content-type: application/json" \
+  -d '{"force":true}' \
+  http://localhost:8787/api/admin/analysis/push
 ```
 
 `force` bypasses an existing published report for the same date; it does not
@@ -183,10 +196,11 @@ are not included because 10:30 is before every early close.
 
 ## D1
 
-Tables created by `migrations/0001_initial.sql`:
+Tables created by `migrations/0001_initial.sql`, plus the push columns added by
+`migrations/0002_push.sql`:
 
 - `daily_reports` — one row per `(report_date, lang)`, payload JSON, status,
-  fallback flag, data quality, tokens, lock, published time.
+  fallback flag, data quality, tokens, lock, published time, push time/error.
 - `generation_runs` — every cron/admin attempt with status, duration, tokens
   and error.
 
@@ -208,8 +222,122 @@ Idempotency:
 | `market:gold:latest` | last good gold series (3-day TTL) |
 | `market:fx:latest` | last good FX series (3-day TTL) |
 | `market:news:ar:latest` | last good news list (3-day TTL) |
+| `fcm:token:<service-account-email>` | cached Google OAuth token (expires with the token) |
 
 D1 is authoritative; KV is the fast read path.
+
+---
+
+## AI advisor (server-side)
+
+`POST /api/analysis/advisor` keeps the DeepSeek key off Android. The app sends:
+
+```json
+{
+  "question": "أشتري سبيكة ولا جنيه؟",
+  "lang": "ar",
+  "current21": 5750,
+  "ounce": 3800
+}
+```
+
+The Worker answers with `{ "answer", "source", "remaining", "disclaimer" }`.
+`source` is `ai` when DeepSeek answered and `fallback` when the key is missing
+or the provider failed. The deterministic fallback still includes the
+investment disclaimer.
+
+- Limit: 15 questions per IP per UTC day (KV, best-effort).
+- Question length: 3–500 characters.
+- `lang=en` is supported for the advisor even though the daily report is still
+  Arabic-only.
+- `DEEPSEEK_API_KEY` stays a Cloudflare secret; it is never shipped in the APK.
+
+---
+
+## FCM push (event-based)
+
+A notification is sent once, immediately after a report is published. The same
+topic message covers both app states:
+
+- **App closed / background:** FCM displays the notification in the
+  `dahabak_daily_analysis` channel.
+- **App open:** `GramakMessagingService` receives the message and displays the
+  notification itself.
+- **Tap:** the `com.example.OPEN_ANALYSIS` action opens the Analysis tab.
+
+### Server configuration
+
+> **Current deployment:** Firebase project `testers-ar`, Android app
+> `com.aistudio.goldlive.egp` (app id
+> `1:653000480123:android:75932464122c1cb41e59de`), topic
+> `daily-analysis-ar`. To move to a dedicated Gramak project later, replace
+> both `app/google-services.json` and the Worker's
+> `FCM_SERVICE_ACCOUNT_JSON` secret; no code change is needed.
+
+1. Create/select a Firebase project and add an Android app with package
+   `com.aistudio.goldlive.egp`.
+2. Enable **Cloud Messaging**.
+3. In Google Cloud, create a service account with the **Firebase Cloud
+   Messaging API Admin** role.
+4. Download its JSON key. Do not paste it into chat or commit it.
+5. Store the entire JSON as a Cloudflare secret:
+
+   ```bash
+   cd workers/analysis
+   npx wrangler secret put FCM_SERVICE_ACCOUNT_JSON < /path/to/service-account.json
+   ```
+
+   `FCM_PROJECT_ID` is optional; the Worker reads `project_id` from the service
+   account. If you prefer to set it explicitly:
+   `npx wrangler secret put FCM_PROJECT_ID`.
+6. Apply the new migration and deploy:
+
+   ```bash
+   npm run db:migrate:remote
+   npm run deploy
+   ```
+
+7. Verify configuration and send a test push without regenerating a report:
+
+   ```bash
+   curl -s -H "Authorization: Bearer $CRON_SECRET" \
+     https://adwatak-analysis.adwatak.workers.dev/api/admin/analysis/status
+
+   curl -s -X POST \
+     -H "Authorization: Bearer $CRON_SECRET" \
+     -H "content-type: application/json" \
+     -d '{"force":true}' \
+     https://adwatak-analysis.adwatak.workers.dev/api/admin/analysis/push
+   ```
+
+   A successful response includes `"status":"sent"` and an FCM message ID.
+
+### Android configuration
+
+1. Download `google-services.json` for package `com.aistudio.goldlive.egp` from
+   the same Firebase project.
+2. Place it at `app/google-services.json` in the Gramak repo. It stays
+   client-side and is gitignored.
+3. Rebuild and install the app. The app subscribes to `daily-analysis-ar` on
+   startup; the notification channel is created by `GoldApplication`.
+4. Test with the admin push endpoint above while the app is open and
+   backgrounded. Android does not deliver FCM to a force-stopped app until the
+   user opens it again.
+
+If `google-services.json` is missing, Gradle prints a warning and the app still
+builds; Firebase messaging stays inactive until the file is added.
+
+If a test emulator logs `SERVICE_VERSION_UPDATE_REQUIRED` for Google Play
+services, update Play Services on that image; FCM delivery needs a current GMS.
+Real devices normally update it through the Play Store.
+
+### Push idempotency
+
+`daily_reports.push_sent_at` is written only after FCM accepts the message.
+`push_sent_at` being non-NULL is the "already sent" guard, so a cron retry or a
+forced report regeneration will not notify users twice. If FCM fails,
+`push_error` is recorded and `push_sent_at` stays NULL; the admin push endpoint
+can retry it.
 
 ---
 
@@ -275,6 +403,7 @@ SEED_CONFIRM=yes npm run db:seed:remote
 
 npx wrangler secret put DEEPSEEK_API_KEY
 npx wrangler secret put CRON_SECRET
+npx wrangler secret put FCM_SERVICE_ACCOUNT_JSON < /path/to/service-account.json
 
 npm run deploy
 ```
@@ -324,25 +453,32 @@ remain on sample data until then.
 
 ## Deployment checklist
 
-- [ ] Create D1 + KV and update `wrangler.jsonc`.
-- [ ] Apply migration + seed (local first, then remote).
-- [ ] Set `CRON_SECRET` and `DEEPSEEK_API_KEY` secrets.
-- [ ] Deploy the Worker.
-- [ ] Verify `/api/analysis/latest`, `/archive`, `/health` on the Worker URL.
-- [ ] Verify an admin force run writes a published report.
-- [ ] Add the site proxy at `/api/analysis/...`.
-- [ ] Switch the site from sample data to the proxy and remove `noindex` + the
-      trial banner only after the first real report is verified.
-- [ ] Add FCM in Phase 2B.
+- [x] Create D1 + KV and update `wrangler.jsonc`.
+- [x] Apply migration + seed (local first, then remote).
+- [x] Set `CRON_SECRET` and `DEEPSEEK_API_KEY` secrets.
+- [x] Deploy the Worker.
+- [x] Verify `/api/analysis/latest`, `/archive`, `/health` on the Worker URL.
+- [x] Verify an admin force run writes a published report.
+- [x] Add the site proxy at `/api/analysis/...`.
+- [x] Switch the site from sample data to the proxy.
+- [x] Apply `0002_push.sql` to remote D1.
+- [x] Set `FCM_SERVICE_ACCOUNT_JSON` (and `FCM_PROJECT_ID`).
+- [x] Place `app/google-services.json` with package
+      `com.aistudio.goldlive.egp` in the Gramak repo.
+- [x] Deploy the Worker with FCM.
+- [x] Send an admin test push on the local Worker; verify open, background
+      and killed app (force-stopped apps resume FCM only after a manual open).
+- [x] Verify notification tap opens the Analysis tab, including cold start.
+- [ ] Confirm the first real production publish arrives automatically.
 
 ---
 
-## Known Phase 2A boundaries
+## Known boundaries
 
-- `lang=en` is intentionally rejected.
-- No FCM/service account yet.
-- No site proxy yet; the public site is unchanged.
-- No production D1/KV yet; commands above are for the local agent/operator.
+- `lang=en` is intentionally rejected until Phase 3.
+- FCM is Android-only; there is no iOS client.
+- Topic push reaches devices that have opened the app at least once and
+  subscribed to `daily-analysis-ar`; there is no per-user targeting yet.
 - The fallback report is deliberately conservative and marked `isFallback`.
 - Cloudflare free-plan CPU limits may be tight for the AI path; verify on the
   target plan before production.

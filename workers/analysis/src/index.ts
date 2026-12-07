@@ -1,4 +1,5 @@
 import { handleAdminRequest } from "./routes/admin";
+import { handleAdvisorRequest } from "./routes/advisor";
 import { handleAnalysisRequest } from "./routes/analysis";
 import { errorResponse, handleOptions } from "./http";
 import { isComexTradingDay } from "./lib/holidays";
@@ -14,6 +15,9 @@ export default {
 
     const url = new URL(request.url);
     try {
+      if (url.pathname === "/api/analysis/advisor") {
+        return await handleAdvisorRequest(request, env);
+      }
       if (url.pathname.startsWith("/api/analysis")) {
         return await handleAnalysisRequest(request, env, url);
       }

@@ -23,6 +23,7 @@ import {
 import { isComexTradingDay, nextExpectedAt as nextExpectedIso } from "./holidays";
 import { loadMarketBundle } from "./market-data";
 import { buildAnalysisPrompt } from "./prompt";
+import { sendReportPush, type PushOutcome } from "./push";
 import {
   acquireReportLock,
   finishGenerationRun,
@@ -46,6 +47,7 @@ export interface GenerateResult {
   runId?: string;
   dataQuality?: string;
   error?: string;
+  push?: PushOutcome;
 }
 
 function section(
@@ -254,6 +256,28 @@ export async function generateDailyReport(
       tokensOut: ai.tokensOut,
     });
 
+    // FCM is event-based: one push per published report. A push failure is
+    // recorded in D1 but must not undo a successful publication.
+    let push: PushOutcome | undefined;
+    try {
+      push = await sendReportPush(env, report);
+      if (push.status === "failed") {
+        console.warn("Daily analysis FCM push failed", push.error);
+      }
+    } catch (pushError) {
+      console.warn(
+        "Daily analysis FCM push threw unexpectedly",
+        String(pushError)
+      );
+      push = {
+        status: "failed",
+        error:
+          pushError instanceof Error
+            ? pushError.message
+            : String(pushError),
+      };
+    }
+
     await finishGenerationRun(env, runId, {
       status: "success",
       durationMs: Date.now() - startedAt,
@@ -267,6 +291,7 @@ export async function generateDailyReport(
       report,
       runId,
       dataQuality: bundle.dataQuality,
+      push,
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

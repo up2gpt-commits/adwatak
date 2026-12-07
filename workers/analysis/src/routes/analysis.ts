@@ -1,7 +1,9 @@
 import {
   ARCHIVE_PAGE_SIZE,
+  DEFAULT_FCM_TOPIC,
   REPORT_LANG,
 } from "../config";
+import { isFcmConfigured } from "../lib/fcm";
 import {
   archiveResponse,
   errorResponse,
@@ -94,6 +96,8 @@ export async function handleAnalysisRequest(
           kv: "ok",
           lastPublishedDate,
           publishedReports: count,
+          fcmConfigured: isFcmConfigured(env),
+          fcmTopic: env.FCM_TOPIC || DEFAULT_FCM_TOPIC,
           lastRun,
           nowNy: nyDateKey(now),
           nyTime: nyTimeKey(now),

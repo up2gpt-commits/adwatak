@@ -1,3 +1,10 @@
 # Copy to .dev.vars for local development. Never commit real secrets.
 DEEPSEEK_API_KEY=
 CRON_SECRET=local-dev-secret
+ADVISOR_MODEL=deepseek-v4-flash
+
+# Optional: paste the Firebase service-account JSON on one line for a local
+# push test. Leave empty to test the "FCM not configured" skip path.
+FCM_SERVICE_ACCOUNT_JSON=
+FCM_PROJECT_ID=
+FCM_TOPIC=daily-analysis-ar
