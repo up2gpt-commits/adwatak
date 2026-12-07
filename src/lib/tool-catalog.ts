@@ -1,5 +1,5 @@
 // Single source of truth for the tools hub (/tools, /en/tools).
-// Generated from the 93 tool catalog entries + tool-metadata.ts + ToolGrid.tsx
+// Generated from the 94 tool catalog entries + tool-metadata.ts + ToolGrid.tsx
 // + the en/ar category pages. Do not hand-edit entries; regenerate instead.
 
 export type ToolCategoryKey =
@@ -172,6 +172,20 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       "title": "Installment Calculator",
       "desc": "Calculate installment payments for any purchase — cars, electronics, shopping",
       "icon": "🧮"
+    }
+  },
+  {
+    "slug": "emi-calculator",
+    "category": "calculators",
+    "ar": {
+      "title": "حاسبة EMI",
+      "desc": "احسب القسط الشهري الثابت للقروض مع جدول أقساط واضح",
+      "icon": "🏦"
+    },
+    "en": {
+      "title": "EMI Calculator",
+      "desc": "Calculate the fixed monthly installment for any loan with a clear repayment schedule",
+      "icon": "🏦"
     }
   },
   {
@@ -684,6 +698,11 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "ar": {
       "title": "استخراج الصوت من الفيديو",
       "desc": "حوّل الفيديو إلى MP3 أو WAV واستخرج الصوت بجودة عالية داخل المتصفح",
+      "icon": "🎵"
+    },
+    "en": {
+      "title": "Audio Extractor",
+      "desc": "Extract audio from video and convert MP4 to MP3 or WAV in your browser",
       "icon": "🎵"
     }
   },

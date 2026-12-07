@@ -632,6 +632,9 @@ export default function VideoSilenceRemoverClient({ locale = "ar" }: { locale?: 
   ];
 
   const relatedTools = [
+    ...(locale === "en"
+      ? [{ title: "Audio Extractor", icon: "🎵", href: "/en/tools/audio-extractor" }]
+      : []),
     { title: locale === "ar" ? "مزيل الصمت من الصوت" : locale === "tr" ? "Sessizlik Giderici" : locale === "id" ? "Penghapus Keheningan" : locale === "fr" ? "Suppresseur de Silence" : "Silence Remover", icon: "🔇", href: locale === "ar" ? "/tools/silence-remover" : `/${locale}/tools/silence-remover` },
     { title: locale === "ar" ? "تحويل PDF إلى Word" : locale === "tr" ? "PDF'den Word'e" : locale === "id" ? "PDF ke Word" : locale === "fr" ? "PDF vers Word" : "PDF to Word", icon: "📄", href: locale === "ar" ? "/tools/pdf-to-word" : `/${locale}/tools/pdf-to-word` },
     { title: locale === "ar" ? "استخراج النص من الصور" : locale === "tr" ? "Görselden Metin" : locale === "id" ? "Gambar ke Teks" : locale === "fr" ? "Image vers Texte" : "Image to Text", icon: "👁️", href: locale === "ar" ? "/tools/image-to-text" : `/${locale}/tools/image-to-text` },

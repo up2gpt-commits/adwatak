@@ -74,6 +74,25 @@ export default function Page() {
           Browse Egyptian Audio Stickers Library
         </Link>
       </section>
+      <section
+        className="mx-auto mt-4 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-white p-5 text-center"
+        dir="ltr"
+      >
+        <h2 className="text-lg font-black text-[#083B2E]">
+          Need only the audio from a video?
+        </h2>
+        <p className="mt-2 text-sm leading-7 text-[#5E6B66]">
+          If you have an MP4, WebM, or MOV file and want to separate its audio,
+          use the Audio Extractor to convert it to MP3 or WAV in your browser,
+          then use that audio file in your sticker.
+        </p>
+        <Link
+          href="/en/tools/audio-extractor"
+          className="mt-4 inline-block rounded-full bg-[#0C5A46] px-6 py-2.5 text-sm font-black text-white transition-colors hover:bg-[#083B2E]"
+        >
+          Extract Audio from Video
+        </Link>
+      </section>
       <WhatsAppStickerVignetteAd />
       <IframeTitleFix />
     </>

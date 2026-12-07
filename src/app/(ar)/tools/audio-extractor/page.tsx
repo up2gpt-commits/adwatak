@@ -30,7 +30,14 @@ export const metadata: Metadata = {
     "تحويل الفيديو إلى WAV",
     "فصل الصوت عن الفيديو بدون برامج",
   ],
-  alternates: { canonical: PAGE_URL },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: {
+      ar: PAGE_URL,
+      en: "https://adwatak.cloud/en/tools/audio-extractor",
+      "x-default": "https://adwatak.cloud/en/tools/audio-extractor",
+    },
+  },
   robots: {
     index: true,
     follow: true,

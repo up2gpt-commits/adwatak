@@ -5,6 +5,7 @@ export const TOOL_CATEGORY: Record<string, ToolCategoryKey> = {
   "car-installment": "calculators",
   "compound-interest": "calculators",
   "date-duration": "calculators",
+  "emi-calculator": "calculators",
   "gold-and-currency-prices": "calculators",
   "gold-calculator": "calculators",
   "ideal-weight": "daily",
