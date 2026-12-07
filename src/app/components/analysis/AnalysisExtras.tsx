@@ -1,6 +1,11 @@
-import { ANALYSIS_DISCLAIMER, ANALYSIS_SOURCES_NOTE } from "./config";
+import {
+  ANALYSIS_DISCLAIMER,
+  ANALYSIS_DISCLAIMER_EN,
+  ANALYSIS_SOURCES_NOTE,
+  ANALYSIS_SOURCES_NOTE_EN,
+} from "./config";
 import { formatDateTime } from "./format";
-import type { AnalysisReport } from "./types";
+import type { AnalysisLang, AnalysisReport } from "./types";
 import {
   Badge,
   ExternalLinkIcon,
@@ -9,7 +14,16 @@ import {
   SparkIcon,
 } from "./ui";
 
-function ActionPlanCard({ report }: { report: AnalysisReport }) {
+const HIDDEN_AI_SOURCE_PATTERN = /deepseek|openai|chatgpt|claude|gemini|llm/i;
+
+function ActionPlanCard({
+  report,
+  lang,
+}: {
+  report: AnalysisReport;
+  lang: AnalysisLang;
+}) {
+  const isEn = lang === "en";
   return (
     <section className="rounded-3xl border border-[#0B3B2E]/10 bg-[#EEF6F1] p-5 sm:p-6">
       <div className="flex items-center gap-2.5">
@@ -17,8 +31,14 @@ function ActionPlanCard({ report }: { report: AnalysisReport }) {
           <SparkIcon className="h-4 w-4" />
         </span>
         <div>
-          <h2 className="text-lg font-extrabold text-[#0B3B2E]">خطة اليوم</h2>
-          <p className="text-[10px] text-[#5E7268]">خطوات عملية للمشتري والبائع</p>
+          <h2 className="text-lg font-extrabold text-[#0B3B2E]">
+            {isEn ? "Today's Action Plan" : "خطة اليوم"}
+          </h2>
+          <p className="text-[10px] text-[#5E7268]">
+            {isEn
+              ? "Practical checklist for buyers & sellers"
+              : "خطوات عملية للمشتري والبائع"}
+          </p>
         </div>
       </div>
 
@@ -36,7 +56,14 @@ function ActionPlanCard({ report }: { report: AnalysisReport }) {
   );
 }
 
-function RisksCard({ report }: { report: AnalysisReport }) {
+function RisksCard({
+  report,
+  lang,
+}: {
+  report: AnalysisReport;
+  lang: AnalysisLang;
+}) {
+  const isEn = lang === "en";
   return (
     <section className="rounded-3xl border border-rose-200 bg-rose-50/70 p-5 sm:p-6">
       <div className="flex items-center gap-2.5">
@@ -44,8 +71,14 @@ function RisksCard({ report }: { report: AnalysisReport }) {
           <ShieldIcon className="h-4 w-4" />
         </span>
         <div>
-          <h2 className="text-lg font-extrabold text-rose-900">المخاطر</h2>
-          <p className="text-[10px] text-rose-700/70">نقاط يجب مراقبتها قبل القرار</p>
+          <h2 className="text-lg font-extrabold text-rose-900">
+            {isEn ? "Key Risks" : "المخاطر"}
+          </h2>
+          <p className="text-[10px] text-rose-700/70">
+            {isEn
+              ? "Factors to monitor before deciding"
+              : "نقاط يجب مراقبتها قبل القرار"}
+          </p>
         </div>
       </div>
 
@@ -61,7 +94,14 @@ function RisksCard({ report }: { report: AnalysisReport }) {
   );
 }
 
-function NewsCard({ report }: { report: AnalysisReport }) {
+function NewsCard({
+  report,
+  lang,
+}: {
+  report: AnalysisReport;
+  lang: AnalysisLang;
+}) {
+  const isEn = lang === "en";
   const news = report.news ?? [];
 
   return (
@@ -70,25 +110,34 @@ function NewsCard({ report }: { report: AnalysisReport }) {
         <div>
           <div className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#C9A24B]">
             <NewsIcon className="h-4 w-4" />
-            أخبار السوق
+            {isEn ? "Market News" : "أخبار السوق"}
           </div>
           <h2 className="text-2xl font-extrabold text-[#0B3B2E]">
-            أهم أخبار السوق
+            {isEn ? "Top Gold & Macro Headlines" : "أهم أخبار السوق"}
           </h2>
         </div>
         <Badge tone="neutral">
-          {news.length > 0 ? `${news.length} أخبار` : "لا أخبار حديثة"}
+          {news.length > 0
+            ? isEn
+              ? `${news.length} stories`
+              : `${news.length} أخبار`
+            : isEn
+              ? "No recent news"
+              : "لا أخبار حديثة"}
         </Badge>
       </div>
 
       {news.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-[#0B3B2E]/20 bg-white p-6 text-center">
           <p className="text-sm font-bold text-[#0B3B2E]">
-            لا توجد أخبار متاحة من المصدر الآن
+            {isEn
+              ? "No market headlines available right now"
+              : "لا توجد أخبار متاحة من المصدر الآن"}
           </p>
           <p className="mx-auto mt-2 max-w-xl text-xs leading-6 text-[#77685A]">
-            التحليل الحالي مبني على بيانات السوق والمؤشرات الفنية. أخبار الذهب
-            تظهر هنا تلقائيًا بمجرد توفرها من المصدر.
+            {isEn
+              ? "This report is based on market price action and technical indicators."
+              : "التحليل الحالي مبني على بيانات السوق والمؤشرات الفنية. أخبار الذهب تظهر هنا تلقائيًا بمجرد توفرها من المصدر."}
           </p>
         </div>
       ) : (
@@ -99,19 +148,19 @@ function NewsCard({ report }: { report: AnalysisReport }) {
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col rounded-2xl border border-[#0B3B2E]/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#C9A24B]/50 hover:shadow-[0_16px_40px_-24px_rgba(11,59,46,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A24B]"
+              className="group flex flex-col rounded-2xl border border-[#0B3B2E]/10 bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#C9A24B]/50 hover:shadow-[0_16px_40px_-24px_rgba(11,59,46,0.35)]"
             >
               <div className="flex items-center justify-between gap-2">
                 <Badge tone="neutral">{item.source}</Badge>
                 <span className="text-[10px] text-[#77685A]">
-                  {formatDateTime(item.publishedAt)}
+                  {formatDateTime(item.publishedAt, lang)}
                 </span>
               </div>
               <div className="mt-3 flex-1 text-sm font-bold leading-7 text-[#1C1915] group-hover:text-[#0B3B2E]">
                 {item.title}
               </div>
               <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8A6A1F]">
-                اقرأ من المصدر
+                {isEn ? "Read source" : "اقرأ من المصدر"}
                 <ExternalLinkIcon className="h-3.5 w-3.5" />
               </div>
             </a>
@@ -122,11 +171,22 @@ function NewsCard({ report }: { report: AnalysisReport }) {
   );
 }
 
-function SourcesAndDisclaimer({ report }: { report: AnalysisReport }) {
+function SourcesAndDisclaimer({
+  report,
+  lang,
+}: {
+  report: AnalysisReport;
+  lang: AnalysisLang;
+}) {
+  const isEn = lang === "en";
+  // استبعاد أسماء نماذج الذكاء الاصطناعي من شارات المصادر والاحتفاظ بمصادر البيانات فقط
   const sources = [
     ...new Set(
       (report.sources ?? []).filter(
-        (source) => source && source !== "unavailable"
+        (source) =>
+          source &&
+          source !== "unavailable" &&
+          !HIDDEN_AI_SOURCE_PATTERN.test(source)
       )
     ),
   ];
@@ -134,7 +194,9 @@ function SourcesAndDisclaimer({ report }: { report: AnalysisReport }) {
   return (
     <section className="rounded-3xl border border-[#0B3B2E]/10 bg-[#F7F3EC] p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold text-[#0B3B2E]">المصادر:</span>
+        <span className="text-xs font-bold text-[#0B3B2E]">
+          {isEn ? "Data Sources:" : "مصادر البيانات:"}
+        </span>
         {sources.map((source) => (
           <Badge key={source} tone="neutral">
             {source}
@@ -142,28 +204,36 @@ function SourcesAndDisclaimer({ report }: { report: AnalysisReport }) {
         ))}
       </div>
       <p className="mt-4 text-[11px] leading-6 text-[#77685A]">
-        {ANALYSIS_SOURCES_NOTE}
+        {isEn ? ANALYSIS_SOURCES_NOTE_EN : ANALYSIS_SOURCES_NOTE}
       </p>
       <div className="mt-4 flex gap-2.5 rounded-2xl border border-[#C9A24B]/25 bg-[#C9A24B]/5 p-3.5">
         <span className="mt-0.5 h-4 w-1 shrink-0 rounded-full bg-[#C9A24B]" />
         <p className="text-[11px] leading-6 text-[#77685A]">
-          <strong className="font-bold text-[#0B3B2E]">تنبيه مهم:</strong>{" "}
-          {ANALYSIS_DISCLAIMER}
+          <strong className="font-bold text-[#0B3B2E]">
+            {isEn ? "Disclaimer:" : "تنبيه مهم:"}
+          </strong>{" "}
+          {isEn ? ANALYSIS_DISCLAIMER_EN : ANALYSIS_DISCLAIMER}
         </p>
       </div>
     </section>
   );
 }
 
-export function AnalysisExtras({ report }: { report: AnalysisReport }) {
+export function AnalysisExtras({
+  report,
+  lang = "ar",
+}: {
+  report: AnalysisReport;
+  lang?: AnalysisLang;
+}) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 lg:grid-cols-2">
-        <ActionPlanCard report={report} />
-        <RisksCard report={report} />
+        <ActionPlanCard report={report} lang={lang} />
+        <RisksCard report={report} lang={lang} />
       </div>
-      <NewsCard report={report} />
-      <SourcesAndDisclaimer report={report} />
+      <NewsCard report={report} lang={lang} />
+      <SourcesAndDisclaimer report={report} lang={lang} />
     </div>
   );
 }

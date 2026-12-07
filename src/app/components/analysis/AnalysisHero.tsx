@@ -1,19 +1,13 @@
 import type { ReactNode } from "react";
 import {
+  deriveRegionalPrices,
   formatDateLong,
   formatDateTime,
   formatPercent,
-  formatPriceNumber,
+  getVerdictLabel,
 } from "./format";
-import type { AnalysisReport } from "./types";
-import {
-  Badge,
-  CalendarIcon,
-  Money,
-  SparkIcon,
-  VerdictBadge,
-  cx,
-} from "./ui";
+import type { AnalysisLang, AnalysisReport } from "./types";
+import { Badge, CalendarIcon, Money, SparkIcon, cx } from "./ui";
 
 function MetricCard({
   label,
@@ -39,14 +33,12 @@ function MetricCard({
       >
         {value}
       </div>
-      {detail ? (
-        <div className="mt-1 text-[10px] text-white/70">{detail}</div>
-      ) : null}
+      {detail ? <div className="mt-1 text-[10px] text-white/70">{detail}</div> : null}
     </div>
   );
 }
 
-function ConfidenceRing({ value }: { value: number }) {
+function ConfidenceRing({ value, lang }: { value: number; lang: AnalysisLang }) {
   const safe = Math.max(0, Math.min(100, value));
   return (
     <div
@@ -55,14 +47,16 @@ function ConfidenceRing({ value }: { value: number }) {
         background: `conic-gradient(#C9A24B ${safe * 3.6}deg, rgba(255,255,255,0.12) 0)`,
       }}
       role="img"
-      aria-label={`درجة الثقة ${safe}%`}
+      aria-label={lang === "en" ? `Confidence ${safe}%` : `درجة الثقة ${safe}%`}
     >
       <div className="grid h-[78px] w-[78px] place-items-center rounded-full bg-[#0B3B2E] text-center">
         <div>
           <div className="text-xl font-extrabold leading-none text-[#F8F2E6]">
             {safe}%
           </div>
-          <div className="mt-1 text-[9px] text-white/70">ثقة</div>
+          <div className="mt-1 text-[9px] text-white/70">
+            {lang === "en" ? "Confidence" : "ثقة"}
+          </div>
         </div>
       </div>
     </div>
@@ -72,12 +66,23 @@ function ConfidenceRing({ value }: { value: number }) {
 export function AnalysisHero({
   report,
   isLatest = false,
+  lang = "ar",
 }: {
   report: AnalysisReport;
   isLatest?: boolean;
+  lang?: AnalysisLang;
 }) {
+  const isEn = lang === "en";
   const positive = report.snapshot.changePercent >= 0;
   const changeLabel = formatPercent(report.snapshot.changePercent);
+  const regional = deriveRegionalPrices(report.snapshot);
+
+  const verdictTone =
+    report.verdict === "BULLISH"
+      ? "green"
+      : report.verdict === "BEARISH"
+        ? "red"
+        : "gold";
 
   return (
     <article
@@ -92,14 +97,6 @@ export function AnalysisHero({
         }}
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full border border-[#C9A24B]/20"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -left-10 -top-10 h-44 w-44 rounded-full border border-[#C9A24B]/10"
-        aria-hidden="true"
-      />
 
       <div className="relative">
         <div className="flex flex-wrap items-start justify-between gap-5">
@@ -107,90 +104,109 @@ export function AnalysisHero({
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="dark">
                 <SparkIcon className="h-3.5 w-3.5 text-[#E9CB84]" />
-                تحليل جرامك اليومي
+                {isEn ? "Adwatak Daily Gold Analysis" : "تحليل أدواتك اليومي للذهب"}
               </Badge>
               <Badge tone="dark">
                 <CalendarIcon className="h-3.5 w-3.5 text-[#E9CB84]" />
-                {formatDateLong(report.date)}
+                {formatDateLong(report.date, lang)}
               </Badge>
-              {isLatest ? <Badge tone="gold">آخر تقرير منشور</Badge> : null}
-              {report.isFallback ? <Badge tone="red">نسخة احتياطية</Badge> : null}
+              {isLatest ? (
+                <Badge tone="gold">{isEn ? "Latest Report" : "آخر تقرير منشور"}</Badge>
+              ) : null}
+              {report.isFallback ? (
+                <Badge tone="red">{isEn ? "Backup Edition" : "نسخة احتياطية"}</Badge>
+              ) : null}
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <VerdictBadge verdict={report.verdict} />
+              <Badge tone={verdictTone}>
+                <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+                {getVerdictLabel(report.verdict, lang)}
+              </Badge>
               <span className="text-[11px] text-white/70">
-                تقرير منشور {formatDateTime(report.publishedAt)} بتوقيت القاهرة
+                {isEn
+                  ? `Published ${formatDateTime(report.publishedAt, "en")}`
+                  : `تقرير منشور ${formatDateTime(report.publishedAt, "ar")} بتوقيت القاهرة`}
               </span>
             </div>
 
             <h1
               id="analysis-headline"
-              className="mt-4 max-w-3xl text-3xl font-black leading-[1.3] text-[#F8F2E6] sm:text-4xl lg:text-[2.7rem]"
+              className="mt-4 max-w-3xl text-3xl font-black leading-[1.3] text-[#F8F2E6] sm:text-4xl lg:text-[2.6rem]"
             >
               {report.headline}
             </h1>
 
-            <p className="mt-4 max-w-3xl text-sm leading-8 text-[#D8CDBB] sm:text-base">
+            <p className="analysis-summary mt-4 max-w-3xl text-sm leading-8 text-[#D8CDBB] sm:text-base">
               {report.summary}
             </p>
           </div>
 
-          <ConfidenceRing value={report.confidence} />
+          <ConfidenceRing value={report.confidence} lang={lang} />
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-          <MetricCard
-            label="عيار 21 / جرام"
-            value={
-              <Money
-                value={report.snapshot.currentEgp21}
-                symbol="ج.م"
-                position="after"
-                className="text-white"
-              />
-            }
-            detail={`آخر شمعة مكتملة: ${formatDateLong(report.snapshot.candleDate)}`}
-          />
-          <MetricCard
-            label="الأوقية العالمية"
-            value={
-              <Money
-                value={report.snapshot.ounceUsd}
-                symbol="$"
-                position="before"
-                className="text-white"
-              />
-            }
-            detail="سعر الأونصة بالدولار"
-          />
-          <MetricCard
-            label="دولار / جنيه"
-            value={
-              <span className="tabular-nums">
-                {formatPriceNumber(report.snapshot.usdToEgp)}
-              </span>
-            }
-            detail="سعر الصرف المستخدم"
-          />
-          <MetricCard
-            label="تغير اليوم"
-            value={
-              <span className="tabular-nums">
-                {positive ? "▲" : "▼"} {changeLabel}
-              </span>
-            }
-            detail="مقارنة بإغلاق الجلسة السابقة"
-            tone={positive ? "positive" : "negative"}
-          />
-        </div>
+        {isEn ? (
+          <div className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            <MetricCard
+              label="Spot Gold (XAU/USD)"
+              value={<Money value={regional.usd.ounce} symbol="$" position="before" className="text-white" />}
+              detail={`Session candle: ${formatDateLong(report.snapshot.candleDate, "en")}`}
+            />
+            <MetricCard
+              label="24K Gold / Gram (USD)"
+              value={<Money value={regional.usd.k24} symbol="$" position="before" className="text-white" />}
+              detail="Pure 99.9% bullion spot"
+            />
+            <MetricCard
+              label="21K Gold / Gram (USD)"
+              value={<Money value={regional.usd.k21} symbol="$" position="before" className="text-white" />}
+              detail={`SAR ${regional.sar.k21} · AED ${regional.aed.k21}`}
+            />
+            <MetricCard
+              label="Daily Change"
+              value={<span className="tabular-nums">{positive ? "▲" : "▼"} {changeLabel}</span>}
+              detail="vs previous session close"
+              tone={positive ? "positive" : "negative"}
+            />
+          </div>
+        ) : (
+          <div className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            <MetricCard
+              label="الأوقية العالمية (XAU/USD)"
+              value={<Money value={regional.usd.ounce} symbol="$" position="before" className="text-white" />}
+              detail={`آخر شمعة: ${formatDateLong(report.snapshot.candleDate, "ar")}`}
+            />
+            <MetricCard
+              label="السعودية — عيار 21"
+              value={<Money value={regional.sar.k21} symbol="ر.س" position="after" className="text-white" />}
+              detail={`عيار 24: ${regional.sar.k24} ر.س`}
+            />
+            <MetricCard
+              label="مصر — عيار 21"
+              value={<Money value={regional.egp.k21} symbol="ج.م" position="after" className="text-white" />}
+              detail={`الإمارات عيار 21: ${regional.aed.k21} د.إ`}
+            />
+            <MetricCard
+              label="تغير اليوم"
+              value={<span className="tabular-nums">{positive ? "▲" : "▼"} {changeLabel}</span>}
+              detail="مقارنة بإغلاق الجلسة السابقة"
+              tone={positive ? "positive" : "negative"}
+            />
+          </div>
+        )}
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-white/70">
           <span>
-            التقرير القادم: {formatDateTime(report.nextExpectedAt)} بتوقيت القاهرة
+            {isEn
+              ? `Next report: ${formatDateTime(report.nextExpectedAt, "en")}`
+              : `التقرير القادم: ${formatDateTime(report.nextExpectedAt, "ar")} بتوقيت القاهرة`}
           </span>
           <span>•</span>
-          <span>أيام التداول فقط — الاثنين إلى الجمعة</span>
+          <span>
+            {isEn
+              ? "Trading days only — Monday to Friday"
+              : "أيام التداول فقط — الاثنين إلى الجمعة"}
+          </span>
         </div>
       </div>
     </article>

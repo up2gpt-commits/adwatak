@@ -227,23 +227,53 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const daily of dailyPaths) {
     entries.push({
       url: `${baseUrl}${daily.path}`,
+      lastModified: new Date(),
       changeFrequency: daily.freq,
       priority: daily.priority,
     });
   }
 
-  // Arabic-only daily gold analysis. The date pages are linked from these
-  // two hubs, so the sitemap does not need to freeze a report date at build.
+  // Daily gold analysis: Arabic + English hubs. Dated reports are linked from
+  // the archive and carry their own canonical/hreflang.
+  const analysisLanguages = {
+    ar: `${baseUrl}/analysis`,
+    en: `${baseUrl}/en/analysis`,
+    "x-default": `${baseUrl}/en/analysis`,
+  };
+  const analysisArchiveLanguages = {
+    ar: `${baseUrl}/analysis/archive`,
+    en: `${baseUrl}/en/analysis/archive`,
+    "x-default": `${baseUrl}/en/analysis/archive`,
+  };
+  const analysisLastModified = new Date();
   entries.push(
     {
       url: `${baseUrl}/analysis`,
+      lastModified: analysisLastModified,
       changeFrequency: "daily" as const,
       priority: 0.9,
+      alternates: { languages: analysisLanguages },
+    },
+    {
+      url: `${baseUrl}/en/analysis`,
+      lastModified: analysisLastModified,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
+      alternates: { languages: analysisLanguages },
     },
     {
       url: `${baseUrl}/analysis/archive`,
+      lastModified: analysisLastModified,
       changeFrequency: "daily" as const,
       priority: 0.7,
+      alternates: { languages: analysisArchiveLanguages },
+    },
+    {
+      url: `${baseUrl}/en/analysis/archive`,
+      lastModified: analysisLastModified,
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+      alternates: { languages: analysisArchiveLanguages },
     }
   );
 

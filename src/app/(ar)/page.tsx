@@ -100,9 +100,14 @@ export default function Home() {
               أسعار الذهب والتاريخ الهجري ومواقيت الصلاة — صفحات تتحدث تلقائيًا كل يوم.
             </p>
           </div>
-          <a href="/prayer-times" className="text-sm font-bold text-[#0C5A46] underline underline-offset-4">
-            كل المدن
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="/analysis" className="text-sm font-bold text-[#0C5A46] underline underline-offset-4">
+              تحليل الذهب اليوم
+            </a>
+            <a href="/prayer-times" className="text-sm font-bold text-[#0C5A46] underline underline-offset-4">
+              كل المدن
+            </a>
+          </div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[

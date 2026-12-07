@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { APP_IS_LIVE } from "./config";
 import { formatNumber, formatPriceNumber, scoreLabel, verdictLabels } from "./format";
-import type { AnalysisVerdict, BreadcrumbItem } from "./types";
+import type { AnalysisVerdict, AnalysisLang, BreadcrumbItem } from "./types";
 
 export function cx(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
@@ -348,13 +348,16 @@ export function CtaCard({
   href,
   buttonLabel = "حمّل جرامك",
   note = "متاح على Google Play — مجانًا.",
+  lang = "ar",
 }: {
   title?: string;
   description?: string;
   href: string;
   buttonLabel?: string;
   note?: string;
+  lang?: AnalysisLang;
 }) {
+  const isEn = lang === "en";
   return (
     <div className="relative overflow-hidden rounded-3xl bg-[#0B3B2E] p-6 text-white shadow-[0_24px_70px_-30px_rgba(11,59,46,0.8)]">
       <div
@@ -381,10 +384,16 @@ export function CtaCard({
           </ButtonLink>
         ) : (
           <span className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-bold text-[#E9CB84]">
-            قريباً على Google Play
+            {isEn ? "Coming Soon on Google Play" : "قريباً على Google Play"}
           </span>
         )}
-        <p className="mt-3 text-[11px] text-white/70">{note}</p>
+        <p className="mt-3 text-[11px] text-white/70">
+          {APP_IS_LIVE
+            ? note
+            : isEn
+              ? "The Google Play link will appear once the listing is live."
+              : "سيُضاف رابط Google Play فور نشر التطبيق."}
+        </p>
       </div>
     </div>
   );

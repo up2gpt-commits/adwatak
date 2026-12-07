@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
 import {
   ANALYSIS_BASE_PATH,
+  ANALYSIS_BASE_PATH_EN,
   ANALYSIS_DESCRIPTION,
+  ANALYSIS_DESCRIPTION_EN,
   ANALYSIS_KEYWORDS,
+  ANALYSIS_KEYWORDS_EN,
   ANALYSIS_TITLE,
+  ANALYSIS_TITLE_EN,
+  AR_LOCALE,
   AUTHOR_NAME,
+  AUTHOR_NAME_EN,
+  EN_LOCALE,
   OG_IMAGE,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
   PHASE1_SAMPLE_DATA,
   SITE_NAME,
+  SITE_NAME_EN,
   SITE_URL,
+  basePathFor,
 } from "./config";
 import { formatDateLong, truncate } from "./format";
-import type { AnalysisReport } from "./types";
+import type { AnalysisLang, AnalysisReport } from "./types";
 
 function absoluteUrl(path: string): string {
   return new URL(path, `${SITE_URL}/`).toString();
@@ -25,12 +34,51 @@ function ogImageUrl(): string {
 
 export function buildAnalysisMetadata(
   report: AnalysisReport,
-  options?: { canonicalPath?: string }
+  options?: {
+    canonicalPath?: string;
+    lang?: AnalysisLang;
+    isLatest?: boolean;
+    hasAlternate?: boolean;
+  }
 ): Metadata {
-  const canonical = options?.canonicalPath
-    ? absoluteUrl(options.canonicalPath)
-    : report.url;
-  const title = `${report.headline} | ${ANALYSIS_TITLE}`;
+  const lang: AnalysisLang = options?.lang ?? report.lang ?? "ar";
+  const isEn = lang === "en";
+  const base = basePathFor(lang);
+  const canonicalPath =
+    options?.canonicalPath ?? (options?.isLatest ? base : `${base}/${report.date}`);
+  const canonical = absoluteUrl(canonicalPath);
+
+  const arHref = options?.isLatest
+    ? absoluteUrl(ANALYSIS_BASE_PATH)
+    : absoluteUrl(`${ANALYSIS_BASE_PATH}/${report.date}`);
+  const enHref = options?.isLatest
+    ? absoluteUrl(ANALYSIS_BASE_PATH_EN)
+    : absoluteUrl(`${ANALYSIS_BASE_PATH_EN}/${report.date}`);
+
+  // Hubs and archives exist in both languages; dated reports only when the
+  // worker has actually published the other locale. Never point hreflang at
+  // a dated URL that returns 404.
+  const hasAlternate = options?.hasAlternate ?? true;
+  const languages: Record<string, string> = {};
+  if (isEn) {
+    languages.en = enHref;
+    if (hasAlternate) languages.ar = arHref;
+    languages["x-default"] = enHref;
+  } else {
+    languages.ar = arHref;
+    if (hasAlternate) languages.en = enHref;
+    languages["x-default"] = hasAlternate ? enHref : arHref;
+  }
+
+  const longDate = formatDateLong(report.date, lang);
+  const title = isEn
+    ? options?.isLatest
+      ? `Gold Price Analysis & XAU/USD Forecast Today (${longDate}) | ${SITE_NAME_EN}`
+      : `${report.headline} | ${ANALYSIS_TITLE_EN}`
+    : options?.isLatest
+      ? `تحليل الذهب اليوم وتوقعات الأسعار (${longDate}) — ${report.headline} | ${SITE_NAME}`
+      : `${report.headline} | ${ANALYSIS_TITLE}`;
+
   const description = truncate(report.summary, 165);
   const image = {
     url: ogImageUrl(),
@@ -40,15 +88,16 @@ export function buildAnalysisMetadata(
   };
 
   return {
-    title,
+    title: { absolute: title },
     description,
-    keywords: ANALYSIS_KEYWORDS,
-    authors: [{ name: AUTHOR_NAME }],
-    creator: SITE_NAME,
-    publisher: SITE_NAME,
-    category: "تحليل الذهب",
+    keywords: isEn ? ANALYSIS_KEYWORDS_EN : ANALYSIS_KEYWORDS,
+    authors: [{ name: isEn ? AUTHOR_NAME_EN : AUTHOR_NAME }],
+    creator: isEn ? SITE_NAME_EN : SITE_NAME,
+    publisher: isEn ? SITE_NAME_EN : SITE_NAME,
+    category: isEn ? "Gold Market Analysis" : "تحليل الذهب",
     alternates: {
       canonical,
+      languages,
     },
     robots: {
       index: !PHASE1_SAMPLE_DATA,
@@ -62,15 +111,15 @@ export function buildAnalysisMetadata(
     },
     openGraph: {
       type: "article",
-      locale: "ar_EG",
+      locale: isEn ? EN_LOCALE : AR_LOCALE,
       url: canonical,
-      siteName: SITE_NAME,
+      siteName: isEn ? SITE_NAME_EN : SITE_NAME,
       title,
       description,
       publishedTime: report.publishedAt,
       modifiedTime: report.publishedAt,
-      section: "تحليل الذهب",
-      authors: [AUTHOR_NAME],
+      section: isEn ? "Gold Analysis" : "تحليل الذهب",
+      authors: [isEn ? AUTHOR_NAME_EN : AUTHOR_NAME],
       images: [image],
     },
     twitter: {
@@ -81,27 +130,41 @@ export function buildAnalysisMetadata(
     },
     other: {
       "article:published_time": report.publishedAt,
-      "article:section": "تحليل الذهب",
-      "article:language": report.lang,
+      "article:section": isEn ? "Gold Analysis" : "تحليل الذهب",
+      "article:language": lang,
     },
   };
 }
 
-export function buildArchiveMetadata(page: number): Metadata {
+export function buildArchiveMetadata(
+  page: number,
+  lang: AnalysisLang = "ar"
+): Metadata {
+  const isEn = lang === "en";
+  const base = basePathFor(lang);
   const canonical =
     page > 1
-      ? absoluteUrl(`${ANALYSIS_BASE_PATH}/archive?page=${page}`)
-      : absoluteUrl(`${ANALYSIS_BASE_PATH}/archive`);
-  const title = `أرشيف ${ANALYSIS_TITLE}`;
-  const description =
-    "كل تقارير تحليل الذهب اليومي المنشورة: العيارات المصرية، الأوقية العالمية، المستويات الفنية والسيناريوهات — أرشيف قابل للبحث والمشاركة.";
+      ? absoluteUrl(`${base}/archive?page=${page}`)
+      : absoluteUrl(`${base}/archive`);
+
+  const title = isEn
+    ? `Gold Analysis Archive | ${SITE_NAME_EN}`
+    : `أرشيف ${ANALYSIS_TITLE} | ${SITE_NAME}`;
+  const description = isEn
+    ? "Browse all published daily XAU/USD gold analysis reports, technical levels, and market scenarios on Adwatak."
+    : "كل تقارير تحليل الذهب اليومي المنشورة: مصر والسعودية والإمارات والأونصة العالمية والمستويات الفنية والسيناريوهات.";
 
   return {
-    title,
+    title: { absolute: title },
     description,
-    keywords: ANALYSIS_KEYWORDS,
+    keywords: isEn ? ANALYSIS_KEYWORDS_EN : ANALYSIS_KEYWORDS,
     alternates: {
       canonical,
+      languages: {
+        ar: absoluteUrl(`${ANALYSIS_BASE_PATH}/archive`),
+        en: absoluteUrl(`${ANALYSIS_BASE_PATH_EN}/archive`),
+        "x-default": absoluteUrl(`${ANALYSIS_BASE_PATH_EN}/archive`),
+      },
     },
     robots: {
       index: !PHASE1_SAMPLE_DATA,
@@ -109,9 +172,9 @@ export function buildArchiveMetadata(page: number): Metadata {
     },
     openGraph: {
       type: "website",
-      locale: "ar_EG",
+      locale: isEn ? EN_LOCALE : AR_LOCALE,
       url: canonical,
-      siteName: SITE_NAME,
+      siteName: isEn ? SITE_NAME_EN : SITE_NAME,
       title,
       description,
       images: [
@@ -132,10 +195,13 @@ export function buildArchiveMetadata(page: number): Metadata {
   };
 }
 
-export function buildAnalysisNotFoundMetadata(): Metadata {
+export function buildAnalysisNotFoundMetadata(lang: AnalysisLang = "ar"): Metadata {
+  const isEn = lang === "en";
   return {
-    title: "التقرير غير موجود",
-    description: "التقرير المطلوب غير موجود في أرشيف تحليل الذهب اليومي.",
+    title: isEn ? "Report Not Found" : "التقرير غير موجود",
+    description: isEn
+      ? "The requested report is not available in the daily gold analysis archive."
+      : "التقرير المطلوب غير موجود في أرشيف تحليل الذهب اليومي.",
     robots: {
       index: false,
       follow: true,
@@ -143,8 +209,16 @@ export function buildAnalysisNotFoundMetadata(): Metadata {
   };
 }
 
-export function buildAnalysisTitle(report: AnalysisReport): string {
-  return `${report.headline} — ${formatDateLong(report.date)}`;
+export function buildAnalysisTitle(
+  report: AnalysisReport,
+  lang: AnalysisLang = "ar"
+): string {
+  return `${report.headline} — ${formatDateLong(report.date, lang)}`;
 }
 
-export { ANALYSIS_DESCRIPTION, ANALYSIS_TITLE };
+export {
+  ANALYSIS_DESCRIPTION,
+  ANALYSIS_DESCRIPTION_EN,
+  ANALYSIS_TITLE,
+  ANALYSIS_TITLE_EN,
+};

@@ -13,6 +13,8 @@ const BYPASS_PREFIXES = ["/api/", "/admin", "/_next/", "/s/", "/cdn-cgi/"];
 function ttlFor(pathname) {
   if (pathname === "/analysis") return LATEST_ANALYSIS_TTL_SECONDS;
   if (pathname.startsWith("/analysis/")) return ANALYSIS_TTL_SECONDS;
+  if (pathname === "/en/analysis") return LATEST_ANALYSIS_TTL_SECONDS;
+  if (pathname.startsWith("/en/analysis/")) return ANALYSIS_TTL_SECONDS;
   // Daily pages: match each page's ISR window so the edge copy never outlives
   // the data it shows. Gold and prayer refresh every 15 minutes; the Hijri
   // date is cheap to render and must flip right after midnight.

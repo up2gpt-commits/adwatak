@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { AnalysisReport, AnalysisSection } from "./types";
+import type { AnalysisLang, AnalysisReport, AnalysisSection } from "./types";
 import {
   ChartIcon,
   GaugeIcon,
@@ -32,12 +32,14 @@ function SectionCard({
   section,
   icon: Icon,
   subtitle,
+  lang,
 }: {
   id: string;
   title: string;
   section: AnalysisSection;
   icon: IconComponent;
   subtitle?: string;
+  lang: AnalysisLang;
 }) {
   return (
     <section
@@ -71,7 +73,7 @@ function SectionCard({
         value={section.score}
         tone={getScoreTone(section.score)}
         className="mt-4 h-1.5"
-        label={`قوة ${title}`}
+        label={lang === "en" ? `${title} score` : `قوة ${title}`}
       />
 
       <div className="mt-4 flex gap-3 rounded-2xl bg-[#F7F3EC] p-4">
@@ -97,7 +99,13 @@ function SectionCard({
   );
 }
 
-export function AnalysisSections({ report }: { report: AnalysisReport }) {
+export function AnalysisSections({
+  report,
+  lang = "ar",
+}: {
+  report: AnalysisReport;
+  lang?: AnalysisLang;
+}) {
   const keys: Array<keyof AnalysisReport["sections"]> = [
     "technical",
     "fundamental",
@@ -111,7 +119,9 @@ export function AnalysisSections({ report }: { report: AnalysisReport }) {
         const section = report.sections[key];
         const sentiment =
           key === "sentiment" && typeof section.sentimentScore === "number"
-            ? `مؤشر المشاعر ${section.sentimentScore > 0 ? "+" : ""}${section.sentimentScore}`
+            ? lang === "en"
+              ? `Sentiment index ${section.sentimentScore > 0 ? "+" : ""}${section.sentimentScore}`
+              : `مؤشر المشاعر ${section.sentimentScore > 0 ? "+" : ""}${section.sentimentScore}`
             : undefined;
 
         return (
@@ -122,6 +132,7 @@ export function AnalysisSections({ report }: { report: AnalysisReport }) {
             section={section}
             icon={sectionIcons[key]}
             subtitle={sentiment}
+            lang={lang}
           />
         );
       })}

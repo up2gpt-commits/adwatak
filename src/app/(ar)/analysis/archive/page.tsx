@@ -23,7 +23,6 @@ type ArchivePageProps = {
   searchParams: Promise<{ page?: string | string[] }>;
 };
 
-// The archive grows every trading day; never freeze it at build time.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
@@ -31,8 +30,8 @@ export async function generateMetadata({
 }: ArchivePageProps): Promise<Metadata> {
   const params = await searchParams;
   const requestedPage = parsePageParam(params.page);
-  const safePage = (await getArchivePage(requestedPage)).pagination.page;
-  return buildArchiveMetadata(safePage);
+  const safePage = (await getArchivePage(requestedPage, undefined, "ar")).pagination.page;
+  return buildArchiveMetadata(safePage, "ar");
 }
 
 export default async function AnalysisArchivePage({
@@ -40,7 +39,7 @@ export default async function AnalysisArchivePage({
 }: ArchivePageProps) {
   const params = await searchParams;
   const requestedPage = parsePageParam(params.page);
-  const { items, pagination } = await getArchivePage(requestedPage);
+  const { items, pagination } = await getArchivePage(requestedPage, undefined, "ar");
   const currentPage = pagination.page;
 
   const breadcrumbs = [
@@ -50,14 +49,14 @@ export default async function AnalysisArchivePage({
   ];
 
   return (
-    <AnalysisShell active="archive">
+    <AnalysisShell active="archive" lang="ar">
       <Breadcrumbs items={breadcrumbs} />
 
       <SectionHeading
         as="h1"
         eyebrow="أرشيف أدواتك"
         title="أرشيف تحليل الذهب اليومي"
-        description="كل تقرير منشور بتاريخه، بعنوانه ومستوياته وسيناريوهاته. ارجع لأي يوم، شارك الرابط، أو قارن بين تقارير الأيام السابقة."
+        description="كل تقرير منشور بتاريخه، بعنوانه ومستوياته وسيناريوهاته لمصر والسعودية والإمارات والأونصة العالمية."
         action={
           <ButtonLink
             href={ANALYSIS_BASE_PATH}
@@ -80,23 +79,17 @@ export default async function AnalysisArchivePage({
           <h2 className="text-xl font-extrabold text-[#0B3B2E]">
             لا توجد تقارير منشورة بعد
           </h2>
-          <p className="mt-2 text-sm leading-7 text-[#77685A]">
-            أول تقرير هيظهر هنا بعد فتح السوق الأمريكي بساعة في أول يوم تداول.
-          </p>
         </div>
       ) : (
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {items.map((item) => (
-            <AnalysisArchiveCard key={`${item.date}-${item.lang}`} item={item} />
+            <AnalysisArchiveCard key={`${item.date}-${item.lang}`} item={item} lang="ar" />
           ))}
         </div>
       )}
 
       {pagination.total > pagination.limit ? (
-        <nav
-          aria-label="صفحات الأرشيف"
-          className="mt-8 flex items-center justify-center gap-2"
-        >
+        <nav aria-label="صفحات الأرشيف" className="mt-8 flex items-center justify-center gap-2">
           {currentPage > 1 ? (
             <Link
               href={
@@ -104,7 +97,7 @@ export default async function AnalysisArchivePage({
                   ? `${ANALYSIS_BASE_PATH}/archive`
                   : `${ANALYSIS_BASE_PATH}/archive?page=${currentPage - 1}`
               }
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3B2E]/20 bg-white px-4 py-2 text-xs font-bold text-[#0B3B2E] transition hover:border-[#C9A24B]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A24B]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3B2E]/20 bg-white px-4 py-2 text-xs font-bold text-[#0B3B2E]"
             >
               <ArrowRightIcon className="h-3.5 w-3.5" />
               السابق
@@ -118,7 +111,7 @@ export default async function AnalysisArchivePage({
           {pagination.hasMore ? (
             <Link
               href={`${ANALYSIS_BASE_PATH}/archive?page=${currentPage + 1}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3B2E]/20 bg-white px-4 py-2 text-xs font-bold text-[#0B3B2E] transition hover:border-[#C9A24B]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A24B]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3B2E]/20 bg-white px-4 py-2 text-xs font-bold text-[#0B3B2E]"
             >
               التالي
               <ArrowLeftIcon className="h-3.5 w-3.5" />
@@ -128,11 +121,7 @@ export default async function AnalysisArchivePage({
       ) : null}
 
       <div className="mt-8 max-w-md">
-        <CtaCard
-          href={APP_DOWNLOAD_URL}
-          title="عايز التحليل أول بأول؟"
-          description="حمّل جرامك، وتابع تقرير اليوم والأسعار والمستويات في مكان واحد."
-        />
+        <CtaCard href={APP_DOWNLOAD_URL} />
         <p className="mt-4 text-[11px] leading-6 text-[#77685A]">
           {ANALYSIS_DISCLAIMER}
         </p>

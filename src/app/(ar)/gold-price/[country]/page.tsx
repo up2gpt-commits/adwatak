@@ -281,6 +281,7 @@ export default async function GoldCountryPage({ params }: PageProps) {
   ];
 
   const related = [
+    { title: "تحليل وتوقعات الذهب اليوم", icon: "📈", href: "/analysis" },
     { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
     { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
     { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },

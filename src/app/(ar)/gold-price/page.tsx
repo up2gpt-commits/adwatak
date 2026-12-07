@@ -172,6 +172,7 @@ export default async function GoldHubPage() {
 
       <RelatedTools
         tools={[
+          { title: "تحليل الذهب اليوم", icon: "📈", href: "/analysis" },
           { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
           { title: "حاسبة الزكاة", icon: "🕌", href: "/tools/zakat-calculator" },
           { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },

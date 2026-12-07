@@ -8,30 +8,39 @@ import { formatDateLong } from "@/app/components/analysis/format";
 import { buildAnalysisMetadata } from "@/app/components/analysis/metadata";
 import { Breadcrumbs } from "@/app/components/analysis/ui";
 
-// Always read the latest published report on an edge-cache miss. The site
-// worker caches the rendered HTML for a short window (see worker-cache.js).
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const report = await getLatestReport();
+  const report = await getLatestReport("ar");
+  if (!report) return {};
+  // Self-canonical على /analysis لتجميع قوة السيو على كلمات "تحليل الذهب اليوم"
   return buildAnalysisMetadata(report, {
-    canonicalPath: `${ANALYSIS_BASE_PATH}/${report.date}`,
+    canonicalPath: ANALYSIS_BASE_PATH,
+    lang: "ar",
+    isLatest: true,
   });
 }
 
 export default async function AnalysisLatestPage() {
-  const report = await getLatestReport();
+  const report = await getLatestReport("ar");
+  if (!report) return null;
+
   const breadcrumbs = [
     { label: "الرئيسية", href: "/" },
-    { label: "تحليل الذهب", href: ANALYSIS_BASE_PATH },
-    { label: formatDateLong(report.date) },
+    { label: "تحليل الذهب اليوم", href: ANALYSIS_BASE_PATH },
+    { label: formatDateLong(report.date, "ar") },
   ];
 
   return (
-    <AnalysisShell active="latest">
+    <AnalysisShell active="latest" lang="ar">
       <Breadcrumbs items={breadcrumbs.slice(0, 2)} />
-      <AnalysisJsonLd report={report} breadcrumbs={breadcrumbs} />
-      <AnalysisReportView report={report} isLatest />
+      <AnalysisJsonLd
+        report={report}
+        breadcrumbs={breadcrumbs.slice(0, 2)}
+        canonicalPath={ANALYSIS_BASE_PATH}
+        lang="ar"
+      />
+      <AnalysisReportView report={report} isLatest lang="ar" />
     </AnalysisShell>
   );
 }
