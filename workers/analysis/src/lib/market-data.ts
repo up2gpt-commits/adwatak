@@ -562,6 +562,16 @@ async function fetchNewsFeed(
   }
 }
 
+function dedupeNews(items: MarketNewsItem[]): MarketNewsItem[] {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const key = item.title.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 async function loadNews(
   env: Env,
   lang: AnalysisLang = "ar"
@@ -589,18 +599,41 @@ async function loadNews(
       items: await fetchNewsFeed(feed.url, feed.name, true, lang),
     }))
   );
-  const fallback = fallbackResults.find(
-    (result) => result.items && result.items.length > 0
-  );
-  if (fallback?.items) {
-    const news: SourcedNews = {
-      items: fallback.items,
-      source: fallback.feed.name,
-      degraded: true,
-      fetchedAt: new Date().toISOString(),
-    };
-    await writeCache(env, cacheKey, news);
-    return news;
+
+  if (isEn) {
+    // English: merge the named wires so the card carries CNBC, MarketWatch,
+    // Kitco/Investing and WSJ items instead of depending on a single feed.
+    const used = fallbackResults.filter(
+      (result) => result.items && result.items.length > 0
+    );
+    const ranked = rankByRelevance(
+      dedupeNews(used.flatMap((result) => result.items ?? [])),
+      "en"
+    ).slice(0, 8);
+    if (ranked.length > 0) {
+      const news: SourcedNews = {
+        items: ranked,
+        source: used.map((result) => result.feed.name).join(" · "),
+        degraded: true,
+        fetchedAt: new Date().toISOString(),
+      };
+      await writeCache(env, cacheKey, news);
+      return news;
+    }
+  } else {
+    const fallback = fallbackResults.find(
+      (result) => result.items && result.items.length > 0
+    );
+    if (fallback?.items) {
+      const news: SourcedNews = {
+        items: fallback.items,
+        source: fallback.feed.name,
+        degraded: true,
+        fetchedAt: new Date().toISOString(),
+      };
+      await writeCache(env, cacheKey, news);
+      return news;
+    }
   }
 
   const cached = await readCache<SourcedNews>(env, cacheKey);
