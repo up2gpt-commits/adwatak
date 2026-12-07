@@ -8,6 +8,7 @@ import {
   goldFallbackUrl,
 } from "../config";
 import type {
+  AnalysisLang,
   Env,
   MarketBundle,
   MarketCandle,
@@ -28,6 +29,9 @@ const YAHOO_HOSTS = [
 const NEWS_URL =
   "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%B0%D9%87%D8%A8&hl=ar&gl=EG&ceid=EG:ar";
 
+const NEWS_URL_EN =
+  "https://news.google.com/rss/search?q=gold+price+OR+XAU%2FUSD&hl=en-US&gl=US&ceid=US:en";
+
 /**
  * Google News aggressively rate-limits Cloudflare egress IPs (observed 503).
  * These Arabic financial feeds are tested from inside Cloudflare and return
@@ -41,6 +45,34 @@ export const NEWS_FALLBACK_FEEDS = [
   {
     name: "أرقام — نبض السوق",
     url: "https://www.argaam.com/ar/rss/ho-market-pulse?sectionid=70",
+  },
+] as const;
+
+/**
+ * English fallbacks. Investing.com and Kitco are gold-specific; CNBC,
+ * MarketWatch and WSJ cover the macro backdrop. Kitco has no stable public
+ * RSS endpoint, so its headlines come through the Google News site query.
+ */
+export const EN_NEWS_FALLBACK_FEEDS = [
+  {
+    name: "Investing.com — Commodities",
+    url: "https://www.investing.com/rss/news_11.rss",
+  },
+  {
+    name: "Kitco News",
+    url: "https://news.google.com/rss/search?q=site%3Akitco.com+gold&hl=en-US&gl=US&ceid=US:en",
+  },
+  {
+    name: "CNBC — Markets",
+    url: "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+  },
+  {
+    name: "MarketWatch — Market Pulse",
+    url: "https://feeds.content.dowjones.io/public/rss/mw_marketpulse",
+  },
+  {
+    name: "WSJ — Markets",
+    url: "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
   },
 ] as const;
 
@@ -455,14 +487,47 @@ const STRONG_NEWS_KEYWORDS = [
 
 const WEAK_NEWS_KEYWORDS = ["اقتصاد", "أسواق", "بورصة", "استثمار", "بنك", "مالية"];
 
-function rankByRelevance(items: MarketNewsItem[]): MarketNewsItem[] {
+const STRONG_NEWS_KEYWORDS_EN = [
+  "gold",
+  "silver",
+  "xau",
+  "bullion",
+  "metals",
+  "fed",
+  "federal reserve",
+  "inflation",
+  "interest rate",
+  "rates",
+  "dollar",
+  "yield",
+  "central bank",
+  "commodities",
+  "oil",
+];
+
+const WEAK_NEWS_KEYWORDS_EN = [
+  "market",
+  "economy",
+  "stocks",
+  "investing",
+  "bank",
+  "finance",
+  "business",
+];
+
+function rankByRelevance(
+  items: MarketNewsItem[],
+  lang: AnalysisLang = "ar"
+): MarketNewsItem[] {
+  const isEn = lang === "en";
   return items
     .map((item, index) => {
-      const strong = STRONG_NEWS_KEYWORDS.filter((word) =>
-        item.title.includes(word)
+      const haystack = isEn ? item.title.toLowerCase() : item.title;
+      const strong = (isEn ? STRONG_NEWS_KEYWORDS_EN : STRONG_NEWS_KEYWORDS).filter(
+        (word) => haystack.includes(word)
       ).length;
-      const weak = WEAK_NEWS_KEYWORDS.filter((word) =>
-        item.title.includes(word)
+      const weak = (isEn ? WEAK_NEWS_KEYWORDS_EN : WEAK_NEWS_KEYWORDS).filter(
+        (word) => haystack.includes(word)
       ).length;
       return { item, index, score: strong * 2 + weak };
     })
@@ -473,7 +538,8 @@ function rankByRelevance(items: MarketNewsItem[]): MarketNewsItem[] {
 async function fetchNewsFeed(
   url: string,
   defaultSource: string,
-  rank = false
+  rank = false,
+  lang: AnalysisLang = "ar"
 ): Promise<MarketNewsItem[] | null> {
   try {
     const response = await fetchWithTimeout(url, {
@@ -484,7 +550,7 @@ async function fetchNewsFeed(
       return null;
     }
     const parsed = parseRssNews(await response.text(), defaultSource);
-    const items = (rank ? rankByRelevance(parsed) : parsed).slice(0, 8);
+    const items = (rank ? rankByRelevance(parsed, lang) : parsed).slice(0, 8);
     if (items.length === 0) {
       console.warn(`${defaultSource} returned no items`);
       return null;
@@ -496,8 +562,16 @@ async function fetchNewsFeed(
   }
 }
 
-async function loadNews(env: Env): Promise<SourcedNews> {
-  const primary = await fetchNewsFeed(NEWS_URL, "Google News");
+async function loadNews(
+  env: Env,
+  lang: AnalysisLang = "ar"
+): Promise<SourcedNews> {
+  const isEn = lang === "en";
+  const primaryUrl = isEn ? NEWS_URL_EN : NEWS_URL;
+  const fallbackFeeds = isEn ? EN_NEWS_FALLBACK_FEEDS : NEWS_FALLBACK_FEEDS;
+  const cacheKey = KV_KEYS.marketNews(lang);
+
+  const primary = await fetchNewsFeed(primaryUrl, "Google News", false, lang);
   if (primary) {
     const news: SourcedNews = {
       items: primary,
@@ -505,14 +579,14 @@ async function loadNews(env: Env): Promise<SourcedNews> {
       degraded: false,
       fetchedAt: new Date().toISOString(),
     };
-    await writeCache(env, KV_KEYS.marketNews("ar"), news);
+    await writeCache(env, cacheKey, news);
     return news;
   }
 
   const fallbackResults = await Promise.all(
-    NEWS_FALLBACK_FEEDS.map(async (feed) => ({
+    fallbackFeeds.map(async (feed) => ({
       feed,
-      items: await fetchNewsFeed(feed.url, feed.name, true),
+      items: await fetchNewsFeed(feed.url, feed.name, true, lang),
     }))
   );
   const fallback = fallbackResults.find(
@@ -525,11 +599,11 @@ async function loadNews(env: Env): Promise<SourcedNews> {
       degraded: true,
       fetchedAt: new Date().toISOString(),
     };
-    await writeCache(env, KV_KEYS.marketNews("ar"), news);
+    await writeCache(env, cacheKey, news);
     return news;
   }
 
-  const cached = await readCache<SourcedNews>(env, KV_KEYS.marketNews("ar"));
+  const cached = await readCache<SourcedNews>(env, cacheKey);
   if (cached?.items?.length) {
     return {
       ...cached,
@@ -546,11 +620,14 @@ async function loadNews(env: Env): Promise<SourcedNews> {
   };
 }
 
-export async function loadMarketBundle(env: Env): Promise<MarketBundle> {
+export async function loadMarketBundle(
+  env: Env,
+  lang: AnalysisLang = "ar"
+): Promise<MarketBundle> {
   const [gold, fx, news] = await Promise.all([
     loadGold(env),
     loadFx(env),
-    loadNews(env),
+    loadNews(env, lang),
   ]);
 
   return {

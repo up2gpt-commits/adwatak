@@ -180,7 +180,7 @@ export function buildReport(
   const sources = uniqueSources([
     bundle.gold.source,
     bundle.fx.source,
-    ...(lang === "ar" ? [bundle.news.source] : []),
+    bundle.news.source,
     isFallback ? "Adwatak fallback" : "Adwatak Research",
   ]);
 
@@ -198,7 +198,7 @@ export function buildReport(
     scenarios,
     actionPlan: payload.actionPlan,
     risks: payload.risks,
-    news: lang === "en" ? [] : bundle.news.items,
+    news: bundle.news.items,
     sources,
     isFallback,
     publishedAt,
@@ -239,7 +239,7 @@ export async function generateDailyReport(
   const startedAt = Date.now();
 
   try {
-    const bundle = await loadMarketBundle(env);
+    const bundle = await loadMarketBundle(env, lang);
     const snapshot = buildSnapshot(
       bundle,
       date,
