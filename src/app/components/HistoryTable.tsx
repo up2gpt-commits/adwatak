@@ -56,7 +56,60 @@ export default function HistoryTable({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="mt-4 space-y-2 sm:hidden">
+        {rows.slice(0, visibleCount).map((point, index) => (
+          <div
+            key={point.date}
+            className="rounded-xl border border-[#E3D8C0] bg-[#FBF7EE] p-3"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-[#5E6B66]">
+                {point.date}
+                {index === 0 && (
+                  <span className="ms-1.5 rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#8A5A12]">
+                    الأحدث
+                  </span>
+                )}
+              </span>
+              <span
+                className={`text-[11px] font-bold tabular-nums ${
+                  point.changePct === null
+                    ? "text-[#6B5B45]"
+                    : point.changePct >= 0
+                      ? "text-emerald-700"
+                      : "text-rose-700"
+                }`}
+              >
+                {point.changePct !== null
+                  ? `${point.changePct >= 0 ? "▲" : "▼"} ${Math.abs(point.changePct).toFixed(2)}%`
+                  : "—"}
+              </span>
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-1.5 text-center">
+              <div className="rounded-lg bg-white p-1.5">
+                <div className="text-[10px] text-[#6B5B45]">عيار 24</div>
+                <div className="mt-0.5 text-xs font-extrabold tabular-nums text-[#083B2E]">
+                  {point.price24.toLocaleString(locale)}
+                </div>
+              </div>
+              <div className="rounded-lg bg-white p-1.5">
+                <div className="text-[10px] text-[#6B5B45]">عيار 21</div>
+                <div className="mt-0.5 text-xs font-extrabold tabular-nums text-[#083B2E]">
+                  {point.price21.toLocaleString(locale)}
+                </div>
+              </div>
+              <div className="rounded-lg bg-white p-1.5">
+                <div className="text-[10px] text-[#6B5B45]">عيار 18</div>
+                <div className="mt-0.5 text-xs font-extrabold tabular-nums text-[#5E6B66]">
+                  {point.price18.toLocaleString(locale)}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[460px] border-collapse text-sm">
           <thead>
             <tr className="border-b border-[#EDE4D3] text-right text-xs text-[#6B5B45]">
@@ -68,13 +121,8 @@ export default function HistoryTable({
             </tr>
           </thead>
           <tbody>
-            {rows.map((point, index) => (
-              <tr
-                key={point.date}
-                className={`border-b border-[#F3EDE1] last:border-0 ${
-                  !showAll && index >= 7 ? "hidden" : ""
-                }`}
-              >
+            {rows.slice(0, visibleCount).map((point, index) => (
+              <tr key={point.date} className="border-b border-[#F3EDE1] last:border-0">
                 <td className="py-2.5 text-xs font-semibold text-[#5E6B66]">
                   {point.date}
                   {index === 0 && (

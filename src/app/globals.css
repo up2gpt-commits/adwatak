@@ -2170,7 +2170,7 @@ html[data-theme="dark"] .analysis-light .bg-white {
   .header-inner { padding: 10px 0; gap: 10px; }
   .nav-desktop { display: none; }
   .mobile-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .logo { min-width: 0; overflow: hidden; }
+  .logo { min-width: 0; overflow: hidden; flex-shrink: 1; }
   .logo-text { font-size: clamp(0.9rem, 4.5vw, 1.1rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lang-btn-mobile { padding: 6px 8px; font-size: 1.05rem; }
   .blog-cta { padding: 36px 22px; }

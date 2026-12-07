@@ -90,7 +90,7 @@ export default function Breadcrumb({
     customCategoryHref ?? (categoryKey ? `${prefix}/category/${categoryKey}` : null);
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-gray-500">
+    <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-6 text-gray-500">
       <Link href={homeHref} className="text-blue-600 no-underline hover:underline">
         {homeText}
       </Link>

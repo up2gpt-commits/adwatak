@@ -474,13 +474,15 @@ export default async function GoldCountryPage({ params }: PageProps) {
               سعر الجرام الخام بـ {info.currency} والدولار الأمريكي بدون مصنعية
             </p>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[440px] border-collapse text-sm">
+              <table className="w-full border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-[#EDE4D3] text-right text-xs text-[#6B5B45]">
-                    <th className="py-2.5 font-bold">العيار</th>
-                    <th className="py-2.5 font-bold">نسبة النقاء</th>
-                    <th className="py-2.5 font-bold">السعر ({info.symbol})</th>
-                    <th className="py-2.5 font-bold">السعر بالدولار ($)</th>
+                  <tr className="border-b border-[#EDE4D3] text-right text-[11px] text-[#6B5B45] sm:text-xs">
+                    <th className="py-2 font-bold sm:py-2.5">العيار</th>
+                    <th className="py-2 font-bold sm:py-2.5">نسبة النقاء</th>
+                    <th className="py-2 font-bold sm:py-2.5">السعر ({info.symbol})</th>
+                    <th className="hidden py-2.5 font-bold sm:table-cell">
+                      السعر بالدولار ($)
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -489,12 +491,19 @@ export default async function GoldCountryPage({ params }: PageProps) {
                       key={row.label}
                       className="border-b border-[#F3EDE1] last:border-0"
                     >
-                      <td className="py-2.5 font-bold text-[#083B2E]">{row.label}</td>
-                      <td className="py-2.5 text-xs text-[#5E6B66]">{row.purity}</td>
-                      <td className="py-2.5 font-extrabold tabular-nums text-[#083B2E]">
-                        {row.local.toLocaleString(info.intlLocale)} {info.symbol}
+                      <td className="py-2 font-bold text-[#083B2E] sm:py-2.5">
+                        {row.label}
                       </td>
-                      <td className="py-2.5 font-semibold tabular-nums text-[#5E6B66]">
+                      <td className="py-2 text-[11px] text-[#5E6B66] sm:py-2.5 sm:text-xs">
+                        {row.purity}
+                      </td>
+                      <td className="py-2 font-extrabold tabular-nums text-[#083B2E] sm:py-2.5">
+                        {row.local.toLocaleString(info.intlLocale)} {info.symbol}
+                        <span className="mt-0.5 block text-[10px] font-semibold text-[#5E6B66] sm:hidden">
+                          ${row.usd.toLocaleString("en-US")}
+                        </span>
+                      </td>
+                      <td className="hidden py-2.5 font-semibold tabular-nums text-[#5E6B66] sm:table-cell">
                         ${row.usd.toLocaleString("en-US")}
                       </td>
                     </tr>
@@ -522,7 +531,7 @@ export default async function GoldCountryPage({ params }: PageProps) {
 
           {/* جدول السبائك الذهبية والجنيه الذهب */}
           <section className="mt-6 grid gap-6 lg:grid-cols-3">
-            <div className="rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6 lg:col-span-2">
+            <div className="min-w-0 rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6 lg:col-span-2">
               <h2 className="text-xl font-black text-[#083B2E]">
                 أسعار سبائك الذهب اليوم في {info.name} (عيار 24)
               </h2>
@@ -530,12 +539,14 @@ export default async function GoldCountryPage({ params }: PageProps) {
                 قيمة الذهب الخالص (نقاء 999.9) قبل مصنعية السبائك
               </p>
               <div className="mt-4 overflow-x-auto">
-                <table className="w-full min-w-[380px] border-collapse text-sm">
+                <table className="w-full border-collapse text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-b border-[#EDE4D3] text-right text-xs text-[#6B5B45]">
+                    <tr className="border-b border-[#EDE4D3] text-right text-[11px] text-[#6B5B45] sm:text-xs">
                       <th className="py-2 font-bold">وزن السبيكة</th>
                       <th className="py-2 font-bold">السعر ({info.symbol})</th>
-                      <th className="py-2 font-bold">بالدولار ($)</th>
+                      <th className="hidden py-2 font-bold sm:table-cell">
+                        بالدولار ($)
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -547,8 +558,11 @@ export default async function GoldCountryPage({ params }: PageProps) {
                         <td className="py-2.5 font-bold text-[#083B2E]">{item.label}</td>
                         <td className="py-2.5 font-extrabold tabular-nums text-[#083B2E]">
                           {item.price.toLocaleString(info.intlLocale)} {info.symbol}
+                          <span className="mt-0.5 block text-[10px] font-semibold text-[#5E6B66] sm:hidden">
+                            ${item.usd.toLocaleString("en-US")}
+                          </span>
                         </td>
-                        <td className="py-2.5 text-xs font-semibold tabular-nums text-[#5E6B66]">
+                        <td className="hidden py-2.5 text-xs font-semibold tabular-nums text-[#5E6B66] sm:table-cell">
                           ${item.usd.toLocaleString("en-US")}
                         </td>
                       </tr>
@@ -558,7 +572,7 @@ export default async function GoldCountryPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4">
               <div className="rounded-2xl border border-[#E3D8C0] bg-white p-5">
                 <h2 className="text-lg font-black text-[#083B2E]">
                   سعر الجنيه الذهب اليوم
