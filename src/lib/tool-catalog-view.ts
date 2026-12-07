@@ -16,17 +16,20 @@ export function categoryTools(
   category: ToolCategoryKey,
   locale: "ar" | "en",
 ): CategoryToolRow[] {
-  return TOOL_CATALOG.filter((tool) => tool.category === category).map(
-    (tool) => ({
-      title: tool[locale].title,
-      desc: tool[locale].desc,
-      icon: tool[locale].icon,
+  return TOOL_CATALOG.filter(
+    (tool) => tool.category === category && (locale === "ar" || tool.en),
+  ).map((tool) => {
+    const copy = locale === "ar" ? tool.ar : tool.en!;
+    return {
+      title: copy.title,
+      desc: copy.desc,
+      icon: copy.icon,
       href:
         locale === "ar"
           ? tool.hrefAr ?? `/tools/${tool.slug}`
           : tool.hrefEn ?? `/en/tools/${tool.slug}`,
-    }),
-  );
+    };
+  });
 }
 
 /** Localized category label (same strings the hub uses). */
@@ -38,7 +41,12 @@ export function categoryLabel(
   return entry ? entry[locale] : category;
 }
 
-/** Number of tools in a category. */
-export function categoryCount(category: ToolCategoryKey): number {
-  return TOOL_CATALOG.filter((tool) => tool.category === category).length;
+/** Number of tools in a category for the requested locale. */
+export function categoryCount(
+  category: ToolCategoryKey,
+  locale: "ar" | "en" = "ar",
+): number {
+  return TOOL_CATALOG.filter(
+    (tool) => tool.category === category && (locale === "ar" || tool.en),
+  ).length;
 }

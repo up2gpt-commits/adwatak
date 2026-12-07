@@ -78,6 +78,25 @@ export default function Page() {
           تصفّح مكتبة الستيكرات الصوتية المصرية
         </Link>
       </section>
+      <section
+        className="mx-auto mt-4 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-white p-5 text-center"
+        dir="rtl"
+      >
+        <h2 className="text-lg font-black text-[#083B2E]">
+          هل تحتاج إلى الصوت فقط من مقطع فيديو؟
+        </h2>
+        <p className="mt-2 text-sm leading-7 text-[#5E6B66]">
+          إذا كان لديك فيديو MP4 أو WebM أو MOV وتريد فصل الصوت عنه، استخدم أداة
+          استخراج الصوت من الفيديو لتحويله إلى MP3 أو WAV بجودة عالية داخل
+          متصفحك، ثم استخدم الملف الصوتي في صناعة الملصق.
+        </p>
+        <Link
+          href="/tools/audio-extractor"
+          className="mt-4 inline-block rounded-full bg-[#0C5A46] px-6 py-2.5 text-sm font-black text-white transition-colors hover:bg-[#083B2E]"
+        >
+          استخراج الصوت من الفيديو
+        </Link>
+      </section>
       <WhatsAppStickerVignetteAd />
       <IframeTitleFix />
     </>

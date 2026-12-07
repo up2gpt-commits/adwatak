@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const arTools = [
-    "age-calculator", "ai-content-detector", "arabic-lorem", "background-remover",
+    "age-calculator", "ai-content-detector", "arabic-lorem", "audio-extractor", "background-remover",
     "barcode-generator", "base64-encoder",
     "bio-generator", "bmi-calculator", "calorie-calculator", "car-installment",
     "color-converter", "compound-interest", "currency-converter", 
@@ -64,10 +64,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "today-matches",
   ];
 
+  // Arabic-only tools have no English page, so they are excluded from the
+  // English sitemap and from the en hreflang alternates.
+  const arOnlyTools = ["audio-extractor"];
+
   // English-only tools: the Arabic page is retired and 301s to /gold-price,
   // but the English tool page is still live, so it keeps its sitemap entry.
   const enOnlyTools = ["gold-and-currency-prices"];
-  const enTools = [...arTools, ...enOnlyTools];
+  const enTools = [
+    ...arTools.filter((slug) => !arOnlyTools.includes(slug)),
+    ...enOnlyTools,
+  ];
 
   // ── Dynamic blog data (slug drives hreflang; date drives lastmod) ──
   const arPosts = getAllPosts();
@@ -154,13 +161,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const url = `${baseUrl}${prefix}/tools/${slug}`;
       // Self-referencing ar + en + x-default — must match the page's HTML exactly.
       const alternates: Record<string, string> = {};
-      const enOnly = toolLocale === "en" && enOnlyTools.includes(slug);
-      if (!enOnly) alternates.ar = `${baseUrl}/tools/${slug}`;
-      for (const l of locales) {
-        if (l === "") continue;
-        alternates[l] = `${baseUrl}/${l}/tools/${slug}`;
+      const arOnly = toolLocale === "" && arOnlyTools.includes(slug);
+      if (arOnly) {
+        // Arabic-only tool: self-referencing ar + x-default, no fake en URL.
+        alternates.ar = url;
+        alternates["x-default"] = url;
+      } else {
+        const enOnly = toolLocale === "en" && enOnlyTools.includes(slug);
+        if (!enOnly) alternates.ar = `${baseUrl}/tools/${slug}`;
+        for (const l of locales) {
+          if (l === "") continue;
+          alternates[l] = `${baseUrl}/${l}/tools/${slug}`;
+        }
+        alternates["x-default"] = `${baseUrl}/en/tools/${slug}`;
       }
-      alternates["x-default"] = `${baseUrl}/en/tools/${slug}`;
       entries.push({
         url,
         changeFrequency: "weekly" as const,

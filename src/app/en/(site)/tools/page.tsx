@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { TOOL_CATALOG, TOOL_CATEGORIES } from "@/lib/tool-catalog";
 
 const baseUrl = "https://adwatak.cloud";
-const TOOL_COUNT = TOOL_CATALOG.length;
+/** Arabic-only tools have no English page yet, so they stay out of this hub. */
+const EN_TOOLS = TOOL_CATALOG.filter((tool) => tool.en);
+const TOOL_COUNT = EN_TOOLS.length;
 
 export const metadata: Metadata = {
   title: `All Tools — ${TOOL_COUNT} Free Online Tools`,
@@ -36,11 +38,11 @@ export default function ToolsHubPage() {
     inLanguage: "en",
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: TOOL_CATALOG.length,
-      itemListElement: TOOL_CATALOG.map((tool, i) => ({
+      numberOfItems: EN_TOOLS.length,
+      itemListElement: EN_TOOLS.map((tool, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: tool.en.title,
+        name: tool.en!.title,
         url: `${baseUrl}/en/tools/${tool.slug}`,
       })),
     },
@@ -73,7 +75,7 @@ export default function ToolsHubPage() {
       </div>
 
       {TOOL_CATEGORIES.map((cat) => {
-        const tools = TOOL_CATALOG.filter((tool) => tool.category === cat.key);
+        const tools = EN_TOOLS.filter((tool) => tool.category === cat.key);
         return (
           <section key={cat.key} id={cat.key} className="mb-10 scroll-mt-24">
             <div className="flex items-baseline justify-between gap-3 mb-4">
@@ -90,10 +92,10 @@ export default function ToolsHubPage() {
                 <li key={tool.slug}>
                   <a href={`/en/tools/${tool.slug}`} className="tool-card">
                     <div className="tool-card-inner">
-                      <span className="tool-icon">{tool.en.icon}</span>
+                      <span className="tool-icon">{tool.en!.icon}</span>
                       <div>
-                        <h3 className="tool-title">{tool.en.title}</h3>
-                        <p className="tool-desc">{tool.en.desc}</p>
+                        <h3 className="tool-title">{tool.en!.title}</h3>
+                        <p className="tool-desc">{tool.en!.desc}</p>
                       </div>
                     </div>
                   </a>

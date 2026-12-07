@@ -17,6 +17,7 @@ export const TOOL_CATEGORY: Record<string, ToolCategoryKey> = {
   "saudi-salary-calculator": "calculators",
   "uae-salary-calculator": "calculators",
   "vat-calculator": "calculators",
+  "audio-extractor": "converters",
   "color-converter": "converters",
   "currency-converter": "converters",
   "hijri-converter": "converters",

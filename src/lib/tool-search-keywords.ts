@@ -105,6 +105,7 @@ export const TOOL_SEARCH_KEYWORDS: Record<string, string[]> = {
   "ideal-weight": ["وزن", "ideal", "weight"],
   "stopwatch": ["stopwatch", "ساعة", "stop", "مؤقت"],
   "mosquito-repellent": ["ناموس", "بعوض", "طارد", "mosquito", "ذباب", "حشرات"],
+  "audio-extractor": ["استخراج الصوت", "فصل الصوت", "تحويل الفيديو", "mp3", "wav", "صوت", "audio", "فيديو"],
   "silence-remover": ["صمت", "silence", "ازالة الصمت", "بودكاست", "podcast", "مونتاج", "قص الصوت"],
   "video-silence-remover": ["صمت", "silence", "فيديو", "video", "ازالة الصمت", "مونتاج", "قص الفيديو", "podcast"],
   "today-matches": ["مباريات اليوم", "مباريات", "بث مباشر", "نتائج مباشرة", "دوري أبطال أوروبا"],

@@ -1,5 +1,5 @@
 // Single source of truth for the tools hub (/tools, /en/tools).
-// Generated from the 92 tool catalog entries + tool-metadata.ts + ToolGrid.tsx
+// Generated from the 93 tool catalog entries + tool-metadata.ts + ToolGrid.tsx
 // + the en/ar category pages. Do not hand-edit entries; regenerate instead.
 
 export type ToolCategoryKey =
@@ -18,7 +18,8 @@ export interface ToolCatalogEntry {
   hrefAr?: string;
   hrefEn?: string;
   ar: { title: string; desc: string; icon: string };
-  en: { title: string; desc: string; icon: string };
+  /** Omitted for Arabic-only tools that have no English page yet. */
+  en?: { title: string; desc: string; icon: string };
 }
 
 export interface ToolCategory {
@@ -675,6 +676,15 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       "title": "Video Silence Remover",
       "desc": "Remove silent parts from video — high-quality MP4",
       "icon": "🎬"
+    }
+  },
+  {
+    "slug": "audio-extractor",
+    "category": "converters",
+    "ar": {
+      "title": "استخراج الصوت من الفيديو",
+      "desc": "حوّل الفيديو إلى MP3 أو WAV واستخرج الصوت بجودة عالية داخل المتصفح",
+      "icon": "🎵"
     }
   },
   {
