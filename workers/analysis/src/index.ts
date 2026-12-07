@@ -69,25 +69,44 @@ export default {
     }
 
     const trigger = isPrimaryWindow(now) ? "cron-primary" : "cron-retry";
-    const result = await generateDailyReport(env, {
-      now,
-      date,
-      trigger,
-      force: false,
-    });
+    // Publish both editions independently. An English failure must never block
+    // the Arabic report (or vice versa); each language has its own D1 lock.
+    for (const lang of ["ar", "en"] as const) {
+      try {
+        const result = await generateDailyReport(env, {
+          now,
+          date,
+          lang,
+          trigger,
+          force: false,
+        });
 
-    console.log(
-      JSON.stringify({
-        event: "cron-result",
-        cron: controller.cron,
-        trigger,
-        date,
-        status: result.status,
-        reason: result.reason,
-        runId: result.runId,
-        dataQuality: result.dataQuality,
-        error: result.error,
-      })
-    );
+        console.log(
+          JSON.stringify({
+            event: "cron-result",
+            cron: controller.cron,
+            trigger,
+            date,
+            lang,
+            status: result.status,
+            reason: result.reason,
+            runId: result.runId,
+            dataQuality: result.dataQuality,
+            error: result.error,
+          })
+        );
+      } catch (error) {
+        console.error(
+          JSON.stringify({
+            event: "cron-error",
+            cron: controller.cron,
+            trigger,
+            date,
+            lang,
+            error: error instanceof Error ? error.message : String(error),
+          })
+        );
+      }
+    }
   },
 };

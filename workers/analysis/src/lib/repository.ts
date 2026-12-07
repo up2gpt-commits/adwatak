@@ -196,7 +196,7 @@ export async function getArchivePage(
     summary: row.summary,
     publishedAt: row.published_at || "",
     isFallback: row.is_fallback === 1,
-    url: `${siteUrl(env)}/analysis/${row.report_date}`,
+    url: `${siteUrl(env)}${lang === "en" ? "/en/analysis" : "/analysis"}/${row.report_date}`,
   }));
 
   return {

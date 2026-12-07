@@ -74,7 +74,7 @@ function RisksCard({
           <h2 className="text-lg font-extrabold text-rose-900">
             {isEn ? "Key Risks" : "المخاطر"}
           </h2>
-          <p className="text-[10px] text-rose-700/70">
+          <p className="text-[10px] text-rose-800">
             {isEn
               ? "Factors to monitor before deciding"
               : "نقاط يجب مراقبتها قبل القرار"}
@@ -108,7 +108,7 @@ function NewsCard({
     <section id="analysis-news" className="scroll-mt-24">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#C9A24B]">
+          <div className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8A6A1F]">
             <NewsIcon className="h-4 w-4" />
             {isEn ? "Market News" : "أخبار السوق"}
           </div>

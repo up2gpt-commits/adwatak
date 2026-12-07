@@ -6,6 +6,7 @@ import {
 } from "../config";
 import { reportSchema, type AiPayloadParsed } from "../schema";
 import type {
+  AnalysisLang,
   AnalysisReport,
   AnalysisScenario,
   AnalysisSection,
@@ -22,7 +23,7 @@ import {
 } from "./indicators";
 import { isComexTradingDay, nextExpectedAt as nextExpectedIso } from "./holidays";
 import { loadMarketBundle } from "./market-data";
-import { buildAnalysisPrompt } from "./prompt";
+import { buildAnalysisPrompt, buildEnglishAnalysisPrompt } from "./prompt";
 import { sendReportPush, type PushOutcome } from "./push";
 import {
   acquireReportLock,
@@ -36,6 +37,7 @@ import { nyDateKey } from "./time";
 export interface GenerateOptions {
   now?: Date;
   date?: string;
+  lang?: AnalysisLang;
   trigger: GenerationTrigger;
   force?: boolean;
 }
@@ -66,12 +68,29 @@ function section(
   };
 }
 
-function sectionsFrom(payload: AiPayloadParsed): AnalysisSections {
+function sectionsFrom(
+  payload: AiPayloadParsed,
+  lang: AnalysisLang
+): AnalysisSections {
+  const titles =
+    lang === "en"
+      ? {
+          technical: "Technical Analysis",
+          fundamental: "Fundamental Analysis",
+          sentiment: "Market Sentiment",
+          quantitative: "Quantitative Outlook",
+        }
+      : {
+          technical: "التحليل الفني",
+          fundamental: "التحليل الأساسي",
+          sentiment: "المشاعر والمعنويات",
+          quantitative: "التحليل الكمي",
+        };
   return {
-    technical: section("التحليل الفني", payload.technical),
-    fundamental: section("التحليل الأساسي", payload.fundamental),
-    sentiment: section("المشاعر والمعنويات", payload.sentiment, true),
-    quantitative: section("التحليل الكمي", payload.quantitative),
+    technical: section(titles.technical, payload.technical),
+    fundamental: section(titles.fundamental, payload.fundamental),
+    sentiment: section(titles.sentiment, payload.sentiment, true),
+    quantitative: section(titles.quantitative, payload.quantitative),
   };
 }
 
@@ -137,6 +156,7 @@ export function buildReport(
   env: Env,
   input: {
     date: string;
+    lang: AnalysisLang;
     payload: AiPayloadParsed;
     snapshot: AnalysisReport["snapshot"];
     levels: AnalysisReport["levels"];
@@ -145,36 +165,44 @@ export function buildReport(
     publishedAt: string;
   }
 ): AnalysisReport {
-  const { payload, snapshot, levels, bundle, date, isFallback, publishedAt } =
-    input;
+  const {
+    payload,
+    snapshot,
+    levels,
+    bundle,
+    date,
+    lang,
+    isFallback,
+    publishedAt,
+  } = input;
 
   const scenarios = normalizeScenarios(payload.scenarios);
   const sources = uniqueSources([
     bundle.gold.source,
     bundle.fx.source,
-    bundle.news.source,
-    isFallback ? "Adwatak fallback" : "DeepSeek",
+    ...(lang === "ar" ? [bundle.news.source] : []),
+    isFallback ? "Adwatak fallback" : "Adwatak Research",
   ]);
 
   return {
     schemaVersion: 1,
     date,
-    lang: REPORT_LANG,
+    lang,
     headline: payload.headline,
     verdict: payload.verdict,
     confidence: clamp(Math.round(payload.confidence), 0, 100),
     summary: payload.summary,
     snapshot,
     levels,
-    sections: sectionsFrom(payload),
+    sections: sectionsFrom(payload, lang),
     scenarios,
     actionPlan: payload.actionPlan,
     risks: payload.risks,
-    news: bundle.news.items,
+    news: lang === "en" ? [] : bundle.news.items,
     sources,
     isFallback,
     publishedAt,
-    url: `${siteUrl(env)}/analysis/${date}`,
+    url: `${siteUrl(env)}${lang === "en" ? "/en/analysis" : "/analysis"}/${date}`,
     nextExpectedAt: nextExpectedIso(date),
   };
 }
@@ -185,6 +213,7 @@ export async function generateDailyReport(
 ): Promise<GenerateResult> {
   const now = options.now || new Date();
   const date = options.date || nyDateKey(now);
+  const lang = options.lang ?? REPORT_LANG;
   const force = options.force || false;
 
   if (!force && !isComexTradingDay(date)) {
@@ -194,7 +223,7 @@ export async function generateDailyReport(
     };
   }
 
-  const lock = await acquireReportLock(env, date, REPORT_LANG, force, now);
+  const lock = await acquireReportLock(env, date, lang, force, now);
   if (!lock.acquired) {
     return {
       status: "skipped",
@@ -204,7 +233,7 @@ export async function generateDailyReport(
 
   const runId = await startGenerationRun(env, {
     date,
-    lang: REPORT_LANG,
+    lang,
     trigger: options.trigger,
   });
   const startedAt = Date.now();
@@ -219,18 +248,23 @@ export async function generateDailyReport(
     );
     const levels = buildLevels(snapshot);
 
-    const prompt = buildAnalysisPrompt(
-      date,
-      snapshot,
-      levels,
-      bundle.news.items
-    );
+    const prompt =
+      lang === "en"
+        ? buildEnglishAnalysisPrompt(date, snapshot, levels, bundle.news.items)
+        : buildAnalysisPrompt(date, snapshot, levels, bundle.news.items);
     const ai = await callDeepSeek(env, prompt);
-    const payload = ai.payload || buildFallbackPayload(snapshot, levels, bundle.news.items);
+    if (!ai.payload && lang === "en") {
+      // Never publish an Arabic deterministic fallback as an English report.
+      // The public /en/analysis page has its own English fallback state.
+      throw new Error("English AI generation failed; English report not published");
+    }
+    const payload =
+      ai.payload || buildFallbackPayload(snapshot, levels, bundle.news.items);
     const isFallback = !ai.payload;
 
     const report = buildReport(env, {
       date,
+      lang,
       payload,
       snapshot,
       levels,
@@ -251,31 +285,33 @@ export async function generateDailyReport(
     await publishReport(env, report, {
       dataQuality: bundle.dataQuality,
       model: ai.payload ? modelName(env) : "deterministic-fallback",
-      promptVersion: promptVersion(env),
+      promptVersion: `${promptVersion(env)}${lang === "en" ? "-en" : ""}`,
       tokensIn: ai.tokensIn,
       tokensOut: ai.tokensOut,
     });
 
-    // FCM is event-based: one push per published report. A push failure is
-    // recorded in D1 but must not undo a successful publication.
+    // FCM is event-based: one push per published report. The existing topic is
+    // Arabic; do not duplicate notifications for the English edition.
     let push: PushOutcome | undefined;
-    try {
-      push = await sendReportPush(env, report);
-      if (push.status === "failed") {
-        console.warn("Daily analysis FCM push failed", push.error);
+    if (lang === "ar") {
+      try {
+        push = await sendReportPush(env, report);
+        if (push.status === "failed") {
+          console.warn("Daily analysis FCM push failed", push.error);
+        }
+      } catch (pushError) {
+        console.warn(
+          "Daily analysis FCM push threw unexpectedly",
+          String(pushError)
+        );
+        push = {
+          status: "failed",
+          error:
+            pushError instanceof Error
+              ? pushError.message
+              : String(pushError),
+        };
       }
-    } catch (pushError) {
-      console.warn(
-        "Daily analysis FCM push threw unexpectedly",
-        String(pushError)
-      );
-      push = {
-        status: "failed",
-        error:
-          pushError instanceof Error
-            ? pushError.message
-            : String(pushError),
-      };
     }
 
     await finishGenerationRun(env, runId, {
@@ -295,7 +331,7 @@ export async function generateDailyReport(
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    await markReportFailed(env, date, REPORT_LANG, message);
+    await markReportFailed(env, date, lang, message);
     await finishGenerationRun(env, runId, {
       status: "failed",
       durationMs: Date.now() - startedAt,

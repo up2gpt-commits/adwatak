@@ -22,25 +22,18 @@ import {
   getPublishedReport,
 } from "../lib/repository";
 import { isStaleReport, isValidDateKey, nyDateKey, nyTimeKey } from "../lib/time";
-import type { Env } from "../types";
+import type { AnalysisLang, Env } from "../types";
 
-function requireArabicLang(url: URL): "ar" | Response {
+function requireLang(url: URL): AnalysisLang | Response {
   const lang = readLang(url);
   if (!lang) {
     return errorResponse(
       "INVALID_LANG",
-      "اللغة غير مدعومة. المتاح حاليًا: ar",
+      "اللغة غير مدعومة. المتاح: ar, en",
       400
     );
   }
-  if (lang !== REPORT_LANG) {
-    return errorResponse(
-      "INVALID_LANG",
-      "النسخة الإنجليزية غير متاحة بعد.",
-      400
-    );
-  }
-  return "ar";
+  return lang;
 }
 
 export async function handleAnalysisRequest(
@@ -51,10 +44,10 @@ export async function handleAnalysisRequest(
   const path = url.pathname.replace(/\/+$/, "");
 
   if (path === "/api/analysis/latest") {
-    const lang = requireArabicLang(url);
+    const lang = requireLang(url);
     if (lang instanceof Response) return lang;
 
-    const report = await getLatestPublishedReport(env, REPORT_LANG);
+    const report = await getLatestPublishedReport(env, lang);
     if (!report) {
       return errorResponse(
         "NOT_FOUND",
@@ -72,13 +65,13 @@ export async function handleAnalysisRequest(
   }
 
   if (path === "/api/analysis/archive") {
-    const lang = requireArabicLang(url);
+    const lang = requireLang(url);
     if (lang instanceof Response) return lang;
 
     const page = readPage(url);
     const limit = readLimit(url, ARCHIVE_PAGE_SIZE);
-    const archive = await getArchivePage(env, REPORT_LANG, page, limit);
-    return archiveResponse(request, archive, REPORT_LANG);
+    const archive = await getArchivePage(env, lang, page, limit);
+    return archiveResponse(request, archive, lang);
   }
 
   if (path === "/api/analysis/health") {
@@ -88,6 +81,8 @@ export async function handleAnalysisRequest(
       const lastRun = await getLatestRun(env);
       const lastPublishedDate = await getLastPublishedDate(env, REPORT_LANG);
       const count = await countPublishedReports(env, REPORT_LANG);
+      const lastPublishedDateEn = await getLastPublishedDate(env, "en");
+      const countEn = await countPublishedReports(env, "en");
       const now = new Date();
       return new Response(
         JSON.stringify({
@@ -96,6 +91,8 @@ export async function handleAnalysisRequest(
           kv: "ok",
           lastPublishedDate,
           publishedReports: count,
+          lastPublishedDateEn,
+          publishedReportsEn: countEn,
           fcmConfigured: isFcmConfigured(env),
           fcmTopic: env.FCM_TOPIC || DEFAULT_FCM_TOPIC,
           lastRun,
@@ -124,7 +121,7 @@ export async function handleAnalysisRequest(
 
   const dateMatch = path.match(/^\/api\/analysis\/(\d{4}-\d{2}-\d{2})$/);
   if (dateMatch) {
-    const lang = requireArabicLang(url);
+    const lang = requireLang(url);
     if (lang instanceof Response) return lang;
 
     const date = dateMatch[1];
@@ -132,7 +129,7 @@ export async function handleAnalysisRequest(
       return errorResponse("INVALID_DATE", "صيغة التاريخ غير صالحة.", 400);
     }
 
-    const report = await getPublishedReport(env, date, REPORT_LANG);
+    const report = await getPublishedReport(env, date, lang);
     if (!report) {
       return errorResponse(
         "NOT_FOUND",

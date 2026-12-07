@@ -21,7 +21,7 @@ import {
   getPushState,
 } from "../lib/repository";
 import { isValidDateKey, nyDateKey, nyTimeKey } from "../lib/time";
-import type { Env } from "../types";
+import type { AnalysisLang, Env } from "../types";
 
 export async function handleAdminRequest(
   request: Request,
@@ -95,9 +95,13 @@ export async function handleAdminRequest(
   }
 
   if (path === "/api/admin/analysis/run" && request.method === "POST") {
-    let body: { date?: string; force?: boolean } = {};
+    let body: { date?: string; force?: boolean; lang?: AnalysisLang } = {};
     try {
-      body = (await request.json()) as { date?: string; force?: boolean };
+      body = (await request.json()) as {
+        date?: string;
+        force?: boolean;
+        lang?: AnalysisLang;
+      };
     } catch {
       // Empty body is valid; use today.
     }
@@ -107,10 +111,12 @@ export async function handleAdminRequest(
     if (!isValidDateKey(date)) {
       return errorResponse("INVALID_DATE", "صيغة التاريخ غير صالحة.", 400);
     }
+    const lang: AnalysisLang = body.lang === "en" ? "en" : "ar";
 
     const result = await generateDailyReport(env, {
       now,
       date,
+      lang,
       trigger: "admin",
       force: body.force === true,
     });
@@ -127,9 +133,13 @@ export async function handleAdminRequest(
   }
 
   if (path === "/api/admin/analysis/push" && request.method === "POST") {
-    let body: { date?: string; force?: boolean } = {};
+    let body: { date?: string; force?: boolean; lang?: AnalysisLang } = {};
     try {
-      body = (await request.json()) as { date?: string; force?: boolean };
+      body = (await request.json()) as {
+        date?: string;
+        force?: boolean;
+        lang?: AnalysisLang;
+      };
     } catch {
       // Empty body is valid; use the latest published report.
     }
@@ -137,10 +147,11 @@ export async function handleAdminRequest(
     if (body.date && !isValidDateKey(body.date)) {
       return errorResponse("INVALID_DATE", "صيغة التاريخ غير صالحة.", 400);
     }
+    const lang: AnalysisLang = body.lang === "en" ? "en" : "ar";
 
     const report = body.date
-      ? await getPublishedReport(env, body.date, REPORT_LANG)
-      : await getLatestPublishedReport(env, REPORT_LANG);
+      ? await getPublishedReport(env, body.date, lang)
+      : await getLatestPublishedReport(env, lang);
 
     if (!report) {
       return errorResponse(

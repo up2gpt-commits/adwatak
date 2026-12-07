@@ -103,3 +103,94 @@ ${newsText}
 - اكتب بالعربية الفصحى وبأسلوب محلل مالي محترف.
 `.trim();
 }
+
+function displayDateEn(dateKey: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${dateKey}T12:00:00Z`));
+}
+
+export function buildEnglishAnalysisPrompt(
+  reportDate: string,
+  snapshot: AnalysisSnapshot,
+  levels: AnalysisLevel[],
+  news: AnalysisNewsItem[]
+): string {
+  const levelsText =
+    levels.length > 0
+      ? levels.map((level) => `${level.label}: ${n(level.value)}`).join(" | ")
+      : "unavailable";
+  const newsText =
+    news.length > 0
+      ? news
+          .map(
+            (item, index) =>
+              `${index + 1}. ${item.title} — ${item.source} — ${item.publishedAt}`
+          )
+          .join("\n")
+      : "No recent headlines are available from the source. Do not invent news.";
+
+  return `
+You are a senior commodities and FX market analyst writing the daily English gold market report ("XAU/USD") for Adwatak (adwatak.cloud).
+Date: ${displayDateEn(reportDate)}.
+
+STRICT DATA & COMPLIANCE RULES:
+1. Ground every number strictly in the market snapshot and headlines below. Never invent prices, RSI, SMAs, dates, or news events.
+2. Primary pricing unit is USD per troy ounce (XAU/USD). You may mention 24K/21K per-gram USD equivalents or regional impact (Saudi Riyal peg 3.75, UAE Dirham peg 3.6725, Egypt EGP FX) only when derived from the supplied snapshot.
+3. YMYL & Google E-E-A-T: write objectively and analytically. Never give personalized financial advice, guaranteed returns, or hype ("buy now", "guaranteed rally"). Use probabilistic, institutional language ("bias", "key resistance", "invalidation level").
+4. Output ONLY valid raw JSON matching the exact schema below - no markdown fences, no commentary, no extra keys.
+
+SEO & AI-OVERVIEW OPTIMIZATION:
+- headline: 55-68 characters, front-load "XAU/USD" or "Gold Price" + key USD level + main macro driver.
+- summary: 2 crisp sentences (150-210 characters). Sentence 1 must directly answer whether gold is up, down, or flat today with the exact XAU/USD price and daily % change. Sentence 2 states the immediate pivot/resistance to watch and the main catalyst.
+- scenarios: exactly 3 mutually exclusive scenarios: "Bullish Continuation", "Range-Bound Consolidation", "Bearish Pullback". Their probability integers MUST sum to exactly 100.
+- Provide exactly 3 concise, data-backed bullets per section. Reference exact RSI, SMA, volatility, and support/resistance figures from the input.
+- actionPlan: exactly 3 practical, neutral checklist points (1. long-term bullion accumulators, 2. short-term traders, 3. existing holders) - always anchored to exact USD levels without giving personal investment advice.
+- risks: exactly 3 concrete macro/market risks (Fed rate path, DXY/US yields spike, CPI/NFP surprises, regional FX spreads).
+
+Market snapshot:
+- Last completed session: ${snapshot.candleDate}
+- XAU/USD candle: open ${n(snapshot.openUsdPerOz)}, high ${n(snapshot.highUsdPerOz)}, low ${n(snapshot.lowUsdPerOz)}, close ${n(snapshot.closeUsdPerOz)}
+- USD/EGP: ${n(snapshot.usdToEgp)}
+- EGP 21K equivalents: open ${n(snapshot.openEgp21)}, high ${n(snapshot.highEgp21)}, low ${n(snapshot.lowEgp21)}, close ${n(snapshot.closeEgp21)}
+- Current EGP 21K: ${n(snapshot.currentEgp21)}, change vs previous close ${p(snapshot.changePercent)}
+- Session change: ${p(snapshot.change1dPercent)} | 7-day: ${p(snapshot.change7dPercent)} | 30-day: ${p(snapshot.change30dPercent)}
+- 7-day SMA (EGP 21K): ${n(snapshot.sma7Egp21)} | 20-day SMA: ${n(snapshot.sma20Egp21)}
+- RSI(14): ${n(snapshot.rsi14)} | 20-day volatility: ${n(snapshot.volatilityPercent)}% | average daily range: ${n(snapshot.avgRangePercent)}%
+- 30-day high/low (EGP 21K): ${n(snapshot.range30HighEgp21)} / ${n(snapshot.range30LowEgp21)}
+- Pivot levels (EGP 21K): ${levelsText}
+
+Headlines:
+${newsText}
+
+Return ONLY this JSON shape:
+{
+  "headline": "string",
+  "verdict": "BULLISH" | "BEARISH" | "NEUTRAL",
+  "confidence": 0,
+  "summary": "string",
+  "technical": {"summary": "string", "bullets": ["string", "string", "string"], "score": 0},
+  "fundamental": {"summary": "string", "bullets": ["string", "string", "string"], "score": 0},
+  "sentiment": {"summary": "string", "bullets": ["string", "string", "string"], "score": 0, "sentimentScore": 0},
+  "quantitative": {"summary": "string", "bullets": ["string", "string", "string"], "score": 0},
+  "scenarios": [
+    {"label": "Bullish Continuation", "probability": 40, "description": "string"},
+    {"label": "Range-Bound Consolidation", "probability": 35, "description": "string"},
+    {"label": "Bearish Pullback", "probability": 25, "description": "string"}
+  ],
+  "actionPlan": ["string", "string", "string"],
+  "risks": ["string", "string", "string"]
+}
+
+Mandatory:
+- confidence and score are 0-100.
+- sentimentScore is -100 to 100.
+- Probabilities sum to exactly 100.
+- Do not mention that you are an AI.
+- Write in clear, professional English.
+`.trim();
+}
