@@ -93,6 +93,17 @@ export function dateOnlyToDate(isoDate: string): Date {
   return new Date(`${isoDate}T12:00:00Z`);
 }
 
+/** True when the report date is today's date in New York (the worker's clock). */
+export function isSameNyDate(isoDate: string, now = new Date()): boolean {
+  const nyDate = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  return isoDate === nyDate;
+}
+
 export function isValidIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = dateOnlyToDate(value);

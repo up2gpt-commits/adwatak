@@ -21,7 +21,7 @@ import {
   SITE_URL,
   basePathFor,
 } from "./config";
-import { formatDateLong, truncate } from "./format";
+import { formatDateLong, isSameNyDate, truncate } from "./format";
 import type { AnalysisLang, AnalysisReport } from "./types";
 
 function absoluteUrl(path: string): string {
@@ -71,12 +71,17 @@ export function buildAnalysisMetadata(
   }
 
   const longDate = formatDateLong(report.date, lang);
+  const isToday = isSameNyDate(report.date);
   const title = isEn
     ? options?.isLatest
-      ? `Gold Price Analysis & XAU/USD Forecast Today (${longDate}) | ${SITE_NAME_EN}`
+      ? isToday
+        ? `Gold Price Analysis & XAU/USD Forecast Today (${longDate}) | ${SITE_NAME_EN}`
+        : `Gold Price Analysis & XAU/USD Forecast — Latest Report (${longDate}) | ${SITE_NAME_EN}`
       : `${report.headline} | ${ANALYSIS_TITLE_EN}`
     : options?.isLatest
-      ? `تحليل الذهب اليوم وتوقعات الأسعار (${longDate}) — ${report.headline} | ${SITE_NAME}`
+      ? isToday
+        ? `تحليل الذهب اليوم وتوقعات الأسعار (${longDate}) — ${report.headline} | ${SITE_NAME}`
+        : `تحليل الذهب — آخر تقرير منشور (${longDate}) — ${report.headline} | ${SITE_NAME}`
       : `${report.headline} | ${ANALYSIS_TITLE}`;
 
   const description = truncate(report.summary, 165);
