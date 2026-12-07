@@ -325,7 +325,7 @@ export default function AudioExtractorClient() {
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-[10px] font-semibold text-[#8B7355]">
+          <p className="mt-1.5 text-[10px] font-semibold text-[#5E6B66]">
             MP3 للفيديوهات الطويلة والمشاركة، وWAV للجودة غير المضغوطة والمونتاج.
           </p>
         </div>
@@ -391,7 +391,7 @@ export default function AudioExtractorClient() {
               style={{ width: `${percent}%` }}
             />
           </div>
-          <p className="mt-2 text-[10px] font-semibold text-[#8B7355]">
+          <p className="mt-2 text-[10px] font-semibold text-[#5E6B66]">
             لا تغلق الصفحة حتى يكتمل التحويل. الملفات الكبيرة قد تستغرق بضع
             ثوانٍ.
           </p>
@@ -444,7 +444,7 @@ export default function AudioExtractorClient() {
               ["الحجم", formatBytes(result.size)],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-[#F7F3EC] p-2.5">
-                <dt className="text-[10px] font-bold text-[#8B7355]">{label}</dt>
+                <dt className="text-[10px] font-bold text-[#5E6B66]">{label}</dt>
                 <dd className="mt-0.5 text-sm font-black tabular-nums text-[#083B2E]">
                   {value}
                 </dd>
