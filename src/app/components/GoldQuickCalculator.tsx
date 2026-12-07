@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import type { GoldCountryKey } from "@/lib/daily-data";
 
 interface GoldQuickCalculatorProps {
+  countryKey: GoldCountryKey;
   prices: {
     k24: number;
     k22: number;
@@ -15,7 +17,6 @@ interface GoldQuickCalculatorProps {
   locale: string;
   countryName: string;
   jewelryVatRate: number;
-  vatOnMakingOnly?: boolean;
 }
 
 type KaratKey = "k24" | "k22" | "k21" | "k18" | "k14";
@@ -37,14 +38,15 @@ const PRESET_WEIGHTS = [
 ];
 
 export default function GoldQuickCalculator({
+  countryKey,
   prices,
   symbol,
   locale,
   countryName,
   jewelryVatRate,
-  vatOnMakingOnly = false,
 }: GoldQuickCalculatorProps) {
-  const [karat, setKarat] = useState<KaratKey>("k21");
+  const defaultKarat: KaratKey = countryKey === "uae" ? "k22" : "k21";
+  const [karat, setKarat] = useState<KaratKey>(defaultKarat);
   const [grams, setGrams] = useState<string>("10");
   const [workmanship, setWorkmanship] = useState<string>("0");
   const [includeVat, setIncludeVat] = useState<boolean>(jewelryVatRate > 0);
@@ -56,14 +58,17 @@ export default function GoldQuickCalculator({
   const feeTotal = feePerGram * weight;
   const subTotal = rawTotal + feeTotal;
   // في السعودية والإمارات: سبائك عيار 24 الاستثمارية (نقاء 99% فأكثر) معفاة من الضريبة
-  // في مصر: الضريبة تُحسب على قيمة المصنعية فقط، وليس على قيمة الذهب الخام.
   const effectiveVatRate = includeVat && karat !== "k24" ? jewelryVatRate : 0;
-  const vatBase = vatOnMakingOnly ? feeTotal : subTotal;
-  const vatAmount = vatBase * effectiveVatRate;
+  const vatAmount = subTotal * effectiveVatRate;
   const grandTotal = subTotal + vatAmount;
 
   const fmt = (n: number) =>
     n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const feeLabel =
+    countryKey === "egypt"
+      ? `المصنعية والدمغة لكل جرام (${symbol}) — شاملة الضريبة، اختياري`
+      : `المصنعية لكل جرام (${symbol}) — اختياري`;
 
   return (
     <section
@@ -74,7 +79,9 @@ export default function GoldQuickCalculator({
         <div>
           <p className="text-[11px] font-black text-[#8A5A12]">حاسبة فورية بسعر اليوم</p>
           <h2 id="quick-calc-heading" className="mt-0.5 text-xl font-black text-[#083B2E]">
-            احسب سعر الذهب في {countryName} بالمصنعية والضريبة
+            {countryKey === "egypt"
+              ? "احسب سعر الذهب في مصر بالمصنعية والدمغة"
+              : `احسب سعر الذهب في ${countryName} بالمصنعية والضريبة`}
           </h2>
         </div>
         <Link
@@ -134,7 +141,7 @@ export default function GoldQuickCalculator({
 
         <div>
           <label htmlFor="gold-fee" className="block text-xs font-bold text-[#5E6B66]">
-            المصنعية لكل جرام ({symbol}) — اختياري
+            {feeLabel}
           </label>
           <input
             id="gold-fee"
@@ -155,8 +162,7 @@ export default function GoldQuickCalculator({
                 className="h-4 w-4 accent-[#0C5A46]"
               />
               <span>
-                إضافة {vatOnMakingOnly ? "ضريبة المصنعية" : "ضريبة القيمة المضافة"} ({Math.round(jewelryVatRate * 100)}%)
-                {vatOnMakingOnly ? " على أجرة المصنعية" : " للمشغولات"}
+                إضافة ضريبة القيمة المضافة ({Math.round(jewelryVatRate * 100)}%) للمشغولات
               </span>
             </label>
           )}
@@ -171,14 +177,20 @@ export default function GoldQuickCalculator({
           </p>
         </div>
         <div>
-          <p className="text-[11px] text-[#6B5B45]">إجمالي المصنعية</p>
+          <p className="text-[11px] text-[#6B5B45]">
+            {countryKey === "egypt" ? "إجمالي المصنعية والدمغة" : "إجمالي المصنعية"}
+          </p>
           <p className="mt-1 text-base font-extrabold tabular-nums text-[#083B2E]">
             {fmt(feeTotal)} <span className="text-xs font-semibold">{symbol}</span>
           </p>
         </div>
         <div>
           <p className="text-[11px] text-[#6B5B45]">
-            الضريبة {karat === "k24" && jewelryVatRate > 0 ? "(معفى 0%)" : ""}
+            {jewelryVatRate === 0
+              ? "الضريبة (مشمولة بالمصنعية)"
+              : karat === "k24"
+                ? "الضريبة (معفى 0%)"
+                : `الضريبة (${Math.round(jewelryVatRate * 100)}%)`}
           </p>
           <p className="mt-1 text-base font-extrabold tabular-nums text-[#083B2E]">
             {fmt(vatAmount)} <span className="text-xs font-semibold">{symbol}</span>
@@ -192,11 +204,19 @@ export default function GoldQuickCalculator({
         </div>
       </div>
 
-      <p className="mt-3 text-[10px] leading-5 text-[#6B5B45]">
-        {vatOnMakingOnly
-          ? "في مصر تُحسب ضريبة القيمة المضافة على قيمة المصنعية فقط، وليس على قيمة الذهب الخام."
-          : "الإعفاء الضريبي لعيار 24 ينطبق على السبائك الاستثمارية بنقاء 99% فأكثر، وليس على المشغولات."}
-      </p>
+      {countryKey === "egypt" ? (
+        <p className="mt-3 text-[10px] leading-5 text-[#6B5B45]">
+          أدخل المصنعية والدمغة شاملة أي ضريبة؛ الحاسبة لا تضيف ضريبة منفصلة على
+          قيمة الذهب الخام.
+        </p>
+      ) : (
+        jewelryVatRate > 0 && (
+          <p className="mt-3 text-[10px] leading-5 text-[#6B5B45]">
+            الإعفاء الضريبي لعيار 24 ينطبق على السبائك الاستثمارية بنقاء 99% فأكثر،
+            وليس على المشغولات.
+          </p>
+        )
+      )}
     </section>
   );
 }

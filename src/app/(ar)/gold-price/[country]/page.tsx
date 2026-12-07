@@ -58,6 +58,67 @@ function formatUpdated(iso: string, timeZone: string, locale: string): string {
   }).format(new Date(iso));
 }
 
+// محتوى محلي موثوق (E-E-A-T) مخصص لكل سوق
+const MARKET_GUIDES: Record<
+  GoldCountryKey,
+  {
+    heading: string;
+    cards: Array<{ title: string; body: string }>;
+  }
+> = {
+  "saudi-arabia": {
+    heading: "معلومات مهمة قبل شراء أو بيع الذهب في السعودية",
+    cards: [
+      {
+        title: "السعر موحّد في كل مدن المملكة",
+        body: "سعر الذهب الخام واحد في الرياض وجدة والدمام ومكة والمدينة لارتباط الريال بالدولار (3.75 ر.س)، والاختلاف بين المحلات يكون في قيمة المصنعية فقط.",
+      },
+      {
+        title: "ضريبة القيمة المضافة (ZATCA)",
+        body: "تُعفى سبائك الذهب الاستثمارية عيار 24 (نقاء 99% فأكثر) من الضريبة بنسبة 0%، بينما تُطبّق ضريبة 15% على المشغولات الذهبية والمصنعية.",
+      },
+      {
+        title: "فرق البيع والشراء",
+        body: "عند بيع الذهب المستعمل يشتري المحل على أساس سعر الجرام الخام ناقصًا هامشًا بسيطًا بدون احتساب المصنعية التي دفعتها عند الشراء.",
+      },
+    ],
+  },
+  egypt: {
+    heading: "دليل سريع لسوق الذهب والصاغة في مصر",
+    cards: [
+      {
+        title: "السعر العالمي مقابل سعر الصاغة",
+        body: "الأسعار المعروضة هنا مبنية على سعر الأونصة العالمي محوّلًا بسعر الصرف السائد؛ وقد يختلف سعر الصاغة المحلي في مصر قليلًا صعودًا أو هبوطًا حسب العرض والطلب وفارق البيع والشراء.",
+      },
+      {
+        title: "المصنعية والدمغة في مصر",
+        body: "تختلف المصنعية والدمغة في السوق المصري حسب العيار ونوع القطعة؛ وتكون عادةً أقل في السبائك والجنيه الذهب، وأعلى في المشغولات عيار 18 و21 ذات التصاميم الدقيقة.",
+      },
+      {
+        title: "عيار 21 و18 والجنيه الذهب",
+        body: "عيار 21 هو الأكثر تداولًا في محافظات مصر والجنيه الذهب (8 جرامات)، بينما يكثر الإقبال على عيار 18 في القاهرة والإسكندرية، والسبائك عيار 24 للادخار طويل الأجل.",
+      },
+    ],
+  },
+  uae: {
+    heading: "معلومات مهمة قبل شراء أو بيع الذهب في الإمارات",
+    cards: [
+      {
+        title: "سوق دبي والربط الرسمي للدرهم",
+        body: "يرتبط الدرهم الإماراتي بالدولار بسعر ثابت (3.6725 د.إ)، ما يجعل سعر الذهب الخام موحّدًا وشفافًا في دبي وأبوظبي والشارقة وبقية الإمارات.",
+      },
+      {
+        title: "ضريبة 5% واسترداد السياح",
+        body: "تُعفى سبائك الذهب الاستثمارية عيار 24 (نقاء 99% فأكثر) من ضريبة القيمة المضافة بنسبة 0%، بينما تخضع المشغولات لضريبة 5%، مع إمكانية استرداد جزء منها للسياح وفق شروط برنامج استرداد الضريبة عند المغادرة.",
+      },
+      {
+        title: "انتشار عيار 22 وعيار 24",
+        body: "يشتهر سوق الذهب في الإمارات بالإقبال الكبير على مجوهرات عيار 22 إلى جانب عيار 21، بينما تبقى السبائك السويسرية والمحلية عيار 24 الخيار الأول للاستثمار.",
+      },
+    ],
+  },
+};
+
 export function generateStaticParams() {
   return VALID_COUNTRIES.map((country) => ({ country }));
 }
@@ -70,13 +131,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const hijri = getHijriToday(new Date(), info.timezone);
   const shortDate = formatShortDate(hijri.gregorian, info.intlLocale);
 
-  const title = data
-    ? `سعر الذهب اليوم في ${info.name} ${shortDate} — عيار 21 بـ ${data.current.k21} ${info.symbol} | أدواتك`
-    : `سعر الذهب اليوم في ${info.name} — عيار 21 و24 والسبائك | أدواتك`;
+  let title: string;
+  let description: string;
 
-  const description = data
-    ? `تحديث مباشر لسعر الذهب اليوم في ${info.name} (${shortDate}): عيار 21 بـ ${data.current.k21} ${info.symbol}، عيار 24 بـ ${data.current.k24} ${info.symbol}، والجنيه الذهب بـ ${data.pounds.p21} ${info.symbol}، مع أسعار السبائك وحاسبة المصنعية وجدول آخر 30 يومًا.`
-    : `سعر الذهب اليوم في ${info.name} بعيارات 24 و22 و21 و18 و14 مع أسعار السبائك والجنيه الذهب وحركة آخر 30 يومًا.`;
+  if (country === "egypt") {
+    title = data
+      ? `سعر الذهب اليوم في مصر ${shortDate} — عيار 21 بـ ${data.current.k21} ج.م بدون مصنعية | أدواتك`
+      : `سعر الذهب اليوم في مصر عيار 21 و18 و24 والجنيه الذهب | أدواتك`;
+    description = data
+      ? `تحديث مباشر لسعر الذهب اليوم في مصر (${shortDate}): عيار 21 بـ ${data.current.k21} ج.م، عيار 18 بـ ${data.current.k18} ج.م، عيار 24 بـ ${data.current.k24} ج.م، والجنيه الذهب بـ ${data.pounds.p21} ج.م مع أسعار السبائك وحاسبة المصنعية.`
+      : `سعر الذهب اليوم في مصر بجميع العيارات (24، 21، 18، 14) وسعر الجنيه الذهب والسبائك وحاسبة المصنعية والدمغة.`;
+  } else if (country === "uae") {
+    title = data
+      ? `سعر الذهب اليوم في الإمارات ${shortDate} — عيار 22 بـ ${data.current.k22} وعيار 21 بـ ${data.current.k21} د.إ | أدواتك`
+      : `سعر الذهب اليوم في الإمارات ودبي — عيار 24 و22 و21 | أدواتك`;
+    description = data
+      ? `تحديث مباشر لسعر الذهب اليوم في الإمارات ودبي (${shortDate}): عيار 24 بـ ${data.current.k24} د.إ، عيار 22 بـ ${data.current.k22} د.إ، عيار 21 بـ ${data.current.k21} د.إ، مع أسعار السبائك وحاسبة المصنعية وضريبة 5%.`
+      : `سعر الذهب اليوم في الإمارات ودبي بعيارات 24 و22 و21 و18 مع أسعار السبائك وجدول آخر 30 يومًا.`;
+  } else {
+    title = data
+      ? `سعر الذهب اليوم في ${info.name} ${shortDate} — عيار 21 بـ ${data.current.k21} ${info.symbol} | أدواتك`
+      : `سعر الذهب اليوم في ${info.name} — عيار 21 و24 والسبائك | أدواتك`;
+    description = data
+      ? `تحديث مباشر لسعر الذهب اليوم في ${info.name} (${shortDate}): عيار 21 بـ ${data.current.k21} ${info.symbol}، عيار 24 بـ ${data.current.k24} ${info.symbol}، والجنيه الذهب بـ ${data.pounds.p21} ${info.symbol}، مع أسعار السبائك وحاسبة المصنعية وجدول آخر 30 يومًا.`
+      : `سعر الذهب اليوم في ${info.name} بعيارات 24 و22 و21 و18 و14 مع أسعار السبائك والجنيه الذهب وحركة آخر 30 يومًا.`;
+  }
 
   const url = `https://adwatak.cloud/gold-price/${country}`;
 
@@ -118,7 +197,7 @@ const staticFaqs = [
   {
     question: "هل السعر المعروض يشمل المصنعية والضريبة؟",
     answer:
-      "لا. السعر المعروض هو قيمة الذهب الخام (سعر البورصة العالمي محوّلًا للعملة المحلية) ولا يشمل مصنعية الصاغة أو ضريبة المشغولات. يمكنك استخدام الحاسبة المدمجة أعلى الصفحة لحساب السعر بالمصنعية والضريبة.",
+      "لا. السعر المعروض هو قيمة الذهب الخام (سعر البورصة العالمي محوّلًا للعملة المحلية) ولا يشمل مصنعية الصاغة أو الضريبة. يمكنك استخدام الحاسبة المدمجة أعلى الصفحة لحساب السعر النهائي بالمصنعية والضريبة حسب بلدك.",
   },
   {
     question: "ما الفرق بين عيار 21 وعيار 24؟",
@@ -147,29 +226,57 @@ export default async function GoldCountryPage({ params }: PageProps) {
   const hijri = getHijriToday(new Date(), info.timezone);
   const url = `https://adwatak.cloud/gold-price/${country}`;
   const fullGregorian = formatDate(hijri.gregorian, info.intlLocale);
+  const marketGuide = MARKET_GUIDES[country];
+
+  const countrySpecificFaqs =
+    country === "saudi-arabia"
+      ? [
+          {
+            question: "هل سبائك الذهب معفاة من ضريبة القيمة المضافة في السعودية؟",
+            answer:
+              "نعم. وفقًا لضوابط هيئة الزكاة والضريبة والجمارك، تخضع سبائك الذهب الاستثمارية عيار 24 (بنسبة نقاء 99% فأكثر القابلة للتداول العالمي) لنسبة 0% ضريبة قيمة مضافة، بينما تخضع المشغولات الذهبية (عيار 21 و18) لضريبة 15%.",
+          },
+        ]
+      : country === "egypt"
+        ? [
+            {
+              question: "ما الفرق بين سعر الذهب العالمي وسعر الصاغة في مصر؟",
+              answer:
+                "السعر المعروض هنا يعتمد على سعر الأونصة العالمي محوّلًا بسعر الصرف السائد، أما سعر الصاغة المحلي في مصر فيتحرك أيضًا بعوامل العرض والطلب المحلي وفارق البيع والشراء بين التجار.",
+            },
+            {
+              question: "كيف أحسب سعر الذهب بالمصنعية والدمغة في مصر؟",
+              answer:
+                "أضف قيمة المصنعية والدمغة لكل جرام إلى سعر الجرام الخام ثم اضرب الناتج في الوزن. استخدم الحاسبة المدمجة أعلى الصفحة لإدخال الوزن والعيار وقيمة المصنعية والحصول على الإجمالي فورًا.",
+            },
+          ]
+        : [
+            {
+              question: "ما هي ضريبة القيمة المضافة على الذهب في الإمارات؟",
+              answer:
+                "تُعفى سبائك الذهب الاستثمارية عيار 24 (نقاء 99% فأكثر) من الضريبة بنسبة 0% في الإمارات، بينما تخضع المجوهرات والمشغولات الذهبية لضريبة قيمة مضافة 5%، مع إمكانية استرداد جزء منها للسياح وفق شروط برنامج استرداد الضريبة.",
+            },
+            {
+              question: "لماذا يشتهر عيار 22 في الإمارات وسوق دبي للذهب؟",
+              answer:
+                "يجمع عيار 22 بين نسبة نقاء عالية (91.6% ذهب خالص) وصلابة مناسبة لصياغة المجوهرات، لذلك يُعد من أكثر الأعيرة مبيعًا في دبي وأبوظبي إلى جانب عيار 21 وسبائك عيار 24.",
+            },
+          ];
 
   const dynamicFaqs = [
     ...(data
       ? [
           {
             question: `كم سعر جرام الذهب عيار 21 اليوم في ${info.name}؟`,
-            answer: `سجل سعر جرام الذهب عيار 21 اليوم ${fullGregorian} في ${info.name} نحو ${data.current.k21.toLocaleString(info.intlLocale)} ${info.symbol} (${data.currentUsd.k21} دولار)، بينما سجل عيار 24 نحو ${data.current.k24.toLocaleString(info.intlLocale)} ${info.symbol} قبل المصنعية والضريبة.`,
+            answer: `سجل سعر جرام الذهب عيار 21 اليوم ${fullGregorian} في ${info.name} نحو ${data.current.k21.toLocaleString(info.intlLocale)} ${info.symbol} (${data.currentUsd.k21} دولار)، بينما سجل عيار 24 نحو ${data.current.k24.toLocaleString(info.intlLocale)} ${info.symbol} وعيار 18 نحو ${data.current.k18.toLocaleString(info.intlLocale)} ${info.symbol} قبل المصنعية.`,
           },
           {
             question: `كم سعر الجنيه الذهب وسبيكة 10 جرام اليوم في ${info.name}؟`,
             answer: `بلغ سعر الجنيه الذهب (8 جرام عيار 21) اليوم في ${info.name} نحو ${data.pounds.p21.toLocaleString(info.intlLocale)} ${info.symbol}، وسجلت قيمة الذهب الخام في سبيكة 10 جرام عيار 24 نحو ${(data.bullion.find((b) => b.grams === 10)?.price ?? data.current.k24 * 10).toLocaleString(info.intlLocale)} ${info.symbol}.`,
           },
-          ...(country === "saudi-arabia"
-            ? [
-                {
-                  question: "هل سبائك الذهب معفاة من ضريبة القيمة المضافة في السعودية؟",
-                  answer:
-                    "نعم. وفقًا لضوابط هيئة الزكاة والضريبة والجمارك، تخضع سبائك الذهب الاستثمارية عيار 24 (بنسبة نقاء 99% فأكثر القابلة للتداول العالمي) لنسبة 0% ضريبة قيمة مضافة، بينما تخضع المشغولات الذهبية (عيار 21 و18) لضريبة 15%.",
-                },
-              ]
-            : []),
         ]
       : []),
+    ...countrySpecificFaqs,
     ...staticFaqs,
   ];
 
@@ -299,6 +406,11 @@ export default async function GoldCountryPage({ params }: PageProps) {
                 <p className="text-white/70">
                   سعر الصرف: 1$ = {data.fxRate} {info.symbol}
                 </p>
+                {country === "egypt" && (
+                  <p className="mt-1 text-[11px] text-[#E9CB84]">
+                    المرجع: السعر العالمي × سعر الصرف (قد يختلف عن تسعير الصاغة)
+                  </p>
+                )}
               </div>
             </div>
 
@@ -393,6 +505,7 @@ export default async function GoldCountryPage({ params }: PageProps) {
 
           {/* الحاسبة المدمجة */}
           <GoldQuickCalculator
+            countryKey={country}
             prices={{
               k24: data.current.k24,
               k22: data.current.k22,
@@ -404,7 +517,6 @@ export default async function GoldCountryPage({ params }: PageProps) {
             locale={info.intlLocale}
             countryName={info.name}
             jewelryVatRate={info.jewelryVatRate}
-            vatOnMakingOnly={info.vatOnMakingOnly ?? false}
           />
 
           {/* جدول السبائك الذهبية والجنيه الذهب */}
@@ -453,19 +565,35 @@ export default async function GoldCountryPage({ params }: PageProps) {
                 <p className="mt-1 text-xs text-[#5E6B66]">الوزن القياسي 8 جرامات</p>
                 <dl className="mt-4 space-y-3 text-sm">
                   <div className="flex items-center justify-between border-b border-[#F3EDE1] pb-2">
-                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 21</dt>
+                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 21 (8ج)</dt>
                     <dd className="font-extrabold tabular-nums text-[#083B2E]">
                       {data.pounds.p21.toLocaleString(info.intlLocale)} {info.symbol}
                     </dd>
                   </div>
+                  {country === "egypt" && (
+                    <>
+                      <div className="flex items-center justify-between border-b border-[#F3EDE1] pb-2">
+                        <dt className="font-semibold text-[#5E6B66]">نصف جنيه عيار 21 (4ج)</dt>
+                        <dd className="font-extrabold tabular-nums text-[#083B2E]">
+                          {data.pounds.half21.toLocaleString(info.intlLocale)} {info.symbol}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between border-b border-[#F3EDE1] pb-2">
+                        <dt className="font-semibold text-[#5E6B66]">ربع جنيه عيار 21 (2ج)</dt>
+                        <dd className="font-extrabold tabular-nums text-[#083B2E]">
+                          {data.pounds.quarter21.toLocaleString(info.intlLocale)} {info.symbol}
+                        </dd>
+                      </div>
+                    </>
+                  )}
                   <div className="flex items-center justify-between border-b border-[#F3EDE1] pb-2">
-                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 22</dt>
+                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 22 (8ج)</dt>
                     <dd className="font-extrabold tabular-nums text-[#083B2E]">
                       {data.pounds.p22.toLocaleString(info.intlLocale)} {info.symbol}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 24</dt>
+                    <dt className="font-semibold text-[#5E6B66]">جنيه عيار 24 (8ج)</dt>
                     <dd className="font-extrabold tabular-nums text-[#083B2E]">
                       {data.pounds.p24.toLocaleString(info.intlLocale)} {info.symbol}
                     </dd>
@@ -517,39 +645,20 @@ export default async function GoldCountryPage({ params }: PageProps) {
             countryName={info.name}
           />
 
-          {/* محتوى محلي موثوق (E-E-A-T) للسوق السعودي */}
-          {country === "saudi-arabia" && (
-            <section className="mt-6 rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6">
-              <h2 className="text-xl font-black text-[#083B2E]">
-                معلومات مهمة قبل شراء أو بيع الذهب في السعودية
-              </h2>
-              <div className="mt-3 grid gap-4 text-sm leading-7 text-[#5E6B66] sm:grid-cols-3">
-                <div>
-                  <h3 className="font-extrabold text-[#083B2E]">السعر موحّد في كل المدن</h3>
-                  <p className="mt-1 text-xs leading-6">
-                    سعر الذهب الخام واحد في الرياض وجدة والدمام ومكة والمدينة لارتباط
-                    الريال بالدولار (3.75 ر.س)، والاختلاف بين المحلات يكون في قيمة
-                    المصنعية فقط.
-                  </p>
+          {/* محتوى محلي موثوق (E-E-A-T) مخصص لكل دولة */}
+          <section className="mt-6 rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6">
+            <h2 className="text-xl font-black text-[#083B2E]">
+              {marketGuide.heading}
+            </h2>
+            <div className="mt-3 grid gap-4 text-sm leading-7 text-[#5E6B66] sm:grid-cols-3">
+              {marketGuide.cards.map((card) => (
+                <div key={card.title}>
+                  <h3 className="font-extrabold text-[#083B2E]">{card.title}</h3>
+                  <p className="mt-1 text-xs leading-6">{card.body}</p>
                 </div>
-                <div>
-                  <h3 className="font-extrabold text-[#083B2E]">ضريبة القيمة المضافة (ZATCA)</h3>
-                  <p className="mt-1 text-xs leading-6">
-                    تُعفى سبائك الذهب الاستثمارية عيار 24 (نقاء 99% فأكثر) من
-                    الضريبة بنسبة 0%، بينما تُطبّق ضريبة 15% على المشغولات الذهبية
-                    والمصنعية.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-extrabold text-[#083B2E]">فرق البيع والشراء</h3>
-                  <p className="mt-1 text-xs leading-6">
-                    عند بيع الذهب المستعمل يشتري المحل على أساس سعر الجرام الخام
-                    ناقصًا هامشًا بسيطًا بدون احتساب المصنعية التي دفعتها عند الشراء.
-                  </p>
-                </div>
-              </div>
-            </section>
-          )}
+              ))}
+            </div>
+          </section>
         </>
       )}
 

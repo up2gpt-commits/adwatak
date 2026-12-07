@@ -41,7 +41,6 @@ export interface GoldCountry {
   intlLocale: string;
   timezone: string;
   jewelryVatRate: number;
-  vatOnMakingOnly?: boolean;
   fixedFx?: number;
 }
 
@@ -65,8 +64,7 @@ export const GOLD_COUNTRIES: Record<GoldCountryKey, GoldCountry> = {
     ogLocale: "ar_EG",
     intlLocale: "ar-EG-u-nu-latn",
     timezone: "Africa/Cairo",
-    jewelryVatRate: 0.14,
-    vatOnMakingOnly: true,
+    jewelryVatRate: 0,
   },
   uae: {
     key: "uae",
@@ -144,19 +142,30 @@ function round(value: number, digits = 2): number {
 
 async function fetchJson<T>(
   url: string,
-  revalidate: number
+  revalidate: number,
+  attempts = 3
 ): Promise<T | null> {
-  try {
-    const response = await fetch(url, {
-      headers: { "user-agent": "Mozilla/5.0 (compatible; Adwatak/1.0)" },
-      next: { revalidate },
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (!response.ok) return null;
-    return (await response.json()) as T;
-  } catch {
-    return null;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { "user-agent": "Mozilla/5.0 (compatible; Adwatak/1.0)" },
+        next: { revalidate },
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (response.ok) {
+        return (await response.json()) as T;
+      }
+      // Retry transient upstream failures (rate limits / 5xx), but not a
+      // genuine 4xx answer.
+      if (response.status !== 429 && response.status < 500) return null;
+    } catch {
+      // Network timeout / transient failure: retry below.
+    }
+    if (attempt < attempts - 1) {
+      await new Promise((resolve) => setTimeout(resolve, 350 * (attempt + 1)));
+    }
   }
+  return null;
 }
 
 async function getUsdToEgp(): Promise<number | null> {
@@ -226,6 +235,8 @@ export interface GoldDailyData {
   };
   pounds: {
     p21: number;
+    half21: number;
+    quarter21: number;
     p22: number;
     p24: number;
     p21Usd: number;
@@ -300,7 +311,7 @@ export async function getGoldDaily(
       };
     })
     .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(-31); // نأخذ 31 يومًا لحساب نسبة التغير لليوم الـ 30 بدقة
+    .slice(-31); // 31 يومًا لحساب نسبة التغير لليوم الـ 30 بدقة
 
   const historyWithChange: GoldHistoryPoint[] = rawHistory.map((point, index) => {
     const prev = rawHistory[index - 1];
@@ -377,6 +388,8 @@ export async function getGoldDaily(
     },
     pounds: {
       p21: round(k21 * 8, 2),
+      half21: round(k21 * 4, 2),
+      quarter21: round(k21 * 2, 2),
       p22: round(k22 * 8, 2),
       p24: round(k24 * 8, 2),
       p21Usd: round(karat(usdGram24, 21) * 8, 2),
