@@ -400,9 +400,9 @@ export const nightly: ToolSeoCluster = {
     },
   },
 
-  "emi-calculator": {
+  "installment-calculator": {
     en: {
-      title: "EMI Calculator with Amortization Schedule",
+      title: "Installment & EMI Calculator with Schedule",
       description: "Enter a loan amount, rate and term to get the exact monthly EMI, total interest, and a full year-by-year amortization table you can read at a glance.",
       headings: [
         {

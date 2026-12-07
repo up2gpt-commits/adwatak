@@ -3,11 +3,6 @@
  "goal": "index every valuable page and clear all GSC issues",
  "batch_size": 5,
  "queue": [
-  "emi-calculator",
-  "encoder",
-  "encryption-tool",
-  "fidyah-kaffarah",
-  "food-calorie-analyzer",
   "gold-and-currency-prices",
   "gold-calculator",
   "grammar-checker",
@@ -19,7 +14,6 @@
   "image-to-pdf",
   "image-to-text",
   "inheritance-calculator",
-  "installment-calculator",
   "invoice-generator",
   "ip-lookup",
   "json-formatter",
@@ -96,7 +90,12 @@
   "compound-interest",
   "css-minifier",
   "currency-converter",
-  "date-duration"
+  "date-duration",
+  "installment-calculator",
+  "encoder",
+  "encryption-tool",
+  "fidyah-kaffarah",
+  "food-calorie-analyzer"
  ],
  "runs": [
   {
@@ -156,6 +155,24 @@
    "sitemap_bad": 0,
    "result": "ok",
    "note": "en deep sections + 3 FAQs each (car-installment 836→1282, color-converter 682→1101, compound-interest 833→1195, css-minifier 760→1134, date-duration 769→1154); SERP titles de-duplicated for color-converter/css-minifier/currency-converter/calorie-calculator; prewarm 349/349 ok"
+  },
+  {
+   "date": "2026-12-07",
+   "batch": [
+    "installment-calculator",
+    "encoder",
+    "encryption-tool",
+    "fidyah-kaffarah",
+    "food-calorie-analyzer"
+   ],
+   "deploy_version": "af99efe6-6698-489f-b5de-8464f13474d2",
+   "commit": "d05c63b",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 349,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections + 3 FAQs each (installment 895->1534, encoder 726->1328, encryption-tool 673->1203, fidyah 565->1222, food-cal 871->1442); emi-calculator dropped from queue: it 301s to installment-calculator, content re-keyed there; fixed EMI inline toolSchema+breadcrumb URL pointing at installment-calculator"
   }
  ],
  "known_gsc_issues": {
@@ -166,5 +183,8 @@
   "blocked_by_robots": 2,
   "alternate_canonical": 1,
   "redirect_error": 3
- }
+ },
+ "retired": [
+  "emi-calculator"
+ ]
 }
