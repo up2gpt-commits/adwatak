@@ -1696,6 +1696,22 @@ export const LEAGUES: LeagueDef[] = [
       fr: "Championnat de l'État du Minas Gerais (Mineiro)",
     },
   },
+  {
+    // 2026-12-07: 120 competitions. Found by probe_cups.py, not by the league sweep —
+    // it is a single-match competition: one real fixture in a 25-day window,
+    // Sol de América vs Club Olimpia on 2026-12-11 23:00Z, i.e. two Paraguayan
+    // Primera División clubs (par.1 is already polled). Same precedent as
+    // arg.supercopa: for a cup, judge the fixture, never the count.
+    // ⚠️ Renders nothing on ship day — D+4 is outside the 3-day tab strip. Expected.
+    slug: "par.1.supercopa",
+    name: {
+      ar: "كأس السوبر الباراغوياني",
+      en: "Paraguayan Supercopa",
+      tr: "Paraguay Süper Kupası",
+      id: "Piala Super Paraguay",
+      fr: "Supercoupe du Paraguay",
+    },
+  },
 
 ];
 
