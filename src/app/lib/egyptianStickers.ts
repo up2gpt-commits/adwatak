@@ -22,6 +22,16 @@ export type StickerCatalog = {
 };
 
 /**
+ * Display order: the fully Egyptian audio stickers first, then the silent
+ * ones. The sort is stable, so the catalog order is kept inside each group.
+ */
+export function sortStickersForDisplay(items: Sticker[]): Sticker[] {
+  return [...items].sort(
+    (a, b) => Number(Boolean(b.audio)) - Number(Boolean(a.audio))
+  );
+}
+
+/**
  * Server-side catalog loader. React cache() de-duplicates the request between
  * generateMetadata() and the page render. The page passes the result to the
  * client component so the first 60 stickers are present in the initial HTML.

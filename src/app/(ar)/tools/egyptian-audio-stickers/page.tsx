@@ -6,6 +6,7 @@ import StructuredData, {
 import Breadcrumb from "@/app/components/Breadcrumb";
 import {
   getEgyptianStickersCatalog,
+  sortStickersForDisplay,
   STICKERS_CDN,
 } from "@/app/lib/egyptianStickers";
 import Client from "./Client";
@@ -92,7 +93,9 @@ export default async function Page() {
   const silentCount = Math.max(0, total - withAudio);
   const baseUrl = (catalog?.base ?? STICKERS_CDN).replace(/\/+$/, "");
 
-  const topItems = (catalog?.items ?? []).slice(0, 20).map((item, idx) => ({
+  const topItems = sortStickersForDisplay(catalog?.items ?? [])
+    .slice(0, 20)
+    .map((item, idx) => ({
     "@type": "ListItem",
     position: idx + 1,
     item: {

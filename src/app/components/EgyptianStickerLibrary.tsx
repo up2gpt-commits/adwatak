@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Sticker, StickerCatalog } from "@/app/lib/egyptianStickers";
+import { sortStickersForDisplay } from "@/app/lib/egyptianStickers";
 
 const STICKERS_CDN = "https://adwatak.cloud/stickers-eg";
 
@@ -112,7 +113,10 @@ export default function EgyptianStickerLibrary({
     };
   }, []);
 
-  const items = catalog?.items ?? [];
+  const items = useMemo(
+    () => sortStickersForDisplay(catalog?.items ?? []),
+    [catalog]
+  );
   const baseUrl = (catalog?.base ?? STICKERS_CDN).replace(/\/+$/, "");
   const makerHref = isAr
     ? "/tools/whatsapp-audio-stickers"
