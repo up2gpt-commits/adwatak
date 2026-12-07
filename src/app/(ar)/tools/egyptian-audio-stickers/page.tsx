@@ -4,6 +4,7 @@ import StructuredData, {
   faqSchema,
 } from "@/app/components/StructuredData";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import WhatsAppStickerVignetteAd from "@/app/components/WhatsAppStickerVignetteAd";
 import {
   getEgyptianStickersCatalog,
   sortStickersForDisplay,
@@ -239,6 +240,7 @@ export default async function Page() {
         </div>
       </section>
 
+      <WhatsAppStickerVignetteAd />
     </div>
   );
 }
