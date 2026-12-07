@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "barcode-generator", "base64-encoder",
     "bio-generator", "bmi-calculator", "calorie-calculator", "car-installment",
     "color-converter", "compound-interest", "currency-converter", 
-    "encoder", "gold-calculator", "gold-and-currency-prices", "hash-generator", "hijri-converter",
+    "encoder", "gold-calculator", "hash-generator", "hijri-converter",
     "inheritance-calculator", "installment-calculator",
     "json-formatter", "loan-calculator", "mortgage-calculator",
     "name-generator", "number-to-words", "password-generator", "pdf-compressor",
@@ -64,7 +64,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "today-matches",
   ];
 
-  const enTools = arTools.filter(t => t !== "seo-content-generator" || true);
+  // English-only tools: the Arabic page is retired and 301s to /gold-price,
+  // but the English tool page is still live, so it keeps its sitemap entry.
+  const enOnlyTools = ["gold-and-currency-prices"];
+  const enTools = [...arTools, ...enOnlyTools];
 
   // ── Dynamic blog data (slug drives hreflang; date drives lastmod) ──
   const arPosts = getAllPosts();
@@ -150,7 +153,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const slug of tools) {
       const url = `${baseUrl}${prefix}/tools/${slug}`;
       // Self-referencing ar + en + x-default — must match the page's HTML exactly.
-      const alternates: Record<string, string> = { ar: `${baseUrl}/tools/${slug}` };
+      const alternates: Record<string, string> = {};
+      const enOnly = toolLocale === "en" && enOnlyTools.includes(slug);
+      if (!enOnly) alternates.ar = `${baseUrl}/tools/${slug}`;
       for (const l of locales) {
         if (l === "") continue;
         alternates[l] = `${baseUrl}/${l}/tools/${slug}`;

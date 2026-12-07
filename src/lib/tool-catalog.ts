@@ -1,5 +1,5 @@
 // Single source of truth for the tools hub (/tools, /en/tools).
-// Generated from the 92 tool directories + tool-metadata.ts + ToolGrid.tsx
+// Generated from the 92 tool catalog entries + tool-metadata.ts + ToolGrid.tsx
 // + the en/ar category pages. Do not hand-edit entries; regenerate instead.
 
 export type ToolCategoryKey =
@@ -14,6 +14,9 @@ export type ToolCategoryKey =
 export interface ToolCatalogEntry {
   slug: string;
   category: ToolCategoryKey;
+  /** Optional per-locale destination when the card no longer lives at /tools/<slug>. */
+  hrefAr?: string;
+  hrefEn?: string;
   ar: { title: string; desc: string; icon: string };
   en: { title: string; desc: string; icon: string };
 }
@@ -116,10 +119,11 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
   {
     "slug": "gold-and-currency-prices",
     "category": "calculators",
+    "hrefAr": "/gold-price",
     "ar": {
-      "title": "سعر الذهب والعملات اليوم",
-      "desc": "أسعار الذهب والعملات الحية لحظة بلحظة",
-      "icon": "📈"
+      "title": "أسعار الذهب اليوم",
+      "desc": "سعر الذهب في السعودية ومصر والإمارات مع الجداول والسبائك والنصاب",
+      "icon": "🥇"
     },
     "en": {
       "title": "Gold & Currency Prices Today",

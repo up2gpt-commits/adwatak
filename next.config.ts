@@ -81,6 +81,10 @@ const nextConfig: NextConfig = {
       { source: "/tools/hijri-date", destination: "/tools/hijri-converter", permanent: true },
       { source: "/en/tools/hijri-date", destination: "/en/tools/hijri-converter", permanent: true },
 
+      // The old live gold/currency tool is merged into the daily gold hub.
+      // Keep the URL equity with a single permanent hop; no 404.
+      { source: "/tools/gold-and-currency-prices", destination: "/gold-price", statusCode: 301 },
+
       { source: "/tools/islamic-finance", destination: "/category/islamic", permanent: true },
       { source: "/en/tools/islamic-finance", destination: "/en/category/islamic", permanent: true },
 

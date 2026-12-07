@@ -41,7 +41,7 @@ export default function ToolsHubPage() {
         "@type": "ListItem",
         position: i + 1,
         name: tool.ar.title,
-        url: `${baseUrl}/tools/${tool.slug}`,
+        url: tool.hrefAr ? `${baseUrl}${tool.hrefAr}` : `${baseUrl}/tools/${tool.slug}`,
       })),
     },
   };
@@ -88,7 +88,7 @@ export default function ToolsHubPage() {
             >
               {tools.map((tool) => (
                 <li key={tool.slug}>
-                  <a href={`/tools/${tool.slug}`} className="tool-card">
+                  <a href={tool.hrefAr ?? `/tools/${tool.slug}`} className="tool-card">
                     <div className="tool-card-inner">
                       <span className="tool-icon">{tool.ar.icon}</span>
                       <div>

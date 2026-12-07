@@ -15,7 +15,7 @@ export const TOOL_SEARCH_KEYWORDS: Record<string, string[]> = {
   "salary-calculator": ["salary", "راتب", "مرتب"],
   "compound-interest": ["compound", "فائدة", "استثمار"],
   "gold-calculator": ["gold", "ذهب"],
-  "gold-and-currency-prices": ["gold price", "سعر الذهب", "أسعار العملات", "سعر الدولار"],
+  "gold-and-currency-prices": ["gold price", "سعر الذهب", "أسعار الذهب اليوم", "سعر الذهب في السعودية", "سعر الذهب في مصر", "سعر الذهب في الإمارات", "السبائك", "نصاب الزكاة"],
   "car-installment": ["car", "سيارة", "تمويل"],
   "percentage-calculator": ["نسبة", "percent", "٪"],
   "date-duration": ["تاريخ", "مدة", "فرق", "days"],

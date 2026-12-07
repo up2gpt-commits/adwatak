@@ -31,7 +31,7 @@ const tools: GridTool[] = TOOL_CATALOG.map((tool) => ({
   title: tool.ar.title,
   desc: tool.ar.desc,
   icon: tool.ar.icon,
-  href: `/tools/${tool.slug}`,
+  href: tool.hrefAr ?? `/tools/${tool.slug}`,
   cat: tool.category,
   keywords: TOOL_SEARCH_KEYWORDS[tool.slug] ?? [],
 }));

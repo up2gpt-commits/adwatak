@@ -21,7 +21,10 @@ export function categoryTools(
       title: tool[locale].title,
       desc: tool[locale].desc,
       icon: tool[locale].icon,
-      href: locale === "ar" ? `/tools/${tool.slug}` : `/en/tools/${tool.slug}`,
+      href:
+        locale === "ar"
+          ? tool.hrefAr ?? `/tools/${tool.slug}`
+          : tool.hrefEn ?? `/en/tools/${tool.slug}`,
     }),
   );
 }

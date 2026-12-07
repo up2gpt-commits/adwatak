@@ -266,7 +266,7 @@ const RELATED: Record<Locale, Array<{ title: string; href: string; icon: string;
     { title: "محوّل المناطق الزمنية", href: "/tools/timezone-converter", icon: "🌐", desc: "حوّل موعد المباراة لمنطقتك" },
     { title: "الفترة بين تاريخين", href: "/tools/date-duration", icon: "📆", desc: "الفرق بين تاريخين باليوم" },
     { title: "ساعة الإيقاف والمؤقت", href: "/tools/stopwatch", icon: "⏱️", desc: "ساعة إيقاف ومؤقت بعدّادات" },
-    { title: "سعر الذهب والعملات اليوم", href: "/tools/gold-and-currency-prices", icon: "📈", desc: "أسعار حية محدّثة تلقائيًا" },
+    { title: "سعر الذهب اليوم", href: "/gold-price", icon: "🥇", desc: "سعر الذهب في السعودية ومصر والإمارات" },
     { title: "محوّل العملات", href: "/tools/currency-converter", icon: "💱", desc: "حوّل بين أي عملتين" },
     { title: "محوّل الوحدات", href: "/tools/unit-converter", icon: "📏", desc: "طول ووزن ومساحة وحرارة" },
   ],
