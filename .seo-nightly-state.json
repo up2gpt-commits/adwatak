@@ -3,19 +3,12 @@
  "goal": "index every valuable page and clear all GSC issues",
  "batch_size": 5,
  "queue": [
-  "gold-and-currency-prices",
-  "gold-calculator",
-  "grammar-checker",
-  "hash-generator",
-  "hijri-converter",
   "ideal-weight",
   "image-compressor",
-  "image-resizer",
   "image-to-pdf",
   "image-to-text",
   "inheritance-calculator",
   "invoice-generator",
-  "ip-lookup",
   "json-formatter",
   "keyword-research",
   "loan-calculator",
@@ -91,11 +84,16 @@
   "css-minifier",
   "currency-converter",
   "date-duration",
-  "installment-calculator",
   "encoder",
   "encryption-tool",
   "fidyah-kaffarah",
-  "food-calorie-analyzer"
+  "food-calorie-analyzer",
+  "gold-calculator",
+  "grammar-checker",
+  "hash-generator",
+  "image-resizer",
+  "installment-calculator",
+  "ip-lookup"
  ],
  "runs": [
   {
@@ -173,6 +171,31 @@
    "sitemap_bad": 0,
    "result": "ok",
    "note": "en deep sections + 3 FAQs each (installment 895->1534, encoder 726->1328, encryption-tool 673->1203, fidyah 565->1222, food-cal 871->1442); emi-calculator dropped from queue: it 301s to installment-calculator, content re-keyed there; fixed EMI inline toolSchema+breadcrumb URL pointing at installment-calculator"
+  },
+  {
+   "date": "2026-12-08",
+   "batch": [
+    "gold-calculator",
+    "grammar-checker",
+    "hash-generator",
+    "ip-lookup",
+    "image-resizer"
+   ],
+   "pulled_forward": [
+    "ip-lookup",
+    "image-resizer"
+   ],
+   "skipped_deep": [
+    "gold-and-currency-prices",
+    "hijri-converter"
+   ],
+   "deploy_version": "29ce4b9c-3f33-4e5a-ae0d-6429365b36b0",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 363,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections + 3 FAQs each: gold-calculator 660->1354, grammar-checker 819->1329, hash-generator 810->1334, ip-lookup 743->1257, image-resizer 757->1289. SERP titles fixed (all were 15-27 chars and got auto-padded with description fragments: 'Grammar Checker — finds grammar'); now 37-39 chars. gold-and-currency-prices (1319w) and hijri-converter (2116w) re-measured already deep, queued items not padded."
   }
  ],
  "known_gsc_issues": {
@@ -186,5 +209,17 @@
  },
  "retired": [
   "emi-calculator"
- ]
+ ],
+ "skipped_deep": {
+  "gold-and-currency-prices": {
+   "words": 1319,
+   "date": "2026-12-08",
+   "reason": "re-measured above 1200 words; padding would be filler"
+  },
+  "hijri-converter": {
+   "words": 2116,
+   "date": "2026-12-08",
+   "reason": "re-measured above 1200 words; padding would be filler"
+  }
+ }
 }

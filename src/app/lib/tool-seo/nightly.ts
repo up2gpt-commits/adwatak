@@ -590,4 +590,202 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+  "gold-calculator": {
+    en: {
+      title: "Gold Price, Zakat and Nisab Calculator",
+      description: "Gold calculator with live per-gram prices in USD, SAR and EGP, a zakat and nisab check, and a making-charge verdict on any dealer quote you enter.",
+      headings: [
+        {
+          h: "What a dealer deducts when you sell gold back",
+          p: [
+            "Buying and selling do not use the same number. When a shop sells you a piece it charges the metal value plus a making charge and tax; when it buys the piece back it pays the metal value minus a buy-back discount. The making charge is almost never recovered, which is why a piece bought and returned the same week loses money even if the gold price has not moved.",
+            "Before handing a piece over, ask two questions in the same sentence: what is the buy-back rate per gram for this karat today, and is the weight measured on a calibrated scale. Comparing the answer across two shops takes ten minutes and usually moves the offer more than any negotiation over the total.",
+            "Form matters as much as karat. Coins and plain bars recover nearly all of the metal value because there is no workmanship to write off, while an intricate bracelet loses the labour twice — once when it was made, once when it is melted. If the goal is savings rather than wearing, the metal should be bought in the form that is cheapest to exit.",
+          ],
+        },
+        {
+          h: "Reading the making-charge verdict without arguing about the total",
+          p: [
+            "The craftsmanship panel does not compare totals; it divides the difference between the dealer's price and the metal-plus-tax value by the weight, adjusts that per-gram figure for imported pieces and for small items, and then places it in a band. A per-gram figure at the low end means the shop is pricing the labour close to the market; the highest band means the same design is worth pricing somewhere else before you commit.",
+            "Use the bands as a negotiation position, not as a judgement about the shop. Rent, staff and design all differ between a mall counter and a workshop, and both can be honest. What the number protects you from is paying a high labour rate without noticing, because a big total hides it.",
+            "Two habits make the comparison fair. Price the same design, weight and karat in both shops, and ask for the making charge per gram rather than a lump sum — a lump sum is the number that quietly absorbs the negotiation.",
+          ],
+        },
+        {
+          h: "Choosing a karat: price, durability and what comes back on resale",
+          p: [
+            "Karat is purity out of twenty-four, so the metal value of a gram falls in a straight line: twenty-four is fine gold, twenty-two is 916 parts per thousand, twenty-one is 875, eighteen is 750. The same weight of eighteen-karat gold holds three quarters of the metal value of twenty-four, which is the whole reason it costs less.",
+            "Lower karat means more alloy, and more alloy means a harder piece. That is why stone settings and everyday rings are usually eighteen karat while investment coins are twenty-four: a fine-gold setting deforms under daily wear, and a hard alloy holds a claw tight for years.",
+            "On resale the trade-off reverses. A twenty-four-karat coin gives back almost the full metal value, an eighteen-karat ring gives back three quarters of it plus nothing for the design. If a piece is bought mainly to hold value, the higher karat wins; if it is bought to be worn daily for a decade, the lower karat is the cheaper decision over its life.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why is the dealer's price higher than weight multiplied by the spot price?",
+          answer: "Because the quote is metal value plus a making charge plus tax. The calculator separates the three, so you can see how much of the total is labour rather than gold — the part that is not recovered when you sell the piece back.",
+        },
+        {
+          question: "Does the calculator use a live price or a fixed one?",
+          answer: "It reads the live spot price and derives the per-gram price from the ounce price, then applies the karat fraction you choose. The figure moves with the market during the day, so recalculate if you are comparing quotes from different days.",
+        },
+        {
+          question: "Can I use the same formula for silver or for bullion coins?",
+          answer: "The karat fraction is a gold convention, so it does not apply to silver. For bullion coins, enter the coin's fine gold weight and choose twenty-four karat; the metal value then matches the coin rather than the total weight including any alloy.",
+        },
+      ],
+    },
+  },
+  "grammar-checker": {
+    en: {
+      title: "Grammar Checker for Essays and Emails",
+      description: "Grammar checker that finds spelling, grammar and punctuation mistakes, explains every fix, and scores readability for your essays, emails and short posts.",
+      headings: [
+        {
+          h: "Using the readability score without over-editing your text",
+          p: [
+            "The score from nought to one hundred summarises two things: how long your sentences are and how common your words are. The bands the tool reports are eighty to one hundred for very readable, sixty to seventy-nine for moderate, and below sixty for text that needs simplifying. None of those bands says your writing is wrong — they say how much effort a tired reader spends.",
+            "The failure mode is chasing a perfect score. Cutting every sentence to six words produces choppy prose that reads like a manual, and stripping technical terms to raise the number can remove the precision the text needed. A legal clause and a children's story should not be measured against the same target.",
+            "A more useful habit is comparing drafts. Paste version one, note the score, revise for clarity, paste version two: the direction of the change tells you whether your edits helped. That is a relative signal you can trust, unlike an absolute threshold.",
+          ],
+        },
+        {
+          h: "Where an AI grammar checker stops: Arabic and context",
+          p: [
+            "The most frequent Arabic errors the checker catches are mechanical: hamza forms (أ إ آ ا), a taa marbuta written as a haa, missing or doubled tanween, and words joined where a space belongs. These are worth accepting almost every time because the rule does not depend on meaning.",
+            "Register is where it needs supervision. A dialect form that is correct in Egyptian or Gulf speech can be flagged as an error because the model was trained mostly on modern standard Arabic. In a chat message the dialect is the point; in a formal letter the flag is useful. Treat suggestions in dialect text as advisory rather than as corrections.",
+            "Mixed Arabic and English text is the weakest case. Sentence boundaries shift around a script change, punctuation sits on the wrong side of a quotation, and the model can rewrite an Arabic clause using English word order. Check each language block on its own when the text matters, and read the explanation attached to every suggestion before accepting it — the tool explains why, and that explanation is what tells you whether the rule applies to your sentence.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Will it flag dialect words as grammar mistakes?",
+          answer: "Sometimes, yes. Suggestions in dialect text are advisory: the model is trained mainly on modern standard Arabic, so a correct Egyptian or Gulf form can be marked as an error. In formal writing accept the flag, in conversational writing read the explanation first.",
+        },
+        {
+          question: "Does the readability score work for Arabic the same way it does for English?",
+          answer: "It is computed from sentence length and word complexity, so the scale is comparable but the absolute number is not directly equivalent between the two languages. Use it to compare drafts of the same text rather than to hit a fixed target.",
+        },
+        {
+          question: "Can applying every suggestion change what I meant?",
+          answer: "Yes. Spelling and punctuation fixes are safe, but rewrites of a clause can shift emphasis or drop a qualification. Read the explanation attached to each suggestion and keep the version that preserves your meaning, not the one with the highest score.",
+        },
+      ],
+    },
+  },
+  "hash-generator": {
+    en: {
+      title: "Hash Generator — MD5, SHA-1 and SHA-256",
+      description: "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes for any text in your browser, with an explanation of when each algorithm is safe to use.",
+      headings: [
+        {
+          h: "Checking a downloaded file's checksum on Windows, macOS and Linux",
+          p: [
+            "This page hashes text, so the checksum you compute here is for a string, not for a file. Publishers usually publish a checksum for the installer itself, and that value has to be computed from the file's bytes with a tool on your own machine — one command per system.",
+            "On Linux the command is sha256sum followed by the file name; on macOS the same job is done by shasum -a 256, since sha256sum is not installed by default. On Windows, certutil -hashfile <file> SHA256 works in any command prompt, and in PowerShell Get-FileHash <file> -Algorithm SHA256 prints a table with the hash in the column on the right.",
+            "Compare the whole string, not the first few characters. Hex is case-insensitive, so a difference in case means nothing, but one different character means a different file — re-download from the vendor's own HTTPS page and never from a mirror that was not linked from it. A mismatch is not something to repair; it is a reason to discard the download.",
+          ],
+        },
+        {
+          h: "Why the same text can produce a different hash",
+          p: [
+            "A hash covers the exact bytes, so anything invisible counts. A trailing newline pasted along with the text, a non-breaking space copied from a web page, a smart quote where you typed a straight one, or the same letters saved as UTF-16 instead of UTF-8 all change the digest completely — there is no partial match in a cryptographic hash.",
+            "The most common case is line endings. Windows text files end lines with a carriage return plus a line feed, Unix files with a line feed alone, and a block copied out of a Word document often carries both plus a byte-order mark at the start. Two files that look identical on screen then hash differently, and neither tool is wrong.",
+            "Normalise before comparing: trim the ends, replace typographic quotes and dashes with plain characters, and make sure both sides are encoded the same way. This tool encodes input as UTF-8, which is what a modern web form, an API body and a JSON payload all use, so it is the right comparison for text you pasted from a browser or a terminal.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does the tool hash files or only text?",
+          answer: "Only text. For a downloaded file use the operating system's own command — sha256sum on Linux, shasum -a 256 on macOS, certutil -hashfile or Get-FileHash on Windows — because a file's hash has to be computed from its bytes, not from a copy pasted into a browser.",
+        },
+        {
+          question: "Why is my hash different from the one published on the download page?",
+          answer: "Three usual causes: the published value is for a different file version, an invisible character or line ending changed the pasted text, or you compared a different algorithm. Confirm the algorithm and its length first — 32 hex characters for MD5, 40 for SHA-1, 64 for SHA-256, 128 for SHA-512.",
+        },
+        {
+          question: "Should I still use MD5 if it is considered broken?",
+          answer: "For integrity checks against accidental corruption it still works. For anything an attacker could influence — signatures, certificates, password storage — use SHA-256 or better. Where a choice exists, MD5 and SHA-1 should be treated as legacy compatibility only.",
+        },
+      ],
+    },
+  },
+  "ip-lookup": {
+    en: {
+      title: "IP Address Lookup with ISP and Location",
+      description: "Look up any public IP address: country, city, ISP, organisation, AS number and coordinates. Understand what each field proves — and what it does not.",
+      headings: [
+        {
+          h: "What the AS number tells you that the city name does not",
+          p: [
+            "The autonomous system number identifies the network that actually carries the address: a broadband provider, a mobile carrier, a hosting company, a university. Two addresses that both geolocate to the same city can sit on completely unrelated networks, and only the AS number separates them. That is why support and fraud teams route on the AS number while marketing pages quote the city.",
+            "It also explains a result that looks wrong at first glance. If the AS belongs to a datacentre provider, the visitor is very likely on a VPN, a proxy, a corporate gateway or a crawler — ordinary home traffic almost never originates inside a hosting range. The country flag can be correct and the visitor can still be somewhere else entirely.",
+            "Mobile networks add a second layer. Carriers aggregate subscribers behind carrier-grade NAT, so one public address is shared by thousands of phones and the location attached to it is the regional gateway, not the handset. Treat a mobile AS number as 'somewhere in this region', never as an address.",
+          ],
+        },
+        {
+          h: "How far geo-IP accuracy goes, and where it stops being evidence",
+          p: [
+            "Country-level results are reliable, region is usually right, and city is a best guess centred on the provider's hub — often tens of kilometres from the device and sometimes in a neighbouring governorate. The latitude and longitude fields come from the same estimate, so they inherit the same error; a pin on a map is not a location.",
+            "No browser sensor is involved. The tool sends the address to a public database and reads back what the provider has registered for that block, which means the answer is only as current as the registry. Addresses reassigned recently can still carry the previous owner's details.",
+            "That defines the honest uses: localising currency and language, routing a support ticket to the right desk, spotting a login that is impossible for the account's usual network, or separating human traffic from a scraper. It does not identify a person, and it cannot stand in for subscriber records — those sit with the ISP and require a legal request. Blocking an entire city because of one abusive address is the mistake this limitation invites.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why does my own IP show a city I do not live in?",
+          answer: "Because the database maps the address block to the provider's regional hub rather than to the device. Home connections are pooled at a gateway, so the recorded city can be the nearest large town or the capital.",
+        },
+        {
+          question: "What is carrier-grade NAT, and why does it matter here?",
+          answer: "Mobile and some fibre carriers put many subscribers behind one public address to save address space. A lookup then describes the shared address and its gateway, not the individual phone, so one result can represent thousands of users.",
+        },
+        {
+          question: "Can a lookup find the exact street address behind an IP?",
+          answer: "No. The public databases stop at a city-level estimate derived from the network's registration. The subscriber details behind an address are held by the provider and are released only through a legal request.",
+        },
+      ],
+    },
+  },
+  "image-resizer": {
+    en: {
+      title: "Image Resizer for Web and Social Media",
+      description: "Resize images to exact pixel dimensions free in your browser: the sizes social platforms and link previews expect, without stretching the subject.",
+      headings: [
+        {
+          h: "Pixel sizes that fit the places an image is actually shown",
+          p: [
+            "Most platforms crop rather than scale, so the safe habit is to export at the size the slot expects. Link previews on Facebook, LinkedIn, WhatsApp and X read a 1200 by 630 image; an Instagram feed post is 1080 square, and the taller 1080 by 1350 for a four-by-five portrait; a YouTube thumbnail must be 1280 by 720; a post image on X works at 1600 by 900. Anything far larger is recompressed by the platform, which costs quality and gains nothing.",
+            "Screens that render at two device pixels per CSS pixel need double resolution to look sharp. A banner that occupies 960 CSS pixels should be exported at 1920 so it stays crisp on a phone or a retina laptop, and the file is still small if the content is simple.",
+            "A website hero is the one case where the answer depends on layout: 1920 wide covers most desktop containers at full width, and a second, smaller export for mobile saves bandwidth. Upload the size the page will display instead of letting the browser shrink a 6000-pixel photo on every visit.",
+          ],
+        },
+        {
+          h: "DPI is a print setting, not a property of the image",
+          p: [
+            "Changing an image from 72 to 300 DPI alters one number in the file's metadata and nothing else — the pixel count, and therefore the file size and the detail, stay exactly the same. What changes is the physical size the image would print at, because print size is pixels divided by DPI. A 1181 by 1772 pixel file prints at ten by fifteen centimetres at 300 DPI; set the same file to 72 DPI and it prints at roughly forty-two by sixty-two centimetres, with no extra detail.",
+            "That is why a print shop asking for 300 DPI is really asking for enough pixels at the size you want. If you need a twenty by thirty centimetre print at 300 DPI, you need about 2362 by 3543 pixels, and no metadata edit will invent them.",
+            "Downscaling is safe: pixels are discarded and the result is clean. Upscaling interpolates, so edges soften and text gains a halo — sharpening improves how it reads on screen but does not restore detail that was never captured. For the same reason, resize first and compress second: one resize followed by one compression keeps far more quality than compressing an oversized file and then shrinking it.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does changing the DPI setting make the file smaller?",
+          answer: "No. DPI is metadata that tells a printer how densely to lay the pixels out; the pixel dimensions, and therefore the file size, do not change. To reduce size, reduce the pixel dimensions or the compression quality.",
+        },
+        {
+          question: "Why does a photo look soft after I enlarge it?",
+          answer: "Enlarging invents pixels by interpolation, so edges and fine texture are averaged rather than recovered. Sharpening makes the result look crisper on screen but cannot restore detail the original never contained.",
+        },
+        {
+          question: "What size should I export for a website banner?",
+          answer: "Export at the CSS width the layout uses, doubled for high-density screens — for example 1920 pixels for a banner that spans 960 CSS pixels — and let the browser scale down rather than up.",
+        },
+      ],
+    },
+  },
 };
