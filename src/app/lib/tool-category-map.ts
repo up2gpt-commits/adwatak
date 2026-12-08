@@ -3,6 +3,7 @@ import type { ToolCategoryKey } from "@/lib/tool-catalog";
 /** Compact slug -> category map for UI chrome (breadcrumbs). */
 export const TOOL_CATEGORY: Record<string, ToolCategoryKey> = {
   "car-installment": "calculators",
+  "best-bank-egypt": "calculators",
   "compound-interest": "calculators",
   "date-duration": "calculators",
   "emi-calculator": "calculators",

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s — أدواتك",
   },
   description:
-    "أدوات مجانية أونلاين بالعربية: حاسبات مالية وزكاة وميراث، محولات PDF وصور ونصوص — 94 أداة بدون تسجيل.",
+    "أدوات مجانية أونلاين بالعربية: حاسبات مالية وزكاة وميراث، محولات PDF وصور ونصوص — 95 أداة بدون تسجيل.",
   alternates: {
     canonical: "https://adwatak.cloud",
     languages: {
@@ -39,7 +39,7 @@ export default function ArabicLayout({ children }: { children: React.ReactNode }
                 <span>أدواتك</span>
               </div>
               <p className="footer-desc">
-                منصة عربية مجانية تجمع 94 أداة في مكان واحد. حاسبات مالية، أدوات إسلامية، محولات، مولدات والمزيد — كلها تعمل في المتصفح بدون تسجيل.
+                منصة عربية مجانية تجمع 95 أداة في مكان واحد. حاسبات مالية، أدوات إسلامية، محولات، مولدات والمزيد — كلها تعمل في المتصفح بدون تسجيل.
               </p>
               <div className="footer-social">
                 <a href="https://www.facebook.com/people/Adwatak-Cloud-%D8%A7%D8%AF%D9%88%D8%A7%D8%AA%D9%83/61590469507527/" target="_blank" rel="noopener noreferrer" title="فيسبوك">

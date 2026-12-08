@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "أدواتك — Adwatak",
     short_name: "أدواتك",
-    description: "94 أداة عربية مجانية — حاسبات مالية، أدوات إسلامية، محولات، مولدات",
+    description: "95 أداة عربية مجانية — حاسبات مالية، أدوات إسلامية، محولات، مولدات",
     start_url: "/",
     display: "standalone",
     background_color: "#F8F4EC",

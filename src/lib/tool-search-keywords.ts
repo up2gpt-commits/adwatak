@@ -106,6 +106,7 @@ export const TOOL_SEARCH_KEYWORDS: Record<string, string[]> = {
   "stopwatch": ["stopwatch", "ساعة", "stop", "مؤقت"],
   "mosquito-repellent": ["ناموس", "بعوض", "طارد", "mosquito", "ذباب", "حشرات"],
   "audio-extractor": ["استخراج الصوت", "فصل الصوت", "تحويل الفيديو", "mp3", "wav", "صوت", "audio", "فيديو"],
+  "best-bank-egypt": ["بنك", "بنوك مصر", "فتح حساب", "أفضل بنك", "فريلانس", "دولار", "paypal", "bank", "egypt"],
   "silence-remover": ["صمت", "silence", "ازالة الصمت", "بودكاست", "podcast", "مونتاج", "قص الصوت"],
   "video-silence-remover": ["صمت", "silence", "فيديو", "video", "ازالة الصمت", "مونتاج", "قص الفيديو", "podcast"],
   "today-matches": ["مباريات اليوم", "مباريات", "بث مباشر", "نتائج مباشرة", "دوري أبطال أوروبا"],

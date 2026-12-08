@@ -73,7 +73,7 @@ export default function FAQSection({ faqs, lang, slug }: FAQSectionProps) {
                 type="button"
                 aria-expanded={open === i}
                 onClick={() => setOpen(open === i ? null : i)}
-                className={`w-full text-right p-3.5 border-none font-semibold text-base text-gray-700 cursor-pointer flex justify-between items-center font-inherit ${
+                className={`w-full text-start p-3.5 border-none font-semibold text-base text-gray-700 cursor-pointer flex justify-between items-center font-inherit ${
                   open === i ? "bg-blue-50" : "bg-gray-50"
                 }`}
               >

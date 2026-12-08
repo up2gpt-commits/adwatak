@@ -1,5 +1,5 @@
 // Single source of truth for the tools hub (/tools, /en/tools).
-// Generated from the 94 tool catalog entries + tool-metadata.ts + ToolGrid.tsx
+// Generated from the 95 tool catalog entries + tool-metadata.ts + ToolGrid.tsx
 // + the en/ar category pages. Do not hand-edit entries; regenerate instead.
 
 export type ToolCategoryKey =
@@ -185,6 +185,20 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
     "en": {
       "title": "EMI Calculator",
       "desc": "Calculate the fixed monthly installment for any loan with a clear repayment schedule",
+      "icon": "🏦"
+    }
+  },
+  {
+    "slug": "best-bank-egypt",
+    "category": "calculators",
+    "ar": {
+      "title": "أي بنك يناسبك في مصر؟",
+      "desc": "أداة ترشيح ومقارنة البنوك المصرية حسب احتياجك",
+      "icon": "🏦"
+    },
+    "en": {
+      "title": "Best Bank in Egypt",
+      "desc": "Compare Egyptian banks and get your top 3 matches based on your needs",
       "icon": "🏦"
     }
   },

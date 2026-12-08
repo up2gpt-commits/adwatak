@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "bio-generator", "bmi-calculator", "calorie-calculator", "car-installment",
     "color-converter", "compound-interest", "currency-converter", 
     "encoder", "gold-calculator", "hash-generator", "hijri-converter",
-    "inheritance-calculator", "installment-calculator", "emi-calculator",
+    "inheritance-calculator", "installment-calculator", "emi-calculator", "best-bank-egypt",
     "json-formatter", "loan-calculator", "mortgage-calculator",
     "name-generator", "number-to-words", "password-generator", "pdf-compressor",
     "pdf-merger", "pdf-splitter", "pdf-to-word", "prayer-times", "profit-margin",
