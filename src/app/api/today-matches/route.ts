@@ -173,8 +173,19 @@ function normalise(raw: EspnEvent, leagueSlug: string): MatchRow | null {
   }
 
   const stateRaw = raw.status?.type?.state;
-  const state: MatchRow["state"] =
-    stateRaw === "in" ? "in" : stateRaw === "post" ? "post" : "pre";
+  const statusDetail = raw.status?.type?.description ?? "";
+  // A postponed / cancelled / suspended fixture can still be published with state "post"
+  // (seen on afc.asian.cup: its 2027 group fixtures are provisional and carry the
+  // description "Postponed"). Without this guard such a row renders as a finished 0-0
+  // result — fabricated data. Treat it as not-started instead: no score, no "finished".
+  const isVoidFixture = /postponed|cancel|suspend|abandon/i.test(statusDetail);
+  const state: MatchRow["state"] = isVoidFixture
+    ? "pre"
+    : stateRaw === "in"
+      ? "in"
+      : stateRaw === "post"
+        ? "post"
+        : "pre";
 
   // ESPN publishes broadcasts under `broadcasts` (names[]) and/or `geoBroadcasts`.
   const bcNames = comp.broadcasts?.flatMap((b) => b.names ?? []).filter(Boolean) ?? [];
@@ -186,7 +197,7 @@ function normalise(raw: EspnEvent, leagueSlug: string): MatchRow | null {
     leagueSlug,
     kickoff: raw.date,
     state,
-    statusDetail: raw.status?.type?.description ?? "",
+    statusDetail,
     clock: comp.status?.displayClock ?? null,
     home: {
       name: home.team.displayName,

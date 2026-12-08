@@ -1712,6 +1712,29 @@ export const LEAGUES: LeagueDef[] = [
       fr: "Supercoupe du Paraguay",
     },
   },
+  {
+    // 2026-12-08: 121 competitions. Found by probe_idle.py 31 (the wide-window probe):
+    // `afc.asian.cup` is the AFC Asian Cup itself — the tool polled the AFC Champions
+    // League, the AFC Cup, the SAFF Championship and the AFC World Cup qualifiers, but not
+    // Asia's flagship national-team tournament. Group stage starts 2027-01-07 in Saudi
+    // Arabia; four fixtures sit in the 31-day window (Saudi Arabia vs Palestine, Bahrain vs
+    // North Korea, Kuwait vs Oman, Uzbekistan vs Jordan) — six Arab national teams, i.e. the
+    // highest-value axis for this audience. Same class of find as `fifa.world.u17` (11-08)
+    // and `eng.fa` (11-07): the 3-day sweep cannot see a round that starts a month out.
+    // ⚠️ ESPN ships these as provisional group fixtures whose status description is
+    // "Postponed" until the draw is final — the route now treats Postponed/Cancelled/
+    // Suspended as not-started so a placeholder can never render as a finished 0-0 result.
+    // ⚠️ Renders nothing on ship day — D+30 is far outside the 3-day tab strip. Expected.
+    slug: "afc.asian.cup",
+    featured: true,
+    name: {
+      ar: "كأس آسيا",
+      en: "AFC Asian Cup",
+      tr: "AFC Asya Kupası",
+      id: "Piala Asia AFC",
+      fr: "Coupe d'Asie AFC",
+    },
+  },
 
 ];
 
