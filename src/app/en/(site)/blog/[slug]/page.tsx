@@ -22,7 +22,7 @@ export async function generateMetadata({
   if (!post) return { title: "Post Not Found" };
   const baseUrl = "https://adwatak.cloud";
   return {
-    title: { absolute: fitSerpTitle(post.title, "Adwatak") },
+    title: { absolute: post.seoTitle ?? fitSerpTitle(post.title, "Adwatak") },
     description: fitMetaDescription(post.excerpt),
     alternates: { canonical: `${baseUrl}/en/blog/${slug}`, languages: blogAlternates(slug) },
     openGraph: {

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         ? `${baseUrl}/images/blog/youtube-thumbnail-downloader-guide/ar.jpg`
         : `${baseUrl}/og-ar.png`;
   return {
-    title: { absolute: fitSerpTitle(post.title, "أدواتك") },
+    title: { absolute: post.seoTitle ?? fitSerpTitle(post.title, "أدواتك") },
     description: fitMetaDescription(post.excerpt),
     alternates: { canonical: `${baseUrl}/blog/${slug}`, languages: blogAlternates(slug) },
     openGraph: {

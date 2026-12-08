@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import BestBankEgyptClient from "@/app/components/BestBankEgyptClient";
 import BestBankStaticTable from "@/app/components/BestBankStaticTable";
@@ -175,6 +176,16 @@ export default function BestBankEgyptPage() {
             أونلاين. الأرقام استرشادية وقد تتغير حسب شريحة الرصيد والفرع.
           </p>
           <BestBankStaticTable lang="ar" />
+          <p className="rounded-2xl border border-[#E3D8C0] bg-[#FBF7EE] p-4 text-sm leading-8">
+            قبل زيارة الفرع، راجع{" "}
+            <Link
+              href="/blog/bank-account-documents-egypt-2026"
+              className="font-bold text-[#0C5A46] underline decoration-[#C89B3C] underline-offset-4 hover:text-[#083B2E]"
+            >
+              دليل الأوراق المطلوبة لفتح حساب بنكي في مصر 2026
+            </Link>{" "}
+            لتعرف المستندات المطلوبة لكل فئة وخطوات تجنب تجميد الحساب.
+          </p>
         </section>
 
         <section className="space-y-3">

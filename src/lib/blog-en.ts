@@ -7,6 +7,8 @@ export interface BlogPost {
   category: string;
   readTime: string;
   keywords: string[];
+  /** Optional SERP title when the article H1 is intentionally longer. */
+  seoTitle?: string;
   draft?: boolean;
 }
 
@@ -19,6 +21,120 @@ export function getEnPostBySlug(slug: string): BlogPost | undefined {
 }
 
 const enBlogPosts: BlogPost[] = [
+  {
+    slug: "bank-account-documents-egypt-2026",
+    title:
+      "Documents Required to Open a Bank Account in Egypt (2026 Paperwork Checklist)",
+    seoTitle:
+      "Documents Required to Open a Bank Account in Egypt (2026)",
+    excerpt:
+      "Opening a bank account in Egypt in 2026? Here is the exact paperwork checklist for citizens, students, freelancers, and expats—plus 5 KYC pitfalls to avoid.",
+    date: "2026-12-08",
+    category: "Finance",
+    readTime: "6 min read",
+    keywords: [
+      "documents required to open a bank account in Egypt 2026",
+      "open bank account in Egypt without proof of income",
+      "how to open a bank account in Egypt as a foreigner",
+      "freelancer bank account Egypt requirements",
+      "CBE financial inclusion account Egypt",
+      "Egypt banking KYC limits",
+    ],
+    content: `
+<p>Walking into an Egyptian bank branch without the exact paperwork is the fastest way to waste an entire morning. While the Central Bank of Egypt (CBE) has dramatically simplified onboarding through digital apps and Financial Inclusion rules, requirements still vary sharply depending on whether you are a student, a salaried employee, a freelancer billing international clients, or an expat living in Egypt.</p>
+<p>Instead of guessing what a branch officer will ask for, use this updated 2026 checklist to prepare your documents once—and avoid the hidden KYC rules that catch new account holders off guard.</p>
+
+<div style="background:#FBF7EE;border:1px solid #E3DAC8;border-radius:16px;padding:18px 20px;margin:22px 0;">
+  <p style="margin:0 0 8px;font-weight:800;color:#083B2E;">Still deciding which bank fits your goals before preparing your paperwork?</p>
+  <p style="margin:0 0 12px;color:#4B5563;line-height:1.9;">Use our interactive Egypt Bank Finder to get your top 3 matched banks in 30 seconds.</p>
+  <p style="margin:0;"><a href="/en/tools/best-bank-egypt" style="display:inline-block;background:#0C5A46;color:#fff;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;">Find my top 3 banks</a></p>
+</div>
+
+<h2>1. ID-Only Accounts (Students, Youth 15+, & No Proof of Income)</h2>
+<p>Under the CBE Financial Inclusion framework, Egyptian nationals aged 15 and older can open an entry-level bank account without a salary letter or employer stamp.</p>
+
+<h3>What to bring:</h3>
+<ul>
+  <li>A valid Egyptian National ID (original + copy).</li>
+  <li>An active Egyptian mobile number registered under your own name (required for OTPs, mobile banking, and linking to InstaPay).</li>
+  <li>Opening deposit (many digital and inclusion accounts require 0 EGP minimum balance).</li>
+  <li>For minors under 15: a computerized birth certificate plus the legal guardian's valid National ID.</li>
+</ul>
+
+<h3>The catch to watch for:</h3>
+<p>ID-only accounts come with strict CBE transaction ceilings—typically EGP 90,000 per day in outgoing debits, EGP 300,000 per month, and a total balance cap of EGP 1,000,000. Crossing any of these thresholds automatically pauses the account until you visit a branch to complete full KYC verification with proof of income.</p>
+
+<h2>2. Standard Accounts for Salaried Employees (Full Limits)</h2>
+<p>If you need uncapped transfers, checkbooks, or plan to apply for a credit card or personal loan later, skip the simplified tier and open a standard account from day one.</p>
+
+<h3>Standard employee checklist:</h3>
+<ul>
+  <li>Valid National ID or passport.</li>
+  <li>Recent HR letter (stamped and dated within the last 30–90 days) stating your job title, hire date, and gross salary—or recent official payslips.</li>
+  <li>Salary transfer undertaking letter (only if your employer is routing payroll directly to the bank).</li>
+  <li>Proof of current residence (a recent electricity, gas, or water bill under 3 months old) if your actual home address differs from your National ID.</li>
+</ul>
+
+<h2>3. Freelancers & Remote Workers (EGP and USD Accounts)</h2>
+<p>Remote workers and freelancers in Egypt often get tripped up by bank compliance teams asking for “source of funds.” Preparing the right folder upfront saves weeks of back-and-forth.</p>
+
+<h3>For EGP freelance accounts:</h3>
+<ul>
+  <li>You can start with a Financial Inclusion or self-employed current account using only your National ID, provided your monthly volume stays within CBE caps.</li>
+  <li>To unlock higher limits, bring supporting evidence of your freelance activity: signed client contracts, platform payout statements (Upwork, Fiverr, etc.), or a tax card if you have registered your sole proprietorship.</li>
+</ul>
+
+<h3>For USD accounts and international wires:</h3>
+<ul>
+  <li>Valid National ID and the bank's minimum USD opening deposit (ranging from USD 50 at select state-owned banks to higher tiers at private banks).</li>
+  <li><strong>Important compliance tip:</strong> Receiving SWIFT/IBAN wire transfers into a USD savings or current account is straightforward, but issuing a USD debit card (especially for PayPal withdrawals) almost always requires documented proof of income.</li>
+</ul>
+
+<h2>4. Expats & Foreign Residents Opening a Bank Account in Egypt</h2>
+<p>Foreign nationals living, studying, or working in Egypt cannot use citizen-only Financial Inclusion tiers, so standard KYC rules apply:</p>
+<ul>
+  <li>Valid passport with a valid Egyptian residency stamp/card (most banks require at least 6 months of remaining residency; tourist visas are generally not accepted).</li>
+  <li>Proof of local address: a notarized or registered lease agreement, or a recent utility bill tied to your residence.</li>
+  <li>Proof of income: an employment contract/HR letter from an Egypt-based company, work permit, or (for students) an official university enrollment letter.</li>
+  <li>Minimum initial deposit, which varies by currency (EGP, USD, or EUR) and account tier.</li>
+</ul>
+
+<h2>5 Costly Banking Mistakes to Avoid in Egypt</h2>
+<p>Even with complete paperwork, new customers routinely lose money or face temporary account freezes due to five avoidable mistakes:</p>
+<ol>
+  <li><strong>Ignoring KYC caps on simplified accounts:</strong> Moving a single large transfer above your daily or monthly limit can lock your account until you submit income proof in person.</li>
+  <li><strong>Using branch tellers on digital-first accounts:</strong> Several low-fee accounts charge steep counter fees for cash deposits or withdrawals inside branches; always use ATMs and mobile banking instead.</li>
+  <li><strong>Leaving an account dormant:</strong> Zero activity for 1 year (current accounts) or 2 years (savings accounts) flags the account as dormant under CBE rules, requiring formal reactivation.</li>
+  <li><strong>Paying for paper statements by default:</strong> Ask the representative to switch you to e-statements during onboarding to eliminate recurring quarterly statement fees.</li>
+  <li><strong>Using an unregistered SIM card:</strong> Your bank-registered phone number must match the SIM registered to your National ID if you want smooth access to InstaPay and 3D-Secure codes.</li>
+</ol>
+
+<h2>How to Skip the Branch Queue in 2026</h2>
+<p>Before visiting a branch, check whether your target bank offers either:</p>
+<ul>
+  <li><strong>Fully digital onboarding:</strong> Sign up inside the mobile app, scan your ID, and schedule a quick courier/representative visit to sign and receive your debit card.</li>
+  <li><strong>Online pre-application:</strong> Submit your details through the bank's web portal and book a branch slot so you only walk in to sign and collect your account number.</li>
+</ul>
+
+<div style="background:#FBF7EE;border:1px solid #E3DAC8;border-radius:16px;padding:18px 20px;margin:22px 0;">
+  <p style="margin:0 0 8px;font-weight:800;color:#083B2E;">Ready to pick the right bank for your profile?</p>
+  <p style="margin:0 0 12px;color:#4B5563;line-height:1.9;">Compare Egypt's top youth, freelance, low-fee, and high-yield accounts instantly with the Adwatak Egypt Bank Finder.</p>
+  <p style="margin:0;"><a href="/en/tools/best-bank-egypt" style="display:inline-block;background:#0C5A46;color:#fff;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;">Compare Egyptian banks</a></p>
+</div>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Can I open a bank account in Egypt without proof of income?</h3>
+<p>Yes. Egyptian citizens aged 15+ can open a Financial Inclusion account with a valid National ID only, subject to CBE daily, monthly, and maximum balance limits.</p>
+<h3>Can foreigners open a bank account in Egypt on a tourist visa?</h3>
+<p>In almost all cases, no. Egyptian banks typically require a valid residency permit (often 6+ months), a passport, proof of local address, and proof of income or enrollment.</p>
+<h3>Why do Egyptian banks freeze accounts unexpectedly?</h3>
+<p>The top reasons are breaching simplified KYC transaction limits, failing to update an expired National ID or residency permit, or receiving large undocumented cross-border wires.</p>
+
+<div style="background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.9;margin-top:24px;">
+<strong>Disclaimer:</strong> Banking documentation, KYC thresholds, and fee policies in Egypt are subject to periodic updates by individual banks and the Central Bank of Egypt (CBE). Always confirm exact branch requirements with your chosen bank before applying.
+</div>
+`,
+  },
   {
     slug: "whatsapp-audio-stickers-2026",
     title: "WhatsApp Audio Stickers in 2026: How to Enable and Use Them (Android & iPhone)",
