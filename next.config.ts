@@ -3,11 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      // ── Retired locale (phase 1): Indonesian → English ──────────────
+      // ── Retired locale: Indonesian → English ────────────────────────
       // /id/** keeps its indexed signal via a permanent 301 instead of a 404.
-      // The src/app/id tree stays in place as a rollback safety net; these
-      // rules must come FIRST so no /id chain (e.g. /id/tool/x → /id/tools/x)
-      // fires ahead of them.
+      // The /id route tree is removed from the build; these rules must come
+      // FIRST so no /id chain (e.g. /id/tool/x → /id/tools/x) fires ahead.
       { source: "/id", destination: "/en", statusCode: 301 },
       { source: "/id/tool/:slug*", destination: "/en/tools/:slug*", statusCode: 301 },
       { source: "/id/tools/hijri-date", destination: "/en/tools/hijri-converter", statusCode: 301 },
@@ -29,9 +28,9 @@ const nextConfig: NextConfig = {
       // Everything else under /id maps 1:1 onto its English twin.
       { source: "/id/:path*", destination: "/en/:path*", statusCode: 301 },
 
-      // ── Retired locales (phase 2): Turkish + French → English ────────
-      // Same contract as /id: permanent 301, one hop, no 404. The tr/fr
-      // source trees stay in place for the rollback window.
+      // ── Retired locales: Turkish + French → English ─────────────────
+      // Same contract as /id: permanent 301, one hop, no 404. The /tr and
+      // /fr route trees are removed from the build.
       { source: "/tr", destination: "/en", statusCode: 301 },
       { source: "/fr", destination: "/en", statusCode: 301 },
       { source: "/tr/tool/:slug*", destination: "/en/tools/:slug*", statusCode: 301 },

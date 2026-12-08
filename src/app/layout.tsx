@@ -33,8 +33,8 @@ function resolveLocale(
 }
 
 // Root metadata — only applies to pages that don't override it.
-// NOTE: intentionally a plain-string title with NO `template`. Each locale layout
-// (ar/en/tr/id/fr) owns its own `template`, so the brand suffix is applied exactly
+// NOTE: intentionally a plain-string title with NO `template`. Each active locale layout
+// (ar/en) owns its own `template`, so the brand suffix is applied exactly
 // once. Adding a template here leaked the Arabic "— أدواتك" suffix onto every
 // non-Arabic locale AND double-suffixed Arabic pages.
 export const metadata: Metadata = {
