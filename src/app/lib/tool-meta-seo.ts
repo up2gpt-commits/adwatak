@@ -1,5 +1,6 @@
 import { TOOLS_META } from "./tool-metadata";
 import { getToolSeoDescription, getToolSeoTitle } from "./tool-seo";
+import { isToolNoindex } from "@/lib/tool-indexing";
 
 /** Strip tags/entities and collapse whitespace. */
 function plain(text: string): string {
@@ -106,6 +107,15 @@ export function generateToolMetadata(slug: string, lang: "ar" | "en" | "tr" | "i
   return {
     title,
     description: clipWords(metaDesc, 158, true),
+    ...(isToolNoindex(slug)
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+            googleBot: { index: false, follow: true },
+          },
+        }
+      : {}),
     alternates: {
       canonical,
       languages: {

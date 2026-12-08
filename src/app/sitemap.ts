@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { getAllEnPosts } from "@/lib/blog-en";
+import { isToolNoindex } from "@/lib/tool-indexing";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://adwatak.cloud";
@@ -23,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/category/daily",
   ];
 
-  const arTools = [
+  const arTools = ([
     "age-calculator", "ai-content-detector", "arabic-lorem", "audio-extractor", "background-remover",
     "barcode-generator", "base64-encoder",
     "bio-generator", "bmi-calculator", "calorie-calculator", "car-installment",
@@ -62,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "signature-maker",
     "timezone-converter",
     "today-matches",
-  ];
+  ]).filter((slug) => !isToolNoindex(slug));
 
   // English-only tools: the Arabic page is retired and 301s to /gold-price,
   // but the English tool page is still live, so it keeps its sitemap entry.
