@@ -374,6 +374,9 @@ export default async function GoldCountryPage({ params }: PageProps) {
                   {data.current.k21.toLocaleString(info.intlLocale)}{" "}
                   <span className="text-lg font-bold text-[#E9CB84]">{info.symbol}</span>
                 </p>
+                <p className="mt-0.5 text-[10px] font-semibold text-white/55">
+                  سعر خام قبل المصنعية والضريبة وهامش التاجر
+                </p>
                 <p
                   className={`mt-2 text-sm font-bold ${
                     data.changePercent >= 0 ? "text-emerald-300" : "text-rose-300"
@@ -407,9 +410,13 @@ export default async function GoldCountryPage({ params }: PageProps) {
                 <p className="text-white/70">
                   سعر الصرف: 1$ = {data.fxRate} {info.symbol}
                 </p>
+                <p className="mt-1 text-[11px] leading-5 text-[#E9CB84]">
+                  السعر = الأونصة العالمية × سعر الصرف × نقاء العيار، قبل
+                  المصنعية والضريبة.
+                </p>
                 {country === "egypt" && (
-                  <p className="mt-1 text-[11px] text-[#E9CB84]">
-                    المرجع: السعر العالمي × سعر الصرف (قد يختلف عن تسعير الصاغة)
+                  <p className="mt-1 text-[11px] leading-5 text-[#E9CB84]">
+                    قد يختلف سعر الصاغة بسبب سعر الصرف المحلي والمصنعية والدمغة.
                   </p>
                 )}
               </div>
@@ -463,6 +470,56 @@ export default async function GoldCountryPage({ params }: PageProps) {
               </>
             )}
             . الأسعار تمثل قيمة المعدن الخام قبل المصنعية والضريبة.
+          </section>
+
+          {/* توضيح الفرق بين سعر الخام وسعر السوق المحلي */}
+          <section className="mt-5 rounded-2xl border border-[#E3D8C0] bg-white p-5 sm:p-6">
+            <h2 className="text-xl font-black text-[#083B2E]">
+              لماذا يختلف سعر الموقع عن سعر السوق المحلي؟
+            </h2>
+            <p className="mt-2 text-sm leading-8 text-[#5E6B66]">
+              السعر المعروض هنا هو سعر الذهب الخام محسوبًا من سعر الأونصة
+              العالمي وسعر الصرف ونقاء العيار، وليس سعر البيع النهائي في محلات
+              الصاغة. الفرق مع السوق المحلي طبيعي ويرجع إلى:
+            </p>
+            <ul className="mt-3 list-disc space-y-2 pe-6 text-sm leading-7 text-[#3A3129]">
+              <li>
+                <strong>المصنعية:</strong> أجرة الصاغة على التشكيل والتصنيع
+                تُضاف لكل جرام أو لكل قطعة، وتختلف حسب التصميم والعلامة التجارية.
+              </li>
+              <li>
+                <strong>الضريبة والدمغة:</strong>{" "}
+                {info.jewelryVatRate > 0
+                  ? `تضاف ضريبة قيمة مضافة ${Math.round(info.jewelryVatRate * 100)}% على المشغولات في ${info.name}، بينما تُعفى السبائك الاستثمارية عيار 24 غالبًا.`
+                  : "في مصر تختلف المعاملة الضريبية حسب نوع القطعة، وتُضاف الدمغة والمصنعية إلى سعر الجرام."}
+              </li>
+              <li>
+                <strong>هامش التاجر وفرق البيع والشراء:</strong> سعر الشراء من
+                المحل أقل عادة من سعر البيع، كما يضيف التاجر هامش ربح ورسوم
+                تشغيل.
+              </li>
+              <li>
+                <strong>سعر الصرف:</strong>{" "}
+                {country === "egypt"
+                  ? "قد يختلف سعر الصرف المستخدم في السوق المحلي عن السعر المرجعي المستخدم في الحساب، وهو أحد أسباب الفرق في مصر."
+                  : "سعر الصرف في السعودية والإمارات شبه ثابت، لذلك يكون الفرق عادةً في المصنعية والضريبة وهامش التاجر."}
+              </li>
+              <li>
+                <strong>توقيت التحديث:</strong> يتحدث سعر الأونصة تلقائيًا كل
+                15 دقيقة تقريبًا، وقد يتغير سعر المحل خلال اليوم قبل أو بعد هذا
+                التحديث.
+              </li>
+            </ul>
+            <p className="mt-3 text-xs leading-6 text-[#5E6B66]">
+              لحساب سعر تقريبي للمشغولات، استخدم{" "}
+              <a
+                href="#quick-calc-heading"
+                className="font-bold text-[#0C5A46] underline underline-offset-4"
+              >
+                الحاسبة المدمجة
+              </a>{" "}
+              وأدخل المصنعية والضريبة المناسبة لنوع القطعة.
+            </p>
           </section>
 
           {/* جدول العيارات الكامل (بالعملة المحلية والدولار) */}
