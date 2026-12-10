@@ -372,7 +372,9 @@ export default async function GoldCountryPage({ params }: PageProps) {
 
       <header className="mb-6 text-center">
         <p className="text-[11px] font-black tracking-[0.14em] text-[#8A5A12]">
-          سعر الذهب المباشر · {info.name}
+          {country === "egypt"
+            ? "سعر الذهب · تقدير السوق المصري"
+            : `سعر الذهب المباشر · ${info.name}`}
         </p>
         <h1 className="mx-auto mt-2 max-w-3xl text-3xl font-black leading-[1.35] text-[#083B2E] sm:text-4xl">
           سعر الذهب اليوم في {info.name}
