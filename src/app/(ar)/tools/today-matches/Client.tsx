@@ -50,8 +50,12 @@ interface ApiPayload {
  * Shards requested per refresh. The API splits 121 competitions × 3 UTC dates
  * (363 upstream calls) into slices small enough to fit Cloudflare Workers'
  * subrequest cap; the components below merge them back into one feed.
+ * 363 jobs ÷ 45-per-invocation ceiling = 9 slices, so ask for 9 up front —
+ * at 8 the route silently raises the count and the browser has to make a
+ * second round-trip for the remainder. Raise this whenever the catalogue
+ * crosses another 45-job boundary (405 → 10).
  */
-const SHARDS = 8;
+const SHARDS = 9;
 
 interface Dict {
   h1: string;
