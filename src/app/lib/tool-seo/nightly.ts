@@ -788,4 +788,384 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+  "signature-maker": {
+    en: {
+      "title": "Signature Maker — Draw, Type and Save as PNG",
+      "description": "Create a signature by drawing with a mouse or finger, or by typing in a script font, then download it as a transparent PNG for forms and PDFs in seconds.",
+      "headings": [
+        {
+          "h": "Turning a signature from paper into a clean transparent file",
+          "p": [
+            "A signature that already exists on paper can be reused digitally, but the scan has to be prepared first. Sign on unlined white paper with a dark pen, photograph it straight on with even light — a phone camera is enough — and crop tight to the strokes. If the paper comes out grey, open the image in any editor and raise the contrast, or move the white point, until the paper reads pure white and the ink stays black.",
+            "Then remove the paper. Editors that support layers can turn the white into transparency with a colour-range selection, or by setting the layer to multiply, which keeps dark strokes and drops light pixels. Save as PNG and never as JPG: JPEG has no alpha channel, so a transparent background becomes white, or worse, a blocky grey fringe around every stroke.",
+            "Check the result over a coloured square before trusting it. A scan cleaned with a hard threshold loses the taper of the pen and looks printed, while a soft threshold leaves a pale halo. A slight feather at the edge is what makes a pasted signature look drawn rather than stamped, so accept it — then shrink the image to the size it will actually appear at, because a large signature pasted small keeps a fine halo that the viewer antialiases into a grey box."
+          ]
+        },
+        {
+          "h": "Where an image signature is accepted, and where it is not",
+          "p": [
+            "In most countries a signature image is legally a signature only if the parties agreed to sign electronically and the process can be shown to be attributable and tamper-evident. A pasted PNG proves none of that on its own — it is a picture, and any picture can be copied. That is why banks, courts and registries usually demand either a wet-ink original or a signature created inside a qualified e-signature service that records identity, time and a document hash.",
+            "The practical split is by consequence. Internal forms, delivery notes, quotations, tenancy check-in sheets, consent slips and school letters are normally fine with an image, and a drawn signature there saves the paper round trip. Contracts with a financial effect, government filings, powers of attorney and anything a notary touches are not: use the platform the counterparty accepts — DocuSign, Adobe Sign or a national trust service — and keep the audit trail that comes with it.",
+            "One habit makes an image signature safer in the grey zone: never send the PNG alone on a blank sheet. Put it on the finished PDF or form so that the signed text and the signature travel together, keep a copy of the file you sent, and state in the covering message which document was signed and on what date. That record settles a later disagreement far more often than the shape of the strokes does."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Why does my scanned signature look grey instead of transparent?",
+          "answer": "Because the scan kept the paper as a near-white background, and a JPG cannot store transparency at all. Re-save as PNG after removing the white: select the paper colour with a small tolerance, delete it, and check the edge over a dark background before using it."
+        },
+        {
+          "question": "Should I use the drawn mode or the typed mode?",
+          "answer": "Drawn looks like your own hand and is the better choice for anything personal. Typed script fonts are consistent and legible at small sizes, which suits forms that will be printed at low resolution or read by a machine — but they are obviously a font, so use them where speed matters more than resemblance."
+        },
+        {
+          "question": "How large should the signature image be?",
+          "answer": "Export at roughly twice the size it will appear on the page and let the document scale it down. A very large image embedded small keeps a visible halo, while a small image enlarged looks pixelated — both are more noticeable than a slightly imperfect cutout."
+        }
+      ]
+    },
+  },
+  "pdf-compressor": {
+    en: {
+      "title": "PDF Compressor — Reduce PDF File Size",
+      "description": "Re-save a PDF with object streams to drop duplicated structure, and learn what actually shrinks a heavy file — images, not text — before you upload it.",
+      "headings": [
+        {
+          "h": "What actually takes up space inside a PDF",
+          "p": [
+            "A PDF is a container, and its weight comes from three places: images, embedded fonts, and the objects that describe the pages. Images usually dominate. A single scanned A4 page stored at 300 dpi as an uncompressed colour image can be several megabytes, while the same page as a 150 dpi JPEG is a few hundred kilobytes — and in both cases the words on it are pixels, not text.",
+            "Fonts are the second weight. Each embedded subset can add tens to hundreds of kilobytes, and a document assembled from several sources often carries the same font several times. Objects are the third: revision history, unused resources, thumbnails and duplicated content streams that editors leave behind when they save.",
+            "That ordering explains why results vary so much from file to file. Re-saving with object streams removes the third category, and can merge the second, which is why a text-heavy PDF built in one tool sometimes drops noticeably — while a scanned PDF barely moves, because nothing was removed. Its weight was never in the structure."
+          ]
+        },
+        {
+          "h": "Getting a heavy scan under an upload limit",
+          "p": [
+            "When a portal refuses a file over 5 or 10 MB, the usable lever is the images. Re-encode them at a lower resolution rather than re-saving the file: 150 dpi is enough for reading on screen and for most ordinary printing of text, 200 dpi is a sensible floor for a document that will be scanned again or read by OCR, and 300 dpi belongs to archives and print masters.",
+            "If no installed tool re-encodes images, there are free paths that need no account. Ghostscript on the command line with a preset such as ebook (150 dpi, JPEG) or screen (72 dpi) does the job, and so does a print-to-PDF round trip from any viewer through a virtual printer. Both resample the images, which is exactly what an object re-save does not do.",
+            "Try the cheap options in order and check the result each time. Delete pages you do not need, remove attachments and embedded files, flatten any form fields you have already filled in, then compress. Every step is reversible on a copy, and a thirty-second look at the text on page one tells you whether the quality survived."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Why is my scanned PDF still 8 MB after compressing?",
+          "answer": "Because the weight sits in the page images and this tool re-saves the file structure without re-encoding them. To shrink a scan you have to lower the image resolution — 150 dpi is normally enough for reading — with a tool that resamples images, or by printing the document to a PDF virtual printer."
+        },
+        {
+          "question": "Does compressing make the text blurry or unsearchable?",
+          "answer": "Text stored as text is untouched: glyphs and font subsets are copied as they are, so the document stays searchable and selectable. Only an image-based document, where the words are pixels, changes — and there the quality loss comes from resampling the image, not from the re-save."
+        },
+        {
+          "question": "What is better for email, a smaller PDF or a ZIP file?",
+          "answer": "A smaller PDF, because the recipient opens it without another step and mail filters treat archives with suspicion. If the file is still too large, split it into two documents or send a download link from a storage service instead of zipping a 20 MB scan."
+        }
+      ]
+    },
+  },
+  "umrah-calculator": {
+    en: {
+      "title": "Umrah Calculator — Cost per Person and Family",
+      "description": "Estimate the full cost of Umrah — visa, flights, hotel nights by distance from the Haram, transport between the cities and daily spending — before booking.",
+      "headings": [
+        {
+          "h": "Which parts of an Umrah budget are fixed and which move",
+          "p": [
+            "Four lines make up almost every Umrah quote: the visa, the flight, the hotel, and transport between Jeddah, Makkah and Madinah. The visa is the most predictable — a flat fee per pilgrim set by the Saudi authorities, plus insurance and processing — and it does not change with the season. The flight is the most volatile: the same route can differ by a factor of two between a midweek departure in a quiet month and the last ten nights of Ramadan.",
+            "Accommodation is where quotes diverge most, because the nightly rate is not the whole story. A hotel two hundred metres from the Haram and one reached by a ten-minute shuttle can differ by a multiple, and the shuttle adds waiting time that eats into a short trip. Price that difference per night rather than per trip: over three nights the cheaper option saves little, over ten nights it can pay for the flights.",
+            "Transport is the line people forget. A private car from Jeddah to Makkah, the Haramain train between the two holy cities and a taxi back to the airport are three separate charges, and none of them scale with the number of nights. Add food, a SIM or roaming, then a margin for gifts and for the prices that climb in the last week before departure."
+          ]
+        },
+        {
+          "h": "Splitting a family budget and checking a package",
+          "p": [
+            "Multiply by heads, but not for every line. The visa is per pilgrim, the flight is per seat, food is per person per day — accommodation, however, is per room. Two adults and two children usually need one room with extra beds rather than two rooms, which halves the accommodation line and changes the whole comparison between a package and a self-booked trip.",
+            "When a package quote arrives, decompose it before judging it. Ask for the hotel name and its walking distance, the number of nights in each city, whether transfers and meals are included, and what the visa fee is inside the total. A quote that looks twenty percent cheaper often drops the Madinah nights or moves the hotel across the ring road; once the lines are visible the two offers usually converge.",
+            "Keep the numbers in one currency while comparing. Agencies quote in your local currency, hotels in riyals, airlines in the currency of the departure country, and the rate your card actually gives differs from the published one by a few percent. Convert everything at the rate your bank shows and add the foreign-transaction fee — on a family trip that fee alone can exceed the price gap between two hotels."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does the calculator include the visa fee for children?",
+          "answer": "The visa line is charged per pilgrim, so add every traveller, including infants, unless the operator says otherwise. Children are sometimes charged a reduced fee by a particular agent, but that is a commercial discount rather than a rule — enter the figure your own quote states."
+        },
+        {
+          "question": "How many nights do people usually spend in Makkah and Madinah?",
+          "answer": "A common short trip is three nights in Makkah and two in Madinah, which covers the rituals and a visit to the Prophet's Mosque without rushing. A longer stay adds nights rather than new categories of cost, which is why the per-night hotel figure matters more than the total once the trip passes a week."
+        },
+        {
+          "question": "Why is a package cheaper than the sum of its parts?",
+          "answer": "Because it bundles a group flight rate, a contracted hotel rate and a shared transfer, and it often shortens the Madinah stay. Compare the same nights, the same walking distance and the same inclusions before treating the gap as a saving."
+        }
+      ]
+    },
+  },
+  "lorem-ipsum": {
+    en: {
+      "title": "English Lorem Ipsum Generator for Mockups",
+      "description": "Generate English Lorem Ipsum paragraphs for mockups and prototypes, and see how much filler text a layout really needs before the real copy replaces it.",
+      "headings": [
+        {
+          "h": "What the Lorem Ipsum words actually are",
+          "p": [
+            "The text is a scrambled fragment of Cicero's De Finibus Bonorum et Malorum, written in 45 BC — the opening lines of a passage on pleasure and pain as the ends of good and evil. Printers took the first words, shuffled sentences and dropped chunks, and by the 1960s the result was circulating as standard type-specimen filler.",
+            "It survived because it is deliberately unreadable as content and perfectly readable as shape. Word lengths, letter frequencies and sentence rhythm resemble English closely enough to fill a column realistically, so a designer can see whether a heading wraps, whether a paragraph leaves an orphan of three words, and whether the type size works — without being distracted by meaning.",
+            "The opening words are not a sentence and do not need a translation. A handful of them are real Latin — consectetur, adipiscing, tempor, labore — and the rest are chopped fragments whose endings follow Latin patterns rather than Latin grammar. That is also why a generator can extend the text indefinitely without anything repeating visibly."
+          ]
+        },
+        {
+          "h": "Choosing the right amount of filler for a mockup",
+          "p": [
+            "The commonest mistake is generating too little. A design reviewed with three short paragraphs hides the failure that matters: what happens at paragraph twelve, when the column has to scroll and a long word has to hyphenate. Generate at least twice the volume the finished page will hold, then delete the overflow — the layout is being tested, not the copy.",
+            "Vary the units. Paragraphs of five or six lines test line-height and margins, single sentences test headings and captions, and a run of very short paragraphs exposes spacing bugs that one solid block of text conceals. If the design will hold content of known length — product descriptions, legal clauses, table cells — measure a real sample and match its character count instead of picking an arbitrary number of paragraphs.",
+            "Then replace it, and replace it early. Filler survives into production far more often than anyone admits: a page shipped with Lorem ipsum in a meta description, in an alt attribute or in a form placeholder tells the visitor the site was never finished. One search for the word ipsum in the source before launch catches every leftover."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is Lorem Ipsum copyrighted, or does it need attribution?",
+          "answer": "Neither. The source text is more than two thousand years old and the scrambled version has been a printing convention in the public domain since the 1960s, so you can use the output in mockups, templates and client presentations without credit."
+        },
+        {
+          "question": "Can I leave the generated text on a live website?",
+          "answer": "Better not. Search engines treat placeholder prose as thin content, and readers lose trust in a page that opens with Latin. Use it for layout only, and replace it before the page is published or indexed."
+        },
+        {
+          "question": "How much filler does a full landing page need?",
+          "answer": "Between 600 and 1,200 words is a realistic stand-in for a marketing page with several sections, and more if the design has a long scroll or a testimonial block. Generate a surplus, check the longest plausible copy against the layout, then discard the rest."
+        }
+      ]
+    },
+  },
+  "mosquito-repellent": {
+    en: {
+      "title": "Mosquito Repellent Sound — What It Does",
+      "description": "Play high-frequency mosquito repellent audio in the browser, and read what controlled trials say about ultrasonic devices before relying on one at night.",
+      "headings": [
+        {
+          "h": "What the studies say about ultrasonic repellents",
+          "p": [
+            "Ultrasonic mosquito repellents have been tested repeatedly, and the results are consistent: electronic devices that emit high-frequency sound do not reduce bites in field trials. Reviews of the published trials, across several countries, found no protective effect against the mosquitoes that bite people, and some devices attracted more of them than no device at all. The theory they were built on — that the tone imitates a male mosquito and drives away females about to feed — has not held up.",
+            "The plausible reason is that mosquito hearing is tuned to a narrow band used for mate recognition, and the response is short-lived: a female approaching a host ignores sound once the host's carbon dioxide and warmth are close. Public-health guidance therefore does not list ultrasound among recommended protections, and ranks it below nets, screening and repellents with proven active ingredients.",
+            "None of that makes a tone generator useless — it is a sound file, it runs offline, and it costs nothing. It just is not a barrier, and a page claiming it protects a sleeping child would be misleading. Treat it as an experiment, and keep a real protection layer in place for anyone vulnerable to bites."
+          ]
+        },
+        {
+          "h": "What actually keeps mosquitoes off at night",
+          "p": [
+            "The evidence-backed stack is unglamorous and effective. Physical barriers come first: window screens without gaps, a net over the bed, and air movement from a fan, because weak-flying mosquitoes avoid a draught. Standing water is the other half — a saucer under a plant, a bucket in the yard or a blocked gutter breeds a generation a week, and emptying it is the most durable single action available.",
+            "On skin, the recommended actives are DEET (commonly 20 to 30 percent), picaridin at around 20 percent and, where available, PMD or oil of lemon eucalyptus. Concentration sets duration rather than strength — a 30 percent DEET product lasts longer than a 10 percent one, it does not repel better at the same dose. Reapply according to the label, and mind the order with sunscreen: sunscreen first, repellent after.",
+            "Timing and clothing matter more than most people expect. The Anopheles mosquitoes that carry malaria feed mainly between dusk and dawn, while the Aedes behind dengue and chikungunya bite in daylight, so a night-time routine leaves the daytime gap open. Long sleeves, light colours and a screened sleeping space cover the hours a spray cannot."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can this tone damage my hearing or bother my pets?",
+          "answer": "The tone sits in a range adults hear poorly but children and many animals detect clearly, so keep the volume low, never hold the speaker to an ear, and stop if anyone in the room is uncomfortable. Cats, dogs and rodents hear higher frequencies than we do and may find it aversive."
+        },
+        {
+          "question": "Does playing it louder increase the repellent effect?",
+          "answer": "No. Repellence from ultrasound has not been demonstrated at any volume in controlled trials, and the only thing a higher volume reliably changes is the risk of annoyance and hearing discomfort. Small speakers also distort a loud high tone into an audible buzz."
+        },
+        {
+          "question": "What should I do if I get bitten anyway?",
+          "answer": "Wash the area, avoid scratching, and use a cold compress for swelling; an over-the-counter antihistamine helps if the reaction is strong. Seek medical advice if fever, joint pain or a spreading rash appears after travelling in a malaria or dengue area, and mention where you have been."
+        }
+      ]
+    },
+  },
+  "pdf-splitter": {
+    en: {
+      "title": "PDF Splitter — Extract or Divide Pages",
+      "description": "Extract a page range from any PDF in your browser and save it as a new file — no upload, no account, and no change to the pages you decide to keep.",
+      "headings": [
+        {
+          "h": "Dividing a long document at the right boundaries",
+          "p": [
+            "A split is only as good as where you cut it. Open the original, jump through the pages and note the first page of each section you want, because the tool takes a range rather than a list of headings. For a contract the boundary is usually the signature page, for a report the start of each chapter, for a scanned bundle the first page after a separator sheet. Writing the ranges down before touching the tool saves a second pass.",
+            "Name the output files after the pages they contain, not after the tool or the date. A file called lease-pages-12-18.pdf tells a colleague what is inside; split-1.pdf does not, and after three splits nobody remembers which file holds the annex. If the split is a deliverable, keep the original name as a prefix so the parts sort next to the source.",
+            "Split the smallest number of times that solves the problem. Each new file is a separate document that has to be sent, stored and later found, and a delivery split into six files invites a reply asking for one. When a single page is needed — a signed page, an invoice page, a specification sheet — extract exactly that page and leave the rest of the file untouched.",
+          ],
+        },
+        {
+          "h": "Bookmarks, forms and signatures after a split",
+          "p": [
+            "Splitting rebuilds the document around the pages you kept, so anything that lives outside those pages is dropped. The outline points at page destinations that may no longer exist, which is why viewers usually discard the entries entirely; a form field whose script sat on a removed page stops responding; document-level attachments and JavaScript travel with the parts that carried them.",
+            "Digital signatures are the case to understand before splitting. A signature covers the bytes of the file it was applied to, so any change — including removing pages — invalidates it, and a careful viewer will open the result with a warning. If a signed document must stay verifiable, keep the original intact and send the whole file; if a page must be extracted anyway, say plainly that the copy is no longer signed instead of assuming the seal travels with the page.",
+            "Text quality does not change, because pages are copied rather than re-rendered: the same fonts and images arrive at the same resolution. That matters when the alternative is printing a screenshot to PDF, which turns selectable text into pixels and often multiplies the file size.",
+          ],
+        },
+      ],
+      "faqs": [
+        {
+          "question": "Can I split a password-protected PDF?",
+          "answer": "Usually not directly. A document protected by an owner password has to be decrypted before its pages can be rewritten, and a browser tool has no way to guess that password. Open the file in a reader that permits saving a copy without protection, save that copy, then split it."
+        },
+        {
+          "question": "How do I get one file per page?",
+          "answer": "Run the split once per page, or in blocks: divide the document into a few ten-page files first and then split each block further. Fewer operations means fewer chances to mislabel an output file, and each intermediate file is easier to name than forty separate pages."
+        },
+        {
+          "question": "Do the page numbers printed on the document change?",
+          "answer": "No. The numbers in the footer belong to the original file and stay as they were, so an extract that starts at page 12 still reads 12 on its first page. If the extract has to stand alone, add new numbering in a PDF editor or state the offset in the covering note."
+        },
+      ]
+    },
+  },
+  "keyword-research": {
+    en: {
+      "title": "Keyword Research Tool — Find Search Terms",
+      "description": "Find search terms worth targeting, read volume and difficulty together, and turn a keyword list into a page plan you can publish without guesswork.",
+      "headings": [
+        {
+          "h": "Reading volume, difficulty and intent together",
+          "p": [
+            "Volume says how many people search a phrase in a month; difficulty estimates how hard the first page is to displace, usually by measuring the backlink strength of the pages already ranking. Neither number means much alone. A 30,000-volume term at a difficulty of 80 is a page a new domain will not rank for, while a 250-volume term at a difficulty of 5 can send a steady trickle of visitors who already know what they want.",
+            "Intent decides whether that traffic is worth having. Informational queries such as how to merge PDFs want an explanation, commercial queries such as best PDF merger want a comparison, transactional queries such as merge PDF online want the tool itself, and navigational queries want one specific brand. A tool page should aim at the transactional and commercial forms; an article earns the link and funnels readers to the tool. Writing a tool page for an informational phrase wins visits that never press the button.",
+            "The search results page is the cheapest validation available: run the query yourself and look at what ranks. If the first page is all listicles, a product page will struggle; if it is mostly tool interfaces, a long essay will. The page type already ranking is a strong hint about what the engine expects, and checking costs nothing before the writing starts.",
+          ],
+        },
+        {
+          "h": "From a keyword list to a page plan",
+          "p": [
+            "Group the list by intent rather than by wording. Split pdf, pdf splitter and split a pdf file are one page, not three; separate pages for near-identical phrases compete with each other and divide whatever authority the site has. One page carries one primary query, a handful of close variants in its headings and copy, and links out to neighbouring topics.",
+            "Then map each group onto a URL that already exists. Adding a section to a page that already ranks is usually cheaper than publishing a new one: the page has history, links and crawl priority, and the new heading enters the index with them. Publish a new URL only when the intent is genuinely different — a calculator and an explainer are two pages, a calculator and a short note about it are one.",
+            "Finally decide what to do with the queries you cannot serve. A phrase that fits another language, another tool or a support question belongs there — in an FAQ answer, a related-tools link, a blog post — not squeezed into the metadata of a page that does something else. A short honest list of what a page does not cover beats a title promising twelve things.",
+          ],
+        },
+      ],
+      "faqs": [
+        {
+          "question": "How many keywords should one page target?",
+          "answer": "One primary query, plus the variants that mean the same thing. A page ranking for its primary phrase usually shows up for dozens of related ones as a side effect, which is fine — but every extra phrase you chase by name pulls the copy in a different direction and weakens the page it sits on."
+        },
+        {
+          "question": "Do I need a paid tool to start?",
+          "answer": "No. The phrase list can come from search suggestions, the questions people ask in forums, and your own site search log; volume and difficulty are the only parts a free workflow estimates badly. Judge candidates by reading the results page, and pay for numbers only when the list grows past what you can check by hand."
+        },
+        {
+          "question": "How do I know a keyword is worth a whole page?",
+          "answer": "When the pages ranking for it are the same shape as the page you would write, and when the phrase describes a job rather than a feature. Ten phrases with one intent make one page; ten phrases with ten intents make ten — and most lists contain far fewer intents than phrases."
+        },
+      ]
+    },
+  },
+  "pdf-to-word": {
+    en: {
+      "title": "PDF to Word — Extract Editable Text",
+      "description": "Pull the text out of a PDF and turn it into an editable document, with notes on why the layout breaks and how to rebuild paragraphs, lists and tables.",
+      "headings": [
+        {
+          "h": "Why a PDF gives you fragments instead of paragraphs",
+          "p": [
+            "A PDF describes where each glyph sits on a page; it is not a text document with lines and paragraphs. Extraction reads those positions back in order, so the visual end of a line becomes a line break in the output even when the sentence continues, and a two-column layout can come out interleaved if the reading order is not what the extractor assumes.",
+            "Headers, footers and page numbers are the other predictable annoyance: they repeat on every page and land in the middle of sentences once pages are joined. Tables are the hardest case, because the grid is drawn rather than declared — its cells are text at coordinates, so a simple table reconstructs cleanly while merged cells and wrapped headers do not.",
+            "Scanned documents behave differently again. When the pages are images there is no text to position, so the extractor returns nothing or a scatter of characters. Those files need optical character recognition first, and its output carries its own errors, most visibly with small type, stamps and handwriting.",
+          ],
+        },
+        {
+          "h": "Turning the raw text into a document you can edit",
+          "p": [
+            "Paste as plain text first, then format. Importing extracted text with formatting preserved brings in a set of styles that fight every later edit, while unformatted text lets you apply one heading style and one body style and be finished. Fix the paragraph marks next: a single newline inside a sentence should become a space, and only the blank lines between paragraphs should remain.",
+            "Rebuild tables instead of trusting them. Insert a table with the same number of columns and move the cells across, because a pasted grid usually arrives as tab-separated lines that reflow the moment the page width changes. Do the same for lists: strip the bullet characters and let the editor number them, or the indentation will differ on every machine that opens the file.",
+            "Check mixed-direction text before sending anything. A document combining Arabic and English often loses the order of a phrase, or moves a full stop to the wrong end of a line, once the text leaves its original layout. Read the paragraphs that mix both languages and correct them by hand — a spell-checker will not flag a sentence whose words are reversed.",
+          ],
+        },
+      ],
+      "faqs": [
+        {
+          "question": "Why do my lines break in the middle of sentences?",
+          "answer": "Because the PDF stores line positions, not paragraph structure, so every visual line becomes a line in the output. Replacing single line breaks with spaces inside paragraphs — and keeping the empty lines between them — restores the flow far faster than retyping."
+        },
+        {
+          "question": "Does it work on scanned PDFs?",
+          "answer": "Not directly. A scanned page is an image, so there is no text layer to read and the result is empty or garbled. Run the file through an OCR tool first, then treat the text as a draft that needs proofreading, since OCR reliably confuses similar letters and small punctuation."
+        },
+        {
+          "question": "What happens to images and fonts?",
+          "answer": "Neither is carried over — the extraction returns text. Images have to be exported from the PDF separately, and the fonts are replaced by whatever the word processor uses, so line breaks and page counts differ from the original even when every word is correct."
+        },
+      ]
+    },
+  },
+  "pdf-merger": {
+    en: {
+      "title": "PDF Merger — Combine PDF Files in Order",
+      "description": "Combine several PDFs into one file in the order you choose, then read how page size, bookmarks and duplicated fonts behave inside the merged result.",
+      "headings": [
+        {
+          "h": "Page size and orientation when documents are combined",
+          "p": [
+            "Merging keeps every page at its original size, so a file assembled from A4 and US Letter pages prints with two different paper edges, and a landscape page inside a portrait document is either scaled down or shown sideways depending on the viewer. Decide before merging whether the result should be uniform — most business documents should be — and convert the odd pages first with a print-to-PDF at the target size.",
+            "Margins are where a merge shows its seams. Each source carries its own text area, so a document with two-centimetre margins followed by one with one centimetre looks like two documents stapled together. If the merged file is going to be read as one thing, rebuild the section that differs rather than hoping the reader ignores the jump.",
+            "Page numbering deserves the same attention. Numbers printed inside each source keep their original values, so a merged file that runs from 1 to 8 and then restarts at 1 confuses anyone who cites a page. Either renumber the sources before merging or add a continuous footer afterwards, in an editor that can stamp every page at once.",
+          ],
+        },
+        {
+          "h": "Checking the merged file before you send it",
+          "p": [
+            "Open the result and scroll it end to end, not the first page only. Merging is mechanical and rarely drops content, but the order is exactly what you submitted, so a file picked in the wrong sequence produces a document that is complete and wrong. Look at the join points: the last page of each source and the first page of the next.",
+            "Then check the weight. Combining documents that embed the same font or the same scanned images can leave duplicate resources inside the file, so the merged size is sometimes noticeably larger than the sum of its parts. If the result has to travel by email, run it through a compressor once; if it must stay pristine, send a link instead of an attachment.",
+            "Bookmarks and a short table of contents are what turn a stack of pages into a document. Add them after the merge, in a viewer or editor that can insert an outline, and name each entry the way a reader would search for it. A sixty-page merged file with no outline is navigated by scrolling; the same file with eight entries gets read.",
+          ],
+        },
+      ],
+      "faqs": [
+        {
+          "question": "Can I merge PDFs with different page sizes?",
+          "answer": "Yes. Pages keep their own dimensions, so an A4 page stays A4 next to a Letter page. The file is valid and readable; it simply will not print as one even block, which is why converting the odd pages to a single size first is usually worth the extra minute."
+        },
+        {
+          "question": "Why is the merged file bigger than the files I started with?",
+          "answer": "Because the parts keep their own resources. When two sources embed the same font or the same logo, both copies stay in the combined file — nothing is deduplicated. Compressing the result removes some of that overhead, and re-saving it with object streams often shrinks it further."
+        },
+        {
+          "question": "Can I merge, then remove pages from the result?",
+          "answer": "Yes, but remove them after the merge in a PDF editor, or split the sources first and merge only the pages you want. Removing pages from a finished file leaves the bookmarks and the numbering out of step with the content, which is the sort of detail a recipient notices."
+        },
+      ]
+    },
+  },
+  "markdown-editor": {
+    en: {
+      "title": "Markdown Editor — Live Preview and Export",
+      "description": "Write Markdown with a live preview in your browser, check how it renders, and learn which syntax survives a copy into GitHub, Notion or a static site.",
+      "headings": [
+        {
+          "h": "Which Markdown survives a copy into another tool",
+          "p": [
+            "Markdown looks like one language and behaves like several. CommonMark is the baseline, GitHub Flavored Markdown adds tables, task lists and autolinks, and some sites extend it again with footnotes, definition lists or custom containers. A document written for GitHub usually pastes cleanly into a static site generator, but a table or checklist pasted into a renderer that speaks only CommonMark arrives as plain text with pipes in it.",
+            "Line breaks are the most common surprise. In strict Markdown a single newline does not end a paragraph — two are needed — and many renderers want two trailing spaces or a backslash to force a break inside one. If the break matters in the target, write it explicitly instead of trusting the preview, which may be configured differently from the site that eventually publishes the text.",
+            "When the destination refuses the syntax, HTML is the escape hatch: nearly every Markdown renderer passes raw HTML through, so a small table or a details block written as tags works where the extended syntax does not. Keep those islands small — a document that is half HTML is no longer easier to edit than HTML.",
+          ],
+        },
+        {
+          "h": "Writing READMEs and technical notes quickly",
+          "p": [
+            "Start with the structure, not the prose: one H1 carrying the project name, then sections in the order a stranger needs them — what it does, how to install it, how to run it, how to configure it, how to get help. Heading levels should descend one at a time; jumping from H1 to H3 breaks the outline in every tool that builds a sidebar from it, including on-site tables of contents.",
+            "Fenced code blocks with a language tag get syntax highlighting for free and stay searchable, which indented blocks do not: four spaces of indentation is also how nested lists work, so an indented block inside a list is ambiguous and renders differently across parsers. Use fences, put the language after the opening backticks, and keep commands copy-pasteable — no prompt symbol, no captured output.",
+            "For static site generators, front matter decides more than the body does. Title, description, date and a draft flag sit between two lines of three dashes at the top of the file, and a missing description or a malformed date can silently drop the page from a build. After editing, check the built output rather than the preview: the preview shows what the editor thinks, the build shows what a reader receives.",
+          ],
+        },
+      ],
+      "faqs": [
+        {
+          "question": "Why does my table or checklist show up as plain text?",
+          "answer": "The renderer supports a narrower dialect than the editor. Tables and task lists come from GitHub Flavored Markdown, and a parser implementing only CommonMark treats them as ordinary paragraphs. Either publish to a destination that supports them, or write the same content as a list or a small HTML block."
+        },
+        {
+          "question": "How do I force a line break inside a paragraph?",
+          "answer": "End the line with two spaces or a backslash, or insert a br tag. A single newline is normally treated as a space, which is why an address typed across four lines collapses onto one once rendered. Verify in the destination, because renderers differ on how strictly they apply the trailing-space rule."
+        },
+        {
+          "question": "Can I paste HTML into the editor?",
+          "answer": "Yes, and most renderers pass it through unchanged, so a small block of HTML is a legitimate fallback for anything Markdown cannot express. The catch is portability: HTML is not Markdown, so a later edit in a plain editor treats it as text and the preview may display the tags themselves."
+        },
+      ]
+    },
+  },
 };

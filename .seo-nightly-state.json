@@ -10,22 +10,14 @@
   "inheritance-calculator",
   "invoice-generator",
   "json-formatter",
-  "keyword-research",
   "loan-calculator",
-  "lorem-ipsum",
-  "markdown-editor",
   "mortgage-calculator",
-  "mosquito-repellent",
   "name-generator",
   "number-to-words",
   "ovulation-calculator",
   "paraphrasing-tool",
   "password-generator",
-  "pdf-compressor",
-  "pdf-merger",
-  "pdf-splitter",
   "pdf-to-jpg",
-  "pdf-to-word",
   "percentage-calculator",
   "pixel-converter",
   "plagiarism-checker",
@@ -41,7 +33,6 @@
   "saudi-salary-calculator",
   "seo-audit",
   "seo-content-generator",
-  "signature-maker",
   "silence-remover",
   "social-character-counter",
   "stopwatch",
@@ -54,7 +45,6 @@
   "today-matches",
   "typing-test",
   "uae-salary-calculator",
-  "umrah-calculator",
   "unit-converter",
   "uuid-generator",
   "vat-calculator",
@@ -93,7 +83,17 @@
   "hash-generator",
   "image-resizer",
   "installment-calculator",
-  "ip-lookup"
+  "ip-lookup",
+  "signature-maker",
+  "pdf-compressor",
+  "umrah-calculator",
+  "lorem-ipsum",
+  "mosquito-repellent",
+  "pdf-splitter",
+  "keyword-research",
+  "pdf-to-word",
+  "pdf-merger",
+  "markdown-editor"
  ],
  "runs": [
   {
@@ -196,6 +196,41 @@
    "sitemap_bad": 0,
    "result": "ok",
    "note": "en deep sections + 3 FAQs each: gold-calculator 660->1354, grammar-checker 819->1329, hash-generator 810->1334, ip-lookup 743->1257, image-resizer 757->1289. SERP titles fixed (all were 15-27 chars and got auto-padded with description fragments: 'Grammar Checker — finds grammar'); now 37-39 chars. gold-and-currency-prices (1319w) and hijri-converter (2116w) re-measured already deep, queued items not padded."
+  },
+  {
+   "date": "2026-12-09",
+   "batch": [
+    "signature-maker",
+    "pdf-compressor",
+    "umrah-calculator",
+    "lorem-ipsum",
+    "mosquito-repellent"
+   ],
+   "deploy_version": "recovered-2026-12-09T14:38 (deployed, never committed — committed tonight)",
+   "commit": "see 2026-12-10 run",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "batch generated+deployed by the 2026-12-09 run which then died on an LLM 503 before commit/state update. Verified live 2026-12-10: signature-maker 1227w, pdf-compressor 1152w, umrah-calculator 1219w, lorem-ipsum 1144w, mosquito-repellent 1227w, all 200, titles 37-45 + descs 151-155."
+  },
+  {
+   "date": "2026-12-10",
+   "batch": [
+    "pdf-splitter",
+    "keyword-research",
+    "pdf-to-word",
+    "pdf-merger",
+    "markdown-editor"
+   ],
+   "deploy_version": "84e023c4-3ca7-4439-b603-5e550c26addd",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "queue re-measured live before choosing (many already deep: ideal-weight 2064, image-to-text 1824, inheritance 2190, image-compressor 1449, name-generator 1153). Took the 5 thinnest instead of queue order: pdf-splitter 653->1235, keyword-research 696->1319, pdf-to-word 708->1244, pdf-merger 715->1281, markdown-editor 727->1317. SERP titles rebuilt (keyword-research 21->41, markdown-editor 15->41, pdf-to-word/pdf-merger had desc-fragment titles), descs 147-157. prewarm 355/355 ok."
   }
  ],
  "known_gsc_issues": {
@@ -220,6 +255,31 @@
    "words": 2116,
    "date": "2026-12-08",
    "reason": "re-measured above 1200 words; padding would be filler"
+  },
+  "ideal-weight": {
+   "words": 2064,
+   "date": "2026-12-10",
+   "reason": "re-measured above 1200 words; padding would be filler"
+  },
+  "image-to-text": {
+   "words": 1824,
+   "date": "2026-12-10",
+   "reason": "re-measured above 1200 words"
+  },
+  "inheritance-calculator": {
+   "words": 2190,
+   "date": "2026-12-10",
+   "reason": "re-measured above 1200 words"
+  },
+  "image-compressor": {
+   "words": 1449,
+   "date": "2026-12-10",
+   "reason": "re-measured above 1200 words"
+  },
+  "name-generator": {
+   "words": 1153,
+   "date": "2026-12-10",
+   "reason": "re-measured above 1000 words"
   }
  }
 }
