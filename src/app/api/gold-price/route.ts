@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { EGYPT_GOLD_FX_PREMIUM } from "@/lib/gold-fx";
 
 const GOLD_WORKER = "https://green-darkness-beba.nutnutnut223344.workers.dev";
 const EGP_API = "https://open.er-api.com/v6/latest/USD";
@@ -40,9 +41,12 @@ export async function GET(req: NextRequest) {
     // Worker returns pricePerGram24k in SAR, not USD — compute from ounce price instead
     const pricePerGram24kUsd = priceUsdPerOz / 31.1035;
 
-    // Convert to SAR and EGP
+    // Convert to SAR and EGP. Egyptian gold is priced on the local
+    // "gold dollar" (bank rate + a small local premium), not the bank rate
+    // alone; EGP figures below follow that market estimate.
+    const goldEgpRate = egpRate + EGYPT_GOLD_FX_PREMIUM;
     const pricePerGram24kSar = pricePerGram24kUsd * SAR_PER_USD;
-    const pricePerGram24kEgp = pricePerGram24kUsd * egpRate;
+    const pricePerGram24kEgp = pricePerGram24kUsd * goldEgpRate;
 
     // Calculate per gram for all karats
     const karats = [24, 22, 21, 18];
@@ -52,7 +56,7 @@ export async function GET(req: NextRequest) {
       karat: k,
       usd: perKarat(k),
       sar: perKarat(k) * SAR_PER_USD,
-      egp: perKarat(k) * egpRate,
+      egp: perKarat(k) * goldEgpRate,
     }));
 
     return NextResponse.json({
@@ -65,7 +69,11 @@ export async function GET(req: NextRequest) {
       karatPrices,
       fx: {
         usdToSar: SAR_PER_USD,
-        usdToEgp: egpRate,
+        // usdToEgp is the rate actually used for the EGP prices above
+        // (the Egyptian gold-market estimate).
+        usdToEgp: goldEgpRate,
+        bankUsdToEgp: egpRate,
+        goldPremiumEgp: EGYPT_GOLD_FX_PREMIUM,
       },
       updatedAt: goldData.updatedAt || new Date().toISOString(),
       timestamp: goldData.timestamp || Date.now(),

@@ -32,7 +32,12 @@ interface GoldData {
   priceUsdPerOz: number;
   pricePerGram24k: { usd: number; sar: number; egp: number };
   karatPrices: KaratPrice[];
-  fx: { usdToSar: number; usdToEgp: number };
+  fx: {
+    usdToSar: number;
+    usdToEgp: number;
+    bankUsdToEgp?: number;
+    goldPremiumEgp?: number;
+  };
   updatedAt: string;
 }
 
@@ -663,7 +668,9 @@ export default function GoldCurrencyPricesCore({ lang }: { lang: GoldCurrencyLoc
                 {t.lastUpdated}:{" "}
                 {lastUpdated ? new Date(lastUpdated).toLocaleTimeString("en-GB") : "—"} · FX: 1 USD ={" "}
                 <span dir="ltr">{fmt(gold.fx.usdToSar)}</span> SAR /{" "}
-                <span dir="ltr">{fmt(gold.fx.usdToEgp)}</span> EGP
+                <span dir="ltr">{fmt(gold.fx.bankUsdToEgp ?? gold.fx.usdToEgp)}</span>{" "}
+                EGP bank /{" "}
+                <span dir="ltr">{fmt(gold.fx.usdToEgp)}</span> EGP gold market
               </p>
             </>
           ) : (

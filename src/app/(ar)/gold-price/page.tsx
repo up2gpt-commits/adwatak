@@ -8,6 +8,7 @@ import {
   getGoldDaily,
   type GoldCountryKey,
 } from "@/lib/daily-data";
+import { EGYPT_GOLD_FX_PREMIUM } from "@/lib/gold-fx";
 
 export const revalidate = 900;
 
@@ -93,7 +94,8 @@ export default async function GoldHubPage() {
         <p className="mx-auto mt-2 max-w-2xl text-sm leading-7 text-[#5E6B66]">
           صفحات يومية تعرض سعر الجرام بعيارات 21 و24 و22 و18، مع التغير عن آخر
           إغلاق وحركة آخر 30 يومًا. الأسعار استرشادية لقيمة المعدن ولا تشمل
-          المصنعية.
+          المصنعية. في مصر تُحسب على دولار الصاغة التقديري (سعر البنك +{" "}
+          {EGYPT_GOLD_FX_PREMIUM} ج.م)، مع إظهار السعر العالمي العادل بجانبه.
         </p>
         {latest && (
           <p className="mt-2 text-[11px] font-semibold text-[#6B5B45]">
@@ -128,6 +130,7 @@ export default async function GoldHubPage() {
                 </p>
                 <p className="text-[11px] font-bold text-[#5E6B66]">
                   عيار 21 / جرام
+                  {country.key === "egypt" ? " — تقدير محلي" : ""}
                 </p>
                 <p
                   className={`mt-1 text-xs font-bold ${
@@ -162,7 +165,9 @@ export default async function GoldHubPage() {
           سعر الجرام = سعر الأونصة العالمي ÷ 31.1035 × سعر صرف العملة × نسبة
           العيار. عيار 21 = 87.5% من الذهب الخالص، وعيار 24 = 99.9%. السعر
           المعروض لا يشمل مصنعية الصاغة أو الضريبة، لذلك سعر الشراء من المحل
-          يكون أعلى عادة.
+          يكون أعلى عادة. في مصر نستخدم دولار الصاغة التقديري (سعر البنك +{" "}
+          {EGYPT_GOLD_FX_PREMIUM} ج.م) لأن السوق المحلي يتسعّر أعلى من البنك،
+          ونوضح السعر العالمي العادل والفرق في صفحة كل دولة.
         </p>
         <p className="mt-2">
           لو أردت حساب قيمة قطعة محددة أو زكاتها، استخدم حاسبة الذهب وحاسبة

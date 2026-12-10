@@ -1,4 +1,10 @@
 import { toGregorian, toHijri } from "@/lib/hijri";
+import {
+  EGYPT_GOLD_FX_PREMIUM,
+  EGYPT_GOLD_FX_PREMIUM_AS_OF,
+  EGYPT_GOLD_FX_PREMIUM_HIGH,
+  EGYPT_GOLD_FX_PREMIUM_LOW,
+} from "@/lib/gold-fx";
 
 const GOLD_WORKER = "https://green-darkness-beba.nutnutnut223344.workers.dev";
 const SAR_PER_USD = 3.75;
@@ -42,6 +48,12 @@ export interface GoldCountry {
   timezone: string;
   jewelryVatRate: number;
   fixedFx?: number;
+  /** فرق «دولار الصاغة» فوق سعر البنك، بالعملة المحلية لكل دولار أمريكي */
+  goldFxPremium?: number;
+  goldFxPremiumLow?: number;
+  goldFxPremiumHigh?: number;
+  /** تاريخ آخر مراجعة لفرق دولار الصاغة (YYYY-MM-DD) */
+  goldFxPremiumAsOf?: string;
 }
 
 export const GOLD_COUNTRIES: Record<GoldCountryKey, GoldCountry> = {
@@ -65,6 +77,10 @@ export const GOLD_COUNTRIES: Record<GoldCountryKey, GoldCountry> = {
     intlLocale: "ar-EG-u-nu-latn",
     timezone: "Africa/Cairo",
     jewelryVatRate: 0,
+    goldFxPremium: EGYPT_GOLD_FX_PREMIUM,
+    goldFxPremiumLow: EGYPT_GOLD_FX_PREMIUM_LOW,
+    goldFxPremiumHigh: EGYPT_GOLD_FX_PREMIUM_HIGH,
+    goldFxPremiumAsOf: EGYPT_GOLD_FX_PREMIUM_AS_OF,
   },
   uae: {
     key: "uae",
@@ -209,10 +225,29 @@ export interface GoldBullionItem {
   usd: number;
 }
 
+export interface GoldMarketEstimate {
+  /** سعر الدولار الرسمي في البنك */
+  bankFxRate: number;
+  /** سعر الدولار المستخدم في تسعير الذهب محليًا (البنك + فرق الصاغة) */
+  goldFxRate: number;
+  /** فرق دولار الصاغة فوق البنك */
+  premium: number;
+  premiumLow: number | null;
+  premiumHigh: number | null;
+  premiumAsOf: string | null;
+  /** السعر العالمي العادل محسوبًا بسعر البنك */
+  fairK24: number;
+  fairK21: number;
+  /** فرق تقدير السوق المحلي عن السعر العادل لعيار 21 */
+  gapK21: number;
+  gapPercentK21: number;
+}
+
 export interface GoldDailyData {
   country: GoldCountry;
   usdPerOz: number;
   fxRate: number;
+  market: GoldMarketEstimate;
   updatedAt: string;
   current: {
     ounce: number;
@@ -274,12 +309,17 @@ export async function getGoldDaily(
   ]);
 
   const usdPerOz = gold?.price;
-  const fxRate =
+  const bankFxRate =
     typeof egpRate === "number" && Number.isFinite(egpRate) && egpRate > 0
       ? egpRate
       : null;
 
-  if (!usdPerOz || !Number.isFinite(usdPerOz) || usdPerOz <= 0 || fxRate === null) {
+  if (
+    !usdPerOz ||
+    !Number.isFinite(usdPerOz) ||
+    usdPerOz <= 0 ||
+    bankFxRate === null
+  ) {
     // عند تفعيل throwOnFailure أثناء ISR، يحتفظ Next.js بآخر نسخة كاش سليمة
     // بدل استبدالها بصفحة خطأ 200 OK قد يفهرسها Googlebot كـ Soft 404.
     if (options?.throwOnFailure) {
@@ -288,6 +328,8 @@ export async function getGoldDaily(
     return null;
   }
 
+  const premium = country.goldFxPremium ?? 0;
+  const fxRate = bankFxRate + premium;
   const factor = fxRate / SAR_PER_USD;
   const usdGram24 = usdPerOz / GOLD_OUNCE_GRAMS;
   const current24 = usdGram24 * fxRate;
@@ -330,6 +372,14 @@ export async function getGoldDaily(
   const change21 = current21 - previous21;
   const changePercent = previous24 > 0 ? (change24 / previous24) * 100 : 0;
 
+  // السعر العالمي «العادل» بسعر البنك، وفرق تقدير السوق المحلي عنه.
+  const fair24 = usdGram24 * bankFxRate;
+  const fairK24 = round(fair24, 2);
+  const fairK21 = round(fair24 * (21 / 24), 2);
+  const gapK21 = round(current21 - fairK21, 2);
+  const gapPercentK21 =
+    fairK21 > 0 ? round((gapK21 / fairK21) * 100, 2) : 0;
+
   const weekAgo = history.length >= 7 ? history[history.length - 7] : history[0];
   const weekChangePercent =
     weekAgo && weekAgo.price21 > 0
@@ -366,6 +416,24 @@ export async function getGoldDaily(
     country,
     usdPerOz: round(usdPerOz, 2),
     fxRate: round(fxRate, 4),
+    market: {
+      bankFxRate: round(bankFxRate, 4),
+      goldFxRate: round(fxRate, 4),
+      premium: round(premium, 2),
+      premiumLow:
+        country.goldFxPremiumLow !== undefined
+          ? round(country.goldFxPremiumLow, 2)
+          : null,
+      premiumHigh:
+        country.goldFxPremiumHigh !== undefined
+          ? round(country.goldFxPremiumHigh, 2)
+          : null,
+      premiumAsOf: country.goldFxPremiumAsOf ?? null,
+      fairK24,
+      fairK21,
+      gapK21,
+      gapPercentK21,
+    },
     updatedAt: gold?.updatedAt || new Date().toISOString(),
     current: {
       ounce: round(usdPerOz * fxRate, 2),

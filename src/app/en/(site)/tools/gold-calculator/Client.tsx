@@ -22,7 +22,12 @@ interface GoldPrice {
   priceUsdPerOz: number;
   pricePerGram24k: { usd: number; sar: number; egp: number };
   karatPrices: { karat: number; usd: number; sar: number; egp: number }[];
-  fx: { usdToSar: number; usdToEgp: number };
+  fx: {
+    usdToSar: number;
+    usdToEgp: number;
+    bankUsdToEgp?: number;
+    goldPremiumEgp?: number;
+  };
   updatedAt: string;
 }
 
@@ -60,7 +65,7 @@ const faqs = [
   {
     question: "How is the gold spot price calculated?",
     answer:
-      "The spot price comes from international markets tracked by the London Bullion Market Association (LBMA). Our tool fetches live prices and converts them to USD, SAR (pegged at 3.75), and EGP (live rate). Per-gram prices use the formula: spot ÷ 31.1035 × 3.75 × (karat ÷ 24).",
+      "The spot price comes from international markets tracked by the London Bullion Market Association (LBMA). Our tool fetches live prices and converts them to USD, SAR (pegged at 3.75), and EGP (the Egyptian gold-market estimate: bank rate plus a small local premium). Per-gram USD = spot ÷ 31.1035 × (karat ÷ 24); SAR = that × 3.75.",
   },
   {
     question: "What is a craftsmanship (making) charge?",
@@ -102,7 +107,7 @@ const relatedTools = [
 const seoContent = [
   "Welcome to the Gold Price & Craftsmanship Calculator on adwatak.cloud — your complete tool for tracking live gold prices in USD, SAR, and EGP, calculating making charges, and estimating Zakat. Whether you're buying jewelry in Riyadh, investing in gold bars, or checking today's rate in Cairo, get instant, accurate calculations based on real-time market data from LBMA sources.",
   "The Craftsmanship Calculator is the standout feature: enter the weight, karat, and total price your dealer quotes — our tool instantly computes the raw gold value, applicable taxes (15% standard or 5% for bullion), and the precise making charge per gram. A smart verdict system tells you if the price is competitive, fair, needs comparison, or requires negotiation — empowering you to make informed purchasing decisions.",
-  "Track the 30-day gold price trend with our interactive history chart, covering 24K per-gram prices. Use the Zakat calculator to determine your annual gold Zakat obligation at 2.5% of market value. All calculations respect local market conventions: SAR is pegged at 3.75/USD, EGP rates update live, and craftsmanship thresholds reflect real-world Gulf and Egyptian market norms.",
+  "Track the 30-day gold price trend with our interactive history chart, covering 24K per-gram prices. Use the Zakat calculator to determine your annual gold Zakat obligation at 2.5% of market value. All calculations respect local market conventions: SAR is pegged at 3.75/USD, Egyptian EGP prices follow the local gold-market rate rather than the bank rate alone, and craftsmanship thresholds reflect real-world Gulf and Egyptian market norms.",
 ];
 
 // ─── Price Bar Component ──────────────────────────────────
@@ -445,7 +450,9 @@ export default function Client() {
                 {/* Last Updated */}
                 <p className="text-xs text-[#A09080]">
                   Last updated: {new Date(price.updatedAt).toLocaleString("en-US")} · FX: 1 USD ={" "}
-                  {price.fx.usdToSar} SAR / {fmt(price.fx.usdToEgp)} EGP
+                  {price.fx.usdToSar} SAR /{" "}
+                  {fmt(price.fx.bankUsdToEgp ?? price.fx.usdToEgp)} EGP bank /{" "}
+                  {fmt(price.fx.usdToEgp)} EGP gold market
                 </p>
               </>
             ) : (
