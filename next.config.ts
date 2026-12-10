@@ -101,6 +101,8 @@ const nextConfig: NextConfig = {
       // /tools and /en/tools are real hub pages now — no redirects here.
 
       // ── GSC 404 cleanup (2026-12-03): crawled URLs that no longer exist ──
+      { source: "/tools/image", destination: "/tools/image-compressor", permanent: true },
+      { source: "/en/tools/image", destination: "/en/tools/image-compressor", permanent: true },
       { source: "/en/tools/seo", destination: "/en/tools/seo-content-generator", permanent: true },
       // EN post never existed; the Arabic article is the only live version.
       { source: "/en/blog/password-security-guide-2026", destination: "/blog/password-security-guide-2026", permanent: true },
