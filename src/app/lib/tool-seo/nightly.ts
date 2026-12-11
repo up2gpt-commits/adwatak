@@ -1168,4 +1168,191 @@ export const nightly: ToolSeoCluster = {
       ]
     },
   },
+  "seo-audit": {
+    en: {
+      title: "SEO Audit: Check Any Page in Seconds",
+      description: "Audit any page for free: title and description length, heading order, alt text, internal links, canonical and schema, then a prioritized fix list.",
+      headings: [
+        {
+          h: "What the audit reads, and the order to fix what it finds",
+          p: [
+            "The audit fetches the URL you paste, parses the HTML the server returns, and grades the signals a crawler meets first: the title tag and its length, the meta description, the heading outline, how much text the page carries, images without alt text, internal and external links, the canonical tag, the robots meta tag, hreflang, and whether JSON-LD schema is present. Nothing is judged from how the page looks — a missing alt attribute or a second H1 is read out of the markup.",
+            "Fix in this order: title, meta description, one H1 that names the topic, then content depth, then images and links. Those five decide whether the page can compete for its topic at all; schema, canonical and hreflang mostly affect how the page is displayed or indexed rather than whether it deserves the position. A flawless schema block will not rescue a page with nothing to say, so do not chase a 100/100 — get the first five right and re-run the audit to see the delta.",
+          ],
+        },
+        {
+          h: "Where the score misleads, and what one URL cannot see",
+          p: [
+            "A single-page audit sees one page, not a site. Duplicate titles spread across forty pages, a category page that links nowhere, fifty thin tool pages — none of that appears in a one-URL report. Audit the templates you actually use: the homepage, one tool page, one blog post, one category page, one legal page. If a defect repeats across those five, it is a template problem, and fixing it once fixes every page built from it.",
+            "Two red marks are usually false alarms. A client-rendered page can look empty to the fetcher because the text arrives by JavaScript after the first HTML response — a visitor sees a full page while the report counts almost no words. And a deliberately long title, or a 200-word privacy page, may be flagged as a defect when it is a decision. Read each mark and ask what a person actually sees, then fix the ones that are real.",
+            "Ranking also depends on things no on-page check can measure: whether the page answers the query, how many other pages link to it, and how the site behaves on a phone over a weak connection. Use the audit to clear obstacles, not to predict position.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does a high score mean the page will rank?",
+          answer: "No. The score counts how many on-page boxes are ticked, not whether the page answers the search query or has earned links. A page can score 95 and sit on the fourth results page, and another can score 60 and rank well because it is exactly what the query asked for. Treat the number as a checklist, not a forecast.",
+        },
+        {
+          question: "Why does my JavaScript-heavy page show almost no content?",
+          answer: "The audit reads the HTML the server returns — the same first response a crawler gets. If the body text is injected after load, the word count stays low even though a visitor sees a complete page. Server-rendered or prerendered pages do not have this problem, which is why a prerendered page and a client-rendered one can score very differently with identical content.",
+        },
+        {
+          question: "Can I audit a page behind a login?",
+          answer: "No. The fetcher is anonymous, so a password wall or a bot check returns a login screen or a 403 and the audit grades that instead of your page. Export the page HTML and audit a public copy, or skip the protected area and audit the pages a search engine can actually reach.",
+        },
+      ],
+    },
+  },
+  "typing-test": {
+    en: {
+      title: "Typing Speed Test — WPM and Accuracy",
+      description: "Measure your typing speed in 60 seconds: words per minute, accuracy and error count, in English or Arabic, with no signup and nothing to install.",
+      headings: [
+        {
+          h: "How words per minute is actually calculated",
+          p: [
+            "Nearly every typing test uses the five-character standard, and that is why a minute of typing is not a minute of writing words. One word equals five characters including spaces, so 300 characters in a minute reads as 60 WPM no matter how many real words those characters formed. Gross speed counts everything you produced; net speed subtracts the mistakes, and net is the figure that reflects usable output.",
+            "A fixed sixty-second run measures burst speed, not the speed you would hold through a long report. Short runs swing too: one hesitation over an unusual word costs a couple of WPM, so the same typist can read 52 on one attempt and 61 on the next. Take three runs and use the middle one rather than the best, and change the passage between attempts — memorising the text inflates the score without making anyone faster at real work.",
+          ],
+        },
+        {
+          h: "What the accuracy figure is telling you",
+          p: [
+            "Accuracy is the share of keystrokes that matched the expected text, and it matters more than raw speed because a fast draft full of corrections is slower to finish than a slower clean one. Every error costs three times: the keystroke that produced it, the keystroke that removes it, and the pause where you notice it. A typist at 70 WPM and 97% accuracy usually delivers more finished text per hour than one at 85 WPM and 88%.",
+            "The usual cause of a mid-80s score is not finger speed but rhythm — bursts of typing followed by a pause while the eyes hunt for the next word. Reading one word ahead of the fingers fixes more of that than drilling the keyboard. Switching between Arabic and English in the same session also depresses the score honestly: the two layouts put different characters under different fingers, and muscle memory does not transfer between them.",
+            "Use the numbers to change one thing at a time. Repair accuracy first and let speed follow; typing clean text at 45 WPM and pushing it to 55 is a few weeks of short daily practice, whereas forcing speed while the error rate stays the same tends to plateau just above where you started.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is there a standard good typing speed?",
+          answer: "There is no official benchmark. As a practical guide: 40 WPM is roughly where typing stops being the bottleneck for ordinary office work, 60 to 70 WPM is comfortable for heavy email and documentation, and above 80 WPM is the range that benefits programming and transcription. Judge yourself against the work you actually do, not against a leaderboard.",
+        },
+        {
+          question: "Why is my Arabic score lower than my English one?",
+          answer: "Arabic and English layouts place different characters under different fingers, so a skill built on one does not transfer to the other. Arabic also joins letters, and the text is read right to left on the same physical keyboard. If you type mostly in one language, the other score will lag until you practise it on its own.",
+        },
+        {
+          question: "Does the test measure real typing or only copying?",
+          answer: "Copying, because that is what a timed test can measure. Real writing also involves composing sentences, revising drafts and switching to the mouse; those cost time the WPM figure never includes. Use the score to track progress, not to predict how long a document will take.",
+        },
+      ],
+    },
+  },
+  "qr-reader": {
+    en: {
+      title: "QR Code Reader: Scan From Image or Camera",
+      description: "Read any QR code from a photo, screenshot or your camera and see the decoded link or text before opening it. Runs in the browser, nothing to install.",
+      headings: [
+        {
+          h: "Reading a code from an image versus from the live camera",
+          p: [
+            "Image mode is the one to use when the code is already on your device: a screenshot of a boarding pass, a photo of a poster, a code cropped out of a PDF invoice, or one a colleague sent in a chat. The decoder needs enough pixels for the modules — the small squares — to stay distinct, so a screenshot is almost always sharper than a photograph taken at an angle. If a photo refuses to decode, crop tightly to the code and try again before taking another picture.",
+            "Camera mode reads continuously from the video stream, which suits a code printed on paper, a product label, or a screen you are not allowed to touch. Browsers grant camera access only over HTTPS and only after an explicit prompt; if nothing happens, the permission was probably blocked for the site — re-allow it from the address bar and reload. Give the lens a second to focus, because most failures here are motion blur rather than a damaged code.",
+            "Both modes end the same way: the decoded payload is shown as text before anything opens, so a link can be read, copied or rejected instead of followed blindly.",
+          ],
+        },
+        {
+          h: "What a code can hold, and why the decoded text matters",
+          p: [
+            "A QR code is a container for text. Usually that text is a web address, but it can equally be a plain paragraph, a phone number in tel: form, an email address with a subject filled in, a Wi-Fi credential, or a vCard contact. Because the payload has no fixed type, the only honest advice is to read it first — the tool shows the raw string and you decide whether to open the link, dial the number or throw it away.",
+            "The code itself cannot install anything; the risk lives at the destination. A printed sticker placed over a genuine code at a car park or on a restaurant table is the classic case, and the address hidden underneath is often a convincing lookalike of the real one. Reading the decoded URL before tapping is the whole defence, and it is the reason a reader that displays the payload beats a camera app that opens links directly.",
+            "Generating codes works the same way in reverse: test the printed result with a reader before sending it to the printer, keep a generous blank margin around it, and do not shrink it below roughly two centimetres for a link that has to be read at arm's length.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why does a QR code in a photo fail to decode?",
+          answer: "Almost always image quality: too few pixels across the code, motion blur, glare on a glossy surface, or a steep camera angle. Crop tightly to the code, pick the sharpest frame, and retry. A code that still fails from a clean flat screenshot is usually physically damaged or partly covered.",
+        },
+        {
+          question: "Does the image leave my device?",
+          answer: "No. Decoding runs in the browser, so the photo or screenshot you select is read locally and never uploaded. Camera mode processes the video stream on the device as well, which is why the tool keeps working when the connection drops.",
+        },
+        {
+          question: "Can a QR code contain a virus?",
+          answer: "The code is only text and cannot execute anything by itself. What it can do is point at a malicious page, a premium-rate number, or a Wi-Fi network that captures your traffic. Reading the decoded content before acting on it is the check that actually protects you.",
+        },
+      ],
+    },
+  },
+  "social-character-counter": {
+    en: {
+      title: "Character Counter for X, Instagram and TikTok",
+      description: "Count characters for X, Instagram, TikTok, LinkedIn and YouTube as you type, with each platform limit shown live and a warning before a post is cut.",
+      headings: [
+        {
+          h: "The limits that decide where a post gets cut",
+          p: [
+            "Every platform counts to a different ceiling, and those ceilings shape a post more than any style guide. X allows 280 characters on a standard account; Instagram and TikTok captions allow 2,200; a LinkedIn post allows 3,000; a YouTube title is cut at 100 characters and a description at 5,000. Writing once and pasting everywhere therefore needs a plan: write the long version first, then cut a 280-character opening that stands on its own, because that is the version most readers will see.",
+            "Two rules catch people out. On X a link always counts as 23 characters regardless of its real length, so a long tracking URL does not eat the whole allowance — but the visible URL and the counted length then disagree, which makes a hand count unreliable. And a post that fits in the composer can still be truncated by a third-party client that has not caught up with the current limit.",
+          ],
+        },
+        {
+          h: "Cutting a post down without losing the point",
+          p: [
+            "The fastest trim is structural, not verbal. Move the detail into a reply or the first comment and keep the main post to the claim plus the reason to care. Replace a clause with a full stop, delete adverbs that merely repeat the verb, and turn a list of three into a list of two. Most drafts lose a fifth of their length that way without losing a single idea.",
+            "Then check what survives the fold. The first line is the only one guaranteed to be visible in a feed, so it has to carry the point alone; hashtags and mentions belong at the end, where they can be dropped, not sprinkled through the sentence. If the post still will not fit, it is usually two posts — a short thread reads better than a paragraph squeezed under the limit.",
+            "Keep a margin of about ten characters. Emoji, line breaks and a final link can push a post over between your count and the publish button, and some platforms count a wrapped link differently from the composer.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does a link count as its full length?",
+          answer: "On X, no: any URL counts as 23 characters whatever its real length, which is why the counter and the composer can disagree. Most other platforms count the characters as typed. When the number matters, paste the exact text you will publish instead of estimating it.",
+        },
+        {
+          question: "Why does my counter disagree with the app's own?",
+          answer: "Three common reasons: the platform counts emoji and some scripts differently, a URL is shortened or expanded at publish time, and the composer may add hidden characters such as a trailing space or an appended mention. Treat the platform's own warning as final, and keep a small margin so the difference never matters.",
+        },
+        {
+          question: "Do line breaks count as characters?",
+          answer: "Yes, every line break counts on all the major platforms, and consecutive breaks are counted one by one. They are cheap inside a 2,200-character caption and expensive in a 280-character post, where three breaks can cost you a word.",
+        },
+      ],
+    },
+  },
+  "timezone-converter": {
+    en: {
+      title: "Time Zone Converter With DST Support",
+      description: "Convert a time between any two time zones with daylight saving handled automatically, and see the date change when the offset crosses midnight in either city.",
+      headings: [
+        {
+          h: "Planning a call without getting the day wrong",
+          p: [
+            "Mistakes in cross-zone scheduling are rarely about the hour and almost always about the date. Once the offset is large enough — nine, ten, twelve hours — the same moment falls on a different calendar day in the two cities, so a 09:00 Monday meeting in Tokyo is Sunday evening in New York. Convert the moment and read the date printed next to it before the invitation goes out.",
+            "Half-hour and quarter-hour offsets are the second trap. India runs on UTC+5:30, Nepal on UTC+5:45, Iran on UTC+3:30 and parts of Australia on UTC+9:30, so the difference between two cities is not always a whole number of hours — and a calendar that only offers whole-hour offsets will be quietly thirty minutes wrong.",
+            "Anchor the conversion on the city where the meeting is hardest to move. If one participant would be joining at 22:00 local time, that is the constraint; shifting the anchor to the majority's morning looks reasonable on paper and produces a call half the room attends reluctantly.",
+          ],
+        },
+        {
+          h: "Why the offset changes, and which meetings shift with it",
+          p: [
+            "An offset is not a property of a city, it is a property of a date. Most of Europe and North America move their clocks twice a year, several countries in the Gulf and East Asia never do, and the rules themselves change: Egypt reinstated daylight saving in 2023, Mexico dropped it in 2022, and Turkey has stayed on UTC+3 all year since 2016. A converter backed by the IANA time zone database follows those decisions; a hardcoded table does not.",
+            "For a recurring meeting the consequence is precise. If both cities observe daylight saving but switch on dates a few weeks apart, the wall-clock time shifts during that gap — usually one or two weeks a year when a 15:00 call becomes 14:00 or 16:00 for one side. If only one city observes it, the difference changes by a full hour twice a year and then stays put. Put both transition dates in the calendar as reminders, and state the meeting in one reference zone so the intent survives the shift.",
+            "For anything that must not drift — a release window, a market open, a flight connection — write the time in UTC and convert only for display. UTC has no daylight saving, so the reference never moves and only the local label does.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does the converter handle daylight saving automatically?",
+          answer: "Yes. Each zone is resolved to the rule in force on the date you convert, so a July meeting and a January one can have different offsets for the same pair of cities. The rules come from the IANA database shipped with your browser, so if a country changed its rules very recently, update the browser before relying on the result.",
+        },
+        {
+          question: "Why is the difference 3.5 hours instead of 4?",
+          answer: "Because not every zone sits on a whole-hour offset. India is UTC+5:30, Nepal UTC+5:45, Iran UTC+3:30 and parts of Australia UTC+9:30, so any difference involving them lands on the half or quarter hour. The converted time shows the minutes — 14:30 rather than 14:00.",
+        },
+        {
+          question: "Which time should I write in an invitation?",
+          answer: "Put the time in the calendar so each guest's client localises it, then write the UTC time in the description as the fixed reference. If you must write a local time in the body, name the city beside it — '15:00 Cairo (13:00 UTC)' — because a bare hour becomes ambiguous the moment daylight saving changes.",
+        },
+      ],
+    },
+  },
 };

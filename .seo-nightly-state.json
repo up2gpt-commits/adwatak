@@ -27,23 +27,18 @@
   "qibla-camera",
   "qibla-direction",
   "qr-generator",
-  "qr-reader",
   "random-number",
   "salary-calculator",
   "saudi-salary-calculator",
-  "seo-audit",
   "seo-content-generator",
   "silence-remover",
-  "social-character-counter",
   "stopwatch",
   "tasbeeh-counter",
   "temperature-converter",
   "text-case",
   "text-cleaner",
   "text-compare",
-  "timezone-converter",
   "today-matches",
-  "typing-test",
   "uae-salary-calculator",
   "unit-converter",
   "uuid-generator",
@@ -84,16 +79,21 @@
   "image-resizer",
   "installment-calculator",
   "ip-lookup",
-  "signature-maker",
-  "pdf-compressor",
-  "umrah-calculator",
-  "lorem-ipsum",
-  "mosquito-repellent",
-  "pdf-splitter",
   "keyword-research",
-  "pdf-to-word",
+  "lorem-ipsum",
+  "markdown-editor",
+  "mosquito-repellent",
+  "pdf-compressor",
   "pdf-merger",
-  "markdown-editor"
+  "pdf-splitter",
+  "pdf-to-word",
+  "qr-reader",
+  "seo-audit",
+  "signature-maker",
+  "social-character-counter",
+  "timezone-converter",
+  "typing-test",
+  "umrah-calculator"
  ],
  "runs": [
   {
@@ -231,6 +231,46 @@
    "sitemap_bad": 0,
    "result": "ok",
    "note": "queue re-measured live before choosing (many already deep: ideal-weight 2064, image-to-text 1824, inheritance 2190, image-compressor 1449, name-generator 1153). Took the 5 thinnest instead of queue order: pdf-splitter 653->1235, keyword-research 696->1319, pdf-to-word 708->1244, pdf-merger 715->1281, markdown-editor 727->1317. SERP titles rebuilt (keyword-research 21->41, markdown-editor 15->41, pdf-to-word/pdf-merger had desc-fragment titles), descs 147-157. prewarm 355/355 ok."
+  },
+  {
+   "date": "2026-12-11",
+   "batch": [
+    "seo-audit",
+    "typing-test",
+    "qr-reader",
+    "social-character-counter",
+    "timezone-converter"
+   ],
+   "selection": "re-measured all 52 queue pages live, took the 5 thinnest (seo-audit 676, typing-test 688, qr-reader 701, social-character-counter 718, timezone-converter 727 words)",
+   "deploy_version": "9b4a7768-4e70-4977-8ab7-4e6535228c71",
+   "audit_issues_before": 1,
+   "audit_issues_after": 0,
+   "audit_note": "the single 'issue' was a detector false positive: scripts/seo_nightly_audit.py flagged the deliberate /_next/static/media/ carve-out as a blanket /_next block. Live robots.txt was already correct; the regex was fixed, no site change needed.",
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "live_words": {
+    "seo-audit": 1265,
+    "typing-test": 1243,
+    "qr-reader": 1285,
+    "social-character-counter": 1226,
+    "timezone-converter": 1305
+   },
+   "words_before": {
+    "seo-audit": 676,
+    "typing-test": 688,
+    "qr-reader": 701,
+    "social-character-counter": 718,
+    "timezone-converter": 727
+   },
+   "serp_titles": {
+    "seo-audit": "SEO Audit: Check Any Page in Seconds",
+    "typing-test": "Typing Speed Test — WPM and Accuracy",
+    "qr-reader": "QR Code Reader: Scan From Image or Camera",
+    "social-character-counter": "Character Counter for X, Instagram and TikTok",
+    "timezone-converter": "Time Zone Converter With DST Support"
+   },
+   "result": "ok",
+   "note": "2 new H2 sections + 3 new FAQs per page in src/app/lib/tool-seo/nightly.ts (append-only merge). Old truncated auto-padded titles replaced (e.g. 'SEO Audit Tool — Audit and analyze any website's' -> 36 chars). Descriptions on 3 pages still served from tool-metadata.ts (already 154-158 chars, in range). tsc clean, build+deploy via wrangler.prod.jsonc, all 5 URLs 200 with new sections + new FAQ text in the served HTML."
   }
  ],
  "known_gsc_issues": {
