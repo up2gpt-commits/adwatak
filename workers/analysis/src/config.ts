@@ -18,6 +18,7 @@ export const DEFAULT_GOLD_FALLBACK_URL =
   "https://green-darkness-beba.nutnutnut223344.workers.dev";
 
 export const DEFAULT_FCM_TOPIC = "daily-analysis-ar";
+export const DEFAULT_FCM_TOPIC_EN = "daily-analysis-en";
 export const FCM_ANDROID_CHANNEL_ID = "dahabak_daily_analysis";
 export const FCM_CLICK_ACTION = "com.example.OPEN_ANALYSIS";
 export const FCM_TOKEN_URL = "https://oauth2.googleapis.com/token";

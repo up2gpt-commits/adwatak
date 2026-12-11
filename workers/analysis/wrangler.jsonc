@@ -29,7 +29,8 @@
     "ADVISOR_MODEL": "deepseek-v4-flash",
     "PROMPT_VERSION": "phase2a-v1",
     "GOLD_FALLBACK_URL": "https://green-darkness-beba.nutnutnut223344.workers.dev",
-    "FCM_TOPIC": "daily-analysis-ar"
+    "FCM_TOPIC": "daily-analysis-ar",
+    "FCM_TOPIC_EN": "daily-analysis-en"
   },
 
   // FCM (HTTP v1) needs a Firebase service account. Store the whole JSON as a

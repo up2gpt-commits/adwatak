@@ -86,8 +86,14 @@ def main():
     robots_ok = st == 200
     if not robots_ok:
         issues.append({"type": "robots_unreachable", "status": st})
-    if re.search(r"^\s*Disallow:\s*/_next", robots_txt, re.M):
-        issues.append({"type": "robots_blocks_next", "detail": "Disallow: /_next/ stops Googlebot fetching JS/CSS"})
+    # Only a blanket /_next/ block is a defect: it stops Googlebot fetching the
+    # JS/CSS chunks it needs to render. The `/ _next/static/media/` carve-out is
+    # deliberate (fonts are not pages) and must not be flagged.
+    next_blocks = re.findall(r"^\s*Disallow:\s*(/_next\S*)", robots_txt, re.M)
+    blanket = [b for b in next_blocks if not b.startswith("/_next/static/media")]
+    if blanket:
+        issues.append({"type": "robots_blocks_next",
+                       "detail": "blanket /_next disallow stops Googlebot fetching JS/CSS: %s" % blanket})
     if "/og/" not in robots_txt:
         issues.append({"type": "robots_missing_og_block", "detail": "dead /og/* URLs are crawlable"})
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_FCM_TOPIC,
+  DEFAULT_FCM_TOPIC_EN,
   FCM_ANDROID_CHANNEL_ID,
   FCM_CLICK_ACTION,
   FCM_SCOPE,
@@ -299,5 +300,38 @@ describe("FCM report message", () => {
     );
 
     expect(message.message.topic).toBe("custom-topic");
+  });
+
+  it("uses the English topic, copy and URL for an English report", () => {
+    const message = buildReportPushMessage(
+      env,
+      report({
+        lang: "en",
+        headline: "XAU/USD rises above resistance",
+      }),
+      now
+    );
+
+    expect(message.message.topic).toBe(DEFAULT_FCM_TOPIC_EN);
+    expect(message.message.notification.title).toBe(
+      "Today's gold report is out"
+    );
+    expect(message.message.notification.body).toBe(
+      "XAU/USD rises above resistance"
+    );
+    expect(message.message.data.lang).toBe("en");
+    expect(message.message.data.url).toBe(
+      "https://adwatak.cloud/en/analysis/2026-12-04"
+    );
+  });
+
+  it("honours a custom English topic", () => {
+    const message = buildReportPushMessage(
+      { ...env, FCM_TOPIC_EN: "custom-en-topic" } as Env,
+      report({ lang: "en" }),
+      now
+    );
+
+    expect(message.message.topic).toBe("custom-en-topic");
   });
 });

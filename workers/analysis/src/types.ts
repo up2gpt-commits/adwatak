@@ -291,4 +291,5 @@ export interface Env {
   FCM_SERVICE_ACCOUNT_JSON?: string;
   FCM_PROJECT_ID?: string;
   FCM_TOPIC?: string;
+  FCM_TOPIC_EN?: string;
 }

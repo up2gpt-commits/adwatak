@@ -290,28 +290,26 @@ export async function generateDailyReport(
       tokensOut: ai.tokensOut,
     });
 
-    // FCM is event-based: one push per published report. The existing topic is
-    // Arabic; do not duplicate notifications for the English edition.
+    // FCM is event-based: one push per published report. Arabic and English
+    // have separate topics, and each app subscribes only to its UI language.
     let push: PushOutcome | undefined;
-    if (lang === "ar") {
-      try {
-        push = await sendReportPush(env, report);
-        if (push.status === "failed") {
-          console.warn("Daily analysis FCM push failed", push.error);
-        }
-      } catch (pushError) {
-        console.warn(
-          "Daily analysis FCM push threw unexpectedly",
-          String(pushError)
-        );
-        push = {
-          status: "failed",
-          error:
-            pushError instanceof Error
-              ? pushError.message
-              : String(pushError),
-        };
+    try {
+      push = await sendReportPush(env, report);
+      if (push.status === "failed") {
+        console.warn("Daily analysis FCM push failed", push.error);
       }
+    } catch (pushError) {
+      console.warn(
+        "Daily analysis FCM push threw unexpectedly",
+        String(pushError)
+      );
+      push = {
+        status: "failed",
+        error:
+          pushError instanceof Error
+            ? pushError.message
+            : String(pushError),
+      };
     }
 
     await finishGenerationRun(env, runId, {

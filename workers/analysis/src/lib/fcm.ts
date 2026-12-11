@@ -1,5 +1,6 @@
 import {
   DEFAULT_FCM_TOPIC,
+  DEFAULT_FCM_TOPIC_EN,
   FCM_ANDROID_CHANNEL_ID,
   FCM_CLICK_ACTION,
   FCM_SCOPE,
@@ -297,6 +298,26 @@ function reportCopy(
   now: Date
 ): { title: string; body: string } {
   const isToday = report.date === nyDateKey(now);
+  const isEnglish = report.lang === "en";
+
+  if (isEnglish) {
+    if (report.isFallback) {
+      return {
+        title: isToday
+          ? "Today's gold report is ready — fallback"
+          : "Latest gold report — fallback",
+        body: isToday
+          ? "Today's fallback report is ready to read."
+          : "The latest fallback report is available.",
+      };
+    }
+    return {
+      title: isToday
+        ? "Today's gold report is out"
+        : "Latest gold report available",
+      body: report.headline || "Gramak's daily gold report is ready.",
+    };
+  }
 
   if (report.isFallback) {
     return {
@@ -321,8 +342,13 @@ export function buildReportPushMessage(
   now = new Date()
 ): FcmReportMessage {
   const copy = reportCopy(report, now);
-  const topic = env.FCM_TOPIC || DEFAULT_FCM_TOPIC;
-  const reportUrl = `${siteUrl(env)}/analysis/${report.date}`;
+  const isEnglish = report.lang === "en";
+  const topic = isEnglish
+    ? env.FCM_TOPIC_EN || DEFAULT_FCM_TOPIC_EN
+    : env.FCM_TOPIC || DEFAULT_FCM_TOPIC;
+  const reportUrl = isEnglish
+    ? `${siteUrl(env)}/en/analysis/${report.date}`
+    : `${siteUrl(env)}/analysis/${report.date}`;
 
   return {
     message: {
@@ -340,14 +366,14 @@ export function buildReportPushMessage(
       },
       android: {
         priority: "high",
-        collapse_key: "daily_analysis",
+        collapse_key: `daily_analysis_${report.lang}`,
         ttl: "86400s",
         notification: {
           channel_id: FCM_ANDROID_CHANNEL_ID,
           click_action: FCM_CLICK_ACTION,
           icon: "ic_notification",
           color: "#C9A24B",
-          tag: "daily_analysis",
+          tag: `daily_analysis_${report.lang}`,
           default_vibrate_timings: true,
           notification_priority: "PRIORITY_HIGH",
           visibility: "PUBLIC",

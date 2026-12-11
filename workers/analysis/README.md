@@ -37,7 +37,7 @@ adwatak-analysis Worker
         │
         ├── D1 daily_reports + generation_runs + push state
         ├── KV analysis:latest:ar / analysis:date:* / fcm token
-        └── FCM HTTP v1 topic push (daily-analysis-ar)
+        └── FCM HTTP v1 topic push (Arabic + English topics)
         │
         ▼
 adwatak.cloud/api/analysis (site proxy — phase 2B)
@@ -79,7 +79,7 @@ workers/analysis/
 │     ├─ push.ts                # publish-time push idempotency
 │     ├─ advisor.ts             # server-side AI advisor + daily quota
 │     └─ generator.ts
-├─ test/                        # 49 unit tests
+├─ test/                        # 51 unit tests
 ├─ wrangler.jsonc
 ├─ tsconfig.json
 ├─ vitest.config.ts
@@ -256,8 +256,10 @@ investment disclaimer.
 
 ## FCM push (event-based)
 
-A notification is sent once, immediately after a report is published. The same
-topic message covers both app states:
+A notification is sent once per language, immediately after a report is
+published. Arabic uses `daily-analysis-ar` and English uses
+`daily-analysis-en`; the app subscribes only to its current UI language. The
+same topic message covers both app states:
 
 - **App closed / background:** FCM displays the notification in the
   `dahabak_daily_analysis` channel.
@@ -269,8 +271,8 @@ topic message covers both app states:
 
 > **Current deployment:** Firebase project `testers-ar`, Android app
 > `com.aistudio.goldlive.egp` (app id
-> `1:653000480123:android:75932464122c1cb41e59de`), topic
-> `daily-analysis-ar`. To move to a dedicated Gramak project later, replace
+> `1:653000480123:android:75932464122c1cb41e59de`), topics
+> `daily-analysis-ar` and `daily-analysis-en`. To move to a dedicated Gramak project later, replace
 > both `app/google-services.json` and the Worker's
 > `FCM_SERVICE_ACCOUNT_JSON` secret; no code change is needed.
 
@@ -318,8 +320,10 @@ topic message covers both app states:
    the same Firebase project.
 2. Place it at `app/google-services.json` in the Gramak repo. It stays
    client-side and is gitignored.
-3. Rebuild and install the app. The app subscribes to `daily-analysis-ar` on
-   startup; the notification channel is created by `GoldApplication`.
+3. Rebuild and install the app. The app subscribes to the topic matching the
+   current UI language (`daily-analysis-ar` or `daily-analysis-en`) and switches
+   topics when the language changes; the notification channel is created by
+   `GoldApplication`.
 4. Test with the admin push endpoint above while the app is open and
    backgrounded. Android does not deliver FCM to a force-stopped app until the
    user opens it again.
@@ -478,7 +482,8 @@ remain on sample data until then.
 - `lang=en` is intentionally rejected until Phase 3.
 - FCM is Android-only; there is no iOS client.
 - Topic push reaches devices that have opened the app at least once and
-  subscribed to `daily-analysis-ar`; there is no per-user targeting yet.
+  subscribed to `daily-analysis-ar` or `daily-analysis-en`; there is no
+  per-user targeting yet.
 - The fallback report is deliberately conservative and marked `isFallback`.
 - Cloudflare free-plan CPU limits may be tight for the AI path; verify on the
   target plan before production.
