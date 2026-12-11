@@ -1697,6 +1697,23 @@ export const LEAGUES: LeagueDef[] = [
     },
   },
   {
+    // 2026-12-11: 122 competitions. Completes the four Brazilian state championships
+    // (paulista / carioca / mineiro were added 2026-12-05). It was left out then because
+    // a 61-day probe returned 0 — that was a snapshot between seasons, not a property of
+    // the competition. `probe_idle 31` now returns 6 fixtures on 2027-01-09 with Grêmio
+    // and Internacional, i.e. exactly the clubs the other three state championships
+    // carry. Same rule as ever: an idle result is a window snapshot, re-probe it.
+    // ⚠️ Renders nothing on ship day — the round is ~29 days out, outside the 3-day tab strip.
+    slug: "bra.camp.gaucho",
+    name: {
+      ar: "بطولة ولاية ريو غراندي دو سول (غاوتشو)",
+      en: "Campeonato Gaúcho",
+      tr: "Campeonato Gaúcho (Rio Grande do Sul eyalet şampiyonası)",
+      id: "Campeonato Gaúcho (kejuaraan negara bagian Rio Grande do Sul)",
+      fr: "Championnat de l'État du Rio Grande do Sul (Gaúcho)",
+    },
+  },
+  {
     // 2026-12-07: 120 competitions. Found by probe_cups.py, not by the league sweep —
     // it is a single-match competition: one real fixture in a 25-day window,
     // Sol de América vs Club Olimpia on 2026-12-11 23:00Z, i.e. two Paraguayan

@@ -35,7 +35,7 @@ export const daily: ToolSeoCluster = {
         {
           question: "لماذا يختلف عدد المباريات عن مواقع أخرى؟",
           answer:
-            "العدد يتبع عدد البطولات التي يغطيها كل مصدر. نحن نستعلم عن 121 بطولة تشمل الدوريات الأوروبية الكبرى ودوري روشن السعودي والبطولات القارية الأفريقية والآسيوية وتصفيات كأس العالم، ونذكر صراحة ما لا نغطيه مثل الدوري المصري المحلي بدلًا من إخفائه.",
+            "العدد يتبع عدد البطولات التي يغطيها كل مصدر. نحن نستعلم عن 122 بطولة تشمل الدوريات الأوروبية الكبرى ودوري روشن السعودي والبطولات القارية الأفريقية والآسيوية وتصفيات كأس العالم، ونذكر صراحة ما لا نغطيه مثل الدوري المصري المحلي بدلًا من إخفائه.",
         },
         {
           question: "متى تُحدَّث النتيجة بعد نهاية المباراة؟",
@@ -70,7 +70,7 @@ export const daily: ToolSeoCluster = {
         {
           question: "Why does the match count differ from other sites?",
           answer:
-            "The count follows how many competitions each source covers. We poll 121 competitions including the major European leagues, the Saudi Pro League, the African and Asian continental tournaments and World Cup qualifiers, and we state plainly what we do not cover — such as the domestic Egyptian Premier League — rather than hiding the gap.",
+            "The count follows how many competitions each source covers. We poll 122 competitions including the major European leagues, the Saudi Pro League, the African and Asian continental tournaments and World Cup qualifiers, and we state plainly what we do not cover — such as the domestic Egyptian Premier League — rather than hiding the gap.",
         },
         {
           question: "When does a score update after full time?",
@@ -105,7 +105,7 @@ export const daily: ToolSeoCluster = {
         {
           question: "Maç sayısı neden diğer sitelerden farklı?",
           answer:
-            "Sayı, her kaynağın kaç turnuvayı kapsadığına bağlıdır. Biz büyük Avrupa ligleri, Suudi Pro Ligi, Afrika ve Asya kıta turnuvaları ve dünya kupası elemeleri dahil 121 turnuvayı sorgularız; Mısır yerel Premier Ligi gibi kapsamadığımız alanları gizlemek yerine açıkça belirtiriz.",
+            "Sayı, her kaynağın kaç turnuvayı kapsadığına bağlıdır. Biz büyük Avrupa ligleri, Suudi Pro Ligi, Afrika ve Asya kıta turnuvaları ve dünya kupası elemeleri dahil 122 turnuvayı sorgularız; Mısır yerel Premier Ligi gibi kapsamadığımız alanları gizlemek yerine açıkça belirtiriz.",
         },
         {
           question: "Maç bittikten sonra skor ne zaman güncellenir?",
@@ -140,7 +140,7 @@ export const daily: ToolSeoCluster = {
         {
           question: "Mengapa jumlah pertandingan berbeda dari situs lain?",
           answer:
-            "Jumlahnya mengikuti berapa banyak kompetisi yang dicakup tiap sumber. Kami menanyakan 121 kompetisi termasuk liga besar Eropa, Liga Pro Saudi, turnamen kontinental Afrika dan Asia serta kualifikasi Piala Dunia, dan kami menyatakan secara terbuka apa yang tidak kami cakup — seperti Liga Premier Mesir domestik — daripada menyembunyikannya.",
+            "Jumlahnya mengikuti berapa banyak kompetisi yang dicakup tiap sumber. Kami menanyakan 122 kompetisi termasuk liga besar Eropa, Liga Pro Saudi, turnamen kontinental Afrika dan Asia serta kualifikasi Piala Dunia, dan kami menyatakan secara terbuka apa yang tidak kami cakup — seperti Liga Premier Mesir domestik — daripada menyembunyikannya.",
         },
         {
           question: "Kapan skor diperbarui setelah pertandingan usai?",
@@ -175,7 +175,7 @@ export const daily: ToolSeoCluster = {
         {
           question: "Pourquoi le nombre de matchs diffère-t-il d'autres sites ?",
           answer:
-            "Le nombre dépend du nombre de compétitions couvertes par chaque source. Nous interrogeons 121 compétitions, dont les grands championnats européens, la Saudi Pro League, les tournois continentaux africains et asiatiques et les éliminatoires de la Coupe du Monde, et nous indiquons clairement ce que nous ne couvrons pas — comme le championnat égyptien domestique — au lieu de le masquer.",
+            "Le nombre dépend du nombre de compétitions couvertes par chaque source. Nous interrogeons 122 compétitions, dont les grands championnats européens, la Saudi Pro League, les tournois continentaux africains et asiatiques et les éliminatoires de la Coupe du Monde, et nous indiquons clairement ce que nous ne couvrons pas — comme le championnat égyptien domestique — au lieu de le masquer.",
         },
         {
           question: "Quand le score est-il mis à jour après le temps réglementaire ?",

@@ -48,7 +48,7 @@ const TIMEOUT_MS = 9000;
  *
  * Cloudflare Workers allows ~50 `fetch()` subrequests per invocation on the free
  * plan. Keep each shard comfortably under that so no request is ever silently
- * rejected — 121 competitions × 3 dates split into 9 shards is 41 calls each.
+ * rejected — 122 competitions × 3 dates split into 9 shards is 41 calls each.
  */
 const MAX_JOBS_PER_INVOCATION = 45;
 /** Shards the client asks for; the route raises this if the catalogue outgrows it. */
