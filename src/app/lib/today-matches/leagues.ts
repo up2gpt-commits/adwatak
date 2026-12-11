@@ -393,8 +393,11 @@
  *     first round 2027-01-13.
  *   • `bra.camp.mineiro` — 36 fixtures (Cruzeiro, Atlético-MG, América Mineiro), first
  *     round 2027-01-03.
- *   • `bra.camp.gaucho` — 0 across 61 days (Grêmio/Internacional start later); left out
- *     until a pass actually sees fixtures for it.
+ *   • `bra.camp.gaucho` — 0 across 61 days on 2026-12-05 (Grêmio/Internacional start
+ *     later) → **added 2026-12-11** when `probe_idle 31` returned 6 fixtures on
+ *     2027-01-09 (Grêmio vs Ypiranga, São José-RS vs Internacional). The "0 across 61
+ *     days" was a between-seasons snapshot, not a property of the competition — exactly
+ *     the class of negative result this file keeps warning about.
  *
  *   THE AXIS: after ten passes the *league* matrix is exhausted, but the tool carried
  *   `bra.1` + `bra.2` + `bra.copa_do_brazil` and none of Brazil's state championships —
