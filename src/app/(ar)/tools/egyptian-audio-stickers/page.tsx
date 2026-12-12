@@ -4,6 +4,7 @@ import StructuredData, {
   faqSchema,
 } from "@/app/components/StructuredData";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import QablPromoCard from "@/app/components/QablPromoCard";
 import WhatsAppStickerVignetteAd from "@/app/components/WhatsAppStickerVignetteAd";
 import {
   getEgyptianStickersCatalog,
@@ -172,6 +173,8 @@ export default async function Page() {
       <Client initialCatalog={catalog} />
 
       <section className="mx-auto mt-12 max-w-3xl space-y-6 text-[#3A3129]">
+        <QablPromoCard />
+
         <h2 className="text-xl font-black text-[#083B2E]">
           إزاي تحمّل ملصقات واتساب صوتية مصرية؟
         </h2>
