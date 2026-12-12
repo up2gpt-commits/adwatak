@@ -1355,4 +1355,194 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+  "json-formatter": {
+    en: {
+      title: "JSON Formatter: Beautify, Validate and Minify",
+      description: "Format, beautify and validate JSON in your browser with clear error positions. Debug API responses and webhook payloads without uploading your data.",
+      headings: [
+        {
+          h: "Reading a JSON error message without guessing",
+          p: [
+            "Almost every JSON parse error comes down to a small set of punctuation mistakes, and the character offset in the message points at where the parser gave up rather than where the problem started. A trailing comma before a closing brace or bracket is the most common: JSON forbids it while JavaScript object literals allow it, so a block copied out of a .js file fails immediately. Single quotes around keys, unquoted property names and comments are the other frequent culprits — all three are conveniences JSON does not support at all.",
+            "Invisible characters produce errors that look impossible to find. Text pasted from a word processor usually carries curly quotes instead of straight ones, sometimes a non-breaking space, and occasionally a byte-order mark at the start of the file. None of the three is valid in JSON and none is visible in an ordinary editor. When a document looks perfectly fine and still fails, bisect it instead of staring at it: delete everything except the first object, confirm that parses, then paste the remainder back in halves until the failing half is isolated.",
+            "Duplicate keys are the opposite failure: strictly the spec asks for unique names, but most parsers accept repeats silently and keep the last value. A config file with two entries named timeout therefore behaves in a way nothing in the text announces. When a value is not the one you set, search for a repeated key before doubting the application.",
+          ],
+        },
+        {
+          h: "Using a formatter while debugging an API or a webhook",
+          p: [
+            "A response that arrives as one long line is hard to reason about, and pretty-printing it makes the structure obvious — which object holds which array, which field is nested two levels deeper than expected. Format both directions while debugging: the request body about to be sent and the response that came back. Type mismatches then become visible, such as an id returned as the string 42 while your code compares it to the number 42, or a boolean sent as the string false, which is truthy in JavaScript because it is non-empty.",
+            "Webhook payloads deserve the same pass with two extra checks. Confirm the body is a single JSON document and not JSON Lines — some services send one object per line, and a whole-file parse fails on the second line even though every line is valid alone. Then look for envelope nesting such as data.payload.event.object, which appears when one integration passes along another's wrapper; payloads are also cut at a provider size limit, and a truncated body produces a parse error that has nothing to do with your own code.",
+            "Remember that formatting is whitespace only, and that difference is real. If you verify a signature or hash a body, use the exact bytes received before any formatting, because the pretty version and the compact original hash to different values.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why does my JSON fail when it looks correct?",
+          answer: "Invisible characters, nine times out of ten. Text pasted from Word, Google Docs or a chat app carries curly quotes, non-breaking spaces or a zero-width character, and JSON accepts none of them. Retyping the first line by hand, or re-saving the file as plain UTF-8 without a byte-order mark, clears most of these cases.",
+        },
+        {
+          question: "Does formatting change my data?",
+          answer: "No. A formatter adds or removes whitespace between tokens; keys, values and their order stay as they were. Numbers keep their original text, so a very large integer is not rounded, and duplicate keys are not merged. Keep the original string if you need a byte-exact comparison.",
+        },
+        {
+          question: "Can I paste a token or password into an online JSON formatter?",
+          answer: "Treat any body containing an access token, API key or personal data as sensitive, because most such sites process the text on their own server. Strip or redact the credentials first and keep the full payload in your own editor.",
+        },
+      ],
+    },
+  },
+  "pixel-converter": {
+    en: {
+      title: "Pixel Converter: px to cm, inches and points",
+      description: "Convert pixels to centimetres, inches and points with a DPI-aware calculator. Set the DPI your print shop asked for and read the exact physical size.",
+      headings: [
+        {
+          h: "Why a pixel count needs a DPI value to become a physical size",
+          p: [
+            "A pixel has no fixed physical size; it only acquires one once you say how many of them fit in an inch. That ratio is DPI, and PPI describes the same idea for screens: pixels = inches multiplied by DPI. At the web standard of 96 DPI an inch holds 96 pixels, so 300 px is 3.125 inches or about 7.94 cm. At 300 DPI — the usual requirement for a printed photograph — those same 300 px are one inch, or 2.54 cm. The identical number describes two very different physical sizes.",
+            "This is why the DPI field is not decoration. Leaving it at the default is correct for screen layouts, where the CSS pixel is the unit that matters, and silently wrong for anything headed to print. Print shops quote their requirement in DPI because it states how much detail sits in each inch: around 300 for a photo held in the hand, 150 for a poster read from a metre away, 72 to 100 for a large banner, and often 600 for line art and small text that must stay crisp.",
+            "Mind the direction of the conversion when resizing. Changing the DPI stored in a file does not add detail; it only changes the size at which the existing pixels are printed. Taking 96 DPI artwork and declaring 300 DPI makes the file claim a smaller physical size, not a sharper one. Real detail comes from more pixels, which means resampling the image or starting from a larger source.",
+          ],
+        },
+        {
+          h: "Choosing a working DPI for print, screens and merchandise",
+          p: [
+            "Pick the DPI from the final medium and work backwards. A business card, a photo print, a flyer read in the hand: 300 DPI. An A2 poster on a wall: 150 is normally enough because the viewer stands back. A vehicle wrap or a building banner: 72 to 100, and the design should be built at that resolution instead of enlarged from a smaller file. Screen work — websites, app mockups, social images — is measured in CSS pixels at 96 DPI, where the physical centimetres are irrelevant because nobody prints it.",
+            "Textile printing is its own case, because fabric stretches and absorbs ink. A common starting point is 150 DPI at final print size for direct-to-garment work, with clean vector shapes wherever the supplier accepts them. Ask the printer for their figure before finalising anything: a file built at 300 DPI and downsampled loses nothing, while a 72 DPI file stretched to print size shows soft edges that cannot be repaired afterwards.",
+            "Rounding drift is worth knowing about too. Converting centimetres to pixels at a fractional DPI and back can land one pixel off, which matters for a layout that has to tile exactly or a border that must be a specific millimetre width. For those cases design in pixels and let the printer convert once, at the end.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What DPI should I use for printing a photo?",
+          answer: "300 DPI at the print size you ordered is the normal standard for a photograph viewed in the hand. If the file does not hold enough pixels for that, print smaller or accept a softer result — adding a DPI number to the metadata does not create detail that was never captured.",
+        },
+        {
+          question: "Why do two screens show the same image at different sizes?",
+          answer: "Because the CSS pixel is an abstract unit that the operating system scales. A phone with a high-density display fits several physical pixels into one CSS pixel, so an image 300 CSS pixels wide covers a different physical width than on an older monitor. The centimetre value at 96 DPI describes the layout, not the glass.",
+        },
+        {
+          question: "Does converting pixels to centimetres change my image file?",
+          answer: "No. The calculator converts numbers only; nothing is uploaded and no file is touched. If a file must carry a specific DPI, that value has to be written into its metadata by an image editor or an export setting.",
+        },
+      ],
+    },
+  },
+  "seo-content-generator": {
+    en: {
+      title: "SEO Content Generator: Draft Keyword-Rich Copy",
+      description: "Draft SEO content with AI — headings, intro and keyword-rich copy for your topic — then edit it into a page that ranks. Free, right in your browser.",
+      headings: [
+        {
+          h: "Turning a generated draft into a page that can rank",
+          p: [
+            "A generated outline is a skeleton, not a finished page. It gives you the shape a searcher expects — what the thing is, how it works, what it costs, what goes wrong — and the quickest way to waste it is to publish it unchanged. Search engines have seen the generic version of every topic many times over. What survives is the page carrying something the model could not know: a price you actually paid, a document type that broke your own workflow, a screenshot of the exact error, a comparison of two tools you used for a month.",
+            "Rewrite the headings into the questions people type. Overview and Introduction say nothing; how much does it cost in 2026, or why the export fails with a 403 error, match real queries and tell a reader they are in the right place. Then check that each heading is answered in the paragraph directly beneath it, in the first two sentences — a skimming reader gets the answer and a crawler gets a clean passage it can lift into a snippet.",
+            "Internal linking is the part most drafts miss. Two to four links to related pages on the same site, placed where a reader would genuinely click next, help discovery more than any keyword variation. Anchor text should describe the destination, not repeat the phrase you hope to rank for.",
+          ],
+        },
+        {
+          h: "A pre-publish check for AI-assisted copy",
+          p: [
+            "Read the draft out loud, or have it read to you. The tells of unedited generated text are rhythm rather than vocabulary: every paragraph the same length, every sentence the same shape, transitions that announce themselves. Split one long sentence, delete an adverb, cut a sentence that only restates the previous one — that fixes most of it, and it takes less time than regenerating.",
+            "Verify every factual claim before publishing: dates, prices, legal thresholds, product names and any percentage. A generated draft will confidently state a figure that was true nowhere. Delete the number or replace it with one you can point at a source for, because unverifiable precision is the fastest way to lose a reader's trust — and on a site carrying advertising, a policy problem too.",
+            "Last, give the page what a draft cannot: a title under about 60 characters containing the actual query, a meta description of 145 to 160 characters written as a sentence rather than a keyword list, a single H1, descriptive alt text on images and a canonical URL. They are mechanical, they take five minutes, and they decide whether the rest of the work is ever seen.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Will Google penalise AI-written content?",
+          answer: "Search guidance targets unhelpful content rather than the tool that produced it. A generated draft that has been edited, fact-checked and carries first-hand detail is treated like any other page. What gets filtered is the version with nothing original, which is what an unedited draft looks like at scale.",
+        },
+        {
+          question: "How many keywords should one page target?",
+          answer: "One primary intent plus the natural variations people use for it. A page trying to cover five unrelated queries answers none of them well; five focused pages, each linked from the others, serve the same traffic more reliably.",
+        },
+        {
+          question: "Can I use the generated copy in Arabic or another language?",
+          answer: "Yes, as a draft. Machine-translated marketing copy reads stilted, so have a native speaker revise the result, and keep examples, prices and regulations local to the market the page is written for instead of translating them literally.",
+        },
+      ],
+    },
+  },
+  "text-case": {
+    en: {
+      title: "Text Case Converter: Upper, Lower, Title Case",
+      description: "Change text to uppercase, lowercase, Title Case or sentence case in one click, then copy the result. A free converter for writers, editors and students.",
+      headings: [
+        {
+          h: "The cases editors actually use, and what each is for",
+          p: [
+            "Sentence case capitalises the first word and any proper nouns: how to convert a PDF to Word. It is the default for body copy, for most modern headlines and for anything read in a list, because the eye recognises word shapes faster when they are not all capped. Title case capitalises most words: How to Convert a PDF to Word. Both are correct English; the choice is a style decision, and consistency within one page matters more than which one you pick.",
+            "Uppercase suits labels, acronyms and short warnings — a button, a table header, a two-word tag. In running text it costs reading speed, because every word becomes a rectangle of the same height. Lowercase is for handles, email addresses, file names and URL slugs, where case is often significant rather than stylistic. In code, the useful pair is camelCase and snake_case, while URLs conventionally use kebab-case.",
+            "Title case carries one rule that trips people up: short articles, coordinating conjunctions and prepositions stay lowercase — the, a, and, of, to, in — except when they are the first or last word of the title or follow a colon. Style guides disagree about the exact list, so when you write for a publication, follow its guide rather than a remembered rule.",
+          ],
+        },
+        {
+          h: "Where case conversion quietly breaks something",
+          p: [
+            "Case is data, not decoration, in several places. Paths on a Linux web server are case-sensitive, so Images/Logo.png and images/logo.png are two different resources and only one of them exists. File names behave the same way on Linux and on most servers, which is why a link that works on a Windows machine can return a 404 once uploaded. Email addresses are technically case-sensitive before the @, even though nearly every provider ignores the difference.",
+            "Some languages have rules that defeat a naive converter. In Turkish the lowercase of I is the dotless ı and the uppercase of i is İ, so an English-oriented routine turns isim into ISIM instead of İSİM. In German ß becomes SS when uppercased, which changes the length of the word. Greek has its own subtleties with the final sigma. If your text is not English, read the result instead of trusting the button.",
+            "Acronyms and brand names fight automatic title casing as well. SEO, PDF and iPhone come back as Seo, Pdf and Iphone from a converter that only knows general English capitalisation. Convert in the direction you need and patch those few exceptions by hand — a short list you will reuse, unlike the paragraph you just converted.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What is the difference between title case and sentence case?",
+          answer: "Sentence case capitalises only the first word and proper nouns. Title case capitalises the main word in every word group and usually leaves short articles, conjunctions and prepositions lowercase unless they come first. Sentence case is the safer default on the web; title case is common in print headlines and book titles.",
+        },
+        {
+          question: "Does changing case wipe my formatting?",
+          answer: "No. Case conversion rewrites characters only: line breaks, punctuation and spacing stay as they were. If the result looks different after pasting into a word processor, that styling comes from the destination editor, not from the conversion.",
+        },
+        {
+          question: "Why did an acronym or brand name come out wrong?",
+          answer: "Converters apply general English rules, so SEO becomes Seo and iPhone becomes Iphone. There is no reliable automatic fix, because the correct form belongs to the name rather than to the language — correct those few words after converting.",
+        },
+      ],
+    },
+  },
+  "whatsapp-link": {
+    en: {
+      title: "WhatsApp Link Generator With Pre-Filled Message",
+      description: "Create a direct WhatsApp link with a pre-filled message and an international number, ready for a site, poster or QR code. Free, no signup needed.",
+      headings: [
+        {
+          h: "How a wa.me link behaves on a phone and on a desktop",
+          p: [
+            "A link of the form wa.me/<number>?text=<message> is WhatsApp's own click-to-chat shortcut. The number must be in full international format with the country code, no plus sign, no spaces, no brackets and no leading zero: a UK mobile written as 07911 123456 becomes 447911123456. Opened on a phone with WhatsApp installed, the app takes over and the chat appears with the message already typed but not sent — the visitor still presses send, which is what keeps the exchange consensual.",
+            "On a desktop the same link opens web.whatsapp.com and asks for a QR scan the first time, so one printed QR code in a shop window serves phone and laptop visitors alike. If WhatsApp is not installed, the page offers a download instead of dead-ending. Older api.whatsapp.com/send?phone= links still resolve, but wa.me is the shorter canonical form worth printing.",
+            "The message needs URL encoding as soon as it contains more than letters. A line break becomes %0A, a space can be %20, and a raw ampersand truncates the message at that character. Emoji work but are multi-byte, so encode rather than paste unencoded text into a URL you assemble by hand. Keep it short as well: it arrives in an input box the recipient can edit or clear before sending.",
+          ],
+        },
+        {
+          h: "Using click-to-chat links without getting the number blocked",
+          p: [
+            "The rule that matters: link to a number that expects to hear from you. A pre-filled message does not create consent. WhatsApp treats unsolicited bulk messaging as abuse, and a number reported by several recipients is restricted quickly, usually with no warning and no appeal worth the wait. For a shop, a support line or a club, a public link is low risk because the visitor chose to write first. For an outbound campaign, use the official Business API with approved templates instead of a wa.me link.",
+            "A few practical habits. Test the link from a device that does not have your own number saved, because the sender's phone sometimes opens the chat directly and hides a broken link. Show the number in international format in the visible text too, so someone reading a printed sheet can type it in. Keep one link per purpose — sales, support, delivery — each with its own opening message, so replies arrive already sorted.",
+            "If you want to know which channel produced a conversation, put the marker inside the message text rather than in the URL. Visitors can edit the pre-filled text and WhatsApp discards tracking parameters anyway; a short prefix such as From the website survives the hand-off and is visible to whoever answers.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Should I include the plus sign or a leading zero in the number?",
+          answer: "Neither. Use the country code followed by the number with no punctuation: 447911123456 rather than +44 7911 123456 or 07911123456. A leading zero is a national dialling prefix and points the link at a number that does not exist internationally.",
+        },
+        {
+          question: "Why does my link open an empty chat?",
+          answer: "The message parameter was dropped, usually because it was not URL-encoded or because the URL was copied from an editor that wrapped it across two lines. Encode the text, then open the link from a device that does not have the number saved to confirm the message arrives.",
+        },
+        {
+          question: "Can I use a wa.me link to message many people at once?",
+          answer: "No. Click-to-chat links exist for one conversation at a time, opened by the person who clicked. Sending the same link to a list, or automating it, is bulk messaging and risks a restriction on the number. Anything at scale belongs on the official WhatsApp Business API.",
+        },
+      ],
+    },
+  },
 };

@@ -88,6 +88,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         {/* Google Search Console */}
         <meta name="google-site-verification" content="C-FZDgjuzgQ5tk9t5-xzMFWsYz9eAMW4rKRLvVvjkOk" />
+        {/* Google AdSense account association */}
+        <meta name="google-adsense-account" content="ca-pub-0124489588683535" />
         {/* Pinterest domain verification */}
         <meta name="p:domain_verify" content="c329ed234d03f28e407f0d2c57382361" />
         {/* Favicon */}
