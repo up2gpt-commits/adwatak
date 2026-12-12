@@ -9,7 +9,6 @@
   "image-to-text",
   "inheritance-calculator",
   "invoice-generator",
-  "json-formatter",
   "loan-calculator",
   "mortgage-calculator",
   "name-generator",
@@ -19,7 +18,6 @@
   "password-generator",
   "pdf-to-jpg",
   "percentage-calculator",
-  "pixel-converter",
   "plagiarism-checker",
   "prayer-times",
   "pregnancy-calculator",
@@ -30,12 +28,10 @@
   "random-number",
   "salary-calculator",
   "saudi-salary-calculator",
-  "seo-content-generator",
   "silence-remover",
   "stopwatch",
   "tasbeeh-counter",
   "temperature-converter",
-  "text-case",
   "text-cleaner",
   "text-compare",
   "today-matches",
@@ -45,7 +41,6 @@
   "vat-calculator",
   "video-silence-remover",
   "whatsapp-audio-stickers",
-  "whatsapp-link",
   "word-counter",
   "word-to-pdf",
   "youtube-thumbnail-downloader",
@@ -79,6 +74,7 @@
   "image-resizer",
   "installment-calculator",
   "ip-lookup",
+  "json-formatter",
   "keyword-research",
   "lorem-ipsum",
   "markdown-editor",
@@ -87,13 +83,17 @@
   "pdf-merger",
   "pdf-splitter",
   "pdf-to-word",
+  "pixel-converter",
   "qr-reader",
   "seo-audit",
+  "seo-content-generator",
   "signature-maker",
   "social-character-counter",
+  "text-case",
   "timezone-converter",
   "typing-test",
-  "umrah-calculator"
+  "umrah-calculator",
+  "whatsapp-link"
  ],
  "runs": [
   {
@@ -271,6 +271,46 @@
    },
    "result": "ok",
    "note": "2 new H2 sections + 3 new FAQs per page in src/app/lib/tool-seo/nightly.ts (append-only merge). Old truncated auto-padded titles replaced (e.g. 'SEO Audit Tool — Audit and analyze any website's' -> 36 chars). Descriptions on 3 pages still served from tool-metadata.ts (already 154-158 chars, in range). tsc clean, build+deploy via wrangler.prod.jsonc, all 5 URLs 200 with new sections + new FAQ text in the served HTML."
+  },
+  {
+   "date": "2026-12-12",
+   "batch": [
+    "json-formatter",
+    "pixel-converter",
+    "seo-content-generator",
+    "text-case",
+    "whatsapp-link"
+   ],
+   "selection": "re-measured all 47 queue pages live, took the 5 thinnest (json-formatter 744, pixel-converter 755, seo-content-generator 756, text-case 757, whatsapp-link 758 words)",
+   "deploy_version": "5e300a92-45bf-439c-a145-2b804776024f",
+   "commit": "753ace2",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "words_before": {
+    "json-formatter": 744,
+    "pixel-converter": 755,
+    "seo-content-generator": 756,
+    "text-case": 757,
+    "whatsapp-link": 758
+   },
+   "live_words": {
+    "json-formatter": 1380,
+    "pixel-converter": 1364,
+    "seo-content-generator": 1315,
+    "text-case": 1326,
+    "whatsapp-link": 1327
+   },
+   "serp_titles": {
+    "json-formatter": "JSON Formatter: Beautify, Validate and Minify",
+    "pixel-converter": "Pixel Converter: px to cm, inches and points",
+    "seo-content-generator": "SEO Content Generator: Draft Keyword-Rich Copy",
+    "text-case": "Text Case Converter: Upper, Lower, Title Case",
+    "whatsapp-link": "WhatsApp Link Generator With Pre-Filled Message"
+   },
+   "result": "ok",
+   "note": "2 new H2 sections + 3 new FAQs per page in tool-seo/nightly.ts (append-only). SERP titles 44-47 chars, descriptions 148-156. Folded in the pending google-adsense-account meta tag in layout.tsx (now live). tsc clean, deploy via wrangler.prod.jsonc (x-edge-cache HIT), audit after deploy: 355/355 200, issues 0."
   }
  ],
  "known_gsc_issues": {
