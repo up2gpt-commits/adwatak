@@ -1756,6 +1756,57 @@ export const LEAGUES: LeagueDef[] = [
     },
   },
 
+  {
+    // 2026-12-13: 123 competitions. Found by probe_idle.py 60 (the 2-month window).
+    // Spanish Supercopa semifinals: Barcelona v Atlético Madrid (2027-02-02) and
+    // Real Sociedad v Real Madrid (2027-02-03). Not reachable by a 3-day sweep in
+    // December; ESPN's venue field for these rows is still a placeholder, the teams
+    // and dates are real. Same class as esp.super_cup's siblings in Italy/Paraguay:
+    // for a cup, judge the fixture, never the in-window count.
+    // ⚠️ Renders nothing on ship day — D+51 is far outside the 3-day tab strip.
+    slug: "esp.super_cup",
+    featured: true,
+    name: {
+      ar: "كأس السوبر الإسباني",
+      en: "Spanish Supercopa",
+      tr: "İspanya Süper Kupası",
+      id: "Piala Super Spanyol",
+      fr: "Supercoupe d'Espagne",
+    },
+  },
+  {
+    // 2026-12-13: 124 competitions. probe_idle.py 60 — one real fixture,
+    // Flamengo v Palmeiras on 2027-01-24 (Supercopa Rei, Brazil's season opener).
+    // Two of Brazil's biggest clubs, i.e. the same audience as bra.1/bra.2 which are
+    // already polled. Same precedent as par.1.supercopa and ita.super_cup:
+    // a single-match cup is judged by the fixture.
+    // ⚠️ Renders nothing on ship day — D+42. Expected.
+    slug: "bra.supercopa_do_brazil",
+    name: {
+      ar: "كأس السوبر البرازيلي",
+      en: "Brazilian Supercopa Rei",
+      tr: "Brezilya Süper Kupası (Supercopa Rei)",
+      id: "Piala Super Brasil (Supercopa Rei)",
+      fr: "Supercoupe du Brésil (Supercopa Rei)",
+    },
+  },
+  {
+    // 2026-12-13: 125 competitions. probe_idle.py 60 — the NWSL Challenge Cup,
+    // Gotham FC at Kansas City Current on 2027-02-07. usa.nwsl (the regular season)
+    // is already polled, and the catalogue already carries women's cups
+    // (ned.w.knvb_cup, fifa.w.champions_cup, eng.w.league_cup) — this closes the same
+    // gap for the US women's pyramid. Real clubs, real date; no placeholders.
+    // ⚠️ Renders nothing on ship day — D+56. Expected.
+    slug: "usa.nwsl.cup",
+    name: {
+      ar: "كأس تحدي الدوري الأمريكي للسيدات",
+      en: "NWSL Challenge Cup",
+      tr: "NWSL Challenge Cup",
+      id: "NWSL Challenge Cup",
+      fr: "NWSL Challenge Cup",
+    },
+  },
+
 ];
 
 /** Fast lookup: ESPN slug → LeagueDef */
