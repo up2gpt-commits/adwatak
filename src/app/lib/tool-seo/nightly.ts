@@ -1545,4 +1545,199 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+
+  "number-to-words": {
+    "en": {
+      "title": "Write Numbers in Words for Cheques",
+      "description": "Turn any number into words for a cheque, invoice or contract. Type the amount in figures and copy the written form, with cents and large sums handled.",
+      "headings": [
+        {
+          "h": "Writing an amount in words on a cheque without leaving a gap to alter",
+          "p": [
+            "Banks print two fields on the same cheque for one reason: the amount in words controls when the two disagree. That is why the written line is filled last, in the same pen, with no blank space between the last word and the edge of the field. A line that ends mid-field can be extended by anyone holding a pen, so keep the words tight and close the end with a stroke or the word only.",
+            "Type the amount first, copy the words, then write both by hand if the cheque requires ink. For 1,450.75 write one thousand four hundred fifty and 75/100, or name the minor unit instead of the fraction if your bank prefers it. The currency name belongs after the words and before the fraction, and it should match the account currency exactly, since a mismatch is a common reason a cheque is returned rather than paid.",
+            "If the numbers do not fit the line, start a new cheque. Squeezing an extra word into the margin is the one mistake that turns a payment into a dispute."
+          ]
+        },
+        {
+          "h": "Where the written form protects a document outside the bank",
+          "p": [
+            "The same device covers invoices, receipts, tenant agreements and salary letters, whenever a figure could be edited after signature. A receipt that spells out four thousand two hundred next to 4,200 cannot quietly become 14,200. The written amount does not make a contract valid on its own, but it removes the easiest kind of dispute: a claim that a digit was changed.",
+            "In education the written form is the lesson itself. Reading a number aloud by place value, three hundred forty-two thousand, makes the comma structure visible in a way that the digits alone do not. That is also how automated phone systems and screen readers announce amounts, so producing the written form is a fast check that a figure will be read the way you intend.",
+            "Keep the tool open beside the document while you fill it in. Retyping the amount in the tool takes a second and catches transposed digits, which is the error handwriting hides most effectively."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What happens if the figures and the words on a cheque disagree?",
+          "answer": "The amount written in words is treated as the intended amount, and the figures are read as the description. Many banks will still hold the item for verification rather than pay it, so a mismatch costs days. Rewrite the cheque instead of correcting it: an altered cheque is refused."
+        },
+        {
+          "question": "How do I write cents, piastres or fils in the written amount?",
+          "answer": "Write the major amount in words, then the minor units as a fraction of one hundred, for example and 50/100. Some banks accept the unit named in words, such as and fifty piastres, but the fraction form is the safer choice because it cannot be confused with the major unit."
+        },
+        {
+          "question": "Can the tool handle millions, negative numbers and decimals?",
+          "answer": "Yes. Type the full figure including separators and the tool groups it by place value up to billions, keeps the decimal part separate, and writes negative values with minus in words at the start. Very long inputs are grouped as millions or billions rather than read digit by digit, which is what keeps the output readable."
+        }
+      ]
+    }
+  },
+
+  "silence-remover": {
+    "en": {
+      "title": "Remove Silence From Audio and Podcasts",
+      "description": "Cut silent gaps out of podcasts, interviews and voice notes in your browser. Set a threshold, preview the waveform and export a tighter file for free.",
+      "headings": [
+        {
+          "h": "Choosing a threshold that shortens the audio without eating speech",
+          "p": [
+            "A silence remover works on two numbers: how quiet counts as silence, and how long it has to last before it is cut. Raise the level too far and quiet consonants at the start of a word fall under it, so the edit clips the breath before the sentence and the speaker sounds clipped. Lower it too far and the room tone between paragraphs survives, which is where the time saving disappears.",
+            "Start from a thirty-second sample that contains one normal pause, one long pause and one sentence spoken quietly. Cut only pauses longer than roughly 400 to 600 milliseconds, and leave about 150 milliseconds of room on each side of the speech. That padding is what keeps the rhythm natural; cutting flush against the waveform is what makes an edit sound mechanical.",
+            "Judge the result by listening to two joins, not by the total duration. A file that is thirty seconds shorter and still sounds like one continuous take is a success; a file that is forty seconds shorter with audible snaps at every join is not."
+          ]
+        },
+        {
+          "h": "What to fix before cutting, so the detection has something clean to measure",
+          "p": [
+            "Detection reads the noise floor, so a recording with a fan hum or a buzz gives a false reading. Reduce steady noise first, then cut silence: once the hum is gone the quiet sections really are quiet and the threshold behaves predictably. Doing it the other way round usually leaves the tool cutting inside a hum that never drops below the threshold.",
+            "Leave loudness and compression for last. Compressing before the cut raises the noise floor between words and shrinks the gap the detector can see; compressing afterwards also gives a more even result, because the compressor no longer reacts to silence that is about to be removed. Export at the same sample rate as the source, and keep the original file untouched until you have listened to the whole export once.",
+            "Keep one version with the pauses intact for anything that will be transcribed or captioned. Cutting the silence first is fine for publishing, but a transcript aligned to the cut file no longer matches the original timing."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Will removing pauses make the speaker sound rushed?",
+          "answer": "Only if the padding is removed as well. Keep roughly 150 milliseconds of audio around each cut and leave pauses between sentences that are shorter than your minimum duration, and the speech keeps its natural rhythm while the dead air between paragraphs goes away."
+        },
+        {
+          "question": "Should I remove noise before or after cutting silence?",
+          "answer": "Do noise reduction first and silence removal second. The detector compares each section against the noise floor, so a hum or a fan makes quiet parts look loud and the cut misses them. Once the noise is reduced, the silent sections measure as silent and the threshold works as expected."
+        },
+        {
+          "question": "Does cutting silence change the pitch or speed of the speech?",
+          "answer": "No. The tool removes whole segments rather than speeding anything up, so the remaining audio plays at its original pitch and tempo. That is also why the joins matter: nothing is stretched to hide the gap, which is why a little padding around each cut is worth keeping."
+        }
+      ]
+    }
+  },
+
+  "youtube-thumbnail-downloader": {
+    "en": {
+      "title": "YouTube Thumbnail Downloader: HD and 4K",
+      "description": "Get the full-size thumbnail from any YouTube video, Short or live stream. Paste the link, pick HD or maximum resolution and save the image to your device.",
+      "headings": [
+        {
+          "h": "Reading the video ID out of every YouTube link shape",
+          "p": [
+            "Every YouTube thumbnail is addressed by the video ID: eleven characters that identify the upload, not the page. The link you copy can look like youtu.be/ID, youtube.com/watch?v=ID, youtube.com/shorts/ID, youtube.com/embed/ID or a live URL, and all of them resolve to the same image. The tool reads the ID from any of those forms, so a link copied from the mobile share sheet works the same as one copied from the address bar.",
+            "What does not work is a channel URL or a playlist URL. A channel page has no video of its own, and a playlist link carries a list parameter rather than a single ID, so there is nothing to fetch. Open the video itself and share that link instead.",
+            "If a link contains both v= and list=, the video parameter is the one that matters and the playlist is ignored, which is why a link copied while watching inside a playlist still returns the right thumbnail."
+          ]
+        },
+        {
+          "h": "Building a reference folder of thumbnails for design work",
+          "p": [
+            "The useful habit is comparison, not collection. Pick ten videos in your niche that clearly earn clicks, save their thumbnails into one folder, then look at them side by side: how much of the frame the face fills, whether the text is three words or eight, how strong the colour contrast is against the YouTube interface. Patterns show up quickly and they are more reliable than any advice about what a thumbnail should look like.",
+            "Name the files after the video ID or the topic, not image1, image2. A folder of numbered images becomes useless within a week, while a folder that says which video each image came from lets you go back and check the title and view count next to it.",
+            "Use the downloaded images as a reference for your own design. Re-uploading someone else's thumbnail as your own is a copyright problem and, more practically, it tells viewers nothing about your video. The resolution matters here too: save the largest version available so the crop and the typography can actually be inspected."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Why is the maximum resolution option missing for some videos?",
+          "answer": "Not every upload has a maximum-resolution thumbnail. When the creator uploaded a smaller image, or the video is old, YouTube only stores the standard sizes. In that case the tool falls back to the largest image that exists, usually 480 by 360, rather than returning an error."
+        },
+        {
+          "question": "The thumbnail I downloaded is the old one, how do I get the new image?",
+          "answer": "YouTube keeps the same image address when a creator replaces a thumbnail, so your browser or the CDN can serve the copy it already has cached. Re-run the link with a fresh request after a short wait, or open it in a private window, and the current image appears."
+        },
+        {
+          "question": "Can I use a downloaded thumbnail in my own video or article?",
+          "answer": "The image belongs to the channel that uploaded it. Saving it for reference, critique or a round-up with credit is one thing; publishing it as your own artwork or as your video's thumbnail is a copyright problem. Treat the download as research material, not as an asset."
+        }
+      ]
+    }
+  },
+
+  "uuid-generator": {
+    "en": {
+      "title": "UUID Generator: Random v4 and v7 IDs",
+      "description": "Generate UUID v4 and time-ordered v7 identifiers in batches, copy them as plain text or a list, and use them for database keys, request IDs and test fixtures.",
+      "headings": [
+        {
+          "h": "Why a random identifier still needs a unique index",
+          "p": [
+            "A version 4 UUID carries 122 random bits. The chance of two of them matching by accident is small enough that no realistic application will see it, but small is not zero, and a duplicate key that arrives once in production is far more expensive than the constraint that would have rejected it. Keep the unique index on the column and let the database be the final arbiter.",
+            "The same numbers explain the birthday bound: collisions become likely once the number of stored values approaches the square root of the space, not the space itself. With 122 bits that is an astronomically large count, which is exactly why UUIDv4 is safe for identifiers generated on independent machines with no coordination.",
+            "Where the risk actually lives is not the random generator but the copying: a truncated ID pasted from a log, a column sized for 32 characters that silently drops the hyphens, or a template that reuses a seed value. Those produce duplicates every time, and no amount of randomness in the generator prevents them."
+          ]
+        },
+        {
+          "h": "When a random identifier is the wrong choice",
+          "p": [
+            "Random keys scatter inserts across the whole index, which is fine at small scale and painful at large scale: every insert touches a different page of the B-tree and the write cache stops helping. A time-ordered identifier such as UUIDv7 keeps the prefix increasing, so new rows land next to each other while staying globally unique. That is why v7 is the better default for a primary key and v4 remains the better default for anything handed to a client.",
+            "Do not treat an identifier as a secret. A v4 UUID is hard to guess, which makes it acceptable in a URL that should not be enumerable, but it carries no expiry, no signature and no revocation. Password resets, download links and session tokens need a random value with a lifetime and a server-side check, not merely a unique string.",
+            "For test fixtures, generate the batch once and paste it in. A test that generates new identifiers on every run is harder to compare against a recorded response than a fixed list, and the fixed list is exactly what a batch generator gives you."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I use a UUID as a password reset or download token?",
+          "answer": "Use a dedicated random token instead. A UUID is unguessable enough for an identifier, but it has no expiry, no signature and no way to be revoked on its own. Reset links and signed downloads need a random secret stored server-side with a lifetime and an invalidation check."
+        },
+        {
+          "question": "Why are UUIDs written as five groups of 8-4-4-4-12 characters?",
+          "answer": "The groups mirror the fields of the original time-based format: a timestamp split across three parts, a clock sequence, and a node value. Later versions reuse the same layout so every parser can handle them, even though v4 fills the fields with random bits and v7 puts a millisecond timestamp at the front."
+        },
+        {
+          "question": "Are UUIDs case sensitive, and do the hyphens matter?",
+          "answer": "Hexadecimal is case insensitive, so uppercase and lowercase forms of the same UUID are the same value, and the canonical form is lowercase. The hyphens are fixed separators rather than data. Normalize both before comparing, and size the column for 36 characters or strip the hyphens everywhere consistently."
+        }
+      ]
+    }
+  },
+
+  "percentage-calculator": {
+    "en": {
+      "title": "Percentage Calculator: Three Ways",
+      "description": "Work out a percentage of a number, a change between two values, or what share one number is of another. Three clear modes for discounts, VAT, tips and grades.",
+      "headings": [
+        {
+          "h": "Discounts, VAT and tips: getting the base right first",
+          "p": [
+            "Almost every percentage mistake is a mistake about the base. Twenty percent off a price means multiplying by 0.8, which is not the same as dividing by 1.2, and the difference grows with the size of the discount. Decide first whether the number in front of you already includes the tax, then apply the percentage to that base and to no other.",
+            "To remove tax from a gross figure, divide by one plus the rate rather than subtracting the rate: a gross of 115 at 15 percent contains 100 of net value, because 115 divided by 1.15 is 100, while 115 minus 15 percent gives 97.75 and quietly understates the net. Adding tax back is the easy direction; the reverse is the one that needs care.",
+            "Tips and splits behave the same way. Work out the tip on the pre-tax amount if you want to reward service rather than the tax office, then divide the total by the number of people. Rounding up to the nearest whole unit at the end hides the awkward cents without changing the arithmetic."
+          ]
+        },
+        {
+          "h": "Percentage points versus percent, and the headline that gets it wrong",
+          "p": [
+            "A rate that moves from 4 percent to 6 percent has risen by two percentage points but by fifty percent. Both sentences describe the same data and only one of them is usually what the reader takes away, which is why the distinction is worth holding on to when you read a report or write one. Percentage points compare two percentages directly; percent compares a change against the starting value.",
+            "The same trap appears in reverse when something falls. A drop from 6 percent to 4 percent is two points, but it is a 33 percent fall, because the base is now the larger number. When a figure is already small, relative changes look dramatic and mean little; report the points alongside the percent and let the reader judge.",
+            "For grades and test scores the practical version is simpler: the mark is the percentage of the total available, so 34 out of 40 is 85 percent, and the percentage is only meaningful next to the maximum. Converting the other way, from a percentage back to marks, needs the total as well, which is why the third mode asks for both numbers."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the difference between percent and percentage points?",
+          "answer": "Percentage points are the plain difference between two percentages, while percent is that difference relative to the starting value. Going from 4 percent to 6 percent is two percentage points, but it is a fifty percent increase, because two is half of four."
+        },
+        {
+          "question": "How do I add or remove VAT from a price?",
+          "answer": "To add tax, multiply the net price by one plus the rate: 100 becomes 115 at 15 percent. To remove it, divide the gross by the same factor: 115 divided by 1.15 is 100. Subtracting 15 percent from the gross instead gives 97.75, which is the common error."
+        },
+        {
+          "question": "Why does a 20 percent discount followed by a 20 percent increase not return the original price?",
+          "answer": "Because the two percentages use different bases. A 20 percent cut multiplies by 0.8, and the 20 percent increase that follows multiplies the smaller number by 1.2, leaving 0.96 of the original. Recovering the original price needs a 25 percent increase, since 0.8 times 1.25 equals 1."
+        }
+      ]
+    }
+  }
 };

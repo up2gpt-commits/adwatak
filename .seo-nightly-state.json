@@ -12,12 +12,10 @@
   "loan-calculator",
   "mortgage-calculator",
   "name-generator",
-  "number-to-words",
   "ovulation-calculator",
   "paraphrasing-tool",
   "password-generator",
   "pdf-to-jpg",
-  "percentage-calculator",
   "plagiarism-checker",
   "prayer-times",
   "pregnancy-calculator",
@@ -28,7 +26,6 @@
   "random-number",
   "salary-calculator",
   "saudi-salary-calculator",
-  "silence-remover",
   "stopwatch",
   "tasbeeh-counter",
   "temperature-converter",
@@ -37,13 +34,11 @@
   "today-matches",
   "uae-salary-calculator",
   "unit-converter",
-  "uuid-generator",
   "vat-calculator",
   "video-silence-remover",
   "whatsapp-audio-stickers",
   "word-counter",
   "word-to-pdf",
-  "youtube-thumbnail-downloader",
   "zakat-calculator"
  ],
  "done": [
@@ -79,21 +74,26 @@
   "lorem-ipsum",
   "markdown-editor",
   "mosquito-repellent",
+  "number-to-words",
   "pdf-compressor",
   "pdf-merger",
   "pdf-splitter",
   "pdf-to-word",
+  "percentage-calculator",
   "pixel-converter",
   "qr-reader",
   "seo-audit",
   "seo-content-generator",
   "signature-maker",
+  "silence-remover",
   "social-character-counter",
   "text-case",
   "timezone-converter",
   "typing-test",
   "umrah-calculator",
-  "whatsapp-link"
+  "uuid-generator",
+  "whatsapp-link",
+  "youtube-thumbnail-downloader"
  ],
  "runs": [
   {
@@ -311,6 +311,46 @@
    },
    "result": "ok",
    "note": "2 new H2 sections + 3 new FAQs per page in tool-seo/nightly.ts (append-only). SERP titles 44-47 chars, descriptions 148-156. Folded in the pending google-adsense-account meta tag in layout.tsx (now live). tsc clean, deploy via wrangler.prod.jsonc (x-edge-cache HIT), audit after deploy: 355/355 200, issues 0."
+  },
+  {
+   "date": "2026-12-13",
+   "batch": [
+    "number-to-words",
+    "silence-remover",
+    "youtube-thumbnail-downloader",
+    "uuid-generator",
+    "percentage-calculator"
+   ],
+   "selection": "re-measured all 43 live en tool pages in queue; took the 5 thinnest (number-to-words 665, silence-remover 666, youtube-thumbnail-downloader 668, uuid-generator 670, percentage-calculator 673 words)",
+   "deploy_version": "d97b29d1-f842-4905-a9bb-d192687ef241",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_bad": 0,
+   "words_before": {
+    "number-to-words": 665,
+    "silence-remover": 666,
+    "youtube-thumbnail-downloader": 668,
+    "uuid-generator": 670,
+    "percentage-calculator": 673
+   },
+   "live_words": {
+    "number-to-words": 1217,
+    "silence-remover": 1206,
+    "youtube-thumbnail-downloader": 1199,
+    "uuid-generator": 1225,
+    "percentage-calculator": 1237
+   },
+   "serp_titles": {
+    "number-to-words": "Write Numbers in Words for Cheques (44)",
+    "silence-remover": "Remove Silence From Audio and Podcasts (48)",
+    "youtube-thumbnail-downloader": "YouTube Thumbnail Downloader: HD and 4K (49)",
+    "uuid-generator": "UUID Generator: Random v4 and v7 IDs (46)",
+    "percentage-calculator": "Percentage Calculator: Three Ways (43)"
+   },
+   "descriptions": "150-158 chars on all five",
+   "result": "ok",
+   "note": "2 new H2 sections (340-370 words) + 3 new FAQs per page appended in src/app/lib/tool-seo/nightly.ts; replaced three auto-padded SERP titles ('Number to Words — tool converts', 'Silence Remover — cut or shorten') and two bare 25-33 char titles. tsc clean, build+deploy via wrangler.prod.jsonc, all 5 URLs 200 with the new sections + FAQ answers in the served HTML.",
+   "sitemap_urls": 355
   }
  ],
  "known_gsc_issues": {
