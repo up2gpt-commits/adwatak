@@ -6,6 +6,11 @@ import { usePathname } from "next/navigation";
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+// Tool pages that carry their own partner banner instead of the Qibla Lens ad.
+const QIBLA_BANNER_HIDDEN_PATHS = new Set([
+  "/tools/egyptian-audio-stickers",
+]);
+
 const BANNER_CSS = `
   .ql-banner-wrap {
     --ql-navy-deep: #0b1222;
@@ -417,7 +422,10 @@ export default function QiblaLensBanner() {
   const pathname = usePathname();
 
   useIsomorphicLayoutEffect(() => {
-    if (!/^\/tools\/[^/]+\/?$/.test(pathname)) {
+    if (
+      !/^\/tools\/[^/]+\/?$/.test(pathname) ||
+      QIBLA_BANNER_HIDDEN_PATHS.has(pathname.replace(/\/+$/, ""))
+    ) {
       document.getElementById("qibla-lens-banner")?.remove();
       return;
     }

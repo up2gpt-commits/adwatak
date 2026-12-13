@@ -170,11 +170,11 @@ export default async function Page() {
         </p>
       </header>
 
+      <QablPromoCard />
+
       <Client initialCatalog={catalog} />
 
       <section className="mx-auto mt-12 max-w-3xl space-y-6 text-[#3A3129]">
-        <QablPromoCard />
-
         <h2 className="text-xl font-black text-[#083B2E]">
           إزاي تحمّل ملصقات واتساب صوتية مصرية؟
         </h2>
