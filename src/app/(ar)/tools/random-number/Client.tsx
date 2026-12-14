@@ -47,7 +47,17 @@ export default function Client() {
   const generate = () => {
     const mn = parseInt(min), mx = parseInt(max), c = parseInt(count);
     const nums: number[] = [];
-    for (let i = 0; i < c; i++) nums.push(Math.floor(Math.random() * (mx - mn + 1)) + mn);
+    const span = mx - mn + 1;
+    if (!isFinite(span) || span < 1) return;
+    const MAX53 = 9007199254740992;
+    const limit = Math.floor(MAX53 / span) * span;
+    const buf = new Uint32Array(2);
+    while (nums.length < c) {
+      crypto.getRandomValues(buf);
+      const r = (buf[0] & 0x1FFFFF) * 4294967296 + buf[1];
+      if (r >= limit) continue;
+      nums.push(mn + (r % span));
+    }
     setResult(nums);
   };
 

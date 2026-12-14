@@ -1729,7 +1729,7 @@ export const TOOLS_META: Record<string, ToolMeta> = {
     nameId: "Konverter Word ke PDF",
     nameFr: "Convertisseur Word en PDF",
     descAr: "حوّل DOCX إلى PDF داخل المتصفح باستخدام Mammoth.js وjsPDF، مع معاينة المحتوى وتنزيل الملف دون رفع أو تسجيل.",
-    descEn: "Convert Word DOCX files to PDF free with no uploads, all in your browser, keeping your document formatting intact and your files completely private.",
+    descEn: "Convert Word DOCX files to PDF free with no uploads: text and paragraph order are kept, the layout is rebuilt, and your file never leaves your device.",
     descTr: "Word'den PDF'e Dönüştürücü ile Word DOCX dosyalarını yükleme olmadan tarayıcınızda ücretsiz PDF'e dönüştürün; belge biçiminiz korunur, dosyalarınız gizli kalır.",
     descId: "Konverter Word ke PDF gratis tanpa unggah, semua proses konversi dokumen berjalan di browser Anda, format tetap utuh dan file Anda sepenuhnya privat.",
     descFr: "Convertissez vos fichiers Word DOCX en PDF gratuitement sans téléversement, dans votre navigateur, en gardant la mise en forme et la confidentialité.",

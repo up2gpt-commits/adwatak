@@ -1739,5 +1739,197 @@ export const nightly: ToolSeoCluster = {
         }
       ]
     }
-  }
+  },
+
+  // ── دفعة 2026-12-14: خمس صفحات إنجليزية كانت الأفقـر في الـqueue ──
+  "temperature-converter": {
+    en: {
+      title: "Temperature Converter: Celsius to Fahrenheit",
+      description: "Convert Celsius to Fahrenheit, Fahrenheit to Celsius and either to Kelvin, with the exact formulas and the reference points that catch common mistakes.",
+      headings: [
+        {
+          h: "Where the number you are converting actually came from",
+          p: [
+            "A temperature is only useful once you know which scale produced it. Weather apps in the United States report Fahrenheit, most of the world reports Celsius, and scientific papers and engineering datasheets report Kelvin. A thermostat, a car dashboard, a baby monitor and a kitchen oven each pick a scale for their own market, so the same room can read 21 in one app and 70 in another.",
+            "Kelvin is the odd one out because it starts at absolute zero and never goes negative: 0 K is about -273.15 °C, and room temperature sits near 293 K. If a datasheet shows a negative Kelvin value, the figure is not Kelvin at all. Celsius and Fahrenheit cross at -40, the single temperature where both scales print the same number.",
+            "Oven dials add a second layer of confusion. A recipe written for a conventional oven at 180 °C needs roughly 160 °C in a fan-assisted oven, and gas mark 4 refers to that same 180 °C. The converter gives you the number; the recipe and the oven manual decide which variant you need.",
+          ],
+        },
+        {
+          h: "The conversions worth memorising, and the shortcut that stops working",
+          p: [
+            "Body temperature is the one people check under pressure: 37 °C is 98.6 °F, and the usual fever threshold of 38 °C is 100.4 °F. The gap between those two readings looks small in Celsius and large in Fahrenheit, which is exactly how a Fahrenheit thermometer gets misread as normal when it is not.",
+            "A quick mental method is to double the Celsius value and add 30, which lands within a couple of degrees around room and body temperatures. It drifts badly at the extremes: at 100 °C it predicts 230 °F instead of 212 °F, and at -20 °C it predicts -10 °F instead of -4 °F. Use it to sanity-check a number, never to bake bread.",
+            "The exact formulas are worth keeping: °F = °C × 9/5 + 32, °C = (°F - 32) × 5/9, and K = °C + 273.15. The 9/5 factor is also why a one-degree change in Celsius is a 1.8-degree change in Fahrenheit, a detail that matters when you convert a tolerance or a range rather than a single reading.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is 100.4 °F a fever?",
+          answer: "Yes. 100.4 °F is exactly 38 °C, the usual threshold for a fever in adults. A reading of 99.5 °F is 37.5 °C, which is an elevated temperature rather than a fever. Whether it needs treating depends on symptoms and age, not on the number alone.",
+        },
+        {
+          question: "Why is -40 the same in Celsius and Fahrenheit?",
+          answer: "Because the two scales cross at that point: -40 °C converts to -40 °F. Below it the Fahrenheit number is lower than the Celsius one, and above it Fahrenheit reads higher. It is the only temperature where you can skip the conversion entirely.",
+        },
+        {
+          question: "How do I convert a temperature for a fan oven?",
+          answer: "Subtract about 20 °C (or 35 to 40 °F) from the conventional value, which is the usual manufacturer guidance, then check your oven manual. Fan ovens vary, and some dials are already labelled with the equivalent conventional temperature, so the subtraction can double-count the adjustment.",
+        },
+      ],
+    },
+  },
+  "video-silence-remover": {
+    en: {
+      title: "Cut Silent Gaps From Video Without Re-recording",
+      description: "Remove or shorten silent stretches in a video and export a clean MP4, with guidance on thresholds, cut edges and what to check before publishing.",
+      headings: [
+        {
+          h: "Preparing the export so the cuts do not sound abrupt",
+          p: [
+            "A cut placed exactly where the waveform goes flat usually sounds mechanical, because room tone and breath sit just above the noise floor and disappear with the silence. Leave a fraction of a second of room tone at each edge: raising the minimum silence duration keeps short gaps, and lowering the threshold keeps quiet breaths instead of deleting them.",
+            "If you remove every pause inside a sentence, the result reads as rushed even though nothing was spoken faster. Review the waveform and keep the pauses that separate ideas, removing only the stretches where you were thinking, drinking water or looking at your notes.",
+            "When the camera is locked off, removing a pause is invisible. When the subject moves, the picture jumps at the join: shortening a long gap to a fixed short pause hides that jump far better than deleting the gap entirely, and this is where the mode choice actually shows.",
+          ],
+        },
+        {
+          h: "Checking the first minute after export",
+          p: [
+            "Play the first thirty seconds and the last thirty seconds. Most defects appear at the ends: audio starting before the picture, the final word clipped, or a half-second of leader silence that a trim mode was supposed to remove.",
+            "Listen for drift on long recordings. Cutting audio and video together should keep them aligned, but a file that was already out of sync stays out of sync, and re-encoding cannot repair it.",
+            "Then check the output size and format against where you are publishing. A browser export is a re-encode, not a copy: the bitrate is whatever the browser's encoder chose, so a long file can land larger than the original even after several minutes of silence were cut. If you need a byte-for-byte copy of the kept segments, use a trimmer that copies the stream instead of re-encoding.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does removing a pause also cut the picture?",
+          answer: "Yes. The audio and video tracks are trimmed together, so the footage jumps at that point. On a static shot nobody notices; on a moving shot, shorten the pause instead of deleting it so the jump is smaller.",
+        },
+        {
+          question: "Will the export keep the original resolution and frame rate?",
+          answer: "The picture keeps the dimensions of the source, but the file is re-encoded by the browser, so the bitrate and frame timing follow the encoder's output rather than the original file's metadata. For an untouched copy, use a tool that copies the existing streams.",
+        },
+        {
+          question: "Why is the exported file sometimes larger than the original?",
+          answer: "Because re-encoding does not preserve the original compression settings. A highly optimised source can come out heavier after a short silence removal, and a lightly compressed one can come out lighter. Compare duration and quality, not file size alone.",
+        },
+      ],
+    },
+  },
+  "word-to-pdf": {
+    en: {
+      title: "Word to PDF: Turn a DOCX Into a Clean Text PDF",
+      description: "Convert a Word DOCX into a PDF in the browser: text, paragraph order and headings are kept, the layout is rebuilt, and the file never leaves your device.",
+      headings: [
+        {
+          h: "What this converter keeps, and what it rebuilds",
+          p: [
+            "The document is read as a stream of paragraphs and rebuilt as a fresh PDF, page by page. Text, paragraph order, line wrapping and short capitalised lines treated as headings all survive. What does not survive is anything that depends on Word's own layout engine: images, tables, columns, text boxes, footnotes, headers and footers, comments and tracked changes.",
+            "That makes the tool right for text: meeting notes, essays, drafts, transcripts, and contracts whose substance is in the wording. It is the wrong tool for a designed document, such as a brochure, an invoiced letter with a logo, or a CV whose layout is the point, because the output is plain single-column text in a standard sans-serif face.",
+            "If the source contains tables, they arrive as rows of text rather than ruled cells, and any picture is dropped. Check the preview before downloading: it shows exactly the text the PDF will contain, so a missing figure is visible there instead of after the file has been sent.",
+          ],
+        },
+        {
+          h: "Getting a predictable result from a Word file",
+          p: [
+            "Work from a copy. Conversion never modifies your .docx, but keeping the original untouched lets you compare the two side by side when a paragraph lands somewhere unexpected.",
+            "Headings are inferred rather than read from Word's style names: a short line in capitals is set in bold, while a sentence-case heading comes out as ordinary body text. That is cosmetic, but worth knowing before you send the file to someone who expects the original hierarchy.",
+            "For a document that must look exactly as it did in Word, convert where the fonts and the layout live: Word's own Save as PDF, LibreOffice, or the download option in Google Docs. Those tools render the original layout; a browser converter rebuilds it from text, and no converter of this kind can reproduce what it never received.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Are my documents uploaded to a server?",
+          answer: "No. The .docx is parsed and the PDF is generated inside your browser with Mammoth and jsPDF, so the file never leaves your device. Nothing is stored, and the page keeps working offline once it has loaded.",
+        },
+        {
+          question: "Why did my images and tables disappear from the PDF?",
+          answer: "Because this converter works on text: the document is unpacked into paragraphs and rebuilt, so pictures, ruled tables and floating objects have nowhere to go. For layout-critical files, export the PDF from Word, LibreOffice or Google Docs, which render the original design.",
+        },
+        {
+          question: "Which files can it open?",
+          answer: "Only the modern .docx format. Legacy .doc files, PDFs and password-protected documents cannot be parsed, and an encrypted file will fail with a parsing error rather than a partial result.",
+        },
+      ],
+    },
+  },
+  "password-generator": {
+    en: {
+      title: "Password Generator: Strong Random Passwords",
+      description: "Generate a random password in the browser with the length and character set you choose, plus the entropy arithmetic behind every extra character.",
+      headings: [
+        {
+          h: "How much randomness a generated password actually carries",
+          p: [
+            "The strength of a generated password is its length multiplied by the size of the pool it was drawn from, measured in bits: log2(pool) × length. Twelve characters from a 62-symbol pool is about 71 bits, sixteen is about 95, and twenty is about 119, because every extra character adds roughly six bits once the pool is that size.",
+            "That arithmetic is why length beats complexity rules. A sixteen-character password of lowercase letters only carries about 75 bits, more than a twelve-character password mixing four character classes, and it is far easier to type on a phone keyboard.",
+            "The generator draws each character from the browser's cryptographic random source rather than a clock-seeded pseudo-random function, so the output is not predictable from the time of generation or from the previous password. It is still only a string on your screen: what you do with it next decides whether it stays secret.",
+          ],
+        },
+        {
+          h: "Matching the password to the account it protects",
+          p: [
+            "Use a long unique password for anything that can reset your other accounts: email, the password manager itself, and the Apple or Google account tied to your phone. Compromise there exposes everything downstream, which is why these are the accounts worth twenty characters or more.",
+            "For shopping and forum logins, length still matters but the ceiling is lower. Some sites silently truncate long passwords, some reject symbols, and some treat the first eight characters as the whole password. If a site accepts a new password and then refuses it at login, paste it character by character into the confirm field to find where it was cut.",
+            "Never reuse a password across sites. A breach on one service turns a reused password into a login attempt everywhere else, and the attacker usually has your email address already. When a service reports a breach, change that password and any account that shared it, rather than scheduling a rotation of everything you own.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is the password sent anywhere?",
+          answer: "No. Each character comes from crypto.getRandomValues inside your browser, with no network request and no logging. Nothing is stored, so a password you close the tab on is gone.",
+        },
+        {
+          question: "Do symbols actually make a password stronger?",
+          answer: "They widen the character pool, which adds a few bits per character, but length adds more. Symbols help against naive dictionary guesses and hurt when a site rejects them or when you have to type the password on a phone, so choose them for the sites that allow and need them.",
+        },
+        {
+          question: "How often should I change a password?",
+          answer: "On a breach or a suspicion, not on a fixed calendar. Scheduled rotation tends to produce predictable patterns and small variations of the old password, which is weaker than one long random string kept until something actually goes wrong.",
+        },
+      ],
+    },
+  },
+  "random-number": {
+    en: {
+      title: "Random Number Generator for Draws and Test Data",
+      description: "Pick random numbers in any range, one or twenty at a time, from the browser's secure random source, plus how to run a draw other people will accept.",
+      headings: [
+        {
+          h: "Where these numbers come from, and what that is good for",
+          p: [
+            "The values are drawn from the browser's cryptographic random source, the same one used to build encryption keys, not from a clock-seeded pseudo-random function. For a raffle, a random sample from a list, a dice roll in a board game, test data for a form, or choosing who reviews a document, that is more than enough: the values are unpredictable and evenly spread across the range.",
+            "It is not the same thing as a certified lottery draw. Regulated draws use audited physical or hardware sources, published procedures and witnesses, because the requirement is not only randomness but provable fairness. A browser tab can give you an honest random number; it cannot give you an audit trail.",
+            "A draw also cannot be replayed afterwards. No seed is shown and none is stored, so if someone asks you to prove the numbers came from a particular run, the honest answer is that they did not have to, and that any draw whose fairness may be challenged needs a recorded procedure rather than a repeatable generator.",
+          ],
+        },
+        {
+          h: "Running a draw that other people will accept",
+          p: [
+            "Write the rules before the numbers appear: the range, how many winners, whether one entry can win twice, and what happens if a winner is disqualified. Deciding those after seeing the result is what makes a draw look rigged, whatever the generator did.",
+            "Count the entries and keep the list. A number between 1 and the count only maps to a person if the list is fixed and visible; editing the list after the draw turns a fair result into an argument. Number the entries once, publish the numbered list, then draw.",
+            "Remember that repeats are possible when you draw several values at once, because each one is drawn independently, like rolling the same die again. If two winners cannot be the same entry, draw one value at a time and remove that entry from the list between rounds, or shuffle the list instead of drawing from it.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can I get the same numbers again later?",
+          answer: "No. The generator keeps no seed and no history, so a result cannot be reproduced. If you need reproducibility, for a simulation or a test fixture, record the numbers you used and reuse them rather than drawing again.",
+        },
+        {
+          question: "Can the same number appear twice in one draw?",
+          answer: "Yes, when you ask for more than one number. Each value is independent, so duplicates are possible and expected. For unique winners, draw one at a time and cross the entry off the list between rounds.",
+        },
+        {
+          question: "Is this suitable for an official or regulated draw?",
+          answer: "No. It gives honest random values but no audit trail, no witnesses and no published procedure, which is what a regulated draw requires. Use it for casual raffles, sampling and test data, and use an audited process where fairness may be challenged.",
+        },
+      ],
+    },
+  },
 };
