@@ -14,7 +14,6 @@
   "name-generator",
   "ovulation-calculator",
   "paraphrasing-tool",
-  "password-generator",
   "pdf-to-jpg",
   "plagiarism-checker",
   "prayer-times",
@@ -23,22 +22,18 @@
   "qibla-camera",
   "qibla-direction",
   "qr-generator",
-  "random-number",
   "salary-calculator",
   "saudi-salary-calculator",
   "stopwatch",
   "tasbeeh-counter",
-  "temperature-converter",
   "text-cleaner",
   "text-compare",
   "today-matches",
   "uae-salary-calculator",
   "unit-converter",
   "vat-calculator",
-  "video-silence-remover",
   "whatsapp-audio-stickers",
   "word-counter",
-  "word-to-pdf",
   "zakat-calculator"
  ],
  "done": [
@@ -75,6 +70,7 @@
   "markdown-editor",
   "mosquito-repellent",
   "number-to-words",
+  "password-generator",
   "pdf-compressor",
   "pdf-merger",
   "pdf-splitter",
@@ -82,17 +78,21 @@
   "percentage-calculator",
   "pixel-converter",
   "qr-reader",
+  "random-number",
   "seo-audit",
   "seo-content-generator",
   "signature-maker",
   "silence-remover",
   "social-character-counter",
+  "temperature-converter",
   "text-case",
   "timezone-converter",
   "typing-test",
   "umrah-calculator",
   "uuid-generator",
+  "video-silence-remover",
   "whatsapp-link",
+  "word-to-pdf",
   "youtube-thumbnail-downloader"
  ],
  "runs": [
@@ -351,6 +351,48 @@
    "result": "ok",
    "note": "2 new H2 sections (340-370 words) + 3 new FAQs per page appended in src/app/lib/tool-seo/nightly.ts; replaced three auto-padded SERP titles ('Number to Words — tool converts', 'Silence Remover — cut or shorten') and two bare 25-33 char titles. tsc clean, build+deploy via wrangler.prod.jsonc, all 5 URLs 200 with the new sections + FAQ answers in the served HTML.",
    "sitemap_urls": 355
+  },
+  {
+   "date": "2026-12-14",
+   "batch": [
+    "temperature-converter",
+    "video-silence-remover",
+    "word-to-pdf",
+    "password-generator",
+    "random-number"
+   ],
+   "selection": "re-measured all 37 live en tool pages in queue; took the 5 thinnest (temperature-converter 772, video-silence-remover 774, word-to-pdf 782, password-generator 791, random-number 793 words)",
+   "deploy_version": "2599be60-b767-4e63-8267-dac96fb35dee",
+   "deploy_note": "two deploys: 24d656d4 (content) then 2599be60 (random-number RNG hardening before the second push)",
+   "commit": "8dd3a39",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "words_before": {
+    "temperature-converter": 772,
+    "video-silence-remover": 774,
+    "word-to-pdf": 782,
+    "password-generator": 791,
+    "random-number": 793
+   },
+   "live_words": {
+    "temperature-converter": 1300,
+    "video-silence-remover": 1230,
+    "word-to-pdf": 1228,
+    "password-generator": 1255,
+    "random-number": 1275
+   },
+   "serp_titles": {
+    "temperature-converter": "Temperature Converter: Celsius to Fahrenheit (54 with brand)",
+    "video-silence-remover": "Cut Silent Gaps From Video Without Re-recording (57)",
+    "word-to-pdf": "Word to PDF: Turn a DOCX Into a Clean Text PDF (56)",
+    "password-generator": "Password Generator: Strong Random Passwords (53)",
+    "random-number": "Random Number Generator for Draws and Test Data (57)"
+   },
+   "result": "ok",
+   "note": "2 new H2 sections (+440 to +517 words) + 3 new FAQs per page appended in tool-seo/nightly.ts; all answers visible in served DOM. Two honesty fixes found while reading the code: (1) random-number computed with Math.random() while its own copy claimed crypto.getRandomValues — now a real 53-bit crypto draw with rejection sampling and range guards, tested in node (60k dice draws uniform, wide ±10bn ranges terminate); (2) word-to-pdf descEn claimed 'formatting intact' although the PDF is rebuilt from text (no images/tables) — description corrected. AR random-number got the same RNG fix; its AR/EN pages both 200.",
+   "prewarm": "355/355 ok, bad=0"
   }
  ],
  "known_gsc_issues": {
