@@ -1932,4 +1932,195 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+  "unit-converter": {
+    en: {
+      title: "Unit Converter: Length, Weight, Volume, Speed",
+      description: "Convert length, weight, temperature, volume, area and speed between metric and US units. Type a value, choose two units and read the exact answer.",
+      headings: [
+        {
+          h: "The three conversions people get wrong: gallons, tons and stones",
+          p: [
+            "Two measurement systems share unit names but not sizes, and that is where conversions go wrong rather than in the arithmetic. A US liquid gallon is 3.785 litres; an imperial gallon, still used for fuel economy in the United Kingdom, is 4.546 litres — about 20% more. This converter uses the US gallon, which is the right default for American recipes and for fuel prices quoted in the United States, and the wrong one for a British cookbook or a UK miles-per-gallon figure. When a recipe adapted from a British source comes out weak, check the gallon before blaming the oven.",
+            "A ton carries three different values. The metric tonne is 1,000 kg and is what this converter's ton means. The US short ton is 907.18 kg and the UK long ton is 1,016.05 kg. Freight, scrap metal and shipping quotes are where the difference bites: a price per ton differs by nearly 10% depending on which ton the supplier had in mind, so it is worth confirming the unit in writing rather than assuming the one you grew up with.",
+            "A stone is 14 pounds, so a body weight of 12 stone is 168 lb or 76.2 kg. Stones are still how body weight is spoken about in Britain and Ireland and how it appears in older medical notes. Almost nothing else in daily use is measured in stones, which is exactly why the number looks strange when it arrives without that context.",
+          ],
+        },
+        {
+          h: "How much precision the answer deserves",
+          p: [
+            "Some conversion factors are exact by definition rather than measured: an inch is defined as exactly 2.54 cm, a pound as exactly 0.45359237 kg, a mile as exactly 1,609.344 m, and a US gallon as exactly 3.785411784 litres. Within a system those conversions are exact arithmetic, so quoting the decimal the page returns is defensible.",
+            "The input is rarely that precise, though. A height of 5 feet 9 inches is accurate to the nearest inch, so 175.26 cm implies a precision the measurement never had — 175 cm is the honest version. In engineering the working rule is to keep as many significant figures as the least precise input and round the result to that. In cooking one or two significant figures is plenty, and a rounded gram weight is easier to work with than 236.588 ml.",
+            "There is a second reason not to copy every digit: these are floating-point numbers computed in a browser, so a subtraction that should land on zero can display as a tiny exponential value, and a value converted and converted back can differ in the final digit. Round what you write down. An error in the sixteenth decimal place has never mattered to a recipe or a shipment.",
+            "It is also worth knowing what is not covered here. Pressure (psi and bar), energy (joules and calories), data storage and torque are separate families of units, and the calorie calculator and gold calculator on this site handle the quantities those subjects need. A converter that quietly guessed at them would be worse than one that leaves them out.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is the gallon in this converter US or imperial?",
+          answer: "US. One gallon here is 3.785 litres, not the 4.546 litres of an imperial gallon. For British recipes, UK fuel economy figures or anything labelled imperial, multiply the imperial volume by 1.201 to get US gallons before converting, or work in litres from the start. The 20% gap is large enough to ruin a bake.",
+        },
+        {
+          question: "Why does 100 kg show more than 220 lb?",
+          answer: "Because one kilogram is 2.20462 pounds, so 100 kg is 220.462 lb. The usual mental shortcut of multiplying by 2.2 gives 220 and drops the remaining 0.46 lb. That is fine for a suitcase and not fine for a shipment where the weight sets the price.",
+        },
+        {
+          question: "Why is temperature not converted like the other units?",
+          answer: "Because Celsius, Fahrenheit and Kelvin have different zero points, so temperature needs an offset as well as a scale factor. Length and weight only need multiplication by a factor; temperature needs F = C times 9/5 plus 32, which is handled separately so the result is not quietly wrong.",
+        },
+      ],
+    },
+  },
+  "stopwatch": {
+    en: {
+      title: "Online Stopwatch With Lap Times and No Install",
+      description: "A browser stopwatch showing hours, minutes, seconds and hundredths, with lap splits. Start, stop and reset in one tap, with no app and no signup.",
+      headings: [
+        {
+          h: "Why this stopwatch keeps the right time where a naive timer drifts",
+          p: [
+            "There are two ways to build a browser stopwatch, and only one of them stays accurate. The first counts ticks: on every interval, add one hundredth of a second to a counter. That version drifts, because a browser never fires a timer exactly on schedule — a busy processor, a background tab or a pause for garbage collection makes the interval late, and every late tick is time the counter never adds. The second method measures the clock: remember the moment the run began, then subtract it from the current time on every update. This stopwatch uses the second method, so a slow frame changes how often the display refreshes, not the elapsed time it reports.",
+            "The display carries two digits after the decimal point, so its resolution is one hundredth of a second, or 10 milliseconds. That is an honest statement of what a browser tab can promise. Read it correctly: a display of 0:42.35 is 42 seconds and 350 milliseconds, not 42 seconds and 35 milliseconds.",
+            "Where the method still fails is worth knowing before you rely on it. The elapsed time is a difference between two readings of the computer's clock, so if the operating system corrects that clock mid-run — a time server sync after the machine wakes from sleep, for instance — the elapsed time jumps with the correction. And nothing survives the page: closing the tab, refreshing it, or the phone discarding it from memory ends the run, because the timer and the lap list exist only in memory and are never written anywhere.",
+          ],
+        },
+        {
+          h: "Reading lap times as splits rather than as separate timers",
+          p: [
+            "The lap button records the total elapsed time at the moment you press it, not the length of the segment since the previous lap. That is the standard meaning of a split, and it is why the numbers in the list always grow. A run with laps at 0:45.20, 1:30.60 and 2:10.05 is three segments of 45.20 s, 45.40 s and 39.45 s — each segment is the difference between consecutive laps, not the number printed beside it.",
+            "Timing software and race results already use this format, but it surprises anyone who expected a per-lap stopwatch. If you want segment durations as you go, note the previous lap and subtract. Keep the raw splits rather than the arithmetic: the list preserves them in order, and the subtraction can be done at the end when your hands are free.",
+            "Two practical notes on using the lap list. The most recent lap appears at the top, so the numbering runs down the page rather than up, and the lap button is only enabled while the timer is running — you cannot mark a split after stopping. When the run ends the laps stay on screen until reset is pressed, and reset clears both the timer and the list in one step with no undo, so copy the splits somewhere first if the record matters.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does the display show milliseconds or hundredths of a second?",
+          answer: "Hundredths — two digits after the decimal point, so the resolution is 10 milliseconds. A reading of 0:12.34 means 12 seconds and 340 milliseconds. That is the finest interval a browser tab can display usefully, and it is what the timer actually measures.",
+        },
+        {
+          question: "Why do my lap times not add up to the total?",
+          answer: "Because each lap is the total elapsed time at that moment, not the segment on its own. Subtract consecutive laps to get the segments: laps at 0:45.20 and 1:30.60 are segments of 45.20 seconds and 45.40 seconds.",
+        },
+        {
+          question: "Does the stopwatch keep running if I switch tabs or lock my phone?",
+          answer: "Switching tabs keeps the run alive and keeps the elapsed time correct, though the display updates less often while the tab is hidden. Closing the tab, refreshing the page, or the phone discarding the page from memory ends the run along with its laps, because nothing is saved.",
+        },
+      ],
+    },
+  },
+  "plagiarism-checker": {
+    en: {
+      title: "Plagiarism Checker: Score Text Originality",
+      description: "Paste an essay or article and get an originality score, flagged citation problems and concrete rewrite suggestions from an AI reading of your text.",
+      headings: [
+        {
+          h: "What an AI originality check can and cannot tell you",
+          p: [
+            "This checker reads the text itself: word choice, sentence rhythm, the way sources are introduced, whether quoted material is marked and attributed, and whether a paragraph changes voice halfway through. From those signals it returns a probability that the text is copied, an originality score, the citation problems it noticed and suggestions you can act on. What it does not do is hold a copy of the web. It cannot name the page you copied from, and it cannot prove a match against a published article, because it never searches for one.",
+            "That distinction decides which job each tool does. If the worry is that a source was paraphrased too closely, or that three quoted sentences went in without a citation, this is the right check and it usually finds exactly that. If the worry is what Turnitin will report against its corpus, only a corpus-based service can answer, because matching requires the corpus. A score from here describes how your text behaves; it is not an index of who else has written something similar.",
+            "Read the number as a signal with a tolerance, not as a verdict. Writing in a formulaic genre scores as unoriginal to any style-based check and correctly so: the methods section of a lab report, the standard clauses of a contract, a definition copied word for word because accuracy demanded it. Start with the citation issues and the suggestions rather than the headline score, because those are the parts that tell you what to change.",
+          ],
+        },
+        {
+          h: "Getting a useful result out of a long document",
+          p: [
+            "The analysis works on the first 8,000 characters of what you paste, roughly 1,300 words of English. Anything beyond that is ignored, so a four-thousand-word dissertation has to be checked in sections. That is the better method anyway: the feedback then points at the chapter that has the problem instead of averaging it across the whole file and hiding it.",
+            "Paste the prose as it will be submitted. If the citations are stripped out first, the checker cannot see whether quoted material is attributed, which is one of the things it is looking for. Keep the opening of the section rather than pasting a stray paragraph, because a sixty-word fragment gives the model far less rhythm to judge than a full page does.",
+            "The minimum is 50 characters, and requests are limited to ten per minute from one address — enough for real work and not enough to hammer the analysis endpoint. Answers come from a language model, so two runs on identical text can differ by a point or two. A move from 28 to 34 means nothing on its own; a jump from 25 to 70 after a rewrite is telling you the rewrite changed something. If the page reports a missing token, reload the tool page and try again: the token is issued when the page loads.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does this checker search the web for the original source?",
+          answer: "No. It is an AI reading of your text — style, citation practice and internal consistency — not a comparison against a database of published pages. It can tell you that a passage reads as copied; it cannot tell you where it came from. For a match report against published work, use a corpus-based service such as Turnitin or Copyscape.",
+        },
+        {
+          question: "How much text can I check at once?",
+          answer: "The first 8,000 characters, roughly 1,300 English words. Anything past that is ignored, so check longer documents section by section — which also makes the feedback more useful, because it points at the part that actually has the problem.",
+        },
+        {
+          question: "Why is the score slightly different when I run the same text twice?",
+          answer: "The analysis comes from a language model, which is not perfectly repeatable even at low temperature. A difference of a few points means nothing. A large shift after you edit the text usually reflects the edit rather than the model.",
+        },
+      ],
+    },
+  },
+  "image-to-pdf": {
+    en: {
+      title: "Image to PDF: Combine JPG and PNG Into One PDF",
+      description: "Turn JPG, PNG, BMP or WebP images into one multi-page PDF, one image per A4 page. Everything runs in your browser, so the photos are never uploaded.",
+      headings: [
+        {
+          h: "What a landscape photo looks like on an A4 page",
+          p: [
+            "Each image gets a page of its own, is scaled to fit inside an A4 portrait page without being stretched, and is centred. The scale is set by whichever of width or height runs out first, so a landscape photo is limited by the page width. A 3:2 camera photo on a 210 by 297 mm page comes out roughly 210 mm wide and 140 mm tall, which leaves about half the page as white space above and below. That is not a fault in the conversion; it is what fitting a wide image into a tall page means.",
+            "Whether the white space matters depends on the job. For archiving, emailing a set of photos, or attaching receipts to an invoice it is harmless. For something that will be printed and bound, portrait documents want portrait images, and a photo that was taken sideways will read as wrong to every reader. Rotate the image before adding it — this converter has no page-orientation setting and will not rotate anything for you.",
+            "Resolution survives the trip, within limits. The image embeds at its original pixel dimensions, so a 3,000-pixel-wide photo across 210 mm works out to about 363 dots per inch, comfortably above print quality. A 900-pixel image across the same width is about 109 dpi, which looks soft on paper even though it looked fine on screen. If the PDF is going to a printer, check the pixel size before you convert.",
+          ],
+        },
+        {
+          h: "Transparency, file size and what actually changes",
+          p: [
+            "The pages are built from JPEG images at quality 0.95, one image per page. JPEG has no alpha channel, so transparency in a PNG is flattened rather than kept, and a logo with a transparent background arrives on a solid backdrop. If the result needs a white background, put the image on a white canvas in any editor first: flattening happens during the conversion and gives you no control over what fills the empty area.",
+            "Quality 0.95 is high enough that the loss is invisible on a photograph, but it is still lossy, and it is worst on the images that started lossless. Screenshots of text, line art, scanned documents and charts pick up faint ringing around sharp edges. A page of text is better produced as a PDF by the scanner or a word processor than by photographing the page and converting it here.",
+            "File size adds up faster than expected. Each page carries its image at close to its original size, so thirty phone photos of 4 MB become a PDF in the tens of megabytes — often past the 25 MB limit of an email attachment. Send fewer pages per file, resize the photos first, or share a link instead. On a phone, convert in batches of twenty or so: the browser holds every image in memory while it builds the file, and a large batch is the usual reason a mobile tab reloads halfway through the job.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why is my landscape photo surrounded by white space?",
+          answer: "Because each image is fitted inside an A4 portrait page with its aspect ratio preserved. A wide photo is limited by the page width and cannot fill the height without being stretched, so the remainder stays white. Rotate the image first if it needs to fill the page.",
+        },
+        {
+          question: "What happens to a transparent PNG?",
+          answer: "The transparency is lost. Pages are built from JPEG images, which cannot store an alpha channel, so transparent areas are flattened onto a solid backdrop. Put the image on a white background in an editor first if the result needs to look deliberate.",
+        },
+        {
+          question: "How many images can I convert at once?",
+          answer: "There is no fixed limit, but the browser holds every image in memory while it builds the PDF. Batches of twenty to thirty photos are reliable on a desktop; on a phone, convert in smaller batches so the tab is not discarded mid-run.",
+        },
+      ],
+    },
+  },
+  "text-cleaner": {
+    en: {
+      title: "Text Cleaner: Strip HTML, Spaces and Line Breaks",
+      description: "Clean pasted text in one click: strip HTML tags, collapse stray spaces, join broken lines, remove punctuation or numbers. Nothing is uploaded or stored.",
+      headings: [
+        {
+          h: "The order to press the buttons in",
+          p: [
+            "Each button rewrites the text in the box once and the result becomes the new input, so the sequence matters as much as the buttons themselves. For text copied out of a web page or a PDF, the order that works is: strip HTML first, then remove line breaks, then fix hyphenation, then tidy spaces. Stripping the tags first stops tag fragments from leaving gaps between words, and joining the lines before fixing hyphenation keeps a word broken across two lines intact — conver- at the end of one line and sation at the start of the next become conversation once the break is gone and the hyphen is joined.",
+            "Put the destructive buttons last and use them one at a time. Removing punctuation, numbers or non-ASCII characters cannot be undone here: there is no history and no undo, only whatever text is in the box now. If the paste is the only copy — a licence key, a client's message, an address — copy it somewhere else before starting. The safe habit is to clean, copy the result out, and paste the original back if the pass was too aggressive.",
+            "Some cleanups need a second pass to look right. Fixing spaces collapses runs of spaces and reduces blank lines to a single separator, but it will not touch a non-breaking space, because that is a different character from a normal space. If a gap survives every button, it is one of those or a tab that arrived as something else, and replacing it in the box itself is faster than another round of cleaning.",
+          ],
+        },
+        {
+          h: "What a regex cleaner cannot fix, and where the text came from",
+          p: [
+            "Text that arrives with the wrong characters is rarely fixed by deleting characters. Copying out of a PDF often brings soft hyphens, non-breaking spaces, curly quotes and ligatures — the glyph rather than the letter. Strip HTML decodes the common named entities and leaves numeric references as literal text, because those are plain ASCII and no button here will touch them. A find-and-replace on the number is the honest fix, and it takes ten seconds.",
+            "Two more cases are worth recognising before you start pressing buttons. Optical character recognition produces errors that are characters rather than formatting — rn read as m, 1 read as l, 0 read as O — and no cleaner can restore what the scan lost, so proofreading is the only route. And a hyphen that belongs to a word, as in well-known or e-mail, is not a broken line: joining it turns a correct compound into a misspelling.",
+            "The non-ASCII button deserves its own warning, because it is the one that silently destroys meaning. It keeps printable ASCII and deletes everything else, so Arabic, accented French, curly quotes, em dashes and emoji all disappear together. That is precisely what you want when preparing values for a system that accepts ASCII only — an older CSV importer, a code sample, a filename — and precisely what you do not want on prose in any language that is not plain English.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can I undo a cleaning step?",
+          answer: "No. Each button rewrites the text and keeps no history, so there is no undo. Copy the original somewhere before running an aggressive step such as removing punctuation or non-ASCII characters, then clean.",
+        },
+        {
+          question: "Why did Remove non-ASCII delete my Arabic text and curly quotes?",
+          answer: "Because it keeps only printable ASCII characters and deletes everything else, which includes Arabic, accented letters, curly quotes, em dashes and emoji. Use it for data that must be ASCII-only, never on prose in another language.",
+        },
+        {
+          question: "My text from a PDF has a word broken across two lines — which button?",
+          answer: "Remove line breaks first so both halves sit on one line, then Fix Hyphenation, which joins a hyphen followed by a space between word characters. Do not use it on genuine hyphens such as well-known, which are correct and would become misspellings.",
+        },
+      ],
+    },
+  },
 };
