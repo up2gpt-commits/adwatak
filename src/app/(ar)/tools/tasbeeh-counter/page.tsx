@@ -4,9 +4,9 @@ import StructuredData from "@/app/components/StructuredData";
 import Client from "./Client";
 
 const TITLE =
-  "المسبحة الإلكترونية أونلاين — سبحة إلكترونية وعدّاد تسبيح مجاني | أدواتك";
+  "مسبحة إلكترونية أونلاين | عداد تسبيح إلكتروني بدون تحميل";
 const DESCRIPTION =
-  "استخدم المسبحة الإلكترونية أونلاين مجاناً وبدون تحميل. سبحة إلكترونية ذكية لحساب التسبيح والاستغفار والأذكار اليومية مع حفظ تلقائي للعدد، ووضع ليلي، وإمكانية تخصيص الذكر والهدف.";
+  "سبّح من موبايلك فوراً بعدّاد تسبيح إلكتروني مجاني — حفظ تلقائي لعددك، أهداف 33 و99 و100، أذكار جاهزة، وبدون تحميل أو تسجيل.";
 const URL = "https://adwatak.cloud/tools/tasbeeh-counter";
 const IMAGE = "https://adwatak.cloud/og/tasbeeh-counter";
 
