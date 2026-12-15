@@ -518,9 +518,18 @@ function formatTime(iso: string): string {
   }
 }
 
+/**
+ * Day-tab label ("15 Dec" / "15 ديسمبر").
+ *
+ * The AR page used to inherit the EN "en-GB" formatter, so the Arabic UI showed
+ * "15 Dec". Arabic month names need an Arabic tag, but a plain `ar` tag renders
+ * Arabic-Indic digits (١٥) which break the RTL tab rail — `ar-u-nu-latn` gives
+ * Arabic month names with Western digits, matching the HH:mm clock elsewhere on
+ * the page.
+ */
 function formatDayLabel(d: Date): string {
   try {
-    return new Intl.DateTimeFormat("en-GB", {
+    return new Intl.DateTimeFormat("ar-u-nu-latn", {
       day: "2-digit",
       month: "short",
     }).format(d);
