@@ -2123,4 +2123,158 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+  "pdf-to-jpg": {
+    en: {
+      title: "PDF to JPG: Convert PDF Pages to Images",
+      description: "Convert PDF pages to JPG or PNG images right in your browser: pick pages, choose the format, download each page as its own image. No uploads, no watermark.",
+      headings: [
+        {
+          h: "What the exported image actually contains",
+          p: [
+            "Every page is drawn onto a canvas at twice the PDF's page units. A US Letter page, 612 by 792 points, comes out at 1224 by 1584 pixels and an A4 page at about 1190 by 1684 pixels, regardless of how large the page looks on screen. That is sharp enough for a slide, a thumbnail or a printout at normal size; enlarging it further will not add detail that was not in the PDF.",
+            "The whole page is a picture. Text is rasterised into pixels, so it can no longer be selected, searched or copied, and a link that was live in the PDF is only a picture of a link. If you need the words, use PDF to Word or the PDF's own copy function instead. JPG files are saved at quality 0.92, which keeps photographs small; PNG is lossless and noticeably heavier, and is the better pick for line art, charts, scanned pages and anything with text on a flat background.",
+            "Pages are saved one file per page, named after the PDF plus a zero-padded page number, for example report-page-001.jpg. The number of digits follows the page count: a short document gives three digits, a 1000-page file gives four, so the files sort correctly in a folder even when the document runs past page 999. Transparent regions in the PDF are painted white before capture, because JPG has no alpha channel.",
+          ],
+        },
+        {
+          h: "Long documents, password-protected files and browser download prompts",
+          p: [
+            "The preview grid shows the first 20 pages: the twentieth tile turns into a marker reading how many pages follow. Everything past page 20 is still selected by default and is exported normally, and Select All covers the whole document, but there is no thumbnail to click for page 21 and later. If you need one specific page from the back of a long file, split the PDF first with PDF Splitter, or convert all pages and delete the extras afterwards.",
+            "Encrypted PDFs are refused with a message asking you to unlock the file first; the parser cannot open a document that requires a password, and it will not guess one. Damaged files produce a short error instead of a blank page. Rendering runs page by page in the tab, so a 200-page scan holds the document in memory for a while: close other heavy tabs and expect a few seconds before the previews appear.",
+            "Each image is downloaded as its own file with a short pause between them. Browsers treat several automatic downloads as suspicious after the first couple, so allow multiple downloads for the site when asked, or convert in batches. If a batch is cut off, the pages that already arrived are complete; just clear the file, reopen the PDF and select only the remaining pages.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can I copy text out of the converted JPG?",
+          answer: "No. The page becomes a picture, so the letters are pixels rather than text. Use the PDF itself, or PDF to Word, when the words need to stay selectable and searchable.",
+        },
+        {
+          question: "How big is each exported image?",
+          answer: "Pages are rendered at twice their PDF page units: a US Letter page becomes 1224 by 1584 pixels and an A4 page about 1190 by 1684 pixels. PNG keeps every pixel and is much larger on disk than the JPG version of the same page.",
+        },
+        {
+          question: "Why can I not select a single page after page 20?",
+          answer: "Only the first 20 pages get thumbnails in the preview grid. Later pages cannot be toggled one by one from this screen; split the document first, or export all pages and keep the one you need.",
+        },
+      ],
+    },
+  },
+  "paraphrasing-tool": {
+    en: {
+      title: "Paraphrasing Tool: Rewrite Text in New Words",
+      description: "Paraphrase a paragraph in seconds: paste up to 5,000 characters and get a rewritten version with word counts and a summary of changes. Free, no sign-up.",
+      headings: [
+        {
+          h: "What the 5,000-character limit means in practice",
+          p: [
+            "The form accepts anything from 20 characters up, but the server sends only the first 5,000 characters of your text to the model. Anything beyond that is dropped without an error or warning, so a long chapter can come back as a paraphrase of its opening alone. Five thousand characters is roughly 750 to 850 English words, or about a page and a half. Split longer work into sections at paragraph boundaries and run each one separately; the result is also easier to check that way.",
+            "The reply is capped at 3,000 tokens and the request times out after 55 seconds. A dense paragraph of 800 words can therefore come back cut off mid-sentence, and a very long French or Arabic passage hits the limit sooner because the same content needs more tokens. If the end is missing, divide the text in two. One click produces one rewritten version; the temperature is set low so wording stays close to the source, and running the same paragraph again gives a slightly different result.",
+            "Requests are limited to 15 per minute from one address. Exceeding that returns a message asking you to wait a few seconds rather than failing silently. The text is sent to the language model for the duration of the request and is not stored by this tool; nothing is kept with a history, and reloading the page clears the box.",
+          ],
+        },
+        {
+          h: "Reading the change count instead of trusting it",
+          p: [
+            "Under the rewritten text the tool prints three numbers: original words, new words and changes, plus a sentence explaining what was altered. All four are produced by the model in the same reply, not measured by a diff on the page. Treat the change count as the model's own estimate: it may lump a reordered sentence and a swapped verb into one change, or claim a number that does not match what you can see. The word counts are computed from the text and are more reliable, though they follow the model's tokenisation and may differ by a word or two from your editor's counter.",
+            "The useful check is a side-by-side read of the first and last sentence. If the opening claim and the closing conclusion still say the same thing, the middle can be skimmed; if either changed, the paraphrase has moved the meaning even when every sentence reads well. Look especially at numbers, dates, names, negation and words like only, always, never and at least, which are the ones a rewrite drops or strengthens without sounding wrong.",
+            "The output keeps your original layout only loosely: paragraphs may merge, lists often become running prose, and headings are flattened. Paste the result back into your document and restore the formatting you need rather than expecting the box to preserve it.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is there a character limit on the paraphrasing tool?",
+          answer: "The tool reads the first 5,000 characters of your text, about 750 to 850 English words. What comes after is ignored without a warning, so split longer text at paragraph breaks and paraphrase it in sections.",
+        },
+        {
+          question: "Why does my paraphrased text stop in the middle of a sentence?",
+          answer: "The reply is limited to 3,000 tokens and the request times out at 55 seconds. A long or dense paragraph can hit either limit. Divide the text into shorter pieces and run them one at a time.",
+        },
+        {
+          question: "How many times can I run the paraphrasing tool per minute?",
+          answer: "Fifteen requests per minute from one IP address. Past that the tool replies with a short wait message instead of paraphrasing, and the limit clears on its own within a minute.",
+        },
+      ],
+    },
+  },
+  "invoice-generator": {
+    en: {
+      title: "Invoice Generator: Printable Invoice With VAT",
+      description: "Build a printable invoice in the browser: company, client, line items, 15% VAT and total, then print or save as PDF. Nothing is stored on a server.",
+      headings: [
+        {
+          h: "What the invoice sheet includes, and what it assumes",
+          p: [
+            "The form collects a company name, a client name, an invoice number and any number of line items with description, quantity and price. The sheet it prints shows the company name, the invoice number, the date, a To line with the client, a four-column table (description, quantity, price, line total) and three totals: subtotal, VAT at 15% and the grand total. Nothing else is on the page — no address, no phone, no tax registration number, no bank details, no logo, no due date and no payment terms.",
+            "Currency and tax are fixed in this version: every amount is printed with SAR and the VAT line is always calculated at 15% of the subtotal. For a client in a country with a different rate, such as 5% in the UAE or 14% in Egypt, the printed total will be wrong if you leave it as it is; calculate the tax yourself and adjust the figures before printing, or treat the sheet as a starting layout to annotate after saving. An empty company or client field prints the placeholders Your Company and Client, and an empty line item prints a dash, so fill both before you print.",
+            "The invoice number is generated when the page loads from the current time, in a short form such as INV-KX3A9B, and can be edited to your own series. Quantities are whole numbers of at least one and prices may have two decimals. Each line total is rounded for display while the subtotal adds the unrounded values, so the sum of the printed line totals can differ from the printed subtotal by one unit in the last digit; if a client's system checks that addition, adjust a price by a cent until they agree.",
+          ],
+        },
+        {
+          h: "Saving a clean PDF and keeping a copy",
+          p: [
+            "The invoice block is hidden on screen and shown only when the page prints, so the browser's dialog produces the invoice alone, without buttons, menus or the rest of the site. Press the print button, choose Save as PDF as the destination, pick A4 or Letter, and switch off headers and footers — otherwise the browser stamps the page address and date into the margins. Keep background graphics on, since the grey table header is drawn as a background.",
+            "With many items the table runs onto a second page and there is no repeated column header there, so a long invoice looks like a bare list on page two. Fewer, grouped descriptions keep it on one page, and checking the print preview before saving is the quickest way to see where the break falls. The date printed on the sheet is today's date from your computer in month/day/year style and cannot be edited.",
+            "Nothing is saved. Closing the tab, refreshing or navigating away discards the company, client, items and totals, and the invoice number is replaced by a fresh timestamp. Save the PDF first, before you go back to correct anything, and keep that file as the record. The page never sends the form to a server, which is also why there is no copy to recover later.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Can I change the VAT rate or the currency on the invoice?",
+          answer: "No. This version prints every amount in SAR and always calculates VAT at 15% of the subtotal. For another tax rate, work out the figures yourself and adjust the sheet before printing, or edit the saved PDF.",
+        },
+        {
+          question: "Does the invoice stay if I reload the page or close the tab?",
+          answer: "No. Everything lives in the open tab only: reloading or closing it clears the company, client, items and totals, and a new invoice number is generated. Save the PDF before you leave the page; nothing is sent to a server.",
+        },
+        {
+          question: "Why does the printed page include the site address in the margin?",
+          answer: "That line is added by the browser's print settings, not by the invoice. In the print dialog open More settings and untick Headers and footers before saving as PDF; keep Background graphics on so the table header stays visible.",
+        },
+      ],
+    },
+  },
+  "text-compare": {
+    en: {
+      title: "Text Compare: Spot Word Differences Instantly",
+      description: "Paste two versions of any text and see exactly what changed, word by word: additions in green, removals in red. Runs in your browser, nothing is uploaded.",
+      headings: [
+        {
+          h: "How the comparison reads a change",
+          p: [
+            "The comparison works on whole words. Both texts are split at spaces, then matched with a longest-common-subsequence pass that finds the largest set of words the two versions share in order. Whatever is left over is shown as removed from the original in red or added in the new version in green, and everything matched stays unhighlighted in a single inline block below the two boxes. There is no separate line-by-line view; a changed paragraph is shown as its words, in order, with the altered ones coloured.",
+            "Word granularity explains the results that look odd at first. Changing color to colour marks the whole word as removed and re-added rather than highlighting one letter. Punctuation belongs to the word it touches, so end. and end are different words, and the comparison is case-sensitive: Total and total do not match. Differences only in spacing or line breaks are not reported, because whitespace carried after a word is trimmed before two words are compared. Reordering two paragraphs produces one large removal and one large addition rather than a move, and a word that repeats many times can be paired with a different copy of itself — the highlight is a correct alignment, not necessarily the edit the author made.",
+          ],
+        },
+        {
+          h: "How large a comparison can run in the browser",
+          p: [
+            "The matching table grows with the product of the two word counts, so cost rises steeply. Two texts of 500 words each are trivial; two of 5,000 words each mean about 25 million cells to fill, which takes seconds and a noticeable amount of memory, and the tab freezes while it works because the calculation runs on the main thread with no progress bar. For anything longer than a few thousand words, compare chapter by chapter, or use a terminal tool such as git diff --no-index file-a.txt file-b.txt, which writes its index to disk and reports line changes rather than word changes.",
+            "There are no file inputs here: text is pasted into the two boxes and compared on click. Neither box nor the result is saved — reloading the page or closing the tab clears all three, and nothing is sent to a server, so confidential drafts can be pasted without leaving the machine. For the cleanest diff, run both versions through Text Cleaner first: stripping stray spaces and normalising line breaks removes noise the word matcher would otherwise report around edited sentences.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Which algorithm does the text comparison use?",
+          answer: "A word-level longest common subsequence match, computed in your browser: words shared by both texts in the same order stay unhighlighted, and the rest are marked removed or added. It is not a character-level or line-level diff.",
+        },
+        {
+          question: "Why is a one-letter correction shown as a whole word removed and added?",
+          answer: "Because the comparison works on whole words, not letters. color to colour, or end. to end, replaces the token rather than highlighting the changed character.",
+        },
+        {
+          question: "Can I compare two large files here?",
+          answer: "It is practical up to a few thousand words per side; beyond that the matching table grows with the product of both word counts and the tab can freeze. For long files, compare section by section or use git diff --no-index in a terminal.",
+        },
+        {
+          question: "Is the pasted text stored anywhere?",
+          answer: "No. Both texts stay in the page's memory while the tab is open, the comparison runs locally, and nothing is uploaded. Reloading or closing the tab clears both boxes and the result.",
+        },
+      ],
+    },
+  },
 };

@@ -4,9 +4,9 @@ import StructuredData from "@/app/components/StructuredData";
 import Client from "./Client";
 
 const TITLE =
-  "Tasbeeh Counter Online — Free Digital Dhikr & Tally | Adwatak";
+  "Tasbeeh Counter Online: Digital Dhikr Tally";
 const DESCRIPTION =
-  "Use a free online tasbeeh counter with no download. A smart digital dhikr tally for tasbeeh, istighfar, and daily adhkar, with automatic saving, dark mode, and custom dhikr and targets.";
+  "Free online tasbeeh counter that keeps your dhikr count, daily total and streak in your browser. Custom dhikr, 33/99/100 targets, sound and haptics, no app.";
 const URL = "https://adwatak.cloud/en/tools/tasbeeh-counter";
 const IMAGE = "https://adwatak.cloud/en/og/tasbeeh-counter";
 

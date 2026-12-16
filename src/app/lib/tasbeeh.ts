@@ -190,6 +190,30 @@ export const FAQS: TasbeehFaq[] = [
     aEn:
       "No. All Adwatak tools are free and available instantly in your browser, with no signup or download.",
   },
+  {
+    qAr: "لماذا رجع عدّاد التسبيح للصفر لما فتحت الصفحة العربية؟",
+    qEn: "Why did my tasbeeh count go back to zero when I switched to the Arabic page?",
+    aAr:
+      "لأن العدّاد يُحفظ بشكل منفصل لكل لغة: صفحة الإنجليزية وصفحة العربية لكل منهما عددها وأهدافها وسلسلة أيامها المحفوظة، فالتبديل بينهما يبدو كأنه تصفير. اختر لغة واحدة لوردك اليومي، أو اعتبر كل واحدة سجلاً مستقلاً.",
+    aEn:
+      "Because the counter is stored separately per language. The English page and the Arabic page each have their own saved count, targets and streak, so switching looks like a reset. Use one language for your daily count, or treat each as a separate record.",
+  },
+  {
+    qAr: "هل أستطيع استخدام زر بلوتوث أو دوّاسة قدم للعدّ؟",
+    qEn: "Can I count with a Bluetooth clicker or a foot switch?",
+    aAr:
+      "نعم، إذا كان الجهاز يرسل مفتاح المسافة (Space) وبقيت الصفحة في التركيز. يتجاهل العدّاد المفتاح وهو داخل حقل كتابة أو زر أو رابط. أما الأجهزة التي ترسل أسهم الأسهم أو Page Down فلا تُحتسب.",
+    aEn:
+      "Yes, if the device sends the Space bar and the page keeps focus. The counter ignores the key while the cursor is inside an input, a button or a link. Clickers that send arrow keys or Page Down will not register.",
+  },
+  {
+    qAr: "كيف تُحسب سلسلة الأيام (streak) في الإحصائيات؟",
+    qEn: "How is the daily streak calculated?",
+    aAr:
+      "تزيد السلسلة يوماً واحداً كل يوم تنقر فيه على الأقل نقرة واحدة، وتعود إلى ١ بعد يوم لم تُسجّل فيه شيئاً. الحساب يعتمد على تاريخ جهازك المحلي، فالسفر بين المناطق الزمنية قد يغيّر موعد بداية اليوم.",
+    aEn:
+      "The streak grows by one for each day that has at least one tap, and returns to one after a day with no taps. It uses your device's local date, so travelling between time zones can shift where the day boundary falls.",
+  },
 ];
 
 export type ContentBlock =
@@ -359,6 +383,47 @@ export const CONTENT: Record<TasbeehLocale, ContentSection[]> = {
         },
       ],
     },
+    {
+      heading: "Where your count is stored, and what clears it",
+      blocks: [
+        {
+          type: "paragraph",
+          text:
+            "Nothing leaves the device. The count, the selected dhikr, your per-dhikr targets, custom dhikr and the statistics (today, total, streak) are written to your browser's local storage after every tap, which is why the number survives a page reload or closing the tab. There is no account and no server copy, so a different phone, a different browser or a private window starts from zero.",
+        },
+        {
+          type: "paragraph",
+          text:
+            "One detail surprises people: the saved record is keyed by the page language. The Arabic and English pages therefore keep two independent counters, each with its own count and streak, and switching language looks like a reset even though nothing was lost. Pick one language for your daily tally, or treat the two as separate counts.",
+        },
+        {
+          type: "paragraph",
+          text:
+            "Clearing browsing data, clearing site data for adwatak.cloud, or using a private window that discards itself on close wipes the stored record. The streak counts consecutive days that had at least one tap and returns to one after a skipped day; it is calculated from local dates, so travel can shift the day boundary.",
+        },
+      ],
+    },
+    {
+      heading: "The 33-33-34 sequence and the Space-bar habit",
+      blocks: [
+        {
+          type: "paragraph",
+          text:
+            "The built-in sequence walks through the cluster of 100: SubhanAllah 33 times, Alhamdulillah 33 times, Allahu Akbar 33 times, then La ilaha illa Allah once. The counter advances to the next dhikr by itself about a second after each target is reached, so you keep tapping without reaching for the screen. Choose a single dhikr and set its target to 33, 99, 100, 1000 or open count (no ring progress) if you prefer to stay on one phrase.",
+        },
+        {
+          type: "paragraph",
+          text:
+            "On a laptop or desktop the Space bar does the same thing as the big tap area, as long as the focus is not inside a text field, a button or a link. That makes a cheap Bluetooth presenter or a keyboard foot switch a working physical tally counter: press the key, watch the number. Any clicker that emits another key, such as a page-turn arrow, will not trigger a count.",
+        },
+        {
+          type: "paragraph",
+          text:
+            "Sound is switched off by default. When you enable it the click is synthesised in the browser with the Web Audio API, so no audio file is downloaded. Haptics uses the phone's vibration motor and only works on devices and browsers that expose it; on a desktop it does nothing. Dark mode follows the same theme switch as the rest of the site.",
+        },
+      ],
+    },
+
   ],
 };
 
