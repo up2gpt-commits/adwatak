@@ -278,13 +278,36 @@ async function fetchGoldFallbackWorker(
   };
 }
 
+async function fetchGoldSpotCurrent(env: Env): Promise<number | null> {
+  try {
+    const response = await fetchWithTimeout(`${goldFallbackUrl(env)}/`);
+    if (!response.ok) {
+      throw new Error(`Gold spot worker returned ${response.status}`);
+    }
+    const payload = (await response.json()) as { price?: number };
+    return typeof payload.price === "number" && payload.price > 0
+      ? payload.price
+      : null;
+  } catch (error) {
+    console.warn("Gold spot current failed; using Yahoo current", String(error));
+    return null;
+  }
+}
+
 async function loadGold(env: Env): Promise<SourcedSeries> {
   try {
     const yahoo = await fetchYahooChart("GC=F");
+    // Use the same live spot price as the site's gold pages while keeping
+    // Yahoo's candles for the technical history. GC=F futures can trade a
+    // few dollars away from spot, which previously left the analysis EGP
+    // price a little above the gold pages.
+    const spot = await fetchGoldSpotCurrent(env);
     const series: SourcedSeries = {
       candles: yahoo.candles,
-      current: yahoo.current,
-      source: "Yahoo Finance GC=F",
+      current: spot ?? yahoo.current,
+      source: spot
+        ? "Yahoo Finance GC=F + Adwatak gold worker spot"
+        : "Yahoo Finance GC=F",
       degraded: false,
       fetchedAt: new Date().toISOString(),
     };
@@ -355,43 +378,46 @@ async function fetchFxFallback(): Promise<{ rate: number; source: string }> {
 }
 
 async function loadFx(env: Env): Promise<SourcedSeries> {
+  // Prefer the same reference FX source as the site's gold pages
+  // (open.er-api.com, currency-api fallback) so the analysis EGP prices and
+  // the live gold pages use the same bank USD/EGP rate.
   try {
-    const yahoo = await fetchYahooChart("EGP=X");
+    const reference = await fetchFxFallback();
+    const today = nyDateKey(new Date());
     const series: SourcedSeries = {
-      candles: yahoo.candles,
-      current: yahoo.current,
-      source: "Yahoo Finance EGP=X",
+      candles: [
+        {
+          date: today,
+          open: reference.rate,
+          high: reference.rate,
+          low: reference.rate,
+          close: reference.rate,
+        },
+      ],
+      current: reference.rate,
+      source: reference.source,
       degraded: false,
       fetchedAt: new Date().toISOString(),
     };
     await writeCache(env, KV_KEYS.marketFx, series);
     return series;
   } catch (error) {
-    console.warn("FX primary failed; trying fallbacks", String(error));
+    console.warn("FX reference source failed; trying Yahoo Finance", String(error));
   }
 
   try {
-    const fallback = await fetchFxFallback();
-    const today = nyDateKey(new Date());
+    const yahoo = await fetchYahooChart("EGP=X");
     const series: SourcedSeries = {
-      candles: [
-        {
-          date: today,
-          open: fallback.rate,
-          high: fallback.rate,
-          low: fallback.rate,
-          close: fallback.rate,
-        },
-      ],
-      current: fallback.rate,
-      source: fallback.source,
+      candles: yahoo.candles,
+      current: yahoo.current,
+      source: "Yahoo Finance EGP=X",
       degraded: true,
       fetchedAt: new Date().toISOString(),
     };
     await writeCache(env, KV_KEYS.marketFx, series);
     return series;
   } catch (error) {
-    console.warn("FX fallbacks failed", String(error));
+    console.warn("FX Yahoo fallback failed", String(error));
   }
 
   const cached = await readCache<SourcedSeries>(env, KV_KEYS.marketFx);
