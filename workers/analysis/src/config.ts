@@ -28,6 +28,11 @@ export const SAR_PER_USD = 3.75;
 export const GOLD_OUNCE_GRAMS = 31.1035;
 export const KARAT_21_FACTOR = 21 / 24;
 
+// Egyptian gold-market FX premium above the bank USD/EGP rate.
+// Gold in Egypt is priced on the local "gold dollar", not the bank rate alone.
+// Keep in sync with src/lib/gold-fx.ts on the site.
+export const EGYPT_GOLD_FX_PREMIUM = 2.25;
+
 export const FETCH_TIMEOUT_MS = 15_000;
 export const DEEPSEEK_TIMEOUT_MS = 90_000;
 export const MARKET_CACHE_TTL_SECONDS = 60 * 60 * 24 * 3;

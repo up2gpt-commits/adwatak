@@ -58,7 +58,7 @@ export function buildAnalysisPrompt(
 بيانات السوق الحقيقية:
 - آخر جلسة مكتملة: ${snapshot.candleDate}
 - شمعة الجلسة بالدولار/أونصة: افتتاح ${n(snapshot.openUsdPerOz)}، أعلى ${n(snapshot.highUsdPerOz)}، أدنى ${n(snapshot.lowUsdPerOz)}، إغلاق ${n(snapshot.closeUsdPerOz)}
-- سعر الصرف: 1 دولار = ${n(snapshot.usdToEgp)} جنيه
+- دولار الصاغة (سعر التحويل المحلي للذهب، وليس سعر البنك وحده): 1 دولار = ${n(snapshot.usdToEgp)} جنيه${snapshot.bankUsdToEgp ? ` (سعر البنك ${n(snapshot.bankUsdToEgp)} + فرق محلي ${n(snapshot.goldPremiumEgp ?? 0)})` : ""}
 - ما يعادلها بالجنيه/جرام عيار 21: افتتاح ${n(snapshot.openEgp21)}، أعلى ${n(snapshot.highEgp21)}، أدنى ${n(snapshot.lowEgp21)}، إغلاق ${n(snapshot.closeEgp21)}
 - سعر عيار 21 الآن: ${n(snapshot.currentEgp21)} ج.م، التغير عن إغلاق الجلسة ${p(snapshot.changePercent)}
 - تغير الجلسة: ${p(snapshot.change1dPercent)} | آخر 7 أيام: ${p(snapshot.change7dPercent)} | آخر 30 يوم: ${p(snapshot.change30dPercent)}
@@ -155,7 +155,7 @@ SEO & AI-OVERVIEW OPTIMIZATION:
 Market snapshot:
 - Last completed session: ${snapshot.candleDate}
 - XAU/USD candle: open ${n(snapshot.openUsdPerOz)}, high ${n(snapshot.highUsdPerOz)}, low ${n(snapshot.lowUsdPerOz)}, close ${n(snapshot.closeUsdPerOz)}
-- USD/EGP: ${n(snapshot.usdToEgp)}
+- Egyptian gold-market USD/EGP (bank rate + local gold premium): ${n(snapshot.usdToEgp)}${snapshot.bankUsdToEgp ? ` (bank ${n(snapshot.bankUsdToEgp)} + premium ${n(snapshot.goldPremiumEgp ?? 0)})` : ""}
 - EGP 21K equivalents: open ${n(snapshot.openEgp21)}, high ${n(snapshot.highEgp21)}, low ${n(snapshot.lowEgp21)}, close ${n(snapshot.closeEgp21)}
 - Current EGP 21K: ${n(snapshot.currentEgp21)}, change vs previous close ${p(snapshot.changePercent)}
 - Session change: ${p(snapshot.change1dPercent)} | 7-day: ${p(snapshot.change7dPercent)} | 30-day: ${p(snapshot.change30dPercent)}

@@ -38,10 +38,18 @@ export function buildFallbackPayload(
       ? `السعر فوق متوسط 7 أيام عند ${n(snapshot.sma7Egp21)}، والاتجاه قصير الأجل يميل للصعود. RSI عند ${n(snapshot.rsi14)} والمقاومة الأولى عند ${resistanceText}.`
       : `السعر تحت متوسط 7 أيام عند ${n(snapshot.sma7Egp21)}، والضغط الهابط أقرب. RSI عند ${n(snapshot.rsi14)} والدعم الأول عند ${supportText}.`;
 
+  const goldFxText = `دولار الصاغة عند ${n(snapshot.usdToEgp)} جنيه للدولار${
+    snapshot.bankUsdToEgp
+      ? ` (سعر البنك ${n(snapshot.bankUsdToEgp)} + فرق محلي ${n(
+          snapshot.goldPremiumEgp ?? 0
+        )})`
+      : ""
+  }`;
+
   const fundamentalSummary =
     news.length > 0
-      ? `سعر الصرف عند ${n(snapshot.usdToEgp)} جنيه للدولار، والأخبار المرفقة تشير إلى ${news[0]?.title || "تحركات سوقية مهمة"}. الطلب المحلي والمخاطر الجيوسياسية يحددان قوة الاتجاه.`
-      : `سعر الصرف عند ${n(snapshot.usdToEgp)} جنيه للدولار، ولا توجد أخبار حديثة كافية. الطلب المحلي والمخاطر الجيوسياسية يحددان قوة الاتجاه.`;
+      ? `${goldFxText}، والأخبار المرفقة تشير إلى ${news[0]?.title || "تحركات سوقية مهمة"}. الطلب المحلي والمخاطر الجيوسياسية يحددان قوة الاتجاه.`
+      : `${goldFxText}، ولا توجد أخبار حديثة كافية. الطلب المحلي والمخاطر الجيوسياسية يحددان قوة الاتجاه.`;
 
   return {
     headline:
@@ -71,7 +79,7 @@ export function buildFallbackPayload(
     fundamental: {
       summary: fundamentalSummary,
       bullets: [
-        `الدولار/جنيه عند ${n(snapshot.usdToEgp)}، وأي تحرك فيه ينعكس مباشرة على عيار 21.`,
+        `دولار الصاغة عند ${n(snapshot.usdToEgp)}، وأي تحرك فيه ينعكس مباشرة على عيار 21.`,
         news.length > 0
           ? `أهم خبر: ${news[0]?.title} — ${news[0]?.source}.`
           : "لا توجد أخبار حديثة متاحة من المصدر.",

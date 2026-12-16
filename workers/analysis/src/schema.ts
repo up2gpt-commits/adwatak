@@ -63,6 +63,8 @@ export const snapshotSchema = z.object({
   change30dPercent: z.number(),
   ounceUsd: z.number().nonnegative(),
   usdToEgp: z.number().positive(),
+  bankUsdToEgp: z.number().positive().optional(),
+  goldPremiumEgp: z.number().nonnegative().optional(),
   sma7Egp21: z.number().nonnegative(),
   sma20Egp21: z.number().nonnegative(),
   rsi14: z.number().min(0).max(100),

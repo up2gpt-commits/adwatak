@@ -1,4 +1,5 @@
 import {
+  EGYPT_GOLD_FX_PREMIUM,
   GOLD_OUNCE_GRAMS,
   KARAT_21_FACTOR,
 } from "../config";
@@ -87,11 +88,18 @@ export function buildSnapshot(
   const previous = candles.length > 1 ? candles[candles.length - 2] : undefined;
   const closes = candles.map((candle) => candle.close);
 
-  const fxRate =
+  const bankFxRate =
     currentFxRate > 0
       ? currentFxRate
       : bundle.fx.candles.at(-1)?.close || 0;
-  if (!(fxRate > 0)) throw new Error("No USD/EGP rate available for the snapshot");
+  if (!(bankFxRate > 0)) {
+    throw new Error("No USD/EGP rate available for the snapshot");
+  }
+
+  // Egyptian gold is priced on the local "gold dollar": the bank USD/EGP rate
+  // plus the local market premium. Using the bank rate alone understates every
+  // EGP price and level in the report by ~4% (the premium / bank rate).
+  const fxRate = bankFxRate + EGYPT_GOLD_FX_PREMIUM;
 
   const spot =
     currentGoldUsd > 0 ? currentGoldUsd : last.close;
@@ -131,6 +139,8 @@ export function buildSnapshot(
     change30dPercent: round(percentChange(closes, 30), 2),
     ounceUsd: round(spot, 2),
     usdToEgp: round(fxRate, 4),
+    bankUsdToEgp: round(bankFxRate, 4),
+    goldPremiumEgp: round(EGYPT_GOLD_FX_PREMIUM, 2),
     sma7Egp21: round(convert(average(closes.slice(-7))), 2),
     sma20Egp21: round(convert(average(closes.slice(-20))), 2),
     rsi14: round(rsi14(closes), 2),

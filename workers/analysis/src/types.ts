@@ -20,7 +20,12 @@ export interface AnalysisSnapshot {
   change7dPercent: number;
   change30dPercent: number;
   ounceUsd: number;
+  /** سعر التحويل المحلي المستخدم للذهب (دولار الصاغة = سعر البنك + الفرق المحلي) */
   usdToEgp: number;
+  /** سعر الدولار الرسمي في البنك قبل إضافة فرق الصاغة */
+  bankUsdToEgp?: number;
+  /** فرق دولار الصاغة فوق سعر البنك (جنيه لكل دولار) */
+  goldPremiumEgp?: number;
   sma7Egp21: number;
   sma20Egp21: number;
   rsi14: number;
