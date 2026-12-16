@@ -1806,6 +1806,38 @@ export const LEAGUES: LeagueDef[] = [
       fr: "NWSL Challenge Cup",
     },
   },
+  {
+    // 2026-12-16: 126 competitions. Found by probe_idle.py 90 (the 3-month window).
+    // CONMEBOL Recopa Sudamericana (the continental super cup): Boca Juniors v Palmeiras
+    // on 2027-02-17 and the return leg on 2027-02-24. Two of South America's biggest
+    // clubs — the same audience as conmebol.libertadores / conmebol.sudamericana which
+    // are already polled. Judge a two-legged cup by the fixture, not the count.
+    // ⚠️ Renders nothing on ship day — D+63 is far outside the 3-day tab strip.
+    slug: "conmebol.recopa",
+    featured: true,
+    name: {
+      ar: "ريكوبا سودأمريكانا (كأس السوبر القاري)",
+      en: "CONMEBOL Recopa Sudamericana",
+      tr: "CONMEBOL Recopa Sudamericana",
+      id: "CONMEBOL Recopa Sudamericana",
+      fr: "CONMEBOL Recopa Sudamericana",
+    },
+  },
+  {
+    // 2026-12-16: 127 competitions. probe_idle.py 90 — the SheBelieves Cup
+    // (United States, Canada, Japan, South Korea; 2027-02-28..2027-03-06).
+    // A women's national-team tournament with four recognised sides; the women's
+    // axis has been the cheapest win on every expansion pass.
+    // ⚠️ Renders nothing on ship day — D+74. Expected.
+    slug: "fifa.shebelieves",
+    name: {
+      ar: "بطولة شيبليفس الدولية للسيدات",
+      en: "SheBelieves Cup",
+      tr: "SheBelieves Kupası",
+      id: "Piala SheBelieves",
+      fr: "SheBelieves Cup",
+    },
+  },
 
 ];
 
