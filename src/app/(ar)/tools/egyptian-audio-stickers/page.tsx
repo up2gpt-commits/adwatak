@@ -5,7 +5,6 @@ import StructuredData, {
 } from "@/app/components/StructuredData";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import QablPromoCard from "@/app/components/QablPromoCard";
-import WhatsAppStickerVignetteAd from "@/app/components/WhatsAppStickerVignetteAd";
 import {
   getEgyptianStickersCatalog,
   sortStickersForDisplay,
@@ -242,8 +241,6 @@ export default async function Page() {
           ))}
         </div>
       </section>
-
-      <WhatsAppStickerVignetteAd />
     </div>
   );
 }

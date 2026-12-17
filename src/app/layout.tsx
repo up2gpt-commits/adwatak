@@ -130,7 +130,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           gtag('js', new Date());
           gtag('config', 'G-X3SRR9PMGN');
         `}} />
-        {/* Google AdSense — removed pending approval; re-add after AdSense approves the site */}
+        {/* Advergic ad script — adwatak.cloud implementation guide */}
+        <script src="https://avads.live/s/av-adwatak-cloud.js" />
       </head>
       <body>
         <DynamicHtmlLang />

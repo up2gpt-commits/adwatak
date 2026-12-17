@@ -26,9 +26,16 @@ export default function ArabicLayout({ children }: { children: React.ReactNode }
       {/* Header (Client Component — hamburger + nav) */}
       <Header lang="ar" />
 
-      <main className="container" style={{ padding: "32px 20px 48px" }}>{children}</main>
+      <main className="container" style={{ padding: "32px 20px 48px" }}>
+        {/* Advergic ad units */}
+        <div id="Adwatak_Cloud_Sidebar_Top" className="ad-slot" />
+        <div id="Adwatak_Cloud_Leaderboard" className="ad-slot" />
+        {children}
+        <div id="Adwatak_Cloud_In_Content" className="ad-slot" />
+      </main>
 
-      {/* Footer */}
+      <div id="Adwatak_Cloud_Bottom_BTF" className="ad-slot" />
+
       <footer className="site-footer">
         <div className="container">
           <div className="footer-grid scroll-fade-in">

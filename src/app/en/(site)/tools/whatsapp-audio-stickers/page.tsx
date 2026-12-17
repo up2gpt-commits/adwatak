@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { generateToolSchemas } from "@/app/lib/tool-metadata";
 import StructuredData from "@/app/components/StructuredData";
-import WhatsAppStickerVignetteAd from "@/app/components/WhatsAppStickerVignetteAd";
 import IframeTitleFix from "@/app/components/IframeTitleFix";
 import Client from "./Client";
 
@@ -93,7 +92,6 @@ export default function Page() {
           Extract Audio from Video
         </Link>
       </section>
-      <WhatsAppStickerVignetteAd />
       <IframeTitleFix />
     </>
   );
