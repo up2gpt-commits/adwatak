@@ -2277,4 +2277,193 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+  "loan-calculator": {
+    en: {
+      title: "Loan Monthly Payment Calculator",
+      description: "Free personal loan calculator: enter the amount, annual interest rate and term in years to see the monthly payment, the total repaid and total interest.",
+      headings: [
+        {
+          h: "What the three loan figures actually mean",
+          p: [
+            "The calculator returns three numbers and they answer different questions. Monthly payment is what leaves your account each month; total paid is the sum of every one of those payments across the term; total interest is the difference between that sum and the amount you borrowed. Two loans with the same monthly payment can differ by thousands in total interest if one runs two years longer, which is why the total line matters more than the payment line when comparing offers.",
+            "Because the payment is fixed while interest is charged on whatever balance is left, the split inside the payment drifts over the term: early payments are mostly interest, later ones are mostly principal. This calculator does not print that split month by month — it keeps three numbers and nothing else. If you need the table, the mortgage calculator on this site renders a year-by-year schedule built on the same annuity formula.",
+            "One practical detail: the result does not refresh while you type. After changing the amount, rate or term you have to press Calculate again, and the three cards update only then.",
+          ],
+        },
+        {
+          h: "What the loan calculator leaves out, and how to read the dollar sign",
+          p: [
+            "Only principal and interest are modelled. Arrangement or origination fees, insurance, late fees and prepayment penalties are not part of the calculation, so a loan carrying a 5% upfront fee will look cheaper here than it really is. A fee reduces the cash you actually receive while the payment stays calculated on the full amount; to see that effect, subtract the fee from the amount you enter and keep the original payment in mind.",
+            "The dollar sign on the labels and results is a symbol, not a conversion. The maths works on the numbers alone, so the same run is valid in Saudi riyals, UAE dirhams or Egyptian pounds as long as every figure on the page is in one currency. Nothing here converts between currencies.",
+            "The term field accepts fractions of a year in quarter steps, and the calculator rounds term times twelve to the nearest whole month before computing, so 1.25 years becomes 15 payments. A rate of zero is allowed: the payment then equals the amount divided by the number of months, and total interest is zero.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why does the payment stay the same after I change the interest rate?",
+          answer: "The result is calculated only when you press Calculate. Editing a field clears an error message but leaves the old result on screen until the button is pressed again.",
+        },
+        {
+          question: "Does the calculator include arrangement or insurance fees?",
+          answer: "No. It works on principal and interest only. An upfront fee lowers the amount you really receive without lowering the payment, so add that cost separately; the fee is not part of the total interest shown.",
+        },
+        {
+          question: "Can I use a currency other than dollars?",
+          answer: "Yes. The dollar sign is just a label — the formula uses the numbers as they are, with no conversion. Enter every value in the same currency, such as SAR, AED, EGP or USD, to keep the three results meaningful.",
+        },
+      ],
+    },
+  },
+  "pregnancy-calculator": {
+    en: {
+      title: "Pregnancy Calculator: Due Date and Week",
+      description: "Pregnancy calculator: enter the first day of your last period and your average cycle length to get the estimated due date, current week and trimester.",
+      headings: [
+        {
+          h: "How the cycle slider moves the due date",
+          p: [
+            "The estimate is Naegele's rule with one adjustment: the due date is the first day of your last period plus 280 days, and then the difference between your cycle and 28 days is added on top. A 30-day cycle pushes the date two days later, a 33-day cycle pushes it five days later, and a 24-day cycle pulls it four days earlier. Across the whole range it is one day of due date per day of cycle, because the calculation is borrowed from the ovulation date that follows your period.",
+            "The reason is biological rather than arithmetic. The second half of a cycle — from ovulation to the next period — stays close to 14 days for most people, so a longer cycle usually means a later ovulation, and the conception date the calculator shows (last period plus cycle minus 14) moves with it. The slider stops at 21 and 35 days; outside that band the adjustment would be guessing.",
+            "The results update as soon as the date or the slider changes, since the page recalculates in the browser on every interaction. A click on Calculate My Due Date simply re-runs the same calculation.",
+          ],
+        },
+        {
+          h: "Where the period-based estimate stops being reliable",
+          p: [
+            "A due date from a last period is a dating estimate, not a measurement. Clinicians usually confirm or correct it with an early ultrasound, which is most accurate between 8 and 12 weeks; when the two disagree, the scan wins. Irregular cycles, cycles that vary from month to month, and pregnancies after fertility treatment are the usual reasons a period-based estimate differs from the scan.",
+            "The conception date shown is an estimated ovulation day derived from your cycle length, not a recorded event, so treat it as a window rather than a fixed date. The calculator also assumes one baby and a natural conception: it has no field for an IVF transfer date or for twins, and it does not draw a week-by-week growth chart.",
+            "Nothing you enter is stored. The date and the slider live in the page only, and reloading resets them to the default starting point of twelve weeks ago. Note the due date down — or use the share button — before closing the tab, especially if you were comparing several cycle lengths.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Is the conception date shown exact?",
+          answer: "No. It is an estimate built from your last period and cycle length — ovulation is usually about 14 days before the next period, but the real day can move. Use it as a rough window, not a fixed date.",
+        },
+        {
+          question: "What if my cycle is shorter than 21 or longer than 35 days?",
+          answer: "The slider is limited to 21-35 days because the adjustment is only meaningful in that range. With very long, very short or irregular cycles, an early ultrasound gives a better dating estimate than any period-based calculation.",
+        },
+        {
+          question: "Are my dates saved when I close the page?",
+          answer: "No. The date and cycle length stay in the browser tab and are not uploaded or stored. Reloading resets the form to a default last-period date about twelve weeks back.",
+        },
+      ],
+    },
+  },
+  "mortgage-calculator": {
+    en: {
+      title: "Mortgage Calculator With Amortization",
+      description: "Mortgage calculator: enter home price, down payment, rate and term to see the monthly payment, total interest and a year-by-year amortization table.",
+      headings: [
+        {
+          h: "Reading the annual amortization table",
+          p: [
+            "Each row of the schedule is one year of the loan, not one payment: the payment column is twelve monthly payments added together, split into the principal and interest those twelve payments contained, and the balance is what is still owed after the last of them. If the term is not a whole number of years, the final row covers only the remaining months, so its totals are smaller than the rows above it.",
+            "The pattern in the columns is the point of the table. In the first years the interest column is the large one, because interest is charged on a balance still close to the full loan. Later rows flip: the interest share shrinks, the principal share grows, and the balance falls faster each year. That is why an extra payment early in the term is worth more than the same payment in year twenty — it removes interest from every remaining month.",
+            "The schedule is rebuilt from the four fields every time you press Calculate Mortgage and is not stored anywhere. Two of the guards are easy to trip: the rate must be above zero, so an interest-free loan returns no result, and the down payment must be smaller than the home price, otherwise the loan amount is zero or negative and the page simply shows nothing.",
+          ],
+        },
+        {
+          h: "What is inside the monthly payment, and what is not",
+          p: [
+            "The payment is principal plus interest only. Property tax, buildings and contents insurance, mortgage insurance and any service or maintenance charge sit outside the calculation, and in practice they are often the difference between the number on screen and the amount a bank collects each month. For a fuller monthly figure, add those costs yourself after reading the payment card.",
+            "The down payment is handled as a straight subtraction: the loan amount is the price minus whatever you type in that field. The tool does not judge whether the percentage is realistic, does not add mortgage insurance when the down payment is small, and does not check that the price matches any particular market. It is arithmetic on four numbers, not an affordability assessment.",
+            "The same goes for the dollar sign: it labels the fields, and the formula works on the numbers without any currency conversion. Enter price and down payment in the same currency and the schedule stays consistent, with the annual rows printed in that same unit.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why does pressing Calculate Mortgage show nothing?",
+          answer: "One of the required values is missing or invalid. Price, rate and term must all be above zero and the down payment must be less than the price; a rate of zero also returns nothing. The page prints no error message, it only renders results when all four pass.",
+        },
+        {
+          question: "Does the monthly payment include property tax and insurance?",
+          answer: "No. It is principal and interest only. Tax, insurance, mortgage insurance and service charges are not part of the calculation, so the real monthly housing cost is normally higher than the payment card.",
+        },
+        {
+          question: "Why is the last row of the amortization table smaller?",
+          answer: "Because the term does not end on a full-year boundary. The schedule groups twelve payments per row and puts the leftover months into a final row, so its payment, principal and interest totals cover fewer than twelve payments.",
+        },
+      ],
+    },
+  },
+  "profit-margin": {
+    en: {
+      title: "Profit Margin and Markup Calculator",
+      description: "Profit margin calculator: enter cost and price to get margin, markup and profit per unit, or find the price for a target margin, with a what-if price table.",
+      headings: [
+        {
+          h: "Reading the what-if table when you change a price",
+          p: [
+            "The what-if table holds your cost fixed and moves only the selling price, in steps of five percent from twenty percent below to twenty percent above the current price. For each step it prints the new price, the profit per unit, the margin and the markup, with the current price in bold. The exercise is worth doing because profit does not fall in proportion to a discount: a product costing 60 and selling at 100 has a margin of 40% and a profit of 40, and a 10% cut to 90 leaves a profit of 30 — a tenth off the price takes a quarter of the unit profit.",
+            "Read the columns separately. Markup rises and falls faster than margin for the same price change, because it is measured against cost rather than against the price, so a product that looks healthy by markup can still carry a thin margin. The panel opens on demand and shows nothing until you have a result on screen.",
+            "Saved scenarios are per-unit snapshots: each click on Save Current adds a row named Product 1, Product 2 and so on, showing the cost, price, margin and profit that were on screen at that moment. Rows cannot be edited, and they disappear when the page reloads, so the table is for comparing a few pricing options in one sitting rather than for keeping records.",
+          ],
+        },
+        {
+          h: "Cost, price and margin: what the three boxes accept",
+          p: [
+            "The three inputs are cost per unit, selling price per unit and a target margin. Fill cost and price and the calculator reports margin, markup and profit. Fill cost and a margin below 100 and it works out the price you would need: cost divided by one minus the margin. Fill price and a margin below 100 and it works out the highest cost that still leaves that margin. If all three are filled, cost and price win and the margin box is ignored.",
+            "A margin of 100 or more is not accepted, because price minus cost can never be the whole price — the calculation would need an infinite price. Negative and empty values are skipped rather than reported, so a mistyped minus sign leaves the previous result on screen instead of showing a warning. The profit figure is per unit and gross in the accounting sense: rent, salaries, advertising, payment processing and shipping are not deducted, so it is the same idea as gross margin, not the net profit of the business.",
+            "The dollar signs are labels only. Margin and markup are pure percentages and do not depend on currency; price, cost and profit are computed from the numbers you type and printed with a dollar sign, so enter all of them in one currency.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What happens if I fill in cost, price and margin together?",
+          answer: "Cost and price are used and the margin box is ignored, with the margin computed from those two. To work from a target margin instead, leave the price field empty.",
+        },
+        {
+          question: "Why is there no result for a 100% margin?",
+          answer: "A margin of 100% would mean the cost is zero and the price infinite, so the calculator only accepts margins below 100. A value at or above 100 is skipped, which means the previous result stays on the screen if there was one.",
+        },
+        {
+          question: "Do saved scenarios stay after I reload the page?",
+          answer: "No. Scenarios and the current result live in the browser tab only and are not uploaded; reloading or closing the tab clears the comparison table.",
+        },
+      ],
+    },
+  },
+  "vat-calculator": {
+    en: {
+      title: "VAT Calculator: Add or Extract Tax",
+      description: "VAT calculator: add VAT to a net price or extract it from a gross price and see the net amount, the tax and the total. Works for any rate, free to use.",
+      headings: [
+        {
+          h: "Add or extract: the two modes on one invoice line",
+          p: [
+            "Add mode starts from a net amount and puts tax on top: a net of 1,000 at 15% gives 150 of VAT and a gross of 1,150. Extract mode starts from the gross figure printed on the invoice and works backwards: 1,150 divided by 1.15 gives a net of 1,000 and the same 150 of tax. Both directions are one equation rearranged, and mixing them up is the source of the common mistake of taking 15% off a gross total — 15% of 1,150 is 172.50, which overstates the tax and understates the net.",
+            "The rate box is free text with half-point steps. It opens at 15, the standard rate in Saudi Arabia, and can be changed to 5, 14, 7.5, 20 or anything else, which covers older invoices issued before a rate change and other countries' rates. A rate of zero is accepted and returns the amount unchanged with no tax, matching a zero-rated line; the calculator applies no exemption logic of its own.",
+          ],
+        },
+        {
+          h: "What the VAT calculator does not decide",
+          p: [
+            "Whether a sale is standard-rated, zero-rated or exempt is a question about the goods and the jurisdiction, not about arithmetic. The tool takes whatever rate you type and applies it; it does not detect your country, does not know which items carry a reduced rate, and does not decide whether a shelf price should already include the tax. Those rules come from the tax authority and from the invoice itself.",
+            "Rounding is display-level only. Results are shown to two decimal places while the calculation behind them keeps full precision, so there is no per-line rounding rule and no reconciliation against a filed return. The dollar sign on the labels is a symbol: enter amounts in riyals, dirhams, pounds or dollars and the three results stay in that unit with no conversion.",
+            "One behaviour worth knowing before you think the page is broken: results appear only after you press Calculate VAT, and the fields are read at that moment. If the amount box is empty or holds something that is not a number, the cards can show NaN instead of a warning; clear the field and type a positive amount. An amount of zero or below, or a negative rate, is ignored silently and no result is drawn.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why do the result cards show NaN?",
+          answer: "Because the amount or the rate box was empty or not a number when Calculate VAT was pressed. The calculator reads both boxes at that moment; type a number in each and press the button again.",
+        },
+        {
+          question: "Can I use a rate other than 15%?",
+          answer: "Yes. The rate box is editable and accepts decimals such as 5, 7.5, 14 or 20, so the same tool handles other jurisdictions and invoices issued before a rate change. Enter 0 for a zero-rated line.",
+        },
+        {
+          question: "Which currency does the calculator use?",
+          answer: "None in particular. The dollar sign is only a label; the arithmetic is on the number you enter and the net, tax and gross come back in the same unit. Do not mix currencies in one calculation.",
+        },
+      ],
+    },
+  },
 };
