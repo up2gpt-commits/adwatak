@@ -5,18 +5,15 @@
  * excluded from Google/Bing indexes and from sitemap.xml until their content is
  * expanded or their claims are reviewed. Remove a slug from this set to re-enable
  * indexing immediately.
+ *
+ * Dec 2026 audit: ai-content-detector, plagiarism-checker, encryption-tool,
+ * pixel-converter and pdf-compressor now render 500+ Arabic / 1000+ English
+ * words and are back in the sitemap. mosquito-repellent stays noindex because
+ * the ultrasonic-repellent claim is unproven.
  */
 export const NOINDEX_TOOL_SLUGS = new Set<string>([
   // Controversial health claim / pseudoscience
   "mosquito-repellent",
-  // Accuracy-sensitive detection tools with limited editorial depth
-  "ai-content-detector",
-  "plagiarism-checker",
-  // Security wording can mislead users; content is also below the editorial floor
-  "encryption-tool",
-  // Thin editorial content (under ~450 words of long-form Arabic copy)
-  "pixel-converter",
-  "pdf-compressor",
 ]);
 
 export function isToolNoindex(slug: string): boolean {

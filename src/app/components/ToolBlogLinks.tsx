@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { RETIRED_AR_BLOG_SLUGS, RETIRED_EN_BLOG_SLUGS } from "@/lib/blog-retired";
 
 type Lang = "ar" | "en";
 type BlogLink = { slug: string; title: string };
@@ -119,8 +120,12 @@ export default function ToolBlogLinks({ lang }: { lang: Lang }) {
   const match = pathname.match(/\/tools\/([^/?#]+)/);
   const slug = match?.[1];
   if (!slug) return null;
-  const links = LINKS[slug]?.[lang];
-  if (!links || links.length < 2) return null;
+  const links = (LINKS[slug]?.[lang] ?? []).filter((l) =>
+    lang === "ar"
+      ? !RETIRED_AR_BLOG_SLUGS.has(l.slug)
+      : !RETIRED_EN_BLOG_SLUGS.has(l.slug),
+  );
+  if (links.length < 2) return null;
 
   return (
     <section

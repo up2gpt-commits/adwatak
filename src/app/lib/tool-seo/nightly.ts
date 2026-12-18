@@ -2466,4 +2466,82 @@ export const nightly: ToolSeoCluster = {
       ],
     },
   },
+  "ovulation-calculator": {
+    en: {
+      title: "Ovulation Calculator and Fertile Window",
+      description: "Ovulation calculator: enter your last period date and cycle length to see your fertile window, ovulation day and next period dates — free, no signup, no app.",
+      headings: [
+        {
+          h: "What the calculator assumes about the luteal phase",
+          p: [
+            "The estimate rests on one number you never enter: the luteal phase. Ovulation is dated backwards from the next period by assuming that phase lasts 14 days, so a 28-day cycle puts ovulation on day 14, a 30-day cycle on day 16, and a 35-day cycle on day 21. The calculator applies that rule for every cycle length on the slider, which is why a long cycle simply pushes the fertile window later instead of making the window wider.",
+            "In practice the luteal phase is fairly steady for one person, but it runs anywhere from about 11 to 16 days and it does not stretch just because the first half of the cycle did. When cycles get longer because ovulation came late, the backward count still assumes 14 days and can place the fertile window a few days early. That is the main reason to treat these dates as a planning estimate rather than a schedule.",
+            "Two habits make the estimate far more useful. Note the real first day of each period for three or four months and dial in your actual average length instead of the default 28; and if you want confirmation that ovulation happened, a luteinising hormone test or a basal body temperature chart gives evidence the calculator cannot. A cycle that wanders by more than seven to nine days from month to month is worth raising with a doctor rather than trying to average.",
+          ],
+        },
+        {
+          h: "Reading the result cards: cycle day, phase and next period",
+          p: [
+            "Cycle day counts from the first day of the period you entered, so that day is day 1 and everything else follows from it. The phase badge reports where today sits in the estimated cycle: follicular before the fertile window, fertile window or ovulation day when the dates line up, luteal after ovulation, and period once the predicted next-period date has been reached. That last label explains a common confusion — if the last period date was entered weeks ago and the predicted date has passed, the page keeps saying period until the new cycle's first day is entered.",
+            "Next period is simply the entered date plus the cycle length: one date, not a forecast of several months ahead. Days until ovulation counts back from today and shows 'passed' once that date is behind you, so the clearest reading comes from entering a period that has just started rather than one from the middle of the previous cycle.",
+            "The dates are drawn in your own device's date format and nothing is sent anywhere — the fields stay on the page. Moving the slider or picking another date recalculates straight away, and the button simply re-runs the same calculation.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Does the calculator work for cycles longer than 45 days?",
+          answer: "The slider stops at 45 days, which covers almost all regular cycles. If your periods arrive further apart than that they are irregular by definition, and an estimate built on a fixed 14-day luteal phase tells you very little; that pattern deserves a medical look rather than a wider slider.",
+        },
+        {
+          question: "Can I use this calculator to avoid pregnancy?",
+          answer: "No. The fertile window shown here is a six-day estimate for people trying to conceive. Days outside it are not safe, because ovulation can arrive earlier or later than predicted and sperm can survive for several days; calendar arithmetic on its own is not a reliable contraceptive method.",
+        },
+        {
+          question: "Why does the tool still show the period phase days after my period was due?",
+          answer: "Because the predicted next-period date has passed while the last-period date in the field is still the old one. Enter the first day of the new period and the cycle day, phase and fertile window reset from there.",
+        },
+      ],
+    },
+  },
+  "uae-salary-calculator": {
+    en: {
+      title: "UAE Salary Calculator: Net Pay in AED",
+      description: "UAE salary calculator: enter basic pay, housing and transport allowance to see your net salary after the 5% Emirati pension and unemployment insurance fee.",
+      headings: [
+        {
+          h: "Why the pension comes out of basic salary only",
+          p: [
+            "The 5% pension deduction for Emirati employees is applied to the basic salary alone, not to the whole package. A contract of AED 20,000 basic plus AED 8,000 housing and AED 1,500 transport gives a gross of AED 29,500, but the pension is AED 1,000 — five per cent of 20,000 — not five per cent of the gross. Splitting more of a package into allowances therefore lowers the pension line, which is one reason UAE salaries are so often negotiated as a structure rather than a single figure.",
+            "The employer side is larger and never appears in take-home pay: the scheme adds 12.5% of basic from the employer. Keep that in the picture when comparing offers, because two offers with the same gross can differ in what the company pays on top. A non-Emirati employee has no pension line at all in this calculation; the only deduction taken is the flat unemployment insurance fee.",
+            "Enter the three components exactly as they appear on the contract. If an offer is written as one all-in number, only treat it as basic when the contract says so — otherwise split it the way the company does, because moving money between basic and allowances changes both the pension and the gratuity base.",
+            "This is a monthly estimate, not a payslip. Loan repayments, insurance, company deductions and unpaid days are outside the three fields, and the page draws no result at all if the basic salary box is left empty.",
+          ],
+        },
+        {
+          h: "Unemployment insurance: the AED 5 or AED 10 flat fee",
+          p: [
+            "The unemployment insurance scheme is a flat monthly amount rather than a percentage: AED 5 when gross pay is under AED 16,000 and AED 10 at AED 16,000 and above, and the band is decided by total gross, not by basic salary. Every private-sector employee is included, Emiratis and expatriates alike, which is why the fee shows up under both options in this calculator.",
+            "What the fee buys is not a salary replacement. On a successful claim the scheme pays a share of the average monthly wage for a limited number of months per claim, and eligibility depends on the reason for leaving work and on having subscribed for the required period. A few dirhams a month is the cheapest line on the payslip; it is not a substitute for savings.",
+            "One quirk of the model: because the threshold check reads gross salary, an employee on AED 50,000 basic with no allowances pays the AED 10 band, while someone on AED 15,000 basic plus AED 900 transport crosses into it as well. The fee is charged once per month, never per component.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Why is there no pension deduction when I choose Non-Emirati?",
+          answer: "Because the 5% contribution is an Emirati national pension (GPSSA) deduction. A non-Emirati employee sees only the flat unemployment insurance fee, so net pay is gross minus AED 5 or AED 10.",
+        },
+        {
+          question: "Does the calculator include end-of-service gratuity?",
+          answer: "No. It returns a monthly take-home figure. Gratuity builds up separately from the basic wage over the years of service and is paid when you leave; keeping the two apart avoids treating a lump sum as monthly income.",
+        },
+        {
+          question: "Can I use the result as my payslip figure?",
+          answer: "It is an estimate for a clean monthly package: gross of basic plus the two allowances, the pension line for Emiratis, and the flat insurance fee. Anything else on a real payslip — loan deductions, insurance, absences or a different split — is outside the calculation.",
+        },
+      ],
+    },
+  },
+
 };

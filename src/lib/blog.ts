@@ -1,3 +1,5 @@
+import { RETIRED_AR_BLOG_SLUGS } from "./blog-retired";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -13,15 +15,20 @@ export interface BlogPost {
 }
 
 export function getAllPosts(): BlogPost[] {
-  return [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  return blogPosts
+    .filter((p) => !RETIRED_AR_BLOG_SLUGS.has(p.slug))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
+  if (RETIRED_AR_BLOG_SLUGS.has(slug)) return undefined;
   return blogPosts.find((p) => p.slug === slug);
 }
 
 export function getPostsByCategory(category: string): BlogPost[] {
-  return blogPosts.filter((p) => p.category === category);
+  return blogPosts.filter(
+    (p) => p.category === category && !RETIRED_AR_BLOG_SLUGS.has(p.slug),
+  );
 }
 
 const blogPosts: BlogPost[] = [
@@ -1674,8 +1681,8 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
 <p>عشان تستفيد أكتر، تصفح المقالات والأدوات دي:</p>
 <ul>
   <li>📖 <strong><a href="https://adwatak.cloud/ar/blog/how-to-calculate-zakat">دليل شامل لحساب زكاة المال خطوة بخطوة 2026</a></strong> — الأساس اللي لازم تفهمه قبل ما تحسب زكاة الراتب</li>
-  <li>📖 <strong><a href="https://adwatak.cloud/ar/blog/zakat-money-calculator-2026">زكاة المال والذهب والأسهم — دليل شامل 2026</a></strong> — لأنواع المدخرات المختلفة</li>
-  <li>📖 <strong><a href="https://adwatak.cloud/ar/blog/inheritance-guide-2026">حساب الميراث في الإسلام — دليل شامل للفريضة الشرعية</a></strong> — للفكاهة الشرعية</li>
+  <li>📖 <strong><a href="/tools/zakat-calculator">زكاة المال والذهب والأسهم — دليل شامل 2026</a></strong> — لأنواع المدخرات المختلفة</li>
+  <li>📖 <strong><a href="/tools/inheritance-calculator">حساب الميراث في الإسلام — دليل شامل للفريضة الشرعية</a></strong> — للفريضة الشرعية</li>
   <li>🛠️ <strong><a href="https://adwatak.cloud/tools/zakat-calculator">حاسبة الزكاة المجانية</a></strong> — احسب زكاة راتبك الآن</li>
   <li>🛠️ <strong><a href="https://adwatak.cloud/tools/hijri-converter">تحويل التاريخ الهجري</a></strong> — استخدمه لمعرفة موعد حول زكاتك</li>
   <li>🛠️ <strong><a href="https://adwatak.cloud/tools/prayer-times">مواقيت الصلاة</a></strong> — لأنك لازم تجمع ما بين العبادات!</li>
@@ -2140,7 +2147,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
 <h2>خلاصة: ابدأ النهاردة!</h2>
 <p>حساب السعرات الحرارية مش صعب — بس محتاج تبدأ. استخدم <a href="https://adwatak.cloud/tools/bmi-calculator">حاسبة BMI على أدواتك</a> عشان تعرف وضعك الحالي، واحسب احتياجك اليومي من السعرات، وابدأ تتابع أكلك بشكل منتظم. النتائج مش هتجي في يوم وليلة، لكن مع الالتزام هتفرق جداً.</p>
 <p>💡 <strong>جرّب دلوقتي:</strong> <a href="https://adwatak.cloud/tools/bmi-calculator">احسب احتياجك اليومي من السعرات على أدواتك</a> — مجاني وسريع ودقيق!</p>
-<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/bmi-calculator-complete-guide">دليل حاسبة BMI الشامل</a> | <a href="https://adwatak.cloud/ar/blog/best-free-arabic-tools-2026">أفضل الأدوات العربية المجانية</a></p>
+<p>📖 <strong>مقالات ذات صلة:</strong> <a href="/tools/bmi-calculator">دليل حاسبة BMI الشامل</a> | <a href="https://adwatak.cloud/ar/blog/best-free-arabic-tools-2026">أفضل الأدوات العربية المجانية</a></p>
 `,
     date: "2026-06-04",
     category: "صحة",
@@ -2277,7 +2284,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
 <h2>كيف توزع زكاة الذهب على المستحقين؟</h2>
 <p>الله حدد مصارف الزكاة في قوله تعالى: ﴿إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ﴾ [التوبة: 60].</p>
 <p>الأفضل توزيع الزكاة على <strong>الفقراء والمساكين في بلدك أولاً</strong> — قال النبي ﷺ: «تُؤخذ من أغنيائهم فتُرد على فقرائهم» (رواه البخاري ومسلم). لكن يجوز نقلها لبلد آخر إذا كان فيه حاجة أشد.</p>
-<p>💡 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/how-to-calculate-zakat">دليل حساب الزكاة الشامل</a> | <a href="https://adwatak.cloud/ar/blog/zakat-money-calculator-2026">زكاة المال — الحساب والأحكام</a> | <a href="https://adwatak.cloud/ar/blog/zakat-monthly-salary-guide-2026">زكاة الراتب الشهري</a></p>
+<p>💡 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/how-to-calculate-zakat">دليل حساب الزكاة الشامل</a> | <a href="/tools/zakat-calculator">زكاة المال — الحساب والأحكام</a> | <a href="https://adwatak.cloud/ar/blog/zakat-monthly-salary-guide-2026">زكاة الراتب الشهري</a></p>
 
 <h2>أخطاء شائعة في زكاة الذهب</h2>
 <ul>
@@ -2336,7 +2343,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
   <li>💍 <strong>الذهب للزينة:</strong> فيه خلاف — الأحوط إخراج الزكاة</li>
 </ul>
 <p>💡 <strong>ابدأ الآن:</strong> <a href="https://adwatak.cloud/tools/zakat-calculator">احسب زكاة ذهبك على أدواتك</a> — مجاني وسريع ودقيق!</p>
-<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/how-to-calculate-zakat">دليل حساب الزكاة الشامل</a> | <a href="https://adwatak.cloud/ar/blog/inheritance-guide-2026">دليل الميراث والفرائض</a> | <a href="https://adwatak.cloud/ar/blog/hijri-calendar-converter-guide-2026">التقويم الهجري والتحويل</a></p>
+<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/how-to-calculate-zakat">دليل حساب الزكاة الشامل</a> | <a href="/tools/inheritance-calculator">دليل الميراث والفرائض</a> | <a href="https://adwatak.cloud/ar/blog/hijri-calendar-converter-guide-2026">التقويم الهجري والتحويل</a></p>
 `,
     date: "2026-06-05",
     category: "إسلامي",
@@ -2516,7 +2523,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
   <li>❌ <strong>الخطأ السابع:</strong> عدم متابعة سعر الصرف — تابع الأسعار لمدة أسبوع قبل التحويل عشان تعرف الاتجاه العام</li>
 </ul>
 
-<p>💡 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/emi-calculator-guide-2026">حاسبة القروض والأقساط</a> | <a href="https://adwatak.cloud/ar/blog/salary-calculator-guide-2026">حاسبة الرواتب والخصومات</a> | <a href="https://adwatak.cloud/ar/blog/simple-vs-compound-interest">الفائدة البسيطة والمركبة</a></p>
+<p>💡 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/emi-calculator-guide-2026">حاسبة القروض والأقساط</a> | <a href="https://adwatak.cloud/ar/blog/salary-calculator-guide-2026">حاسبة الرواتب والخصومات</a> | <a href="/tools/compound-interest">الفائدة البسيطة والمركبة</a></p>
 
 <h2>أسئلة شائعة عن تحويل العملات (FAQ)</h2>
 
@@ -2957,7 +2964,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
 <h2>خلاصة: تحويل الحرارة سهل لما تفهم المعادلة!</h2>
 <p>تحويل درجات الحرارة مش معقد — هو معادلة رياضية بسيطة. المهم تفهم الفرق بين المقياس الثلاثة (مئوية، فهرنهايت، كلفن) وتعرف امتى تستخدم كل واحد. في الحياة اليومية، هتحتاج التحويل بين مئوية وفهرنهايت أكتر حاجة (سفر، طبخ، طقس). وفي الدراسة والعلوم، الكلفن هو الأساس.</p>
 <p>💡 <strong>ابدأ الآن:</strong> <a href="https://adwatak.cloud/ar/tools/temperature-converter">جرّب حاسبة تحويل الحرارة على أدواتك</a> — مجانية، سريعة، وبالعربي!</p>
-<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/currency-converter-guide-2026">دليل تحويل العملات</a> | <a href="https://adwatak.cloud/ar/blog/bmi-calculator-complete-guide">حاسبة مؤشر كتلة الجسم</a> | <a href="https://adwatak.cloud/ar/blog/calorie-calculator-guide-2026">حاسبة السعرات الحرارية</a> | <a href="https://adwatak.cloud/ar/blog/best-free-arabic-tools-2026">أفضل الأدوات العربية المجانية</a></p>
+<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/currency-converter-guide-2026">دليل تحويل العملات</a> | <a href="/tools/bmi-calculator">حاسبة مؤشر كتلة الجسم</a> | <a href="https://adwatak.cloud/ar/blog/calorie-calculator-guide-2026">حاسبة السعرات الحرارية</a> | <a href="https://adwatak.cloud/ar/blog/best-free-arabic-tools-2026">أفضل الأدوات العربية المجانية</a></p>
 `,
     date: "2026-06-06",
     category: "محولات",
@@ -4335,7 +4342,7 @@ md5sum /path/to/file       # Linux</code></pre>
       <p>💡 <strong><a href="https://adwatak.cloud/tools/fidyah-kaffarah">حاسبة الفدية والكفارات</a> تحسب الإطعام والقيمة النقدية لأيام الإفطار والكفارات المختلفة.</strong></p>
       <h2>8. الزكاة المتخصصة: أسهم وعقارات وعملات رقمية</h2>
       <p>المسلم المعاصر يملك ما لم يملكه الفقهاء الأوائل بتفاصيله: محافظ أسهم، عقارات مؤجرة، عملات رقمية. الفقه أجاب عن هذه المسائل المعاصرة، والقواعد مستقرة: الأسهم للاستثمار تُزكّى بجزئها القابل للتداول، والعقار المؤجَّر يُزكّى على رأي جمهور المتأخرين من الإجارة، والعملات الرقمية لها أقوال معاصرة محررة.</p>
-      <p>💡 <strong>أدلة تفصيلية: <a href="https://adwatak.cloud/blog/zakat-on-stocks-investment-portfolios-2026">زكاة الأسهم والاستثمارات</a> و<a href="https://adwatak.cloud/blog/zakat-on-real-estate-rental-income-2026">زكاة العقارات والإيجارات</a> و<a href="https://adwatak.cloud/blog/zakat-on-cryptocurrency-digital-assets-2026">زكاة العملات الرقمية</a>.</strong></p>
+      <p>💡 <strong>أدلة تفصيلية: <a href="https://adwatak.cloud/blog/zakat-on-stocks-investment-portfolios-2026">زكاة الأسهم والاستثمارات</a> وزكاة العقارات والإيجارات وزكاة العملات الرقمية.</strong></p>
       <h2>هل يجوز الاعتماد على الأدوات الرقمية في العبادة؟</h2>
       <p>القاعدة: الغاية بالصواب. التطبيق الذي يعتمد على حساب فلكي صحيح ويذكر هيئته ومرجعها فهو أداة معتبرة، والخطأ وارد في كل أداة بشرية. لكن يبقى التثبت واجبًا: إذا كانت المسألة قطعية (كحدود مواقيت الصلاة لغير المتأول) فالأحوط مراجعة أكثر من مصدر، والله أعلم.</p>
       <p>الاستثناء الأهم: <strong>رؤية هلال رمضان</strong>. التطبيقات تحسب "الوقت الفلكي" للاستهلال، لكن العبرة في دخول الشهر بالرؤية الشرعية أو إتمام شعبان ثلاثين — فلا تعتمد على التطبيق وحده في تثبيت أول يوم من رمضان.</p>

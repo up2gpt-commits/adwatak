@@ -62,6 +62,25 @@ const nextConfig: NextConfig = {
       { source: "/tr/:path*", destination: "/en/:path*", statusCode: 301 },
       { source: "/fr/:path*", destination: "/en/:path*", statusCode: 301 },
 
+      // ── Thin blog guides merged into their tool page (Dec 2026 SEO cleanup) ──
+      { source: "/blog/barcode-qr-guide-business", destination: "/tools/barcode-generator", statusCode: 301 },
+      { source: "/blog/bmi-calculator-complete-guide", destination: "/tools/bmi-calculator", statusCode: 301 },
+      { source: "/blog/gold-calculator-price-guide-2026", destination: "/tools/gold-calculator", statusCode: 301 },
+      { source: "/blog/how-to-calculate-mortgage", destination: "/tools/mortgage-calculator", statusCode: 301 },
+      { source: "/blog/image-to-pdf-guide", destination: "/tools/image-to-pdf", statusCode: 301 },
+      { source: "/blog/inheritance-guide-2026", destination: "/tools/inheritance-calculator", statusCode: 301 },
+      { source: "/blog/saudi-salary-calculator-guide-2026", destination: "/tools/saudi-salary-calculator", statusCode: 301 },
+      { source: "/blog/simple-vs-compound-interest", destination: "/tools/compound-interest", statusCode: 301 },
+      { source: "/blog/vat-calculator-guide-2026", destination: "/tools/vat-calculator", statusCode: 301 },
+      { source: "/blog/vat-calculator-saudi-guide-2026", destination: "/tools/vat-calculator", statusCode: 301 },
+      { source: "/blog/zakat-money-calculator-2026", destination: "/tools/zakat-calculator", statusCode: 301 },
+      { source: "/en/blog/how-to-calculate-mortgage", destination: "/en/tools/mortgage-calculator", statusCode: 301 },
+      { source: "/en/blog/how-to-calculate-zakat", destination: "/en/tools/zakat-calculator", statusCode: 301 },
+      { source: "/en/blog/saudi-salary-calculator-guide-2026", destination: "/en/tools/saudi-salary-calculator", statusCode: 301 },
+      { source: "/en/blog/simple-vs-compound-interest", destination: "/en/tools/compound-interest", statusCode: 301 },
+      { source: "/en/blog/umrah-cost-guide-2026", destination: "/en/tools/umrah-calculator", statusCode: 301 },
+      { source: "/en/blog/vat-calculator-guide-2026", destination: "/en/tools/vat-calculator", statusCode: 301 },
+
       // ── Singular /tool/* → plural /tools/* (catch SEO 404s from external links) ──
       { source: "/tool/:slug*", destination: "/tools/:slug*", permanent: true },
       { source: "/en/tool/:slug*", destination: "/en/tools/:slug*", permanent: true },

@@ -10,6 +10,62 @@ const ANALYSIS_TTL_SECONDS = 300;
 
 const BYPASS_PREFIXES = ["/api/", "/admin", "/_next/", "/s/", "/cdn-cgi/"];
 
+// Permanently removed blog articles (Dec 2026 SEO cleanup) → 410 Gone.
+// Keep in sync with src/lib/blog-retired.ts (GONE_*_BLOG_SLUGS).
+const GONE_BLOG_PATHS = new Set([
+  "/blog/best-color-palette-generator-web-design",
+  "/blog/best-time-management-techniques-2026",
+  "/blog/password-security-guide-2026",
+  "/blog/pdf-to-jpg-guide-2026",
+  "/blog/protect-your-privacy-online-2026",
+  "/blog/smart-money-moves-2026-personal-finance-guide",
+  "/blog/temperature-converter-guide-2026",
+  "/blog/two-factor-authentication-guide-2026",
+  "/blog/word-to-pdf-guide-2026",
+  "/blog/youtube-thumbnail-downloader-guide",
+  "/blog/zakat-on-cryptocurrency-digital-assets-2026",
+  "/blog/zakat-on-real-estate-rental-income-2026",
+  "/en/blog/barcode-qr-guide-business",
+  "/en/blog/best-color-palette-generator-web-design",
+  "/en/blog/best-free-arabic-online-tools-guide-2026",
+  "/en/blog/best-free-arabic-tools-2026",
+  "/en/blog/boost-productivity-free-online-tools-2026",
+  "/en/blog/currency-converter-guide-2026",
+  "/en/blog/hijri-calendar-converter-guide-2026",
+  "/en/blog/pregnancy-due-date-calculator-guide-2026",
+  "/en/blog/protect-your-privacy-online-2026",
+  "/en/blog/remove-image-background-online-free-guide",
+  "/en/blog/smart-money-moves-2026-personal-finance-guide",
+  "/en/blog/temperature-converter-guide-2026",
+  "/en/blog/two-factor-authentication-guide-2026",
+  "/en/blog/vat-calculator-saudi-guide-2026",
+  "/en/blog/zakat-money-calculator-2026",
+  "/en/blog/zakat-monthly-salary-guide-2026",
+  "/en/blog/zakat-on-cryptocurrency-digital-assets-2026",
+  "/en/blog/zakat-on-real-estate-rental-income-2026",
+]);
+
+function isGonePath(pathname) {
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (GONE_BLOG_PATHS.has(clean)) return true;
+  // Old retired-locale blog URLs have no live equivalent.
+  return /^\/(fr|id|tr)\/blog(\/|$)/.test(clean);
+}
+
+function goneResponse() {
+  return new Response(
+    '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 Gone</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed.</p></body></html>',
+    {
+      status: 410,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, s-maxage=86400",
+        "x-edge-cache": "BYPASS",
+      },
+    },
+  );
+}
+
 function ttlFor(pathname) {
   if (pathname === "/analysis") return LATEST_ANALYSIS_TTL_SECONDS;
   if (pathname.startsWith("/analysis/")) return ANALYSIS_TTL_SECONDS;
@@ -49,6 +105,8 @@ function isCacheable(request) {
 
 export default {
   async fetch(request, env, ctx) {
+    if (isGonePath(new URL(request.url).pathname)) return goneResponse();
+
     if (!isCacheable(request)) {
       return openNextWorker.fetch(request, env, ctx);
     }
