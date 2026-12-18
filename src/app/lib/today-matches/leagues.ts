@@ -1854,6 +1854,22 @@ export const LEAGUES: LeagueDef[] = [
       fr: "Trophée des Champions argentin",
     },
   },
+  {
+    // 2026-12-18: 129 competitions. The pairs probe (probe_pairs.py 21 3, 108 gender
+    // pairs, 0 UNREACHABLE) left only two slugs that exist: usa.w.1 (idle) and this.
+    // A 130-day probe returned 104 fixtures from 2027-03-02 (Romania at Albania,
+    // France at England, Romania at Belgium …) — the UEFA Women's Nations League.
+    // ⚠️ Renders nothing on ship day — the window opens 2027-03-02 (D+74).
+    slug: "uefa.w.nations",
+    featured: true,
+    name: {
+      ar: "دوري الأمم الأوروبية للسيدات",
+      en: "UEFA Women's Nations League",
+      tr: "UEFA Kadınlar Uluslar Ligi",
+      id: "UEFA Women's Nations League",
+      fr: "Ligue des nations féminine de l'UEFA",
+    },
+  },
 
 ];
 
