@@ -87,7 +87,15 @@ return (
       <Breadcrumb lang="ar" category="أدوات إسلامية" categorySlug="islamic" toolName="حاسبة الزكاة" />
       <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🕌 حاسبة الزكاة</h1>
-        <p className="text-sm text-gray-500 mb-6">احسب زكاة المال والذهب والأسهم</p>
+        <p className="text-sm text-gray-500 mb-2">احسب زكاة المال والذهب والأسهم</p>
+        <p className="text-xs text-gray-500 mb-6 leading-6">
+          قبل حساب زكاة الذهب، اعرف السعر اللحظي:{" "}
+          <a href="/gold-price/egypt" className="font-bold text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في مصر</a>
+          {" · "}
+          <a href="/gold-price/saudi-arabia" className="font-bold text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في السعودية</a>
+          {" · "}
+          <a href="/gold-price/uae" className="font-bold text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في الإمارات</a>
+        </p>
         {[
           { label: "المال النقدي (ريال)", val: cash, set: setCash, ph: "50,000" },
           { label: "قيمة الذهب (ريال)", val: gold, set: setGold, ph: "25,000" },

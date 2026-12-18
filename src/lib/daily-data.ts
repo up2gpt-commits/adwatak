@@ -289,6 +289,17 @@ export interface GoldDailyData {
   last30: GoldHistoryPoint[];  // تنازلي (الأحدث أولًا)
 }
 
+/**
+ * وقت آخر تحديث فعلي لسعر الذهب من نفس المصدر الذي تغذّيه صفحات /gold-price
+ * (وليس وقت البناء أو وقت الطلب) — يُستخدم في lastmod داخل sitemap.
+ */
+export async function getGoldLastUpdated(): Promise<Date | null> {
+  const gold = await fetchJson<{ updatedAt?: string }>(GOLD_WORKER, 900);
+  if (!gold?.updatedAt) return null;
+  const d = new Date(gold.updatedAt);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
 export async function getGoldDaily(
   countryKey: GoldCountryKey,
   options?: { throwOnFailure?: boolean }

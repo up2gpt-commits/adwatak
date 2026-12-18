@@ -227,7 +227,15 @@ export default function Client() {
 
       <div className="bg-[#F5EDE0] rounded-2xl border border-[#D4C5A9] p-4 sm:p-8 mb-6">
         <h1 className="text-2xl font-extrabold mb-1">🥇 حاسبة سعر الذهب والمصنعية</h1>
-        <p className="text-sm text-[#8B7355] mb-6">أسعار الذهب الحية، تحليل المصنعية، وحساب الزكاة</p>
+        <p className="text-sm text-[#8B7355] mb-2">أسعار الذهب الحية، تحليل المصنعية، وحساب الزكاة</p>
+        <p className="text-xs text-[#8B7355] mb-6 leading-6">
+          تابع السعر اللحظي حسب السوق:{" "}
+          <a href="/gold-price/egypt" className="font-bold text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في مصر</a>
+          {" · "}
+          <a href="/gold-price/saudi-arabia" className="font-bold text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في السعودية</a>
+          {" · "}
+          <a href="/gold-price/uae" className="font-bold text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في الإمارات</a>
+        </p>
 
         {/* Tabs */}
         <div className="flex gap-2 mb-6 border-b border-[#E8DCC7] pb-2 overflow-x-auto">

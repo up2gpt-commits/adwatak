@@ -107,44 +107,66 @@ export default {
   async fetch(request, env, ctx) {
     if (isGonePath(new URL(request.url).pathname)) return goneResponse();
 
-    if (!isCacheable(request)) {
+    // HEAD is answered from the same cached HTML that GET uses, so the
+    // Content-Length it reports always equals the bytes GET returns.
+    const isHead = request.method === "HEAD";
+    const effective = isHead
+      ? new Request(request.url, { method: "GET", headers: request.headers })
+      : request;
+
+    if (!isCacheable(effective)) {
       return openNextWorker.fetch(request, env, ctx);
     }
 
     // Version the key by deployment so a new deploy never serves stale HTML.
-    const keyUrl = new URL(request.url);
+    const keyUrl = new URL(effective.url);
     keyUrl.searchParams.set("__v", (env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "0");
     const cacheKey = new Request(keyUrl.toString(), { method: "GET" });
 
     try {
       const cached = await CACHE.match(cacheKey);
       if (cached) {
-        const hit = new Response(cached.body, cached);
-        hit.headers.set("x-edge-cache", "HIT");
-        return hit;
+        const headers = new Headers(cached.headers);
+        headers.set("x-edge-cache", "HIT");
+        return new Response(isHead ? null : cached.body, {
+          status: cached.status,
+          statusText: cached.statusText,
+          headers,
+        });
       }
     } catch (e) {
       // cache unavailable: fall through to origin
     }
 
-    const res = await openNextWorker.fetch(request, env, ctx);
+    const res = await openNextWorker.fetch(effective, env, ctx);
 
     const type = res.headers.get("content-type") || "";
     if (res.status === 200 && type.includes("text/html")) {
+      // Buffer the HTML once, then publish an exact Content-Length for the
+      // bytes we actually store/serve. Otherwise a stale length inherited from
+      // the OpenNext stream (or an encoding header) can truncate the response
+      // for crawlers (Googlebot reports "Content-Length mismatch").
       const body = await res.arrayBuffer();
       const headers = new Headers(res.headers);
+      headers.delete("content-encoding");
+      headers.delete("transfer-encoding");
+      headers.set("content-length", String(body.byteLength));
       headers.set(
         "cache-control",
-        `public, s-maxage=${ttlFor(new URL(request.url).pathname)}`
+        `public, s-maxage=${ttlFor(new URL(effective.url).pathname)}`
       );
       headers.delete("vary");
       headers.delete("set-cookie");
       headers.set("x-edge-cache", "MISS");
       const storable = new Response(body, { status: 200, statusText: res.statusText, headers });
       ctx.waitUntil(CACHE.put(cacheKey, storable.clone()).catch(() => {}));
+      if (isHead) return new Response(null, { status: 200, statusText: res.statusText, headers });
       return storable;
     }
 
+    if (isHead) {
+      return new Response(null, { status: res.status, statusText: res.statusText, headers: res.headers });
+    }
     const out = new Response(res.body, res);
     out.headers.set("x-edge-cache", "BYPASS");
     return out;

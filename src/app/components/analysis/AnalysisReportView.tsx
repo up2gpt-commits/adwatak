@@ -19,6 +19,14 @@ export function AnalysisReportView({
   const isToday = isSameNyDate(report.date);
   return (
     <div>
+      {!isEn ? (
+        <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-[#E3D8C0] bg-[#FBF7EE] px-4 py-3 text-xs font-bold text-[#083B2E]">
+          <span>أسعار الذهب اللحظية:</span>
+          <a href="/gold-price/egypt" className="text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في مصر</a>
+          <a href="/gold-price/saudi-arabia" className="text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في السعودية</a>
+          <a href="/gold-price/uae" className="text-[#0C5A46] underline underline-offset-4">سعر الذهب اليوم في الإمارات</a>
+        </div>
+      ) : null}
       {isLatest && !isToday ? (
         <div className="mb-4 rounded-2xl border border-amber-300/70 bg-amber-50 px-4 py-3 text-xs font-bold leading-6 text-amber-900">
           {isEn

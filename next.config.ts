@@ -103,6 +103,7 @@ const nextConfig: NextConfig = {
       { source: "/en/blog/best-free-online-image-compressor-2026", destination: "/en/tools/image-compressor", statusCode: 301 },
       { source: "/en/blog/how-to-create-strong-passwords-guide-2026", destination: "/en/tools/password-generator", statusCode: 301 },
       { source: "/en/blog/islamic-inheritance-distribution-guide", destination: "/en/tools/inheritance-calculator", statusCode: 301 },
+      { source: "/blog/gold-price-today-egypt-2026", destination: "/gold-price/egypt", statusCode: 301 },
 
       // ── Singular /tool/* → plural /tools/* (catch SEO 404s from external links) ──
       { source: "/tool/:slug*", destination: "/tools/:slug*", permanent: true },

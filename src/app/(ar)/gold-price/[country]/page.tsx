@@ -65,16 +65,6 @@ function formatRate(value: number, locale: string): string {
   }).format(value);
 }
 
-function formatAsOf(value: string | null, locale: string): string | null {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  return new Intl.DateTimeFormat(locale, {
-    calendar: "gregory",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${value}T00:00:00Z`));
-}
 
 // محتوى محلي موثوق (E-E-A-T) مخصص لكل سوق
 const MARKET_GUIDES: Record<
@@ -152,26 +142,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   let title: string;
   let description: string;
 
+  const roundPrice = (value: number) =>
+    Math.round(value).toLocaleString("en-US");
+
   if (country === "egypt") {
     title = data
-      ? `سعر الذهب اليوم في مصر ${shortDate} — عيار 21 تقديري بـ ${data.current.k21} ج.م | أدواتك`
+      ? `سعر الذهب اليوم في مصر ${shortDate} — عيار 21 بـ ${roundPrice(data.current.k21)} ج | أدواتك`
       : `سعر الذهب اليوم في مصر عيار 21 و18 و24 والجنيه الذهب | أدواتك`;
     description = data
-      ? `تقدير سعر الذهب اليوم في مصر (${shortDate}) على دولار الصاغة: عيار 21 نحو ${data.current.k21} ج.م، عيار 18 بـ ${data.current.k18} ج.م، عيار 24 بـ ${data.current.k24} ج.م، والجنيه الذهب بـ ${data.pounds.p21} ج.م قبل المصنعية.`
+      ? `تابع سعر الذهب اليوم في مصر (${shortDate}): عيار 21 بـ ${roundPrice(data.current.k21)} ج، عيار 18 بـ ${roundPrice(data.current.k18)} ج، عيار 24 بـ ${roundPrice(data.current.k24)} ج، والجنيه الذهب بـ ${roundPrice(data.pounds.p21)} ج مع حاسبة المصنعية والسبائك.`
       : `سعر الذهب اليوم في مصر بجميع العيارات (24، 21، 18، 14) وسعر الجنيه الذهب والسبائك وحاسبة المصنعية والدمغة.`;
   } else if (country === "uae") {
     title = data
-      ? `سعر الذهب اليوم في الإمارات ${shortDate} — عيار 22 بـ ${data.current.k22} وعيار 21 بـ ${data.current.k21} د.إ | أدواتك`
+      ? `سعر الذهب اليوم في الإمارات ${shortDate} — عيار 22 بـ ${roundPrice(data.current.k22)} د.إ | أدواتك`
       : `سعر الذهب اليوم في الإمارات ودبي — عيار 24 و22 و21 | أدواتك`;
     description = data
-      ? `تحديث مباشر لسعر الذهب اليوم في الإمارات ودبي (${shortDate}): عيار 24 بـ ${data.current.k24} د.إ، عيار 22 بـ ${data.current.k22} د.إ، عيار 21 بـ ${data.current.k21} د.إ، مع أسعار السبائك وحاسبة المصنعية وضريبة 5%.`
+      ? `تابع سعر الذهب اليوم في الإمارات (${shortDate}): عيار 22 بـ ${roundPrice(data.current.k22)} د.إ، عيار 21 بـ ${roundPrice(data.current.k21)} د.إ، عيار 24 بـ ${roundPrice(data.current.k24)} د.إ، والجنيه الذهب بـ ${roundPrice(data.pounds.p21)} د.إ مع حاسبة المصنعية والسبائك.`
       : `سعر الذهب اليوم في الإمارات ودبي بعيارات 24 و22 و21 و18 مع أسعار السبائك وجدول آخر 30 يومًا.`;
   } else {
     title = data
-      ? `سعر الذهب اليوم في ${info.name} ${shortDate} — عيار 21 بـ ${data.current.k21} ${info.symbol} | أدواتك`
+      ? `سعر الذهب اليوم في ${info.name} ${shortDate} — عيار 21 بـ ${roundPrice(data.current.k21)} ${info.symbol} | أدواتك`
       : `سعر الذهب اليوم في ${info.name} — عيار 21 و24 والسبائك | أدواتك`;
     description = data
-      ? `تحديث مباشر لسعر الذهب اليوم في ${info.name} (${shortDate}): عيار 21 بـ ${data.current.k21} ${info.symbol}، عيار 24 بـ ${data.current.k24} ${info.symbol}، والجنيه الذهب بـ ${data.pounds.p21} ${info.symbol}، مع أسعار السبائك وحاسبة المصنعية وجدول آخر 30 يومًا.`
+      ? `تابع سعر الذهب اليوم في ${info.name} (${shortDate}): عيار 21 بـ ${roundPrice(data.current.k21)} ${info.symbol}، عيار 24 بـ ${roundPrice(data.current.k24)} ${info.symbol}، والجنيه الذهب بـ ${roundPrice(data.pounds.p21)} ${info.symbol} مع حاسبة المصنعية والسبائك.`
       : `سعر الذهب اليوم في ${info.name} بعيارات 24 و22 و21 و18 و14 مع أسعار السبائك والجنيه الذهب وحركة آخر 30 يومًا.`;
   }
 
@@ -245,9 +238,6 @@ export default async function GoldCountryPage({ params }: PageProps) {
   const url = `https://adwatak.cloud/gold-price/${country}`;
   const fullGregorian = formatDate(hijri.gregorian, info.intlLocale);
   const marketGuide = MARKET_GUIDES[country];
-  const premiumAsOfLabel = data
-    ? formatAsOf(data.market.premiumAsOf, info.intlLocale)
-    : null;
 
   const countrySpecificFaqs =
     country === "saudi-arabia"
@@ -510,11 +500,6 @@ export default async function GoldCountryPage({ params }: PageProps) {
                     على دولار الصاغة، حتى يظهر أثر الفرق المحلي بوضوح.
                   </p>
                 </div>
-                {premiumAsOfLabel && (
-                  <span className="rounded-full border border-[#C89B3C]/40 bg-white px-3 py-1 text-[10px] font-bold text-[#8A5A12]">
-                    آخر مراجعة: {premiumAsOfLabel}
-                  </span>
-                )}
               </div>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -663,8 +648,7 @@ export default async function GoldCountryPage({ params }: PageProps) {
                   <li>
                     <strong>توقيت التحديث:</strong> يتحدث سعر الأونصة تلقائيًا كل
                     15 دقيقة تقريبًا، بينما يُراجع فرق دولار الصاغة يدويًا
-                    {premiumAsOfLabel ? ` (آخر مراجعة: ${premiumAsOfLabel})` : ""}
-                    .
+                    دوريًا.
                   </li>
                 </ul>
                 <p className="mt-3 text-xs leading-6 text-[#5E6B66]">

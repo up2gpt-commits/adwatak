@@ -109,7 +109,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {[
             {
               icon: "🥇",
@@ -122,6 +122,12 @@ export default function Home() {
               title: "سعر الذهب في مصر",
               desc: "سعر الجرام بالجنيه المصري وسعر الأونصة.",
               href: "/gold-price/egypt",
+            },
+            {
+              icon: "🥇",
+              title: "سعر الذهب في الإمارات",
+              desc: "سعر الجرام بالدرهم وعيار 22 و21 في دبي.",
+              href: "/gold-price/uae",
             },
             {
               icon: "🌙",

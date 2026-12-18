@@ -2,9 +2,14 @@ import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { getAllEnPosts } from "@/lib/blog-en";
 import { isToolNoindex } from "@/lib/tool-indexing";
+import { getGoldLastUpdated } from "@/lib/daily-data";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 900;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://adwatak.cloud";
+  // Actual gold price timestamp (same source as /gold-price pages), not build time.
+  const goldLastModified = await getGoldLastUpdated().catch(() => null);
 
   // /id, /tr and /fr are retired — they 301 to /en, so only ar + en belong here.
   const locales = ["", "en"] as const;
@@ -226,9 +231,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/prayer-times/dubai", priority: 0.9, freq: "daily" as const },
   ];
   for (const daily of dailyPaths) {
+    const isGold = daily.path.startsWith("/gold-price");
+    // Gold pages change with every price update → use the real update time.
+    // When the source is unreachable we omit lastmod instead of inventing one.
+    const lastModified = isGold ? goldLastModified : new Date();
     entries.push({
       url: `${baseUrl}${daily.path}`,
-      lastModified: new Date(),
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: daily.freq,
       priority: daily.priority,
     });

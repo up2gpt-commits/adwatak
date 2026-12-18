@@ -97,6 +97,9 @@ export default function ArabicLayout({ children }: { children: React.ReactNode }
               <h3>صفحات مهمة</h3>
               <a href="/">🏠 الرئيسية</a>
               <a href="/gold-price">🥇 أسعار الذهب اليوم</a>
+              <a href="/gold-price/egypt">🇪🇬 سعر الذهب اليوم في مصر</a>
+              <a href="/gold-price/saudi-arabia">🇸🇦 سعر الذهب اليوم في السعودية</a>
+              <a href="/gold-price/uae">🇦🇪 سعر الذهب اليوم في الإمارات</a>
               <a href="/analysis">📈 تحليل الذهب اليوم</a>
               <a href="/hijri-date/today">🌙 التاريخ الهجري اليوم</a>
               <a href="/prayer-times">🕌 مواقيت الصلاة اليوم</a>
