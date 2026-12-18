@@ -1,610 +1,644 @@
 {
-  "started": "2026-12-03",
-  "goal": "index every valuable page and clear all GSC issues",
-  "batch_size": 5,
-  "queue": [
-    "ovulation-calculator",
-    "qibla-camera",
-    "uae-salary-calculator"
-  ],
-  "done": [
+ "started": "2026-12-03",
+ "goal": "index every valuable page and clear all GSC issues",
+ "batch_size": 5,
+ "queue": [],
+ "done": [
+  "age-calculator",
+  "ai-content-detector",
+  "ai-essay-writer",
+  "arabic-lorem",
+  "ats-resume-checker",
+  "background-remover",
+  "barcode-generator",
+  "base64-encoder",
+  "bio-generator",
+  "bmi-calculator",
+  "calorie-calculator",
+  "car-installment",
+  "color-converter",
+  "compound-interest",
+  "css-minifier",
+  "currency-converter",
+  "date-duration",
+  "encoder",
+  "encryption-tool",
+  "fidyah-kaffarah",
+  "food-calorie-analyzer",
+  "gold-calculator",
+  "grammar-checker",
+  "hash-generator",
+  "image-resizer",
+  "image-to-pdf",
+  "installment-calculator",
+  "invoice-generator",
+  "ip-lookup",
+  "json-formatter",
+  "keyword-research",
+  "loan-calculator",
+  "lorem-ipsum",
+  "markdown-editor",
+  "mortgage-calculator",
+  "mosquito-repellent",
+  "number-to-words",
+  "ovulation-calculator",
+  "paraphrasing-tool",
+  "password-generator",
+  "pdf-compressor",
+  "pdf-merger",
+  "pdf-splitter",
+  "pdf-to-jpg",
+  "pdf-to-word",
+  "percentage-calculator",
+  "pixel-converter",
+  "plagiarism-checker",
+  "pregnancy-calculator",
+  "profit-margin",
+  "qibla-camera",
+  "qr-reader",
+  "random-number",
+  "seo-audit",
+  "seo-content-generator",
+  "signature-maker",
+  "silence-remover",
+  "social-character-counter",
+  "stopwatch",
+  "tasbeeh-counter",
+  "temperature-converter",
+  "text-case",
+  "text-cleaner",
+  "text-compare",
+  "timezone-converter",
+  "typing-test",
+  "uae-salary-calculator",
+  "umrah-calculator",
+  "unit-converter",
+  "uuid-generator",
+  "vat-calculator",
+  "video-silence-remover",
+  "whatsapp-link",
+  "word-to-pdf",
+  "youtube-thumbnail-downloader"
+ ],
+ "runs": [
+  {
+   "date": "2026-12-04",
+   "batch": [
     "age-calculator",
     "ai-content-detector",
     "ai-essay-writer",
     "arabic-lorem",
-    "ats-resume-checker",
+    "ats-resume-checker"
+   ],
+   "deploy_version": "ba888600-0573-455c-8d14-4075906b2685",
+   "commit": "cb49e6e",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 345,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections +3 FAQs each; SERP title de-dup; removed unverified % claims from arabic-lorem copy"
+  },
+  {
+   "date": "2026-12-05",
+   "batch": [
     "background-remover",
     "barcode-generator",
     "base64-encoder",
     "bio-generator",
-    "bmi-calculator",
-    "calorie-calculator",
+    "bmi-calculator"
+   ],
+   "deploy_version": "0e24168c-1b47-4804-978e-15baef992575",
+   "commit": "f9cdcba",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 345,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections (+259 to +340 words each) + 3 FAQs per page from tool-seo/nightly.ts; SERP titles de-duplicated (barcode/bmi/bio/base64/background-remover); build script PATH fixed for node"
+  },
+  {
+   "date": "2026-12-06",
+   "batch": [
     "car-installment",
     "color-converter",
     "compound-interest",
     "css-minifier",
+    "date-duration"
+   ],
+   "metadata_only": [
     "currency-converter",
-    "date-duration",
+    "calorie-calculator"
+   ],
+   "deploy_version": "cbbdd372-7ab5-44a9-9026-e32e8b5bd4e1",
+   "commit": "6ab27d6",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 349,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections + 3 FAQs each (car-installment 836→1282, color-converter 682→1101, compound-interest 833→1195, css-minifier 760→1134, date-duration 769→1154); SERP titles de-duplicated for color-converter/css-minifier/currency-converter/calorie-calculator; prewarm 349/349 ok"
+  },
+  {
+   "date": "2026-12-07",
+   "batch": [
+    "installment-calculator",
     "encoder",
     "encryption-tool",
     "fidyah-kaffarah",
-    "food-calorie-analyzer",
+    "food-calorie-analyzer"
+   ],
+   "deploy_version": "af99efe6-6698-489f-b5de-8464f13474d2",
+   "commit": "73dc3c0",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 349,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections + 3 FAQs each (installment 895->1534, encoder 726->1328, encryption-tool 673->1203, fidyah 565->1222, food-cal 871->1442); emi-calculator dropped from queue: it 301s to installment-calculator, content re-keyed there; fixed EMI inline toolSchema+breadcrumb URL pointing at installment-calculator"
+  },
+  {
+   "date": "2026-12-08",
+   "batch": [
     "gold-calculator",
     "grammar-checker",
     "hash-generator",
-    "image-resizer",
-    "image-to-pdf",
-    "installment-calculator",
-    "invoice-generator",
     "ip-lookup",
-    "json-formatter",
-    "keyword-research",
-    "lorem-ipsum",
-    "markdown-editor",
-    "mosquito-repellent",
-    "number-to-words",
-    "paraphrasing-tool",
-    "password-generator",
-    "pdf-compressor",
-    "pdf-merger",
-    "pdf-splitter",
-    "pdf-to-jpg",
-    "pdf-to-word",
-    "percentage-calculator",
-    "pixel-converter",
-    "plagiarism-checker",
-    "qr-reader",
-    "random-number",
-    "seo-audit",
-    "seo-content-generator",
+    "image-resizer"
+   ],
+   "pulled_forward": [
+    "ip-lookup",
+    "image-resizer"
+   ],
+   "skipped_deep": [
+    "gold-and-currency-prices",
+    "hijri-converter"
+   ],
+   "deploy_version": "29ce4b9c-3f33-4e5a-ae0d-6429365b36b0",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 363,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "en deep sections + 3 FAQs each: gold-calculator 660->1354, grammar-checker 819->1329, hash-generator 810->1334, ip-lookup 743->1257, image-resizer 757->1289. SERP titles fixed (all were 15-27 chars and got auto-padded with description fragments: 'Grammar Checker — finds grammar'); now 37-39 chars. gold-and-currency-prices (1319w) and hijri-converter (2116w) re-measured already deep, queued items not padded."
+  },
+  {
+   "date": "2026-12-09",
+   "batch": [
     "signature-maker",
-    "silence-remover",
-    "social-character-counter",
-    "stopwatch",
-    "tasbeeh-counter",
-    "temperature-converter",
-    "text-case",
-    "text-cleaner",
-    "text-compare",
-    "timezone-converter",
-    "typing-test",
+    "pdf-compressor",
     "umrah-calculator",
-    "unit-converter",
-    "uuid-generator",
-    "video-silence-remover",
-    "whatsapp-link",
-    "word-to-pdf",
+    "lorem-ipsum",
+    "mosquito-repellent"
+   ],
+   "deploy_version": "recovered-2026-12-09T14:38 (deployed, never committed — committed tonight)",
+   "commit": "see 2026-12-10 run",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "batch generated+deployed by the 2026-12-09 run which then died on an LLM 503 before commit/state update. Verified live 2026-12-10: signature-maker 1227w, pdf-compressor 1152w, umrah-calculator 1219w, lorem-ipsum 1144w, mosquito-repellent 1227w, all 200, titles 37-45 + descs 151-155."
+  },
+  {
+   "date": "2026-12-10",
+   "batch": [
+    "pdf-splitter",
+    "keyword-research",
+    "pdf-to-word",
+    "pdf-merger",
+    "markdown-editor"
+   ],
+   "deploy_version": "84e023c4-3ca7-4439-b603-5e550c26addd",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "result": "ok",
+   "note": "queue re-measured live before choosing (many already deep: ideal-weight 2064, image-to-text 1824, inheritance 2190, image-compressor 1449, name-generator 1153). Took the 5 thinnest instead of queue order: pdf-splitter 653->1235, keyword-research 696->1319, pdf-to-word 708->1244, pdf-merger 715->1281, markdown-editor 727->1317. SERP titles rebuilt (keyword-research 21->41, markdown-editor 15->41, pdf-to-word/pdf-merger had desc-fragment titles), descs 147-157. prewarm 355/355 ok."
+  },
+  {
+   "date": "2026-12-11",
+   "batch": [
+    "seo-audit",
+    "typing-test",
+    "qr-reader",
+    "social-character-counter",
+    "timezone-converter"
+   ],
+   "selection": "re-measured all 52 queue pages live, took the 5 thinnest (seo-audit 676, typing-test 688, qr-reader 701, social-character-counter 718, timezone-converter 727 words)",
+   "deploy_version": "9b4a7768-4e70-4977-8ab7-4e6535228c71",
+   "audit_issues_before": 1,
+   "audit_issues_after": 0,
+   "audit_note": "the single 'issue' was a detector false positive: scripts/seo_nightly_audit.py flagged the deliberate /_next/static/media/ carve-out as a blanket /_next block. Live robots.txt was already correct; the regex was fixed, no site change needed.",
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "live_words": {
+    "seo-audit": 1265,
+    "typing-test": 1243,
+    "qr-reader": 1285,
+    "social-character-counter": 1226,
+    "timezone-converter": 1305
+   },
+   "words_before": {
+    "seo-audit": 676,
+    "typing-test": 688,
+    "qr-reader": 701,
+    "social-character-counter": 718,
+    "timezone-converter": 727
+   },
+   "serp_titles": {
+    "seo-audit": "SEO Audit: Check Any Page in Seconds",
+    "typing-test": "Typing Speed Test — WPM and Accuracy",
+    "qr-reader": "QR Code Reader: Scan From Image or Camera",
+    "social-character-counter": "Character Counter for X, Instagram and TikTok",
+    "timezone-converter": "Time Zone Converter With DST Support"
+   },
+   "result": "ok",
+   "note": "2 new H2 sections + 3 new FAQs per page in src/app/lib/tool-seo/nightly.ts (append-only merge). Old truncated auto-padded titles replaced (e.g. 'SEO Audit Tool — Audit and analyze any website's' -> 36 chars). Descriptions on 3 pages still served from tool-metadata.ts (already 154-158 chars, in range). tsc clean, build+deploy via wrangler.prod.jsonc, all 5 URLs 200 with new sections + new FAQ text in the served HTML."
+  },
+  {
+   "date": "2026-12-12",
+   "batch": [
+    "json-formatter",
+    "pixel-converter",
+    "seo-content-generator",
+    "text-case",
+    "whatsapp-link"
+   ],
+   "selection": "re-measured all 47 queue pages live, took the 5 thinnest (json-formatter 744, pixel-converter 755, seo-content-generator 756, text-case 757, whatsapp-link 758 words)",
+   "deploy_version": "5e300a92-45bf-439c-a145-2b804776024f",
+   "commit": "753ace2",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "words_before": {
+    "json-formatter": 744,
+    "pixel-converter": 755,
+    "seo-content-generator": 756,
+    "text-case": 757,
+    "whatsapp-link": 758
+   },
+   "live_words": {
+    "json-formatter": 1380,
+    "pixel-converter": 1364,
+    "seo-content-generator": 1315,
+    "text-case": 1326,
+    "whatsapp-link": 1327
+   },
+   "serp_titles": {
+    "json-formatter": "JSON Formatter: Beautify, Validate and Minify",
+    "pixel-converter": "Pixel Converter: px to cm, inches and points",
+    "seo-content-generator": "SEO Content Generator: Draft Keyword-Rich Copy",
+    "text-case": "Text Case Converter: Upper, Lower, Title Case",
+    "whatsapp-link": "WhatsApp Link Generator With Pre-Filled Message"
+   },
+   "result": "ok",
+   "note": "2 new H2 sections + 3 new FAQs per page in tool-seo/nightly.ts (append-only). SERP titles 44-47 chars, descriptions 148-156. Folded in the pending google-adsense-account meta tag in layout.tsx (now live). tsc clean, deploy via wrangler.prod.jsonc (x-edge-cache HIT), audit after deploy: 355/355 200, issues 0."
+  },
+  {
+   "date": "2026-12-13",
+   "batch": [
+    "number-to-words",
+    "silence-remover",
     "youtube-thumbnail-downloader",
+    "uuid-generator",
+    "percentage-calculator"
+   ],
+   "selection": "re-measured all 43 live en tool pages in queue; took the 5 thinnest (number-to-words 665, silence-remover 666, youtube-thumbnail-downloader 668, uuid-generator 670, percentage-calculator 673 words)",
+   "deploy_version": "d97b29d1-f842-4905-a9bb-d192687ef241",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_bad": 0,
+   "words_before": {
+    "number-to-words": 665,
+    "silence-remover": 666,
+    "youtube-thumbnail-downloader": 668,
+    "uuid-generator": 670,
+    "percentage-calculator": 673
+   },
+   "live_words": {
+    "number-to-words": 1217,
+    "silence-remover": 1206,
+    "youtube-thumbnail-downloader": 1199,
+    "uuid-generator": 1225,
+    "percentage-calculator": 1237
+   },
+   "serp_titles": {
+    "number-to-words": "Write Numbers in Words for Cheques (44)",
+    "silence-remover": "Remove Silence From Audio and Podcasts (48)",
+    "youtube-thumbnail-downloader": "YouTube Thumbnail Downloader: HD and 4K (49)",
+    "uuid-generator": "UUID Generator: Random v4 and v7 IDs (46)",
+    "percentage-calculator": "Percentage Calculator: Three Ways (43)"
+   },
+   "descriptions": "150-158 chars on all five",
+   "result": "ok",
+   "note": "2 new H2 sections (340-370 words) + 3 new FAQs per page appended in src/app/lib/tool-seo/nightly.ts; replaced three auto-padded SERP titles ('Number to Words — tool converts', 'Silence Remover — cut or shorten') and two bare 25-33 char titles. tsc clean, build+deploy via wrangler.prod.jsonc, all 5 URLs 200 with the new sections + FAQ answers in the served HTML.",
+   "sitemap_urls": 355
+  },
+  {
+   "date": "2026-12-14",
+   "batch": [
+    "temperature-converter",
+    "video-silence-remover",
+    "word-to-pdf",
+    "password-generator",
+    "random-number"
+   ],
+   "selection": "re-measured all 37 live en tool pages in queue; took the 5 thinnest (temperature-converter 772, video-silence-remover 774, word-to-pdf 782, password-generator 791, random-number 793 words)",
+   "deploy_version": "2599be60-b767-4e63-8267-dac96fb35dee",
+   "deploy_note": "two deploys: 24d656d4 (content) then 2599be60 (random-number RNG hardening before the second push)",
+   "commit": "8dd3a39",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "words_before": {
+    "temperature-converter": 772,
+    "video-silence-remover": 774,
+    "word-to-pdf": 782,
+    "password-generator": 791,
+    "random-number": 793
+   },
+   "live_words": {
+    "temperature-converter": 1300,
+    "video-silence-remover": 1230,
+    "word-to-pdf": 1228,
+    "password-generator": 1255,
+    "random-number": 1275
+   },
+   "serp_titles": {
+    "temperature-converter": "Temperature Converter: Celsius to Fahrenheit (54 with brand)",
+    "video-silence-remover": "Cut Silent Gaps From Video Without Re-recording (57)",
+    "word-to-pdf": "Word to PDF: Turn a DOCX Into a Clean Text PDF (56)",
+    "password-generator": "Password Generator: Strong Random Passwords (53)",
+    "random-number": "Random Number Generator for Draws and Test Data (57)"
+   },
+   "result": "ok",
+   "note": "2 new H2 sections (+440 to +517 words) + 3 new FAQs per page appended in tool-seo/nightly.ts; all answers visible in served DOM. Two honesty fixes found while reading the code: (1) random-number computed with Math.random() while its own copy claimed crypto.getRandomValues — now a real 53-bit crypto draw with rejection sampling and range guards, tested in node (60k dice draws uniform, wide ±10bn ranges terminate); (2) word-to-pdf descEn claimed 'formatting intact' although the PDF is rebuilt from text (no images/tables) — description corrected. AR random-number got the same RNG fix; its AR/EN pages both 200.",
+   "prewarm": "355/355 ok, bad=0"
+  },
+  {
+   "date": "2026-12-15",
+   "batch": [
+    "unit-converter",
+    "stopwatch",
+    "plagiarism-checker",
+    "image-to-pdf",
+    "text-cleaner"
+   ],
+   "selection": "re-measured all 32 queue pages live; took the 5 thinnest (unit-converter 799, stopwatch 803, plagiarism-checker 809, image-to-pdf 811, text-cleaner 814 words)",
+   "deploy_version": "3ef88589-220d-46f7-b3a1-00ee20a47d1c",
+   "commit": "993d5a7",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "words_before": {
+    "unit-converter": 799,
+    "stopwatch": 803,
+    "plagiarism-checker": 809,
+    "image-to-pdf": 811,
+    "text-cleaner": 814
+   },
+   "live_words": {
+    "unit-converter": 1496,
+    "stopwatch": 1463,
+    "plagiarism-checker": 1464,
+    "image-to-pdf": 1466,
+    "text-cleaner": 1466
+   },
+   "serp_titles": {
+    "unit-converter": "Unit Converter: Length, Weight, Volume, Speed (45)",
+    "stopwatch": "Online Stopwatch With Lap Times and No Install (46)",
+    "plagiarism-checker": "Plagiarism Checker: Score Text Originality (42)",
+    "image-to-pdf": "Image to PDF: Combine JPG and PNG Into One PDF (46)",
+    "text-cleaner": "Text Cleaner: Strip HTML, Spaces and Line Breaks (48)"
+   },
+   "descriptions": "145-152 chars on all five",
+   "prewarm": "355/355 ok, fails=0",
+   "result": "ok",
+   "note": "2 new H2 sections + 3 new FAQs per page appended in tool-seo/nightly.ts (append-only merge). Honesty fixes found while reading each tool's code, not from the copy: (1) stopwatch copy claimed millisecond precision although the display renders hundredths (10 ms) and its lap list stores CUMULATIVE splits, not per-segment times - both now stated with the subtraction rule and a worked example; (2) plagiarism-checker now states plainly that it is an AI reading of the text and does NOT search a corpus, and that only the first 8,000 characters are analysed (verified text.slice(0,8000) in the API route); (3) image-to-pdf documents the A4-portrait letterboxing math, the JPEG-0.95 transparency flattening and the DPI implication; (4) text-cleaner documents that there is no undo, that removing non-ASCII destroys Arabic/curly quotes, and the button order that works; (5) unit-converter documents US vs imperial gallon (3.785 vs 4.546 L), metric tonne vs short/long ton and stone=14 lb, plus the significant-figures rule. All five replaced bare 9-18 char titles. tsc clean, deploy via wrangler.prod.jsonc, all 5 URLs 200 with the new sections + FAQ answers in the served DOM."
+  },
+  {
+   "date": "2026-12-16",
+   "batch": [
+    "tasbeeh-counter",
+    "pdf-to-jpg",
+    "paraphrasing-tool",
+    "invoice-generator",
+    "text-compare"
+   ],
+   "selection": "re-measured all 27 remaining queue pages live; took the 5 thinnest (tasbeeh-counter 713, pdf-to-jpg 729, paraphrasing-tool 732, invoice-generator 735, text-compare 744 words)",
+   "deploy_version": "f2fd3e5a-9751-453e-b3df-fd9b657a0285",
+   "commit": "68933e1",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "words_before": {
+    "tasbeeh-counter": 713,
+    "pdf-to-jpg": 729,
+    "paraphrasing-tool": 732,
+    "invoice-generator": 735,
+    "text-compare": 744
+   },
+   "live_words": {
+    "tasbeeh-counter": 1276,
+    "pdf-to-jpg": 1334,
+    "paraphrasing-tool": 1335,
+    "invoice-generator": 1410,
+    "text-compare": 1318
+   },
+   "serp_titles": {
+    "tasbeeh-counter": "Tasbeeh Counter Online: Digital Dhikr Tally (43)",
+    "pdf-to-jpg": "PDF to JPG: Convert PDF Pages to Images (49 live)",
+    "paraphrasing-tool": "Paraphrasing Tool: Rewrite Text in New Words (44)",
+    "invoice-generator": "Invoice Generator: Printable Invoice With VAT (45)",
+    "text-compare": "Text Compare: Spot Word Differences Instantly (45)"
+   },
+   "descriptions": "147-156 chars on all five",
+   "prewarm": "audit after deploy: 355/355 200, issues 0",
+   "result": "ok",
+   "note": "nightly.ts entries for pdf-to-jpg, paraphrasing-tool, invoice-generator, text-compare (2 H2 + 3 FAQs each, 576-677 words) merged at build. tasbeeh-counter does NOT use the tool-seo registry: its EN page renders CONTENT + FAQS from src/app/lib/tasbeeh.ts and hardcoded title/description in page.tsx, so its new sections/FAQs went into tasbeeh.ts (EN blocks with AR FAQ twins) and the nightly.ts entry for it was removed to avoid dead data; EN title was 65 chars with '| Adwatak' and description 185 chars, both now in budget (43 / 156). Two deploys: 415a0c1e (4 pages) then f2fd3e5a (tasbeeh fix). Honesty notes added from reading each tool: full booked invoice sheet only has company, client, invoice number, date, items, 15% VAT and SAR total (no logo/address/TRN; date is en-US and fixed; nothing persists on reload); paraphrasing input is server-sliced to 5,000 chars and replies capped at 3,000 tokens / 55 s / 15 req per minute; pdf-to-jpg previews only the first 20 pages and later pages cannot be toggled individually; text-compare is a word-level LCS (not Myers) with whitespace-insensitive matching and O(m*n) cost."
+  },
+  {
+   "date": "2026-12-17",
+   "batch": [
     "loan-calculator",
     "pregnancy-calculator",
     "mortgage-calculator",
     "profit-margin",
     "vat-calculator"
-  ],
-  "runs": [
-    {
-      "date": "2026-12-04",
-      "batch": [
-        "age-calculator",
-        "ai-content-detector",
-        "ai-essay-writer",
-        "arabic-lorem",
-        "ats-resume-checker"
-      ],
-      "deploy_version": "ba888600-0573-455c-8d14-4075906b2685",
-      "commit": "cb49e6e",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 345,
-      "sitemap_bad": 0,
-      "result": "ok",
-      "note": "en deep sections +3 FAQs each; SERP title de-dup; removed unverified % claims from arabic-lorem copy"
-    },
-    {
-      "date": "2026-12-05",
-      "batch": [
-        "background-remover",
-        "barcode-generator",
-        "base64-encoder",
-        "bio-generator",
-        "bmi-calculator"
-      ],
-      "deploy_version": "0e24168c-1b47-4804-978e-15baef992575",
-      "commit": "f9cdcba",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 345,
-      "sitemap_bad": 0,
-      "result": "ok",
-      "note": "en deep sections (+259 to +340 words each) + 3 FAQs per page from tool-seo/nightly.ts; SERP titles de-duplicated (barcode/bmi/bio/base64/background-remover); build script PATH fixed for node"
-    },
-    {
-      "date": "2026-12-06",
-      "batch": [
-        "car-installment",
-        "color-converter",
-        "compound-interest",
-        "css-minifier",
-        "date-duration"
-      ],
-      "metadata_only": [
-        "currency-converter",
-        "calorie-calculator"
-      ],
-      "deploy_version": "cbbdd372-7ab5-44a9-9026-e32e8b5bd4e1",
-      "commit": "6ab27d6",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 349,
-      "sitemap_bad": 0,
-      "result": "ok",
-      "note": "en deep sections + 3 FAQs each (car-installment 836→1282, color-converter 682→1101, compound-interest 833→1195, css-minifier 760→1134, date-duration 769→1154); SERP titles de-duplicated for color-converter/css-minifier/currency-converter/calorie-calculator; prewarm 349/349 ok"
-    },
-    {
-      "date": "2026-12-07",
-      "batch": [
-        "installment-calculator",
-        "encoder",
-        "encryption-tool",
-        "fidyah-kaffarah",
-        "food-calorie-analyzer"
-      ],
-      "deploy_version": "af99efe6-6698-489f-b5de-8464f13474d2",
-      "commit": "73dc3c0",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 349,
-      "sitemap_bad": 0,
-      "result": "ok",
-      "note": "en deep sections + 3 FAQs each (installment 895->1534, encoder 726->1328, encryption-tool 673->1203, fidyah 565->1222, food-cal 871->1442); emi-calculator dropped from queue: it 301s to installment-calculator, content re-keyed there; fixed EMI inline toolSchema+breadcrumb URL pointing at installment-calculator"
-    },
-    {
-      "date": "2026-12-08",
-      "batch": [
-        "gold-calculator",
-        "grammar-checker",
-        "hash-generator",
-        "ip-lookup",
-        "image-resizer"
-      ],
-      "pulled_forward": [
-        "ip-lookup",
-        "image-resizer"
-      ],
-      "skipped_deep": [
-        "gold-and-currency-prices",
-        "hijri-converter"
-      ],
-      "deploy_version": "29ce4b9c-3f33-4e5a-ae0d-6429365b36b0",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 363,
-      "sitemap_bad": 0,
-      "result": "ok",
-      "note": "en deep sections + 3 FAQs each: gold-calculator 660->1354, grammar-checker 819->1329, hash-generator 810->1334, ip-lookup 743->1257, image-resizer 757->1289. SERP titles fixed (all were 15-27 chars and got auto-padded with description fragments: 'Grammar Checker — finds grammar'); now 37-39 chars. gold-and-currency-prices (1319w) and hijri-converter (2116w) re-measured already deep, queued items not padded."
-    },
-    {
-      "date": "2026-12-09",
-      "batch": [
-        "signature-maker",
-        "pdf-compressor",
-        "umrah-calculator",
-        "lorem-ipsum",
-        "mosquito-repellent"
-      ],
-      "deploy_version": "recovered-2026-12-09T14:38 (deployed, never committed — committed tonight)",
-      "commit": "see 2026-12-10 run",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 355,
-      "sitemap_bad": 0,
-      "result": "ok",
-      "note": "batch generated+deployed by the 2026-12-09 run which then died on an LLM 503 before commit/state update. Verified live 2026-12-10: signature-maker 1227w, pdf-compressor 1152w, umrah-calculator 1219w, lorem-ipsum 1144w, mosquito-repellent 1227w, all 200, titles 37-45 + descs 151-155."
-    },
-    {
-      "date": "2026-12-10",
-      "batch": [
-        "pdf-splitter",
-        "keyword-research",
-        "pdf-to-word",
-        "pdf-merger",
-        "markdown-editor"
-      ],
-      "deploy_version": "84e023c4-3ca7-4439-b603-5e550c26addd",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 355,
-      "sitemap_bad": 0,
-      "result": "ok",
-      "note": "queue re-measured live before choosing (many already deep: ideal-weight 2064, image-to-text 1824, inheritance 2190, image-compressor 1449, name-generator 1153). Took the 5 thinnest instead of queue order: pdf-splitter 653->1235, keyword-research 696->1319, pdf-to-word 708->1244, pdf-merger 715->1281, markdown-editor 727->1317. SERP titles rebuilt (keyword-research 21->41, markdown-editor 15->41, pdf-to-word/pdf-merger had desc-fragment titles), descs 147-157. prewarm 355/355 ok."
-    },
-    {
-      "date": "2026-12-11",
-      "batch": [
-        "seo-audit",
-        "typing-test",
-        "qr-reader",
-        "social-character-counter",
-        "timezone-converter"
-      ],
-      "selection": "re-measured all 52 queue pages live, took the 5 thinnest (seo-audit 676, typing-test 688, qr-reader 701, social-character-counter 718, timezone-converter 727 words)",
-      "deploy_version": "9b4a7768-4e70-4977-8ab7-4e6535228c71",
-      "audit_issues_before": 1,
-      "audit_issues_after": 0,
-      "audit_note": "the single 'issue' was a detector false positive: scripts/seo_nightly_audit.py flagged the deliberate /_next/static/media/ carve-out as a blanket /_next block. Live robots.txt was already correct; the regex was fixed, no site change needed.",
-      "sitemap_urls": 355,
-      "sitemap_bad": 0,
-      "live_words": {
-        "seo-audit": 1265,
-        "typing-test": 1243,
-        "qr-reader": 1285,
-        "social-character-counter": 1226,
-        "timezone-converter": 1305
-      },
-      "words_before": {
-        "seo-audit": 676,
-        "typing-test": 688,
-        "qr-reader": 701,
-        "social-character-counter": 718,
-        "timezone-converter": 727
-      },
-      "serp_titles": {
-        "seo-audit": "SEO Audit: Check Any Page in Seconds",
-        "typing-test": "Typing Speed Test — WPM and Accuracy",
-        "qr-reader": "QR Code Reader: Scan From Image or Camera",
-        "social-character-counter": "Character Counter for X, Instagram and TikTok",
-        "timezone-converter": "Time Zone Converter With DST Support"
-      },
-      "result": "ok",
-      "note": "2 new H2 sections + 3 new FAQs per page in src/app/lib/tool-seo/nightly.ts (append-only merge). Old truncated auto-padded titles replaced (e.g. 'SEO Audit Tool — Audit and analyze any website's' -> 36 chars). Descriptions on 3 pages still served from tool-metadata.ts (already 154-158 chars, in range). tsc clean, build+deploy via wrangler.prod.jsonc, all 5 URLs 200 with new sections + new FAQ text in the served HTML."
-    },
-    {
-      "date": "2026-12-12",
-      "batch": [
-        "json-formatter",
-        "pixel-converter",
-        "seo-content-generator",
-        "text-case",
-        "whatsapp-link"
-      ],
-      "selection": "re-measured all 47 queue pages live, took the 5 thinnest (json-formatter 744, pixel-converter 755, seo-content-generator 756, text-case 757, whatsapp-link 758 words)",
-      "deploy_version": "5e300a92-45bf-439c-a145-2b804776024f",
-      "commit": "753ace2",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 355,
-      "sitemap_bad": 0,
-      "words_before": {
-        "json-formatter": 744,
-        "pixel-converter": 755,
-        "seo-content-generator": 756,
-        "text-case": 757,
-        "whatsapp-link": 758
-      },
-      "live_words": {
-        "json-formatter": 1380,
-        "pixel-converter": 1364,
-        "seo-content-generator": 1315,
-        "text-case": 1326,
-        "whatsapp-link": 1327
-      },
-      "serp_titles": {
-        "json-formatter": "JSON Formatter: Beautify, Validate and Minify",
-        "pixel-converter": "Pixel Converter: px to cm, inches and points",
-        "seo-content-generator": "SEO Content Generator: Draft Keyword-Rich Copy",
-        "text-case": "Text Case Converter: Upper, Lower, Title Case",
-        "whatsapp-link": "WhatsApp Link Generator With Pre-Filled Message"
-      },
-      "result": "ok",
-      "note": "2 new H2 sections + 3 new FAQs per page in tool-seo/nightly.ts (append-only). SERP titles 44-47 chars, descriptions 148-156. Folded in the pending google-adsense-account meta tag in layout.tsx (now live). tsc clean, deploy via wrangler.prod.jsonc (x-edge-cache HIT), audit after deploy: 355/355 200, issues 0."
-    },
-    {
-      "date": "2026-12-13",
-      "batch": [
-        "number-to-words",
-        "silence-remover",
-        "youtube-thumbnail-downloader",
-        "uuid-generator",
-        "percentage-calculator"
-      ],
-      "selection": "re-measured all 43 live en tool pages in queue; took the 5 thinnest (number-to-words 665, silence-remover 666, youtube-thumbnail-downloader 668, uuid-generator 670, percentage-calculator 673 words)",
-      "deploy_version": "d97b29d1-f842-4905-a9bb-d192687ef241",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_bad": 0,
-      "words_before": {
-        "number-to-words": 665,
-        "silence-remover": 666,
-        "youtube-thumbnail-downloader": 668,
-        "uuid-generator": 670,
-        "percentage-calculator": 673
-      },
-      "live_words": {
-        "number-to-words": 1217,
-        "silence-remover": 1206,
-        "youtube-thumbnail-downloader": 1199,
-        "uuid-generator": 1225,
-        "percentage-calculator": 1237
-      },
-      "serp_titles": {
-        "number-to-words": "Write Numbers in Words for Cheques (44)",
-        "silence-remover": "Remove Silence From Audio and Podcasts (48)",
-        "youtube-thumbnail-downloader": "YouTube Thumbnail Downloader: HD and 4K (49)",
-        "uuid-generator": "UUID Generator: Random v4 and v7 IDs (46)",
-        "percentage-calculator": "Percentage Calculator: Three Ways (43)"
-      },
-      "descriptions": "150-158 chars on all five",
-      "result": "ok",
-      "note": "2 new H2 sections (340-370 words) + 3 new FAQs per page appended in src/app/lib/tool-seo/nightly.ts; replaced three auto-padded SERP titles ('Number to Words — tool converts', 'Silence Remover — cut or shorten') and two bare 25-33 char titles. tsc clean, build+deploy via wrangler.prod.jsonc, all 5 URLs 200 with the new sections + FAQ answers in the served HTML.",
-      "sitemap_urls": 355
-    },
-    {
-      "date": "2026-12-14",
-      "batch": [
-        "temperature-converter",
-        "video-silence-remover",
-        "word-to-pdf",
-        "password-generator",
-        "random-number"
-      ],
-      "selection": "re-measured all 37 live en tool pages in queue; took the 5 thinnest (temperature-converter 772, video-silence-remover 774, word-to-pdf 782, password-generator 791, random-number 793 words)",
-      "deploy_version": "2599be60-b767-4e63-8267-dac96fb35dee",
-      "deploy_note": "two deploys: 24d656d4 (content) then 2599be60 (random-number RNG hardening before the second push)",
-      "commit": "8dd3a39",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 355,
-      "sitemap_bad": 0,
-      "words_before": {
-        "temperature-converter": 772,
-        "video-silence-remover": 774,
-        "word-to-pdf": 782,
-        "password-generator": 791,
-        "random-number": 793
-      },
-      "live_words": {
-        "temperature-converter": 1300,
-        "video-silence-remover": 1230,
-        "word-to-pdf": 1228,
-        "password-generator": 1255,
-        "random-number": 1275
-      },
-      "serp_titles": {
-        "temperature-converter": "Temperature Converter: Celsius to Fahrenheit (54 with brand)",
-        "video-silence-remover": "Cut Silent Gaps From Video Without Re-recording (57)",
-        "word-to-pdf": "Word to PDF: Turn a DOCX Into a Clean Text PDF (56)",
-        "password-generator": "Password Generator: Strong Random Passwords (53)",
-        "random-number": "Random Number Generator for Draws and Test Data (57)"
-      },
-      "result": "ok",
-      "note": "2 new H2 sections (+440 to +517 words) + 3 new FAQs per page appended in tool-seo/nightly.ts; all answers visible in served DOM. Two honesty fixes found while reading the code: (1) random-number computed with Math.random() while its own copy claimed crypto.getRandomValues — now a real 53-bit crypto draw with rejection sampling and range guards, tested in node (60k dice draws uniform, wide ±10bn ranges terminate); (2) word-to-pdf descEn claimed 'formatting intact' although the PDF is rebuilt from text (no images/tables) — description corrected. AR random-number got the same RNG fix; its AR/EN pages both 200.",
-      "prewarm": "355/355 ok, bad=0"
-    },
-    {
-      "date": "2026-12-15",
-      "batch": [
-        "unit-converter",
-        "stopwatch",
-        "plagiarism-checker",
-        "image-to-pdf",
-        "text-cleaner"
-      ],
-      "selection": "re-measured all 32 queue pages live; took the 5 thinnest (unit-converter 799, stopwatch 803, plagiarism-checker 809, image-to-pdf 811, text-cleaner 814 words)",
-      "deploy_version": "3ef88589-220d-46f7-b3a1-00ee20a47d1c",
-      "commit": "993d5a7",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 355,
-      "sitemap_bad": 0,
-      "words_before": {
-        "unit-converter": 799,
-        "stopwatch": 803,
-        "plagiarism-checker": 809,
-        "image-to-pdf": 811,
-        "text-cleaner": 814
-      },
-      "live_words": {
-        "unit-converter": 1496,
-        "stopwatch": 1463,
-        "plagiarism-checker": 1464,
-        "image-to-pdf": 1466,
-        "text-cleaner": 1466
-      },
-      "serp_titles": {
-        "unit-converter": "Unit Converter: Length, Weight, Volume, Speed (45)",
-        "stopwatch": "Online Stopwatch With Lap Times and No Install (46)",
-        "plagiarism-checker": "Plagiarism Checker: Score Text Originality (42)",
-        "image-to-pdf": "Image to PDF: Combine JPG and PNG Into One PDF (46)",
-        "text-cleaner": "Text Cleaner: Strip HTML, Spaces and Line Breaks (48)"
-      },
-      "descriptions": "145-152 chars on all five",
-      "prewarm": "355/355 ok, fails=0",
-      "result": "ok",
-      "note": "2 new H2 sections + 3 new FAQs per page appended in tool-seo/nightly.ts (append-only merge). Honesty fixes found while reading each tool's code, not from the copy: (1) stopwatch copy claimed millisecond precision although the display renders hundredths (10 ms) and its lap list stores CUMULATIVE splits, not per-segment times - both now stated with the subtraction rule and a worked example; (2) plagiarism-checker now states plainly that it is an AI reading of the text and does NOT search a corpus, and that only the first 8,000 characters are analysed (verified text.slice(0,8000) in the API route); (3) image-to-pdf documents the A4-portrait letterboxing math, the JPEG-0.95 transparency flattening and the DPI implication; (4) text-cleaner documents that there is no undo, that removing non-ASCII destroys Arabic/curly quotes, and the button order that works; (5) unit-converter documents US vs imperial gallon (3.785 vs 4.546 L), metric tonne vs short/long ton and stone=14 lb, plus the significant-figures rule. All five replaced bare 9-18 char titles. tsc clean, deploy via wrangler.prod.jsonc, all 5 URLs 200 with the new sections + FAQ answers in the served DOM."
-    },
-    {
-      "date": "2026-12-16",
-      "batch": [
-        "tasbeeh-counter",
-        "pdf-to-jpg",
-        "paraphrasing-tool",
-        "invoice-generator",
-        "text-compare"
-      ],
-      "selection": "re-measured all 27 remaining queue pages live; took the 5 thinnest (tasbeeh-counter 713, pdf-to-jpg 729, paraphrasing-tool 732, invoice-generator 735, text-compare 744 words)",
-      "deploy_version": "f2fd3e5a-9751-453e-b3df-fd9b657a0285",
-      "commit": "68933e1",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 355,
-      "sitemap_bad": 0,
-      "words_before": {
-        "tasbeeh-counter": 713,
-        "pdf-to-jpg": 729,
-        "paraphrasing-tool": 732,
-        "invoice-generator": 735,
-        "text-compare": 744
-      },
-      "live_words": {
-        "tasbeeh-counter": 1276,
-        "pdf-to-jpg": 1334,
-        "paraphrasing-tool": 1335,
-        "invoice-generator": 1410,
-        "text-compare": 1318
-      },
-      "serp_titles": {
-        "tasbeeh-counter": "Tasbeeh Counter Online: Digital Dhikr Tally (43)",
-        "pdf-to-jpg": "PDF to JPG: Convert PDF Pages to Images (49 live)",
-        "paraphrasing-tool": "Paraphrasing Tool: Rewrite Text in New Words (44)",
-        "invoice-generator": "Invoice Generator: Printable Invoice With VAT (45)",
-        "text-compare": "Text Compare: Spot Word Differences Instantly (45)"
-      },
-      "descriptions": "147-156 chars on all five",
-      "prewarm": "audit after deploy: 355/355 200, issues 0",
-      "result": "ok",
-      "note": "nightly.ts entries for pdf-to-jpg, paraphrasing-tool, invoice-generator, text-compare (2 H2 + 3 FAQs each, 576-677 words) merged at build. tasbeeh-counter does NOT use the tool-seo registry: its EN page renders CONTENT + FAQS from src/app/lib/tasbeeh.ts and hardcoded title/description in page.tsx, so its new sections/FAQs went into tasbeeh.ts (EN blocks with AR FAQ twins) and the nightly.ts entry for it was removed to avoid dead data; EN title was 65 chars with '| Adwatak' and description 185 chars, both now in budget (43 / 156). Two deploys: 415a0c1e (4 pages) then f2fd3e5a (tasbeeh fix). Honesty notes added from reading each tool: full booked invoice sheet only has company, client, invoice number, date, items, 15% VAT and SAR total (no logo/address/TRN; date is en-US and fixed; nothing persists on reload); paraphrasing input is server-sliced to 5,000 chars and replies capped at 3,000 tokens / 55 s / 15 req per minute; pdf-to-jpg previews only the first 20 pages and later pages cannot be toggled individually; text-compare is a word-level LCS (not Myers) with whitespace-insensitive matching and O(m*n) cost."
-    },
-    {
-      "date": "2026-12-17",
-      "batch": [
-        "loan-calculator",
-        "pregnancy-calculator",
-        "mortgage-calculator",
-        "profit-margin",
-        "vat-calculator"
-      ],
-      "selection": "re-measured the remaining 22 queue pages live; took the 5 thinnest (loan-calculator 878, pregnancy-calculator 924, mortgage-calculator 939, profit-margin 955, vat-calculator 971 words); 14 pages measured above 1150 moved to skipped_deep, 3 left in queue",
-      "deploy_version": "8c23d064-896d-4188-91bc-28a6d7dd27df",
-      "commit": "89c6899",
-      "audit_issues_before": 0,
-      "audit_issues_after": 0,
-      "sitemap_urls": 355,
-      "sitemap_bad": 0,
-      "words_before": {
-        "loan-calculator": 878,
-        "pregnancy-calculator": 924,
-        "mortgage-calculator": 939,
-        "profit-margin": 955,
-        "vat-calculator": 971
-      },
-      "live_words": {
-        "loan-calculator": 1394,
-        "pregnancy-calculator": 1439,
-        "mortgage-calculator": 1488,
-        "profit-margin": 1544,
-        "vat-calculator": 1489
-      },
-      "serp_titles": {
-        "loan-calculator": "Loan Monthly Payment Calculator (41)",
-        "pregnancy-calculator": "Pregnancy Calculator: Due Date and Week (49)",
-        "mortgage-calculator": "Mortgage Calculator With Amortization (47)",
-        "profit-margin": "Profit Margin and Markup Calculator (45)",
-        "vat-calculator": "VAT Calculator: Add or Extract Tax (44)"
-      },
-      "descriptions": "148-156 chars on all five",
-      "prewarm": "audit after deploy: 355/355 200, issues 0",
-      "result": "ok",
-      "note": "nightly.ts entries (2 H2 + 3 FAQs each, 498-573 words) merged at build; AR pages untouched (AR-only registry entries already existed). First deploy (37360c17) left the loan description at 159 chars and generateToolMetadata clipped it at 158 with an ellipsis, so it was shortened to 152 and redeployed as 8c23d064. Honesty notes taken from each tool's code: loan-calculator has no amortization table and does not recalculate until the button is pressed; pregnancy-calculator slider is capped at 21-35 days, updates live, resets to a default LMP of 12 weeks ago on reload; mortgage-calculator returns nothing (no message) when rate is 0 or down >= price, and the schedule rows are annual (last row partial if the term is not whole years); profit-margin ignores the margin box when cost+price are both filled and skips margins >= 100 silently; vat-calculator shows NaN if the amount/rate box is not a number, ignores amount <= 0 or rate < 0 silently. profit-margin's old TOOLS_META description claimed break-even, which the tool does not compute - the new registry description drops that claim.",
-      "queue_after": [
-        "ovulation-calculator",
-        "qibla-camera",
-        "uae-salary-calculator"
-      ],
-      "done_count": 72
-    }
-  ],
-  "known_gsc_issues": {
-    "crawled_not_indexed": 115,
-    "discovered_not_indexed": 151,
-    "page_with_redirect": 36,
-    "not_found_404": 8,
-    "blocked_by_robots": 2,
-    "alternate_canonical": 1,
-    "redirect_error": 3
+   ],
+   "selection": "re-measured the remaining 22 queue pages live; took the 5 thinnest (loan-calculator 878, pregnancy-calculator 924, mortgage-calculator 939, profit-margin 955, vat-calculator 971 words); 14 pages measured above 1150 moved to skipped_deep, 3 left in queue",
+   "deploy_version": "8c23d064-896d-4188-91bc-28a6d7dd27df",
+   "commit": "89c6899",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 355,
+   "sitemap_bad": 0,
+   "words_before": {
+    "loan-calculator": 878,
+    "pregnancy-calculator": 924,
+    "mortgage-calculator": 939,
+    "profit-margin": 955,
+    "vat-calculator": 971
+   },
+   "live_words": {
+    "loan-calculator": 1394,
+    "pregnancy-calculator": 1439,
+    "mortgage-calculator": 1488,
+    "profit-margin": 1544,
+    "vat-calculator": 1489
+   },
+   "serp_titles": {
+    "loan-calculator": "Loan Monthly Payment Calculator (41)",
+    "pregnancy-calculator": "Pregnancy Calculator: Due Date and Week (49)",
+    "mortgage-calculator": "Mortgage Calculator With Amortization (47)",
+    "profit-margin": "Profit Margin and Markup Calculator (45)",
+    "vat-calculator": "VAT Calculator: Add or Extract Tax (44)"
+   },
+   "descriptions": "148-156 chars on all five",
+   "prewarm": "audit after deploy: 355/355 200, issues 0",
+   "result": "ok",
+   "note": "nightly.ts entries (2 H2 + 3 FAQs each, 498-573 words) merged at build; AR pages untouched (AR-only registry entries already existed). First deploy (37360c17) left the loan description at 159 chars and generateToolMetadata clipped it at 158 with an ellipsis, so it was shortened to 152 and redeployed as 8c23d064. Honesty notes taken from each tool's code: loan-calculator has no amortization table and does not recalculate until the button is pressed; pregnancy-calculator slider is capped at 21-35 days, updates live, resets to a default LMP of 12 weeks ago on reload; mortgage-calculator returns nothing (no message) when rate is 0 or down >= price, and the schedule rows are annual (last row partial if the term is not whole years); profit-margin ignores the margin box when cost+price are both filled and skips margins >= 100 silently; vat-calculator shows NaN if the amount/rate box is not a number, ignores amount <= 0 or rate < 0 silently. profit-margin's old TOOLS_META description claimed break-even, which the tool does not compute - the new registry description drops that claim.",
+   "queue_after": [
+    "ovulation-calculator",
+    "qibla-camera",
+    "uae-salary-calculator"
+   ],
+   "done_count": 72
   },
-  "retired": [
-    "emi-calculator"
-  ],
-  "skipped_deep": {
-    "gold-and-currency-prices": {
-      "words": 1319,
-      "date": "2026-12-08",
-      "reason": "re-measured above 1200 words; padding would be filler"
-    },
-    "hijri-converter": {
-      "words": 2116,
-      "date": "2026-12-08",
-      "reason": "re-measured above 1200 words; padding would be filler"
-    },
-    "ideal-weight": {
-      "words": 2064,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "image-to-text": {
-      "words": 1824,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "inheritance-calculator": {
-      "words": 2190,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "image-compressor": {
-      "words": 1449,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "name-generator": {
-      "words": 1153,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "prayer-times": {
-      "words": 1268,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "word-counter": {
-      "words": 1567,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "qr-generator": {
-      "words": 1648,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "saudi-salary-calculator": {
-      "words": 1791,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "today-matches": {
-      "words": 1791,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "qibla-direction": {
-      "words": 1805,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "whatsapp-audio-stickers": {
-      "words": 1848,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "salary-calculator": {
-      "words": 1868,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    },
-    "zakat-calculator": {
-      "words": 2059,
-      "date": "2026-12-17",
-      "reason": "re-measured above 1150 words; padding would be filler"
-    }
+  {
+   "date": "2026-12-18",
+   "batch": [
+    "ovulation-calculator",
+    "uae-salary-calculator",
+    "qibla-camera"
+   ],
+   "selection": "queue held 3 pages; all three taken (live words before: qibla-camera 1094, ovulation-calculator 1022, uae-salary-calculator 964)",
+   "deploy_version": "306a148b-d6e8-41bd-bc45-e9aa968d3ac6",
+   "commit": "2fb0591",
+   "audit_issues_before": 0,
+   "audit_issues_after": 0,
+   "sitemap_urls": 318,
+   "sitemap_bad": 0,
+   "words_before": {
+    "ovulation-calculator": 1022,
+    "uae-salary-calculator": 964,
+    "qibla-camera": 1094
+   },
+   "live_words": {
+    "ovulation-calculator": 1643,
+    "uae-salary-calculator": 1547,
+    "qibla-camera": 1718
+   },
+   "serp_titles": {
+    "ovulation-calculator": "Ovulation Calculator and Fertile Window (49 incl. brand)",
+    "uae-salary-calculator": "UAE Salary Calculator: Net Pay in AED (47 incl. brand)",
+    "qibla-camera": "Qibla Direction by Camera Online (42 incl. brand; was 87)"
+   },
+   "descriptions": "157 / 155 / 148 chars (qibla was 191)",
+   "prewarm": "post-deploy: 3 pages 200, x-edge-cache HIT, new phrases present in live HTML",
+   "result": "ok",
+   "note": "ovulation + uae-salary entries added to tool-seo/nightly.ts (2 H2 + 3 FAQs each, 605/569 words; they had no registry content before, only generic FAQ). qibla-camera does not use SEOContent/FAQSection, so the 2 new H2 sections went into components/QiblaCameraContent.tsx (both ar+en, 624 EN words) and 3 FAQs into lib/qibla-content.ts QIBLA_FAQS (feeds both the visible details list and the FAQPage schema); its hardcoded EN page.tsx title/description were shortened from 87/191 to 42/148. Honesty notes from code: ovulation dates ovulation as LMP + (cycle-14), fertile window = 5 days before + ovulation day, slider 21-45, one cycle ahead only, phase shows 'Period' once the predicted next date passes; uae-salary pension is 5% of basic only (not gross), UI fee flat AED 5 under 16,000 gross / AED 10 at or above, non-Emirati has no pension line, no gratuity, no result when basic is empty. AR pages untouched directly but QiblaCameraContent is shared so AR qibla-camera gained the same two sections + 3 FAQs.",
+   "queue_after": 0
   }
+ ],
+ "known_gsc_issues": {
+  "crawled_not_indexed": 115,
+  "discovered_not_indexed": 151,
+  "page_with_redirect": 36,
+  "not_found_404": 8,
+  "blocked_by_robots": 2,
+  "alternate_canonical": 1,
+  "redirect_error": 3
+ },
+ "retired": [
+  "emi-calculator"
+ ],
+ "skipped_deep": {
+  "gold-and-currency-prices": {
+   "words": 1319,
+   "date": "2026-12-08",
+   "reason": "re-measured above 1200 words; padding would be filler"
+  },
+  "hijri-converter": {
+   "words": 2116,
+   "date": "2026-12-08",
+   "reason": "re-measured above 1200 words; padding would be filler"
+  },
+  "ideal-weight": {
+   "words": 2064,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "image-to-text": {
+   "words": 1824,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "inheritance-calculator": {
+   "words": 2190,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "image-compressor": {
+   "words": 1449,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "name-generator": {
+   "words": 1153,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "prayer-times": {
+   "words": 1268,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "word-counter": {
+   "words": 1567,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "qr-generator": {
+   "words": 1648,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "saudi-salary-calculator": {
+   "words": 1791,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "today-matches": {
+   "words": 1791,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "qibla-direction": {
+   "words": 1805,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "whatsapp-audio-stickers": {
+   "words": 1848,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "salary-calculator": {
+   "words": 1868,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  },
+  "zakat-calculator": {
+   "words": 2059,
+   "date": "2026-12-17",
+   "reason": "re-measured above 1150 words; padding would be filler"
+  }
+ }
 }
