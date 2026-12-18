@@ -187,6 +187,52 @@ export default function QiblaCameraContent({ locale }: { locale: string }) {
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-7">
         <h2 className="text-xl font-bold text-gray-900 md:text-2xl">
+          {isArabic
+            ? "ماذا تفعل إذا جاء السهم بعيدًا عن المحراب ببضع درجات؟"
+            : "What to do when the arrow is a few degrees off the mihrab"}
+        </h2>
+        <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
+          {isArabic
+            ? "الزاوية التي تحسبها الأداة هي اتجاه الدائرة العظمى من إحداثياتك إلى الكعبة، وهي دقيقة لأجزاء من الدرجة. أما السهم على الشاشة فدقته بقدر دقة بوصلة الهاتف، وهي قراءة مغناطيسية تتأثر بالحديد والخرسانة وهياكل السيارات والمغانط القريبة. لو قارنت الأداة بمحراب مسجد ولاحظت فرقًا بدرجات قليلة فاتهم المستشعر وما حولك قبل أن تشك في الحساب."
+            : "The bearing this tool computes is the great-circle direction from your coordinates to the Kaaba, and it is accurate to a fraction of a degree. The arrow on screen is only as good as the phone's compass, which is a magnetometer reading that steel, concrete, car bodies and nearby magnets bend. If you check the app against the mihrab of a mosque and see a few degrees' difference, suspect the sensor and the surroundings before the calculation."}
+        </p>
+        <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
+          {isArabic
+            ? "قف بعيدًا عن الأعمدة المعدنية والمصاعد والجدران الكثيفة الحديد ومكبرات الصوت، واحمل الهاتف مستويًا لا مائلًا، وحركه على شكل 8 لثوانٍ لإجبار النظام على إعادة المعايرة. مؤشر الجودة تحت البوصلة يقول لك ما يرصده المستشعر: «جيد» أو «ممتاز» يستحق الثقة، و«تقريبي» يعني قراءة متذبذبة تُعامل كاتجاه عام فقط."
+            : "Stand away from metal columns, lifts, rebar-heavy walls and speaker magnets, hold the phone flat rather than tilted, and move it in a figure-eight for a few seconds to force a recalibration. The quality badge under the compass tells you what the sensor is reporting: Good or Excellent is worth trusting, while Approximate means the reading is still moving and should be treated as a rough bearing only."}
+        </p>
+        <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
+          {isArabic
+            ? "لو ظل المستشعر ضعيفًا فارجع إلى الرقم: الصفحة تعرض الزاوية بالدرجات من الشمال الحقيقي، والبوصلة العادية الموجهة إلى هذه الزاوية لا تعتمد على الهاتف إطلاقًا. وفي نصف الكرة الشمالي تعمل أيضًا طريقة الشمس: لحظة مرورها فوق خط زوال الكعبة تكون على جهة القبلة تمامًا."
+            : "When the sensor stays poor, fall back to the number: the page shows the bearing in degrees from true north, and a physical compass aimed at that bearing does not depend on the phone at all. In the northern hemisphere the sun method works too — at the moment the sun crosses the meridian of the Kaaba it sits exactly on the Qibla line."}
+        </p>
+      </section>
+
+      <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-7">
+        <h2 className="text-xl font-bold text-gray-900 md:text-2xl">
+          {isArabic
+            ? "استخدام القبلة بالكاميرا على اللابتوب أو بدون إنترنت"
+            : "Using the camera Qibla on a laptop, or without a signal"}
+        </h2>
+        <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
+          {isArabic
+            ? "اللابتوب ومعظم الحاسبات المكتبية لا تحتوي بوصلة ولا مستشعر اتجاه صالحًا لتدوير السهم، لذلك لا يعمل وضع الكاميرا عليها. لكن الصفحة تظل تعرض الزاوية المحسوبة وتتيح اختيار مدينة أو إدخال إحداثيات يدويًا، وهذا الرقم هو ما تستخدمه مع بوصلة عادية أو تفتح به الأداة على هاتفك. أما التابلت المزود بمستشعر فيعمل مثل الهاتف."
+            : "A laptop and most desktops have neither a magnetometer nor a usable orientation sensor, so the camera mode has nothing to rotate the arrow with. On those devices the page still shows the calculated bearing and lets you pick a city or enter coordinates by hand; that number is what you would use with a normal compass, or open the tool with on your phone. A tablet with a compass sensor behaves like a phone."}
+        </p>
+        <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
+          {isArabic
+            ? "الحساب نفسه لا يحتاج شبكة بعد فتح الصفحة: الزاوية تأتي من خط العرض والطول لديك ومن إحداثيات الكعبة الثابتة، وصورة الكاميرا تُرسم محليًا. الموقع يُستخدم فقط للحصول على الإحداثيات، ولهذا تطلب الصفحة الإذن قبل أن تشير إلى أي جهة، بينما تستمر البوصلة في تدوير السهم متى عُرفت الإحداثيات."
+            : "Nothing in the calculation needs a network once the page is open: the bearing comes from your latitude and longitude and the fixed coordinates of the Kaaba, and the camera frame is drawn locally. Location is used only for the coordinates themselves, which is why the page asks for permission before it can point anywhere, while the compass will still turn the arrow once a location is known."}
+        </p>
+        <p className="mt-3 text-sm leading-8 text-gray-600 md:text-base">
+          {isArabic
+            ? "إذا رفض المتصفح إذن مستشعر الحركة — وعلى آيفون يُمنح لكل موقع على حدة — فالصفحة تقول ذلك بدل أن تعرض سهمًا متجمدًا. اسمح بالحركة والكاميرا من إعدادات الموقع ثم أعد التحميل؛ ووضع توفير الطاقة أو النافذة المصغرة قد يوقف تحديث المستشعر حتى تعود إلى التبويب."
+            : "If the browser refuses the motion-sensor permission — on iPhone it has to be granted per site — the page says so instead of showing a stuck arrow. Allow motion and camera access in the site settings and reload; battery-saver mode or a minimised window can also pause the sensor updates until you return to the tab."}
+        </p>
+      </section>
+
+      <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-7">
+        <h2 className="text-xl font-bold text-gray-900 md:text-2xl">
           {isArabic ? "الأسئلة الشائعة حول القبلة بالكاميرا" : "Camera Qibla FAQs"}
         </h2>
         <div className="mt-3">

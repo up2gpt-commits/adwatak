@@ -4,9 +4,9 @@ import StructuredData from "@/app/components/StructuredData";
 import Client from "./Client";
 
 const TITLE =
-  "Qibla Direction by Camera Online — Find Qibla from Your Location, No Download | Adwatak";
+  "Qibla Direction by Camera Online — Adwatak";
 const DESCRIPTION =
-  "Find the Qibla direction with your camera (AR) directly from your location online, with no app download. High accuracy via GPS with a compass quality indicator, for iPhone and Android — free.";
+  "Find the Qibla direction with your phone camera: the AR arrow points to the Kaaba from your location, no app download, with a compass quality check.";
 const URL = "https://adwatak.cloud/en/tools/qibla-camera";
 const IMAGE = "https://adwatak.cloud/en/og/qibla-camera";
 

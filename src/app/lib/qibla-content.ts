@@ -306,6 +306,31 @@ export const QIBLA_FAQS: QiblaFaq[] = [
     aEn:
       "No. The tool never captures or uploads images from your camera. The camera is only a live background on your device, and the location is stored locally in your browser to speed up future use; you can clear it at any time.",
   },
+  {
+    qAr: "لماذا يختلف السهم عن محراب مسجدي ببضع درجات؟",
+    qEn: "Why does the arrow differ from my mosque's mihrab by a few degrees?",
+    aAr:
+      "الزاوية نفسها محسوبة بمعادلة الدائرة العظمى فهي دقيقة لأجزاء من الدرجة، لكن السهم يتبع مغناطيسية هاتفك، والحديد والخرسانة والمصاعد والمغانط تحرّفه عدة درجات. أعد المعايرة بحركة الرقم 8 بعيداً عن المعدن، وراقب مؤشر الجودة، وإن بقي المستشعر ضعيفاً فاستخدم الرقم بالدرجات مع بوصلة عادية.",
+    aEn:
+      "The bearing itself is computed with the great-circle formula and is accurate to a fraction of a degree, but the arrow follows your phone's magnetometer, which steel, concrete, lifts and magnets can deflect by several degrees. Recalibrate with a figure-eight away from metal, check the quality badge, and if the sensor stays poor use the degree number with a physical compass.",
+  },
+  {
+    qAr: "هل تعمل أداة القبلة بالكاميرا على اللابتوب؟",
+    qEn: "Can I use the camera Qibla tool on a laptop?",
+    aAr:
+      "وضع الكاميرا يحتاج إلى مستشعر اتجاه، وهو غير موجود في اللابتوب والحاسوب المكتبي، فلا يدور السهم عليهما. لكن الصفحة تظل تعرض الزاوية المحسوبة وتتيح اختيار مدينة أو إدخال إحداثيات يدوياً، لتستخدم الرقم مع بوصلة عادية أو تفتح الأداة على هاتفك.",
+    aEn:
+      "The camera mode needs an orientation sensor, which laptops and desktops do not have, so the arrow will not turn there. The page still shows the computed bearing and lets you pick a city or enter coordinates by hand; use that number with a physical compass or open the tool on your phone.",
+  },
+  {
+    qAr: "هل تحتاج الأداة إلى إنترنت؟",
+    qEn: "Does the camera Qibla tool need an internet connection?",
+    aAr:
+      "الإنترنت مطلوب فقط لتحميل الصفحة أول مرة. الزاوية تُحسب من إحداثياتك ومن إحداثيات الكعبة الثابتة، وصورة الكاميرا تُرسم داخل المتصفح، فلا تُرفع أي بيانات وتستمر الأداة في الإشارة بعد فتحها. إذن الموقع هو ما يوفّر الإحداثيات فقط.",
+    aEn:
+      "Only to load the page. The bearing is computed from your coordinates and the Kaaba's fixed coordinates, and the camera frame is drawn in the browser, so nothing is uploaded and the arrow keeps working once the page is open. Location permission is only what supplies the coordinates.",
+  },
+
 ];
 
 export const HOW_TO_STEPS = {
