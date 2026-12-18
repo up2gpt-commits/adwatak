@@ -2523,7 +2523,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
   <li>❌ <strong>الخطأ السابع:</strong> عدم متابعة سعر الصرف — تابع الأسعار لمدة أسبوع قبل التحويل عشان تعرف الاتجاه العام</li>
 </ul>
 
-<p>💡 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/emi-calculator-guide-2026">حاسبة القروض والأقساط</a> | <a href="https://adwatak.cloud/ar/blog/salary-calculator-guide-2026">حاسبة الرواتب والخصومات</a> | <a href="/tools/compound-interest">الفائدة البسيطة والمركبة</a></p>
+<p>💡 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/emi-calculator-guide-2026">حاسبة القروض والأقساط</a> | <a href="https://adwatak.cloud/tools/salary-calculator">حاسبة الرواتب والخصومات</a> | <a href="/tools/compound-interest">الفائدة البسيطة والمركبة</a></p>
 
 <h2>أسئلة شائعة عن تحويل العملات (FAQ)</h2>
 
@@ -2573,7 +2573,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
   <li>📝 <strong>احتفظ بالإيصالات:</strong> دايماً احتفظ بوثيقة تثبت سعر الصرف والمبلغ</li>
 </ul>
 <p>💡 <strong>ابدأ الآن:</strong> <a href="https://adwatak.cloud/ar/tools/currency-converter">حوّل عملاتك على أدواتك</a> — مجاني وسريع ودقيق!</p>
-<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/emi-calculator-guide-2026">حاسبة القروض والأقساط</a> | <a href="https://adwatak.cloud/ar/blog/salary-calculator-guide-2026">حاسبة الرواتب</a> | <a href="https://adwatak.cloud/ar/blog/best-free-arabic-tools-2026">أفضل الأدوات العربية المجانية</a></p>
+<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/emi-calculator-guide-2026">حاسبة القروض والأقساط</a> | <a href="https://adwatak.cloud/tools/salary-calculator">حاسبة الرواتب</a> | <a href="https://adwatak.cloud/ar/blog/best-free-arabic-tools-2026">أفضل الأدوات العربية المجانية</a></p>
 `,
     date: "2026-06-06",
     category: "محولات",
@@ -2807,7 +2807,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
   <li>📌 <strong>الحساب:</strong> عدد أفراد العائلة × قيمة الصاع</li>
 </ul>
 <p>💡 <strong>ابدأ الآن:</strong> <a href="https://adwatak.cloud/tools/zakat-calculator">احسب زكاة الفطر لعائلتك على أدواتك</a> — مجاني وسريع ودقيق!</p>
-<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/how-to-calculate-zakat">دليل حساب زكاة المال</a> | <a href="https://adwatak.cloud/ar/blog/zakat-gold-jewelry-guide-2026">زكاة الذهب والمجوهرات</a> | <a href="https://adwatak.cloud/ar/blog/prayer-times-guide-2026">مواقيت الصلاة — دليل شامل</a></p>
+<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/how-to-calculate-zakat">دليل حساب زكاة المال</a> | <a href="https://adwatak.cloud/ar/blog/zakat-gold-jewelry-guide-2026">زكاة الذهب والمجوهرات</a> | <a href="https://adwatak.cloud/tools/prayer-times">مواقيت الصلاة — دليل شامل</a></p>
 `,
     date: "2026-06-06",
     category: "إسلامي",
@@ -2964,7 +2964,7 @@ p>أكبر التزام مالي في حياتك! القسط العقاري لا
 <h2>خلاصة: تحويل الحرارة سهل لما تفهم المعادلة!</h2>
 <p>تحويل درجات الحرارة مش معقد — هو معادلة رياضية بسيطة. المهم تفهم الفرق بين المقياس الثلاثة (مئوية، فهرنهايت، كلفن) وتعرف امتى تستخدم كل واحد. في الحياة اليومية، هتحتاج التحويل بين مئوية وفهرنهايت أكتر حاجة (سفر، طبخ، طقس). وفي الدراسة والعلوم، الكلفن هو الأساس.</p>
 <p>💡 <strong>ابدأ الآن:</strong> <a href="https://adwatak.cloud/ar/tools/temperature-converter">جرّب حاسبة تحويل الحرارة على أدواتك</a> — مجانية، سريعة، وبالعربي!</p>
-<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/currency-converter-guide-2026">دليل تحويل العملات</a> | <a href="/tools/bmi-calculator">حاسبة مؤشر كتلة الجسم</a> | <a href="https://adwatak.cloud/ar/blog/calorie-calculator-guide-2026">حاسبة السعرات الحرارية</a> | <a href="https://adwatak.cloud/ar/blog/best-free-arabic-tools-2026">أفضل الأدوات العربية المجانية</a></p>
+<p>📖 <strong>مقالات ذات صلة:</strong> <a href="https://adwatak.cloud/ar/blog/currency-converter-guide-2026">دليل تحويل العملات</a> | <a href="/tools/bmi-calculator">حاسبة مؤشر كتلة الجسم</a> | <a href="https://adwatak.cloud/tools/calorie-calculator">حاسبة السعرات الحرارية</a> | <a href="https://adwatak.cloud/ar/blog/best-free-arabic-tools-2026">أفضل الأدوات العربية المجانية</a></p>
 `,
     date: "2026-06-06",
     category: "محولات",

@@ -1091,7 +1091,7 @@ const idBlogPosts: BlogPost[] = [
       <p>Ya. Pendapatan sewa jangka pendek (Airbnb, apartemen berperabot, sewa liburan) diperlakukan sama seperti pendapatan sewa jangka panjang untuk tujuan zakat. Pendapatan bersih — setelah dikurangi biaya platform, biaya kebersihan, biaya perabotan, dan biaya langsung lainnya — dikenakan zakat ketika mencapai nisab dan menyelesaikan haul. Properti itu sendiri tetap dikecualikan jika dimiliki untuk tujuan sewa.</p>
 
       <h3>Bagaimana Zakat atas Properti Berbeda dengan Aturan Waris Islam?</h3>
-      <p>Zakat dan waris adalah kewajiban Islam yang sangat berbeda. <strong>Zakat</strong> adalah pajak kekayaan tahunan sebesar 2,5% atas kekayaan surplus, dibayarkan selama hidup Anda. <strong>Waris (Faraid)</strong> adalah pembagian harta Anda setelah kematian, dengan bagian tetap untuk ahli waris yang ditentukan dalam Al-Qur'an. Properti yang Anda miliki dikenakan zakat selama hidup Anda (atas pendapatan atau nilai, tergantung niat) dan dibagikan sesuai aturan waris setelah kematian Anda. <a href="/en/blog/islamic-inheritance-distribution-guide">Baca panduan waris lengkap kami</a> untuk memahami bagaimana properti dibagi di antara ahli waris.</p>`,
+      <p>Zakat dan waris adalah kewajiban Islam yang sangat berbeda. <strong>Zakat</strong> adalah pajak kekayaan tahunan sebesar 2,5% atas kekayaan surplus, dibayarkan selama hidup Anda. <strong>Waris (Faraid)</strong> adalah pembagian harta Anda setelah kematian, dengan bagian tetap untuk ahli waris yang ditentukan dalam Al-Qur'an. Properti yang Anda miliki dikenakan zakat selama hidup Anda (atas pendapatan atau nilai, tergantung niat) dan dibagikan sesuai aturan waris setelah kematian Anda. <a href="/en/tools/inheritance-calculator">Baca panduan waris lengkap kami</a> untuk memahami bagaimana properti dibagi di antara ahli waris.</p>`,
   },
   {
     slug: "zakat-on-stocks-investment-portfolios-2026",
@@ -2786,7 +2786,7 @@ Adwatak Cloud memenuhi semua kriteria. Cepat, gratis, dan dibangun untuk alur ke
         <li>✅ Bayar Zakat dalam kripto atau fiat kepada penerima yang berhak</li>
         <li>✅ Simpan catatan untuk tahun berikutnya</li>
       </ul>
-      <p>Untuk gambaran lengkap tentang aturan dan perhitungan Zakat, baca <a href="/en/blog/how-to-calculate-zakat">Panduan Lengkap Menghitung Zakat</a> kami. Untuk menghitung Zakat atas kepemilikan emas Anda, lihat <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">Cara Menghitung Zakat atas Emas pada 2026</a>. Untuk pembagian warisan, kunjungi <a href="/en/blog/islamic-inheritance-distribution-guide">Panduan Pembagian Warisan Islam</a> kami.</p>
+      <p>Untuk gambaran lengkap tentang aturan dan perhitungan Zakat, baca <a href="/en/blog/how-to-calculate-zakat">Panduan Lengkap Menghitung Zakat</a> kami. Untuk menghitung Zakat atas kepemilikan emas Anda, lihat <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">Cara Menghitung Zakat atas Emas pada 2026</a>. Untuk pembagian warisan, kunjungi <a href="/en/tools/inheritance-calculator">Panduan Pembagian Warisan Islam</a> kami.</p>
 
       <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
 

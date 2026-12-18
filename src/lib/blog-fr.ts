@@ -214,7 +214,7 @@ const frBlogPosts: BlogPost[] = [
       <p>Oui. Les revenus de location courte durée (Airbnb, appartements meublés, locations de vacances) sont traités de la même manière que les revenus de location longue durée pour la Zakat. Le revenu net — après déduction des frais de plateforme, des frais de nettoyage, des dépenses d’ameublement et autres coûts directs — est soumis à la Zakat lorsqu’il atteint le Nisab et accomplit un Hawl. Le bien lui-même reste exonéré s’il est détenu à des fins locatives.</p>
 
       <h3>En quoi la Zakat sur l’immobilier diffère-t-elle des règles successorales islamiques ?</h3>
-      <p>La Zakat et l’héritage sont des obligations islamiques totalement différentes. <strong>La Zakat</strong> est un impôt annuel de 2,5 % sur la richesse excédentaire, payé de votre vivant. <strong>L’héritage (Faraid)</strong> est la répartition de votre succession après la mort, avec des parts fixes pour les héritiers spécifiées dans le Coran. Les biens immobiliers que vous possédez sont soumis à la Zakat de votre vivant (sur le revenu ou la valeur, selon l’intention) et sont répartis selon les règles successorales après votre décès. <a href="/en/blog/islamic-inheritance-distribution-guide">Lisez notre guide complet sur l’héritage</a> pour comprendre comment les biens sont répartis entre les héritiers.</p>
+      <p>La Zakat et l’héritage sont des obligations islamiques totalement différentes. <strong>La Zakat</strong> est un impôt annuel de 2,5 % sur la richesse excédentaire, payé de votre vivant. <strong>L’héritage (Faraid)</strong> est la répartition de votre succession après la mort, avec des parts fixes pour les héritiers spécifiées dans le Coran. Les biens immobiliers que vous possédez sont soumis à la Zakat de votre vivant (sur le revenu ou la valeur, selon l’intention) et sont répartis selon les règles successorales après votre décès. <a href="/en/tools/inheritance-calculator">Lisez notre guide complet sur l’héritage</a> pour comprendre comment les biens sont répartis entre les héritiers.</p>
     `,
   },
   {
@@ -813,7 +813,7 @@ const frBlogPosts: BlogPost[] = [
         <li>✅ Payez la Zakat en crypto ou en monnaie fiduciaire aux bénéficiaires éligibles</li>
         <li>✅ Conservez les registres pour l'année suivante</li>
       </ul>
-      <p>Pour un aperçu complet des règles et des calculs de la Zakat, lisez notre <a href="/en/blog/how-to-calculate-zakat">Guide complet pour calculer la Zakat</a>. Pour calculer la Zakat sur vos avoirs en or, consultez <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">Comment calculer la Zakat sur l'or en 2026</a>. Pour la répartition de l'héritage, visitez notre <a href="/en/blog/islamic-inheritance-distribution-guide">Guide de répartition de l'héritage islamique</a>.</p>
+      <p>Pour un aperçu complet des règles et des calculs de la Zakat, lisez notre <a href="/en/blog/how-to-calculate-zakat">Guide complet pour calculer la Zakat</a>. Pour calculer la Zakat sur vos avoirs en or, consultez <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">Comment calculer la Zakat sur l'or en 2026</a>. Pour la répartition de l'héritage, visitez notre <a href="/en/tools/inheritance-calculator">Guide de répartition de l'héritage islamique</a>.</p>
 
       <h2>Foire aux questions (FAQ)</h2>
 

@@ -18,6 +18,17 @@ export const REDIRECTED_AR_BLOG: Record<string, string> = {
   "vat-calculator-guide-2026": "/tools/vat-calculator",
   "vat-calculator-saudi-guide-2026": "/tools/vat-calculator",
   "zakat-money-calculator-2026": "/tools/zakat-calculator",
+  "compress-pdf-online-free-guide-2026": "pdf-compressor",
+  "pdf-to-word-converter-free-guide-2026": "pdf-to-word",
+  "best-free-online-image-compressor-2026": "image-compressor",
+  "remove-image-background-online-free-guide": "background-remover",
+  "ats-resume-checker-guide-2026": "ats-resume-checker",
+  "uae-salary-calculator-guide-2026": "uae-salary-calculator",
+  "pregnancy-due-date-calculator-guide-2026": "pregnancy-calculator",
+  "umrah-cost-guide-2026": "umrah-calculator",
+  "calorie-calculator-guide-2026": "calorie-calculator",
+  "prayer-times-guide-2026": "prayer-times",
+  "salary-calculator-guide-2026": "salary-calculator",
 };
 
 export const REDIRECTED_EN_BLOG: Record<string, string> = {
@@ -27,6 +38,18 @@ export const REDIRECTED_EN_BLOG: Record<string, string> = {
   "simple-vs-compound-interest": "/en/tools/compound-interest",
   "umrah-cost-guide-2026": "/en/tools/umrah-calculator",
   "vat-calculator-guide-2026": "/en/tools/vat-calculator",
+  "ats-resume-checker-guide-2026": "ats-resume-checker",
+  "uae-salary-calculator-guide-2026": "uae-salary-calculator",
+  "youtube-thumbnail-downloader-guide": "youtube-thumbnail-downloader",
+  "pdf-to-jpg-guide-2026": "pdf-to-jpg",
+  "word-to-pdf-guide-2026": "word-to-pdf",
+  "calorie-calculator-guide-2026": "calorie-calculator",
+  "gold-calculator-price-guide-2026": "gold-calculator",
+  "image-to-pdf-guide": "image-to-pdf",
+  "emi-calculator-guide-2026": "installment-calculator",
+  "best-free-online-image-compressor-2026": "image-compressor",
+  "how-to-create-strong-passwords-guide-2026": "password-generator",
+  "islamic-inheritance-distribution-guide": "inheritance-calculator",
 };
 
 export const GONE_AR_BLOG_SLUGS = new Set<string>([

@@ -606,7 +606,7 @@ md5sum /path/to/file       # Linux</code></pre>
       <p>Yes. Short-term rental income (Airbnb, furnished apartments, vacation rentals) is treated the same as long-term rental income for Zakat purposes. The net income — after deducting platform fees, cleaning costs, furnishing expenses, and other direct costs — is subject to Zakat when it meets Nisab and completes a Hawl. The property itself remains exempt if held for rental purposes.</p>
 
       <h3>How Is Zakat on Real Estate Different from Islamic Inheritance Rules?</h3>
-      <p>Zakat and inheritance are completely different Islamic obligations. <strong>Zakat</strong> is an annual wealth tax of 2.5% on surplus wealth, paid during your lifetime. <strong>Inheritance (Faraid)</strong> is the distribution of your estate after death, with fixed shares for heirs specified in the Quran. Real estate you own is subject to Zakat during your life (on income or value, depending on intention) and is distributed according to inheritance rules after your death. <a href="/en/blog/islamic-inheritance-distribution-guide">Read our complete inheritance guide</a> to understand how property is divided among heirs.</p>
+      <p>Zakat and inheritance are completely different Islamic obligations. <strong>Zakat</strong> is an annual wealth tax of 2.5% on surplus wealth, paid during your lifetime. <strong>Inheritance (Faraid)</strong> is the distribution of your estate after death, with fixed shares for heirs specified in the Quran. Real estate you own is subject to Zakat during your life (on income or value, depending on intention) and is distributed according to inheritance rules after your death. <a href="/en/tools/inheritance-calculator">Read our complete inheritance guide</a> to understand how property is divided among heirs.</p>
     `,
   },
   {
@@ -1217,7 +1217,7 @@ md5sum /path/to/file       # Linux</code></pre>
         <li>✅ Pay Zakat in crypto or fiat to eligible recipients</li>
         <li>✅ Keep records for next year</li>
       </ul>
-      <p>For a complete overview of Zakat rules and calculations, read our <a href="/en/tools/zakat-calculator">Complete Guide to Calculating Zakat</a>. To calculate Zakat on your gold holdings, see <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">How to Calculate Zakat on Gold in 2026</a>. For inheritance distribution, visit our <a href="/en/blog/islamic-inheritance-distribution-guide">Islamic Inheritance Distribution Guide</a>.</p>
+      <p>For a complete overview of Zakat rules and calculations, read our <a href="/en/tools/zakat-calculator">Complete Guide to Calculating Zakat</a>. To calculate Zakat on your gold holdings, see <a href="/en/blog/calculate-zakat-on-gold-2026-complete-guide">How to Calculate Zakat on Gold in 2026</a>. For inheritance distribution, visit our <a href="/en/tools/inheritance-calculator">Islamic Inheritance Distribution Guide</a>.</p>
 
       <h2>Frequently Asked Questions (FAQ)</h2>
 
@@ -4166,7 +4166,7 @@ table, th, td { border: 1px solid #ddd; }
   <li>❌ <strong>Mistake 7:</strong> Not tracking the exchange rate — monitor rates for a week before converting to understand the trend.</li>
 </ul>
 
-<p>💡 <strong>Related Articles:</strong> <a href="https://adwatak.cloud/en/blog/emi-calculator-guide-2026">Loan and EMI Calculator</a> | <a href="https://adwatak.cloud/en/blog/salary-calculator-guide-2026">Salary and Deductions Calculator</a> | <a href="/en/tools/compound-interest">Simple vs. Compound Interest</a></p>
+<p>💡 <strong>Related Articles:</strong> <a href="https://adwatak.cloud/en/tools/installment-calculator">Loan and EMI Calculator</a> | <a href="https://adwatak.cloud/en/blog/salary-calculator-guide-2026">Salary and Deductions Calculator</a> | <a href="/en/tools/compound-interest">Simple vs. Compound Interest</a></p>
 
 <h2>Frequently Asked Questions About Currency Conversion (FAQ)</h2>
 
@@ -4792,7 +4792,7 @@ table, th, td { border: 1px solid #ddd; }
 <li><strong>Calculation:</strong> number of family members × the value of one sa'.</li>
 </ul>
 <p>Use the <a href="/en/tools/zakat-calculator">Zakat Calculator</a> to calculate Zakat al-Fitr for your family — free, fast and accurate.</p>
-<p><strong>Related articles:</strong> <a href="/en/tools/zakat-calculator">Guide to calculating Zakat al-Mal</a> | <a href="/en/blog/zakat-gold-jewelry-guide-2026">Zakat on gold and jewellery</a> | <a href="/en/blog/prayer-times-guide-2026">Prayer times — complete guide</a></p>`,
+<p><strong>Related articles:</strong> <a href="/en/tools/zakat-calculator">Guide to calculating Zakat al-Mal</a> | <a href="/en/blog/zakat-gold-jewelry-guide-2026">Zakat on gold and jewellery</a> | <a href="/en/tools/prayer-times">Prayer times — complete guide</a></p>`,
   },
   {
     slug: "zakat-money-calculator-2026",

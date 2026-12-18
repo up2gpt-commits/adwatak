@@ -18,11 +18,11 @@ const nextConfig: NextConfig = {
       // so send each to its closest English article instead of landing on a 404.
       { source: "/id/blog/apa-itu-adwatak", destination: "/en/about", statusCode: 301 },
       { source: "/id/blog/cara-menghitung-bmi-dan-berat-badan-ideal-2026", destination: "/en/blog/bmi-calculator-guide-2026", statusCode: 301 },
-      { source: "/id/blog/cara-menghitung-kpr-panduan-lengkap-2026", destination: "/en/blog/how-to-calculate-mortgage", statusCode: 301 },
-      { source: "/id/blog/cara-menghitung-zakat-fitrah-dan-zakat-mal-dengan-benar", destination: "/en/blog/how-to-calculate-zakat", statusCode: 301 },
-      { source: "/id/blog/cara-mengompres-pdf-tanpa-kehilangan-kualitas", destination: "/en/blog/compress-pdf-online-free-guide-2026", statusCode: 301 },
+      { source: "/id/blog/cara-menghitung-kpr-panduan-lengkap-2026", destination: "/en/tools/mortgage-calculator", statusCode: 301 },
+      { source: "/id/blog/cara-menghitung-zakat-fitrah-dan-zakat-mal-dengan-benar", destination: "/en/tools/zakat-calculator", statusCode: 301 },
+      { source: "/id/blog/cara-mengompres-pdf-tanpa-kehilangan-kualitas", destination: "/en/tools/pdf-compressor", statusCode: 301 },
       { source: "/id/blog/panduan-fidyah-kaffarah-2026", destination: "/en/blog/fidyah-kaffarah-complete-guide-2026", statusCode: 301 },
-      { source: "/id/blog/panduan-lengkap-pembagian-waris-menurut-islam-faraid", destination: "/en/blog/islamic-inheritance-distribution-guide", statusCode: 301 },
+      { source: "/id/blog/panduan-lengkap-pembagian-waris-menurut-islam-faraid", destination: "/en/tools/inheritance-calculator", statusCode: 301 },
       { source: "/id/blog/panduan-tasbih-2026", destination: "/en/blog/tasbeeh-guide-2026", statusCode: 301 },
       { source: "/id/blog/tasbih-digital-panduan-2026", destination: "/en/blog/digital-tasbeeh-guide-2026", statusCode: 301 },
       // Everything else under /id maps 1:1 onto its English twin.
@@ -48,14 +48,14 @@ const nextConfig: NextConfig = {
       // Turkish-only blog posts (no /en/blog/<same-slug> page exists).
       { source: "/tr/blog/adwatak-nedir-2026", destination: "/en/about", statusCode: 301 },
       { source: "/tr/blog/dijital-tesbih-rehberi-2026", destination: "/en/blog/digital-tasbeeh-guide-2026", statusCode: 301 },
-      { source: "/tr/blog/islami-miras-hesaplama-rehberi-feraiz", destination: "/en/blog/islamic-inheritance-distribution-guide", statusCode: 301 },
-      { source: "/tr/blog/kdv-hesaplama-2026-turkiye-guncel-oranlar", destination: "/en/blog/vat-calculator-guide-2026", statusCode: 301 },
-      { source: "/tr/blog/konut-kredisi-hesaplama-rehberi-2026", destination: "/en/blog/how-to-calculate-mortgage", statusCode: 301 },
+      { source: "/tr/blog/islami-miras-hesaplama-rehberi-feraiz", destination: "/en/tools/inheritance-calculator", statusCode: 301 },
+      { source: "/tr/blog/kdv-hesaplama-2026-turkiye-guncel-oranlar", destination: "/en/tools/vat-calculator", statusCode: 301 },
+      { source: "/tr/blog/konut-kredisi-hesaplama-rehberi-2026", destination: "/en/tools/mortgage-calculator", statusCode: 301 },
       { source: "/tr/blog/namaz-vakitleri-hesaplama-2026-diyanet", destination: "/en/blog/how-prayer-times-are-calculated-math-explained", statusCode: 301 },
       { source: "/tr/blog/qr-kod-olusturucu-nasil-kullanilir-2026", destination: "/en/blog/qr-code-business-use-cases-2026", statusCode: 301 },
       { source: "/tr/blog/tesbih-rehberi-2026", destination: "/en/blog/tasbeeh-guide-2026", statusCode: 301 },
-      { source: "/tr/blog/umre-maliyet-rehberi-2026", destination: "/en/blog/umrah-cost-guide-2026", statusCode: 301 },
-      { source: "/tr/blog/zekat-hesaplama-rehberi-2026-altin-para-hisseler", destination: "/en/blog/how-to-calculate-zakat", statusCode: 301 },
+      { source: "/tr/blog/umre-maliyet-rehberi-2026", destination: "/en/tools/umrah-calculator", statusCode: 301 },
+      { source: "/tr/blog/zekat-hesaplama-rehberi-2026-altin-para-hisseler", destination: "/en/tools/zakat-calculator", statusCode: 301 },
       // French-only blog post (no /en/blog/<same-slug> page exists).
       { source: "/fr/blog/guide-tasbih-2026", destination: "/en/blog/tasbeeh-guide-2026", statusCode: 301 },
       // Everything else under /tr and /fr maps 1:1 onto its English twin.
@@ -80,6 +80,29 @@ const nextConfig: NextConfig = {
       { source: "/en/blog/simple-vs-compound-interest", destination: "/en/tools/compound-interest", statusCode: 301 },
       { source: "/en/blog/umrah-cost-guide-2026", destination: "/en/tools/umrah-calculator", statusCode: 301 },
       { source: "/en/blog/vat-calculator-guide-2026", destination: "/en/tools/vat-calculator", statusCode: 301 },
+      { source: "/blog/compress-pdf-online-free-guide-2026", destination: "/tools/pdf-compressor", statusCode: 301 },
+      { source: "/blog/pdf-to-word-converter-free-guide-2026", destination: "/tools/pdf-to-word", statusCode: 301 },
+      { source: "/blog/best-free-online-image-compressor-2026", destination: "/tools/image-compressor", statusCode: 301 },
+      { source: "/blog/remove-image-background-online-free-guide", destination: "/tools/background-remover", statusCode: 301 },
+      { source: "/blog/ats-resume-checker-guide-2026", destination: "/tools/ats-resume-checker", statusCode: 301 },
+      { source: "/blog/uae-salary-calculator-guide-2026", destination: "/tools/uae-salary-calculator", statusCode: 301 },
+      { source: "/blog/pregnancy-due-date-calculator-guide-2026", destination: "/tools/pregnancy-calculator", statusCode: 301 },
+      { source: "/blog/umrah-cost-guide-2026", destination: "/tools/umrah-calculator", statusCode: 301 },
+      { source: "/blog/calorie-calculator-guide-2026", destination: "/tools/calorie-calculator", statusCode: 301 },
+      { source: "/blog/prayer-times-guide-2026", destination: "/tools/prayer-times", statusCode: 301 },
+      { source: "/blog/salary-calculator-guide-2026", destination: "/tools/salary-calculator", statusCode: 301 },
+      { source: "/en/blog/ats-resume-checker-guide-2026", destination: "/en/tools/ats-resume-checker", statusCode: 301 },
+      { source: "/en/blog/uae-salary-calculator-guide-2026", destination: "/en/tools/uae-salary-calculator", statusCode: 301 },
+      { source: "/en/blog/youtube-thumbnail-downloader-guide", destination: "/en/tools/youtube-thumbnail-downloader", statusCode: 301 },
+      { source: "/en/blog/pdf-to-jpg-guide-2026", destination: "/en/tools/pdf-to-jpg", statusCode: 301 },
+      { source: "/en/blog/word-to-pdf-guide-2026", destination: "/en/tools/word-to-pdf", statusCode: 301 },
+      { source: "/en/blog/calorie-calculator-guide-2026", destination: "/en/tools/calorie-calculator", statusCode: 301 },
+      { source: "/en/blog/gold-calculator-price-guide-2026", destination: "/en/tools/gold-calculator", statusCode: 301 },
+      { source: "/en/blog/image-to-pdf-guide", destination: "/en/tools/image-to-pdf", statusCode: 301 },
+      { source: "/en/blog/emi-calculator-guide-2026", destination: "/en/tools/installment-calculator", statusCode: 301 },
+      { source: "/en/blog/best-free-online-image-compressor-2026", destination: "/en/tools/image-compressor", statusCode: 301 },
+      { source: "/en/blog/how-to-create-strong-passwords-guide-2026", destination: "/en/tools/password-generator", statusCode: 301 },
+      { source: "/en/blog/islamic-inheritance-distribution-guide", destination: "/en/tools/inheritance-calculator", statusCode: 301 },
 
       // ── Singular /tool/* → plural /tools/* (catch SEO 404s from external links) ──
       { source: "/tool/:slug*", destination: "/tools/:slug*", permanent: true },
@@ -134,7 +157,7 @@ const nextConfig: NextConfig = {
       // ── Blog slug redirects: EN slugs that differ from AR slugs or missing entirely ──
       { source: "/en/blog/zakat-gold-jewelry-guide-2026", destination: "/en/blog/calculate-zakat-on-gold-2026-complete-guide", permanent: true },
       { source: "/en/blog/bmi-calculator-complete-guide", destination: "/en/blog/bmi-calculator-guide-2026", permanent: true },
-      { source: "/blog/islamic-inheritance-distribution-guide", destination: "/en/blog/islamic-inheritance-distribution-guide", permanent: true },
+      { source: "/blog/islamic-inheritance-distribution-guide", destination: "/en/tools/inheritance-calculator", permanent: true },
 
       // ── Blog: redirect locale-less /blog/* → /en/blog/* ──
       // REMOVED: breaks Arabic (ar) route group at /blog/* — 2026-07-06
