@@ -23,6 +23,7 @@ const relatedTools=[
 {title:"Word Counter",icon:"📊",href:"/en/tools/word-counter"},
 {title:"Text Compare",icon:"⚖️",href:"/en/tools/text-compare"},
 {title:"Text Cleaner",icon:"🧹",href:"/en/tools/text-cleaner"},
+{title:"Number to Words",icon:"🔢",href:"/en/tools/number-to-words"},
 ];
 const seoContent=[
 "Free Grammar Checker — check grammar, spelling, and punctuation errors. Paste text and click check for instant analysis with error count, readability score, and detailed corrections.",

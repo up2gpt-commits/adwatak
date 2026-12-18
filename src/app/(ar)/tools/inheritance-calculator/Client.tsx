@@ -37,7 +37,7 @@ const relatedTools = [
 ];
 
 const seoContent = [
-  "حاسبة الميراث الإسلامي أداة تفاعلية مجانية تحسب أنصبة الورثة حسب الشريعة الإسلامية. اختر الورثة الأحياء من القائمة، أدخل قيمة التركة، واضغط احسب — النتيجة تظهر فوراً بتوزيع الأنصبة الشرعية بالريال والنسبة المئوية.",
+  "حاسبة الميراث الإسلامي أداة تفاعلية مجانية تحسب أنصبة الورثة حسب الشريعة الإسلامية. اختر الورثة الأحياء من القائمة، أدخل قيمة التركة، واضغط احسب — النتيجة تظهر فوراً بتوزيع الأنصبة الشرعية بالمبلغ والنسبة المئوية.",
   "قسمة الميراث في الإسلام فريضة وليست خياراً. يجب تقسيم التركة بعد تجهيز الميت (تكفين، دفن)، ثم سداد جميع ديون المتوفى (دين لله أو للعباد)، ثم تنفيذ الوصية (بحد أقصى ثلث الباقي للغير وارث)، ثم توزيع الباقي حسب الأنصبة الشرعية على الورثة.",
   "أصحاب الفروض هم 12 وارثاً: الزوج، الزوجة، الأب، الأم، الجد، الجدة، البنت، بنت الابن، الأخت الشقيقة، الأخت لأب، الأخ لأم، الأخت لأم. لكل منهم نصيب محدد يختلف بحسب وجود أو غياب ورثة آخرين.",
   "في السعودية، نظام الميراث خاضع لأحكام الشريعة الإسلامية المطبقة في المحاكم الشرعية. يمكن للمستفيدين مراجعة محكمة الأحوال الشخصية لإصدار صك حصر ورثة وتوزيع التركة رسمياً. يُنصح بالتوثيق الرسمي لتجنب النزاعات بين الورثة.",
@@ -49,6 +49,7 @@ const fmt = (n: number) => n.toLocaleString("ar-SA", { maximumFractionDigits: 2 
 export default function Client() {
   const [h, setH] = useState<HeirSelection>(getDefaultHeirs());
   const [amount, setAmount] = useState("500000");
+  const [currency, setCurrency] = useState("ريال");
   const [results, setResults] = useState<ReturnType<typeof calculateInheritance> | null>(null);
 
   const toggle = (key: keyof HeirSelection) => {
@@ -96,7 +97,16 @@ export default function Client() {
           <div className="flex gap-3">
             <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)}
               className="w-full p-3 border-2 border-gray-200 rounded-xl text-lg outline-none focus:border-emerald-500 transition-colors" placeholder="500000" />
-            <span className="flex items-center text-sm text-gray-500 font-semibold shrink-0">ريال</span>
+            <select
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              aria-label="العملة"
+              className="flex items-center rounded-xl border-2 border-gray-200 bg-white px-3 text-sm font-semibold text-gray-600 outline-none focus:border-emerald-500"
+            >
+              {["ريال", "درهم", "جنيه", "دينار", "دولار", "يورو"].map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
           </div>
         </div>
 
@@ -237,7 +247,7 @@ export default function Client() {
                   </div>
                 </div>
                 <div className="text-left">
-                  <p className="text-sm font-bold" style={{ color: r.color }}>{fmt(r.amount)} ريال</p>
+                  <p className="text-sm font-bold" style={{ color: r.color }}>{fmt(r.amount)} {currency}</p>
                   <div className="w-24 h-2 bg-gray-100 rounded-full overflow-hidden mt-1">
                     <div className="h-full rounded-full transition-all" style={{ width: `${Math.max(1, r.percentage)}%`, background: r.color }}></div>
                   </div>
@@ -250,7 +260,7 @@ export default function Client() {
           <div className="mt-5 pt-4 border-t border-gray-200 flex justify-between items-center">
             <div>
               <p className="text-xs text-gray-400">المجموع الموزع</p>
-              <p className="text-lg font-extrabold text-gray-900">{fmt(totalAmt)} ريال</p>
+              <p className="text-lg font-extrabold text-gray-900">{fmt(totalAmt)} {currency}</p>
             </div>
             <div className="text-left">
               <p className="text-xs text-gray-400">نسبة التوزيع</p>

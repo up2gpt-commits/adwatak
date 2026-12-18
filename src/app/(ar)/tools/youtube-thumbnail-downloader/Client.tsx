@@ -27,6 +27,7 @@ const relatedTools = [
   { title: "ضغط الصور", icon: "📦", href: "/tools/image-compressor" },
   { title: "مولد QR Code", icon: "🔳", href: "/tools/qr-generator" },
   { title: "مولد كلمات السر", icon: "🔐", href: "/tools/password-generator" },
+  { title: "استخراج الصوت من الفيديو", icon: "🎵", href: "/tools/audio-extractor" },
 ];
 
 const seoContent = [

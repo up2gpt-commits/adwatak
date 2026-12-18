@@ -29,6 +29,7 @@ const relatedTools = [
   { title: "عداد الكلمات", icon: "📊", href: "/tools/word-counter" },
   { title: "مقارنة النصوص", icon: "⚖️", href: "/tools/text-compare" },
   { title: "تنظيف النص", icon: "🧹", href: "/tools/text-cleaner" },
+  { title: "تحويل الأرقام إلى حروف", icon: "🔢", href: "/tools/number-to-words" },
 ];
 
 const seoContent = [

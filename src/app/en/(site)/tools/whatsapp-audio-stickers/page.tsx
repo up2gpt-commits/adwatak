@@ -92,6 +92,59 @@ export default function Page() {
           Extract Audio from Video
         </Link>
       </section>
+      <section
+        className="mx-auto mt-4 mb-8 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-white p-5"
+        dir="ltr"
+      >
+        <h2 className="text-center text-base font-black text-[#083B2E]">
+          More free tools from Adwatak
+        </h2>
+        <p className="mt-1 text-center text-xs text-[#5E6B66]">
+          All run in your browser — no download or signup.
+        </p>
+        <ul className="mt-3 flex flex-wrap justify-center gap-2 text-sm font-semibold">
+          <li>
+            <Link
+              href="/en/tools/tasbeeh-counter"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              Tasbeeh Counter
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/en/tools/inheritance-calculator"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              Inheritance Calculator
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/en/tools/number-to-words"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              Number to Words
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/en/tools/youtube-thumbnail-downloader"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              YouTube Thumbnail Downloader
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/en/tools/grammar-checker"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              Grammar Checker
+            </Link>
+          </li>
+        </ul>
+      </section>
       <IframeTitleFix />
     </>
   );

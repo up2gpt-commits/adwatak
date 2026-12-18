@@ -41,6 +41,7 @@ const relatedTools = [
   { title: "تحويل حالة النص", icon: "🔤", href: "/tools/text-case" },
   { title: "محول العملات", icon: "💱", href: "/tools/currency-converter" },
   { title: "حاسبة الذهب", icon: "🥇", href: "/tools/gold-calculator" },
+  { title: "مدقق إملائي ونحوي", icon: "✅", href: "/tools/grammar-checker" },
 ];
 
 const seoContent = [

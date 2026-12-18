@@ -567,11 +567,6 @@ export const islamic: ToolSeoCluster = {
           answer:
             "قواعد الفرائض الأصلية نفسها، والاختلاف في بعض الأحكام القانونية المرتبطة بالاختصاص كالوصية الواجبة، وفي إجراءات الإثبات والتنفيذ. الأنصبة لا تُصمم حسب البلد بل حسب وقائع المسألة.",
         },
-        {
-          question: "هل أخرج الديون والوصية قبل حساب الميراث؟",
-          answer:
-            "نعم، الترتيب شرعًا: نفقات التجهيز ثم الديون ثم الوصية (في حدود الثلث) ثم القسمة على الورثة. الحساب بعد الديون والوصية يغيّر الأنصبة فعليًا لأنه يقلل التركة القابلة للتقسيم.",
-        },
 ],
     },
     en: {
@@ -581,7 +576,7 @@ export const islamic: ToolSeoCluster = {
           p: [
             "Inheritance shares fall into two groups: holders of fixed Quranic shares (husband, wife, father, mother, grandmother, daughter, son's daughter, sister, maternal brother) and residuaries who take the remainder after fixed shares (son, son's son, full brother, uncle). The estate is not divided before funeral expenses, debts, and a will within one-third are settled.",
             "This order must not be ignored. Many disputes begin when heirs divide property or money directly without paying a debt or executing a will. The division is then religiously invalid even if the arithmetic is correct.",
-            "The calculator handles common cases: husband or wife, father and mother, sons and daughters, full and maternal siblings. It shows each heir's percentage and amount in pounds or riyals according to the value entered.",
+            "The calculator handles common cases: husband or wife, father and mother, sons and daughters, full and maternal siblings. It shows each heir's percentage and amount in the currency you enter (riyals, pounds, dirhams…).",
           ],
         },
         {

@@ -96,6 +96,59 @@ export default function Page() {
           استخراج الصوت من الفيديو
         </Link>
       </section>
+      <section
+        className="mx-auto mt-4 max-w-3xl rounded-2xl border border-[#E3D8C0] bg-white p-5"
+        dir="rtl"
+      >
+        <h2 className="text-center text-base font-black text-[#083B2E]">
+          أدوات مجانية أخرى من أدواتك
+        </h2>
+        <p className="mt-1 text-center text-xs text-[#5E6B66]">
+          كلها تعمل داخل المتصفح بدون تحميل أو تسجيل.
+        </p>
+        <ul className="mt-3 flex flex-wrap justify-center gap-2 text-sm font-semibold">
+          <li>
+            <Link
+              href="/tools/tasbeeh-counter"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              المسبحة الإلكترونية
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/tools/inheritance-calculator"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              حاسبة المواريث
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/tools/number-to-words"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              تحويل الأرقام إلى حروف
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/tools/youtube-thumbnail-downloader"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              تحميل صورة يوتيوب المصغرة
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/tools/grammar-checker"
+              className="inline-block rounded-full border border-[#E3D8C0] px-4 py-1.5 text-[#0C5A46] transition-colors hover:bg-[#FBF7EE]"
+            >
+              مدقق إملائي ونحوي
+            </Link>
+          </li>
+        </ul>
+      </section>
       <IframeTitleFix />
     </>
   );
