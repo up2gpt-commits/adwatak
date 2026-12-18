@@ -30,6 +30,11 @@ cands -= polled
 cands = sorted(c for c in cands if c)
 
 days = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+# ⚠️ Second arg = workers. Default is deliberately LOW (3): at the old hardcoded 10 the
+# run trips ESPN's 403 burst limit, every call sleeps in retry backoff, and a 2376-call
+# probe that should take ~4 min is still running at 20 min with nothing printed.
+# Probe runs must be serial-ish — one probe at a time, never two concurrently.
+workers = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 start = datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=1)
 dates = [(start + datetime.timedelta(days=i)).strftime("%Y%m%d") for i in range(days + 1)]
 
@@ -49,7 +54,8 @@ def get(url, timeout=20, attempts=4):
             if e.code == 400:
                 return None, 400
             last = e.code
-            time.sleep(2.0 * (i + 1))
+            # 403 = ESPN burst limit → back off much harder than a plain timeout
+            time.sleep((6.0 if e.code == 403 else 2.0) * (i + 1))
         except Exception as e:
             last = type(e).__name__
             time.sleep(2.0 * (i + 1))
@@ -58,6 +64,7 @@ def get(url, timeout=20, attempts=4):
 
 def probe(job):
     slug, d = job
+    time.sleep(0.25)  # pace: stay under ESPN's burst limit
     url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={d}"
     data, err = get(url)
     if data is None:
@@ -66,10 +73,14 @@ def probe(job):
 
 
 jobs = [(s, d) for s in cands for d in dates]
-print(f"pair candidates={len(cands)} dates={len(dates)} calls={len(jobs)}", flush=True)
+print(f"pair candidates={len(cands)} dates={len(dates)} calls={len(jobs)} workers={workers}", flush=True)
 res, errs = {}, {}
-with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+done = 0
+with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
     for slug, n, err in ex.map(probe, jobs):
+        done += 1
+        if done % 200 == 0:
+            print(f"  … {done}/{len(jobs)}", flush=True)
         if err:
             errs.setdefault(slug, set()).add(err)
         res[slug] = res.get(slug, 0) + n

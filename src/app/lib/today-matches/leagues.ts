@@ -1838,6 +1838,22 @@ export const LEAGUES: LeagueDef[] = [
       fr: "SheBelieves Cup",
     },
   },
+  {
+    // 2026-12-18: 128 competitions. Found by the standard 3-day whole-catalogue sweep
+    // (probe_espn_leagues.py) — the only non-reject unpolled candidate. Argentine
+    // Trofeo de Campeones: River Plate v Belgrano (Córdoba), 2026-12-19 23:00Z — a
+    // one-off Argentine trophy final between two Primera División clubs (both already
+    // covered by arg.1). It lands INSIDE the 3-day window, so it renders on ship day+1.
+    slug: "arg.trofeo_de_la_campeones",
+    featured: true,
+    name: {
+      ar: "كأس أبطال الأرجنتين (تروفييو دي كامبيونس)",
+      en: "Argentine Trofeo de Campeones",
+      tr: "Arjantin Trofeo de Campeones",
+      id: "Trofeo de Campeones Argentina",
+      fr: "Trophée des Champions argentin",
+    },
+  },
 
 ];
 
