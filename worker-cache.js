@@ -52,6 +52,31 @@ function isGonePath(pathname) {
   return /^\/(fr|id|tr)\/blog(\/|$)/.test(clean);
 }
 
+const CANONICAL_HOST = "adwatak.cloud";
+
+// One permanent 301 for every non-canonical URL:
+//   https://www.adwatak.cloud/x  -> https://adwatak.cloud/x
+//   http://adwatak.cloud/x       -> https://adwatak.cloud/x
+//   http://www.adwatak.cloud/x   -> https://adwatak.cloud/x
+// Path and query string are preserved. Other hosts (e.g. workers.dev previews)
+// are left untouched.
+function canonicalRedirect(request) {
+  const url = new URL(request.url);
+  const host = url.hostname.toLowerCase();
+  const isWww = host === `www.${CANONICAL_HOST}`;
+  const isPlainHttpApex = url.protocol === "http:" && host === CANONICAL_HOST;
+  if (!isWww && !isPlainHttpApex) return null;
+
+  const target = `https://${CANONICAL_HOST}${url.pathname}${url.search}`;
+  return new Response(null, {
+    status: 301,
+    headers: {
+      location: target,
+      "cache-control": "public, max-age=3600",
+    },
+  });
+}
+
 function goneResponse() {
   return new Response(
     '<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 Gone</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed.</p></body></html>',
@@ -105,6 +130,9 @@ function isCacheable(request) {
 
 export default {
   async fetch(request, env, ctx) {
+    const canonical = canonicalRedirect(request);
+    if (canonical) return canonical;
+
     if (isGonePath(new URL(request.url).pathname)) return goneResponse();
 
     // HEAD is answered from the same cached HTML that GET uses, so the
