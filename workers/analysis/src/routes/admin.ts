@@ -95,12 +95,18 @@ export async function handleAdminRequest(
   }
 
   if (path === "/api/admin/analysis/run" && request.method === "POST") {
-    let body: { date?: string; force?: boolean; lang?: AnalysisLang } = {};
+    let body: {
+      date?: string;
+      force?: boolean;
+      lang?: AnalysisLang;
+      skipPush?: boolean;
+    } = {};
     try {
       body = (await request.json()) as {
         date?: string;
         force?: boolean;
         lang?: AnalysisLang;
+        skipPush?: boolean;
       };
     } catch {
       // Empty body is valid; use today.
@@ -119,6 +125,7 @@ export async function handleAdminRequest(
       lang,
       trigger: "admin",
       force: body.force === true,
+      skipPush: body.skipPush === true,
     });
 
     if (result.status === "failed") {

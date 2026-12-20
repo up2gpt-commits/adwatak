@@ -40,6 +40,8 @@ export interface GenerateOptions {
   lang?: AnalysisLang;
   trigger: GenerationTrigger;
   force?: boolean;
+  /** Backfills/administrative runs can publish without notifying app users. */
+  skipPush?: boolean;
 }
 
 export interface GenerateResult {
@@ -293,23 +295,27 @@ export async function generateDailyReport(
     // FCM is event-based: one push per published report. Arabic and English
     // have separate topics, and each app subscribes only to its UI language.
     let push: PushOutcome | undefined;
-    try {
-      push = await sendReportPush(env, report);
-      if (push.status === "failed") {
-        console.warn("Daily analysis FCM push failed", push.error);
+    if (options.skipPush) {
+      push = { status: "skipped", reason: "admin-skip-push" };
+    } else {
+      try {
+        push = await sendReportPush(env, report);
+        if (push.status === "failed") {
+          console.warn("Daily analysis FCM push failed", push.error);
+        }
+      } catch (pushError) {
+        console.warn(
+          "Daily analysis FCM push threw unexpectedly",
+          String(pushError)
+        );
+        push = {
+          status: "failed",
+          error:
+            pushError instanceof Error
+              ? pushError.message
+              : String(pushError),
+        };
       }
-    } catch (pushError) {
-      console.warn(
-        "Daily analysis FCM push threw unexpectedly",
-        String(pushError)
-      );
-      push = {
-        status: "failed",
-        error:
-          pushError instanceof Error
-            ? pushError.message
-            : String(pushError),
-      };
     }
 
     await finishGenerationRun(env, runId, {

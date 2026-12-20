@@ -176,10 +176,13 @@ bypass the lock safety of a concurrent run.
 `wrangler.jsonc` has three UTC triggers on weekdays:
 
 ```text
-30 14 * * 1-5   # 10:30 EDT primary / 09:30 EST skip
-30 15 * * 1-5   # 10:30 EST primary / 11:30 EDT retry
-30 16 * * 1-5   # 11:30 EST retry
+30 14 * * MON-FRI   # 10:30 EDT primary / 09:30 EST skip
+30 15 * * MON-FRI   # 10:30 EST primary / 11:30 EDT retry
+30 16 * * MON-FRI   # 11:30 EST retry
 ```
+
+Use `MON-FRI`, never `1-5`: Cloudflare numbers weekdays 1 = Sunday through
+7 = Saturday, so `1-5` fires Sunday–Thursday and skips every Friday.
 
 The Worker checks `America/New_York` itself:
 
