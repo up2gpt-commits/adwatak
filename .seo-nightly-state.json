@@ -560,6 +560,24 @@
       "note": "queue 0 (done 75). Audit flagged 1 sitemap_url_not_200 with status -1 for https://adwatak.cloud/blog/zakat-gold-jewelry-guide-2026; re-requested 3x serially with --max-time 25 -> 200/200/200 (0.40s/0.29s/0.33s), so transient connection timeout, not a broken page. robots.txt correct (allows /_next/ except /_next/static/media/), live tool page 200 with x-edge-cache HIT + x-opennext 1. No source changes, no deploy.",
       "queue_after": 0,
       "consecutive_audit_only_clean_nights": 1
+    },
+    {
+      "date": "2026-12-22",
+      "batch": [],
+      "selection": "queue empty — technical audit only (no content left to enrich)",
+      "audit_issues_before": 0,
+      "audit_issues_after": 0,
+      "sitemap_urls": 294,
+      "sitemap_bad": 0,
+      "robots_ok": true,
+      "redirects_checked": 5,
+      "sample_codes_ok": true,
+      "deploy_version": null,
+      "commit": null,
+      "result": "ok",
+      "note": "queue 0 (done 75). Audit clean: 294/294 sitemap URLs 200, robots.txt ok, all 5 tracked redirects answer 30x to a 200, / /en /tools /en/tools /blog /sitemap.xml all 200. No source changes, no deploy. The 2026-12-20 and 2026-12-21 runs never executed a step: the cron scheduler raised RuntimeError HTTP 404 (model not available to the API key) before any work — a model-availability failure, not a site issue; tonight ran on deepseek-v4.1-flash-1214-free.",
+      "queue_after": 0,
+      "consecutive_audit_only_clean_nights": 2
     }
   ],
   "known_gsc_issues": {
