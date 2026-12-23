@@ -154,13 +154,30 @@ export default {
     try {
       const cached = await CACHE.match(cacheKey);
       if (cached) {
-        const headers = new Headers(cached.headers);
-        headers.set("x-edge-cache", "HIT");
-        return new Response(isHead ? null : cached.body, {
-          status: cached.status,
-          statusText: cached.statusText,
-          headers,
-        });
+        // Never hand Cache API's stream straight to the client: read the full
+        // cached body first, verify it matches the stored length, then serve
+        // a fresh in-memory Response. A truncated cache entry is discarded
+        // and re-rendered instead of being sent with a mismatched length.
+        try {
+          const body = await cached.arrayBuffer();
+          const headers = new Headers(cached.headers);
+          const declared = headers.get("content-length");
+          const encoded = headers.has("content-encoding");
+          if (!encoded && declared !== null && Number(declared) !== body.byteLength) {
+            await CACHE.delete(cacheKey).catch(() => {});
+          } else {
+            headers.set("content-length", String(body.byteLength));
+            headers.set("x-edge-cache", "HIT");
+            return new Response(isHead ? null : body, {
+              status: cached.status,
+              statusText: cached.statusText,
+              headers,
+            });
+          }
+        } catch {
+          // Unreadable cached stream: drop it and fall through to origin.
+          await CACHE.delete(cacheKey).catch(() => {});
+        }
       }
     } catch (e) {
       // cache unavailable: fall through to origin
@@ -170,10 +187,10 @@ export default {
 
     const type = res.headers.get("content-type") || "";
     if (res.status === 200 && type.includes("text/html")) {
-      // Buffer the HTML once, then publish an exact Content-Length for the
-      // bytes we actually store/serve. Otherwise a stale length inherited from
-      // the OpenNext stream (or an encoding header) can truncate the response
-      // for crawlers (Googlebot reports "Content-Length mismatch").
+      // Buffer the HTML fully before responding. The client body and the
+      // cached body are separate ArrayBuffer copies: no tee/clone, no
+      // pass-through stream, so the response can never be cut short by an
+      // async cache.put or by the OpenNext stream closing early.
       const body = await res.arrayBuffer();
       const headers = new Headers(res.headers);
       headers.delete("content-encoding");
@@ -186,10 +203,16 @@ export default {
       headers.delete("vary");
       headers.delete("set-cookie");
       headers.set("x-edge-cache", "MISS");
-      const storable = new Response(body, { status: 200, statusText: res.statusText, headers });
-      ctx.waitUntil(CACHE.put(cacheKey, storable.clone()).catch(() => {}));
+      const cacheBody = body.slice(0);
+      const cacheHeaders = new Headers(headers);
+      ctx.waitUntil(
+        CACHE.put(
+          cacheKey,
+          new Response(cacheBody, { status: 200, statusText: res.statusText, headers: cacheHeaders })
+        ).catch(() => {})
+      );
       if (isHead) return new Response(null, { status: 200, statusText: res.statusText, headers });
-      return storable;
+      return new Response(body, { status: 200, statusText: res.statusText, headers });
     }
 
     if (isHead) {
