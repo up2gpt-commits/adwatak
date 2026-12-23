@@ -121,7 +121,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             }
           })();
         `}} />
-        {/* Ad integrations are intentionally disabled until AdSense or Ezoic approves the site. */}
         {/* Google Analytics */}
         <script defer src="https://www.googletagmanager.com/gtag/js?id=G-X3SRR9PMGN"></script>
         <script dangerouslySetInnerHTML={{ __html: `
@@ -130,8 +129,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           gtag('js', new Date());
           gtag('config', 'G-X3SRR9PMGN');
         `}} />
-        {/* Advergic ad script — adwatak.cloud implementation guide */}
-        <script src="https://avads.live/s/av-adwatak-cloud.js" />
+        {/* Google AdSense (Auto ads) — publisher ca-pub-0124489588683535 */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0124489588683535"
+          crossOrigin="anonymous"
+        />
       </head>
       <body>
         <DynamicHtmlLang />

@@ -2927,7 +2927,3 @@ html { scroll-behavior: smooth; }
 .article-content li { margin-bottom: 0.5rem; line-height: 1.8; }
 .article-content h2, .article-content h3 { scroll-margin-top: 90px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* Advergic ad containers */
-.ad-slot { text-align: center; margin: 0 auto 20px; max-width: 100%; }
-.ad-slot:empty { margin: 0; }

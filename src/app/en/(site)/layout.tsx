@@ -60,14 +60,8 @@ export default function EnLayout({ children }: { children: React.ReactNode }) {
       <Header lang="en" />
 
       <main className="container" style={{ padding: "32px 20px 48px" }}>
-        {/* Advergic ad units */}
-        <div id="Adwatak_Cloud_Sidebar_Top" className="ad-slot" />
-        <div id="Adwatak_Cloud_Leaderboard" className="ad-slot" />
         {children}
-        <div id="Adwatak_Cloud_In_Content" className="ad-slot" />
       </main>
-
-      <div id="Adwatak_Cloud_Bottom_BTF" className="ad-slot" />
 
       {/* Footer */}
       <footer className="site-footer">
