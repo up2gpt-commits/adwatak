@@ -1405,5 +1405,14 @@ export const TOOL_CATALOG: ToolCatalogEntry[] = [
       "desc": "Ready Egyptian audio sticker library with previews and downloads",
       "icon": "🎙️"
     }
+  },
+  {
+    "slug": "menha-eligibility",
+    "category": "daily",
+    "ar": {
+      "title": "فحص أهلية منحة العمالة غير المنتظمة 1500 جنيه",
+      "desc": "أداة تفاعلية تفحص استحقاقك لمنحة العمالة غير المنتظمة في 30 ثانية مع الأوراق المطلوبة وموعد الصرف",
+      "icon": "🧾"
+    }
   }
 ];

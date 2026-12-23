@@ -70,6 +70,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "today-matches",
   ]).filter((slug) => !isToolNoindex(slug));
 
+  // Arabic-only tools (no translated page yet) — listed for AR only.
+  const arOnlyTools = ["menha-eligibility"];
+
   // English-only tools: the Arabic page is retired and 301s to /gold-price,
   // but the English tool page is still live, so it keeps its sitemap entry.
   const enOnlyTools = ["gold-and-currency-prices"];
@@ -150,9 +153,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Tool pages with hreflang
   const toolLocales = [
-    { tools: arTools, locale: "" },
-    { tools: enTools, locale: "en" },
+    { tools: arTools.filter((slug) => !arOnlyTools.includes(slug)), locale: "" },
+    { tools: enTools.filter((slug) => !arOnlyTools.includes(slug)), locale: "en" },
   ] as const;
+
+  for (const slug of arOnlyTools) {
+    const url = `${baseUrl}/tools/${slug}`;
+    entries.push({
+      url,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+      alternates: { languages: { ar: url, "x-default": url } },
+    });
+  }
 
   for (const { tools, locale: toolLocale } of toolLocales) {
     const prefix = toolLocale === "" ? "" : `/${toolLocale}`;
